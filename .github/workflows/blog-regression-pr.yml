@@ -34,6 +34,7 @@ jobs:
           python scripts/test_google_discovery.py
           python scripts/test_linkedin_sources.py
       - name: One-time read-only Serper probe (3 searches maximum)
+        if: ${{ vars.RUN_SERPER_PROBE == 'true' }}
         env:
           SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
         run: python -u scripts/probe_serper_live.py
