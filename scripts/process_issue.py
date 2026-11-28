@@ -107,10 +107,20 @@ else:
     rec = {'day': day}
     posts.append(rec)
 
-rec.update({'date': rec.get('date') or d, 'content': content})
-# A user-supplied MANUAL block is reviewed content. Public LinkedIn HTML
-# may omit text even when its structured data lacks an ellipsis.
-rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_excerpt_unverified'
+# Public metadata cannot silently downgrade an already archived manual or
+# historical record. A valid MANUAL: block may always upgrade a public excerpt.
+# Retain curated historical fields and status when the URL already exists.
+keep_existing_text = (
+    url_match is not None and bool(rec.get('content')) and
+    rec.get('contentStatus') != 'public_excerpt_unverified' and
+    not manual_provided and not easter_egg
+)
+if keep_existing_text:
+    print(f'Existing authoritative or historical Day {day} text preserved; no public preview downgrade.')
+    rec['date'] = rec.get('date') or d
+else:
+    rec.update({'date': rec.get('date') or d, 'content': content})
+    rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_excerpt_unverified'
 if url and not rec.get('url'):
     rec['url'] = url
 # Preserve an existing source permalink when the supplied URL is merely
