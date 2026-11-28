@@ -133,21 +133,39 @@ def parse_alert_feed(text):
     return results
 
 
+def _is_google_alert_feed(url):
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        return (parsed.scheme == 'https' and parsed.hostname in ALERT_HOSTS
+                and parsed.port in (None, 443)
+                and parsed.path.startswith('/alerts/feeds/')
+                and not parsed.username and not parsed.password)
+    except ValueError:
+        return False
+
+
+class _AlertsRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject off-host redirects *before* the HTTP client follows them."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not _is_google_alert_feed(newurl):
+            raise ValueError('Google Alerts feed tried an unsafe redirect')
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def fetch_alert_feed(url):
-    """Only fetch a genuine Google Alerts feed, never arbitrary environment URLs."""
+    """Fetch a genuine Google Alerts feed without following arbitrary redirects."""
     if not url:
         return {}
-    parsed = urllib.parse.urlsplit(url)
-    if (parsed.scheme != 'https' or parsed.hostname not in ALERT_HOSTS
-            or not parsed.path.startswith('/alerts/feeds/')
-            or parsed.username or parsed.password):
+    if not _is_google_alert_feed(url):
         raise ValueError('GOOGLE_ALERT_RSS_URL must be a Google Alerts HTTPS feed')
     request = urllib.request.Request(
         url, headers={'User-Agent': 'SM-DEX-PostArchive/1.0',
                       'Accept': 'application/atom+xml,application/rss+xml,application/xml'})
-    with urllib.request.urlopen(request, timeout=15) as response:
-        if urllib.parse.urlsplit(response.url).hostname not in ALERT_HOSTS:
-            raise ValueError('Google Alerts feed redirected off Google')
+    opener = urllib.request.build_opener(_AlertsRedirectHandler())
+    with opener.open(request, timeout=15) as response:
+        if not _is_google_alert_feed(response.url):
+            raise ValueError('Google Alerts feed returned an unexpected URL')
         content = response.read(2_000_001)
     if len(content) > 2_000_000:
         raise ValueError('Google Alerts feed exceeded 2 MB')
