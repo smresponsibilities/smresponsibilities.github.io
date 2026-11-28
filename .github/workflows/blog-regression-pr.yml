@@ -35,6 +35,10 @@ jobs:
           python scripts/test_linkedin_sources.py
       - name: Read-only original-vs-JSON-LD comparison (temporary)
         run: python -u scripts/probe_linkedin_public_content.py
+      - name: One-time read-only Serper probe (3 searches maximum)
+        env:
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+        run: python -u scripts/probe_serper_live.py
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
