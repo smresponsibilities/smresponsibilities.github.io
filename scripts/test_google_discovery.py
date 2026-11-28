@@ -77,6 +77,23 @@ class GoogleDiscoveryTest(unittest.TestCase):
                 g.fetch_alert_feed('https://evil.example.com/alerts/feeds/123')
             opened.assert_not_called()
 
+    def test_alert_feed_redirect_policy_blocks_external_requests(self):
+        handler = g._AlertsRedirectHandler()
+        request = g.urllib.request.Request('https://www.google.com/alerts/feeds/123')
+        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
+            handler.redirect_request(
+                request, None, 302, 'Found', {},
+                'http://169.254.169.254/latest/meta-data')
+        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
+            handler.redirect_request(
+                request, None, 302, 'Found', {},
+                'https://www.google.com/url?url=https://evil.example')
+        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
+            handler.redirect_request(
+                request, None, 302, 'Found', {},
+                'https://www.google.com:8443/alerts/feeds/123')
+
+
 
 if __name__ == '__main__':
     unittest.main()
