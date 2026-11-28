@@ -165,6 +165,8 @@ def main():
                 "day": day,
                 "date": post_date,
                 "content": content,
+                "contentStatus": "public_excerpt_unverified",
+                "discoverySource": "google_alerts" if post_url in feed_links else ("serper" if post_url in google_links else "bing"),
                 "url": post_url
             }
             posts.append(new_post)
