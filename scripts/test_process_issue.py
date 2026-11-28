@@ -11,7 +11,8 @@ TEMPLATE = 'Paste the LinkedIn post URL here, or add a block starting with MANUA
 
 
 class ProcessIssueTest(unittest.TestCase):
-    def process(self, body, existing=None, title='Day 1255', return_all=False):
+    def process(self, body, existing=None, title='Day 1255', return_all=False,
+                response_html='<meta property="og:description" content="Day 1255 coding post">'):
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
@@ -20,7 +21,7 @@ class ProcessIssueTest(unittest.TestCase):
                 path.parent.mkdir(parents=True)
                 path.write_text(json.dumps(existing or []), encoding='utf-8')
                 with patch.dict(os.environ, ISSUE_BODY=body, ISSUE_TITLE=title, ISSUE_NUMBER=''), patch('requests.get') as get:
-                    get.return_value.text = '<meta property="og:description" content="Day 1255 coding post">'
+                    get.return_value.text = response_html
                     runpy.run_path(str(SCRIPT))
                 records = json.loads(path.read_text(encoding='utf-8'))
                 return records if return_all else records[0]
@@ -69,6 +70,24 @@ class ProcessIssueTest(unittest.TestCase):
         existing = [{'day': 1244, 'url': 'https://lnkd.in/p/a', 'content': 'Old'}]
         with self.assertRaises(SystemExit):
             self.process(TEMPLATE + '\nhttps://lnkd.in/p/a', existing=existing)
+
+
+    def test_same_activity_alias_does_not_duplicate_or_replace_original_link(self):
+        source = 'https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A1234567890/'
+        alternate = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC'
+        existing = [{'day': 1255, 'url': source, 'content': 'Original content'}]
+        records = self.process('MANUAL:\nFull article text for one original activity\n' + alternate,
+                               existing=existing, return_all=True)
+        self.assertEqual(len(records), 1)
+        self.assertEqual(records[0]['url'], source)
+        self.assertEqual(records[0]['day'], 1255)
+
+    def test_truncated_source_is_not_archived_without_manual_content(self):
+        with self.assertRaises(SystemExit):
+            self.process(
+                'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC',
+                response_html='<meta property="og:description" content="#day1255 of #2002daysofcode...">'
+            )
 
 
 if __name__ == '__main__':
