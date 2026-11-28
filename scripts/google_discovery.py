@@ -6,14 +6,12 @@ the main importer must separately verify the author's LinkedIn post and day.
 """
 import html
 import json
-import os
 import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date
 
-SERPER_ENDPOINT = 'https://google.serper.dev/search'
 ALERT_HOSTS = {'www.google.com', 'www.google.co.in'}
 GOOGLE_REDIRECT_HOSTS = {'www.google.com', 'google.com', 'www.google.co.in'}
 
@@ -48,56 +46,56 @@ def canonical_post_url(value):
     return 'https://www.linkedin.com' + path.rstrip('/')
 
 
-def serper_urls(payload):
-    """Extract only URLs; snippets are never trusted as full post content."""
+# SerpApi is a DIFFERENT provider from Serper.dev. Its documented free
+# plan renews monthly and does not require a payment card. This integration
+# never upgrades an account, initiates payments or requests paid capacity.
+SERPAPI_ENDPOINT = 'https://serpapi.com/search.json'
+
+
+def serpapi_urls(payload):
+    """Accept only profile-authored organic result links, never Google snippets."""
     if not isinstance(payload, dict):
         return []
-    urls = [canonical_post_url(record.get('link'))
-            for record in payload.get('organic', [])
-            if isinstance(record, dict)]
-    return list(dict.fromkeys(url for url in urls if url))
+    links = [
+        canonical_post_url(item.get('link'))
+        for item in payload.get('organic_results', [])
+        if isinstance(item, dict)
+    ]
+    return list(dict.fromkeys(url for url in links if url))
 
 
-def _serper_search(query, api_key, *, num=10, tbs=None):
+def _serpapi_search(query, api_key, *, num=20, tbs=None):
     if not api_key:
         return []
-    payload = {'q': query, 'gl': 'in', 'hl': 'en', 'num': num}
-    if tbs is not None:
-        payload['tbs'] = tbs
-    request = urllib.request.Request(
-        SERPER_ENDPOINT,
-        data=json.dumps(payload).encode('utf-8'),
-        headers={'X-API-KEY': api_key, 'Content-Type': 'application/json',
-                 'User-Agent': 'SM-DEX-PostArchive/1.0'},
-        method='POST',
-    )
+    query_args = {'engine': 'google', 'q': query, 'gl': 'in',
+                  'hl': 'en', 'device': 'mobile', 'num': int(num),
+                  'api_key': api_key}
+    if tbs:
+        query_args['tbs'] = tbs
+    url = SERPAPI_ENDPOINT + '?' + urllib.parse.urlencode(query_args)
+    request = urllib.request.Request(url, headers={
+        'Accept': 'application/json', 'User-Agent': 'SM-DEX-Archive/1.0'})
     with urllib.request.urlopen(request, timeout=15) as response:
-        response_data = response.read(2_000_001)
-    if len(response_data) > 2_000_000:
-        raise ValueError('Google search API response exceeded 2 MB')
-    return serper_urls(json.loads(response_data))
+        data = response.read(2_000_001)
+    if len(data) > 2_000_000:
+        raise ValueError('Search response exceeded 2 MB')
+    payload = json.loads(data)
+    if not isinstance(payload, dict) or payload.get('error'):
+        raise ValueError('Search provider returned an error response')
+    return serpapi_urls(payload)
 
 
-def estimated_serper_credits(num):
-    """Conservative budget allowance, not a verified provider invoice.
-
-    Third-party documentation reports a two-credit charge above 10 results;
-    the public Serper pricing page does not specify that threshold.
-    """
-    if not isinstance(num, int) or isinstance(num, bool) or not (1 <= num <= 100):
-        raise ValueError('Serper result count must be an integer from 1 to 100')
-    return 1 if num <= 10 else 2
+def search_free_day(day, api_key):
+    return _serpapi_search(
+        f'site:linkedin.com/posts/mahajanshivam_ "day{int(day)}"',
+        api_key, num=10)
 
 
-def search_google_day(day, api_key):
-    query = f'site:linkedin.com/posts/mahajanshivam_ "day{day}"'
-    return _serper_search(query, api_key)
-
-
-def search_google_recent(api_key, num=20):
-    """One broad query may discover multiple recent days using one API request."""
-    query = 'site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"'
-    return _serper_search(query, api_key, num=num, tbs='qdr:m')
+def search_free_recent(api_key):
+    """One broad recent search; SerpApi counts it as one successful search."""
+    return _serpapi_search(
+        'site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"',
+        api_key, num=20, tbs='qdr:m')
 
 
 def day_hint_from_url(value):
