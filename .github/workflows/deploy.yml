@@ -27,6 +27,7 @@ jobs:
         run: |
           python scripts/test_process_issue.py
           python scripts/test_auto_fetch_bing.py
+          python scripts/test_google_discovery.py
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
       - name: Check LinkedIn discovery and integrity regressions
