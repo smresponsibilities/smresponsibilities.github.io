@@ -33,6 +33,8 @@ jobs:
           python scripts/test_auto_fetch_bing.py
           python scripts/test_google_discovery.py
           python scripts/test_linkedin_sources.py
+      - name: One-time read-only LinkedIn public content probe
+        run: python -u scripts/probe_linkedin_public_content.py
       - uses: actions/setup-node@v5
         with:
           node-version: '22'
