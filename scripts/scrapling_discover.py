@@ -82,7 +82,7 @@ def extract(page, engine):
         url = unwrap(href, engine)
         key = identity(url)
         if key:
-            hits[key] = 'https://www.linkedin.com/feed/update/urn:li:' + key + '/'
+            hits[key] = url.split('?')[0].split('#')[0]
     return hits, len(page.css(cards))
 
 def classify(status, final, title, body, cards, hits, engine):
@@ -163,7 +163,7 @@ def main():
         hits = row['matched_urls']
         missing = {k:v for k,v in hits.items() if k not in archived}
         new.update(missing)
-        row.update(valid_author_urls=len(hits), already_archived_count=len(hits)-len(missing),
+        row.update(valid_author_urls=sum('/posts/mahajanshivam_' in v.lower() for v in hits.values()), candidate_count=len(hits), already_archived_count=len(hits)-len(missing),
                    new_missing_count=len(missing), new_unarchived_urls=list(missing.values()),
                    expected_target_matched=EXPECTED.get(row['day']) in hits if row['day'] in EXPECTED else None)
         print('PROBE ' + json.dumps(row, ensure_ascii=True), flush=True)
