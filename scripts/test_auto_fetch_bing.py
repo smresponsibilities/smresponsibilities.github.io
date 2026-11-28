@@ -114,7 +114,7 @@ class BingTest(unittest.TestCase):
 
 
     def test_single_broad_search_can_import_two_distinct_days(self):
-        first = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234-test'
+        first = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1235-test'
         second = URL
         posts = self.run_import(
             {first: '#day1255 of #2002daysofcode', second: '#day1256 of #2002daysofcode'},
