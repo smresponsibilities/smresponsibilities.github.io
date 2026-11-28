@@ -66,11 +66,17 @@ function post(markup, url, day) {
   if (/(?:\.{3}|…)(?:\s*(?:see more|read more|more))?\s*$/i.test(text)) return null;
   if (!new RegExp('(?:^|\\s)#day' + day + '\\b', 'i').test(text) ||
       !/#(?:2002daysofcode|1001daysofcode)\b/i.test(text)) return null;
-  const id = parsed.pathname.match(/-activity-(\d+)/)?.[1];
-  if (!id) return null;
+  const match = parsed.pathname.match(/-(activity|share|ugcPost)-(\d+)-[^/]+\/?$/);
+  if (!match) return null;
+  const [, sourceType, sourceId] = match;
   const title = text.match(/Leetcode:\s*([^\r\n]+)/i)?.[1]?.trim() || 'Day ' + day + ' of 2002 Days of Code';
   const date = new Date(anchorDate + (day - anchorDay) * 86400000).toISOString().slice(0, 10);
-  return { day, date, title, url: parsed.origin + parsed.pathname, activityId: id, text, content: text };
+  return {
+    day, date, title, url: parsed.origin + parsed.pathname,
+    ...(sourceType === 'activity' ? { activityId: sourceId } : {}),
+    sourceUrn: sourceType + ':' + sourceId,
+    contentStatus: 'public_excerpt_unverified', text, content: text
+  };
 }
 
 function sourceIdentity(value) {
@@ -80,8 +86,8 @@ function sourceIdentity(value) {
   if (url.protocol !== 'https:' || !['linkedin.com', 'www.linkedin.com', 'in.linkedin.com'].includes(url.hostname)) return null;
   let pathname;
   try { pathname = decodeURIComponent(url.pathname).replace(/\/$/, ''); } catch { return null; }
-  const post = pathname.match(/^\/posts\/mahajanshivam_[^/]*-activity-(\d+)-[^/]+$/);
-  if (post) return 'activity:' + post[1];
+  const post = pathname.match(/^\/posts\/mahajanshivam_[^/]*-(activity|share|ugcPost)-(\d+)-[^/]+$/);
+  if (post) return post[1] + ':' + post[2];
   const feed = pathname.match(/^\/feed\/update\/urn:li:(activity|share|ugcPost):(\d+)$/);
   return feed ? feed[1] + ':' + feed[2] : null;
 }
