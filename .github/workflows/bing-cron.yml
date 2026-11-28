@@ -34,6 +34,9 @@ jobs:
       - name: Run Bing Fetcher
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GOOGLE_ALERT_RSS_URL: ${{ secrets.GOOGLE_ALERT_RSS_URL }}
+          GOOGLE_DAILY_QUERY_BUDGET: '8'
         run: python scripts/auto_fetch_bing.py
 
       - name: Commit and Push
