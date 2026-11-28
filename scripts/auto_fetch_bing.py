@@ -8,7 +8,7 @@ import subprocess
 from bs4 import BeautifulSoup
 from datetime import date, timedelta, datetime
 from google_discovery import (fetch_alert_feed, google_days_to_check, search_free_day,
-                              search_free_recent, day_hint_from_url)
+                              search_free_recent, day_hint_from_url, canonical_post_url)
 from linkedin_identity import same_source
 from linkedin_content import extract_public_text
 
@@ -73,7 +73,7 @@ def queue_review(day, candidate, reason):
     A daily issue remains open; the importer never writes incomplete excerpts
     into the canonical archive or silently closes a review issue.
     """
-    if not candidate.startswith('https://www.linkedin.com/posts/mahajanshivam_'):
+    if canonical_post_url(candidate) != candidate:
         return False
     try:
         listing = subprocess.run(
@@ -116,7 +116,7 @@ def queue_review(day, candidate, reason):
             )
         print(f'Queued review for Day {day}; not published: {reason}')
         return True
-    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, TypeError, subprocess.SubprocessError) as exc:
         print(f'::warning::Could not queue Day {day} review ({type(exc).__name__})')
         return False
 
