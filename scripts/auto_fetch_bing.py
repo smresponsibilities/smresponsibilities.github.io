@@ -7,6 +7,7 @@ import urllib.request
 import subprocess
 from bs4 import BeautifulSoup
 from datetime import date, timedelta, datetime
+from google_discovery import fetch_alert_feed, google_days_to_check, search_google_day
 
 def fetch_html(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'})
@@ -67,6 +68,23 @@ def main():
     failed_searches = 0
     candidate_links = 0
     rejected_links = 0
+    google_link_count = 0
+    alert_link_count = 0
+
+    # These sources are optional. No API key or feed means the historical Bing
+    # flow behaves as before. No Google HTML scraping or CAPTCHA circumvention.
+    api_key = os.environ.get('SERPER_API_KEY', '').strip()
+    budget = min(16, max(0, int(os.environ.get('GOOGLE_DAILY_QUERY_BUDGET', '8'))))
+    google_days = google_days_to_check(target_days, budget, date.today()) if api_key else set()
+    alert_links = {}
+    alert_url = os.environ.get('GOOGLE_ALERT_RSS_URL', '').strip()
+    if alert_url:
+        try:
+            alert_links = fetch_alert_feed(alert_url)
+            print(f'Google Alerts feed: {sum(len(v) for v in alert_links.values())} candidate post URLs across {len(alert_links)} days')
+        except Exception as e:
+            print(f'::warning::Google Alerts feed unavailable ({type(e).__name__}); continuing with other sources')
+    print(f'Google Search API configured: {bool(api_key)}; maximum queries this run: {len(google_days)}')
     for day in target_days:
         if day in existing_days:
             continue
@@ -80,15 +98,27 @@ def main():
         except Exception as e:
             print(f"Bing search request failed for Day {day}: {e}")
             failed_searches += 1
-            continue
+            html = ''
 
-        links = extract_linkedin_urls(html)
-        candidate_links += len(links)
-        page_title = BeautifulSoup(html, 'html.parser').title
+        bing_links = extract_linkedin_urls(html) if html else []
+        page_title = BeautifulSoup(html, 'html.parser').title if html else None
         title_text = page_title.get_text(' ', strip=True)[:100] if page_title else '(no title)'
-        print(f"Bing Day {day}: {len(links)} LinkedIn candidates; HTML title: {title_text}")
+        print(f"Bing Day {day}: {len(bing_links)} LinkedIn candidates; HTML title: {title_text}")
+
+        feed_links = alert_links.get(day, [])
+        google_links = []
+        if day in google_days:
+            try:
+                google_links = search_google_day(day, api_key)
+                print(f'Google Search Day {day}: {len(google_links)} verified-profile candidate URLs')
+            except Exception as e:
+                print(f'::warning::Google Search Day {day} unavailable ({type(e).__name__}); continuing')
+        alert_link_count += len(feed_links)
+        google_link_count += len(google_links)
+        links = list(dict.fromkeys(feed_links + google_links + bing_links))
+        candidate_links += len(links)
         if not links:
-            print(f"No usable LinkedIn result URLs found for Day {day}.")
+            print(f"No usable LinkedIn result URLs found by any configured source for Day {day}.")
             continue
 
         rejects = {"wrong_profile": 0, "no_description": 0, "wrong_author": 0, "missing_day": 0}
@@ -134,8 +164,8 @@ def main():
             rejected_links += sum(rejects.values())
             print(f"Unverified Day {day}; candidate rejection reasons: {rejects}")
 
-    if target_days and failed_searches == len(target_days):
-        raise RuntimeError('All Bing requests failed; post data unchanged.')
+    if target_days and failed_searches == len(target_days) and added == 0 and not api_key and not alert_url:
+        raise RuntimeError('All Bing requests failed and no Google source is configured; post data unchanged.')
 
     if added > 0:
         posts.sort(key=lambda x: x['day'])
@@ -148,7 +178,7 @@ def main():
             print("::warning::No posts imported. Bing may not have indexed the posts; add a LinkedIn URL or MANUAL: block to the daily issue and close it.")
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
-            summary.write(f'Bing import: {len(target_days)} missing days checked, {added} posts added, {failed_searches} search requests failed, {candidate_links} candidate links, {rejected_links} rejected candidates.\n')
+            summary.write(f'LinkedIn import: {len(target_days)} missing days checked, {added} posts added; Bing request failures {failed_searches}; Google candidates {google_link_count}; Alerts candidates {alert_link_count}; unique candidates {candidate_links}; rejected {rejected_links}.\n')
 
 if __name__ == '__main__':
     main()
