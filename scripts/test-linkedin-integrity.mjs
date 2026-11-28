@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { bingLinks, post, mergePosts } from './discover-linkedin-posts.mjs';
+import { bingLinks, post, mergePosts, sourceIdentity, canonicalSource } from './discover-linkedin-posts.mjs';
 import { linkedInEmbedUrl } from '../src/utils/linkedin.mjs';
 
 const permalink = 'https://www.linkedin.com/posts/mahajanshivam_day1132-2002daysofcode-activity-7473393453848096-O3w8';
@@ -65,4 +65,30 @@ test('source archive retains every historical same-day record', () => {
   assert.equal(records.filter((item) => item.day === 344).length, 2);
   assert.equal(records.filter((item) => item.day === 497).length, 2);
   assert.ok(records.every((item) => Number.isSafeInteger(item.day) && item.day > 0 && typeof item.content === 'string'));
+});
+
+
+test('normalizes post activity permalinks and encoded feed aliases without erasing history', () => {
+  const feed = 'https://www.linkedin.com/feed/update/urn%3Ali%3Aactivity%3A7473393453848096/?trk=profile';
+  const historical = [{ day: 1132, date: '2026-01-01', url: feed, content: 'Full verified historical post' }];
+  const incoming = [{ day: 1132, url: permalink, activityId: '7473393453848096', content: 'Duplicate candidate' }];
+  assert.equal(sourceIdentity(permalink), 'activity:7473393453848096');
+  assert.equal(sourceIdentity(feed), 'activity:7473393453848096');
+  assert.equal(canonicalSource(feed), 'https://www.linkedin.com/feed/update/urn:li:activity:7473393453848096');
+  assert.deepEqual(mergePosts(historical, incoming), historical);
+  assert.equal(sourceIdentity('https://www.linkedin.com/feed/update/urn:li:share:7473393453848096'),
+    'share:7473393453848096');
+});
+
+test('a genuinely different activity on the same day remains a distinct archive record', () => {
+  const other = permalink.replace('7473393453848096', '7473393453848097');
+  const historical = [{ day: 1132, url: permalink, content: 'First activity' }];
+  const merged = mergePosts(historical, [{ day: 1132, url: other, content: 'Second activity' }]);
+  assert.equal(merged.length, 2);
+  assert.deepEqual(merged.map(item => item.content), ['First activity', 'Second activity']);
+});
+
+test('rejects visibly truncated OpenGraph text instead of publishing a partial post', () => {
+  const snippet = '#day1132 of #2002daysofcode\nLeetcode: 223. Rectangle Area...';
+  assert.equal(post('<meta property="og:description" content="' + snippet + '">', permalink, 1132), null);
 });
