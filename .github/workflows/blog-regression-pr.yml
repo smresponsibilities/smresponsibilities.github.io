@@ -31,6 +31,7 @@ jobs:
         run: |
           python scripts/test_process_issue.py
           python scripts/test_auto_fetch_bing.py
+          python scripts/test_google_discovery.py
       - name: Probe live Bing results without importing posts
         run: python -u scripts/probe_linkedin_search.py
       - name: Probe Google index without importing posts
