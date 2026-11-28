@@ -119,5 +119,27 @@ class GoogleDiscoveryTest(unittest.TestCase):
         self.assertEqual(g.day_hint_from_url('https://www.linkedin.com/posts/mahajanshivam_project-launch-activity-12345678-AbCd'), None)
 
 
+    def test_conservative_serper_credit_accounting(self):
+        self.assertEqual(g.estimated_serper_credits(10), 1)
+        self.assertEqual(g.estimated_serper_credits(20), 2)
+        self.assertEqual(g.estimated_serper_credits(100), 2)
+        with self.assertRaises(ValueError):
+            g.estimated_serper_credits(0)
+        with self.assertRaises(ValueError):
+            g.estimated_serper_credits(101)
+        with self.assertRaises(ValueError):
+            g.estimated_serper_credits(True)
+
+    def test_broad_query_can_run_in_ten_result_mode(self):
+        response = MagicMock()
+        response.read.return_value = json.dumps({'organic': [{'link': POST}]}).encode('utf-8')
+        response.__enter__.return_value = response
+        with patch.object(g.urllib.request, 'urlopen', return_value=response) as opened:
+            self.assertEqual(g.search_google_recent('fake-key', num=10), [POST])
+            body = json.loads(opened.call_args.args[0].data)
+            self.assertEqual(body['num'], 10)
+            self.assertEqual(g.estimated_serper_credits(body['num']), 1)
+
+
 if __name__ == '__main__':
     unittest.main()
