@@ -1,44 +1,94 @@
-"""One-time read-only LinkedIn public metadata probe from a CI runner.
+"""Read-only GitHub-runner comparison of original archived LinkedIn text and live JSON-LD.
 
-Never prints post text, credentials or cookies. Does not authenticate, retry
-challenges, solve CAPTCHAs or mutate archive records. Existing public URLs only.
+Uses only known public post URLs, prints bounded per-change diagnostics, and
+does not write source data, follow arbitrary redirects, log credentials, or
+perform any authentication. Remove its invocation from PR CI after inspection.
 """
+import difflib
+import json
 import re
+import unicodedata
+from pathlib import Path
+from urllib.parse import urlsplit
 import requests
 from linkedin_content import extract_public_text
 
+POST1081 = 'https://www.linkedin.com/posts/mahajanshivam_day1081-2002daysofcode-2002daysofcode-activity-7454555093242232832-a9kk'
 CONTROLS = (
-    ('day1081-archived', 1081, 'https://www.linkedin.com/posts/mahajanshivam_day1081-2002daysofcode-2002daysofcode-activity-7454555093242232832-a9kk'),
-    ('day1152-archived-feed', 1152, 'https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7480655586670415873'),
-    ('day1255-archived-short', 1255, 'https://lnkd.in/p/g_Ea8HXS'),
+    ('day1081-archived-feed', 1081, None),
+    ('day1081-archived-post', 1081, POST1081),
+    ('day1152-archived-feed', 1152, None),
+    ('day1255-archived-short', 1255, None),
 )
 
-if __name__ == '__main__':
-    for label, day, url in CONTROLS:
-        try:
-            response = requests.get(
-                url,
-                headers={'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
-                          '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'},
-                timeout=12,
-                allow_redirects=False,
-            )
-            redirected = response.headers.get('Location', '')
-            if redirected:
-                from urllib.parse import urlsplit
-                location = urlsplit(redirected)
-                redirect_display = f'{location.hostname}{location.path}'
-            else:
-                redirect_display = 'none'
-            source, provenance = extract_public_text(response.text) if response.status_code == 200 else (None, 'http_unavailable')
-            actual_days = re.findall(r'(?i)(?:^|\s)#day(\d+)\b', source or '')
-            print(
-                f'{label}: status={response.status_code} final_host={response.url.split("/")[2]} '
-                f'redirect={redirect_display} body_bytes={len(response.content)} '
-                f'public_text_length={len(source or "")} provenance={provenance} '
-                f'day_match={str(day) in actual_days}',
-                flush=True,
-            )
-        except requests.RequestException as error:
-            print(f'{label}: request_error={type(error).__name__}', flush=True)
-    print('Read-only public LinkedIn metadata probe complete.', flush=True)
+HEADERS = {
+    'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 '
+                  '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+}
+
+archive = json.loads(Path('src/data/linkedin-posts.json').read_text(encoding='utf8'))
+by_day = {p['day']: p for p in archive if p['day'] in (1081, 1152, 1255)}
+
+
+def safe_url(url):
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    return (parsed.scheme == 'https'
+            and parsed.hostname in {'www.linkedin.com', 'linkedin.com', 'in.linkedin.com', 'lnkd.in'}
+            and parsed.port in (None, 443)
+            and not parsed.username and not parsed.password)
+
+
+def fetch_two_hops(start):
+    if not safe_url(start):
+        return None, 'invalid_url'
+    url = start
+    for hop in range(3):
+        response = requests.get(url, headers=HEADERS, timeout=12, allow_redirects=False)
+        if response.status_code in (301, 302, 303, 307, 308):
+            from urllib.parse import urljoin
+            target = urljoin(url, response.headers.get('Location', ''))
+            if not safe_url(target):
+                return None, f'unsafe_redirect_{hop}'
+            print(f'  redirect_hop{hop}: {urlsplit(target).hostname} {urlsplit(target).path[:140]}', flush=True)
+            url = target
+            continue
+        return response, f'http_{response.status_code}'
+    return None, 'too_many_redirects'
+
+
+def normalized(value):
+    return re.sub(r'\s+', ' ', unicodedata.normalize('NFKC', value or '')).strip()
+
+
+def diff_text(original, live):
+    print(f'  compare: archived={len(original)} live={len(live)} normalized_archived={len(normalized(original))} normalized_live={len(normalized(live))}', flush=True)
+    for title, a, b in [('raw', original, live), ('whitespace-normalized', normalized(original), normalized(live))]:
+        matcher = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
+        edits = [(kind, a1, a2, b1, b2) for kind, a1, a2, b1, b2 in matcher.get_opcodes() if kind != 'equal']
+        print(f'  {title}: exact={a == b} similarity={matcher.ratio():.4f} changes={len(edits)}', flush=True)
+        for kind, a1, a2, b1, b2 in edits[:8]:
+            orig = repr(a[a1:a2][:90])
+            new = repr(b[b1:b2][:90])
+            print(f'    {kind} archive[{a1}:{a2}]={orig} -> live[{b1}:{b2}]={new}', flush=True)
+
+
+for label, day, permalink in CONTROLS:
+    original = by_day[day]['content']
+    url = permalink or by_day[day]['url']
+    try:
+        response, status = fetch_two_hops(url)
+        if response is None:
+            print(f'{label}: {status} source not available', flush=True)
+            continue
+        text, source = extract_public_text(response.text) if response.status_code == 200 else (None, 'http_unavailable')
+        matched = bool(re.search(rf'(?i)(?:^|\s)#day{day}\b', text or ''))
+        print(f'{label}: {status} host={urlsplit(response.url).hostname} source={source} length={len(text or "")} day_match={matched}', flush=True)
+        if text:
+            diff_text(original, text)
+    except requests.RequestException as exc:
+        print(f'{label}: request_error={type(exc).__name__}', flush=True)
+
+print('Public LinkedIn comparison finished without modifying the archive.', flush=True)
