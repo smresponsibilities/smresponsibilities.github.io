@@ -7,7 +7,8 @@ import urllib.request
 import subprocess
 from bs4 import BeautifulSoup
 from datetime import date, timedelta, datetime
-from google_discovery import fetch_alert_feed, google_days_to_check, search_google_day
+from google_discovery import (fetch_alert_feed, google_days_to_check, search_google_day,
+                              search_google_recent, day_hint_from_url)
 from linkedin_identity import same_source
 from linkedin_content import extract_public_text
 
@@ -88,7 +89,19 @@ def main():
     # flow behaves as before. No Google HTML scraping or CAPTCHA circumvention.
     api_key = os.environ.get('SERPER_API_KEY', '').strip()
     budget = min(16, max(0, int(os.environ.get('GOOGLE_DAILY_QUERY_BUDGET', '8'))))
-    google_days = google_days_to_check(target_days, budget, date.today()) if api_key else set()
+    broad_days = {}
+    broad_queries = 1 if api_key and budget > 0 else 0
+    google_days = google_days_to_check(target_days, budget - broad_queries, date.today()) if api_key else set()
+    if broad_queries:
+        try:
+            broad_urls = search_google_recent(api_key)
+            for candidate in broad_urls:
+                hinted_day = day_hint_from_url(candidate)
+                if hinted_day in target_days:
+                    broad_days.setdefault(hinted_day, []).append(candidate)
+            print(f'Google broad recent search: {len(broad_urls)} author-specific candidates; {sum(map(len, broad_days.values()))} matched eligible missing-day slugs')
+        except Exception as e:
+            print(f'::warning::Google broad recent search unavailable ({type(e).__name__}); continuing')
     bing_budget = min(20, max(0, int(os.environ.get('BING_DAILY_QUERY_BUDGET', '12'))))
     bing_days = google_days_to_check(target_days, bing_budget, date.today())
     alert_links = {}
@@ -99,7 +112,7 @@ def main():
             print(f'Google Alerts feed: {sum(len(v) for v in alert_links.values())} candidate post URLs across {len(alert_links)} days')
         except Exception as e:
             print(f'::warning::Google Alerts feed unavailable ({type(e).__name__}); continuing with other sources')
-    print(f'Google Search API configured: {bool(api_key)}; maximum queries this run: {len(google_days)}')
+    print(f'Google Search API configured: {bool(api_key)}; maximum queries this run: {len(google_days) + broad_queries} (broad {broad_queries}, targeted {len(google_days)})')
     print(f'Bing searches this run: {len(bing_days)} of {len(target_days)} missing days')
     for day in target_days:
         if day in existing_days:
@@ -123,10 +136,11 @@ def main():
         print(f"Bing Day {day}: {len(bing_links)} LinkedIn candidates; HTML title: {title_text}")
 
         feed_links = alert_links.get(day, [])
-        google_links = []
+        google_links = list(broad_days.get(day, []))
         if day in google_days:
             try:
-                google_links = search_google_day(day, api_key)
+                targeted_links = search_google_day(day, api_key)
+                google_links = list(dict.fromkeys(google_links + targeted_links))
                 print(f'Google Search Day {day}: {len(google_links)} verified-profile candidate URLs')
             except Exception as e:
                 print(f'::warning::Google Search Day {day} unavailable ({type(e).__name__}); continuing')
