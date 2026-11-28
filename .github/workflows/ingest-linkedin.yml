@@ -1,0 +1,64 @@
+name: Ingest verified LinkedIn URLs
+on:
+  workflow_dispatch:
+    inputs:
+      post_url:
+        description: Single post URL
+        type: string
+      post_urls:
+        description: Batch of post URLs
+        type: string
+  pull_request:
+    paths:
+      - 'scripts/ingest_linkedin.py'
+      - 'scripts/linkedin_content.py'
+      - 'scripts/test_direct_ingestion.py'
+      - '.github/workflows/ingest-linkedin.yml'
+permissions:
+  contents: read
+concurrency:
+  group: posts-json
+  queue: max
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/test_direct_ingestion.py
+  ingest:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: test
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - run: python scripts/ingest_linkedin.py
+        env:
+          POST_URL: ${{ inputs.post_url }}
+          POST_URLS: ${{ inputs.post_urls }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: node scripts/test-linkedin-integrity.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add src/data/linkedin-posts.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'data: ingest verified LinkedIn posts'
+          git push
+          gh workflow run deploy.yml --ref main
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
