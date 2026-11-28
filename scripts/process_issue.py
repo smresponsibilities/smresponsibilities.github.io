@@ -66,8 +66,10 @@ if not content and url:
         if '/authwall' in str(r.url):
             say('LinkedIn redirected to a login page. Add a MANUAL: block instead.', True)
         content, source = extract_public_text(r.text)
-        if not content:
-            say(f'LinkedIn public description unavailable ({source}); add complete text in MANUAL: instead.', True)
+        if not content or source != 'json_ld_articleBody':
+            say(f'LinkedIn returned only an unverified public preview ({source}); add the complete text in MANUAL: instead.', True)
+        if not re.search(rf'(?i)(?:^|\s)#day{day}\b', content):
+            say(f'LinkedIn body does not contain exact #day{day}; verify the URL or add a MANUAL: block.', True)
     except Exception as e:
         say(f'Fetch failed: {e}', True)
     if not content and not easter_egg:
@@ -120,7 +122,7 @@ if keep_existing_text:
     rec['date'] = rec.get('date') or d
 else:
     rec.update({'date': rec.get('date') or d, 'content': content})
-    rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_excerpt_unverified'
+    rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_json_ld'
 if url and not rec.get('url'):
     rec['url'] = url
 # Preserve an existing source permalink when the supplied URL is merely
