@@ -6,7 +6,7 @@ import urllib.parse
 import urllib.request
 import subprocess
 from bs4 import BeautifulSoup
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 from google_discovery import (fetch_alert_feed, google_days_to_check, search_free_day,
                               search_free_recent, day_hint_from_url, canonical_post_url)
 from linkedin_identity import same_source
@@ -63,7 +63,7 @@ def fetch_post_content(url):
             print(f'LinkedIn public content requires manual review ({source}): {url}')
             return None
         print(f'LinkedIn structured source: {source}, {len(text)} characters')
-        return text
+        return record
     except Exception as e:
         print(f'Failed to fetch LinkedIn source from {url}: {type(e).__name__}: {e}')
     return None
@@ -161,7 +161,7 @@ def main():
                     # public metadata once, and use the actual content as authority.
                     content = fetch_post_content(candidate)
                     if content:
-                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', content)}
+                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', content['content'])}
                         if len(matched_days) == 1:
                             hinted_day = matched_days.pop()
                             broad_content_cache[candidate] = content
@@ -230,7 +230,8 @@ def main():
             if any(same_source(post_url, old.get('url')) for old in posts):
                 rejects["duplicate_source"] += 1
                 continue
-            content = broad_content_cache.get(post_url) or fetch_post_content(post_url)
+            record = broad_content_cache.get(post_url) or fetch_post_content(post_url)
+            content = record['content'] if record else None
             if not content:
                 rejects["no_description"] += 1
                 queue_review(day, post_url, 'no_verified_jsonld')
@@ -244,10 +245,11 @@ def main():
                 rejects["missing_day"] += 1
                 continue
 
-            post_date = (anchor_date + timedelta(days=day - anchor_day)).isoformat()
+            post_date = datetime.fromisoformat(record['publishedAt'].replace('Z', '+00:00')).astimezone(timezone.utc).date().isoformat()
             new_post = {
                 "day": day,
                 "date": post_date,
+                "publishedAt": record["publishedAt"],
                 "content": content,
                 "contentStatus": "public_json_ld",
                 "discoverySource": "google_alerts" if post_url in feed_links else ("serpapi" if post_url in google_links else "bing"),
