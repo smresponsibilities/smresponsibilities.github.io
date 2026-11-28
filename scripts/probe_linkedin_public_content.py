@@ -68,7 +68,7 @@ def diff_text(original, live):
     # The historical LinkedIn CSV was imported with literal quotation
     # marks around line breaks; check that removing only those markers
     # restores the full visible post, not merely a high similarity score.
-    csv_cleaned = original.replace('" "" "', '\\n\\n').replace('" "', '\\n').strip(' "')
+    csv_cleaned = original.replace('" "" "', '\n\n').replace('" "', '\n').strip(' "')
     print(f'  csv-cleaned: exact={csv_cleaned == live} normalized_exact={normalized(csv_cleaned) == normalized(live)} cleaned_len={len(csv_cleaned)}', flush=True)
     for title, a, b in [('raw', original, live), ('whitespace-normalized', normalized(original), normalized(live))]:
         matcher = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
