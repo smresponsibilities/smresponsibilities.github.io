@@ -8,7 +8,8 @@ import subprocess
 from bs4 import BeautifulSoup
 from datetime import date, timedelta, datetime
 from google_discovery import (fetch_alert_feed, google_days_to_check, search_google_day,
-                              search_google_recent, day_hint_from_url)
+                              search_google_recent, day_hint_from_url,
+                              estimated_serper_credits)
 from linkedin_identity import same_source
 from linkedin_content import extract_public_text
 
@@ -90,16 +91,29 @@ def main():
     api_key = os.environ.get('SERPER_API_KEY', '').strip()
     budget = min(16, max(0, int(os.environ.get('GOOGLE_DAILY_QUERY_BUDGET', '8'))))
     broad_days = {}
-    broad_queries = 1 if api_key and budget > 0 else 0
-    google_days = google_days_to_check(target_days, budget - broad_queries, date.today()) if api_key else set()
-    if broad_queries:
+    broad_content_cache = {}
+    broad_result_limit = 10 if len(target_days) <= 7 else 20
+    broad_credits = estimated_serper_credits(broad_result_limit) if api_key and budget >= estimated_serper_credits(broad_result_limit) else 0
+    google_days = google_days_to_check(target_days, budget - broad_credits, date.today()) if api_key else set()
+    if broad_credits:
         try:
-            broad_urls = search_google_recent(api_key)
+            broad_urls = search_google_recent(api_key, num=broad_result_limit)
+            unresolved = 0
             for candidate in broad_urls:
                 hinted_day = day_hint_from_url(candidate)
+                if hinted_day is None:
+                    # Some real post slugs omit #dayN. Fetch the verified author's
+                    # public metadata once, and use the actual content as authority.
+                    content = fetch_post_content(candidate)
+                    if content:
+                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\\s)#day(\\d{1,4})\\b', content)}
+                        if len(matched_days) == 1:
+                            hinted_day = matched_days.pop()
+                            broad_content_cache[candidate] = content
+                    unresolved += 1
                 if hinted_day in target_days:
                     broad_days.setdefault(hinted_day, []).append(candidate)
-            print(f'Google broad recent search: {len(broad_urls)} author-specific candidates; {sum(map(len, broad_days.values()))} matched eligible missing-day slugs')
+            print(f'Google broad recent search: {len(broad_urls)} author-specific candidates; {sum(map(len, broad_days.values()))} eligible missing-day candidates; {unresolved} missing slug hints checked via public content')
         except Exception as e:
             print(f'::warning::Google broad recent search unavailable ({type(e).__name__}); continuing')
     bing_budget = min(20, max(0, int(os.environ.get('BING_DAILY_QUERY_BUDGET', '12'))))
@@ -112,7 +126,7 @@ def main():
             print(f'Google Alerts feed: {sum(len(v) for v in alert_links.values())} candidate post URLs across {len(alert_links)} days')
         except Exception as e:
             print(f'::warning::Google Alerts feed unavailable ({type(e).__name__}); continuing with other sources')
-    print(f'Google Search API configured: {bool(api_key)}; maximum queries this run: {len(google_days) + broad_queries} (broad {broad_queries}, targeted {len(google_days)})')
+    print(f'Google Search API configured: {bool(api_key)}; planned maximum estimated credits {len(google_days) + broad_credits} (broad {broad_credits}, targeted {len(google_days)}); max result count {broad_result_limit}')
     print(f'Bing searches this run: {len(bing_days)} of {len(target_days)} missing days')
     for day in target_days:
         if day in existing_days:
@@ -161,7 +175,7 @@ def main():
             if any(same_source(post_url, old.get('url')) for old in posts):
                 rejects["duplicate_source"] += 1
                 continue
-            content = fetch_post_content(post_url)
+            content = broad_content_cache.get(post_url) or fetch_post_content(post_url)
             if not content:
                 rejects["no_description"] += 1
                 continue
