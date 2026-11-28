@@ -106,7 +106,7 @@ def main():
                     # public metadata once, and use the actual content as authority.
                     content = fetch_post_content(candidate)
                     if content:
-                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\\s)#day(\\d{1,4})\\b', content)}
+                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', content)}
                         if len(matched_days) == 1:
                             hinted_day = matched_days.pop()
                             broad_content_cache[candidate] = content
