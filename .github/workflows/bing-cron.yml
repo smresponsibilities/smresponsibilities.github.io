@@ -37,6 +37,7 @@ jobs:
           SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
           GOOGLE_ALERT_RSS_URL: ${{ secrets.GOOGLE_ALERT_RSS_URL }}
           FREE_SEARCH_DAILY_LIMIT: '3'
+          BING_DAILY_QUERY_BUDGET: '0'
         run: python scripts/auto_fetch_bing.py
 
       - name: Commit and Push
@@ -47,7 +48,7 @@ jobs:
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git add src/data/linkedin-posts.json
           git diff --cached --quiet && exit 0
-          git commit -m "data: auto-fetch new post via Bing cron"
+          git commit -m "data: auto-fetch new post via opt-in sources"
           git pull --rebase origin main
           git push
           gh workflow run deploy.yml --ref main
