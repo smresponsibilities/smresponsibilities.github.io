@@ -34,7 +34,7 @@ class BingTest(unittest.TestCase):
                 missing_days = set(missing) if isinstance(missing, (list, tuple, set)) else {missing}
                 path.write_text(json.dumps([{'day': day, 'content': 'historical'} for day in range(1196, 1257) if day not in missing_days]))
                 env = {
-                    'SERPER_API_KEY': 'mock-key' if google_links is not None or broad_links is not None else '',
+                    'SERPAPI_API_KEY': 'mock-key' if google_links is not None or broad_links is not None else '',
                     'GOOGLE_ALERT_RSS_URL': 'https://www.google.com/alerts/feeds/mock' if alert_links is not None else ''
                 }
                 with (patch.dict(os.environ, env),
@@ -45,8 +45,8 @@ class BingTest(unittest.TestCase):
                       patch.object(bing, 'fetch_post_content',
                                    side_effect=(lambda url: content.get(url)) if isinstance(content, dict) else None,
                                    return_value=None if isinstance(content, dict) else content),
-                      patch.object(bing, 'search_google_day', return_value=google_links or []),
-                      patch.object(bing, 'search_google_recent', return_value=broad_links or [], side_effect=broad_error),
+                      patch.object(bing, 'search_free_day', return_value=google_links or []),
+                      patch.object(bing, 'search_free_recent', return_value=broad_links or [], side_effect=broad_error),
                       patch.object(bing, 'fetch_alert_feed', return_value={d: alert_links or [] for d in missing_days}),
                       patch.object(bing.subprocess, 'run'),
                       contextlib.redirect_stdout(io.StringIO())):
@@ -103,7 +103,7 @@ class BingTest(unittest.TestCase):
             bing_html='<html>No result</html>',
             broad_links=[URL])
         self.assertEqual(len([post for post in posts if post['day'] == 1256]), 1)
-        self.assertEqual(posts[-1]['discoverySource'], 'serper')
+        self.assertEqual(posts[-1]['discoverySource'], 'serpapi')
 
     def test_broad_candidate_must_match_day_in_full_post_content(self):
         posts = self.run_import(
@@ -123,7 +123,7 @@ class BingTest(unittest.TestCase):
             broad_links=[second, first],
             rerun=True)
         self.assertEqual([p['day'] for p in posts if p['day'] in (1255, 1256)], [1255, 1256])
-        self.assertEqual([p['discoverySource'] for p in posts if p['day'] in (1255, 1256)], ['serper', 'serper'])
+        self.assertEqual([p['discoverySource'] for p in posts if p['day'] in (1255, 1256)], ['serpapi', 'serpapi'])
 
     def test_same_linkedin_activity_id_is_not_added_as_two_days(self):
         original = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234-First'
@@ -153,7 +153,7 @@ class BingTest(unittest.TestCase):
         added = [p for p in posts if p.get('day') == 1256]
         self.assertEqual(len(added), 1)
         self.assertEqual(added[0]['url'], no_day_slug)
-        self.assertEqual(added[0]['discoverySource'], 'serper')
+        self.assertEqual(added[0]['discoverySource'], 'serpapi')
 
     def test_broad_unhinted_candidate_rejected_if_body_has_multiple_day_tags(self):
         no_day_slug = 'https://www.linkedin.com/posts/mahajanshivam_coding-streak-activity-4321-AbCd'
