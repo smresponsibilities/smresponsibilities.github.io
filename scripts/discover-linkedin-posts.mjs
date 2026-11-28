@@ -61,6 +61,9 @@ function post(markup, url, day) {
   const description = tag?.match(/\bcontent\s*=\s*(["'])([\s\S]*?)\1/i)?.[2];
   if (!description) return null;
   const text = decode(description).trim();
+  // OpenGraph may be a preview ending with an ellipsis, not full post text.
+  // Do not silently archive that preview as an authoritative LinkedIn post.
+  if (/(?:\.{3}|…)(?:\s*(?:see more|read more|more))?\s*$/i.test(text)) return null;
   if (!new RegExp('(?:^|\\s)#day' + day + '\\b', 'i').test(text) ||
       !/#(?:2002daysofcode|1001daysofcode)\b/i.test(text)) return null;
   const id = parsed.pathname.match(/-activity-(\d+)/)?.[1];
@@ -70,17 +73,44 @@ function post(markup, url, day) {
   return { day, date, title, url: parsed.origin + parsed.pathname, activityId: id, text, content: text };
 }
 
+function sourceIdentity(value) {
+  if (!value) return null;
+  let url;
+  try { url = new URL(value); } catch { return null; }
+  if (url.protocol !== 'https:' || !['linkedin.com', 'www.linkedin.com', 'in.linkedin.com'].includes(url.hostname)) return null;
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname).replace(/\/$/, ''); } catch { return null; }
+  const post = pathname.match(/^\/posts\/mahajanshivam_[^/]*-activity-(\d+)-[^/]+$/);
+  if (post) return 'activity:' + post[1];
+  const feed = pathname.match(/^\/feed\/update\/urn:li:(activity|share|ugcPost):(\d+)$/);
+  return feed ? feed[1] + ':' + feed[2] : null;
+}
+function canonicalSource(value) {
+  if (!value) return null;
+  let url;
+  try { url = new URL(value); } catch { return null; }
+  if (url.protocol !== 'https:') return null;
+  if (!['linkedin.com', 'www.linkedin.com', 'in.linkedin.com', 'lnkd.in'].includes(url.hostname)) return null;
+  let pathname;
+  try { pathname = decodeURIComponent(url.pathname).replace(/\/$/, ''); } catch { return null; }
+  return url.hostname === 'lnkd.in' ? 'https://lnkd.in' + pathname : 'https://www.linkedin.com' + pathname;
+}
 function mergePosts(existing, incoming) {
-  // Day numbers are not identities: the archive contains distinct posts for
-  // the same day. Preserve every original object and its relative ordering.
+  // Existing records are append-only. Normalize aliases before deciding
+  // whether a new canonical /posts/ URL represents an existing /feed/update/.
   const merged = [...existing];
-  const ids = new Set(existing.map((item) => item.activityId).filter(Boolean));
-  const urls = new Set(existing.map((item) => item.url).filter(Boolean));
+  const ids = new Set(existing.flatMap(item => [
+    sourceIdentity(item.url),
+    item.activityId ? 'activity:' + item.activityId : null
+  ].filter(Boolean)));
+  const urls = new Set(existing.map(item => canonicalSource(item.url)).filter(Boolean));
   for (const item of incoming) {
-    if ((item.activityId && ids.has(item.activityId)) || (item.url && urls.has(item.url))) continue;
+    const id = sourceIdentity(item.url) ?? (item.activityId ? 'activity:' + item.activityId : null);
+    const url = canonicalSource(item.url);
+    if ((id && ids.has(id)) || (url && urls.has(url))) continue;
     merged.push(item);
-    if (item.activityId) ids.add(item.activityId);
-    if (item.url) urls.add(item.url);
+    if (id) ids.add(id);
+    if (url) urls.add(url);
   }
   return merged.sort((a, b) => a.day - b.day);
 }
@@ -89,8 +119,11 @@ async function main() {
   const existing = JSON.parse(await readFile(output, 'utf8').catch((e) => e.code === 'ENOENT' ? '[]' : Promise.reject(e)));
   if (!Array.isArray(existing)) throw new Error('Existing post data must be an array');
   const knownDays = new Set(existing.map((item) => item.day));
-  const knownActivityIds = new Set(existing.map((item) => item.activityId).filter(Boolean));
-  const knownUrls = new Set(existing.map((item) => item.url).filter(Boolean));
+  const knownActivityIds = new Set(existing.flatMap(item => [
+    sourceIdentity(item.url),
+    item.activityId ? 'activity:' + item.activityId : null
+  ].filter(Boolean)));
+  const knownUrls = new Set(existing.map(item => canonicalSource(item.url)).filter(Boolean));
   const discovered = [];
   let added = 0;
   let noResult = 0;
@@ -104,11 +137,14 @@ async function main() {
       for (const url of candidates) {
         try {
           const found = post(await html(url), url, day);
-          if (found && !knownActivityIds.has(found.activityId) && !knownUrls.has(found.url)) {
+          const identity = found ? sourceIdentity(found.url) : null;
+          const source = found ? canonicalSource(found.url) : null;
+          if (found && !(identity && knownActivityIds.has(identity)) &&
+              !(source && knownUrls.has(source))) {
             discovered.push(found);
             knownDays.add(day);
-            knownActivityIds.add(found.activityId);
-            knownUrls.add(found.url);
+            if (identity) knownActivityIds.add(identity);
+            if (source) knownUrls.add(source);
             added++;
             foundDay = true;
             console.log(`FOUND day ${day}: ${url}`);
@@ -140,4 +176,4 @@ async function main() {
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
 
-export { bingLinks, post, mergePosts };
+export { bingLinks, post, mergePosts, sourceIdentity, canonicalSource };
