@@ -88,6 +88,16 @@ test('a genuinely different activity on the same day remains a distinct archive 
   assert.deepEqual(merged.map(item => item.content), ['First activity', 'Second activity']);
 });
 
+test('accepts genuine LinkedIn share-post slugs without inventing an activity ID', () => {
+  const share = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-share-7517608788263124993-ODwJ';
+  const markup = '<meta property="og:description" content="#day1255 of #2002daysofcode Leetcode: 3900. Example">';
+  const parsed = post(markup, share, 1255);
+  assert.equal(parsed?.sourceUrn, 'share:7517608788263124993');
+  assert.equal(parsed?.activityId, undefined);
+  assert.equal(parsed?.contentStatus, 'public_excerpt_unverified');
+  assert.equal(sourceIdentity(share), 'share:7517608788263124993');
+});
+
 test('rejects visibly truncated OpenGraph text instead of publishing a partial post', () => {
   const snippet = '#day1132 of #2002daysofcode\nLeetcode: 223. Rectangle Area...';
   assert.equal(post('<meta property="og:description" content="' + snippet + '">', permalink, 1132), null);
