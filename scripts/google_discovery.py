@@ -43,7 +43,7 @@ def canonical_post_url(value):
     if parsed.hostname not in {'linkedin.com', 'www.linkedin.com', 'in.linkedin.com'}:
         return None
     path = parsed.path
-    if not re.fullmatch(r'/posts/mahajanshivam_[^/\s]*-activity-\d+-[^/\s]+/?', path):
+    if not re.fullmatch(r'/posts/mahajanshivam_[^/\s]*-(?:activity|share|ugcPost)-\d+-[^/\s]+/?', path):
         return None
     return 'https://www.linkedin.com' + path.rstrip('/')
 
