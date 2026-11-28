@@ -1,0 +1,27 @@
+name: Scrapling read-only discovery probe
+on:
+  pull_request:
+    paths:
+      - 'scripts/scrapling_discover.py'
+      - 'scripts/test_scrapling_discover.py'
+      - '.github/workflows/scrapling-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    container: ghcr.io/d4vinci/scrapling:0.5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify package and unit tests
+        run: |
+          python -c "from importlib.metadata import version; v=version('scrapling'); print(v); assert v == '0.5' or v.startswith('0.5.')"
+          python scripts/test_scrapling_discover.py
+      - name: Read-only search
+        run: python -u scripts/scrapling_discover.py --days 1081,1255,1291,1293
+      - name: Assert no tracked writes
+        if: always()
+        run: git diff --exit-code
