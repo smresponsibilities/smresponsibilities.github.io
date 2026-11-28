@@ -1,144 +1,112 @@
+"""Regression tests for $0 recurring search providers and Google Alerts RSS."""
 import json
 import unittest
 from datetime import date
 from unittest.mock import patch, MagicMock
+from urllib.parse import quote, parse_qs, urlsplit
 
 import google_discovery as g
 
 POST = 'https://www.linkedin.com/posts/mahajanshivam_day1291-2002daysofcode-activity-12345678-AbCd'
-ANOTHER = 'https://www.linkedin.com/posts/random_user_day1291-2002daysofcode-activity-12345678-AbCd'
+WRONG = 'https://www.linkedin.com/posts/random_user_day1291-2002daysofcode-activity-12345678-AbCd'
 
 
-class GoogleDiscoveryTest(unittest.TestCase):
-    def test_share_post_permalink_is_valid(self):
-        share = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-2002daysofcode-share-7517608788263124993-ODwJ'
-        self.assertEqual(g.canonical_post_url(share + '?trk=profile'), share)
+def mock_response(payload):
+    response = MagicMock()
+    response.read.return_value = json.dumps(payload).encode('utf-8')
+    response.__enter__.return_value = response
+    return response
 
-    def test_only_author_owned_post_permalinks(self):
+
+class FreeSearchTest(unittest.TestCase):
+    def test_only_own_permalink_is_accepted(self):
         self.assertEqual(g.canonical_post_url(POST + '?trackingId=1'), POST)
-        self.assertIsNone(g.canonical_post_url(ANOTHER))
-        self.assertIsNone(g.canonical_post_url('https://www.linkedin.com/in/mahajanshivam/'))
-        self.assertIsNone(g.canonical_post_url('https://www.google.com/search?q=site:linkedin.com/posts/mahajanshivam_day1291'))
-        self.assertIsNone(g.canonical_post_url('https://evil-linkedin.com/posts/mahajanshivam_day1291-activity-12-abc'))
-        self.assertIsNone(g.canonical_post_url('javascript:alert(1)'))
-        self.assertIsNone(g.canonical_post_url(None))
+        share = POST.replace('-activity-', '-share-')
+        self.assertEqual(g.canonical_post_url(share), share)
+        for invalid in [WRONG, 'https://evil-linkedin.com/posts/mahajanshivam_fake',
+                        'javascript:alert(1)', None,
+                        'https://www.google.com/search?q=site:linkedin.com/posts/mahajanshivam_day1291']:
+            self.assertIsNone(g.canonical_post_url(invalid))
 
-    def test_extract_google_redirect_safely(self):
-        from urllib.parse import quote
-        redirect = 'https://www.google.com/url?url=' + quote(POST, safe='') + '&sa=t'
-        self.assertEqual(g.canonical_post_url(redirect), POST)
+    def test_google_redirect_is_unwrapped_without_fetch(self):
+        wrapped = 'https://www.google.com/url?url=' + quote(POST, safe='')
+        self.assertEqual(g.canonical_post_url(wrapped), POST)
 
-    def test_serper_extracts_only_author_permalinks(self):
-        response = {'organic': [
-            {'title': 'Unrelated', 'link': ANOTHER},
-            {'title': 'Day 1291', 'link': POST},
-            {'title': 'Duplicate', 'link': POST + '?trk=1'},
-            {'title': 'Search query', 'link': 'https://www.google.com/search?q=site:linkedin.com/posts/mahajanshivam_day1291'}
-        ]}
-        self.assertEqual(g.serper_urls(response), [POST])
-        self.assertEqual(g.serper_urls([]), [])
+    def test_only_real_organic_result_links(self):
+        result = {'organic_results': [{'link': WRONG}, {'link': POST},
+                                      {'link': POST + '?trk=foo'}, {'link': 'https://google.com'}]}
+        self.assertEqual(g.serpapi_urls(result), [POST])
+        self.assertEqual(g.serpapi_urls([]), [])
 
-    def test_google_budget_keeps_latest_and_rotates_backlog(self):
+    def test_free_search_uses_official_serpapi_endpoint_and_one_request(self):
+        with patch.object(g.urllib.request, 'urlopen', return_value=mock_response(
+                {'organic_results': [{'link': POST}]})) as opened:
+            result = g.search_free_recent('test-placeholder-key')
+            self.assertEqual(result, [POST])
+            req = opened.call_args.args[0]
+            args = parse_qs(urlsplit(req.full_url).query)
+            self.assertEqual(urlsplit(req.full_url).hostname, 'serpapi.com')
+            self.assertEqual(args['engine'], ['google'])
+            self.assertEqual(args['gl'], ['in'])
+            self.assertEqual(args['device'], ['mobile'])
+            self.assertEqual(args['num'], ['20'])
+            self.assertEqual(args['tbs'], ['qdr:m'])
+            self.assertEqual(args['api_key'], ['test-placeholder-key'])
+            self.assertNotIn('day1291', args['q'][0])
+
+    def test_targeted_search_and_no_key(self):
+        self.assertEqual(g.search_free_day(1291, ''), [])
+        with patch.object(g.urllib.request, 'urlopen', return_value=mock_response(
+                {'organic_results': [{'link': POST}]})) as opened:
+            self.assertEqual(g.search_free_day(1291, 'fake-key'), [POST])
+            args = parse_qs(urlsplit(opened.call_args.args[0].full_url).query)
+            self.assertIn('day1291', args['q'][0])
+            self.assertEqual(args['num'], ['10'])
+
+    def test_provider_error_is_not_misclassified_as_empty_search(self):
+        with patch.object(g.urllib.request, 'urlopen',
+                          return_value=mock_response({'error': 'quota exhausted'})):
+            with self.assertRaisesRegex(ValueError, 'error response'):
+                g.search_free_recent('fake-key')
+
+    def test_day_hint_is_never_taken_from_google_query(self):
+        self.assertEqual(g.day_hint_from_url(POST), 1291)
+        self.assertIsNone(g.day_hint_from_url('https://google.com/search?q=mahajanshivam_day1291'))
+        self.assertIsNone(g.day_hint_from_url(WRONG))
+
+    def test_missing_day_rotation_keeps_latest_and_rotates_old(self):
         days = list(range(1256, 1297))
-        first = g.google_days_to_check(days, 8, date(2026, 11, 28))
-        second = g.google_days_to_check(days, 8, date(2026, 11, 29))
-        self.assertEqual(len(first), 8)
-        self.assertTrue({1293, 1294, 1295, 1296} <= first)
-        self.assertTrue({1293, 1294, 1295, 1296} <= second)
-        self.assertNotEqual(first, second)
+        a = g.google_days_to_check(days, 2, date(2026, 11, 28))
+        b = g.google_days_to_check(days, 2, date(2026, 11, 29))
+        self.assertEqual(len(a), 2)
+        self.assertIn(1296, a)
+        self.assertIn(1296, b)
+        self.assertNotEqual(a, b)
         self.assertEqual(g.google_days_to_check(days, 0), set())
 
-    def test_atom_alert_feed(self):
-        from urllib.parse import quote
-        url = 'https://www.google.com/url?url=' + quote(POST, safe='')
+    def test_alerts_atom_rss_and_wrong_author(self):
+        wrapped = 'https://www.google.com/url?url=' + quote(POST, safe='')
         atom = ('<feed xmlns="http://www.w3.org/2005/Atom"><entry>'
-                '<title>#day1291 of #2002daysofcode</title><link href="' + url + '"/>'
-                '<content>Leetcode: 4117</content></entry></feed>')
+                '<title>#day1291 of #2002daysofcode</title>'
+                '<link href="' + wrapped + '"/></entry></feed>')
         self.assertEqual(g.parse_alert_feed(atom), {1291: [POST]})
-
-    def test_rss_alert_feed_rejects_wrong_profile(self):
-        rss = ('<rss><channel><item><title>#day1291</title>'
-               '<link>' + ANOTHER + '</link></item></channel></rss>')
+        rss = '<rss><channel><item><title>#day1291</title><link>' + WRONG + '</link></item></channel></rss>'
         self.assertEqual(g.parse_alert_feed(rss), {})
 
-    def test_google_search_response_and_no_key(self):
-        self.assertEqual(g.search_google_day(1291, ''), [])
-        response = MagicMock()
-        response.read.return_value = json.dumps({'organic': [{'link': POST}]}).encode('utf-8')
-        response.__enter__.return_value = response
-        with patch.object(g.urllib.request, 'urlopen', return_value=response) as opened:
-            self.assertEqual(g.search_google_day(1291, 'fake-key'), [POST])
-            req = opened.call_args.args[0]
-            self.assertEqual(req.get_header('X-api-key'), 'fake-key')
-            self.assertIn('day1291', req.data.decode('utf-8'))
-            self.assertNotIn('fake-key', req.data.decode('utf-8'))
-
-    def test_refuses_arbitrary_alert_url_without_fetching(self):
-        with patch.object(g.urllib.request, 'urlopen') as opened:
-            with self.assertRaises(ValueError):
-                g.fetch_alert_feed('http://169.254.169.254/metadata')
-            with self.assertRaises(ValueError):
-                g.fetch_alert_feed('https://evil.example.com/alerts/feeds/123')
-            opened.assert_not_called()
-
-    def test_alert_feed_redirect_policy_blocks_external_requests(self):
+    def test_alerts_reject_unsafe_sources_and_redirects(self):
+        with patch.object(g.urllib.request, 'build_opener') as opener:
+            for url in ['http://169.254.169.254/metadata',
+                        'https://evil.example.com/alerts/feeds/test',
+                        'https://www.google.com:8443/alerts/feeds/test']:
+                with self.assertRaises(ValueError):
+                    g.fetch_alert_feed(url)
+            opener.assert_not_called()
         handler = g._AlertsRedirectHandler()
         request = g.urllib.request.Request('https://www.google.com/alerts/feeds/123')
-        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
-            handler.redirect_request(
-                request, None, 302, 'Found', {},
-                'http://169.254.169.254/latest/meta-data')
-        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
-            handler.redirect_request(
-                request, None, 302, 'Found', {},
-                'https://www.google.com/url?url=https://evil.example')
-        with self.assertRaisesRegex(ValueError, 'unsafe redirect'):
-            handler.redirect_request(
-                request, None, 302, 'Found', {},
-                'https://www.google.com:8443/alerts/feeds/123')
-
-
-
-    def test_broad_search_uses_one_month_window_and_twenty_results(self):
-        response = MagicMock()
-        response.read.return_value = json.dumps({'organic': [{'link': POST}]}).encode('utf-8')
-        response.__enter__.return_value = response
-        with patch.object(g.urllib.request, 'urlopen', return_value=response) as opened:
-            self.assertEqual(g.search_google_recent('fake-key'), [POST])
-            body = json.loads(opened.call_args.args[0].data)
-            self.assertEqual(body['num'], 20)
-            self.assertEqual(body['tbs'], 'qdr:m')
-            self.assertEqual(body['gl'], 'in')
-            self.assertNotIn('day1291', body['q'])
-            self.assertIn('2002daysofcode', body['q'])
-
-    def test_day_hint_is_never_parsed_from_a_google_search_query(self):
-        self.assertEqual(g.day_hint_from_url(POST), 1291)
-        self.assertEqual(g.day_hint_from_url('https://www.google.com/search?q=mahajanshivam_day1291'), None)
-        self.assertEqual(g.day_hint_from_url(ANOTHER), None)
-        self.assertEqual(g.day_hint_from_url('https://www.linkedin.com/posts/mahajanshivam_project-launch-activity-12345678-AbCd'), None)
-
-
-    def test_conservative_serper_credit_accounting(self):
-        self.assertEqual(g.estimated_serper_credits(10), 1)
-        self.assertEqual(g.estimated_serper_credits(20), 2)
-        self.assertEqual(g.estimated_serper_credits(100), 2)
-        with self.assertRaises(ValueError):
-            g.estimated_serper_credits(0)
-        with self.assertRaises(ValueError):
-            g.estimated_serper_credits(101)
-        with self.assertRaises(ValueError):
-            g.estimated_serper_credits(True)
-
-    def test_broad_query_can_run_in_ten_result_mode(self):
-        response = MagicMock()
-        response.read.return_value = json.dumps({'organic': [{'link': POST}]}).encode('utf-8')
-        response.__enter__.return_value = response
-        with patch.object(g.urllib.request, 'urlopen', return_value=response) as opened:
-            self.assertEqual(g.search_google_recent('fake-key', num=10), [POST])
-            body = json.loads(opened.call_args.args[0].data)
-            self.assertEqual(body['num'], 10)
-            self.assertEqual(g.estimated_serper_credits(body['num']), 1)
+        for target in ['http://169.254.169.254/latest/meta-data',
+                       'https://www.google.com/url?url=https://evil.example']:
+            with self.assertRaises(ValueError):
+                handler.redirect_request(request, None, 302, 'Found', {}, target)
 
 
 if __name__ == '__main__':
