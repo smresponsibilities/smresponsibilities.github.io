@@ -95,94 +95,46 @@ Closing the issue triggers the ingestion pipeline:
 
 ---
 
-## 7. Optional Google discovery fallback (configured after review)
+## 7. $0/month search options (Serper removed)
 
-The default scheduled importer still supports Bing and manually completed GitHub issues. It now also supports **two independent, opt-in Google sources**. Neither requires automated CAPTCHA solving or authenticated LinkedIn sessions.
+**No expiring-credit search service, paid plan, API purchase, payment card, proxy or CAPTCHA solver is required.** Discovery sources are optional.
 
-### A. Google Search results using Serper (optional)
+### Recurring-free SerpApi (not Serper.dev)
 
-1. Create an account on https://serper.dev and obtain an API key. This is a third-party provider of structured Google search results, **not** an official Google Search API. Its advertised free signup allowance may change; monitor consumption.
-2. Add an Actions repository secret named `SERPER_API_KEY` in the GitHub repository's **Settings → Secrets and variables → Actions**. Never put the key in the repository, a pull request, an issue, or a log.
-3. After the PR is merged, the `bing-cron.yml` importer will reserve up to **8 estimated Serper credits per run** (hard cap 16), not 8 physical API requests. For more than seven missing days it uses one broad recent query (`num=20`, conservatively budgeted at 2 credits) plus up to 6 targeted queries (`num=10`, estimated 1 each). With seven or fewer missing days, it switches to a 10-result broad query (estimated 1 credit). With no missing days or missing API key, it performs no Serper search. The remaining queries rotate through eligible older missing days.
-4. Every candidate must have a canonical `/posts/mahajanshivam_...` permalink. Results and snippets **are not trusted as original post content**: the importer still fetches the source description and verifies `#dayN` before writing.
+- Official pricing: https://serpapi.com/pricing lists 250 searches per month on the Free plan and no mandatory credit card. It is a different provider from Serper.
+- The repository secret SERPAPI_API_KEY opt-in enables search. Without it, no SerpApi request is made.
+- FREE_SEARCH_DAILY_LIMIT defaults to 3 requests per run and is capped in code at 5, including one broad recent mobile Google query with up to 20 results and two targeted day queries.
+- Nominal ceiling at 3/day is 93 searches in a 31-day month. Manual reruns also consume quota; inspect your provider dashboard and keep automatic early renewal and upgrades disabled.
+- Broad query: site:linkedin.com/posts/mahajanshivam_ "2002daysofcode" with gl=in, device=mobile, tbs=qdr:m. Search result snippets are never accepted as original post text.
+- A read-only Stage 1 + Stage 2 test script, scripts/probe_free_search.py, makes up to three searches only when RUN_FREE_SEARCH_PROBE=true and SERPAPI_API_KEY is configured. It tests Days 1291 and 1293 and does not write archive data.
+- No live SerpApi result has been verified from GitHub Actions as of this revision.
 
-### B. Google Alerts RSS (optional)
+### Google Alerts RSS
 
-1. Create an Alert at https://www.google.com/alerts for `site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"`.
-2. If your account offers **Deliver to → RSS feed**, select it and copy the generated feed URL.
-3. Add the feed URL as the Actions repository secret `GOOGLE_ALERT_RSS_URL`. The importer reads only `https://www.google.com/alerts/feeds/...` (or `www.google.co.in`) feed URLs and scans links without trusting titles alone.
-4. This depends on what Google indexes and sends to your Alert. It cannot guarantee complete or real-time discovery, and the feed may contain nothing relevant.
+- Create a Google Alert at https://www.google.com/alerts for site:linkedin.com/posts/mahajanshivam_ "2002daysofcode".
+- If available, select Deliver to RSS and store its URL under repository secret GOOGLE_ALERT_RSS_URL.
+- The feed reader allows only Google Alerts HTTPS URLs and refuses off-host redirects before following them. Feed completeness is not guaranteed.
 
-### Failure handling and safety
+### Existing fallback
 
-- If neither secret is configured, the existing Bing + manual issue behavior remains unchanged.
-- Google HTML search scraping is deliberately *not* an automated fallback; tests on GitHub runners returned search shells without genuine LinkedIn result links, despite working searches on a phone.
-- **Do not install CAPTCHA-solving services or share personal LinkedIn login cookies.** No actual CAPTCHA was confirmed in the runner responses. Scrapling v0.5 offers parsing, HTTP and browser fetchers but does not make missing search results reliable and adds dependencies and platform-compliance risk.
-- Search providers only discover candidates: no author/day verification → no import.
-- If Google/Serper search fails, the importer logs a warning and continues with other sources, preserving source data.
-- Public web searches have independently found an archived post for Day 1152, and an indexed mention of Day 1257, but these are **not** proof that every intervening post is indexed or accessible.
+- The bounded Bing importer remains but has returned irrelevant results from GitHub Actions. The manual daily issue workflow remains the dependable user-controlled fallback.
+- The JavaScript scheduled discovery was changed to refresh DSA metrics only. The Python script is the sole scheduled LinkedIn archive importer.
+- All archive writers share the existing posts-json concurrency group with queue=max.
 
----
+## 8. Protecting the public archive
 
-## 8. Follow-up review — actual Stage 2 results and quality labeling
+Live GitHub Actions probes successfully fetched public LinkedIn SocialMediaPosting.articleBody JSON-LD for Days 1081, 1152 and 1255. The two earlier archive differences were CSV quotation marks replacing newlines; after cleanup their normalized text matches. Day 1255 matches exactly.
 
-The comparison against another independent engineering review found a few assertions needed correction:
-- `bing-cron.yml`, `process-issue.yml`, and the DSA job already shared the `posts-json` concurrency group before this update. Scheduled DSA metrics no longer mutate the LinkedIn archive.
-- The bounded Google scheduler rotates older **eligible** days; however the main importer still restricts automatic backfill to the previous 60 days. Historical gaps outside that window require a separately reviewed export or manual correction.
-- A CAPTCHA solver was not necessary in the observed search results; neither Google nor Bing CI probes showed an identified CAPTCHA.
+**Publication gate:** Only an author-validated, day-matched, non-ellipsis JSON-LD articleBody is eligible for automatic publication. OpenGraph-only descriptions, missing or truncated structured text, login pages, or mismatched days cannot enter the canonical JSON through automatic discovery. A rejected author-validated URL is routed to the matching daily GitHub issue (or a needs-manual daily issue), when issue permissions are available.
 
-**Real public-post fetching was tested on November 28, 2026 from a GitHub Actions Ubuntu runner** (run `46160661393`), without cookies, authentication, or CAPTCHA solving:
+New structured-source posts are labeled contentStatus=public_json_ld, reflecting the source and NOT an independently guaranteed full transcription. Complete MANUAL: issue submissions are labeled manual; previous public_excerpt_unverified content can be upgraded. Historical source JSON remains unmodified by this PR. The importer never adds a second automatic post when a day already exists; uncertain cross-type LinkedIn share/activity aliases are not fuzzy merged.
 
-| Existing archived source | HTTP | JSON-LD text | Historical archive text |
-| --- | --- | --- | --- |
-| Day 1081 /posts permalink | 200 | 340 characters | 427 characters |
-| Day 1152 /feed/update permalink | 200 | 299 characters | 348 characters |
-| Day 1255 lnkd.in short link | 301 | Not fetched beyond redirect in probe | 247 characters |
+## 9. Evidence and unresolved proof
 
-Day 1255's redirect leads to a genuine `/posts/mahajanshivam_...-share-...` permalink. The candidate parser now accepts post URLs ending in `-activity-ID-suffix`, `-share-ID-suffix`, or `-ugcPost-ID-suffix`, but does **not** infer that a share URN with a different numeric identifier equals an activity URN.
+- Search diagnostic run: https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/46156854903
+- Actual source-content comparison: https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/46162160334
+- Browser searches on the user's phone found Day 1291 (LeetCode 4117) and Day 1293 (LeetCode 3934). No equivalent recent URL has yet been retrieved using an enabled recurring-free structured search provider.
+- A user-owned LinkedIn export remains the recommended authoritative input for historical recovery of Days 1256–1296 and older numbering gaps. Run its reconciliation in a separate reviewed PR.
+- A future iOS Share Sheet Shortcut can send a manually selected URL to GitHub. That cannot guarantee every post exposes a complete JSON-LD body; a manual original-text fallback is still required.
 
-**Important:** Public JSON-LD or OpenGraph text can be shorter than the original export record, even if it does not visibly end in `...`. The importer rejects obvious ellipsis-truncated metadata and labels every new public-source import with `contentStatus: 'public_excerpt_unverified'`. The blog displays a disclosure; it must never claim this text is a verified full LinkedIn export.
-
-Manual GitHub Issue `MANUAL:` blocks are tagged as `contentStatus: 'manual'`. Existing historical entries remain untouched.
-
-The Google Alerts fetcher validates redirect destinations *before* following redirects. The Python importer caps ordinary Bing searches to 12/day by default (`BING_DAILY_QUERY_BUDGET`, maximum 20), alongside the optional Serper query budget.
-
-## 9. Outstanding work before dependable full-text automation
-
-- Prove an actual Serper or Google Alerts **Stage 1** result from a GitHub runner using a configured provider. Mocked tests and a mobile-browser screenshot do not count.
-- Verify full-source text completeness independently, preferably by comparing against the user-owned LinkedIn export. A JSON-LD `articleBody` field alone is **not** proof of completeness.
-- Reconcile the 8 older missing day numbers and the newer missing days against the LinkedIn export without altering original records; preserve original share/activity identifiers and short links.
-- Add an opt-in review path for URLs found when the complete text is not available. Currently the importer can archive a labeled public excerpt; it does not provide a full editorial approval queue.
-- Preserve the distinction between a missing post in search and a post that genuinely never existed or was renumbered.
-
-To re-run the read-only public content investigation, inspect `scripts/probe_linkedin_public_content.py`. Do not enable network probes on every PR build: this requires explicit controlled execution.
-
-
-## 10. Second-opinion follow-up: 2026-11-28 verified findings
-
-**GitHub concurrency is valid.** GitHub added \`concurrency.queue: max\` on 2026-05-07. The shared \`posts-json\` group with \`queue: max\` can queue up to 100 pending workflow runs, rather than the older one-running/one-pending limit. Do not remove the queue property based on outdated syntax documentation.
-
-**Live content fidelity on three known posts (GitHub Actions #46162027792, #46162160334):**
-- Day 1081: historical archived text 367 Python code points vs. 340 in LinkedIn JSON-LD. The original CSV extraction had literal quotation separators replacing line breaks. After stripping those artifacts and normalizing whitespace, text matches.
-- Day 1152: 326 Python code points vs. 299 in LinkedIn JSON-LD. The same CSV quote-and-linebreak issue; normalized text matches.
-- Day 1255: the archived \`lnkd.in\` shortlink safely redirected to an author's \`-share-\` permalink. Live JSON-LD text matches the archived text exactly at 247 characters. The blog's embed helper now recognizes \`-share-\` and \`-activity-\` permalinks.
-- The larger 427/348 figures shown by earlier JavaScript checks were **UTF-16 code-unit counts**, not directly comparable to Python code-point lengths due to stylized mathematical Unicode letters.
-
-**Existing archive upgrade:** \`process_issue.py\` permits the user to upgrade a \`public_excerpt_unverified\` source via a complete \`MANUAL:\` body, preserving its original URL and record identity; an unverified public preview cannot silently downgrade an existing manual or historical record. New auto-discovered public text is still labeled \`public_excerpt_unverified\` and visibly disclosed on the blog.
-
-**Google Search efficiency:** The optional Serper fallback now reserves one broad recent search (\`q='site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"'\`, \`tbs='qdr:m'\`, \`num=20\`, \`gl='in'\`) and uses the remainder of its bounded daily request budget for rotating targeted day queries. The profile slug's day number is a *routing hint only*; original LinkedIn content must match the exact day tag to import.
-
-**Real provider limitation:** GitHub-runner test #46162306947 printed \`SERPER_LIVE_PROBE_SKIPPED: SERPER_API_KEY not configured; 0 API calls.\`. To run the existing read-only 3-query control (\`scripts/probe_serper_live.py\`), add the \`SERPER_API_KEY\` repository Actions secret and rerun the PR regression workflow. It makes at most three API *requests* (which may have provider-specific credit costs), writes no data, and checks Day 1291 and 1293. No credentials should appear in comments, logs, commits, or chat.
-
-**Do not treat Serper discovery or full-text automation as established until that live provider test succeeds.** GitHub Actions provider mocking and successful code compilation do not establish a fresh post can be imported. Existing source JSON and \`main\` remain untouched.
-
-
-## 11. Serper billing caveat and verified cost ceilings (November 2026)
-
-Serper's official homepage currently advertises 2,500 free starter queries; its cheapest paid pack is $50 for 50,000 credits, which expire six months after purchase (https://serper.dev/). It **does not explicitly publish** a 2-credit threshold for `num>10` on that page. Independent third-party reports commonly suggest that 11–100 results may cost 2 credits, but this must be checked against your own dashboard invoice/usage. To err on the side of safety, `estimated_serper_credits(num)` charges an internal budget of 1 for 1–10 requested results or 2 for 11–100.
-
-The read-only `scripts/probe_serper_live.py` performs **three search requests** (one `num=20` broad query and two `num=10` targeted queries), conservatively reserving **four estimated credits**; it refuses a larger request set. The production daily configuration is an **estimated credit ceiling**, not a way to force a provider's actual billing rules. Verify real cost and credits spent in the Serper dashboard before purchasing anything. The probe has no write permissions and requires an explicit Actions secret and `RUN_SERPER_PROBE=true` repository variable.
-
-Serper's `qdr:m` broad query may return posts without a `dayN` in their URL slug. The Python importer now fetches metadata only for those otherwise author-validated candidates, extracts one unambiguous `#dayN` from the real content, and routes the link to that day without trusting the search query. Multiple day tags or invalid content leave the candidate unarchived. The fetched text is cached so the main importer does not refetch it. Real provider behavior remains unverified until credentials are configured.
-
-**Conservative publication controls:** a day already represented in the archive is not automatically inserted again by search; a second distinct post requires manual review. Equivalent activity/share/ugcPost identifiers are deduplicated only when the type and number match. No unsafe approximate-text algorithm is allowed to silently collapse different posts. Existing `public_excerpt_unverified` entries can be upgraded using `MANUAL:` in a daily issue; new unverified excerpts remain visibly labeled on blog pages, *not* hidden or treated as full text. Changing this to a review-only editorial gate would be a separate policy decision.
+PR review passing does not prove live search recall. Keep zero-payment configuration and verify the read-only free-provider probe before relying on unattended post discovery.
