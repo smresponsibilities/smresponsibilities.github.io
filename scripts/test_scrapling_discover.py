@@ -24,6 +24,12 @@ class ProbeTests(unittest.TestCase):
         self.assertEqual(classify(200,'','Bing','',3,{},'bing'),'OK_ZERO_HITS')
         self.assertEqual(classify(200,'','Bing','',3,{'share:1':'x'},'bing'),'OK_WITH_HITS')
         self.assertEqual(classify(500,'','','',0,{},'bing'),'ERROR')
+    def test_organic_captcha_word_is_not_block(self):
+        self.assertEqual(classify(200,'https://www.google.com/search','Results','captcha script',9,{},'google'),'OK_ZERO_HITS')
+    def test_expanded_order(self):
+        specs=list(queries([1152,1081,841,1250,1255,1291,1293]))
+        self.assertEqual(len(specs),51)
+        self.assertEqual(next(s[3] for s in specs if s[0]=='google' and s[1]=='browser'),1152)
     def test_matrix(self):
         specs=list(queries([1081,1255,1291,1293]))
         self.assertEqual(len(specs),33)
