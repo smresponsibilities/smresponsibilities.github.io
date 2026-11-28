@@ -144,5 +144,25 @@ class BingTest(unittest.TestCase):
         self.assertEqual(next(p for p in posts if p['day'] == 1256)['discoverySource'], 'bing')
 
 
+    def test_broad_candidate_without_day_slug_uses_verified_body_for_routing(self):
+        no_day_slug = 'https://www.linkedin.com/posts/mahajanshivam_coding-streak-activity-4321-AbCd'
+        posts = self.run_import(
+            {no_day_slug: '#day1256 of #2002daysofcode\\nLeetcode: Example'},
+            bing_html='<html>No Bing results</html>',
+            broad_links=[no_day_slug])
+        added = [p for p in posts if p.get('day') == 1256]
+        self.assertEqual(len(added), 1)
+        self.assertEqual(added[0]['url'], no_day_slug)
+        self.assertEqual(added[0]['discoverySource'], 'serper')
+
+    def test_broad_unhinted_candidate_rejected_if_body_has_multiple_day_tags(self):
+        no_day_slug = 'https://www.linkedin.com/posts/mahajanshivam_coding-streak-activity-4321-AbCd'
+        posts = self.run_import(
+            {no_day_slug: '#day1256 and #day1257 of #2002daysofcode'},
+            bing_html='<html>No Bing results</html>',
+            broad_links=[no_day_slug])
+        self.assertFalse(any(p.get('day') == 1256 for p in posts))
+
+
 if __name__ == '__main__':
     unittest.main()
