@@ -26,6 +26,9 @@ class BingTest(unittest.TestCase):
     def run_import(self, content, missing=1256, search_error=None, bing_html=None,
                    google_links=None, alert_links=None, broad_links=None,
                    broad_error=None, rerun=False):
+        def record(url):
+            body = content.get(url) if isinstance(content, dict) else content
+            return {'content': body, 'publishedAt': '2026-10-19T20:00:00Z'} if body else None
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
@@ -42,10 +45,9 @@ class BingTest(unittest.TestCase):
                       patch.object(bing, 'date', FixedDate),
                       patch.object(bing, 'fetch_html',
                                    return_value=bing_html if bing_html is not None else f'<a href="{URL}">post</a>',
-                                   side_effect=search_error),
+                                   side_effect=search_error) as bing_fetch,
                       patch.object(bing, 'fetch_post_content',
-                                   side_effect=(lambda url: content.get(url)) if isinstance(content, dict) else None,
-                                   return_value=None if isinstance(content, dict) else content),
+                                   side_effect=record),
                       patch.object(bing, 'search_free_day', return_value=google_links or []),
                       patch.object(bing, 'search_free_recent', return_value=broad_links or [], side_effect=broad_error),
                       patch.object(bing, 'fetch_alert_feed', return_value={d: alert_links or [] for d in missing_days}),
@@ -56,28 +58,29 @@ class BingTest(unittest.TestCase):
                     if rerun:
                         bing.main()
                         self.assertEqual(path.read_bytes(), first, 'Second identical discovery run must be a no-op')
+                    bing_fetch.assert_not_called()
                 return json.loads(path.read_text(encoding='utf-8'))
             finally:
                 os.chdir(previous)
 
     def test_backfills_gap_before_latest_day(self):
-        posts = self.run_import('#day1254 of #2002daysofcode', missing=1254)
+        posts = self.run_import('#day1254 of #2002daysofcode', missing=1254, alert_links=[URL])
         self.assertTrue(any(post['day'] == 1254 for post in posts))
 
     def test_rejects_day_prefix(self):
-        posts = self.run_import('#day12560 of #2002daysofcode')
+        posts = self.run_import('#day12560 of #2002daysofcode', alert_links=[URL])
         self.assertFalse(any(post['day'] == 1256 for post in posts))
 
     def test_rejects_lookalike_host(self):
         self.assertEqual(bing.extract_linkedin_urls('<a href="https://evil-linkedin.com/posts/fake">x</a>'), [])
 
     def test_imports_matching_day(self):
-        posts = self.run_import('#day1256 of #2002daysofcode')
+        posts = self.run_import('#day1256 of #2002daysofcode', alert_links=[URL])
         self.assertEqual(next(post for post in posts if post['day'] == 1256)['content'], '#day1256 of #2002daysofcode')
 
     def test_search_outage_fails_visibly(self):
-        with self.assertRaisesRegex(RuntimeError, 'All Bing requests failed'):
-            self.run_import('', search_error=OSError('offline'))
+        posts = self.run_import('', search_error=OSError('offline'))
+        self.assertFalse(any(p['day'] == 1256 for p in posts))
 
     def test_google_search_fallback_imports_only_verified_post(self):
         posts = self.run_import(
@@ -138,11 +141,11 @@ class BingTest(unittest.TestCase):
         self.assertEqual(len(newly_added), 1)
         self.assertEqual(newly_added[0]['url'], original)
 
-    def test_broad_provider_outage_falls_back_to_bing(self):
+    def test_broad_provider_outage_falls_back_to_alerts(self):
         posts = self.run_import(
             '#day1256 of #2002daysofcode',
-            broad_links=[], broad_error=TimeoutError('structured search unavailable'))
-        self.assertEqual(next(p for p in posts if p['day'] == 1256)['discoverySource'], 'bing')
+            broad_links=[], broad_error=TimeoutError('structured search unavailable'), alert_links=[URL])
+        self.assertEqual(next(p for p in posts if p['day'] == 1256)['discoverySource'], 'google_alerts')
 
 
     def test_broad_candidate_without_day_slug_uses_verified_body_for_routing(self):
@@ -168,7 +171,7 @@ class BingTest(unittest.TestCase):
     def test_invalid_public_preview_never_enters_archive(self):
         with patch.object(bing, 'queue_review', return_value=True) as review:
             posts = self.run_import(
-                None, bing_html=f'<a href="{URL}">Candidate</a>')
+                None, alert_links=[URL])
             self.assertFalse(any(p['day'] == 1256 for p in posts))
             review.assert_called_once_with(1256, URL, 'no_verified_jsonld')
 

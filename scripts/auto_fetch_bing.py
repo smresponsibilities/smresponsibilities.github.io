@@ -6,11 +6,11 @@ import urllib.parse
 import urllib.request
 import subprocess
 from bs4 import BeautifulSoup
-from datetime import date, timedelta, datetime
+from datetime import date, timedelta, datetime, timezone
 from google_discovery import (fetch_alert_feed, google_days_to_check, search_free_day,
                               search_free_recent, day_hint_from_url, canonical_post_url)
 from linkedin_identity import same_source
-from linkedin_content import extract_public_text
+from linkedin_content import extract_public_text, verified_post
 
 def fetch_html(url):
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'})
@@ -55,14 +55,15 @@ def fetch_post_content(url):
         if len(html) > 2_000_000:
             print(f'LinkedIn source exceeded safety limit: {url}')
             return None
-        text, source = extract_public_text(html)
+        record = verified_post(html, url)
+        text, source = record['content'], 'json_ld_articleBody'
         if not text or source != 'json_ld_articleBody':
             # OpenGraph is a preview, even without an obvious ellipsis. Do not
             # publish it as a complete post; route its URL for manual review.
             print(f'LinkedIn public content requires manual review ({source}): {url}')
             return None
         print(f'LinkedIn structured source: {source}, {len(text)} characters')
-        return text
+        return record
     except Exception as e:
         print(f'Failed to fetch LinkedIn source from {url}: {type(e).__name__}: {e}')
     return None
@@ -160,7 +161,7 @@ def main():
                     # public metadata once, and use the actual content as authority.
                     content = fetch_post_content(candidate)
                     if content:
-                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', content)}
+                        matched_days = {int(d) for d in re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', content['content'])}
                         if len(matched_days) == 1:
                             hinted_day = matched_days.pop()
                             broad_content_cache[candidate] = content
@@ -170,7 +171,7 @@ def main():
             print(f'Google broad recent search: {len(broad_urls)} author-specific candidates; {sum(map(len, broad_days.values()))} eligible missing-day candidates; {unresolved} missing slug hints checked via public content')
         except Exception as e:
             print(f'::warning::Free search broad query unavailable ({type(e).__name__}); continuing')
-    bing_budget = min(20, max(0, int(os.environ.get('BING_DAILY_QUERY_BUDGET', '12'))))
+    bing_budget = 0
     bing_days = google_days_to_check(target_days, bing_budget, date.today())
     alert_links = {}
     alert_url = os.environ.get('GOOGLE_ALERT_RSS_URL', '').strip()
@@ -229,7 +230,8 @@ def main():
             if any(same_source(post_url, old.get('url')) for old in posts):
                 rejects["duplicate_source"] += 1
                 continue
-            content = broad_content_cache.get(post_url) or fetch_post_content(post_url)
+            record = broad_content_cache.get(post_url) or fetch_post_content(post_url)
+            content = record['content'] if record else None
             if not content:
                 rejects["no_description"] += 1
                 queue_review(day, post_url, 'no_verified_jsonld')
@@ -243,10 +245,11 @@ def main():
                 rejects["missing_day"] += 1
                 continue
 
-            post_date = (anchor_date + timedelta(days=day - anchor_day)).isoformat()
+            post_date = datetime.fromisoformat(record['publishedAt'].replace('Z', '+00:00')).astimezone(timezone.utc).date().isoformat()
             new_post = {
                 "day": day,
                 "date": post_date,
+                "publishedAt": record["publishedAt"],
                 "content": content,
                 "contentStatus": "public_json_ld",
                 "discoverySource": "google_alerts" if post_url in feed_links else ("serpapi" if post_url in google_links else "bing"),

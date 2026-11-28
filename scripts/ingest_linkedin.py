@@ -1,0 +1,64 @@
+import json, os, re, tempfile
+from pathlib import Path
+from datetime import datetime, timezone
+import requests
+from linkedin_content import verified_post
+from linkedin_identity import canonical_url, post_identity, same_source
+
+def fetch(url):
+    from urllib.parse import urljoin, urlsplit
+    for _ in range(4):
+        if not canonical_url(url) or urlsplit(url).port not in (None,443):
+            raise ValueError('VALIDATION_FAILED')
+        with requests.get(url, headers={'User-Agent':'Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36'}, timeout=15, allow_redirects=False, stream=True) as r:
+            if r.is_redirect:
+                url = urljoin(url, r.headers['Location'])
+                continue
+            r.raise_for_status()
+            data = bytearray()
+            for chunk in r.iter_content(65536):
+                data.extend(chunk)
+                if len(data)>2000000: raise ValueError('VALIDATION_FAILED')
+            return data.decode('utf-8'), url
+    raise ValueError('VALIDATION_FAILED')
+
+def ingest(posts, urls, loader=fetch):
+    outcomes = []
+    for url in dict.fromkeys(urls):
+        try:
+            if not canonical_url(url): raise ValueError('VALIDATION_FAILED')
+            if any(same_source(url,p.get('url')) for p in posts):
+                outcomes.append((url,'ALREADY_ARCHIVED')); continue
+            markup, final = loader(url)
+            if post_identity(url) and post_identity(url)!=post_identity(final):
+                raise ValueError('VALIDATION_FAILED')
+            record = verified_post(markup, final)
+            if any(same_source(record['url'],p.get('url')) for p in posts):
+                outcomes.append((url,'ALREADY_ARCHIVED')); continue
+            record['date'] = datetime.fromisoformat(record['publishedAt'].replace('Z','+00:00')).astimezone(timezone.utc).date().isoformat()
+            record['discoverySource']='direct_url'
+            posts.append(record)
+            outcomes.append((url,'IMPORTED'))
+        except Exception as exc:
+            outcomes.append((url,'REJECTED_AUTHOR' if str(exc)=='REJECTED_AUTHOR' else 'VALIDATION_FAILED'))
+    return outcomes
+
+def main():
+    path=Path('src/data/linkedin-posts.json')
+    posts=json.loads(path.read_text(encoding='utf8'))
+    urls=[u.strip() for u in re.split(r'[\n,]+',os.getenv('POST_URL','')+'\n'+os.getenv('POST_URLS','')) if u.strip()]
+    if not urls or len(urls)>100: raise SystemExit('Provide 1–100 URLs')
+    results=ingest(posts,urls)
+    if any(status=='IMPORTED' for _,status in results):
+        with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',dir=path.parent,delete=False) as f:
+            json.dump(posts,f,ensure_ascii=False,indent=2)
+            f.flush(); os.fsync(f.fileno())
+        os.replace(f.name,path)
+    for url,status in results:
+        print(status,repr(url))
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as f:
+            for url,status in results:
+                f.write('- '+status+' '+repr(url).replace('<','&lt;').replace('>','&gt;')+'\n')
+
+if __name__=='__main__': main()
