@@ -1,7 +1,8 @@
 import os, re, json, subprocess, sys
 from datetime import date, timedelta
 import requests
-from bs4 import BeautifulSoup
+from linkedin_content import extract_public_text
+from linkedin_identity import same_source
 
 body = os.environ.get('ISSUE_BODY', '') or ''
 title = os.environ.get('ISSUE_TITLE', '')
@@ -59,9 +60,13 @@ if man_m:
 
 if not content and url:
     try:
-        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=15)
-        og = BeautifulSoup(r.text, 'html.parser').find('meta', property='og:description')
-        content = og['content'].strip() if og and og.get('content') else None
+        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=12)
+        r.raise_for_status()
+        if '/authwall' in str(r.url):
+            say('LinkedIn redirected to a login page. Add a MANUAL: block instead.', True)
+        content, source = extract_public_text(r.text)
+        if not content:
+            say(f'LinkedIn public description unavailable ({source}); add complete text in MANUAL: instead.', True)
     except Exception as e:
         say(f'Fetch failed: {e}', True)
     if not content and not easter_egg:
@@ -78,7 +83,7 @@ path = 'src/data/linkedin-posts.json'
 with open(path, encoding='utf-8') as file:
     posts = json.load(file)
 day_matches = [p for p in posts if p.get('day') == day]
-url_match = next((p for p in posts if url and p.get('url') == url), None)
+url_match = next((p for p in posts if url and same_source(url, p.get('url'))), None)
 
 # Never rewrite a different day's original post or silently replace one of
 # several legitimate entries sharing a day number.
