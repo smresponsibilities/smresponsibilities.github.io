@@ -1,7 +1,8 @@
 """Optional, bounded Google discovery sources for the daily LinkedIn archive.
 
-Google HTML pages are deliberately NOT scraped. Structured Serper Google Search
-results and user-owned Google Alerts RSS entries supply candidate URLs only;
+Google HTML pages are deliberately NOT scraped. Structured Google Search
+results via the recurring-free SerpApi tier and user-owned Google Alerts RSS
+entries supply candidate URLs only;
 the main importer must separately verify the author's LinkedIn post and day.
 """
 import html
