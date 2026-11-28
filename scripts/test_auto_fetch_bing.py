@@ -125,6 +125,18 @@ class BingTest(unittest.TestCase):
         self.assertEqual([p['day'] for p in posts if p['day'] in (1255, 1256)], [1255, 1256])
         self.assertEqual([p['discoverySource'] for p in posts if p['day'] in (1255, 1256)], ['serper', 'serper'])
 
+    def test_same_linkedin_activity_id_is_not_added_as_two_days(self):
+        original = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234-First'
+        renamed = 'https://www.linkedin.com/posts/mahajanshivam_day1256-2002daysofcode-activity-1234-Second'
+        posts = self.run_import(
+            {original: '#day1255 of #2002daysofcode', renamed: '#day1256 of #2002daysofcode'},
+            missing=[1255, 1256],
+            bing_html='<html>No Bing result cards</html>',
+            broad_links=[original, renamed])
+        newly_added = [p for p in posts if p['day'] in (1255, 1256)]
+        self.assertEqual(len(newly_added), 1)
+        self.assertEqual(newly_added[0]['url'], original)
+
     def test_broad_provider_outage_falls_back_to_bing(self):
         posts = self.run_import(
             '#day1256 of #2002daysofcode',
