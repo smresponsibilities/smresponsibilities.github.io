@@ -8,12 +8,6 @@ on:
       post_urls:
         description: Batch of post URLs
         type: string
-  pull_request:
-    paths:
-      - 'scripts/ingest_linkedin.py'
-      - 'scripts/linkedin_content.py'
-      - 'scripts/test_direct_ingestion.py'
-      - '.github/workflows/ingest-linkedin.yml'
 permissions:
   contents: read
 concurrency:
