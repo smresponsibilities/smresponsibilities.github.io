@@ -107,6 +107,9 @@ else:
     posts.append(rec)
 
 rec.update({'date': rec.get('date') or d, 'content': content})
+# A user-supplied MANUAL block is reviewed content. Public LinkedIn HTML
+# may omit text even when its structured data lacks an ellipsis.
+rec['contentStatus'] = 'manual' if man_m or easter_egg else 'public_excerpt_unverified'
 if url and not rec.get('url'):
     rec['url'] = url
 # Preserve an existing source permalink when the supplied URL is merely
