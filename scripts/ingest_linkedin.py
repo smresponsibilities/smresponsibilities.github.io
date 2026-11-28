@@ -1,7 +1,6 @@
 import json, os, re, tempfile
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone
 import requests
 from linkedin_content import verified_post
 from linkedin_identity import canonical_url, post_identity, same_source
@@ -36,7 +35,7 @@ def ingest(posts, urls, loader=fetch):
             record = verified_post(markup, final)
             if any(same_source(record['url'],p.get('url')) for p in posts):
                 outcomes.append((url,'ALREADY_ARCHIVED')); continue
-            record['date'] = datetime.fromisoformat(record['publishedAt'].replace('Z','+00:00')).astimezone(ZoneInfo('Asia/Kolkata')).date().isoformat()
+            record['date'] = datetime.fromisoformat(record['publishedAt'].replace('Z','+00:00')).astimezone(timezone.utc).date().isoformat()
             record['discoverySource']='direct_url'
             posts.append(record)
             outcomes.append((url,'IMPORTED'))
