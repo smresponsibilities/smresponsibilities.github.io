@@ -98,6 +98,14 @@ test('accepts genuine LinkedIn share-post slugs without inventing an activity ID
   assert.equal(sourceIdentity(share), 'share:7517608788263124993');
 });
 
+test('share URLs generate a real LinkedIn share embed rather than null', () => {
+  const share = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-2002daysofcode-share-7517608788263124993-ODwJ/';
+  assert.equal(
+    linkedInEmbedUrl(share),
+    'https://www.linkedin.com/embed/feed/update/urn:li:share:7517608788263124993'
+  );
+});
+
 test('rejects visibly truncated OpenGraph text instead of publishing a partial post', () => {
   const snippet = '#day1132 of #2002daysofcode\nLeetcode: 223. Rectangle Area...';
   assert.equal(post('<meta property="og:description" content="' + snippet + '">', permalink, 1132), null);
