@@ -12,16 +12,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     container: ghcr.io/d4vinci/scrapling:0.5
+    env:
+      PLAYWRIGHT_BROWSERS_PATH: /root/.cache/ms-playwright
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
       - name: Verify package and unit tests
         run: |
-          python -c "from importlib.metadata import version; v=version('scrapling'); print(v); assert v == '0.5' or v.startswith('0.5.')"
-          python scripts/test_scrapling_discover.py
+          /app/.venv/bin/python -c "from importlib.metadata import version; v=version('scrapling'); print(v); assert v == '0.5' or v.startswith('0.5.')"
+          /app/.venv/bin/python scripts/test_scrapling_discover.py
       - name: Read-only search
-        run: python -u scripts/scrapling_discover.py --days 1081,1255,1291,1293
+        run: /app/.venv/bin/python -u scripts/scrapling_discover.py --days 1081,1255,1291,1293
       - name: Assert no tracked writes
         if: always()
-        run: git diff --exit-code
+        run: git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code
