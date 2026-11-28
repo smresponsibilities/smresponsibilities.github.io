@@ -92,8 +92,12 @@ def main():
     budget = min(16, max(0, int(os.environ.get('GOOGLE_DAILY_QUERY_BUDGET', '8'))))
     broad_days = {}
     broad_content_cache = {}
-    broad_result_limit = 10 if len(target_days) <= 7 else 20
-    broad_credits = estimated_serper_credits(broad_result_limit) if api_key and budget >= estimated_serper_credits(broad_result_limit) else 0
+    broad_result_limit = 10 if len(target_days) <= 7 or budget < 2 else 20
+    broad_credits = (
+        estimated_serper_credits(broad_result_limit)
+        if api_key and target_days and budget >= estimated_serper_credits(broad_result_limit)
+        else 0
+    )
     google_days = google_days_to_check(target_days, budget - broad_credits, date.today()) if api_key else set()
     if broad_credits:
         try:
