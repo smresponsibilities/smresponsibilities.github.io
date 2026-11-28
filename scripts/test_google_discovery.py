@@ -10,6 +10,10 @@ ANOTHER = 'https://www.linkedin.com/posts/random_user_day1291-2002daysofcode-act
 
 
 class GoogleDiscoveryTest(unittest.TestCase):
+    def test_share_post_permalink_is_valid(self):
+        share = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-2002daysofcode-share-7517608788263124993-ODwJ'
+        self.assertEqual(g.canonical_post_url(share + '?trk=profile'), share)
+
     def test_only_author_owned_post_permalinks(self):
         self.assertEqual(g.canonical_post_url(POST + '?trackingId=1'), POST)
         self.assertIsNone(g.canonical_post_url(ANOTHER))
