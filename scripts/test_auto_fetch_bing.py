@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('bing', Path(__file__).with_name('auto_fetch_bing.py'))
@@ -162,6 +163,35 @@ class BingTest(unittest.TestCase):
             bing_html='<html>No Bing results</html>',
             broad_links=[no_day_slug])
         self.assertFalse(any(p.get('day') == 1256 for p in posts))
+
+
+    def test_invalid_public_preview_never_enters_archive(self):
+        with patch.object(bing, 'queue_review', return_value=True) as review:
+            posts = self.run_import(
+                None, bing_html=f'<a href="{URL}">Candidate</a>')
+            self.assertFalse(any(p['day'] == 1256 for p in posts))
+            review.assert_called_once_with(1256, URL, 'no_verified_jsonld')
+
+    def test_review_issue_url_is_deduplicated_across_repeated_discoveries(self):
+        calls = []
+        def fake_run(args, **kwargs):
+            calls.append(args)
+            if args[:3] == ['gh', 'issue', 'list']:
+                return SimpleNamespace(stdout=json.dumps([{'title': 'Day 1256', 'number': 123}]))
+            if args[:3] == ['gh', 'issue', 'view']:
+                return SimpleNamespace(stdout=json.dumps({
+                    'body': 'Pending original content', 'comments': [{'body': f'URL: {URL}'}]}))
+            raise AssertionError('Duplicate issue comment must not be posted')
+        with patch.object(bing.subprocess, 'run', side_effect=fake_run):
+            self.assertTrue(bing.queue_review(1256, URL, 'no_verified_jsonld'))
+        self.assertEqual(len(calls), 2)
+
+    def test_review_issue_rejects_wrong_profile_without_touching_github(self):
+        with patch.object(bing.subprocess, 'run') as run:
+            self.assertFalse(bing.queue_review(
+                1256, 'https://www.linkedin.com/posts/attacker_day1256-activity-1234-AbCd',
+                'no_verified_jsonld'))
+            run.assert_not_called()
 
 
 if __name__ == '__main__':
