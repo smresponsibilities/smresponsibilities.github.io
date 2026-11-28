@@ -35,8 +35,8 @@ def post_identity(value):
         return None
     path = urlsplit(canonical).path
     if path.startswith('/posts/'):
-        match = re.fullmatch(r'/posts/mahajanshivam_[^/]*-activity-(\d+)-[^/]+', path)
-        return ('activity', match.group(1)) if match else None
+        match = re.fullmatch(r'/posts/mahajanshivam_[^/]*-(activity|share|ugcPost)-(\d+)-[^/]+', path)
+        return (match.group(1), match.group(2)) if match else None
     match = re.fullmatch(r'/feed/update/urn:li:(activity|share|ugcPost):(\d+)', path)
     if match:
         return (match.group(1), match.group(2))
