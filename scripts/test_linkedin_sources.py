@@ -16,6 +16,12 @@ class IdentityTest(unittest.TestCase):
         self.assertTrue(same_source(FEED, FEED_ENCODED))
         self.assertEqual(canonical_url(FEED_ENCODED), 'https://www.linkedin.com/feed/update/urn:li:activity:1234567890')
 
+    def test_share_post_matches_feed_share_urn(self):
+        share_post = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-share-7517608788263124993-ODwJ'
+        feed = 'https://www.linkedin.com/feed/update/urn%3Ali%3Ashare%3A7517608788263124993'
+        self.assertEqual(post_identity(share_post), ('share', '7517608788263124993'))
+        self.assertTrue(same_source(share_post, feed))
+
     def test_share_is_not_blindly_merged_with_activity(self):
         share = 'https://www.linkedin.com/feed/update/urn:li:share:1234567890'
         self.assertEqual(post_identity(share), ('share', '1234567890'))
