@@ -156,3 +156,22 @@ The Google Alerts fetcher validates redirect destinations *before* following red
 - Preserve the distinction between a missing post in search and a post that genuinely never existed or was renumbered.
 
 To re-run the read-only public content investigation, inspect `scripts/probe_linkedin_public_content.py`. Do not enable network probes on every PR build: this requires explicit controlled execution.
+
+
+## 10. Second-opinion follow-up: 2026-11-28 verified findings
+
+**GitHub concurrency is valid.** GitHub added \`concurrency.queue: max\` on 2026-05-07. The shared \`posts-json\` group with \`queue: max\` can queue up to 100 pending workflow runs, rather than the older one-running/one-pending limit. Do not remove the queue property based on outdated syntax documentation.
+
+**Live content fidelity on three known posts (GitHub Actions #46162027792, #46162160334):**
+- Day 1081: historical archived text 367 Python code points vs. 340 in LinkedIn JSON-LD. The original CSV extraction had literal quotation separators replacing line breaks. After stripping those artifacts and normalizing whitespace, text matches.
+- Day 1152: 326 Python code points vs. 299 in LinkedIn JSON-LD. The same CSV quote-and-linebreak issue; normalized text matches.
+- Day 1255: the archived \`lnkd.in\` shortlink safely redirected to an author's \`-share-\` permalink. Live JSON-LD text matches the archived text exactly at 247 characters. The blog's embed helper now recognizes \`-share-\` and \`-activity-\` permalinks.
+- The larger 427/348 figures shown by earlier JavaScript checks were **UTF-16 code-unit counts**, not directly comparable to Python code-point lengths due to stylized mathematical Unicode letters.
+
+**Existing archive upgrade:** \`process_issue.py\` permits the user to upgrade an \`unverified_public_excerpt\` source via a complete \`MANUAL:\` body, preserving its original URL and record identity; an unverified public preview cannot silently downgrade an existing manual or historical record. New auto-discovered public text is still labeled \`public_excerpt_unverified\` and visibly disclosed on the blog.
+
+**Google Search efficiency:** The optional Serper fallback now reserves one broad recent search (\`q='site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"'\`, \`tbs='qdr:m'\`, \`num=20\`, \`gl='in'\`) and uses the remainder of its bounded daily request budget for rotating targeted day queries. The profile slug's day number is a *routing hint only*; original LinkedIn content must match the exact day tag to import.
+
+**Real provider limitation:** GitHub-runner test #46162306947 printed \`SERPER_LIVE_PROBE_SKIPPED: SERPER_API_KEY not configured; 0 API calls.\`. To run the existing read-only 3-query control (\`scripts/probe_serper_live.py\`), add the \`SERPER_API_KEY\` repository Actions secret and rerun the PR regression workflow. It makes at most three API *requests* (which may have provider-specific credit costs), writes no data, and checks Day 1291 and 1293. No credentials should appear in comments, logs, commits, or chat.
+
+**Do not treat Serper discovery or full-text automation as established until that live provider test succeeds.** GitHub Actions provider mocking and successful code compilation do not establish a fresh post can be imported. Existing source JSON and \`main\` remain untouched.
