@@ -80,7 +80,7 @@ Closing the issue triggers the ingestion pipeline:
 ## 5. Background Discovery & Auto-Closing
 
 - **`bing-cron.yml`**: Runs daily at `12:00 UTC`. Uses `scripts/auto_fetch_bing.py` with `urllib` and Beautiful Soup to search for missing day numbers within the most recent 60 days. It logs how many result links were decoded and why candidates were rejected. Decodes Bing `/ck/a?!...&u=a1<base64>` redirects. When a post is found, it automatically closes the corresponding open issue with an auto-closed note!
-- **`linkedin-discovery.yml`**: Runs daily at `03:17 UTC`. Uses `scripts/discover-linkedin-posts.mjs` to search for missing posts in the preceding 60 days, including the current calculated day. It accepts only post permalinks from the expected author and content containing the matching day and challenge hashtag. The importer preserves all existing entries, even when multiple posts share a day number.
+- **`linkedin-discovery.yml`**: Now runs at `03:17 UTC` for **DSA metrics only**. The old Node discovery script remains in the repository for testing/manual review, but no longer runs in parallel as a scheduled second writer to `linkedin-posts.json`. The Python Bing/Google workflow is the sole scheduled automatic post importer.
 
 ---
 
@@ -121,3 +121,38 @@ The default scheduled importer still supports Bing and manually completed GitHub
 - Search providers only discover candidates: no author/day verification → no import.
 - If Google/Serper search fails, the importer logs a warning and continues with other sources, preserving source data.
 - Public web searches have independently found an archived post for Day 1152, and an indexed mention of Day 1257, but these are **not** proof that every intervening post is indexed or accessible.
+
+---
+
+## 8. Follow-up review — actual Stage 2 results and quality labeling
+
+The comparison against another independent engineering review found a few assertions needed correction:
+- `bing-cron.yml`, `process-issue.yml`, and the DSA job already shared the `posts-json` concurrency group before this update. Scheduled DSA metrics no longer mutate the LinkedIn archive.
+- The bounded Google scheduler rotates older **eligible** days; however the main importer still restricts automatic backfill to the previous 60 days. Historical gaps outside that window require a separately reviewed export or manual correction.
+- A CAPTCHA solver was not necessary in the observed search results; neither Google nor Bing CI probes showed an identified CAPTCHA.
+
+**Real public-post fetching was tested on November 28, 2026 from a GitHub Actions Ubuntu runner** (run `46160661393`), without cookies, authentication, or CAPTCHA solving:
+
+| Existing archived source | HTTP | JSON-LD text | Historical archive text |
+| --- | --- | --- | --- |
+| Day 1081 /posts permalink | 200 | 340 characters | 427 characters |
+| Day 1152 /feed/update permalink | 200 | 299 characters | 348 characters |
+| Day 1255 lnkd.in short link | 301 | Not fetched beyond redirect in probe | 247 characters |
+
+Day 1255's redirect leads to a genuine `/posts/mahajanshivam_...-share-...` permalink. The candidate parser now accepts post URLs ending in `-activity-ID-suffix`, `-share-ID-suffix`, or `-ugcPost-ID-suffix`, but does **not** infer that a share URN with a different numeric identifier equals an activity URN.
+
+**Important:** Public JSON-LD or OpenGraph text can be shorter than the original export record, even if it does not visibly end in `...`. The importer rejects obvious ellipsis-truncated metadata and labels every new public-source import with `contentStatus: 'public_excerpt_unverified'`. The blog displays a disclosure; it must never claim this text is a verified full LinkedIn export.
+
+Manual GitHub Issue `MANUAL:` blocks are tagged as `contentStatus: 'manual'`. Existing historical entries remain untouched.
+
+The Google Alerts fetcher validates redirect destinations *before* following redirects. The Python importer caps ordinary Bing searches to 12/day by default (`BING_DAILY_QUERY_BUDGET`, maximum 20), alongside the optional Serper query budget.
+
+## 9. Outstanding work before dependable full-text automation
+
+- Prove an actual Serper or Google Alerts **Stage 1** result from a GitHub runner using a configured provider. Mocked tests and a mobile-browser screenshot do not count.
+- Verify full-source text completeness independently, preferably by comparing against the user-owned LinkedIn export. A JSON-LD `articleBody` field alone is **not** proof of completeness.
+- Reconcile the 8 older missing day numbers and the newer missing days against the LinkedIn export without altering original records; preserve original share/activity identifiers and short links.
+- Add an opt-in review path for URLs found when the complete text is not available. Currently the importer can archive a labeled public excerpt; it does not provide a full editorial approval queue.
+- Preserve the distinction between a missing post in search and a post that genuinely never existed or was renumbered.
+
+To re-run the read-only public content investigation, inspect `scripts/probe_linkedin_public_content.py`. Do not enable network probes on every PR build: this requires explicit controlled execution.
