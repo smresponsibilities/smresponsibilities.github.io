@@ -12,6 +12,7 @@ export function linkedInEmbedUrl(value) {
   if (/^\/feed\/update\/urn:li:(?:share|activity):\d+\/?$/.test(pathname)) {
     return 'https://www.linkedin.com/embed' + pathname.replace(/\/$/, '');
   }
-  const activityId = pathname.match(/^\/posts\/mahajanshivam_[^/]*-activity-(\d+)-[^/]+\/?$/)?.[1];
-  return activityId ? 'https://www.linkedin.com/embed/feed/update/urn:li:activity:' + activityId : null;
+  const post = pathname.match(/^\/posts\/mahajanshivam_[^/]*-(activity|share|ugcPost)-(\d+)-[^/]+\/?$/);
+  if (!post) return null;
+  return 'https://www.linkedin.com/embed/feed/update/urn:li:' + post[1] + ':' + post[2];
 }
