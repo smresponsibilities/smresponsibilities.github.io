@@ -53,3 +53,56 @@ def extract_public_text(markup):
             return None, 'truncated_meta'
         return desc, 'og_description'
     return None, 'no_public_description'
+
+from datetime import datetime
+from urllib.parse import urlsplit
+from linkedin_identity import post_identity
+
+def verified_post(markup, requested_url):
+    expected = post_identity(requested_url)
+    if not expected:
+        raise ValueError('VALIDATION_FAILED')
+    soup = BeautifulSoup(markup, 'html.parser')
+    def roots(node):
+        if isinstance(node, list):
+            for item in node:
+                yield from roots(item)
+        elif isinstance(node, dict):
+            types = node.get('@type', [])
+            if types == 'SocialMediaPosting' or isinstance(types, list) and 'SocialMediaPosting' in types:
+                yield node
+            elif '@graph' in node:
+                yield from roots(node['@graph'])
+    for block in soup.select('script[type="application/ld+json"]'):
+        try:
+            payload = json.loads(block.string or block.get_text())
+        except (ValueError, TypeError):
+            continue
+        for node in roots(payload):
+            identity = node.get('@id') or node.get('url')
+            if post_identity(identity) != expected:
+                continue
+            author = node.get('author')
+            if not isinstance(author, dict):
+                raise ValueError('REJECTED_AUTHOR')
+            parsed = urlsplit(author.get('url') or '')
+            if (parsed.scheme != 'https' or parsed.username or parsed.password
+                or parsed.port not in (None, 443)
+                or not re.fullmatch(r'(?:[a-z]{2,3}\.|www\.)?linkedin\.com', parsed.hostname or '')
+                or parsed.path.rstrip('/').lower() != '/in/mahajanshivam'):
+                raise ValueError('REJECTED_AUTHOR')
+            body = node.get('articleBody')
+            if looks_truncated(body):
+                raise ValueError('VALIDATION_FAILED')
+            days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', body))
+            if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', body):
+                raise ValueError('VALIDATION_FAILED')
+            stamp = node.get('datePublished')
+            if not isinstance(stamp, str):
+                raise ValueError('VALIDATION_FAILED')
+            published = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+            if published.tzinfo is None:
+                raise ValueError('VALIDATION_FAILED')
+            return dict(day=int(days.pop()), content=body.strip(), publishedAt=stamp,
+                        url=identity, contentStatus='public_json_ld')
+    raise ValueError('VALIDATION_FAILED')
