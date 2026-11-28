@@ -99,5 +99,25 @@ class GoogleDiscoveryTest(unittest.TestCase):
 
 
 
+    def test_broad_search_uses_one_month_window_and_twenty_results(self):
+        response = MagicMock()
+        response.read.return_value = json.dumps({'organic': [{'link': POST}]}).encode('utf-8')
+        response.__enter__.return_value = response
+        with patch.object(g.urllib.request, 'urlopen', return_value=response) as opened:
+            self.assertEqual(g.search_google_recent('fake-key'), [POST])
+            body = json.loads(opened.call_args.args[0].data)
+            self.assertEqual(body['num'], 20)
+            self.assertEqual(body['tbs'], 'qdr:m')
+            self.assertEqual(body['gl'], 'in')
+            self.assertNotIn('day1291', body['q'])
+            self.assertIn('2002daysofcode', body['q'])
+
+    def test_day_hint_is_never_parsed_from_a_google_search_query(self):
+        self.assertEqual(g.day_hint_from_url(POST), 1291)
+        self.assertEqual(g.day_hint_from_url('https://www.google.com/search?q=mahajanshivam_day1291'), None)
+        self.assertEqual(g.day_hint_from_url(ANOTHER), None)
+        self.assertEqual(g.day_hint_from_url('https://www.linkedin.com/posts/mahajanshivam_project-launch-activity-12345678-AbCd'), None)
+
+
 if __name__ == '__main__':
     unittest.main()
