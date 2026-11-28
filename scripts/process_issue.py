@@ -133,8 +133,12 @@ if milestone:
     rec['milestone'] = milestone
 
 posts.sort(key=lambda p: p['day'])
-with open(path, 'w', encoding='utf-8') as file:
+temp_path = path + '.tmp'
+with open(temp_path, 'w', encoding='utf-8') as file:
     json.dump(posts, file, indent=2, ensure_ascii=False)
+    file.flush()
+    os.fsync(file.fileno())
+os.replace(temp_path, path)
 
 # Build summary comment
 tags = []
