@@ -56,14 +56,70 @@ def fetch_post_content(url):
             print(f'LinkedIn source exceeded safety limit: {url}')
             return None
         text, source = extract_public_text(html)
-        if not text:
-            print(f'LinkedIn content rejected ({source}): {url}')
+        if not text or source != 'json_ld_articleBody':
+            # OpenGraph is a preview, even without an obvious ellipsis. Do not
+            # publish it as a complete post; route its URL for manual review.
+            print(f'LinkedIn public content requires manual review ({source}): {url}')
             return None
-        print(f'LinkedIn public content source: {source}, {len(text)} characters')
+        print(f'LinkedIn structured source: {source}, {len(text)} characters')
         return text
     except Exception as e:
         print(f'Failed to fetch LinkedIn source from {url}: {type(e).__name__}: {e}')
     return None
+
+def queue_review(day, candidate, reason):
+    """Idempotently surface an author-validated URL for human review.
+
+    A daily issue remains open; the importer never writes incomplete excerpts
+    into the canonical archive or silently closes a review issue.
+    """
+    if not candidate.startswith('https://www.linkedin.com/posts/mahajanshivam_'):
+        return False
+    try:
+        listing = subprocess.run(
+            ['gh', 'issue', 'list', '--state', 'open', '--label', 'daily-post',
+             '--search', f'"Day {day}" in:title', '--json', 'number,title'],
+            check=True, capture_output=True, text=True, timeout=12,
+        )
+        issues = json.loads(listing.stdout or '[]')
+        exact = next((issue for issue in issues if issue.get('title') == f'Day {day}'), None)
+        if exact:
+            number = str(exact['number'])
+            viewed = subprocess.run(
+                ['gh', 'issue', 'view', number, '--json', 'body,comments'],
+                check=True, capture_output=True, text=True, timeout=12,
+            )
+            details = json.loads(viewed.stdout or '{}')
+            existing = (details.get('body') or '') + '\n' + '\n'.join(
+                comment.get('body') or '' for comment in details.get('comments', []))
+            if candidate in existing:
+                return True
+            subprocess.run(
+                ['gh', 'issue', 'comment', number, '--body',
+                 f'LinkedIn candidate requires manual verification ({reason}).\n'
+                 f'URL: {candidate}\n'
+                 'Public text could not be verified as a complete structured body. '
+                 'Provide a complete MANUAL: block before closing this issue.'],
+                check=True, capture_output=True, text=True, timeout=12,
+            )
+        else:
+            subprocess.run(['gh', 'label', 'create', 'needs-manual', '--color', 'd93f0b', '--force'],
+                           check=True, capture_output=True, text=True, timeout=12)
+            subprocess.run(
+                ['gh', 'issue', 'create', '--title', f'Day {day}',
+                 '--label', 'daily-post', '--label', 'needs-manual',
+                 '--body', f'Unverified LinkedIn candidate ({reason})\n'
+                           f'URL: {candidate}\n\n'
+                           'Paste complete original text after MANUAL: and close the issue. '
+                           'Until reviewed, this candidate is NOT in the public archive.'],
+                check=True, capture_output=True, text=True, timeout=12,
+            )
+        print(f'Queued review for Day {day}; not published: {reason}')
+        return True
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        print(f'::warning::Could not queue Day {day} review ({type(exc).__name__})')
+        return False
+
 
 def main():
     json_path = 'src/data/linkedin-posts.json'
@@ -176,6 +232,7 @@ def main():
             content = broad_content_cache.get(post_url) or fetch_post_content(post_url)
             if not content:
                 rejects["no_description"] += 1
+                queue_review(day, post_url, 'no_verified_jsonld')
                 continue
             if post_path.startswith('/feed/update/') and not re.search(r'\bShivam Mahajan\b', content, re.IGNORECASE):
                 rejects["wrong_author"] += 1
@@ -191,7 +248,7 @@ def main():
                 "day": day,
                 "date": post_date,
                 "content": content,
-                "contentStatus": "public_excerpt_unverified",
+                "contentStatus": "public_json_ld",
                 "discoverySource": "google_alerts" if post_url in feed_links else ("serpapi" if post_url in google_links else "bing"),
                 "url": post_url
             }
