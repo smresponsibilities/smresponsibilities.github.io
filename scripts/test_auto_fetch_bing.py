@@ -23,14 +23,16 @@ class FixedDate(date):
 
 class BingTest(unittest.TestCase):
     def run_import(self, content, missing=1256, search_error=None, bing_html=None,
-                   google_links=None, alert_links=None, broad_links=None):
+                   google_links=None, alert_links=None, broad_links=None,
+                   broad_error=None, rerun=False):
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
                 os.chdir(directory)
                 path = Path('src/data/linkedin-posts.json')
                 path.parent.mkdir(parents=True)
-                path.write_text(json.dumps([{'day': day} for day in range(1196, 1257) if day != missing]))
+                missing_days = set(missing) if isinstance(missing, (list, tuple, set)) else {missing}
+                path.write_text(json.dumps([{'day': day, 'content': 'historical'} for day in range(1196, 1257) if day not in missing_days]))
                 env = {
                     'SERPER_API_KEY': 'mock-key' if google_links is not None or broad_links is not None else '',
                     'GOOGLE_ALERT_RSS_URL': 'https://www.google.com/alerts/feeds/mock' if alert_links is not None else ''
@@ -40,13 +42,19 @@ class BingTest(unittest.TestCase):
                       patch.object(bing, 'fetch_html',
                                    return_value=bing_html if bing_html is not None else f'<a href="{URL}">post</a>',
                                    side_effect=search_error),
-                      patch.object(bing, 'fetch_post_content', return_value=content),
+                      patch.object(bing, 'fetch_post_content',
+                                   side_effect=(lambda url: content.get(url)) if isinstance(content, dict) else None,
+                                   return_value=None if isinstance(content, dict) else content),
                       patch.object(bing, 'search_google_day', return_value=google_links or []),
-                      patch.object(bing, 'search_google_recent', return_value=broad_links or []),
-                      patch.object(bing, 'fetch_alert_feed', return_value={missing: alert_links or []}),
+                      patch.object(bing, 'search_google_recent', return_value=broad_links or [], side_effect=broad_error),
+                      patch.object(bing, 'fetch_alert_feed', return_value={d: alert_links or [] for d in missing_days}),
                       patch.object(bing.subprocess, 'run'),
                       contextlib.redirect_stdout(io.StringIO())):
                     bing.main()
+                    first = path.read_bytes()
+                    if rerun:
+                        bing.main()
+                        self.assertEqual(path.read_bytes(), first, 'Second identical discovery run must be a no-op')
                 return json.loads(path.read_text(encoding='utf-8'))
             finally:
                 os.chdir(previous)
@@ -103,6 +111,25 @@ class BingTest(unittest.TestCase):
             bing_html='<html>No result</html>',
             broad_links=[URL])
         self.assertFalse(any(post['day'] == 1256 for post in posts))
+
+
+    def test_single_broad_search_can_import_two_distinct_days(self):
+        first = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234-test'
+        second = URL
+        posts = self.run_import(
+            {first: '#day1255 of #2002daysofcode', second: '#day1256 of #2002daysofcode'},
+            missing=[1255, 1256],
+            bing_html='<html>No Bing result cards</html>',
+            broad_links=[second, first],
+            rerun=True)
+        self.assertEqual([p['day'] for p in posts if p['day'] in (1255, 1256)], [1255, 1256])
+        self.assertEqual([p['discoverySource'] for p in posts if p['day'] in (1255, 1256)], ['serper', 'serper'])
+
+    def test_broad_provider_outage_falls_back_to_bing(self):
+        posts = self.run_import(
+            '#day1256 of #2002daysofcode',
+            broad_links=[], broad_error=TimeoutError('structured search unavailable'))
+        self.assertEqual(next(p for p in posts if p['day'] == 1256)['discoverySource'], 'bing')
 
 
 if __name__ == '__main__':
