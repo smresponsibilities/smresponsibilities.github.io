@@ -14,7 +14,9 @@ from urllib.parse import urlsplit, urljoin, parse_qs, unquote, urlencode
 ROOT = Path(__file__).resolve().parents[1]
 REPO = 'smresponsibilities/smresponsibilities.github.io'
 # Public post identities from Shares.csv; scoring only, never search inputs.
-EXPECTED = {1081: 'share:7454555091623129089', 1255: 'share:7517608788263124993',
+EXPECTED = {1152: 'share:7480655586670415873', 841: 'share:7367595153366138881',
+            1250: 'share:7515768216137207809', 527: 'ugcPost:7253778144543821824',
+            666: 'share:7304351541350604802', 1081: 'share:7454555091623129089', 1255: 'share:7517608788263124993',
             1291: 'share:7530619323225100289', 1293: 'share:7531386715555545089'}
 KINDS = r'(activity|share|ugcPost)'
 
@@ -87,7 +89,8 @@ def extract(page, engine):
 
 def classify(status, final, title, body, cards, hits, engine):
     signal = (title + ' ' + body).lower()
-    if status in (403, 429) or '/sorry/' in final or 'consent.google' in final or any(s in signal for s in ('unusual traffic', 'verify you are human', 'captcha')):
+    challenge_text = any(s in signal for s in ('unusual traffic', 'verify you are human', 'complete the captcha'))
+    if status in (403, 429) or '/sorry/' in final or 'consent.google' in final or (not cards and challenge_text):
         return 'CHALLENGED_CAPTCHA'
     if status != 200:
         return 'ERROR'
@@ -99,7 +102,7 @@ def classify(status, final, title, body, cards, hits, engine):
 
 def queries(days):
     for engine in ('google', 'bing'):
-        for day in [None, *days]:
+        for day in [*days, None]:
             term = '2002daysofcode' if day is None else 'day' + str(day)
             variants = [('site', 'site:linkedin.com/posts/mahajanshivam_ "' + term + '"'),
                         ('non-site', '"mahajanshivam" "' + term + '" linkedin')]
@@ -120,12 +123,12 @@ def run_query(spec, fetch):
         page = fetch(url)
         hits, cards = extract(page, engine)
         title = page.css('title::text').get('') or ''
-        body = page.body
+        body = ' '.join(page.css('body ::text').getall())
         if isinstance(body, bytes):
             body = body.decode('utf-8', errors='replace')
         state = classify(page.status, str(page.url), title, body, cards, hits, engine)
         row.update(http_status=page.status, page_title=title, status_class=state, organic_cards=cards,
-                   matched_urls=hits if state.startswith('OK_') else {})
+                   matched_urls=hits, final_url=str(page.url))
     except Exception as exc:
         row.update(status_class='ERROR', error=str(exc))
     row['elapsed_ms'] = round((time.monotonic() - start)*1000)
@@ -133,7 +136,7 @@ def run_query(spec, fetch):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument('--days', default='1081,1255,1291,1293')
+    p.add_argument('--days', default='1152,1081,841,1250,1255,1291,1293')
     p.add_argument('--real-chrome', action='store_true')
     p.add_argument('--headed', action='store_true')
     p.add_argument('--dispatch', action='store_true')
@@ -150,6 +153,8 @@ def main():
                              google_search=False, disable_resources=False, locale='en-IN',
                              timezone_id='Asia/Kolkata') as session:
             for spec in browser:
+                if spec[0] == 'google':
+                    time.sleep(3.5)
                 rows.append(run_query(spec, lambda url: session.fetch(url, wait=1500, timeout=20000)))
     except Exception as exc:
         done = {(r['engine'],r['mode'],r['query_type'],r['day']) for r in rows}
@@ -159,7 +164,8 @@ def main():
                                  error=str(exc), matched_urls={}, organic_cards=0, elapsed_ms=0))
     archived = archive_ids(json.loads((ROOT/'src/data/linkedin-posts.json').read_text(encoding='utf-8')))
     new = {}
-    for row in rows:
+    for index, row in enumerate(rows, 1):
+        row['query_index'] = index
         hits = row['matched_urls']
         missing = {k:v for k,v in hits.items() if k not in archived}
         new.update(missing)
