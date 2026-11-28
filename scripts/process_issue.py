@@ -58,6 +58,7 @@ if man_m:
     if len(raw_man) > 10:
         content = raw_man
 
+manual_provided = bool(content)
 if not content and url:
     try:
         r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=12)
@@ -109,7 +110,7 @@ else:
 rec.update({'date': rec.get('date') or d, 'content': content})
 # A user-supplied MANUAL block is reviewed content. Public LinkedIn HTML
 # may omit text even when its structured data lacks an ellipsis.
-rec['contentStatus'] = 'manual' if man_m or easter_egg else 'public_excerpt_unverified'
+rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_excerpt_unverified'
 if url and not rec.get('url'):
     rec['url'] = url
 # Preserve an existing source permalink when the supplied URL is merely
