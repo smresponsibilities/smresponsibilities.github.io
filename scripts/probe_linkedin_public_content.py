@@ -65,6 +65,11 @@ def normalized(value):
 
 def diff_text(original, live):
     print(f'  compare: archived={len(original)} live={len(live)} normalized_archived={len(normalized(original))} normalized_live={len(normalized(live))}', flush=True)
+    # The historical LinkedIn CSV was imported with literal quotation
+    # marks around line breaks; check that removing only those markers
+    # restores the full visible post, not merely a high similarity score.
+    csv_cleaned = original.replace('" "" "', '\\n\\n').replace('" "', '\\n').strip(' "')
+    print(f'  csv-cleaned: exact={csv_cleaned == live} normalized_exact={normalized(csv_cleaned) == normalized(live)} cleaned_len={len(csv_cleaned)}', flush=True)
     for title, a, b in [('raw', original, live), ('whitespace-normalized', normalized(original), normalized(live))]:
         matcher = difflib.SequenceMatcher(a=a, b=b, autojunk=False)
         edits = [(kind, a1, a2, b1, b2) for kind, a1, a2, b1, b2 in matcher.get_opcodes() if kind != 'equal']
