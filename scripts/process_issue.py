@@ -107,8 +107,10 @@ else:
     posts.append(rec)
 
 rec.update({'date': rec.get('date') or d, 'content': content})
-if url:
+if url and not rec.get('url'):
     rec['url'] = url
+# Preserve an existing source permalink when the supplied URL is merely
+# another representation of the same activity (e.g. encoded feed URN).
 if easter_egg:
     rec['easterEgg'] = easter_egg
 else:
