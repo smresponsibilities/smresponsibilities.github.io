@@ -12,7 +12,7 @@ TEMPLATE = 'Paste the LinkedIn post URL here, or add a block starting with MANUA
 
 class ProcessIssueTest(unittest.TestCase):
     def process(self, body, existing=None, title='Day 1255', return_all=False,
-                response_html='<meta property="og:description" content="Day 1255 coding post">'):
+                response_html='<script type="application/ld+json">{"@type":"SocialMediaPosting","articleBody":"#day1255 of #2002daysofcode. Verified coding note."}</script>'):
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
@@ -106,6 +106,21 @@ class ProcessIssueTest(unittest.TestCase):
                       'date': '2026-10-18', 'milestone': 'Keep me'}
         posts = self.process(url, existing=[historical], return_all=True)
         self.assertEqual(posts, [historical])
+
+
+    def test_nontruncated_opengraph_preview_requires_manual_review(self):
+        with self.assertRaises(SystemExit):
+            self.process(
+                'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC',
+                response_html='<meta property="og:description" content="#day1255 of #2002daysofcode Leetcode: 3999. Brief teaser">'
+            )
+
+    def test_wrong_day_in_json_ld_cannot_be_archived_as_today(self):
+        with self.assertRaises(SystemExit):
+            self.process(
+                'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC',
+                response_html='<script type="application/ld+json">{"@type":"SocialMediaPosting","articleBody":"#day1256 of #2002daysofcode Leetcode: 3901."}</script>'
+            )
 
 
 if __name__ == '__main__':
