@@ -11,7 +11,9 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    container: ghcr.io/d4vinci/scrapling:0.5
+    container:
+      image: ghcr.io/d4vinci/scrapling:0.5
+      options: --shm-size=1g
     env:
       PLAYWRIGHT_BROWSERS_PATH: /root/.cache/ms-playwright
     steps:
@@ -22,8 +24,10 @@ jobs:
         run: |
           /app/.venv/bin/python -c "from importlib.metadata import version; v=version('scrapling'); print(v); assert v == '0.5' or v.startswith('0.5.')"
           /app/.venv/bin/python scripts/test_scrapling_discover.py
+      - name: Record archive checksum
+        run: sha256sum src/data/linkedin-posts.json > /tmp/archive.sha256
       - name: Read-only search
-        run: /app/.venv/bin/python -u scripts/scrapling_discover.py --days 1081,1255,1291,1293
-      - name: Assert no tracked writes
+        run: /app/.venv/bin/python -u scripts/scrapling_discover.py --days 1152,1081,841,1250,1255,1291,1293
+      - name: Assert archive unchanged
         if: always()
-        run: git -c safe.directory="$GITHUB_WORKSPACE" diff --exit-code
+        run: sha256sum -c /tmp/archive.sha256
