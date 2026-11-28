@@ -1,0 +1,64 @@
+name: LinkedIn live read-only probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/linkedin-live-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Probe public sources
+        run: |
+          python -u - <<'PY'
+          import requests, json, re
+          from bs4 import BeautifulSoup
+          from urllib.parse import urlsplit, urljoin
+          import sys
+          sys.path.insert(0, 'scripts')
+          from linkedin_content import looks_truncated
+          headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36'}
+          def nodes(x):
+              if isinstance(x,dict):
+                  if 'SocialMediaPosting' in x.get('@type',[]): yield x
+                  for v in x.values(): yield from nodes(v)
+              elif isinstance(x,list):
+                  for v in x: yield from nodes(v)
+          try:
+              u='https://www.linkedin.com/feed/update/urn:li:activity:7462883162759520256/'
+              for i in range(4):
+                  r=requests.get(u,headers=headers,timeout=15,allow_redirects=False)
+                  print('URN HTTP',r.status_code,urlsplit(u).path)
+                  if not r.is_redirect: break
+                  u=urljoin(u,r.headers['Location'])
+                  if urlsplit(u).hostname not in ('linkedin.com','www.linkedin.com','in.linkedin.com') or urlsplit(u).scheme!='https': raise ValueError('unsafe redirect')
+              s=BeautifulSoup(r.text,'html.parser')
+              print('canonical',s.select_one('link[rel=canonical]').get('href') if s.select_one('link[rel=canonical]') else None)
+              for b in s.select('script[type="application/ld+json"]'):
+                  try: data=json.loads(b.get_text())
+                  except ValueError: continue
+                  for n in nodes(data):
+                      body=n.get('articleBody')
+                      print('posting',json.dumps({'author':n.get('author'),'url':n.get('url'),'id':n.get('@id'),'length':len(body or ''),'days':re.findall(r'#day\d+',body or '',re.I),'truncated':looks_truncated(body)},ensure_ascii=True)[:2000])
+          except Exception as e: print('URN error',type(e).__name__,str(e)[:200])
+          for term in ('2002daysofcode','day1291','day1293'):
+              q=f'site:linkedin.com/posts/ "mahajanshivam" "{term}"'
+              try:
+                  r=requests.get('https://www.bing.com/search',params={'q':q,'cc':'IN','setlang':'en'},headers=headers,timeout=15)
+                  s=BeautifulSoup(r.text,'html.parser')
+                  print('BING',term,r.status_code,[(a.get_text(' ',strip=True)[:100],a.get('href','')[:350]) for a in s.select('li.b_algo h2 a')][:10])
+              except Exception as e: print('BING error',type(e).__name__)
+              try:
+                  r=requests.post('https://api.tavily.com/search',headers={'X-Tavily-Access-Mode':'keyless'},json={'query':q,'include_domains':['linkedin.com'],'max_results':5},timeout=20)
+                  print('TAVILY',term,r.status_code)
+                  if r.ok: print([(x.get('title'),x.get('url')) for x in r.json().get('results',[])])
+                  else: print(r.text[:300])
+              except Exception as e: print('TAVILY error',type(e).__name__)
+          PY
