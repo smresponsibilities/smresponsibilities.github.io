@@ -90,5 +90,23 @@ class ProcessIssueTest(unittest.TestCase):
             )
 
 
+    def test_manual_body_upgrades_prior_public_excerpt(self):
+        url = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC'
+        archived = [{'day': 1255, 'url': url, 'content': '#day1255 snippet',
+                     'contentStatus': 'public_excerpt_unverified'}]
+        body = url + '\nMANUAL:\n#day1255 of #2002daysofcode\nLeetcode: 3900. Full verified post body.'
+        posts = self.process(body, existing=archived, return_all=True)
+        self.assertEqual(len(posts), 1)
+        self.assertEqual(posts[0]['contentStatus'], 'manual')
+        self.assertIn('Full verified post body', posts[0]['content'])
+
+    def test_public_metadata_cannot_downgrade_existing_historical_full_text(self):
+        url = 'https://www.linkedin.com/posts/mahajanshivam_day1255-2002daysofcode-activity-1234567890-ABC'
+        historical = {'day': 1255, 'url': url, 'content': 'Complete historical author-verified original',
+                      'date': '2026-10-18', 'milestone': 'Keep me'}
+        posts = self.process(url, existing=[historical], return_all=True)
+        self.assertEqual(posts, [historical])
+
+
 if __name__ == '__main__':
     unittest.main()
