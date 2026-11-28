@@ -22,7 +22,8 @@ class FixedDate(date):
 
 
 class BingTest(unittest.TestCase):
-    def run_import(self, content, missing=1256, search_error=None):
+    def run_import(self, content, missing=1256, search_error=None, bing_html=None,
+                   google_links=None, alert_links=None):
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
@@ -30,7 +31,20 @@ class BingTest(unittest.TestCase):
                 path = Path('src/data/linkedin-posts.json')
                 path.parent.mkdir(parents=True)
                 path.write_text(json.dumps([{'day': day} for day in range(1196, 1257) if day != missing]))
-                with patch.object(bing, 'date', FixedDate), patch.object(bing, 'fetch_html', return_value=f'<a href="{URL}">post</a>', side_effect=search_error), patch.object(bing, 'fetch_post_content', return_value=content), patch.object(bing.subprocess, 'run'), contextlib.redirect_stdout(io.StringIO()):
+                env = {
+                    'SERPER_API_KEY': 'mock-key' if google_links is not None else '',
+                    'GOOGLE_ALERT_RSS_URL': 'https://www.google.com/alerts/feeds/mock' if alert_links is not None else ''
+                }
+                with (patch.dict(os.environ, env),
+                      patch.object(bing, 'date', FixedDate),
+                      patch.object(bing, 'fetch_html',
+                                   return_value=bing_html if bing_html is not None else f'<a href="{URL}">post</a>',
+                                   side_effect=search_error),
+                      patch.object(bing, 'fetch_post_content', return_value=content),
+                      patch.object(bing, 'search_google_day', return_value=google_links or []),
+                      patch.object(bing, 'fetch_alert_feed', return_value={missing: alert_links or []}),
+                      patch.object(bing.subprocess, 'run'),
+                      contextlib.redirect_stdout(io.StringIO())):
                     bing.main()
                 return json.loads(path.read_text(encoding='utf-8'))
             finally:
@@ -54,6 +68,24 @@ class BingTest(unittest.TestCase):
     def test_search_outage_fails_visibly(self):
         with self.assertRaisesRegex(RuntimeError, 'All Bing requests failed'):
             self.run_import('', search_error=OSError('offline'))
+
+    def test_google_search_fallback_imports_only_verified_post(self):
+        posts = self.run_import(
+            '#day1256 of #2002daysofcode', bing_html='<html>Search results missing</html>',
+            google_links=[URL])
+        self.assertEqual(next(post for post in posts if post['day'] == 1256)['url'], URL)
+
+    def test_google_candidate_cannot_override_matching_day_validation(self):
+        posts = self.run_import(
+            '#day1257 of #2002daysofcode', bing_html='<html>No Bing links</html>',
+            google_links=[URL])
+        self.assertFalse(any(post['day'] == 1256 for post in posts))
+
+    def test_alert_feed_imports_without_google_api_key(self):
+        posts = self.run_import(
+            '#day1256 of #2002daysofcode', bing_html='<html>No Bing links</html>',
+            alert_links=[URL])
+        self.assertEqual(next(post for post in posts if post['day'] == 1256)['url'], URL)
 
 
 if __name__ == '__main__':
