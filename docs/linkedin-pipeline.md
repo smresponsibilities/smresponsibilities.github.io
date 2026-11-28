@@ -92,3 +92,32 @@ Closing the issue triggers the ingestion pipeline:
 - **URL-less updates are valid.** `MANUAL:` and `GLITCH:` records can render without inventing an original LinkedIn URL. The blog only offers an embed when the URL can be verified as an embeddable LinkedIn permalink.
 - **Not a full LinkedIn backup.** The discovery workflows only ingest verifiable Days-of-Code posts found through Bing. They do not synchronize arbitrary posts, private posts, comments, edits, impressions or media attachments.
 - **Before merging any ingestion changes:** run `python scripts/test_process_issue.py`, `python scripts/test_auto_fetch_bing.py`, `node scripts/test-discover-linkedin-posts.mjs`, `node scripts/test-linkedin-integrity.mjs`, and `npm run build`. The build runs `scripts/test-blog-output.mjs` to catch duplicate pages and broken links. Pull requests run these checks without deploying GitHub Pages.
+
+---
+
+## 7. Optional Google discovery fallback (configured after review)
+
+The default scheduled importer still supports Bing and manually completed GitHub issues. It now also supports **two independent, opt-in Google sources**. Neither requires automated CAPTCHA solving or authenticated LinkedIn sessions.
+
+### A. Google Search results using Serper (optional)
+
+1. Create an account on https://serper.dev and obtain an API key. This is a third-party provider of structured Google search results, **not** an official Google Search API. Its advertised free signup allowance may change; monitor consumption.
+2. Add an Actions repository secret named `SERPER_API_KEY` in the GitHub repository's **Settings → Secrets and variables → Actions**. Never put the key in the repository, a pull request, an issue, or a log.
+3. After the PR is merged, the `bing-cron.yml` importer will use up to **8** Google queries per run as optional candidate discovery, favoring the latest missing days and rotating through the older backlog. The `GOOGLE_DAILY_QUERY_BUDGET` environment variable caps queries at 16.
+4. Every candidate must have a canonical `/posts/mahajanshivam_...` permalink. Results and snippets **are not trusted as original post content**: the importer still fetches the source description and verifies `#dayN` before writing.
+
+### B. Google Alerts RSS (optional)
+
+1. Create an Alert at https://www.google.com/alerts for `site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"`.
+2. If your account offers **Deliver to → RSS feed**, select it and copy the generated feed URL.
+3. Add the feed URL as the Actions repository secret `GOOGLE_ALERT_RSS_URL`. The importer reads only `https://www.google.com/alerts/feeds/...` (or `www.google.co.in`) feed URLs and scans links without trusting titles alone.
+4. This depends on what Google indexes and sends to your Alert. It cannot guarantee complete or real-time discovery, and the feed may contain nothing relevant.
+
+### Failure handling and safety
+
+- If neither secret is configured, the existing Bing + manual issue behavior remains unchanged.
+- Google HTML search scraping is deliberately *not* an automated fallback; tests on GitHub runners returned search shells without genuine LinkedIn result links, despite working searches on a phone.
+- **Do not install CAPTCHA-solving services or share personal LinkedIn login cookies.** No actual CAPTCHA was confirmed in the runner responses. Scrapling v0.5 offers parsing, HTTP and browser fetchers but does not make missing search results reliable and adds dependencies and platform-compliance risk.
+- Search providers only discover candidates: no author/day verification → no import.
+- If Google/Serper search fails, the importer logs a warning and continues with other sources, preserving source data.
+- Public web searches have independently found an archived post for Day 1152, and an indexed mention of Day 1257, but these are **not** proof that every intervening post is indexed or accessible.
