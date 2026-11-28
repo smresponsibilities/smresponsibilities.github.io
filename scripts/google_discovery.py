@@ -78,15 +78,26 @@ def _serper_search(query, api_key, *, num=10, tbs=None):
     return serper_urls(json.loads(response_data))
 
 
+def estimated_serper_credits(num):
+    """Conservative budget allowance, not a verified provider invoice.
+
+    Third-party documentation reports a two-credit charge above 10 results;
+    the public Serper pricing page does not specify that threshold.
+    """
+    if not isinstance(num, int) or isinstance(num, bool) or not (1 <= num <= 100):
+        raise ValueError('Serper result count must be an integer from 1 to 100')
+    return 1 if num <= 10 else 2
+
+
 def search_google_day(day, api_key):
     query = f'site:linkedin.com/posts/mahajanshivam_ "day{day}"'
     return _serper_search(query, api_key)
 
 
-def search_google_recent(api_key):
+def search_google_recent(api_key, num=20):
     """One broad query may discover multiple recent days using one API request."""
     query = 'site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"'
-    return _serper_search(query, api_key, num=20, tbs='qdr:m')
+    return _serper_search(query, api_key, num=num, tbs='qdr:m')
 
 
 def day_hint_from_url(value):
