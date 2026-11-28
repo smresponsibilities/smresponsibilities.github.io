@@ -1,4 +1,4 @@
-name: Auto Fetch LinkedIn via Bing
+name: Auto Fetch LinkedIn (Free Sources)
 
 on:
   workflow_dispatch:
@@ -31,9 +31,12 @@ jobs:
         run: |
           pip install beautifulsoup4
 
-      - name: Run Bing Fetcher
+      - name: Run Free Search and Alerts Importer
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
+          GOOGLE_ALERT_RSS_URL: ${{ secrets.GOOGLE_ALERT_RSS_URL }}
+          FREE_SEARCH_DAILY_LIMIT: '3'
         run: python scripts/auto_fetch_bing.py
 
       - name: Commit and Push

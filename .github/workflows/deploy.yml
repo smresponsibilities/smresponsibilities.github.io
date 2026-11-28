@@ -27,9 +27,14 @@ jobs:
         run: |
           python scripts/test_process_issue.py
           python scripts/test_auto_fetch_bing.py
+          python scripts/test_google_discovery.py
+          python scripts/test_linkedin_sources.py
       - uses: actions/setup-node@v5
         with: { node-version: '22' }
-      - run: node scripts/test-discover-linkedin-posts.mjs
+      - name: Check LinkedIn discovery and integrity regressions
+        run: |
+          node scripts/test-discover-linkedin-posts.mjs
+          node scripts/test-linkedin-integrity.mjs
       - uses: withastro/action@v4
 
   deploy:

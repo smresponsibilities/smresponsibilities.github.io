@@ -1,7 +1,8 @@
 import os, re, json, subprocess, sys
 from datetime import date, timedelta
 import requests
-from bs4 import BeautifulSoup
+from linkedin_content import extract_public_text
+from linkedin_identity import same_source
 
 body = os.environ.get('ISSUE_BODY', '') or ''
 title = os.environ.get('ISSUE_TITLE', '')
@@ -57,11 +58,18 @@ if man_m:
     if len(raw_man) > 10:
         content = raw_man
 
+manual_provided = bool(content)
 if not content and url:
     try:
-        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=15)
-        og = BeautifulSoup(r.text, 'html.parser').find('meta', property='og:description')
-        content = og['content'].strip() if og and og.get('content') else None
+        r = requests.get(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}, timeout=12)
+        r.raise_for_status()
+        if '/authwall' in str(r.url):
+            say('LinkedIn redirected to a login page. Add a MANUAL: block instead.', True)
+        content, source = extract_public_text(r.text)
+        if not content or source != 'json_ld_articleBody':
+            say(f'LinkedIn returned only an unverified public preview ({source}); add the complete text in MANUAL: instead.', True)
+        if not re.search(rf'(?i)(?:^|\s)#day{day}\b', content):
+            say(f'LinkedIn body does not contain exact #day{day}; verify the URL or add a MANUAL: block.', True)
     except Exception as e:
         say(f'Fetch failed: {e}', True)
     if not content and not easter_egg:
@@ -77,14 +85,48 @@ if not content and not easter_egg:
 path = 'src/data/linkedin-posts.json'
 with open(path, encoding='utf-8') as file:
     posts = json.load(file)
-rec = next((p for p in posts if p.get('day') == day), None)
-if rec is None:
+day_matches = [p for p in posts if p.get('day') == day]
+url_match = next((p for p in posts if url and same_source(url, p.get('url'))), None)
+
+# Never rewrite a different day's original post or silently replace one of
+# several legitimate entries sharing a day number.
+if url_match is not None and url_match.get('day') != day:
+    say(f'This LinkedIn URL already belongs to Day {url_match["day"]}; review before changing it.', True)
+if url_match is not None:
+    rec = url_match
+elif url:
+    # A different URL identifies a separate publication even on the same day.
+    # Keep all original entries rather than replacing the first matching day.
+    rec = next((p for p in day_matches if not p.get('url')), None)
+    if rec is None:
+        rec = {'day': day}
+        posts.append(rec)
+elif len(day_matches) > 1:
+    say(f'Day {day} has {len(day_matches)} posts. Add the exact LinkedIn URL to select an entry; no data was changed.', True)
+elif day_matches:
+    rec = day_matches[0]
+else:
     rec = {'day': day}
     posts.append(rec)
 
-rec.update({'date': rec.get('date') or d, 'content': content})
-if url:
+# Public metadata cannot silently downgrade an already archived manual or
+# historical record. A valid MANUAL: block may always upgrade a public excerpt.
+# Retain curated historical fields and status when the URL already exists.
+keep_existing_text = (
+    url_match is not None and bool(rec.get('content')) and
+    rec.get('contentStatus') != 'public_excerpt_unverified' and
+    not manual_provided and not easter_egg
+)
+if keep_existing_text:
+    print(f'Existing authoritative or historical Day {day} text preserved; no public preview downgrade.')
+    rec['date'] = rec.get('date') or d
+else:
+    rec.update({'date': rec.get('date') or d, 'content': content})
+    rec['contentStatus'] = 'manual' if manual_provided or easter_egg else 'public_json_ld'
+if url and not rec.get('url'):
     rec['url'] = url
+# Preserve an existing source permalink when the supplied URL is merely
+# another representation of the same activity (e.g. encoded feed URN).
 if easter_egg:
     rec['easterEgg'] = easter_egg
 else:
@@ -93,8 +135,12 @@ if milestone:
     rec['milestone'] = milestone
 
 posts.sort(key=lambda p: p['day'])
-with open(path, 'w', encoding='utf-8') as file:
+temp_path = path + '.tmp'
+with open(temp_path, 'w', encoding='utf-8') as file:
     json.dump(posts, file, indent=2, ensure_ascii=False)
+    file.flush()
+    os.fsync(file.fileno())
+os.replace(temp_path, path)
 
 # Build summary comment
 tags = []
