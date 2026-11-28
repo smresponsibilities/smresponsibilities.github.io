@@ -283,6 +283,9 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
 
   <section>
     <h2 id="what-the-post-says">What the post says</h2>
+    {post.contentStatus === 'public_excerpt_unverified' && (
+      <p class="citation-note">This text was recovered from publicly available LinkedIn metadata and may be incomplete. See the original LinkedIn post for the complete publication.</p>
+    )}
     <p>{post.content}</p>
     {problemTitle && (
       <p class="citation-note">
