@@ -11,7 +11,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
-from google_discovery import canonical_post_url, serper_urls, day_hint_from_url
+from google_discovery import canonical_post_url, serper_urls, day_hint_from_url, estimated_serper_credits
 from linkedin_content import extract_public_text
 
 KEY = os.environ.get('SERPER_API_KEY', '').strip()
@@ -76,6 +76,12 @@ if __name__ == '__main__':
     if not KEY:
         print('SERPER_LIVE_PROBE_SKIPPED: SERPER_API_KEY not configured; 0 API calls.', flush=True)
     else:
+        # Conservative ceiling: 20 results may cost two credits even though
+        # Serper's public pricing page does not document a confirmed threshold.
+        estimate = sum(estimated_serper_credits(payload['num']) for _, payload in QUERIES)
+        if estimate > 4:
+            raise RuntimeError('Refusing to run a probe above its four-credit allowance')
+        print(f'SERPER_PROBE_ESTIMATED_MAX_CREDITS={estimate}; REQUESTS={len(QUERIES)}', flush=True)
         candidates = []
         for label, payload in QUERIES:
             candidates.extend(run_search(label, payload))
