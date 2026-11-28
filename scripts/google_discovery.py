@@ -58,13 +58,15 @@ def serper_urls(payload):
     return list(dict.fromkeys(url for url in urls if url))
 
 
-def search_google_day(day, api_key):
+def _serper_search(query, api_key, *, num=10, tbs=None):
     if not api_key:
         return []
-    query = f'site:linkedin.com/posts/mahajanshivam_ "day{day}"'
+    payload = {'q': query, 'gl': 'in', 'hl': 'en', 'num': num}
+    if tbs is not None:
+        payload['tbs'] = tbs
     request = urllib.request.Request(
         SERPER_ENDPOINT,
-        data=json.dumps({'q': query, 'gl': 'in', 'hl': 'en', 'num': 10}).encode('utf-8'),
+        data=json.dumps(payload).encode('utf-8'),
         headers={'X-API-KEY': api_key, 'Content-Type': 'application/json',
                  'User-Agent': 'SM-DEX-PostArchive/1.0'},
         method='POST',
@@ -74,6 +76,30 @@ def search_google_day(day, api_key):
     if len(response_data) > 2_000_000:
         raise ValueError('Google search API response exceeded 2 MB')
     return serper_urls(json.loads(response_data))
+
+
+def search_google_day(day, api_key):
+    query = f'site:linkedin.com/posts/mahajanshivam_ "day{day}"'
+    return _serper_search(query, api_key)
+
+
+def search_google_recent(api_key):
+    """One broad query may discover multiple recent days using one API request."""
+    query = 'site:linkedin.com/posts/mahajanshivam_ "2002daysofcode"'
+    return _serper_search(query, api_key, num=20, tbs='qdr:m')
+
+
+def day_hint_from_url(value):
+    """Use a LinkedIn slug only to ROUTE a candidate, never as verified content."""
+    canonical = canonical_post_url(value)
+    if not canonical:
+        return None
+    path = urllib.parse.urlsplit(canonical).path
+    match = re.search(r'(?i)(?:^|_)day(\d{1,4})(?:-|_)', path)
+    if not match:
+        return None
+    day = int(match.group(1))
+    return day if 1 <= day <= 2002 else None
 
 
 def google_days_to_check(missing, max_queries=8, today=None):
