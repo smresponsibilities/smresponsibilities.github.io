@@ -23,7 +23,7 @@ class FixedDate(date):
 
 class BingTest(unittest.TestCase):
     def run_import(self, content, missing=1256, search_error=None, bing_html=None,
-                   google_links=None, alert_links=None):
+                   google_links=None, alert_links=None, broad_links=None):
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             try:
@@ -32,7 +32,7 @@ class BingTest(unittest.TestCase):
                 path.parent.mkdir(parents=True)
                 path.write_text(json.dumps([{'day': day} for day in range(1196, 1257) if day != missing]))
                 env = {
-                    'SERPER_API_KEY': 'mock-key' if google_links is not None else '',
+                    'SERPER_API_KEY': 'mock-key' if google_links is not None or broad_links is not None else '',
                     'GOOGLE_ALERT_RSS_URL': 'https://www.google.com/alerts/feeds/mock' if alert_links is not None else ''
                 }
                 with (patch.dict(os.environ, env),
@@ -42,6 +42,7 @@ class BingTest(unittest.TestCase):
                                    side_effect=search_error),
                       patch.object(bing, 'fetch_post_content', return_value=content),
                       patch.object(bing, 'search_google_day', return_value=google_links or []),
+                      patch.object(bing, 'search_google_recent', return_value=broad_links or []),
                       patch.object(bing, 'fetch_alert_feed', return_value={missing: alert_links or []}),
                       patch.object(bing.subprocess, 'run'),
                       contextlib.redirect_stdout(io.StringIO())):
@@ -86,6 +87,22 @@ class BingTest(unittest.TestCase):
             '#day1256 of #2002daysofcode', bing_html='<html>No Bing links</html>',
             alert_links=[URL])
         self.assertEqual(next(post for post in posts if post['day'] == 1256)['url'], URL)
+
+
+    def test_broad_google_search_routes_multiple_days_without_bing(self):
+        posts = self.run_import(
+            '#day1256 of #2002daysofcode',
+            bing_html='<html>No result</html>',
+            broad_links=[URL])
+        self.assertEqual(len([post for post in posts if post['day'] == 1256]), 1)
+        self.assertEqual(posts[-1]['discoverySource'], 'serper')
+
+    def test_broad_candidate_must_match_day_in_full_post_content(self):
+        posts = self.run_import(
+            '#day1257 of #2002daysofcode',
+            bing_html='<html>No result</html>',
+            broad_links=[URL])
+        self.assertFalse(any(post['day'] == 1256 for post in posts))
 
 
 if __name__ == '__main__':
