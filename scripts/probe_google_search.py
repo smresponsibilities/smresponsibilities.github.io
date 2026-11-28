@@ -7,6 +7,7 @@ import urllib.parse
 import urllib.request
 import urllib.error
 from bs4 import BeautifulSoup
+from google_discovery import canonical_post_url
 
 QUERIES = (
     ('historical-control', 'site:linkedin.com/posts/mahajanshivam_ "day1152"'),
@@ -46,8 +47,9 @@ def inspect(url, label):
             href = urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get('q', [''])[0]
         elif href.startswith('https://www.google.com/url?'):
             href = urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get('q', [''])[0]
-        if 'linkedin.com/posts/mahajanshivam_' in href:
-            linked.append(href[:230])
+        canonical = canonical_post_url(href)
+        if canonical:
+            linked.append(canonical)
     lower = page.lower()
     challenge = next((marker for marker in
                       ('captcha', 'unusual traffic', 'sorry/index', 'recaptcha', 'enable javascript', 'consent.google')
