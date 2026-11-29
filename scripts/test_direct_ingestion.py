@@ -1,6 +1,8 @@
 import unittest,json
 from linkedin_content import verified_post
-from ingest_linkedin import ingest
+from ingest_linkedin import ingest, fetch
+from unittest.mock import patch, MagicMock
+from linkedin_identity import canonical_url
 URL='https://www.linkedin.com/feed/update/urn:li:activity:123/'
 POST='https://www.linkedin.com/posts/mahajanshivam_day1293-activity-123-abc'
 def node():
@@ -33,4 +35,45 @@ class Tests(unittest.TestCase):
     def test_encoded(self):
         posts=[{'url':URL.replace(':','%3A').replace('https%3A','https:')}]
         self.assertEqual(ingest(posts,[POST])[0][1],'ALREADY_ARCHIVED')
+    def test_mobile_regional_tracking(self):
+        for host in ('m.linkedin.com','in.linkedin.com','uk.linkedin.com','www.linkedin.com'):
+            url=URL.replace('www.linkedin.com',host)+'?utm_source=share&rcm=abc#fragment'
+            self.assertEqual(canonical_url(url),URL.rstrip('/'))
+            posts=[]
+            self.assertEqual(ingest(posts,[url],lambda u:(html(node()),u))[0][1],'IMPORTED')
+    def test_shortlink_five_redirects(self):
+        short='https://lnkd.in/p/gubf5ueW'
+        def response(location=None):
+            r=MagicMock()
+            r.__enter__.return_value=r
+            r.is_redirect=location is not None
+            r.headers={'Location':location} if location else {}
+            r.iter_content.return_value=[html(node()).encode()]
+            return r
+        chain=[response('/p/step'+str(i)) for i in range(4)]
+        chain += [response(POST.replace('www.','m.')+'?rcm=abc'),response()]
+        with patch('ingest_linkedin.requests.get',side_effect=chain) as get:
+            posts=[]
+            self.assertEqual(ingest(posts,[short])[0][1],'IMPORTED')
+            self.assertEqual(get.call_count,6)
+            self.assertEqual(get.call_args.args[0],POST)
+            self.assertFalse(get.call_args.kwargs['allow_redirects'])
+        with patch('ingest_linkedin.requests.get',side_effect=[response('/p/again') for _ in range(6)]):
+            with self.assertRaises(ValueError): fetch(short)
+    def test_redirect_external_rejected(self):
+        r=MagicMock()
+        r.__enter__.return_value=r
+        r.is_redirect=True
+        r.headers={'Location':'https://linkedin.com.evil.test/posts/x'}
+        with patch('ingest_linkedin.requests.get',return_value=r) as get:
+            with self.assertRaises(ValueError): fetch('https://lnkd.in/p/x')
+            self.assertEqual(get.call_count,1)
+    def test_shortlink_wrong_author(self):
+        n=node(); n['author']={'url':'https://linkedin.com/in/other'}
+        posts=[]
+        self.assertEqual(ingest(posts,['https://lnkd.in/p/x'],lambda u:(html(n),POST))[0][1],'REJECTED_AUTHOR')
+        self.assertEqual(posts,[])
+    def test_unsafe_port(self):
+        self.assertIsNone(canonical_url('https://linkedin.com:8443/posts/x'))
+        self.assertIsNone(canonical_url('https://linkedin.com:bad/posts/x'))
 if __name__=='__main__': unittest.main()
