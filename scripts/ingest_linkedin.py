@@ -26,12 +26,17 @@ def fetch(url):
             return data.decode('utf-8'), url
     raise ValueError('VALIDATION_FAILED')
 
-def ingest(posts, urls, loader=fetch):
+def ingest(posts, urls, loader=fetch, archived_days=None):
+    def remember(record):
+        if archived_days is not None:
+            archived_days.add(record['day'])
     outcomes = []
     for url in dict.fromkeys(urls):
         try:
             if not canonical_url(url): raise ValueError('VALIDATION_FAILED')
-            if any(same_source(url,p.get('url')) for p in posts):
+            existing = next((p for p in posts if same_source(url,p.get('url'))), None)
+            if existing is not None:
+                remember(existing)
                 outcomes.append((url,'ALREADY_ARCHIVED')); continue
             markup, final = loader(canonical_url(url))
             final = canonical_url(final)
@@ -39,11 +44,14 @@ def ingest(posts, urls, loader=fetch):
             if post_identity(url) and post_identity(url)!=post_identity(final):
                 raise ValueError('VALIDATION_FAILED')
             record = verified_post(markup, final)
-            if any(same_source(record['url'],p.get('url')) for p in posts):
+            existing = next((p for p in posts if same_source(record['url'],p.get('url'))), None)
+            if existing is not None:
+                remember(existing)
                 outcomes.append((url,'ALREADY_ARCHIVED')); continue
             record['date'] = datetime.fromisoformat(record['publishedAt'].replace('Z','+00:00')).astimezone(timezone.utc).date().isoformat()
             record['discoverySource']='direct_url'
             posts.append(record)
+            remember(record)
             outcomes.append((url,'IMPORTED'))
         except Exception as exc:
             outcomes.append((url,'REJECTED_AUTHOR' if str(exc)=='REJECTED_AUTHOR' else 'VALIDATION_FAILED'))
@@ -54,12 +62,15 @@ def main():
     posts=json.loads(path.read_text(encoding='utf8'))
     urls=[u.strip() for u in re.split(r'[\n,]+',os.getenv('POST_URL','')+'\n'+os.getenv('POST_URLS','')) if u.strip()]
     if not urls or len(urls)>100: raise SystemExit('Provide 1–100 URLs')
-    results=ingest(posts,urls)
+    archived_days=set()
+    results=ingest(posts,urls,archived_days=archived_days)
     if any(status=='IMPORTED' for _,status in results):
         with tempfile.NamedTemporaryFile(mode='w',encoding='utf8',dir=path.parent,delete=False) as f:
             json.dump(posts,f,ensure_ascii=False,indent=2)
             f.flush(); os.fsync(f.fileno())
         os.replace(f.name,path)
+    if os.getenv('ARCHIVED_DAYS_FILE'):
+        Path(os.environ['ARCHIVED_DAYS_FILE']).write_text(json.dumps(sorted(archived_days)), encoding='utf8')
     for url,status in results:
         print(status,repr(url))
     if os.getenv('GITHUB_STEP_SUMMARY'):

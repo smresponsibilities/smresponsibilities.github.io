@@ -5,19 +5,26 @@ on:
     - cron: '30 18 * * *'
 permissions:
   issues: write
+  contents: read
 concurrency:
-  group: daily-issue
+  group: posts-json
+  queue: max
 jobs:
   create_issue:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
       - env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
         run: |
           TODAY=$(TZ=Asia/Kolkata date +%F)
           DAY=$(( 1238 + ( $(date -u -d "$TODAY" +%s) - $(date -u -d 2026-10-01 +%s) ) / 86400 ))
+          if python scripts/archive_daily_issues.py archived "$DAY"; then echo 'Already archived, skipping'; exit 0; else status=$?; if [ "$status" -ne 1 ]; then exit "$status"; fi; fi
           gh label create daily-post --color 0e8a16 --force
           gh label create needs-manual --color d93f0b --force
           TITLES=$(gh issue list --state all --label daily-post --search "\"Day $DAY\" in:title" --json title -q '.[].title')
