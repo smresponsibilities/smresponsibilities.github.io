@@ -61,7 +61,7 @@ from linkedin_identity import post_identity, canonical_url, is_linkedin_host
 def verified_post(markup, requested_url):
     expected = post_identity(requested_url)
     if not expected:
-        raise ValueError('VALIDATION_FAILED')
+        raise ValueError('VALIDATION_FAILED: unsupported requested identity')
     soup = BeautifulSoup(markup, 'html.parser')
     def roots(node):
         if isinstance(node, list):
@@ -73,6 +73,7 @@ def verified_post(markup, requested_url):
                 yield node
             elif '@graph' in node:
                 yield from roots(node['@graph'])
+    seen = []
     for block in soup.select('script[type="application/ld+json"]'):
         try:
             payload = json.loads(block.string or block.get_text())
@@ -80,6 +81,7 @@ def verified_post(markup, requested_url):
             continue
         for node in roots(payload):
             identity = node.get('@id') or node.get('url')
+            seen.append(post_identity(identity))
             if post_identity(identity) != expected:
                 continue
             author = node.get('author')
@@ -93,10 +95,10 @@ def verified_post(markup, requested_url):
                 raise ValueError('REJECTED_AUTHOR')
             body = node.get('articleBody')
             if looks_truncated(body):
-                raise ValueError('VALIDATION_FAILED')
+                raise ValueError('VALIDATION_FAILED: missing or truncated articleBody')
             days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', body))
             if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', body):
-                raise ValueError('VALIDATION_FAILED')
+                raise ValueError('VALIDATION_FAILED: challenge day or hashtag missing/ambiguous')
             stamp = node.get('datePublished')
             if not isinstance(stamp, str):
                 raise ValueError('VALIDATION_FAILED')
@@ -105,4 +107,4 @@ def verified_post(markup, requested_url):
                 raise ValueError('VALIDATION_FAILED')
             return dict(day=int(days.pop()), content=body.strip(), publishedAt=stamp,
                         url=canonical_url(identity), contentStatus='public_json_ld')
-    raise ValueError('VALIDATION_FAILED')
+    raise ValueError(f'VALIDATION_FAILED: no matching JSON-LD posting; expected={expected}, seen={seen[:10]}')
