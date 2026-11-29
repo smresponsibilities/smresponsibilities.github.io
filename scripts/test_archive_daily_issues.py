@@ -13,6 +13,15 @@ class ArchiveIssuesTest(unittest.TestCase):
         self.assertEqual(close_archived({1255,1256},{1255},run),[1,5])
         self.assertEqual(run.call_count,3)
         self.assertEqual(run.call_args.args[0],['gh','issue','close','5','--reason','completed'])
+    def test_real_day_1296_issue(self):
+        run=Mock()
+        run.return_value.stdout=json.dumps([[{'number':107,'title':'Day 1296','state':'open','labels':[{'name':'daily-post'}]}]])
+        self.assertEqual(close_archived({1296},{1296},run),[107])
+        self.assertEqual(run.call_args.args[0],['gh','issue','close','107','--reason','completed'])
+        run.reset_mock()
+        self.assertEqual(close_archived({1296},set(),run),[])
+        run.assert_not_called()
+
     def test_no_eligible_days(self):
         run=Mock()
         self.assertEqual(close_archived({1},{2},run),[])
