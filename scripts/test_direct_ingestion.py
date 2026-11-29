@@ -73,6 +73,18 @@ class Tests(unittest.TestCase):
         posts=[]
         self.assertEqual(ingest(posts,['https://lnkd.in/p/x'],lambda u:(html(n),POST))[0][1],'REJECTED_AUTHOR')
         self.assertEqual(posts,[])
+    def test_day1296_exact_share_url(self):
+        from linkedin_identity import post_identity
+        url='https://www.linkedin.com/posts/mahajanshivam_day1296-2002daysofcode-dsa-share-7532463021885997056-2XOD/?rcm=ACoAADxWnPYBi_QNqBSFZsaaOyNk8c1tq4zhbWU'
+        for kind in ('share','activity','ugcPost'):
+            candidate=url.replace('-share-', '-'+kind+'-')
+            self.assertEqual(post_identity(candidate),(kind,'7532463021885997056'))
+            n=node()
+            n['@id']=canonical_url(candidate)
+            n['articleBody']='#day1296 #2002daysofcode Complete body'
+            posts=[]
+            self.assertEqual(ingest(posts,[candidate],lambda u:(html(n),u))[0][1],'IMPORTED')
+            self.assertEqual(posts[0]['day'],1296)
     def test_unsafe_port(self):
         self.assertIsNone(canonical_url('https://linkedin.com:8443/posts/x'))
         self.assertIsNone(canonical_url('https://linkedin.com:bad/posts/x'))
