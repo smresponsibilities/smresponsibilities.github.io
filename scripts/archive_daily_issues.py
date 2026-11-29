@@ -10,8 +10,13 @@ def archived_days(path=Path('src/data/linkedin-posts.json')):
 
 def close_archived(days, archived, run=subprocess.run):
     eligible = set(days) & archived
+    print('Requested archived days:', sorted(days))
     if not eligible:
+        print('No verified archived days to search; leaving issues open')
         return []
+    for day in sorted(eligible):
+        print(f'Searching open daily-post issue: Day {day}')
+    matched = set()
     result = run(['gh','api','--paginate','--slurp','repos/{owner}/{repo}/issues?state=open&labels=daily-post&per_page=100'], check=True, capture_output=True, text=True)
     closed = []
     for page in json.loads(result.stdout):
@@ -21,6 +26,10 @@ def close_archived(days, archived, run=subprocess.run):
                 continue
             run(['gh','issue','close',str(issue['number']),'--reason','completed'], check=True)
             closed.append(issue['number'])
+            matched.add(int(match[1]))
+            print(f'Closed issue #{issue["number"]}: Day {match[1]}')
+    for day in sorted(eligible - matched):
+        print(f'No matching open daily-post issue for Day {day}')
     return closed
 
 def main():

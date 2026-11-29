@@ -10,15 +10,16 @@ def fetch(url):
     for hop in range(6):
         normalized = canonical_url(url)
         if not normalized:
-            raise ValueError('VALIDATION_FAILED')
+            raise ValueError('VALIDATION_FAILED: redirect URL not allowed')
         url = normalized
         with requests.get(url, headers={'User-Agent':'Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36'}, timeout=15, allow_redirects=False, stream=True) as r:
             if r.is_redirect:
-                if hop == 5: raise ValueError('VALIDATION_FAILED')
+                if hop == 5: raise ValueError('VALIDATION_FAILED: redirect limit exceeded')
                 url = urljoin(url, r.headers['Location'])
                 continue
+            print(f'HTTP hop {hop}: status={r.status_code}, host={urlsplit(url).hostname}')
             r.raise_for_status()
-            if not post_identity(url): raise ValueError('VALIDATION_FAILED')
+            if not post_identity(url): raise ValueError('VALIDATION_FAILED: final URL is not a supported post')
             data = bytearray()
             for chunk in r.iter_content(65536):
                 data.extend(chunk)
@@ -54,6 +55,7 @@ def ingest(posts, urls, loader=fetch, archived_days=None):
             remember(record)
             outcomes.append((url,'IMPORTED'))
         except Exception as exc:
+            print('Ingestion diagnostic:', type(exc).__name__, str(exc).splitlines()[0][:300] if str(exc) else 'no detail')
             outcomes.append((url,'REJECTED_AUTHOR' if str(exc)=='REJECTED_AUTHOR' else 'VALIDATION_FAILED'))
     return outcomes
 
@@ -69,6 +71,7 @@ def main():
             json.dump(posts,f,ensure_ascii=False,indent=2)
             f.flush(); os.fsync(f.fileno())
         os.replace(f.name,path)
+    print('Verified archived days:', sorted(archived_days))
     if os.getenv('ARCHIVED_DAYS_FILE'):
         Path(os.environ['ARCHIVED_DAYS_FILE']).write_text(json.dumps(sorted(archived_days)), encoding='utf8')
     for url,status in results:
