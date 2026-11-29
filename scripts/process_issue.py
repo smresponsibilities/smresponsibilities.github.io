@@ -19,10 +19,20 @@ def say(msg, fail=False):
         if fail:
             sys.exit(1)
 
+if os.environ.get('ISSUE_STATE_REASON') == 'not_planned':
+    print('Not planned, skipping')
+    sys.exit(0)
+
 m = re.search(r'Day\s+(\d+)', title)
 if not m:
     say('Issue title must look like "Day 1243".', True)
 day = int(m.group(1))
+path = 'src/data/linkedin-posts.json'
+with open(path, encoding='utf-8') as file:
+    posts = json.load(file)
+if os.environ.get('ISSUE_EVENT_ACTION') == 'closed' and any(p.get('day') == day for p in posts):
+    print('Already archived, skipping')
+    sys.exit(0)
 d = (date(2026, 10, 1) + timedelta(days=day - 1238)).isoformat()
 
 # 1. Parse GLITCH / SKIPPED / EASTER_EGG / COMMENT
@@ -82,9 +92,6 @@ if not content and easter_egg:
 if not content and not easter_egg:
     say('No LinkedIn URL, no MANUAL: text, and no GLITCH declaration in the issue body. Edit the body and close again.', True)
 
-path = 'src/data/linkedin-posts.json'
-with open(path, encoding='utf-8') as file:
-    posts = json.load(file)
 day_matches = [p for p in posts if p.get('day') == day]
 url_match = next((p for p in posts if url and same_source(url, p.get('url'))), None)
 

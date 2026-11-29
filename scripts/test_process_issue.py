@@ -28,6 +28,33 @@ class ProcessIssueTest(unittest.TestCase):
             finally:
                 os.chdir(previous)
 
+    def test_closed_archived_day_skips_without_comments_or_writes(self):
+        self.assert_skip('completed', [{'day': 1255, 'content': 'Original'}])
+
+    def test_not_planned_skips_without_comments_or_writes(self):
+        self.assert_skip('not_planned', [])
+
+    def assert_skip(self, reason, existing):
+        with tempfile.TemporaryDirectory() as directory:
+            previous = os.getcwd()
+            try:
+                os.chdir(directory)
+                path = Path('src/data/linkedin-posts.json')
+                path.parent.mkdir(parents=True)
+                path.write_text(json.dumps(existing), encoding='utf-8')
+                before = path.read_bytes()
+                with patch.dict(os.environ, ISSUE_BODY=TEMPLATE, ISSUE_TITLE='Day 1255',
+                                ISSUE_NUMBER='123', ISSUE_EVENT_ACTION='closed',
+                                ISSUE_STATE_REASON=reason), patch('requests.get') as get, patch('subprocess.run') as run:
+                    with self.assertRaises(SystemExit) as exc:
+                        runpy.run_path(str(SCRIPT))
+                    self.assertEqual(exc.exception.code, 0)
+                    get.assert_not_called()
+                    run.assert_not_called()
+                self.assertEqual(path.read_bytes(), before)
+            finally:
+                os.chdir(previous)
+
     def test_template_url_is_not_glitch(self):
         post = self.process(TEMPLATE + '\nhttps://lnkd.in/p/example')
         self.assertNotIn('easterEgg', post)
