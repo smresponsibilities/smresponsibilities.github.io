@@ -35,6 +35,7 @@ jobs:
           python scripts/test_google_discovery.py
           python scripts/test_linkedin_sources.py
           python scripts/test_direct_ingestion.py
+          python scripts/test_reconcile_linkedin_export.py
       - name: Opt-in read-only free search probe (3 queries maximum)
         if: ${{ vars.RUN_FREE_SEARCH_PROBE == 'true' }}
         env:
