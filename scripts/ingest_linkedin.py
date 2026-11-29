@@ -7,14 +7,18 @@ from linkedin_identity import canonical_url, post_identity, same_source
 
 def fetch(url):
     from urllib.parse import urljoin, urlsplit
-    for _ in range(4):
-        if not canonical_url(url) or urlsplit(url).port not in (None,443):
+    for hop in range(6):
+        normalized = canonical_url(url)
+        if not normalized:
             raise ValueError('VALIDATION_FAILED')
+        url = normalized
         with requests.get(url, headers={'User-Agent':'Mozilla/5.0 Chrome/131.0.0.0 Safari/537.36'}, timeout=15, allow_redirects=False, stream=True) as r:
             if r.is_redirect:
+                if hop == 5: raise ValueError('VALIDATION_FAILED')
                 url = urljoin(url, r.headers['Location'])
                 continue
             r.raise_for_status()
+            if not post_identity(url): raise ValueError('VALIDATION_FAILED')
             data = bytearray()
             for chunk in r.iter_content(65536):
                 data.extend(chunk)
@@ -29,7 +33,9 @@ def ingest(posts, urls, loader=fetch):
             if not canonical_url(url): raise ValueError('VALIDATION_FAILED')
             if any(same_source(url,p.get('url')) for p in posts):
                 outcomes.append((url,'ALREADY_ARCHIVED')); continue
-            markup, final = loader(url)
+            markup, final = loader(canonical_url(url))
+            final = canonical_url(final)
+            if not post_identity(final): raise ValueError('VALIDATION_FAILED')
             if post_identity(url) and post_identity(url)!=post_identity(final):
                 raise ValueError('VALIDATION_FAILED')
             record = verified_post(markup, final)
