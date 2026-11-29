@@ -29,6 +29,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -40,6 +41,7 @@ jobs:
       - run: pip install requests beautifulsoup4
       - run: python scripts/ingest_linkedin.py
         env:
+          ARCHIVED_DAYS_FILE: ${{ runner.temp }}/archived-days.json
           POST_URL: ${{ inputs.post_url }}
           POST_URLS: ${{ inputs.post_urls }}
       - uses: actions/setup-node@v5
@@ -56,3 +58,8 @@ jobs:
           gh workflow run deploy.yml --ref main
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Close archived daily issues
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ARCHIVED_DAYS_FILE: ${{ runner.temp }}/archived-days.json
+        run: python scripts/archive_daily_issues.py close
