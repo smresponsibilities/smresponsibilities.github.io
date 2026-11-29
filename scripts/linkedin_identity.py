@@ -8,6 +8,9 @@ import re
 from urllib.parse import urlsplit, unquote
 
 LINKEDIN_HOSTS = frozenset({'linkedin.com', 'www.linkedin.com', 'in.linkedin.com'})
+def is_linkedin_host(host):
+    return bool(re.fullmatch(r'(?:[a-z]{2,3}\.|www\.|m\.)?linkedin\.com', host or ''))
+
 SHORT_HOSTS = frozenset({'lnkd.in', 'www.lnkd.in'})
 
 
@@ -16,17 +19,19 @@ def canonical_url(value):
         return None
     try:
         parsed = urlsplit(value.strip())
+        if parsed.port not in (None, 443):
+            return None
     except ValueError:
         return None
     if parsed.scheme != 'https' or parsed.username or parsed.password:
         return None
     host = (parsed.hostname or '').lower()
-    if host not in LINKEDIN_HOSTS | SHORT_HOSTS:
+    if not is_linkedin_host(host) and host not in SHORT_HOSTS:
         return None
     path = unquote(parsed.path).rstrip('/')
-    if not path or any(c in path for c in '\r\n'):
+    if not path or any(ord(c) < 32 or c in '?#\\' for c in path):
         return None
-    return 'https://' + ('www.linkedin.com' if host in LINKEDIN_HOSTS else 'lnkd.in') + path
+    return 'https://' + ('www.linkedin.com' if is_linkedin_host(host) else 'lnkd.in') + path
 
 
 def post_identity(value):
