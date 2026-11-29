@@ -21,6 +21,8 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install beautifulsoup4 requests
       - env:
+          ISSUE_STATE_REASON: ${{ github.event.issue.state_reason }}
+          ISSUE_EVENT_ACTION: ${{ github.event.action }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
