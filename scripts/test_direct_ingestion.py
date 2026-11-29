@@ -85,6 +85,26 @@ class Tests(unittest.TestCase):
             posts=[]
             self.assertEqual(ingest(posts,[candidate],lambda u:(html(n),u))[0][1],'IMPORTED')
             self.assertEqual(posts[0]['day'],1296)
+    def test_share_activity_alias(self):
+        share='https://www.linkedin.com/posts/mahajanshivam_day1296-2002daysofcode-dsa-share-7532463021885997056-2XOD/?rcm=ACoAADxWnPYBi_QNqBSFZsaaOyNk8c1tq4zhbWU'
+        n=node()
+        n['@id']='https://www.linkedin.com/feed/update/urn:li:activity:7532463023312060417'
+        n['articleBody']='#day1296 #2002daysofcode Complete body'
+        posts=[]
+        for kind in ('share','ugcPost'):
+            url=share.replace('-share-', '-'+kind+'-')
+            result=ingest(posts,[url],lambda u:(html(n),u))
+            self.assertEqual(result[0][1],'IMPORTED' if kind=='share' else 'ALREADY_ARCHIVED')
+        self.assertEqual(ingest(posts,[share],lambda u:(html(n),u))[0][1],'ALREADY_ARCHIVED')
+        self.assertEqual(len(posts),1)
+        self.assertEqual(posts[0]['url'],n['@id'])
+        self.assertEqual(posts[0]['day'],1296)
+        self.assertEqual(ingest([], [share.replace('-share-', '-activity-')],lambda u:(html(n),u))[0][1],'VALIDATION_FAILED')
+        other=dict(n,author={'url':'https://linkedin.com/in/other'})
+        self.assertEqual(ingest([], [share],lambda u:(html(other),u))[0][1],'REJECTED_AUTHOR')
+        ambiguous=dict(n, **{'@id':n['@id']+'9'})
+        self.assertEqual(ingest([], [share],lambda u:(html([n,ambiguous]),u))[0][1],'VALIDATION_FAILED')
+
     def test_unsafe_port(self):
         self.assertIsNone(canonical_url('https://linkedin.com:8443/posts/x'))
         self.assertIsNone(canonical_url('https://linkedin.com:bad/posts/x'))

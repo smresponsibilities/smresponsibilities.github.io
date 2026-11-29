@@ -73,38 +73,57 @@ def verified_post(markup, requested_url):
                 yield node
             elif '@graph' in node:
                 yield from roots(node['@graph'])
-    seen = []
+    def author_matches(node):
+        author = node.get('author')
+        if not isinstance(author, dict) or not isinstance(author.get('url'), str):
+            return False
+        try:
+            parsed = urlsplit(author['url'])
+            return (parsed.scheme == 'https' and not parsed.username and not parsed.password
+                    and parsed.port in (None, 443) and is_linkedin_host(parsed.hostname)
+                    and parsed.path.rstrip('/').lower() == '/in/mahajanshivam')
+        except ValueError:
+            return False
+
+    postings = []
     for block in soup.select('script[type="application/ld+json"]'):
         try:
             payload = json.loads(block.string or block.get_text())
         except (ValueError, TypeError):
             continue
-        for node in roots(payload):
-            identity = node.get('@id') or node.get('url')
-            seen.append(post_identity(identity))
-            if post_identity(identity) != expected:
-                continue
-            author = node.get('author')
-            if not isinstance(author, dict):
-                raise ValueError('REJECTED_AUTHOR')
-            parsed = urlsplit(author.get('url') or '')
-            if (parsed.scheme != 'https' or parsed.username or parsed.password
-                or parsed.port not in (None, 443)
-                or not is_linkedin_host(parsed.hostname)
-                or parsed.path.rstrip('/').lower() != '/in/mahajanshivam'):
-                raise ValueError('REJECTED_AUTHOR')
-            body = node.get('articleBody')
-            if looks_truncated(body):
-                raise ValueError('VALIDATION_FAILED: missing or truncated articleBody')
-            days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', body))
-            if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', body):
-                raise ValueError('VALIDATION_FAILED: challenge day or hashtag missing/ambiguous')
-            stamp = node.get('datePublished')
-            if not isinstance(stamp, str):
-                raise ValueError('VALIDATION_FAILED')
-            published = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
-            if published.tzinfo is None:
-                raise ValueError('VALIDATION_FAILED')
-            return dict(day=int(days.pop()), content=body.strip(), publishedAt=stamp,
-                        url=canonical_url(identity), contentStatus='public_json_ld')
-    raise ValueError(f'VALIDATION_FAILED: no matching JSON-LD posting; expected={expected}, seen={seen[:10]}')
+        postings.extend(roots(payload))
+    def identity(node):
+        return post_identity(node.get('@id') or node.get('url'))
+    exact = [node for node in postings if identity(node) == expected]
+    candidates = exact
+    if not exact and expected[0] in ('share', 'ugcPost'):
+        activities = [node for node in postings if identity(node) and identity(node)[0] == 'activity']
+        owned = [node for node in postings if author_matches(node)]
+        candidates = [node for node in activities if author_matches(node)]
+        if activities and not candidates:
+            raise ValueError('REJECTED_AUTHOR')
+        refs = [tag.get('href') for tag in soup.select('link[rel="canonical"]')]
+        refs += [tag.get('content') for tag in soup.select('meta[property="og:url"]')]
+        referenced = any(post_identity(ref) == expected for ref in refs)
+        referenced = referenced or bool(re.search(r'(?<!\d)' + re.escape(expected[1]) + r'(?!\d)', markup))
+        if len(candidates) != 1 or (len(owned) != 1 and not referenced):
+            candidates = []
+    if len(candidates) != 1:
+        raise ValueError(f'VALIDATION_FAILED: no unambiguous JSON-LD posting; expected={expected}, seen={[identity(n) for n in postings][:10]}')
+    node = candidates[0]
+    if not author_matches(node):
+        raise ValueError('REJECTED_AUTHOR')
+    body = node.get('articleBody')
+    if looks_truncated(body):
+        raise ValueError('VALIDATION_FAILED: missing or truncated articleBody')
+    days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', body))
+    if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', body):
+        raise ValueError('VALIDATION_FAILED: challenge day or hashtag missing/ambiguous')
+    stamp = node.get('datePublished')
+    if not isinstance(stamp, str):
+        raise ValueError('VALIDATION_FAILED: missing datePublished')
+    published = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
+    if published.tzinfo is None:
+        raise ValueError('VALIDATION_FAILED: missing timezone')
+    return dict(day=int(days.pop()), content=body.strip(), publishedAt=stamp,
+                url=canonical_url(node.get('@id') or node.get('url')), contentStatus='public_json_ld')
