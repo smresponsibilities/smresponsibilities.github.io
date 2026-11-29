@@ -56,7 +56,7 @@ def extract_public_text(markup):
 
 from datetime import datetime
 from urllib.parse import urlsplit
-from linkedin_identity import post_identity
+from linkedin_identity import post_identity, canonical_url, is_linkedin_host
 
 def verified_post(markup, requested_url):
     expected = post_identity(requested_url)
@@ -88,7 +88,7 @@ def verified_post(markup, requested_url):
             parsed = urlsplit(author.get('url') or '')
             if (parsed.scheme != 'https' or parsed.username or parsed.password
                 or parsed.port not in (None, 443)
-                or not re.fullmatch(r'(?:[a-z]{2,3}\.|www\.)?linkedin\.com', parsed.hostname or '')
+                or not is_linkedin_host(parsed.hostname)
                 or parsed.path.rstrip('/').lower() != '/in/mahajanshivam'):
                 raise ValueError('REJECTED_AUTHOR')
             body = node.get('articleBody')
@@ -104,5 +104,5 @@ def verified_post(markup, requested_url):
             if published.tzinfo is None:
                 raise ValueError('VALIDATION_FAILED')
             return dict(day=int(days.pop()), content=body.strip(), publishedAt=stamp,
-                        url=identity, contentStatus='public_json_ld')
+                        url=canonical_url(identity), contentStatus='public_json_ld')
     raise ValueError('VALIDATION_FAILED')
