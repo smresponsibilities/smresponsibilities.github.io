@@ -62,13 +62,14 @@ li + li { margin-top: .45em; }
 }
 
 .glimmer-light { animation: constellation-light 6s ease-in-out infinite alternate; }
-.material-glint { opacity: var(--rest); animation: surface-sweep 8s var(--phase) ease-in-out infinite; }
+.material-glint { opacity: var(--rest); animation: surface-sweep var(--pace, 8s) var(--phase) ease-in-out infinite; }
 .material-flare { animation-name: surface-flare; }
 .edge-flare { mix-blend-mode: screen; }
 @keyframes constellation-light { from { opacity: .42; } to { opacity: .9; } }
 @keyframes surface-sweep {
-  0%, 27%, 74%, 100% { opacity: var(--rest); }
-  43%, 51% { opacity: 1; }
+  0%, 26%, 76%, 100% { opacity: var(--rest); }
+  44% { opacity: .98; }
+  54% { opacity: .58; }
 }
 @keyframes surface-flare {
   0%, 42%, 61%, 100% { opacity: var(--rest); }

@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=9">
+<link rel="stylesheet" href="./studio.css?v=10">
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
   <div class="studio">
@@ -65,13 +65,15 @@
             <use href="#tepal-art" transform="rotate(239) scale(.97 .94)"/>
             <use href="#stamens" transform="rotate(-21) scale(.78)"/>
           </g>
+          <linearGradient id="lily-front-tepal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="-44" y2="23"><stop stop-color="#a9b77d"/><stop offset=".55" stop-color="#e8ebd2"/><stop offset="1" stop-color="#fffdf4"/></linearGradient>
           <g id="lily-angle-art">
             <use href="#tepal-art" transform="rotate(-66) scale(.67 .89)"/>
             <use href="#tepal-art" transform="rotate(-20) scale(.8 1)"/>
             <use href="#tepal-art" transform="rotate(33) scale(.95 .83)"/>
             <use href="#tepal-art" transform="rotate(83) scale(.77 1)"/>
             <use href="#tepal-art" transform="rotate(132) scale(.95 .74)"/>
-            <path d="M2-2C-16 3-30 7-40 28C-46 43-58 45-64 40C-45 67-20 46-13 26Q-5 12 2-2Z" fill="url(#curl)" stroke="#f8f6e7" stroke-width=".7"/>
+            <path d="M2-3C-16-8-30-5-42 6Q-51 14-51 26Q-37 36-26 30C-13 26-4 9 2-3Z" fill="url(#lily-front-tepal)" stroke="#f8f6e7" stroke-width=".65"/>
+            <path d="M-2 0Q-27 13-45 23M-8 5Q-23 12-37 13" fill="none" stroke="#a7ad80" stroke-opacity=".48" stroke-width=".65"/>
             <use href="#stamens" transform="rotate(41) scale(.77 .9)"/>
           </g>
           <g id="lily-side-art">
@@ -127,7 +129,7 @@
           <use href="#mesh-face" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
           <g clip-path="url(#mesh-glint)"><use href="#wrap-glimmer"/><g id="mesh-glints"></g></g>
           <g id="mesh-edge-flares" aria-hidden="true"></g>
-          <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".62"/>
+          <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".34"/>
           <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
         </g>
         <g id="satin-front" pointer-events="none">
@@ -195,5 +197,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=10"></script>
+<script type="module" src="./studio.js?v=11"></script>
 </html>

@@ -231,45 +231,39 @@ svg.addEventListener('lostpointercapture', event => {
   if (drag?.id === event.pointerId) drag = undefined;
 });
 
-// Place glints on fixed fiber crossings and satin fold highlights.
-const glintTracks = {
-  mesh: [
-    'M42 315Q81 410 226 496', 'M70 369Q196 444 316 436',
-    'M85 392Q204 462 273 468', 'M430 326Q355 406 209 425',
-    'M436 326Q414 394 274 479',
-  ],
-  satin: [
-    'M89 338C142 439 214 421 250 512', 'M400 331C363 381 274 412 255 491',
-    'M57 319C124 373 159 358 210 371S327 387 420 317',
-    'M253 521C264 553 238 573 260 595',
-  ],
-};
-for (const [wrap, tracks] of Object.entries(glintTracks)) {
+// Scatter stable points over the full cloth silhouette, then vary their light independently.
+let sparkleSeed = 43;
+function sparkleRandom() {
+  sparkleSeed = (Math.imul(1664525, sparkleSeed) + 1013904223) >>> 0;
+  return sparkleSeed / 4294967296;
+}
+
+for (const wrap of ['mesh', 'satin']) {
   const surface = document.getElementById(`${wrap}-glints`);
-  tracks.forEach((d, track) => {
-    const guide = element('path', { d, visibility: 'hidden' });
-    surface.append(guide);
-    const length = guide.getTotalLength();
-    const count = Math.floor(length / (wrap === 'mesh' ? 3.4 : 2.9));
-    for (let index = 0; index < count; index++) {
-      const { x, y } = guide.getPointAtLength(length * (index + .5) / count);
-      const spread = wrap === 'mesh' ? 1.9 : 12;
-      const offset = Math.sin(index * 17.7 + track * 3.1) * spread;
-      const bright = (index + track * 5) % 17 === 4;
-      const glint = element('g', {
-        class: bright ? 'material-glint material-flare' : 'material-glint',
-        transform: `translate(${x + offset} ${y + offset * .72})`,
-        style: `--phase:${-((x / 54 + y / 101 + track * .47) % 8)}s; --rest:${bright ? .09 : .29 + (index % 7) * .08}`,
-      });
-      if (bright) glint.append(
-        element('circle', { r: 9, fill: 'url(#flare-halo)' }),
-        element('ellipse', { rx: 12, ry: .45, fill: 'url(#flare-ray)', transform: 'rotate(-18)' }),
-      );
-      glint.append(element('circle', { r: bright ? 1.38 : .48 + index % 5 * .15, fill: '#fff9ed' }));
-      surface.append(glint);
-    }
-    guide.remove();
-  });
+  const face = document.getElementById(`${wrap}-face`);
+  const bounds = face.getBBox();
+  for (let index = 0; index < 850; index++) {
+    const x = bounds.x + sparkleRandom() * bounds.width;
+    const y = bounds.y + sparkleRandom() * bounds.height;
+    if (!face.isPointInFill(new DOMPoint(x, y))) continue;
+    const flare = sparkleRandom() < .027;
+    const rest = flare ? .07 : .19 + sparkleRandom() * .52;
+    const pace = 2.7 + sparkleRandom() * 5.8;
+    const glint = element('g', {
+      class: flare ? 'material-glint material-flare' : 'material-glint',
+      transform: `translate(${x} ${y})`,
+      style: `--phase:${-sparkleRandom() * pace}s; --pace:${pace}s; --rest:${rest}`,
+    });
+    if (flare) glint.append(
+      element('circle', { r: 8, fill: 'url(#flare-halo)' }),
+      element('ellipse', { rx: 11, ry: .45, fill: 'url(#flare-ray)', transform: 'rotate(-18)' }),
+    );
+    glint.append(element('circle', {
+      r: flare ? 1.38 : .35 + sparkleRandom() ** 2 * 1.06,
+      fill: sparkleRandom() < .22 ? '#f3e8ff' : '#fff9ed',
+    }));
+    surface.append(glint);
+  }
 }
 // The fine grain remains visible while the stronger edge flashes trade places.
 const satinGrain = document.querySelector('#satin-grain');
