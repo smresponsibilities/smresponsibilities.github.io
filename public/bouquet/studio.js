@@ -140,7 +140,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const leafCount = { breath: 0, statice: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
+  const leafCount = { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
   svg.querySelector('#stems').append(branch);
@@ -166,18 +166,35 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   return stem;
 }
 
-function position({ kind, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
+// Local attachment and outgoing direction for artwork that includes a stem.
+const stemJoints = {
+  bud: [0, 22, 0, 1],
+  breath: [0, 28, 0, 1],
+  eucalyptus: [-6, 37, -9, 35],
+  statice: [0, 34, 0, 1],
+  freesia: [-22, 42, -7, 41],
+  lilySpray: [0, 15, -9, 23],
+  foliageArc: [-34, 52, -16, 34],
+  lilySide: [10, 29, 0, 1],
+};
+
+function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  const origin = kind === 'lilySpray' ? [0, 15] : kind === 'foliageArc' ? [-34, 52] : [0, 0];
+  const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind];
+  const [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
   const radians = angle * Math.PI / 180;
-  const startX = x + scale * (origin[0] * Math.cos(radians) - origin[1] * Math.sin(radians));
-  const startY = y + scale * (origin[0] * Math.sin(radians) + origin[1] * Math.cos(radians));
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  const startX = x + scale * (localX * cos - localY * sin);
+  const startY = y + scale * (localX * sin + localY * cos);
   const spread = startX - 246;
   const tieY = inSatin ? 515 : 492;
   const tieX = (inSatin ? 249 : 238) - spread * .043;
   const height = tieY - startY;
-  const bendX = startX - spread * (inSatin ? .35 : .22) + Math.sin(radians + y * .033) * 24;
-  const bendY = startY + height * .46;
+  const lead = Math.min(44, Math.abs(height) * .29) / Math.hypot(localDx, localDy);
+  const bendX = joint ? startX + lead * (localDx * cos - localDy * sin)
+    : startX - spread * (inSatin ? .35 : .22) + Math.sin(radians + y * .033) * 24;
+  const bendY = joint ? startY + lead * (localDx * sin + localDy * cos) : startY + height * .46;
   const tuckX = tieX + spread * .18;
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
