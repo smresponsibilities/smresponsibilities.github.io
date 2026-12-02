@@ -147,10 +147,18 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
   const lilyView = view ?? lilyViews[stems.filter(stem => stem.kind === 'lily').length % lilyViews.length];
-  const hitRadius = size * ({ lilySpray: .44, foliageArc: .47 }[kind] ?? .36);
-  bloom.append(element('circle', { r: hitRadius, fill: 'transparent' }), flowerArt(kind, lilyView));
-  const outline = element('circle', { r: hitRadius + 1.5, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
-  bloom.append(outline);
+  const artwork = flowerArt(kind, lilyView);
+  const outlineStyle = { fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' };
+  let outline;
+  if (kind === 'lilySpray') {
+    artwork.setAttribute('pointer-events', 'visiblePainted');
+    outline = element('path', { ...outlineStyle, d: 'M-89 21Q-74 55-41 59M53-88Q77-83 89-65M-6-116Q8-124 24-122' });
+  } else {
+    const radius = size * (kind === 'foliageArc' ? .47 : .36);
+    bloom.append(element('circle', { r: radius, fill: 'transparent' }));
+    outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
+  }
+  bloom.append(artwork, outline);
   svg.querySelector('#blooms').append(bloom);
   const stem = { id, kind, x, y, angle, view: lilyView, scale, inSatin, bloom, outline, branch, stalk, leaves };
   stems.push(stem);
@@ -434,10 +442,13 @@ try {
     button.addEventListener('click', () => {
       remember();
       const inSatin = currentWrap === 'satin';
-      const slots = [[412, 140], [65, 149], [210, 104], [371, 278], [126, 311], [261, 238]];
+      const slots = kind === 'lilySpray'
+        ? [[345, 184], [125, 178], [246, 155], [331, 291], [148, 306]]
+        : [[412, 140], [65, 149], [210, 104], [371, 278], [126, 311], [261, 238]];
       const clearance = ([x, y]) => Math.min(...stems.map(stem => Math.hypot(stem.x - x, stem.y - y)));
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
-      refreshList(addStem(kind, x, y, 0, undefined, inSatin ? .66 : .76));
+      const scale = kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
+      refreshList(addStem(kind, x, y, 0, undefined, scale));
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
