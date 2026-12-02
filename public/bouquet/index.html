@@ -15,7 +15,8 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=12">
+<link rel="stylesheet" href="./studio.css?v=13">
+<div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
   <div class="studio">
@@ -27,7 +28,10 @@
           </linearGradient>
           <linearGradient id="satin-back-color" x2=".83" y2=".86"><stop stop-color="#a67587"/><stop offset=".39" stop-color="#5d344d"/><stop offset="1" stop-color="#2b172a"/></linearGradient>
           <radialGradient id="wrap-light"><stop stop-color="#fff8f3" stop-opacity=".54"/><stop offset=".38" stop-color="#ead3ed" stop-opacity=".19"/><stop offset="1" stop-color="#dcb9ef" stop-opacity="0"/></radialGradient>
-          <radialGradient id="firefly-halo"><stop stop-color="#f9e779" stop-opacity=".62"/><stop offset=".28" stop-color="#d8d181" stop-opacity=".27"/><stop offset="1" stop-color="#d8d181" stop-opacity="0"/></radialGradient>
+          <radialGradient id="firefly-halo"><stop stop-color="#fff5a2" stop-opacity=".52"/><stop offset=".23" stop-color="#e0d74e" stop-opacity=".26"/><stop offset="1" stop-color="#a3c55a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="hover-light"><stop stop-color="#fffdf0" stop-opacity=".58"/><stop offset=".31" stop-color="#fff0e8" stop-opacity=".18"/><stop offset="1" stop-color="#fff0e8" stop-opacity="0"/></radialGradient>
+          <linearGradient id="falling-petal-color" x2=".85" y2="1"><stop stop-color="#fff9e7"/><stop offset=".55" stop-color="#eee2e4"/><stop offset="1" stop-color="#c394b2"/></linearGradient>
+          <g id="falling-petal-art"><path d="M2 3C10 9 31 4 41 12C45 22 28 29 20 27C9 25 5 16 2 3Z" fill="url(#falling-petal-color)"/><path d="M5 7Q19 20 36 15" fill="none" stroke="#af89a4" stroke-opacity=".55" stroke-width=".75"/></g>
           <radialGradient id="flare-halo"><stop stop-color="#fff" stop-opacity=".66"/><stop offset=".18" stop-color="#fff6ed" stop-opacity=".31"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
           <linearGradient id="flare-ray"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffcf8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <filter id="soft-fold" x="-60%" y="-45%" width="220%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -105,7 +109,12 @@
             <path d="m-17 9-21-14m36 2-11-20" stroke="#ffd596" opacity=".75" fill="none"/>
           </g>
           <g id="wrap-glimmer" aria-hidden="true">
-            <circle id="glimmer-light" class="glimmer-light" cx="253" cy="424" r="72" fill="url(#wrap-light)"/>
+            <circle class="glimmer-light" cx="253" cy="424" r="72" fill="url(#wrap-light)"/>
+            <g id="hover-glow">
+              <circle r="43" fill="url(#hover-light)"/>
+              <ellipse rx="17" ry=".6" fill="url(#flare-ray)" transform="rotate(-19)" opacity=".58"/>
+              <circle r="1.05" fill="#fff8ea"/>
+            </g>
           </g>
           <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
             <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
@@ -206,5 +215,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=11"></script>
+<script type="module" src="./studio.js?v=12"></script>
 </html>

@@ -185,6 +185,7 @@ function refreshList(stem) {
 }
 
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
+  clearHover();
   drag = undefined;
   for (const stem of stems) {
     stem.branch.remove();
@@ -297,31 +298,63 @@ for (const [wrap, points] of Object.entries({
   });
 }
 
-const light = document.querySelector('#glimmer-light');
+const hoverGlow = document.querySelector('#hover-glow');
 const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-svg.addEventListener('pointermove', event => {
-  if (!canTrack.matches || drag) return;
-  const { x, y } = svgPoint(event);
-  light.setAttribute('transform', `translate(${(x - 240) * .21} ${(y - 365) * .22})`);
-});
-svg.addEventListener('pointerleave', () => light.removeAttribute('transform'));
-canTrack.addEventListener('change', () => light.removeAttribute('transform'));
-
-// These glows sit outside the wrap mask, behind the editable bouquet.
-const fireflies = document.querySelector('#fireflies');
-for (const [index, [x, y, dx, dy]] of [[81, 108, 23, 30], [145, 71, -32, 17], [223, 50, 39, 12], [345, 82, 28, 32], [417, 140, -26, 26], [458, 217, -15, 39], [38, 343, 15, -31], [449, 413, -20, 14], [88, 459, -25, 38], [390, 506, 25, -18]].entries()) {
-  const path = element('g', { transform: `translate(${x} ${y})` });
-  const glow = element('g', {
-    class: 'firefly',
-    style: `--dx:${dx}px; --dy:${dy}px; --delay:${-index * 1.27}s; --duration:${9 + index % 4 * 1.2}s`,
-  });
-  glow.append(
-    element('circle', { r: 13, fill: 'url(#firefly-halo)' }),
-    element('circle', { r: 1.9, fill: '#fff4af' }),
-  );
-  path.append(glow);
-  fireflies.append(path);
+function clearHover() {
+  svg.classList.remove('spotlit');
 }
+svg.addEventListener('pointermove', event => {
+  if (!canTrack.matches || drag || event.pointerType !== 'mouse') return clearHover();
+  const point = svgPoint(event);
+  const face = document.getElementById(`${currentWrap}-face`);
+  if (!face.isPointInFill(point)) return clearHover();
+  // Tune the glow position in SVG units, independent of preview zoom.
+  hoverGlow.style.transform = `translate(${point.x}px, ${point.y}px)`;
+  svg.classList.add('spotlit');
+});
+svg.addEventListener('pointerleave', clearHover);
+svg.addEventListener('pointerdown', clearHover);
+canTrack.addEventListener('change', clearHover);
+
+const fireflies = document.querySelector('#fireflies');
+const flyRoutes = [
+  [67, 122, 20, -26], [138, 73, -34, 31], [230, 54, 29, 16],
+  [350, 82, 42, 27], [428, 157, -17, -36], [447, 249, -14, 41],
+  [37, 365, 18, -26], [444, 427, -22, 21], [86, 475, -23, 43],
+  [382, 519, 33, -26], [138, 543, -17, 19],
+];
+flyRoutes.forEach(([x, y, dx, dy], i) => {
+  const anchor = element('g', { transform: `translate(${x} ${y}) scale(${.63 + i % 5 * .11})` });
+  const fly = element('g', {
+    class: 'firefly',
+    style: `--dx:${dx}px; --dy:${dy}px; --flight-delay:${-i * 1.87}s; --flight-time:${10 + i % 5 * 1.7}s; --pulse-delay:${-i * .71}s; --pulse-time:${3.8 + i % 4 * .93}s`,
+  });
+  const pulse = element('g', { class: 'firefly-pulse' });
+  pulse.append(
+    element('circle', { r: 15, fill: 'url(#firefly-halo)' }),
+    element('circle', { r: 1.75, fill: i % 3 === 0 ? '#f7f3ad' : '#fff4c0' }),
+    element('circle', { r: .62, fill: '#fffdf1' }),
+  );
+  fly.append(pulse);
+  anchor.append(fly);
+  fireflies.append(anchor);
+});
+
+const petals = document.querySelector('#falling-petals');
+for (const [i, left] of [4, 14, 26, 37, 50, 62, 74, 85, 95].entries()) {
+  const petal = element('svg', {
+    class: 'falling-petal', viewBox: '0 0 44 30',
+    style: `--left:${left}%; --size:${10 + i % 5 * 3}px; --fall:${16 + i % 4 * 3}s; --start:${-i * 2.8}s; --drift:${(i % 2 ? -1 : 1) * (32 + i % 3 * 18)}px`,
+  });
+  petal.append(element('use', { href: '#falling-petal-art' }));
+  petals.append(petal);
+}
+
+function syncAmbientMotion() {
+  document.documentElement.classList.toggle('ambient-paused', document.hidden);
+}
+document.addEventListener('visibilitychange', syncAmbientMotion);
+syncAmbientMotion();
 
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
