@@ -15,11 +15,11 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=8">
+<link rel="stylesheet" href="./studio.css?v=9">
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
   <div class="studio">
-    <div class="canvas">
+    <div class="canvas" id="preview" tabindex="-1" aria-label="Bouquet preview">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
         <defs>
           <linearGradient id="satin" gradientUnits="userSpaceOnUse" x1="92" y1="365" x2="370" y2="432">
@@ -33,6 +33,7 @@
           <filter id="soft-fold" x="-60%" y="-45%" width="220%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
           <path id="mesh-face" d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z"/>
           <path id="satin-face" d="M58 306C79 337 122 353 162 350C204 345 239 374 295 357C350 341 383 355 424 307C405 391 339 459 268 501C253 513 257 529 266 546C278 566 284 580 275 589C259 578 243 579 228 591C214 578 229 552 238 528C242 515 234 505 216 496C145 465 86 411 58 306Z"/>
+          <pattern id="satin-grain" width="73" height="61" patternUnits="userSpaceOnUse"></pattern>
           <clipPath id="mesh-glint"><use href="#mesh-face"/></clipPath>
           <clipPath id="satin-glint"><use href="#satin-face"/></clipPath>
           <linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff2db"/><stop offset=".5" stop-color="#b8987a"/><stop offset="1" stop-color="#f0d5b5"/></linearGradient>
@@ -44,6 +45,7 @@
           <pattern id="mesh" width="53" height="47" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
             <path d="M-5 8Q23 5 57 32M-3 30Q30 45 57 39M-5 43Q24 23 57 13M4-3Q2 25 21 50M38-4Q43 23 28 50M19-4Q39 15 47 49M52-1Q29 28 3 49M-3 17 57 48M11-4Q20 10 23 48" fill="none" stroke="#e5c99b" stroke-opacity=".62" stroke-width=".65"/>
             <path d="M1 5Q31 31 53 11M8-2Q4 30 31 49M52 2Q43 45 1 38" fill="none" stroke="#fff0cc" stroke-opacity=".58" stroke-width=".5"/>
+            <path d="M4 8h.1M21 16h.1M29 23h.1M39 36h.1M9 34h.1M43 13h.1M50 32h.1M19 43h.1M33 40h.1M25 5h.1M14 7h.1M46 41h.1" fill="none" stroke="#fff3d8" stroke-width="1.2" stroke-linecap="round" opacity=".78"/>
           </pattern>
           <g id="blade"><path d="M0 0C-19-18-1-43 15-58C11-37 23-16 0 0Z" fill="url(#leaf)"/><path d="M0 0Q8-32 15-58" fill="none" stroke="#a4ad72" stroke-opacity=".46" stroke-width=".7"/></g>
           <g id="bud-art"><path d="M0 23C-12 13-15-9 0-36C11-23 15 6 0 23Z" fill="url(#bud)" stroke="#839256" stroke-width=".8"/><path d="M0-34Q-9-8 0 21M1-33Q9-11 2 18" fill="none" stroke="#7c8c54" stroke-width=".65"/><path d="M0-30Q-3-8 1 11" fill="none" stroke="#ffffdc" opacity=".65"/></g>
@@ -124,6 +126,7 @@
           <use href="#mesh-face" fill="#c5a77d" fill-opacity=".28"/>
           <use href="#mesh-face" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
           <g clip-path="url(#mesh-glint)"><use href="#wrap-glimmer"/><g id="mesh-glints"></g></g>
+          <g id="mesh-edge-flares" aria-hidden="true"></g>
           <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".62"/>
           <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
         </g>
@@ -135,8 +138,10 @@
               <path d="M89 338C142 439 214 421 250 512M400 331C363 381 274 412 255 491M253 521C264 553 238 573 260 595" stroke="#f7bdd0" stroke-width="13" opacity=".75"/>
               <path d="M57 319C124 373 159 358 210 371S327 387 420 317" stroke="#f8d3d8" stroke-width="10" opacity=".53"/>
             </g>
+            <use href="#satin-face" fill="url(#satin-grain)"/>
             <use href="#wrap-glimmer"/><g id="satin-glints"></g>
           </g>
+          <g id="satin-edge-flares" aria-hidden="true"></g>
           <path d="M63 314C89 344 129 352 162 350C204 345 239 374 295 357C350 341 383 355 420 313" fill="none" stroke="#f6c9d4" stroke-opacity=".46"/>
           <path d="M249 515C221 486 177 482 193 505C201 518 226 520 249 515C270 489 319 485 306 504C297 519 271 521 249 515C232 535 215 562 183 561M249 516C257 540 295 543 309 564" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
           <ellipse cx="249" cy="515" rx="9" ry="5.5" fill="#e4c6a6" transform="rotate(-17 249 515)"/>
@@ -145,6 +150,7 @@
       </svg>
     </div>
     <section class="controls" aria-label="Bouquet controls">
+      <div class="studio-toolbar"><button id="undo" disabled>Undo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
       <label for="arrangement">Arrangement</label>
       <select id="arrangement">
         <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
@@ -155,6 +161,8 @@
         <option value="garden">Loose garden · Lilies &amp; gerberas</option>
         <option value="fan">Fan-shaped · Lilies &amp; blue iris</option>
       </select>
+      <label for="wrap">Wrap</label>
+      <select id="wrap"><option value="mesh">Natural mesh</option><option value="satin">Plum satin</option></select>
       <fieldset class="flower-picker">
         <legend>Add a flower or stem</legend>
         <div id="kind" class="flower-grid"></div>
@@ -167,6 +175,7 @@
         <label>Horizontal position <input id="x" type="range" min="36" max="444"></label>
         <label>Vertical position <input id="y" type="range" min="56" max="430"></label>
         <label>Angle <input id="angle" type="range" min="-180" max="180"></label>
+        <label>Bloom size <input id="scale" type="range" min=".35" max="1.5" step=".01"></label>
         <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
       </div>
       <details>
@@ -186,5 +195,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=9"></script>
+<script type="module" src="./studio.js?v=10"></script>
 </html>

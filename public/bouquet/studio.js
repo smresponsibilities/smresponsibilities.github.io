@@ -1,6 +1,6 @@
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
-  ['arrangement', 'kind', 'stem', 'x', 'y', 'angle', 'remove', 'reset', 'status']
+  ['arrangement', 'wrap', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
 );
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
@@ -92,6 +92,28 @@ let stems = [];
 let selected;
 let drag;
 let nextId = 0;
+const history = [];
+let currentPreset = 'mesh';
+let currentWrap = 'mesh';
+
+function remember() {
+  history.push({
+    preset: currentPreset, wrap: currentWrap, selectedIndex: stems.indexOf(selected),
+    stems: stems.map(({ kind, x, y, angle, view, scale }) => [kind, x, y, angle, view, scale]),
+  });
+  if (history.length > 30) history.shift();
+  controls.undo.disabled = false;
+}
+
+function undo() {
+  const previous = history.pop();
+  if (!previous) return;
+  controls.arrangement.value = currentPreset = previous.preset;
+  controls.wrap.value = currentWrap = previous.wrap;
+  renderArrangement(previous.stems, previous.selectedIndex);
+  controls.undo.disabled = !history.length;
+  controls.status.textContent = 'Last edit undone.';
+}
 
 function flowerArt(kind, view = 'face') {
   const artwork = kind === 'lily' ? `lily-${view}` : kind;
@@ -105,7 +127,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
-  const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
+  const inSatin = currentWrap === 'satin';
   const leafCount = kind === 'breath' ? 0 : inSatin ? 1 : 3;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
@@ -117,7 +139,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
-  const stem = { id, kind, x, y, angle, scale, inSatin, bloom, outline, branch, stalk, leaves };
+  const stem = { id, kind, x, y, angle, view: lilyView, scale, inSatin, bloom, outline, branch, stalk, leaves };
   stems.push(stem);
   position(stem);
   return stem;
@@ -145,7 +167,7 @@ function select(stem) {
   selected = stem;
   controls.stem.value = stem?.id ?? '';
   for (const item of stems) item.outline.style.display = item === stem ? '' : 'none';
-  for (const key of ['x', 'y', 'angle']) {
+  for (const key of ['x', 'y', 'angle', 'scale']) {
     controls[key].disabled = !stem;
     if (stem) controls[key].value = stem[key];
   }
@@ -162,22 +184,20 @@ function refreshList(stem) {
   select(stem);
 }
 
-function reset() {
+function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
   drag = undefined;
   for (const stem of stems) {
     stem.branch.remove();
     stem.bloom.remove();
   }
   stems = [];
-  const preset = controls.arrangement.value;
-  const wrap = ['mesh', 'garden'].includes(preset) ? 'mesh' : 'satin';
   for (const type of ['mesh', 'satin']) {
     for (const layer of ['front', 'back']) {
-      document.getElementById(`${type}-${layer}`).style.display = type === wrap ? '' : 'none';
+      document.getElementById(`${type}-${layer}`).style.display = type === currentWrap ? '' : 'none';
     }
   }
-  presets[preset].forEach(stem => addStem(...stem));
-  refreshList();
+  layout.forEach(stem => addStem(...stem));
+  refreshList(stems[selectedIndex]);
 }
 
 function svgPoint(event) {
@@ -197,7 +217,12 @@ svg.addEventListener('pointermove', event => {
   const point = svgPoint(event);
   for (const [key, offset] of [['x', drag.dx], ['y', drag.dy]]) {
     const range = controls[key];
-    drag.stem[key] = Math.max(+range.min, Math.min(+range.max, Math.round(point[key] - offset)));
+    const value = Math.max(+range.min, Math.min(+range.max, Math.round(point[key] - offset)));
+    if (value !== drag.stem[key] && !drag.recorded) {
+      remember();
+      drag.recorded = true;
+    }
+    drag.stem[key] = value;
     if (drag.stem === selected) range.value = drag.stem[key];
   }
   position(drag.stem);
@@ -225,27 +250,59 @@ for (const [wrap, tracks] of Object.entries(glintTracks)) {
     const guide = element('path', { d, visibility: 'hidden' });
     surface.append(guide);
     const length = guide.getTotalLength();
-    const count = Math.floor(length / (wrap === 'mesh' ? 5 : 3.6));
+    const count = Math.floor(length / (wrap === 'mesh' ? 3.4 : 2.9));
     for (let index = 0; index < count; index++) {
       const { x, y } = guide.getPointAtLength(length * (index + .5) / count);
       const spread = wrap === 'mesh' ? 1.9 : 12;
       const offset = Math.sin(index * 17.7 + track * 3.1) * spread;
-      const bright = (index + track * 5) % 13 === 4;
+      const bright = (index + track * 5) % 17 === 4;
       const glint = element('g', {
         class: bright ? 'material-glint material-flare' : 'material-glint',
         transform: `translate(${x + offset} ${y + offset * .72})`,
-        style: `--phase:${-((x / 54 + y / 101 + track * .47) % 8)}s; --rest:${bright ? .07 : .15 + (index % 7) * .062}`,
+        style: `--phase:${-((x / 54 + y / 101 + track * .47) % 8)}s; --rest:${bright ? .09 : .29 + (index % 7) * .08}`,
       });
       if (bright) glint.append(
         element('circle', { r: 9, fill: 'url(#flare-halo)' }),
         element('ellipse', { rx: 12, ry: .45, fill: 'url(#flare-ray)', transform: 'rotate(-18)' }),
       );
-      glint.append(element('circle', { r: bright ? 1.15 : .38 + index % 5 * .12, fill: '#fff9ed' }));
+      glint.append(element('circle', { r: bright ? 1.38 : .48 + index % 5 * .15, fill: '#fff9ed' }));
       surface.append(glint);
     }
     guide.remove();
   });
 }
+// The fine grain remains visible while the stronger edge flashes trade places.
+const satinGrain = document.querySelector('#satin-grain');
+for (let i = 0; i < 38; i++) {
+  satinGrain.append(element('circle', {
+    cx: (i * 29.37 + 3) % 73,
+    cy: (i * 19.71 + Math.sin(i * 7.7) * 9 + 10) % 61,
+    r: i % 11 === 0 ? 1.18 : .38 + i % 6 * .11,
+    opacity: .38 + i % 6 * .09,
+    fill: '#fffdf5',
+  }));
+}
+for (const [wrap, points] of Object.entries({
+  mesh: [[55, 337], [106, 411], [387, 379], [419, 333]],
+  satin: [[68, 326], [166, 350], [318, 350], [410, 327]],
+})) {
+  const edge = document.getElementById(`${wrap}-edge-flares`);
+  points.forEach(([x, y], i) => {
+    const flare = element('g', {
+      class: 'material-glint material-flare edge-flare',
+      transform: `translate(${x} ${y}) rotate(${i % 2 ? 12 : -9})`,
+      style: `--phase:${-i * 2}s; --rest:0`,
+    });
+    flare.append(
+      element('circle', { r: 20, fill: 'url(#flare-halo)' }),
+      element('ellipse', { rx: 37, ry: .7, fill: 'url(#flare-ray)' }),
+      element('ellipse', { rx: 13, ry: .45, fill: 'url(#flare-ray)', transform: 'rotate(90)' }),
+      element('circle', { r: 1.45, fill: '#fffdf5' }),
+    );
+    edge.append(flare);
+  });
+}
+
 const light = document.querySelector('#glimmer-light');
 const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 svg.addEventListener('pointermove', event => {
@@ -322,7 +379,8 @@ try {
     label.textContent = name;
     button.append(preview, label);
     button.addEventListener('click', () => {
-      const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
+      remember();
+      const inSatin = currentWrap === 'satin';
       const slots = [[412, 140], [65, 149], [210, 104], [371, 278], [126, 311], [261, 238]];
       const clearance = ([x, y]) => Math.min(...stems.map(stem => Math.hypot(stem.x - x, stem.y - y)));
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
@@ -332,18 +390,41 @@ try {
     controls.kind.append(button);
   }
   controls.stem.addEventListener('change', () => select(stems.find(stem => stem.id === controls.stem.value)));
-  for (const key of ['x', 'y', 'angle']) {
+  for (const key of ['x', 'y', 'angle', 'scale']) {
+    let recorded = false;
     controls[key].addEventListener('input', () => {
+      if (!recorded) remember();
+      recorded = true;
       selected[key] = Number(controls[key].value);
       position(selected);
     });
+    controls[key].addEventListener('change', () => { recorded = false; });
   }
-  controls.arrangement.addEventListener('change', reset);
+  controls.arrangement.addEventListener('change', () => {
+    remember();
+    currentPreset = controls.arrangement.value;
+    controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
+    renderArrangement();
+  });
+  controls.wrap.addEventListener('change', () => {
+    remember();
+    currentWrap = controls.wrap.value;
+    const previous = history.at(-1);
+    renderArrangement(previous.stems, previous.selectedIndex);
+  });
   controls.reset.addEventListener('click', () => {
-    reset();
+    remember();
+    renderArrangement();
     controls.status.textContent = 'Arrangement reset.';
   });
+  controls.undo.addEventListener('click', undo);
+  document.addEventListener('keydown', event => {
+    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== 'z' || !history.length) return;
+    event.preventDefault();
+    undo();
+  });
   controls.remove.addEventListener('click', () => {
+    remember();
     const index = stems.indexOf(selected);
     controls.status.textContent = `${kinds[selected.kind]} removed.`;
     selected.branch.remove();
@@ -351,7 +432,7 @@ try {
     stems.splice(index, 1);
     refreshList(stems[Math.min(index, stems.length - 1)]);
   });
-  reset();
+  renderArrangement();
 } catch (error) {
   controls.status.textContent = 'Could not load the flower artwork. Reload to try again.';
   console.error(error);

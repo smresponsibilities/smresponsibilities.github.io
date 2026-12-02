@@ -44,6 +44,8 @@ button:disabled { cursor: default; opacity: .55; }
 .flower-tile svg { width: 44px; height: 44px; }
 .flower-tile:hover:not(:disabled), .flower-tile:focus-visible { background: #152b3b; }
 .edit-controls { display: grid; gap: 6px; border-top: 1px solid var(--border); padding-top: 12px; }
+.studio-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.preview-link { display: none; font-size: .8rem; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
 .row button { font-size: .8rem; }
 .hint, #status, details { color: var(--dim); font-size: .8rem; line-height: 1.5; }
@@ -55,20 +57,22 @@ li + li { margin-top: .45em; }
 @media (max-width: 760px) {
   .studio { grid-template-columns: minmax(0, 1fr); }
   .canvas { position: static; }
+  .preview-link { display: inline-block; }
   #bouquet { max-height: 58vh; }
 }
 
 .glimmer-light { animation: constellation-light 6s ease-in-out infinite alternate; }
 .material-glint { opacity: var(--rest); animation: surface-sweep 8s var(--phase) ease-in-out infinite; }
 .material-flare { animation-name: surface-flare; }
+.edge-flare { mix-blend-mode: screen; }
 @keyframes constellation-light { from { opacity: .42; } to { opacity: .9; } }
 @keyframes surface-sweep {
-  0%, 34%, 67%, 100% { opacity: var(--rest); }
-  49% { opacity: .94; }
+  0%, 27%, 74%, 100% { opacity: var(--rest); }
+  43%, 51% { opacity: 1; }
 }
 @keyframes surface-flare {
-  0%, 43%, 57%, 100% { opacity: var(--rest); }
-  49% { opacity: 1; }
+  0%, 42%, 61%, 100% { opacity: var(--rest); }
+  49%, 52% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glimmer-light, .material-glint { animation: none; }
