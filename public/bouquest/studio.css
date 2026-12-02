@@ -28,14 +28,21 @@ li + li { margin-top: .45em; }
 :focus-visible { outline: 3px solid #6c7542; outline-offset: 3px; }
 @media (max-width: 700px) { .studio { grid-template-columns: minmax(0, 1fr); } svg { max-height: 65vh; } }
 
-.glimmer-drift { transform-origin: 240px 438px; animation: constellation-turn 68s linear infinite; }
-.glimmer-light { animation: constellation-light 9s ease-in-out infinite alternate; }
-.glimmer-star { animation: constellation-twinkle 7s ease-in-out infinite; }
+.glimmer-grain { transform-origin: 240px 435px; animation: constellation-turn 49s linear infinite; }
+.glimmer-grain-1 { animation-duration: 86s; animation-direction: reverse; opacity: .62; }
+.glimmer-light { animation: constellation-light 6s ease-in-out infinite alternate; }
+.glimmer-star { animation: constellation-twinkle 12.3s linear infinite; }
 @keyframes constellation-turn { to { transform: rotate(360deg); } }
-@keyframes constellation-light { from { opacity: .3; } to { opacity: .86; } }
-@keyframes constellation-twinkle { 0%, 100% { opacity: .14; } 53% { opacity: .2; } 64% { opacity: 1; } 75% { opacity: .32; } }
-@media (prefers-reduced-motion: reduce) {
-  .glimmer-drift, .glimmer-light, .glimmer-star { animation: none; opacity: .58; }
+@keyframes constellation-light { from { opacity: .42; } to { opacity: .9; } }
+@keyframes constellation-twinkle {
+  0%, 73%, 100% { opacity: 0; }
+  78% { opacity: .16; }
+  81% { opacity: 1; }
+  85% { opacity: .32; }
+  92% { opacity: 0; }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  .glimmer-grain, .glimmer-light, .glimmer-star { animation: none; }
+  .glimmer-star { opacity: .18; }
+}
 [clip-path="url(#mesh-glint)"] { mix-blend-mode: screen; }

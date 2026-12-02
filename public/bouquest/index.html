@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=3">
+<link rel="stylesheet" href="./studio.css?v=4">
 <main>
   <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
   <div class="studio">
@@ -26,10 +26,12 @@
             <stop stop-color="#2c172b"/><stop offset=".18" stop-color="#63384d"/><stop offset=".34" stop-color="#b47788"/><stop offset=".44" stop-color="#d6a3ab"/><stop offset=".56" stop-color="#855163"/><stop offset=".72" stop-color="#40213d"/><stop offset=".88" stop-color="#9b617a"/><stop offset="1" stop-color="#47263d"/>
           </linearGradient>
           <linearGradient id="satin-back-color" x2=".83" y2=".86"><stop stop-color="#a67587"/><stop offset=".39" stop-color="#5d344d"/><stop offset="1" stop-color="#2b172a"/></linearGradient>
-          <linearGradient id="satin-fold" x2="1" y2=".38"><stop stop-color="#e6b5b9" stop-opacity=".72"/><stop offset=".39" stop-color="#a76682" stop-opacity=".37"/><stop offset=".7" stop-color="#2f162e" stop-opacity=".75"/><stop offset="1" stop-color="#c98c9f" stop-opacity=".38"/></linearGradient>
-          <radialGradient id="wrap-light"><stop stop-color="#ffd9b7" stop-opacity=".42"/><stop offset=".42" stop-color="#efb7cf" stop-opacity=".16"/><stop offset="1" stop-color="#d77da7" stop-opacity="0"/></radialGradient>
+          <radialGradient id="wrap-light"><stop stop-color="#fff8f3" stop-opacity=".54"/><stop offset=".38" stop-color="#ead3ed" stop-opacity=".19"/><stop offset="1" stop-color="#dcb9ef" stop-opacity="0"/></radialGradient>
+          <radialGradient id="flare-halo"><stop stop-color="#fff" stop-opacity=".66"/><stop offset=".18" stop-color="#fff6ed" stop-opacity=".31"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="flare-ray"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffcf8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <filter id="soft-fold" x="-60%" y="-45%" width="220%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
           <path id="mesh-face" d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z"/>
-          <path id="satin-face" d="M58 316C142 358 249 392 422 303C399 374 345 446 263 512C259 535 289 566 278 587Q246 575 230 592C211 567 239 536 237 514C161 471 99 418 58 316Z"/>
+          <path id="satin-face" d="M58 306C79 337 122 353 162 350C204 345 239 374 295 357C350 341 383 355 424 307C405 391 339 459 268 501C253 513 257 529 266 546C278 566 284 580 275 589C259 578 243 579 228 591C214 578 229 552 238 528C242 515 234 505 216 496C145 465 86 411 58 306Z"/>
           <clipPath id="mesh-glint"><use href="#mesh-face"/></clipPath>
           <clipPath id="satin-glint"><use href="#satin-face"/></clipPath>
           <linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff2db"/><stop offset=".5" stop-color="#b8987a"/><stop offset="1" stop-color="#f0d5b5"/></linearGradient>
@@ -94,8 +96,8 @@
           <path d="M36 308Q8 242 77 163Q117 122 274 41M278 47Q320 124 455 214M33 286Q23 218 103 155" fill="none" stroke="#ead3a9" stroke-opacity=".36"/>
         </g>
         <g id="satin-back">
-          <path d="M62 319C72 284 62 256 43 251C99 239 139 274 174 278C205 256 212 222 199 199C262 198 302 270 340 266C372 247 401 239 438 245C420 267 420 288 424 310L247 520Z" fill="url(#satin-back-color)" stroke="#976b80" stroke-width="1"/>
-          <path d="M44 251Q114 251 162 301M201 200Q243 224 258 289M437 245Q393 267 376 305" fill="none" stroke="#e1abb7" stroke-opacity=".48" stroke-width="1.6"/>
+          <path d="M53 312C65 288 59 268 43 256C93 235 133 282 168 269C187 261 202 231 199 209C256 195 268 272 320 270C358 267 388 233 438 247C415 260 412 283 424 309C383 388 313 462 248 523C169 446 92 394 53 312Z" fill="url(#satin-back-color)"/>
+          <path d="M48 256C96 244 135 290 174 271M204 211C241 214 255 260 282 271M434 248C403 242 372 269 349 273" fill="none" stroke="#e1abb7" stroke-opacity=".4" stroke-width="1.2"/>
         </g>
         <g id="stems"></g>
         <g id="mesh-front" pointer-events="none">
@@ -106,11 +108,16 @@
           <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
         </g>
         <g id="satin-front" pointer-events="none">
-          <use href="#satin-face" fill="url(#satin)" stroke="#b98799" stroke-width="1"/>
-          <path d="M59 316C107 379 192 384 250 425C272 444 276 468 253 506C234 474 225 445 180 415C135 386 96 369 59 316Z" fill="url(#satin-fold)"/>
-          <path d="M422 303C367 370 293 384 236 398C282 401 340 391 387 355C359 415 302 471 259 508C335 459 389 389 422 303Z" fill="url(#satin-fold)"/>
-          <path d="M62 318C152 362 255 390 420 305M88 361C151 410 218 420 247 490M396 339C366 397 310 453 268 495" fill="none" stroke="#f4c0c5" stroke-opacity=".45" stroke-width="1.2"/>
-          <g clip-path="url(#satin-glint)"><use href="#wrap-glimmer"/></g>
+          <use href="#satin-face" fill="url(#satin)"/>
+          <g clip-path="url(#satin-glint)">
+            <g filter="url(#soft-fold)" fill="none" stroke-linecap="round">
+              <path d="M81 330C123 421 231 414 247 512M409 319C369 402 293 434 253 518M245 515C227 543 258 568 244 598" stroke="#351a35" stroke-width="24" opacity=".74"/>
+              <path d="M89 338C142 439 214 421 250 512M400 331C363 381 274 412 255 491M253 521C264 553 238 573 260 595" stroke="#f7bdd0" stroke-width="13" opacity=".75"/>
+              <path d="M57 319C124 373 159 358 210 371S327 387 420 317" stroke="#f8d3d8" stroke-width="10" opacity=".53"/>
+            </g>
+            <use href="#wrap-glimmer"/>
+          </g>
+          <path d="M63 314C89 344 129 352 162 350C204 345 239 374 295 357C350 341 383 355 420 313" fill="none" stroke="#f6c9d4" stroke-opacity=".46"/>
           <path d="M249 515C221 486 177 482 193 505C201 518 226 520 249 515C270 489 319 485 306 504C297 519 271 521 249 515C232 535 215 562 183 561M249 516C257 540 295 543 309 564" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
           <ellipse cx="249" cy="515" rx="9" ry="5.5" fill="#e4c6a6" transform="rotate(-17 249 515)"/>
         </g>
@@ -145,5 +152,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=4"></script>
+<script type="module" src="./studio.js?v=5"></script>
 </html>

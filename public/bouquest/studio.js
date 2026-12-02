@@ -172,28 +172,38 @@ svg.addEventListener('lostpointercapture', event => {
   if (drag?.id === event.pointerId) drag = undefined;
 });
 
-// A fixed constellation shared by both wrap clips.
-const dots = document.querySelector('#glimmer-drift');
-for (let index = 0; index < 96; index++) {
-  const angle = index * 2.39996;
-  const radius = 198 * Math.sqrt((index + .5) / 96);
-  dots.append(element('circle', {
-    cx: 240 + Math.cos(angle) * radius,
-    cy: 438 + Math.sin(angle) * radius,
-    r: .65 + index % 5 * .19,
-    opacity: .19 + index % 7 * .09,
-    fill: index % 3 ? '#ffe6bc' : '#ffd6ee',
-  }));
+// Two bounded grain layers drift at different speeds across the same wrap mask.
+const grain = document.querySelector('#glimmer-drift');
+for (let layer = 0; layer < 2; layer++) {
+  const dust = element('g', { class: `glimmer-grain glimmer-grain-${layer}` });
+  for (let index = 0; index < 245; index++) {
+    const angle = index * 2.39996 + layer * 1.72;
+    const distance = 217 * Math.sqrt((index + .5) / 245);
+    dust.append(element('circle', {
+      cx: 240 + Math.cos(angle) * distance,
+      cy: 435 + Math.sin(angle) * distance,
+      r: .32 + index % 7 * .11,
+      opacity: .25 + index % 11 * .067,
+      fill: index % 4 ? '#fffaf2' : '#f0dcff',
+    }));
+  }
+  grain.append(dust);
 }
 const stars = document.querySelector('#glimmer-stars');
-for (const [index, [x, y, size]] of [[139, 395, 5], [193, 438, 7], [272, 412, 5], [318, 431, 7], [365, 373, 5], [256, 474, 4]].entries()) {
-  stars.append(element('path', {
-    d: 'M0-1Q.1-.1 1 0Q.1.1 0 1Q-.1.1-1 0Q-.1-.1 0-1Z',
-    transform: `translate(${x} ${y}) scale(${size})`,
+const flares = [[143, 383, .74], [199, 430, 1], [269, 404, .66], [319, 429, .9], [368, 365, .8], [251, 473, .61]];
+for (const [index, [x, y, scale]] of flares.entries()) {
+  const flare = element('g', {
+    transform: `translate(${x} ${y}) rotate(${index % 2 ? 11 : -13}) scale(${scale})`,
     class: 'glimmer-star',
-    fill: '#fff5dc',
-    style: `animation-delay: ${-index * 1.35}s`,
-  }));
+    style: `animation-delay: ${-index * 2.05}s`,
+  });
+  flare.append(
+    element('ellipse', { rx: 16, ry: 13, fill: 'url(#flare-halo)' }),
+    element('ellipse', { rx: 21, ry: .8, fill: 'url(#flare-ray)' }),
+    element('ellipse', { rx: 15, ry: .65, transform: 'rotate(90)', fill: 'url(#flare-ray)' }),
+    element('circle', { r: 1.1, fill: '#fffdf8' }),
+  );
+  stars.append(flare);
 }
 const light = document.querySelector('#glimmer-light');
 const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
