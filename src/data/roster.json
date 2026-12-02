@@ -157,5 +157,21 @@
     "fact": "Always with u for eating icecream",
     "shiny": true,
     "issue": 46
+  },
+  {
+    "dexNo": 11,
+    "github": "sanshayp",
+    "name": "sanshayp",
+    "species": "Rare",
+    "types": [
+      "ice",
+      "fire"
+    ],
+    "status": "UNCAUGHT",
+    "company": null,
+    "entry": "Do weird stuff, try to build, learning, coding, smart atleast hope to be",
+    "fact": "Nerd and watch unhealthy amount of way to much movies",
+    "shiny": false,
+    "issue": 124
   }
 ]
