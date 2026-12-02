@@ -25,7 +25,7 @@ const mesh = [
   ['breath', 258, 248, -11], ['lily', 112, 271, -32, 'angle', .84],
   ['lily', 192, 290, -24, 'face', .97], ['lily', 302, 286, 22, 'face', 1.03],
 ];
-const kraft = [
+const satin = [
   ['bud', 92, 159, -25, null, .83], ['bud', 158, 123, -19, null, .9],
   ['bud', 282, 92, 8, null, 1.03], ['bud', 355, 109, 20, null, .94],
   ['lily', 135, 226, -25, 'angle', .62],
@@ -35,14 +35,14 @@ const kraft = [
   ['lily', 299, 291, 17, 'face', .66],
 ];
 const presets = {
-  mesh, kraft,
+  mesh, satin,
   eucalyptus: [
     ['eucalyptus', 68, 239, -37, null, .78], ['eucalyptus', 407, 187, 30, null, .78],
     ['breath', 181, 180, -23, null, .67], ['breath', 286, 215, 14, null, .7],
-    ['breath', 244, 276, 16, null, .65], ...kraft,
+    ['breath', 244, 276, 16, null, .65], ...satin,
   ],
   rose: [
-    ...kraft.slice(0, 4),
+    ...satin.slice(0, 4),
     ['eucalyptus', 69, 226, -28, null, .75], ['eucalyptus', 413, 185, 25, null, .75],
     ['lily', 137, 215, -18, 'angle', .61], ['lily', 346, 209, 25, 'side', .65],
     ['rose', 238, 171, 0, null, .8], ['rose', 150, 309, -15, null, .76],
@@ -67,8 +67,8 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
-  const inKraft = controls.arrangement.value !== 'mesh';
-  const leafCount = kind === 'breath' ? 0 : inKraft ? 1 : 3;
+  const inSatin = controls.arrangement.value !== 'mesh';
+  const leafCount = kind === 'breath' ? 0 : inSatin ? 1 : 3;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
   svg.querySelector('#stems').append(branch);
@@ -83,26 +83,26 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
-  const stem = { id, kind, x, y, angle, scale, inKraft, bloom, outline, branch, stalk, leaves };
+  const stem = { id, kind, x, y, angle, scale, inSatin, bloom, outline, branch, stalk, leaves };
   stems.push(stem);
   position(stem);
   return stem;
 }
 
-function position({ x, y, angle, scale, inKraft, bloom, stalk, leaves }) {
+function position({ x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  const bendX = inKraft ? x + (246 - x) * .37 : x;
-  const bendY = y + (inKraft ? (525 - y) * .43 : 65);
+  const bendX = inSatin ? x + (246 - x) * .37 : x;
+  const bendY = y + (inSatin ? (525 - y) * .43 : 65);
   stalk.setAttribute('d', `M${x} ${y}Q${bendX} ${bendY} 246 525`);
   leaves.forEach((leaf, index) => {
-    const side = inKraft ? (x < 246 ? -1 : 1) : index === 1 ? 1 : -1;
-    const progress = inKraft ? .16 : .12 + index * .1;
+    const side = inSatin ? (x < 246 ? -1 : 1) : index === 1 ? 1 : -1;
+    const progress = inSatin ? .16 : .12 + index * .1;
     const startWeight = (1 - progress) ** 2;
     const bendWeight = 2 * progress * (1 - progress);
     const endWeight = progress ** 2;
     const leafX = startWeight * x + bendWeight * bendX + endWeight * 246;
     const leafY = startWeight * y + bendWeight * bendY + endWeight * 525;
-    const leafScale = inKraft ? scale * .69 : scale * (1.04 - index * .09);
+    const leafScale = inSatin ? scale * .69 : scale * (1.04 - index * .09);
     leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (57 + index * 7) + angle * .3}) scale(${leafScale})`);
   });
 }
@@ -136,8 +136,8 @@ function reset() {
   }
   stems = [];
   const preset = controls.arrangement.value;
-  const wrap = preset === 'mesh' ? 'mesh' : 'kraft';
-  for (const type of ['mesh', 'kraft']) {
+  const wrap = preset === 'mesh' ? 'mesh' : 'satin';
+  for (const type of ['mesh', 'satin']) {
     for (const layer of ['front', 'back']) {
       document.getElementById(`${type}-${layer}`).style.display = type === wrap ? '' : 'none';
     }
@@ -172,6 +172,39 @@ svg.addEventListener('lostpointercapture', event => {
   if (drag?.id === event.pointerId) drag = undefined;
 });
 
+// A fixed constellation shared by both wrap clips.
+const dots = document.querySelector('#glimmer-drift');
+for (let index = 0; index < 96; index++) {
+  const angle = index * 2.39996;
+  const radius = 198 * Math.sqrt((index + .5) / 96);
+  dots.append(element('circle', {
+    cx: 240 + Math.cos(angle) * radius,
+    cy: 438 + Math.sin(angle) * radius,
+    r: .65 + index % 5 * .19,
+    opacity: .19 + index % 7 * .09,
+    fill: index % 3 ? '#ffe6bc' : '#ffd6ee',
+  }));
+}
+const stars = document.querySelector('#glimmer-stars');
+for (const [index, [x, y, size]] of [[139, 395, 5], [193, 438, 7], [272, 412, 5], [318, 431, 7], [365, 373, 5], [256, 474, 4]].entries()) {
+  stars.append(element('path', {
+    d: 'M0-1Q.1-.1 1 0Q.1.1 0 1Q-.1.1-1 0Q-.1-.1 0-1Z',
+    transform: `translate(${x} ${y}) scale(${size})`,
+    class: 'glimmer-star',
+    fill: '#fff5dc',
+    style: `animation-delay: ${-index * 1.35}s`,
+  }));
+}
+const light = document.querySelector('#glimmer-light');
+const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+svg.addEventListener('pointermove', event => {
+  if (!canTrack.matches || drag) return;
+  const { x, y } = svgPoint(event);
+  light.setAttribute('transform', `translate(${(x - 240) * .21} ${(y - 365) * .22})`);
+});
+svg.addEventListener('pointerleave', () => light.removeAttribute('transform'));
+canTrack.addEventListener('change', () => light.removeAttribute('transform'));
+
 try {
   art.rose = await recolor('rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' });
   const breath = document.querySelector('#breath-art');
@@ -203,8 +236,8 @@ try {
   });
   controls.add.addEventListener('click', () => {
     const kind = controls.kind.value;
-    const inKraft = controls.arrangement.value !== 'mesh';
-    refreshList(addStem(kind, inKraft ? 412 : 240, 140, 0, undefined, inKraft ? .66 : 1));
+    const inSatin = controls.arrangement.value !== 'mesh';
+    refreshList(addStem(kind, inSatin ? 412 : 240, 140, 0, undefined, inSatin ? .66 : 1));
     controls.status.textContent = `${kinds[kind]} added.`;
   });
   controls.add.disabled = false;

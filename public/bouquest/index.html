@@ -2,29 +2,36 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or kraft paper. Add, rotate, and reposition each flower.">
+<meta name="description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <link rel="canonical" href="https://shivammahajan.com/bouquest/">
 <meta property="og:site_name" content="SM'S DEX">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SVG Lily Bouquet Studio | SM'S DEX">
-<meta property="og:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or kraft paper. Add, rotate, and reposition each flower.">
+<meta property="og:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta property="og:url" content="https://shivammahajan.com/bouquest/">
 <meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SVG Lily Bouquet Studio | SM'S DEX">
-<meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or kraft paper. Add, rotate, and reposition each flower.">
+<meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=2">
+<link rel="stylesheet" href="./studio.css?v=3">
 <main>
   <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
   <div class="studio">
     <div class="canvas">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
         <defs>
-          <linearGradient id="paper" x1=".12" y1=".25" x2=".88" y2=".72"><stop stop-color="#a8734d"/><stop offset=".36" stop-color="#e7bc8f"/><stop offset=".64" stop-color="#f0cfaa"/><stop offset="1" stop-color="#946346"/></linearGradient>
-          <linearGradient id="fold" x1="0" y1=".15" x2="1" y2=".8"><stop stop-color="#efcda6"/><stop offset=".46" stop-color="#c4946d"/><stop offset=".77" stop-color="#78523d"/><stop offset="1" stop-color="#c79b73"/></linearGradient>
-          <linearGradient id="liner" x2=".88" y2="1"><stop stop-color="#fff7e9"/><stop offset=".63" stop-color="#dbcbb4"/><stop offset="1" stop-color="#a49076"/></linearGradient>
+          <linearGradient id="satin" gradientUnits="userSpaceOnUse" x1="92" y1="365" x2="370" y2="432">
+            <stop stop-color="#2c172b"/><stop offset=".18" stop-color="#63384d"/><stop offset=".34" stop-color="#b47788"/><stop offset=".44" stop-color="#d6a3ab"/><stop offset=".56" stop-color="#855163"/><stop offset=".72" stop-color="#40213d"/><stop offset=".88" stop-color="#9b617a"/><stop offset="1" stop-color="#47263d"/>
+          </linearGradient>
+          <linearGradient id="satin-back-color" x2=".83" y2=".86"><stop stop-color="#a67587"/><stop offset=".39" stop-color="#5d344d"/><stop offset="1" stop-color="#2b172a"/></linearGradient>
+          <linearGradient id="satin-fold" x2="1" y2=".38"><stop stop-color="#e6b5b9" stop-opacity=".72"/><stop offset=".39" stop-color="#a76682" stop-opacity=".37"/><stop offset=".7" stop-color="#2f162e" stop-opacity=".75"/><stop offset="1" stop-color="#c98c9f" stop-opacity=".38"/></linearGradient>
+          <radialGradient id="wrap-light"><stop stop-color="#ffd9b7" stop-opacity=".42"/><stop offset=".42" stop-color="#efb7cf" stop-opacity=".16"/><stop offset="1" stop-color="#d77da7" stop-opacity="0"/></radialGradient>
+          <path id="mesh-face" d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z"/>
+          <path id="satin-face" d="M58 316C142 358 249 392 422 303C399 374 345 446 263 512C259 535 289 566 278 587Q246 575 230 592C211 567 239 536 237 514C161 471 99 418 58 316Z"/>
+          <clipPath id="mesh-glint"><use href="#mesh-face"/></clipPath>
+          <clipPath id="satin-glint"><use href="#satin-face"/></clipPath>
           <linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff2db"/><stop offset=".5" stop-color="#b8987a"/><stop offset="1" stop-color="#f0d5b5"/></linearGradient>
           <linearGradient id="leaf" x2="1" y2=".4"><stop stop-color="#1d3323"/><stop offset=".45" stop-color="#354c2b"/><stop offset=".54" stop-color="#6d8050"/><stop offset="1" stop-color="#273d25"/></linearGradient>
           <linearGradient id="bud" x2="1" y2=".2"><stop stop-color="#607340"/><stop offset=".46" stop-color="#eeecc4"/><stop offset=".64" stop-color="#c7d19b"/><stop offset="1" stop-color="#758951"/></linearGradient>
@@ -70,6 +77,11 @@
             <path d="M10 28Q-24 17-52 1M11 25Q-20 10-42 3" fill="none" stroke="#a5ab80" stroke-opacity=".52" stroke-width=".65"/>
           </g>
           <g id="breath-art"></g>
+          <g id="wrap-glimmer" aria-hidden="true">
+            <circle id="glimmer-light" class="glimmer-light" cx="253" cy="424" r="150" fill="url(#wrap-light)"/>
+            <g id="glimmer-drift" class="glimmer-drift"></g>
+            <g id="glimmer-stars"></g>
+          </g>
           <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
             <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
             <ellipse cy="-29" rx="7" ry="11"/><ellipse cx="-10" cy="-15" rx="11" ry="7" transform="rotate(24 -10 -15)"/><ellipse cx="10" cy="-9" rx="11" ry="7" transform="rotate(-24 10 -9)"/><ellipse cx="-12" cy="3" rx="12" ry="8" transform="rotate(22 -12 3)"/><ellipse cx="9" cy="11" rx="12" ry="8" transform="rotate(-22 9 11)"/>
@@ -81,29 +93,26 @@
           <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="url(#mesh)" stroke="#d6bc8b" stroke-opacity=".45"/>
           <path d="M36 308Q8 242 77 163Q117 122 274 41M278 47Q320 124 455 214M33 286Q23 218 103 155" fill="none" stroke="#ead3a9" stroke-opacity=".36"/>
         </g>
-        <g id="kraft-back">
-          <path d="M257 532 89 382 50 263Q99 283 136 268L210 192 313 221 426 207 450 275 360 424Z" fill="url(#fold)" stroke="#e7b68a"/>
-          <path d="M110 347 132 275 220 216 268 234 317 218 415 243 370 379 258 513Z" fill="url(#liner)"/>
-          <path d="m51 263 86 49 23 102-72-32Z" fill="url(#paper)"/>
+        <g id="satin-back">
+          <path d="M62 319C72 284 62 256 43 251C99 239 139 274 174 278C205 256 212 222 199 199C262 198 302 270 340 266C372 247 401 239 438 245C420 267 420 288 424 310L247 520Z" fill="url(#satin-back-color)" stroke="#976b80" stroke-width="1"/>
+          <path d="M44 251Q114 251 162 301M201 200Q243 224 258 289M437 245Q393 267 376 305" fill="none" stroke="#e1abb7" stroke-opacity=".48" stroke-width="1.6"/>
         </g>
         <g id="stems"></g>
         <g id="mesh-front" pointer-events="none">
-          <path d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z" fill="#c5a77d" fill-opacity=".28"/>
-          <path d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
+          <use href="#mesh-face" fill="#c5a77d" fill-opacity=".28"/>
+          <use href="#mesh-face" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
+          <g clip-path="url(#mesh-glint)"><use href="#wrap-glimmer"/></g>
           <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".62"/>
           <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
         </g>
-        <g id="kraft-front" pointer-events="none">
-          <path d="M66 332 140 349 205 388 263 530 241 594 218 558 216 532 143 462Z" fill="url(#paper)" stroke="#b48765"/>
-          <path d="M134 354 337 289 385 337 361 430 264 528 198 456Z" fill="url(#liner)" stroke="#ad967b"/>
-          <g aria-hidden="true" transform="translate(153 367) rotate(-17)" fill="#514a3e" opacity=".74">
-            <text font-family="Georgia, serif" font-size="21" letter-spacing="3">BOTANICAL</text>
-            <path d="M0 7H180M0 12H180M0 19H49M0 24H52M0 28H46M0 33H54M0 38H50M0 43H59M64 19H131M64 24H144M64 28H124M64 33H138M64 38H135M64 43H122M13 53H144M16 57H138M24 62H135M35 66H126M45 70H116M54 75H122" fill="none" stroke="#61584b" stroke-width=".8"/>
-          </g>
-          <path d="M446 266 426 342 375 424 313 474 263 531 298 584 262 595 241 587 245 528 282 478 332 421 351 357Z" fill="url(#fold)" stroke="#c19b79"/>
-          <path d="M66 332Q143 407 162 432L245 527 216 532 143 462ZM446 266 405 358 346 424 263 531 282 478 332 421 351 357Z" fill="url(#paper)" opacity=".72"/>
-          <path d="M253 526C225 509 181 505 202 524Q219 539 253 526C279 502 313 501 308 516Q305 535 253 526L223 566M253 526Q272 539 299 550" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
-          <path d="m244 530 13-7 8 7-10 8Z" fill="#e4c6a6"/>
+        <g id="satin-front" pointer-events="none">
+          <use href="#satin-face" fill="url(#satin)" stroke="#b98799" stroke-width="1"/>
+          <path d="M59 316C107 379 192 384 250 425C272 444 276 468 253 506C234 474 225 445 180 415C135 386 96 369 59 316Z" fill="url(#satin-fold)"/>
+          <path d="M422 303C367 370 293 384 236 398C282 401 340 391 387 355C359 415 302 471 259 508C335 459 389 389 422 303Z" fill="url(#satin-fold)"/>
+          <path d="M62 318C152 362 255 390 420 305M88 361C151 410 218 420 247 490M396 339C366 397 310 453 268 495" fill="none" stroke="#f4c0c5" stroke-opacity=".45" stroke-width="1.2"/>
+          <g clip-path="url(#satin-glint)"><use href="#wrap-glimmer"/></g>
+          <path d="M249 515C221 486 177 482 193 505C201 518 226 520 249 515C270 489 319 485 306 504C297 519 271 521 249 515C232 535 215 562 183 561M249 516C257 540 295 543 309 564" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="249" cy="515" rx="9" ry="5.5" fill="#e4c6a6" transform="rotate(-17 249 515)"/>
         </g>
         <g id="blooms"></g>
       </svg>
@@ -112,7 +121,7 @@
       <label for="arrangement">Arrangement</label>
       <select id="arrangement">
         <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
-        <option value="kraft">White lilies &amp; buds · Kraft paper</option>
+        <option value="satin">White lilies &amp; buds · Plum satin</option>
         <option value="eucalyptus">White lilies, baby’s breath &amp; eucalyptus</option>
         <option value="rose">White lilies, red roses, asters &amp; eucalyptus</option>
       </select>
@@ -136,5 +145,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=3"></script>
+<script type="module" src="./studio.js?v=4"></script>
 </html>
