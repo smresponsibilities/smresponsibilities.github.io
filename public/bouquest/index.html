@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Arrange engraved lilies and florist-inspired stems in two bouquet wraps.">
+<title>Bouquet studio | SM'S DEX</title>
+<link rel="stylesheet" href="./studio.css">
+<main>
+  <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
+  <div class="studio">
+    <div class="canvas">
+      <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
+        <defs>
+          <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f8dfb6"/><stop offset="1" stop-color="#a16c48"/></linearGradient>
+          <linearGradient id="leaf"><stop stop-color="#263f29"/><stop offset="1" stop-color="#75814d"/></linearGradient>
+          <linearGradient id="bud" x2="1" y2=".2"><stop stop-color="#718643"/><stop offset=".53" stop-color="#eff0ce"/><stop offset="1" stop-color="#a6ad72"/></linearGradient>
+          <pattern id="mesh" width="12" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+            <path d="M0 2 12 9M2 11 9 0M5 0 5 11" fill="none" stroke="#f2dfb6" stroke-width=".6"/>
+          </pattern>
+          <path id="blade" d="M0 0Q-9-26 0-54Q14-30 0 0Z" fill="url(#leaf)" stroke="#65734b" stroke-width=".6"/>
+          <g id="bud-art"><path d="M0 22C-17 11-12-16 0-34C10-19 16 10 0 22Z" fill="url(#bud)" stroke="#89965f"/><path d="M0-32Q-6-7 0 20M1-31Q8-2 0 20" fill="none" stroke="#818c53" stroke-width=".8"/></g>
+          <g id="breath-art" fill="#fff5df" stroke="#d7c79f" stroke-width=".5">
+            <path d="M0 37Q2 11-24-22M0 26Q13 5 23-24M0 18-1-29M-10 8-32-9M4 14 33-9" fill="none" stroke="#839065" stroke-width="1.6"/>
+            <circle cx="-24" cy="-22" r="4"/><circle cx="-19" cy="-15" r="3"/><circle cx="-32" cy="-9" r="4"/><circle cx="-25" cy="-7" r="3"/><circle cx="-1" cy="-29" r="4"/><circle cx="-7" cy="-24" r="3"/><circle cx="4" cy="-21" r="3"/><circle cx="23" cy="-24" r="4"/><circle cx="17" cy="-17" r="3"/><circle cx="33" cy="-9" r="4"/><circle cx="24" cy="-6" r="3"/><circle cx="12" cy="2" r="3"/><circle cx="-11" cy="2" r="3"/>
+          </g>
+          <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
+            <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
+            <ellipse cy="-29" rx="7" ry="11"/><ellipse cx="-10" cy="-15" rx="11" ry="7" transform="rotate(24 -10 -15)"/><ellipse cx="10" cy="-9" rx="11" ry="7" transform="rotate(-24 10 -9)"/><ellipse cx="-12" cy="3" rx="12" ry="8" transform="rotate(22 -12 3)"/><ellipse cx="9" cy="11" rx="12" ry="8" transform="rotate(-22 9 11)"/>
+          </g>
+        </defs>
+        <g id="mesh-back"><path d="M240 522Q120 422 45 328Q-2 231 57 154L269 32 430 168Q485 227 428 332Z" fill="#aa906b" opacity=".38"/><path d="M240 522Q120 422 45 328Q-2 231 57 154L269 32 430 168Q485 227 428 332Z" fill="url(#mesh)" stroke="#cbb68a"/></g>
+        <g id="kraft-back"><path d="m246 530-188-213 102-119 274 56-46 140Z" fill="url(#paper)"/><path d="m247 530-159-215 235-121 92 101Z" fill="#e5dfcc"/></g>
+        <g id="stems"></g>
+        <g id="mesh-front" pointer-events="none"><path d="M49 320Q228 424 431 320Q395 414 258 488L284 585 220 591 225 485Q93 420 49 320Z" fill="#bda17a" fill-opacity=".45"/><path d="M49 320Q228 424 431 320Q395 414 258 488L284 585 220 591 225 485Q93 420 49 320Z" fill="url(#mesh)" stroke="#d9c298"/><path d="M240 483Q158 441 189 474Q213 502 240 483Q307 446 298 478Q281 500 240 483Q199 565 159 569M244 485Q268 533 302 558" fill="none" stroke="#eddac0" stroke-width="6"/></g>
+        <g id="kraft-front" pointer-events="none"><path d="m65 319 139 44 69 154-27 66Z" fill="url(#paper)" stroke="#94704f"/><path d="m157 358 186-53 15 107-93 107Z" fill="#eee9d9" stroke="#a49b87"/><path d="m185 374 125-37m-118 53 105-31m-97 48 97-29m-87 45 76-22m-65 38 54-16" stroke="#a49b87" stroke-width="2"/><path d="m431 293-69 151-98 76 24 65-53 3 8-58 89-146Z" fill="url(#paper)" stroke="#94704f"/><path d="M252 523Q185 493 208 523Q223 538 252 523Q317 495 298 521Q282 536 252 523L220 559M252 523l51 22" fill="none" stroke="#f8f0dd" stroke-width="6"/></g>
+        <g id="blooms"></g>
+      </svg>
+    </div>
+    <section class="controls" aria-label="Bouquet controls">
+      <label for="arrangement">Arrangement</label>
+      <select id="arrangement">
+        <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
+        <option value="kraft">White lilies &amp; buds · Kraft paper</option>
+        <option value="eucalyptus">White lilies, baby’s breath &amp; eucalyptus</option>
+        <option value="rose">White lilies, red roses, asters &amp; eucalyptus</option>
+      </select>
+      <div class="row"><label for="kind">Add a stem<select id="kind"></select></label><button id="add" disabled>Add</button></div>
+      <label for="stem">Selected stem</label>
+      <select id="stem"></select>
+      <p class="hint">Drag a bloom or use the sliders to place it.</p>
+      <label>Horizontal position <input id="x" type="range" min="36" max="444"></label>
+      <label>Vertical position <input id="y" type="range" min="56" max="430"></label>
+      <label>Angle <input id="angle" type="range" min="-180" max="180"></label>
+      <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
+      <p id="status" role="status"></p>
+      <details>
+        <summary>Florist references</summary>
+        <ul>
+          <li><a href="https://onlyfreshpetals.in/categories/hand-tied-bouquets">Fresh Petals</a> lists white Oriental lilies and buds in kraft paper.</li>
+          <li><a href="https://windflowerflorist.com/products/all-smiles">Windflower Florist</a> pairs white lilies with baby’s breath and eucalyptus.</li>
+          <li><a href="https://www.fmflorist.com/flower-arrangement/classic-beauty-wrap/prod14890392">Fort Myers Florist</a> pairs white Oriental lilies with red roses, white asters, and eucalyptus.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</main>
+<script type="module" src="./studio.js"></script>
+</html>
