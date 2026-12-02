@@ -5,7 +5,7 @@ const controls = Object.fromEntries(
 );
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster' };
 const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster: 54 };
-// Reuse the card illustrations, including their engraved lines, with florist colors.
+// Preserve the card rose engraving while recoloring its petals.
 async function recolor(name, palette) {
   const response = await fetch(`/floral/${name}.svg`);
   if (!response.ok) throw Error(`Missing card SVG: ${name}`);
@@ -13,19 +13,25 @@ async function recolor(name, palette) {
   return `data:image/svg+xml,${encodeURIComponent(art)}`;
 }
 const art = {};
+const lilyViews = ['angle', 'face', 'side'];
 const mesh = [
-  ['breath', 99, 226, -20], ['breath', 170, 148, -10], ['breath', 300, 145, 14],
-  ['breath', 395, 244, 15], ['breath', 151, 329, -14], ['breath', 341, 329, 15],
-  ['bud', 185, 115, -26], ['bud', 318, 116, 22],
-  ['lily', 143, 192, -28], ['lily', 258, 175, 11], ['lily', 359, 211, 24],
-  ['lily', 107, 276, -22], ['lily', 207, 285, -14], ['lily', 316, 284, 18],
-  ['breath', 247, 230, 3], ['breath', 258, 350, 15],
+  ['breath', 102, 212, -22], ['breath', 133, 163, -30], ['breath', 211, 153, -10],
+  ['breath', 259, 132, 15], ['breath', 305, 158, 12], ['breath', 367, 183, 20],
+  ['breath', 396, 236, 22], ['breath', 111, 294, -22], ['breath', 342, 313, 18],
+  ['breath', 208, 333, -10], ['breath', 267, 348, 16], ['breath', 149, 327, 7],
+  ['bud', 170, 146, -39], ['bud', 317, 142, 26],
+  ['lily', 124, 219, -38, 'side', .84], ['lily', 289, 186, 31, 'side', .98],
+  ['lily', 210, 201, -19, 'angle', .97], ['lily', 369, 242, 26, 'angle', .87],
+  ['breath', 258, 248, -11], ['lily', 112, 271, -32, 'angle', .84],
+  ['lily', 192, 290, -24, 'face', .97], ['lily', 302, 286, 22, 'face', 1.03],
 ];
 const kraft = [
-  ['bud', 117, 134, -16], ['bud', 191, 178, -36], ['bud', 280, 105, 11],
-  ['bud', 350, 78, -8], ['bud', 367, 160, 24], ['bud', 98, 210, -45],
-  ['lily', 313, 209, 17], ['lily', 178, 233, -28], ['lily', 248, 256, 8],
-  ['lily', 129, 320, -36], ['lily', 352, 284, 27], ['lily', 223, 328, -14],
+  ['bud', 90, 170, -20, null, 1.02], ['bud', 178, 188, -43, null, .9],
+  ['bud', 278, 99, 13, null, 1.04], ['bud', 350, 69, -8, null, 1.12],
+  ['bud', 362, 154, 19, null, .87], ['bud', 68, 233, -49, null, .91],
+  ['lily', 365, 216, 28, 'side', .9], ['lily', 119, 320, -28, 'side', .96],
+  ['lily', 233, 219, -19, 'angle', 1.06], ['lily', 173, 269, -28, 'face', .92],
+  ['lily', 332, 275, 31, 'angle', 1.01], ['lily', 264, 306, 19, 'face', 1.01],
 ];
 const presets = {
   mesh, kraft,
@@ -47,34 +53,37 @@ let selected;
 let drag;
 let nextId = 0;
 
-function addStem(kind, x, y, angle) {
+function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
-  const leaves = [-48, 54].map(() => element('use', { href: '#blade' }));
+  const leaves = kind === 'breath' ? [] : Array.from({ length: 3 }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
+  const lilyView = view ?? lilyViews[stems.filter(stem => stem.kind === 'lily').length % lilyViews.length];
+  const artwork = kind === 'lily' ? `lily-${lilyView}` : kind;
   bloom.append(element('circle', { r: size * .36, fill: 'transparent' }));
   bloom.append(art[kind]
     ? element('image', { href: art[kind], x: -size / 2, y: -size / 2, width: size, height: size, 'pointer-events': 'none' })
-    : element('use', { href: `#${kind}-art`, 'pointer-events': 'none' }));
+    : element('use', { href: `#${artwork}-art`, 'pointer-events': 'none' }));
   const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
-  const stem = { id, kind, x, y, angle, bloom, outline, branch, stalk, leaves };
+  const stem = { id, kind, x, y, angle, scale, bloom, outline, branch, stalk, leaves };
   stems.push(stem);
   position(stem);
   return stem;
 }
 
-function position({ x, y, angle, bloom, stalk, leaves }) {
-  bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle})`);
+function position({ x, y, angle, scale, bloom, stalk, leaves }) {
+  bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   stalk.setAttribute('d', `M${x} ${y}Q${x} ${y + 65} 246 525`);
   leaves.forEach((leaf, index) => {
-    const side = index === 0 ? -1 : 1;
-    leaf.setAttribute('transform', `translate(${x + (246 - x) * .07} ${y + 43 + index * 12}) rotate(${side * 53 + angle * .2})`);
+    const side = index === 1 ? 1 : -1;
+    const progress = .12 + index * .1;
+    leaf.setAttribute('transform', `translate(${x + (246 - x) * progress ** 2} ${(1 - progress) ** 2 * y + 2 * progress * (1 - progress) * (y + 65) + progress ** 2 * 525}) rotate(${side * (57 + index * 7) + angle * .3}) scale(${scale * (1.04 - index * .09)})`);
   });
 }
 
@@ -144,10 +153,14 @@ svg.addEventListener('lostpointercapture', event => {
 });
 
 try {
-  [art.lily, art.rose] = await Promise.all([
-    recolor('lily', { '#4d5143': '#fffef5', '#293632': '#e9edda', '#152327': '#a5b17f', '#cbb489': '#f7f2db', '#cdb68b': '#8c9875', '#202c29': '#a7b378', '#d8bd88': '#849d4a' }),
-    recolor('rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' }),
-  ]);
+  art.rose = await recolor('rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' });
+  const breath = document.querySelector('#breath-art');
+  for (const [x, y] of [[-29, -13], [-22, -28], [-8, -16], [-3, -39], [11, -29], [21, -37], [22, -12], [35, -21]]) {
+    breath.append(element('path', { d: `M0 28Q${x * .31} 3 ${x} ${y}`, fill: 'none', stroke: '#819163', 'stroke-width': .8 }));
+    for (const [dx, dy, r] of [[-3, 2, 1.9], [0, -2, 2.5], [3, 1, 1.7], [1, 4, 1.6]]) {
+      breath.append(element('circle', { cx: x + dx, cy: y + dy, r, fill: dy < 0 ? '#fff8e5' : '#dedcc0' }));
+    }
+  }
   // Aster heads use their own white ray florets and yellow disc.
   const aster = element('g', { id: 'aster-art', fill: '#fff9e9', stroke: '#d8ceb0', 'stroke-width': .7 });
   for (let angle = 0; angle < 360; angle += 24) {

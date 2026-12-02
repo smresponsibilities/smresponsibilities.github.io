@@ -15,35 +15,96 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or kraft paper. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css">
+<link rel="stylesheet" href="./studio.css?v=2">
 <main>
   <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
   <div class="studio">
     <div class="canvas">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
         <defs>
-          <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f8dfb6"/><stop offset="1" stop-color="#a16c48"/></linearGradient>
-          <linearGradient id="leaf"><stop stop-color="#263f29"/><stop offset="1" stop-color="#75814d"/></linearGradient>
-          <linearGradient id="bud" x2="1" y2=".2"><stop stop-color="#718643"/><stop offset=".53" stop-color="#eff0ce"/><stop offset="1" stop-color="#a6ad72"/></linearGradient>
-          <pattern id="mesh" width="12" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
-            <path d="M0 2 12 9M2 11 9 0M5 0 5 11" fill="none" stroke="#f2dfb6" stroke-width=".6"/>
+          <linearGradient id="paper" x1=".12" y1=".25" x2=".88" y2=".72"><stop stop-color="#a8734d"/><stop offset=".36" stop-color="#e7bc8f"/><stop offset=".64" stop-color="#f0cfaa"/><stop offset="1" stop-color="#946346"/></linearGradient>
+          <linearGradient id="fold" x1="0" y1=".15" x2="1" y2=".8"><stop stop-color="#efcda6"/><stop offset=".46" stop-color="#c4946d"/><stop offset=".77" stop-color="#78523d"/><stop offset="1" stop-color="#c79b73"/></linearGradient>
+          <linearGradient id="liner" x2=".88" y2="1"><stop stop-color="#fff7e9"/><stop offset=".63" stop-color="#dbcbb4"/><stop offset="1" stop-color="#a49076"/></linearGradient>
+          <linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff2db"/><stop offset=".5" stop-color="#b8987a"/><stop offset="1" stop-color="#f0d5b5"/></linearGradient>
+          <linearGradient id="leaf" x2="1" y2=".4"><stop stop-color="#1d3323"/><stop offset=".45" stop-color="#354c2b"/><stop offset=".54" stop-color="#6d8050"/><stop offset="1" stop-color="#273d25"/></linearGradient>
+          <linearGradient id="bud" x2="1" y2=".2"><stop stop-color="#607340"/><stop offset=".46" stop-color="#eeecc4"/><stop offset=".64" stop-color="#c7d19b"/><stop offset="1" stop-color="#758951"/></linearGradient>
+          <radialGradient id="petal" cx=".53" cy="1" r=".95"><stop stop-color="#819253"/><stop offset=".31" stop-color="#cbd4a8"/><stop offset=".66" stop-color="#f2f1dc"/><stop offset="1" stop-color="#fffdf4"/></radialGradient>
+          <linearGradient id="curl" x2=".2" y2="1"><stop stop-color="#fffdf4"/><stop offset=".54" stop-color="#e4e6ce"/><stop offset="1" stop-color="#acb885"/></linearGradient>
+          <radialGradient id="wrap-shadow"><stop stop-color="#101910" stop-opacity=".55"/><stop offset="1" stop-color="#101910" stop-opacity="0"/></radialGradient>
+          <pattern id="mesh" width="53" height="47" patternUnits="userSpaceOnUse" patternTransform="rotate(14)">
+            <path d="M-5 8Q23 5 57 32M-3 30Q30 45 57 39M-5 43Q24 23 57 13M4-3Q2 25 21 50M38-4Q43 23 28 50M19-4Q39 15 47 49M52-1Q29 28 3 49M-3 17 57 48M11-4Q20 10 23 48" fill="none" stroke="#e5c99b" stroke-opacity=".62" stroke-width=".65"/>
+            <path d="M1 5Q31 31 53 11M8-2Q4 30 31 49M52 2Q43 45 1 38" fill="none" stroke="#fff0cc" stroke-opacity=".58" stroke-width=".5"/>
           </pattern>
-          <path id="blade" d="M0 0Q-9-26 0-54Q14-30 0 0Z" fill="url(#leaf)" stroke="#65734b" stroke-width=".6"/>
-          <g id="bud-art"><path d="M0 22C-17 11-12-16 0-34C10-19 16 10 0 22Z" fill="url(#bud)" stroke="#89965f"/><path d="M0-32Q-6-7 0 20M1-31Q8-2 0 20" fill="none" stroke="#818c53" stroke-width=".8"/></g>
-          <g id="breath-art" fill="#fff5df" stroke="#d7c79f" stroke-width=".5">
-            <path d="M0 37Q2 11-24-22M0 26Q13 5 23-24M0 18-1-29M-10 8-32-9M4 14 33-9" fill="none" stroke="#839065" stroke-width="1.6"/>
-            <circle cx="-24" cy="-22" r="4"/><circle cx="-19" cy="-15" r="3"/><circle cx="-32" cy="-9" r="4"/><circle cx="-25" cy="-7" r="3"/><circle cx="-1" cy="-29" r="4"/><circle cx="-7" cy="-24" r="3"/><circle cx="4" cy="-21" r="3"/><circle cx="23" cy="-24" r="4"/><circle cx="17" cy="-17" r="3"/><circle cx="33" cy="-9" r="4"/><circle cx="24" cy="-6" r="3"/><circle cx="12" cy="2" r="3"/><circle cx="-11" cy="2" r="3"/>
+          <g id="blade"><path d="M0 0C-19-18-1-43 15-58C11-37 23-16 0 0Z" fill="url(#leaf)"/><path d="M0 0Q8-32 15-58" fill="none" stroke="#a4ad72" stroke-opacity=".46" stroke-width=".7"/></g>
+          <g id="bud-art"><path d="M0 23C-12 13-15-9 0-36C11-23 15 6 0 23Z" fill="url(#bud)" stroke="#839256" stroke-width=".8"/><path d="M0-34Q-9-8 0 21M1-33Q9-11 2 18" fill="none" stroke="#7c8c54" stroke-width=".65"/><path d="M0-30Q-3-8 1 11" fill="none" stroke="#ffffdc" opacity=".65"/></g>
+          <path id="tepal" d="M0 2C-8-12-26-19-27-38C-28-52-9-64-11-81C-2-74 4-73 14-69C32-59 28-36 16-22Q5-10 0 2Z" fill="url(#petal)" stroke="#e2e5cd" stroke-width=".55"/>
+          <g id="tepal-art"><use href="#tepal"/><path d="M0 0Q-11-34-9-65M1-2Q-1-35-5-62M3-5Q12-33 6-56" fill="none" stroke="#84915f" stroke-opacity=".3" stroke-width=".65"/><path d="M-11-81Q-2-68 14-69Q-1-61-11-81" fill="#fffdf4"/></g>
+          <g id="stamens" fill="none" stroke-linecap="round">
+            <path d="M0 1Q-6-22-22-29M0 1Q4-26 16-39M0 1Q-10-29-8-46M0 1Q12-16 29-21M0 1Q-18-13-28-10M0 1Q2-21 5-30" stroke="#88974b" stroke-width="1.6"/>
+            <path d="m-24-30 4 2m34-10 4-3m-27-6 1 4m34 23 5-2m-61 12 5 0m30-21 1 3" stroke="#936c3d" stroke-width="3.2"/>
+            <path d="M0 1Q5-17 1-40" stroke="#b7c379" stroke-width="2.2"/><circle cx="1" cy="-40" r="2.6" fill="#bdc681"/>
           </g>
+          <g id="lily-face-art">
+            <use href="#tepal-art" transform="rotate(-69) scale(.89 .95)"/>
+            <use href="#tepal-art" transform="rotate(-8) scale(.86 .9)"/>
+            <use href="#tepal-art" transform="rotate(53) scale(.9 .94)"/>
+            <use href="#tepal-art" transform="rotate(115) scale(.92 .87)"/>
+            <use href="#tepal-art" transform="rotate(179) scale(1.05 .92)"/>
+            <use href="#tepal-art" transform="rotate(239) scale(.97 .94)"/>
+            <use href="#stamens" transform="rotate(-21) scale(.78)"/>
+          </g>
+          <g id="lily-angle-art">
+            <use href="#tepal-art" transform="rotate(-66) scale(.67 .89)"/>
+            <use href="#tepal-art" transform="rotate(-20) scale(.8 1)"/>
+            <use href="#tepal-art" transform="rotate(33) scale(.95 .83)"/>
+            <use href="#tepal-art" transform="rotate(83) scale(.77 1)"/>
+            <use href="#tepal-art" transform="rotate(132) scale(.95 .74)"/>
+            <path d="M2-2C-16 3-30 7-40 28C-46 43-58 45-64 40C-45 67-20 46-13 26Q-5 12 2-2Z" fill="url(#curl)" stroke="#f8f6e7" stroke-width=".7"/>
+            <use href="#stamens" transform="rotate(41) scale(.77 .9)"/>
+          </g>
+          <g id="lily-side-art">
+            <path d="M9 29C-22 23-37-9-66-14C-53-24-35-23-19-14C-11-29-16-51-8-65C4-49 1-35 9-25C22-29 32-28 51-48C47-16 29-5 13 2Z" fill="url(#curl)" stroke="#f5f1df" stroke-width=".8"/>
+            <path d="M9 29C-9 19-22-1-44-13Q-18-11-7 1C-8-19-3-26-4-42Q11-13 8 0C23-12 36-11 51-48C46-16 35 2 14 10Z" fill="url(#petal)"/>
+            <use href="#stamens" transform="translate(9 7) rotate(-24) scale(.66)"/>
+            <path d="M11 30C-15 28-40 19-59 3C-64-1-71-1-75 2C-72-12-54-9-40-4Q-16 5 1 12C23 17 31 12 39 3C36 24 24 29 11 30Z" fill="url(#curl)" stroke="#e8ead6" stroke-width=".65"/>
+            <path d="M10 28Q-24 17-52 1M11 25Q-20 10-42 3" fill="none" stroke="#a5ab80" stroke-opacity=".52" stroke-width=".65"/>
+          </g>
+          <g id="breath-art"></g>
           <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
             <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
             <ellipse cy="-29" rx="7" ry="11"/><ellipse cx="-10" cy="-15" rx="11" ry="7" transform="rotate(24 -10 -15)"/><ellipse cx="10" cy="-9" rx="11" ry="7" transform="rotate(-24 10 -9)"/><ellipse cx="-12" cy="3" rx="12" ry="8" transform="rotate(22 -12 3)"/><ellipse cx="9" cy="11" rx="12" ry="8" transform="rotate(-22 9 11)"/>
           </g>
         </defs>
-        <g id="mesh-back"><path d="M240 522Q120 422 45 328Q-2 231 57 154L269 32 430 168Q485 227 428 332Z" fill="#aa906b" opacity=".38"/><path d="M240 522Q120 422 45 328Q-2 231 57 154L269 32 430 168Q485 227 428 332Z" fill="url(#mesh)" stroke="#cbb68a"/></g>
-        <g id="kraft-back"><path d="m246 530-188-213 102-119 274 56-46 140Z" fill="url(#paper)"/><path d="m247 530-159-215 235-121 92 101Z" fill="#e5dfcc"/></g>
+        <ellipse cx="240" cy="554" rx="207" ry="35" fill="url(#wrap-shadow)"/>
+        <g id="mesh-back">
+          <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="#a78b66" opacity=".24"/>
+          <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="url(#mesh)" stroke="#d6bc8b" stroke-opacity=".45"/>
+          <path d="M36 308Q8 242 77 163Q117 122 274 41M278 47Q320 124 455 214M33 286Q23 218 103 155" fill="none" stroke="#ead3a9" stroke-opacity=".36"/>
+        </g>
+        <g id="kraft-back">
+          <path d="M257 532 89 382 50 263Q99 283 136 268L210 192 313 221 426 207 450 275 360 424Z" fill="url(#fold)" stroke="#e7b68a"/>
+          <path d="M110 347 132 275 220 216 268 234 317 218 415 243 370 379 258 513Z" fill="url(#liner)"/>
+          <path d="m51 263 86 49 23 102-72-32Z" fill="url(#paper)"/>
+        </g>
         <g id="stems"></g>
-        <g id="mesh-front" pointer-events="none"><path d="M49 320Q228 424 431 320Q395 414 258 488L284 585 220 591 225 485Q93 420 49 320Z" fill="#bda17a" fill-opacity=".45"/><path d="M49 320Q228 424 431 320Q395 414 258 488L284 585 220 591 225 485Q93 420 49 320Z" fill="url(#mesh)" stroke="#d9c298"/><path d="M240 483Q158 441 189 474Q213 502 240 483Q307 446 298 478Q281 500 240 483Q199 565 159 569M244 485Q268 533 302 558" fill="none" stroke="#eddac0" stroke-width="6"/></g>
-        <g id="kraft-front" pointer-events="none"><path d="m65 319 139 44 69 154-27 66Z" fill="url(#paper)" stroke="#94704f"/><path d="m157 358 186-53 15 107-93 107Z" fill="#eee9d9" stroke="#a49b87"/><path d="m185 374 125-37m-118 53 105-31m-97 48 97-29m-87 45 76-22m-65 38 54-16" stroke="#a49b87" stroke-width="2"/><path d="m431 293-69 151-98 76 24 65-53 3 8-58 89-146Z" fill="url(#paper)" stroke="#94704f"/><path d="M252 523Q185 493 208 523Q223 538 252 523Q317 495 298 521Q282 536 252 523L220 559M252 523l51 22" fill="none" stroke="#f8f0dd" stroke-width="6"/></g>
+        <g id="mesh-front" pointer-events="none">
+          <path d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z" fill="#c5a77d" fill-opacity=".28"/>
+          <path d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
+          <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".62"/>
+          <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
+        </g>
+        <g id="kraft-front" pointer-events="none">
+          <path d="M66 332 140 349 205 388 263 530 241 594 218 558 216 532 143 462Z" fill="url(#paper)" stroke="#b48765"/>
+          <path d="M134 354 337 289 385 337 361 430 264 528 198 456Z" fill="url(#liner)" stroke="#ad967b"/>
+          <g aria-hidden="true" transform="translate(153 367) rotate(-17)" fill="#514a3e" opacity=".74">
+            <text font-family="Georgia, serif" font-size="21" letter-spacing="3">BOTANICAL</text>
+            <path d="M0 7H180M0 12H180M0 19H49M0 24H52M0 28H46M0 33H54M0 38H50M0 43H59M64 19H131M64 24H144M64 28H124M64 33H138M64 38H135M64 43H122M13 53H144M16 57H138M24 62H135M35 66H126M45 70H116M54 75H122" fill="none" stroke="#61584b" stroke-width=".8"/>
+          </g>
+          <path d="M446 266 426 342 375 424 313 474 263 531 298 584 262 595 241 587 245 528 282 478 332 421 351 357Z" fill="url(#fold)" stroke="#c19b79"/>
+          <path d="M66 332Q143 407 162 432L245 527 216 532 143 462ZM446 266 405 358 346 424 263 531 282 478 332 421 351 357Z" fill="url(#paper)" opacity=".72"/>
+          <path d="M253 526C225 509 181 505 202 524Q219 539 253 526C279 502 313 501 308 516Q305 535 253 526L223 566M253 526Q272 539 299 550" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
+          <path d="m244 530 13-7 8 7-10 8Z" fill="#e4c6a6"/>
+        </g>
         <g id="blooms"></g>
       </svg>
     </div>
@@ -75,5 +136,5 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js"></script>
+<script type="module" src="./studio.js?v=2"></script>
 </html>
