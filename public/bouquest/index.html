@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=6">
+<link rel="stylesheet" href="./studio.css?v=7">
 <main>
   <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
   <div class="studio">
@@ -27,6 +27,7 @@
           </linearGradient>
           <linearGradient id="satin-back-color" x2=".83" y2=".86"><stop stop-color="#a67587"/><stop offset=".39" stop-color="#5d344d"/><stop offset="1" stop-color="#2b172a"/></linearGradient>
           <radialGradient id="wrap-light"><stop stop-color="#fff8f3" stop-opacity=".54"/><stop offset=".38" stop-color="#ead3ed" stop-opacity=".19"/><stop offset="1" stop-color="#dcb9ef" stop-opacity="0"/></radialGradient>
+          <radialGradient id="firefly-halo"><stop stop-color="#f9e779" stop-opacity=".62"/><stop offset=".28" stop-color="#d8d181" stop-opacity=".27"/><stop offset="1" stop-color="#d8d181" stop-opacity="0"/></radialGradient>
           <radialGradient id="flare-halo"><stop stop-color="#fff" stop-opacity=".66"/><stop offset=".18" stop-color="#fff6ed" stop-opacity=".31"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
           <linearGradient id="flare-ray"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fffcf8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
           <filter id="soft-fold" x="-60%" y="-45%" width="220%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
@@ -90,6 +91,7 @@
           </g>
         </defs>
         <ellipse cx="240" cy="554" rx="207" ry="35" fill="url(#wrap-shadow)"/>
+        <g id="fireflies" aria-hidden="true" pointer-events="none"></g>
         <g id="mesh-back">
           <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="#a78b66" opacity=".24"/>
           <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="url(#mesh)" stroke="#d6bc8b" stroke-opacity=".45"/>
@@ -131,6 +133,9 @@
         <option value="satin">White lilies &amp; buds · Plum satin</option>
         <option value="eucalyptus">White lilies, baby’s breath &amp; eucalyptus</option>
         <option value="rose">White lilies, red roses, asters &amp; eucalyptus</option>
+        <option value="round">Round hand-tied · Lilies, roses &amp; mums</option>
+        <option value="garden">Loose garden · Lilies &amp; gerberas</option>
+        <option value="fan">Fan-shaped · Lilies &amp; blue iris</option>
       </select>
       <div class="row"><label for="kind">Add a stem<select id="kind"></select></label><button id="add" disabled>Add</button></div>
       <label for="stem">Selected stem</label>
@@ -147,10 +152,15 @@
           <li><a href="https://onlyfreshpetals.in/categories/hand-tied-bouquets">Fresh Petals</a> lists white Oriental lilies and buds in kraft paper.</li>
           <li><a href="https://windflowerflorist.com/products/all-smiles">Windflower Florist</a> pairs white lilies with baby’s breath and eucalyptus.</li>
           <li><a href="https://www.fmflorist.com/flower-arrangement/classic-beauty-wrap/prod14890392">Fort Myers Florist</a> pairs white Oriental lilies with red roses, white asters, and eucalyptus.</li>
+          <li><a href="https://www.lannabloom.shop/en/catalog/elegant-white-bouquet-of-lilies">Lanna Bloom</a> pairs white lilies with roses, chrysanthemums, carnations, and eucalyptus.</li>
+          <li><a href="https://denisesfloristloughborough.co.uk/products/white-radiance-hand-tied">Denise’s Florist</a> pairs white Oriental lilies with germini, ivory roses, and baby’s breath.</li>
+          <li><a href="https://rowlandbrothers.com/wp-content/uploads/2020/12/RB-Funeral-Flowers-Catalogue-2020.pdf#page=14">Rowland Brothers</a> pairs cream lilies with blue iris, carnations, and chrysanthemums.</li>
+          <li><a href="https://www.flowersbyflourish.com/product/sunflowers-pink-lilies-bouquet/">Flowers by Flourish</a> pairs sunflowers with pink lilies.</li>
+          <li><a href="https://aifdsite.membershipsoftware.org/rc_files/11/TheHandTiedExperience.pdf#page=11">AIFD’s hand-tied guide</a> shows round and fan shapes. <a href="https://adore-flowers.com/blogs/news/what-is-garden-style-floral-design">Adore Flowers</a> describes the loose, asymmetrical garden style.</li>
         </ul>
       </details>
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=7"></script>
+<script type="module" src="./studio.js?v=8"></script>
 </html>

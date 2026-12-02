@@ -3,9 +3,14 @@ const controls = Object.fromEntries(
   ['arrangement', 'kind', 'stem', 'x', 'y', 'angle', 'add', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
 );
-const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster' };
-const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster: 54 };
-// Preserve the card rose engraving while recoloring its petals.
+const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
+  whiteRose: 'Ivory rose', carnation: 'Blush carnation', chrysanthemum: 'Cream chrysanthemum',
+  gerbera: 'White gerbera', iris: 'Blue iris', sunflower: 'Sunflower',
+};
+const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster: 54,
+  whiteRose: 108, carnation: 107, chrysanthemum: 110, gerbera: 110, iris: 119, sunflower: 134,
+};
+// Preserve the card engravings while recoloring their petals.
 async function recolor(name, palette) {
   const response = await fetch(`/floral/${name}.svg`);
   if (!response.ok) throw Error(`Missing card SVG: ${name}`);
@@ -50,6 +55,29 @@ const presets = {
     ['aster', 193, 235, 0, null, .69], ['aster', 296, 232, 10, null, .69],
     ['aster', 289, 327, 0, null, .69],
   ],
+  round: [
+    ['eucalyptus', 103, 202, -24, null, .85], ['eucalyptus', 374, 211, 28, null, .85],
+    ['lily', 244, 148, -14, 'face', .78], ['bud', 182, 110, -22, null, .87],
+    ['whiteRose', 151, 198, -17, null, .82], ['whiteRose', 340, 193, 14, null, .84],
+    ['chrysanthemum', 126, 286, -12, null, .76], ['chrysanthemum', 346, 296, 14, null, .78],
+    ['carnation', 193, 267, -11, null, .62], ['carnation', 292, 266, 24, null, .64],
+    ['lily', 244, 319, -12, 'angle', .76],
+  ],
+  garden: [
+    ['eucalyptus', 95, 262, -40, null, .83], ['eucalyptus', 391, 160, 22, null, .85],
+    ['breath', 127, 216, -17, null, .72], ['breath', 316, 157, 18, null, .73],
+    ['gerbera', 210, 146, -24, null, .79], ['bud', 302, 98, 19, null, .96],
+    ['gerbera', 374, 226, 16, null, .8], ['whiteRose', 151, 273, -14, null, .87],
+    ['lily', 300, 222, 25, 'angle', .76], ['lily', 227, 250, -19, 'face', .69],
+    ['whiteRose', 348, 317, 17, null, .83], ['gerbera', 254, 335, 19, null, .75],
+  ],
+  fan: [
+    ['iris', 93, 159, -29, null, .9], ['iris', 379, 128, 22, null, .88],
+    ['iris', 226, 104, -4, null, .89], ['bud', 306, 123, 14, null, .91],
+    ['carnation', 121, 249, -16, null, .67], ['chrysanthemum', 354, 261, 16, null, .79],
+    ['lily', 168, 204, -25, 'side', .79], ['lily', 280, 205, 18, 'face', .73],
+    ['chrysanthemum', 217, 281, -8, null, .7], ['carnation', 298, 309, 17, null, .72],
+  ],
 };
 
 function element(name, attributes) {
@@ -67,7 +95,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
-  const inSatin = controls.arrangement.value !== 'mesh';
+  const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
   const leafCount = kind === 'breath' ? 0 : inSatin ? 1 : 3;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
@@ -136,7 +164,7 @@ function reset() {
   }
   stems = [];
   const preset = controls.arrangement.value;
-  const wrap = preset === 'mesh' ? 'mesh' : 'satin';
+  const wrap = ['mesh', 'garden'].includes(preset) ? 'mesh' : 'satin';
   for (const type of ['mesh', 'satin']) {
     for (const layer of ['front', 'back']) {
       document.getElementById(`${type}-${layer}`).style.display = type === wrap ? '' : 'none';
@@ -216,8 +244,36 @@ svg.addEventListener('pointermove', event => {
 svg.addEventListener('pointerleave', () => light.removeAttribute('transform'));
 canTrack.addEventListener('change', () => light.removeAttribute('transform'));
 
+// These glows sit outside the wrap mask, behind the editable bouquet.
+const fireflies = document.querySelector('#fireflies');
+for (const [index, [x, y, dx, dy]] of [[81, 108, 23, 30], [145, 71, -32, 17], [223, 50, 39, 12], [345, 82, 28, 32], [417, 140, -26, 26], [458, 217, -15, 39], [38, 343, 15, -31], [449, 413, -20, 14], [88, 459, -25, 38], [390, 506, 25, -18]].entries()) {
+  const path = element('g', { transform: `translate(${x} ${y})` });
+  const glow = element('g', {
+    class: 'firefly',
+    style: `--dx:${dx}px; --dy:${dy}px; --delay:${-index * 1.27}s; --duration:${9 + index % 4 * 1.2}s`,
+  });
+  glow.append(
+    element('circle', { r: 13, fill: 'url(#firefly-halo)' }),
+    element('circle', { r: 1.9, fill: '#fff4af' }),
+  );
+  path.append(glow);
+  fireflies.append(path);
+}
+
 try {
-  art.rose = await recolor('rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' });
+  const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
+  const flowers = [
+    ['rose', 'rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' }],
+    ['whiteRose', 'rose', ivoryPetals],
+    ['carnation', 'carnation', { '#4d5143': '#f5c0ca', '#293632': '#d8809a', '#152327': '#a14e73', '#cbb489': '#ffd3d9', '#cdb68b': '#b96685' }],
+    ['chrysanthemum', 'chrysanthemum', { '#44504a': '#fcf4d1', '#283431': '#e4cd89', '#121e20': '#a48248', '#bca578': '#fff4d6', '#ceb98c': '#b89d62', '#1b2927': '#b59852' }],
+    ['gerbera', 'gerbera', { ...ivoryPetals, '#202c29': '#8f673f', '#d4ba82': '#d39f63' }],
+    ['iris', 'iris', { '#4d5143': '#b5aaf6', '#293632': '#7778c5', '#152327': '#49478c', '#cbb489': '#ded1ff', '#cdb68b': '#8a79bc' }],
+    ['sunflower', 'sunflower', { '#4d5143': '#ffe066', '#293632': '#eaaa37', '#152327': '#9a531c', '#cbb489': '#ffdc77', '#cdb68b': '#b87622', '#202c29': '#553324', '#ad9267': '#9f6734' }],
+  ];
+  await Promise.all(flowers.map(async ([kind, asset, palette]) => {
+    art[kind] = await recolor(asset, palette);
+  }));
   const breath = document.querySelector('#breath-art');
   for (const [x, y] of [[-29, -13], [-22, -28], [-8, -16], [-3, -39], [11, -29], [21, -37], [22, -12], [35, -21]]) {
     breath.append(element('path', { d: `M0 28Q${x * .31} 3 ${x} ${y}`, fill: 'none', stroke: '#819163', 'stroke-width': .8 }));
@@ -247,7 +303,7 @@ try {
   });
   controls.add.addEventListener('click', () => {
     const kind = controls.kind.value;
-    const inSatin = controls.arrangement.value !== 'mesh';
+    const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
     refreshList(addStem(kind, inSatin ? 412 : 240, 140, 0, undefined, inSatin ? .66 : 1));
     controls.status.textContent = `${kinds[kind]} added.`;
   });
