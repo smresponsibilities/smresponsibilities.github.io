@@ -15,9 +15,9 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=7">
+<link rel="stylesheet" href="./studio.css?v=8">
 <main>
-  <header><a href="/">SM’S DEX</a><h1>Bouquet studio</h1></header>
+  <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
   <div class="studio">
     <div class="canvas">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
@@ -80,10 +80,28 @@
             <path d="M10 28Q-24 17-52 1M11 25Q-20 10-42 3" fill="none" stroke="#a5ab80" stroke-opacity=".52" stroke-width=".65"/>
           </g>
           <g id="breath-art"></g>
+          <radialGradient id="lisianthus-petal"><stop stop-color="#d8d39a"/><stop offset=".46" stop-color="#e9dfeb"/><stop offset="1" stop-color="#faf2f4"/></radialGradient>
+          <path id="lisianthus-petal-shape" d="M0 4C-17-6-33-27-26-39C-21-49-12-45-5-50C3-55 12-52 16-47C34-47 35-32 25-19Q16-5 0 4Z" fill="url(#lisianthus-petal)" stroke="#9c7d9f" stroke-width=".8"/>
+          <g id="lisianthus-art">
+            <use href="#lisianthus-petal-shape" transform="rotate(-17)"/>
+            <use href="#lisianthus-petal-shape" transform="rotate(58)"/>
+            <use href="#lisianthus-petal-shape" transform="rotate(131)"/>
+            <use href="#lisianthus-petal-shape" transform="rotate(205)"/>
+            <use href="#lisianthus-petal-shape" transform="rotate(273)"/>
+            <path d="M0 6Q-13 0-12-12Q0-6 12-12Q9 2 0 6Z" fill="#b3aa72"/>
+            <circle cy="-6" r="4" fill="#eae1aa"/>
+          </g>
+          <g id="statice-art"></g>
+          <g id="freesia-art">
+            <path d="M-22 42Q-15 1 32-17" fill="none" stroke="#7e945b" stroke-width="2"/>
+            <path d="M-18 25Q-22 7-41 6C-51-1-47-12-39-9Q-34-21-24-13Q-10-17-8-5C-7 3-15 11-18 25Z" fill="#de5c67" stroke="#f39c9c"/>
+            <path d="M-3 10Q-5-9-19-17C-27-26-19-34-12-31Q-4-40 5-32Q17-34 18-23C17-12 5-8-3 10Z" fill="#c53d53" stroke="#e8848d"/>
+            <path d="M15-7Q15-22 10-30Q10-43 21-41Q34-46 37-35Q40-28 32-24Z" fill="#a63750"/>
+            <path d="M32-17Q34-31 45-28Q52-24 42-19Z" fill="#b88670"/>
+            <path d="m-17 9-21-14m36 2-11-20" stroke="#ffd596" opacity=".75" fill="none"/>
+          </g>
           <g id="wrap-glimmer" aria-hidden="true">
             <circle id="glimmer-light" class="glimmer-light" cx="253" cy="424" r="72" fill="url(#wrap-light)"/>
-            <g id="glimmer-drift" class="glimmer-drift"></g>
-            <g id="glimmer-stars"></g>
           </g>
           <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
             <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
@@ -105,7 +123,7 @@
         <g id="mesh-front" pointer-events="none">
           <use href="#mesh-face" fill="#c5a77d" fill-opacity=".28"/>
           <use href="#mesh-face" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
-          <g clip-path="url(#mesh-glint)"><use href="#wrap-glimmer"/></g>
+          <g clip-path="url(#mesh-glint)"><use href="#wrap-glimmer"/><g id="mesh-glints"></g></g>
           <path d="M42 315Q81 410 226 496M70 369Q196 444 316 436M85 392Q204 462 273 468M430 326Q355 406 209 425M436 326Q414 394 274 479" fill="none" stroke="#f5dfb9" stroke-opacity=".62"/>
           <path d="M238 492C217 477 192 462 184 474C179 487 210 500 238 492C278 455 306 478 284 490C268 499 249 492 238 492C221 530 188 567 148 560M241 494C250 523 285 540 298 570" fill="none" stroke="url(#ribbon)" stroke-width="6" stroke-linecap="round"/>
         </g>
@@ -117,7 +135,7 @@
               <path d="M89 338C142 439 214 421 250 512M400 331C363 381 274 412 255 491M253 521C264 553 238 573 260 595" stroke="#f7bdd0" stroke-width="13" opacity=".75"/>
               <path d="M57 319C124 373 159 358 210 371S327 387 420 317" stroke="#f8d3d8" stroke-width="10" opacity=".53"/>
             </g>
-            <use href="#wrap-glimmer"/>
+            <use href="#wrap-glimmer"/><g id="satin-glints"></g>
           </g>
           <path d="M63 314C89 344 129 352 162 350C204 345 239 374 295 357C350 341 383 355 420 313" fill="none" stroke="#f6c9d4" stroke-opacity=".46"/>
           <path d="M249 515C221 486 177 482 193 505C201 518 226 520 249 515C270 489 319 485 306 504C297 519 271 521 249 515C232 535 215 562 183 561M249 516C257 540 295 543 309 564" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
@@ -137,15 +155,20 @@
         <option value="garden">Loose garden · Lilies &amp; gerberas</option>
         <option value="fan">Fan-shaped · Lilies &amp; blue iris</option>
       </select>
-      <div class="row"><label for="kind">Add a stem<select id="kind"></select></label><button id="add" disabled>Add</button></div>
-      <label for="stem">Selected stem</label>
-      <select id="stem"></select>
-      <p class="hint">Drag a bloom or use the sliders to place it.</p>
-      <label>Horizontal position <input id="x" type="range" min="36" max="444"></label>
-      <label>Vertical position <input id="y" type="range" min="56" max="430"></label>
-      <label>Angle <input id="angle" type="range" min="-180" max="180"></label>
-      <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
+      <fieldset class="flower-picker">
+        <legend>Add a flower or stem</legend>
+        <div id="kind" class="flower-grid"></div>
+      </fieldset>
       <p id="status" role="status"></p>
+      <div class="edit-controls">
+        <label for="stem">Selected stem</label>
+        <select id="stem"></select>
+        <p class="hint">Drag a bloom or use the sliders to place it.</p>
+        <label>Horizontal position <input id="x" type="range" min="36" max="444"></label>
+        <label>Vertical position <input id="y" type="range" min="56" max="430"></label>
+        <label>Angle <input id="angle" type="range" min="-180" max="180"></label>
+        <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
+      </div>
       <details>
         <summary>Florist references</summary>
         <ul>
@@ -156,11 +179,12 @@
           <li><a href="https://denisesfloristloughborough.co.uk/products/white-radiance-hand-tied">Denise’s Florist</a> pairs white Oriental lilies with germini, ivory roses, and baby’s breath.</li>
           <li><a href="https://rowlandbrothers.com/wp-content/uploads/2020/12/RB-Funeral-Flowers-Catalogue-2020.pdf#page=14">Rowland Brothers</a> pairs cream lilies with blue iris, carnations, and chrysanthemums.</li>
           <li><a href="https://www.flowersbyflourish.com/product/sunflowers-pink-lilies-bouquet/">Flowers by Flourish</a> pairs sunflowers with pink lilies.</li>
+          <li><a href="https://www.centralsquareflorist.com/flowers/white-oriental-lily-bunch/">Central Square Florist</a> pairs white lilies with purple statice. <a href="https://www.fnp.com/gift/white-oriental-lilies-red-freesia-arrangement">FNP</a> pairs them with red freesia.</li>
           <li><a href="https://aifdsite.membershipsoftware.org/rc_files/11/TheHandTiedExperience.pdf#page=11">AIFD’s hand-tied guide</a> shows round and fan shapes. <a href="https://adore-flowers.com/blogs/news/what-is-garden-style-floral-design">Adore Flowers</a> describes the loose, asymmetrical garden style.</li>
         </ul>
       </details>
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=8"></script>
+<script type="module" src="./studio.js?v=9"></script>
 </html>

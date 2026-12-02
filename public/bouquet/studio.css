@@ -1,50 +1,77 @@
-:root { color-scheme: light; font-family: system-ui, sans-serif; color: #302e25; background: #f2ebdf; }
-body { margin: 0; }
-main { max-width: 1060px; padding: clamp(18px, 4vw, 48px); margin: auto; }
-header a { font-size: .78rem; font-weight: 700; letter-spacing: .12em; }
-a { color: #465735; text-underline-offset: .2em; }
-h1 { margin: .2em 0 .42em; font: 500 clamp(2.6rem, 6vw, 4.8rem)/1 Georgia, serif; letter-spacing: -.04em; }
-.studio { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(18px, 4vw, 44px); align-items: start; }
-.canvas { background: radial-gradient(ellipse at 49% 33%, #556247, #20291f 79%); border: 1px solid #4f5640; border-radius: 12px; box-shadow: 0 14px 35px #3d35232b; }
-svg { display: block; width: 100%; max-height: 75vh; min-height: 320px; }
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  font-family: "Departure Mono", ui-monospace, monospace;
+  color: #e6edf3;
+  background: #0b0e12;
+  --panel: #111a27;
+  --screen: #08101a;
+  --border: #35465c;
+  --accent: #7ee8fa;
+  --gold: #ffd75e;
+  --dim: #b7c7d9;
+}
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 50% 0%, #152437, transparent 65%); }
+main { max-width: 1220px; min-height: 100vh; padding: 24px clamp(14px, 4vw, 48px) 48px; margin: auto; }
+header { margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-block: 4px 16px; }
+header a { font-size: .78rem; letter-spacing: .08em; }
+a { color: var(--accent); text-underline-offset: .2em; }
+h1 { margin: .35em 0 0; color: var(--gold); font-size: clamp(1.75rem, 5vw, 3rem); font-weight: 400; line-height: 1.2; }
+.studio { display: grid; grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: clamp(14px, 3vw, 32px); align-items: start; }
+.canvas { position: sticky; top: 16px; background: radial-gradient(ellipse at 50% 34%, #354738, #101c25 79%); border: 2px solid var(--border); border-radius: 4px; box-shadow: inset 0 0 28px #060a12a8; }
+#bouquet { display: block; width: 100%; max-height: 77vh; min-height: 300px; }
 .bloom { cursor: grab; touch-action: none; }
 .bloom:active { cursor: grabbing; }
-.controls { display: grid; gap: 9px; padding: clamp(15px, 2.5vw, 28px); background: #fcf6eb; border: 1px solid #e0d4c1; border-radius: 12px; }
-select { min-width: 0; }
-label { font-weight: 650; }
+.controls { display: grid; gap: 12px; padding: clamp(12px, 2.3vw, 24px); background: var(--panel); border: 1px solid var(--border); border-radius: 4px; }
+label, legend { color: var(--accent); font-size: .85rem; }
 input, select, button { font: inherit; }
-select, button { min-height: 44px; border: 1px solid #91846b; border-radius: 5px; padding: 7px 9px; color: inherit; background: #fffaf0; }
-select, input[type="range"] { display: block; width: 100%; box-sizing: border-box; }
-input[type="range"] { accent-color: #526342; min-height: 34px; margin: 0; }
+select, button { min-height: 44px; min-width: 0; border: 1px solid var(--border); border-radius: 4px; padding: 7px 9px; color: inherit; background: var(--screen); }
+select, input[type="range"] { display: block; width: 100%; }
+select { font-size: .86rem; }
+input[type="range"] { accent-color: var(--accent); min-height: 30px; margin: 0; }
 button, summary { cursor: pointer; }
-button:disabled { cursor: default; opacity: .58; }
-#add { background: #465735; color: #fffaf0; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { cursor: default; opacity: .55; }
+.flower-picker { min-width: 0; padding: 0; margin: 4px 0 0; border: 0; }
+.flower-picker legend { padding: 0; margin-bottom: 8px; }
+.flower-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.flower-tile { display: grid; justify-items: center; align-content: start; gap: 5px; min-height: 83px; padding: 6px 3px; text-align: center; font-size: .75rem; line-height: 1.25; overflow-wrap: anywhere; }
+.flower-tile svg { width: 44px; height: 44px; }
+.flower-tile:hover:not(:disabled), .flower-tile:focus-visible { background: #152b3b; }
+.edit-controls { display: grid; gap: 6px; border-top: 1px solid var(--border); padding-top: 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; }
-.row label { flex: 1; }
-.hint, #status, details { font-size: .88rem; }
+.row button { font-size: .8rem; }
+.hint, #status, details { color: var(--dim); font-size: .8rem; line-height: 1.5; }
 .hint, #status { margin: 0; }
 #status:empty { display: none; }
-details { border-top: 1px solid #c7baa2; padding-top: 10px; }
+details { border-top: 1px solid var(--border); padding-top: 10px; }
 li + li { margin-top: .45em; }
-:focus-visible { outline: 3px solid #6c7542; outline-offset: 3px; }
-@media (max-width: 700px) { .studio { grid-template-columns: minmax(0, 1fr); } svg { max-height: 65vh; } }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .studio { grid-template-columns: minmax(0, 1fr); }
+  .canvas { position: static; }
+  #bouquet { max-height: 58vh; }
+}
 
-.glimmer-grain { transform-origin: 240px 435px; animation: constellation-turn 49s linear infinite; }
-.glimmer-grain-1 { animation-duration: 86s; animation-direction: reverse; opacity: .87; }
 .glimmer-light { animation: constellation-light 6s ease-in-out infinite alternate; }
-.glimmer-star { animation: constellation-twinkle 9.3s linear infinite; }
-@keyframes constellation-turn { to { transform: rotate(360deg); } }
+.material-glint { opacity: var(--rest); animation: surface-sweep 8s var(--phase) ease-in-out infinite; }
+.material-flare { animation-name: surface-flare; }
 @keyframes constellation-light { from { opacity: .42; } to { opacity: .9; } }
-@keyframes constellation-twinkle {
-  0%, 56%, 100% { opacity: .04; }
-  65% { opacity: .4; }
-  72%, 77% { opacity: 1; }
-  87% { opacity: .55; }
-  95% { opacity: .04; }
+@keyframes surface-sweep {
+  0%, 34%, 67%, 100% { opacity: var(--rest); }
+  49% { opacity: .94; }
+}
+@keyframes surface-flare {
+  0%, 43%, 57%, 100% { opacity: var(--rest); }
+  49% { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .glimmer-grain, .glimmer-light, .glimmer-star { animation: none; }
-  .glimmer-star { opacity: .18; }
+  .glimmer-light, .material-glint { animation: none; }
 }
 [clip-path="url(#mesh-glint)"] { mix-blend-mode: screen; }
 

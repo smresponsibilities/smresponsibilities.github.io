@@ -1,14 +1,16 @@
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
-  ['arrangement', 'kind', 'stem', 'x', 'y', 'angle', 'add', 'remove', 'reset', 'status']
+  ['arrangement', 'kind', 'stem', 'x', 'y', 'angle', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
 );
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
   whiteRose: 'Ivory rose', carnation: 'Blush carnation', chrysanthemum: 'Cream chrysanthemum',
   gerbera: 'White gerbera', iris: 'Blue iris', sunflower: 'Sunflower',
+  pinkLily: 'Pink lily', lisianthus: 'Lisianthus', statice: 'Purple statice', freesia: 'Red freesia',
 };
 const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster: 54,
   whiteRose: 108, carnation: 107, chrysanthemum: 110, gerbera: 110, iris: 119, sunflower: 134,
+  pinkLily: 162, lisianthus: 117, statice: 100, freesia: 115,
 };
 // Preserve the card engravings while recoloring their petals.
 async function recolor(name, palette) {
@@ -91,6 +93,14 @@ let selected;
 let drag;
 let nextId = 0;
 
+function flowerArt(kind, view = 'face') {
+  const artwork = kind === 'lily' ? `lily-${view}` : kind;
+  const size = sizes[kind];
+  return art[kind]
+    ? element('image', { href: art[kind], x: -size / 2, y: -size / 2, width: size, height: size, 'pointer-events': 'none' })
+    : element('use', { href: `#${artwork}-art`, 'pointer-events': 'none' });
+}
+
 function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
@@ -103,11 +113,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
   const lilyView = view ?? lilyViews[stems.filter(stem => stem.kind === 'lily').length % lilyViews.length];
-  const artwork = kind === 'lily' ? `lily-${lilyView}` : kind;
-  bloom.append(element('circle', { r: size * .36, fill: 'transparent' }));
-  bloom.append(art[kind]
-    ? element('image', { href: art[kind], x: -size / 2, y: -size / 2, width: size, height: size, 'pointer-events': 'none' })
-    : element('use', { href: `#${artwork}-art`, 'pointer-events': 'none' }));
+  bloom.append(element('circle', { r: size * .36, fill: 'transparent' }), flowerArt(kind, lilyView));
   const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
@@ -200,39 +206,45 @@ svg.addEventListener('lostpointercapture', event => {
   if (drag?.id === event.pointerId) drag = undefined;
 });
 
-// Two bounded grain layers drift at different speeds across the same wrap mask.
-const grain = document.querySelector('#glimmer-drift');
-const grainsPerLayer = 360;
-for (let layer = 0; layer < 2; layer++) {
-  const dust = element('g', { class: `glimmer-grain glimmer-grain-${layer}` });
-  for (let index = 0; index < grainsPerLayer; index++) {
-    const angle = index * 2.39996 + layer * 1.72;
-    const distance = 217 * Math.sqrt((index + .5) / grainsPerLayer);
-    dust.append(element('circle', {
-      cx: 240 + Math.cos(angle) * distance,
-      cy: 435 + Math.sin(angle) * distance,
-      r: index % 9 === 0 ? 1.7 : .52 + index % 7 * .14,
-      opacity: .54 + index % 8 * .06,
-      fill: index % 4 ? '#fffdf8' : '#f4eaff',
-    }));
-  }
-  grain.append(dust);
-}
-const stars = document.querySelector('#glimmer-stars');
-const flares = [[143, 383, .74], [199, 430, 1], [269, 404, .66], [319, 429, .9], [368, 365, .8], [251, 473, .61], [107, 366, .62], [227, 391, .76], [294, 374, .71], [288, 448, .81]];
-for (const [index, [x, y, scale]] of flares.entries()) {
-  const flare = element('g', {
-    transform: `translate(${x} ${y}) rotate(${index % 2 ? 11 : -13}) scale(${scale})`,
-    class: 'glimmer-star',
-    style: `animation-delay: ${-index * .93}s`,
+// Place glints on fixed fiber crossings and satin fold highlights.
+const glintTracks = {
+  mesh: [
+    'M42 315Q81 410 226 496', 'M70 369Q196 444 316 436',
+    'M85 392Q204 462 273 468', 'M430 326Q355 406 209 425',
+    'M436 326Q414 394 274 479',
+  ],
+  satin: [
+    'M89 338C142 439 214 421 250 512', 'M400 331C363 381 274 412 255 491',
+    'M57 319C124 373 159 358 210 371S327 387 420 317',
+    'M253 521C264 553 238 573 260 595',
+  ],
+};
+for (const [wrap, tracks] of Object.entries(glintTracks)) {
+  const surface = document.getElementById(`${wrap}-glints`);
+  tracks.forEach((d, track) => {
+    const guide = element('path', { d, visibility: 'hidden' });
+    surface.append(guide);
+    const length = guide.getTotalLength();
+    const count = Math.floor(length / (wrap === 'mesh' ? 5 : 3.6));
+    for (let index = 0; index < count; index++) {
+      const { x, y } = guide.getPointAtLength(length * (index + .5) / count);
+      const spread = wrap === 'mesh' ? 1.9 : 12;
+      const offset = Math.sin(index * 17.7 + track * 3.1) * spread;
+      const bright = (index + track * 5) % 13 === 4;
+      const glint = element('g', {
+        class: bright ? 'material-glint material-flare' : 'material-glint',
+        transform: `translate(${x + offset} ${y + offset * .72})`,
+        style: `--phase:${-((x / 54 + y / 101 + track * .47) % 8)}s; --rest:${bright ? .07 : .15 + (index % 7) * .062}`,
+      });
+      if (bright) glint.append(
+        element('circle', { r: 9, fill: 'url(#flare-halo)' }),
+        element('ellipse', { rx: 12, ry: .45, fill: 'url(#flare-ray)', transform: 'rotate(-18)' }),
+      );
+      glint.append(element('circle', { r: bright ? 1.15 : .38 + index % 5 * .12, fill: '#fff9ed' }));
+      surface.append(glint);
+    }
+    guide.remove();
   });
-  flare.append(
-    element('ellipse', { rx: 20, ry: 17, fill: 'url(#flare-halo)' }),
-    element('ellipse', { rx: 25, ry: 1.12, fill: 'url(#flare-ray)' }),
-    element('ellipse', { rx: 19, ry: .9, transform: 'rotate(90)', fill: 'url(#flare-ray)' }),
-    element('circle', { r: 1.6, fill: '#fffdf8' }),
-  );
-  stars.append(flare);
 }
 const light = document.querySelector('#glimmer-light');
 const canTrack = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -269,6 +281,7 @@ try {
     ['chrysanthemum', 'chrysanthemum', { '#44504a': '#fcf4d1', '#283431': '#e4cd89', '#121e20': '#a48248', '#bca578': '#fff4d6', '#ceb98c': '#b89d62', '#1b2927': '#b59852' }],
     ['gerbera', 'gerbera', { ...ivoryPetals, '#202c29': '#8f673f', '#d4ba82': '#d39f63' }],
     ['iris', 'iris', { '#4d5143': '#b5aaf6', '#293632': '#7778c5', '#152327': '#49478c', '#cbb489': '#ded1ff', '#cdb68b': '#8a79bc' }],
+    ['pinkLily', 'lily', { '#4d5143': '#ffd2dc', '#293632': '#e588a9', '#152327': '#aa4e78', '#cbb489': '#ffe0e8', '#cdb68b': '#ad5277' }],
     ['sunflower', 'sunflower', { '#4d5143': '#ffe066', '#293632': '#eaaa37', '#152327': '#9a531c', '#cbb489': '#ffdc77', '#cdb68b': '#b87622', '#202c29': '#553324', '#ad9267': '#9f6734' }],
   ];
   await Promise.all(flowers.map(async ([kind, asset, palette]) => {
@@ -288,7 +301,36 @@ try {
   }
   aster.append(element('circle', { r: 7, fill: '#cead59' }));
   svg.querySelector('defs').append(aster);
-  for (const [kind, name] of Object.entries(kinds)) controls.kind.add(new Option(name, kind));
+  const statice = document.querySelector('#statice-art');
+  for (const [x, y] of [[-30, -18], [-22, -31], [-4, -45], [14, -35], [25, -27], [36, -20], [4, -19]]) {
+    statice.append(element('path', { d: `M0 34Q${x * .35} -6 ${x} ${y}`, fill: 'none', stroke: '#849368', 'stroke-width': 1.1 }));
+    for (const [dx, dy] of [[-4, 1], [1, -3], [5, 2], [0, 5]]) {
+      statice.append(element('circle', { cx: x + dx, cy: y + dy, r: 2.7, fill: dx < 0 ? '#b193eb' : '#8564c5' }));
+      statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
+    }
+  }
+  for (const [kind, name] of Object.entries(kinds)) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'flower-tile';
+    button.dataset.kind = kind;
+    button.setAttribute('aria-label', `Add ${name}`);
+    const edge = sizes[kind] / 2;
+    const preview = element('svg', { viewBox: `${-edge} ${-edge} ${edge * 2} ${edge * 2}`, 'aria-hidden': 'true' });
+    preview.append(flowerArt(kind));
+    const label = document.createElement('span');
+    label.textContent = name;
+    button.append(preview, label);
+    button.addEventListener('click', () => {
+      const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
+      const slots = [[412, 140], [65, 149], [210, 104], [371, 278], [126, 311], [261, 238]];
+      const clearance = ([x, y]) => Math.min(...stems.map(stem => Math.hypot(stem.x - x, stem.y - y)));
+      const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
+      refreshList(addStem(kind, x, y, 0, undefined, inSatin ? .66 : .76));
+      controls.status.textContent = `${name} added.`;
+    });
+    controls.kind.append(button);
+  }
   controls.stem.addEventListener('change', () => select(stems.find(stem => stem.id === controls.stem.value)));
   for (const key of ['x', 'y', 'angle']) {
     controls[key].addEventListener('input', () => {
@@ -301,13 +343,6 @@ try {
     reset();
     controls.status.textContent = 'Arrangement reset.';
   });
-  controls.add.addEventListener('click', () => {
-    const kind = controls.kind.value;
-    const inSatin = !['mesh', 'garden'].includes(controls.arrangement.value);
-    refreshList(addStem(kind, inSatin ? 412 : 240, 140, 0, undefined, inSatin ? .66 : 1));
-    controls.status.textContent = `${kinds[kind]} added.`;
-  });
-  controls.add.disabled = false;
   controls.remove.addEventListener('click', () => {
     const index = stems.indexOf(selected);
     controls.status.textContent = `${kinds[selected.kind]} removed.`;
