@@ -26,20 +26,30 @@ const mesh = [
   ['lily', 192, 290, -24, 'face', .97], ['lily', 302, 286, 22, 'face', 1.03],
 ];
 const kraft = [
-  ['bud', 90, 170, -20, null, 1.02], ['bud', 178, 188, -43, null, .9],
-  ['bud', 278, 99, 13, null, 1.04], ['bud', 350, 69, -8, null, 1.12],
-  ['bud', 362, 154, 19, null, .87], ['bud', 68, 233, -49, null, .91],
-  ['lily', 365, 216, 28, 'side', .9], ['lily', 119, 320, -28, 'side', .96],
-  ['lily', 233, 219, -19, 'angle', 1.06], ['lily', 173, 269, -28, 'face', .92],
-  ['lily', 332, 275, 31, 'angle', 1.01], ['lily', 264, 306, 19, 'face', 1.01],
+  ['bud', 92, 159, -25, null, .83], ['bud', 158, 123, -19, null, .9],
+  ['bud', 282, 92, 8, null, 1.03], ['bud', 355, 109, 20, null, .94],
+  ['lily', 135, 226, -25, 'angle', .62],
+  ['lily', 239, 184, -9, 'face', .67],
+  ['lily', 353, 207, 24, 'side', .72],
+  ['lily', 192, 307, -9, 'side', .68],
+  ['lily', 299, 291, 17, 'face', .66],
 ];
 const presets = {
   mesh, kraft,
-  eucalyptus: [['eucalyptus', 102, 183, -37], ['eucalyptus', 385, 183, 30], ...mesh],
-  rose: [...kraft.slice(0, 4), ['eucalyptus', 103, 208, -28], ['eucalyptus', 385, 218, 25],
-    ['lily', 172, 214, -18], ['lily', 314, 218, 25], ['rose', 240, 180, 0],
-    ['rose', 144, 305, -15], ['lily', 239, 301, 10], ['rose', 352, 304, 13],
-    ['aster', 182, 283, 0], ['aster', 288, 272, 10], ['aster', 300, 337, 0]],
+  eucalyptus: [
+    ['eucalyptus', 68, 239, -37, null, .78], ['eucalyptus', 407, 187, 30, null, .78],
+    ['breath', 181, 180, -23, null, .67], ['breath', 286, 215, 14, null, .7],
+    ['breath', 244, 276, 16, null, .65], ...kraft,
+  ],
+  rose: [
+    ...kraft.slice(0, 4),
+    ['eucalyptus', 69, 226, -28, null, .75], ['eucalyptus', 413, 185, 25, null, .75],
+    ['lily', 137, 215, -18, 'angle', .61], ['lily', 346, 209, 25, 'side', .65],
+    ['rose', 238, 171, 0, null, .8], ['rose', 150, 309, -15, null, .76],
+    ['lily', 241, 275, 10, 'face', .63], ['rose', 342, 301, 13, null, .78],
+    ['aster', 193, 235, 0, null, .69], ['aster', 296, 232, 10, null, .69],
+    ['aster', 289, 327, 0, null, .69],
+  ],
 };
 
 function element(name, attributes) {
@@ -57,7 +67,9 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
-  const leaves = kind === 'breath' ? [] : Array.from({ length: 3 }, () => element('use', { href: '#blade' }));
+  const inKraft = controls.arrangement.value !== 'mesh';
+  const leafCount = kind === 'breath' ? 0 : inKraft ? 1 : 3;
+  const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
@@ -71,19 +83,27 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
-  const stem = { id, kind, x, y, angle, scale, bloom, outline, branch, stalk, leaves };
+  const stem = { id, kind, x, y, angle, scale, inKraft, bloom, outline, branch, stalk, leaves };
   stems.push(stem);
   position(stem);
   return stem;
 }
 
-function position({ x, y, angle, scale, bloom, stalk, leaves }) {
+function position({ x, y, angle, scale, inKraft, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  stalk.setAttribute('d', `M${x} ${y}Q${x} ${y + 65} 246 525`);
+  const bendX = inKraft ? x + (246 - x) * .37 : x;
+  const bendY = y + (inKraft ? (525 - y) * .43 : 65);
+  stalk.setAttribute('d', `M${x} ${y}Q${bendX} ${bendY} 246 525`);
   leaves.forEach((leaf, index) => {
-    const side = index === 1 ? 1 : -1;
-    const progress = .12 + index * .1;
-    leaf.setAttribute('transform', `translate(${x + (246 - x) * progress ** 2} ${(1 - progress) ** 2 * y + 2 * progress * (1 - progress) * (y + 65) + progress ** 2 * 525}) rotate(${side * (57 + index * 7) + angle * .3}) scale(${scale * (1.04 - index * .09)})`);
+    const side = inKraft ? (x < 246 ? -1 : 1) : index === 1 ? 1 : -1;
+    const progress = inKraft ? .16 : .12 + index * .1;
+    const startWeight = (1 - progress) ** 2;
+    const bendWeight = 2 * progress * (1 - progress);
+    const endWeight = progress ** 2;
+    const leafX = startWeight * x + bendWeight * bendX + endWeight * 246;
+    const leafY = startWeight * y + bendWeight * bendY + endWeight * 525;
+    const leafScale = inKraft ? scale * .69 : scale * (1.04 - index * .09);
+    leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (57 + index * 7) + angle * .3}) scale(${leafScale})`);
   });
 }
 
@@ -183,7 +203,8 @@ try {
   });
   controls.add.addEventListener('click', () => {
     const kind = controls.kind.value;
-    refreshList(addStem(kind, 240, 140, 0));
+    const inKraft = controls.arrangement.value !== 'mesh';
+    refreshList(addStem(kind, inKraft ? 412 : 240, 140, 0, undefined, inKraft ? .66 : 1));
     controls.status.textContent = `${kinds[kind]} added.`;
   });
   controls.add.disabled = false;
