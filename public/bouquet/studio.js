@@ -6,10 +6,12 @@ const controls = Object.fromEntries(
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
   whiteRose: 'Ivory rose', carnation: 'Blush carnation', chrysanthemum: 'Cream chrysanthemum',
   gerbera: 'White gerbera', iris: 'Blue iris', sunflower: 'Sunflower',
+  lilySpray: 'Branched lily', foliageArc: 'Arching foliage',
   pinkLily: 'Pink lily', lisianthus: 'Lisianthus', statice: 'Purple statice', freesia: 'Red freesia',
 };
 const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster: 54,
   whiteRose: 108, carnation: 107, chrysanthemum: 110, gerbera: 110, iris: 119, sunflower: 134,
+  lilySpray: 246, foliageArc: 172,
   pinkLily: 162, lisianthus: 117, statice: 100, freesia: 115,
 };
 // Preserve the card engravings while recoloring their petals.
@@ -80,6 +82,16 @@ const presets = {
     ['lily', 168, 204, -25, 'side', .79], ['lily', 280, 205, 18, 'face', .73],
     ['chrysanthemum', 217, 281, -8, null, .7], ['carnation', 298, 309, 17, null, .72],
   ],
+  crescent: [
+    ['foliageArc', 325, 180, -21, null, 1.08],
+    ['foliageArc', 347, 261, 46, null, .83],
+    ['statice', 374, 213, 29, null, .71],
+    ['eucalyptus', 239, 303, 28, null, .71],
+    ['breath', 86, 234, -34, null, .65], ['breath', 111, 275, -34, null, .59],
+    ['breath', 306, 243, 24, null, .65], ['breath', 319, 224, 17, null, .52],
+    ['lilySpray', 143, 246, -18, null, .92],
+    ['lily', 196, 314, 14, 'angle', .86],
+  ],
 };
 
 function element(name, attributes) {
@@ -128,15 +140,16 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const leafCount = kind === 'breath' ? 0 : inSatin ? 1 : 3;
+  const leafCount = { breath: 0, statice: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
   const lilyView = view ?? lilyViews[stems.filter(stem => stem.kind === 'lily').length % lilyViews.length];
-  bloom.append(element('circle', { r: size * .36, fill: 'transparent' }), flowerArt(kind, lilyView));
-  const outline = element('circle', { r: size * .37, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
+  const hitRadius = size * ({ lilySpray: .44, foliageArc: .47 }[kind] ?? .36);
+  bloom.append(element('circle', { r: hitRadius, fill: 'transparent' }), flowerArt(kind, lilyView));
+  const outline = element('circle', { r: hitRadius + 1.5, fill: 'none', stroke: '#fff4d7', 'stroke-dasharray': '3 5', 'pointer-events': 'none' });
   bloom.append(outline);
   svg.querySelector('#blooms').append(bloom);
   const stem = { id, kind, x, y, angle, view: lilyView, scale, inSatin, bloom, outline, branch, stalk, leaves };
@@ -145,21 +158,34 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   return stem;
 }
 
-function position({ x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
+function position({ kind, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  const bendX = inSatin ? x + (246 - x) * .37 : x;
-  const bendY = y + (inSatin ? (525 - y) * .43 : 65);
-  stalk.setAttribute('d', `M${x} ${y}Q${bendX} ${bendY} 246 525`);
+  const origin = kind === 'lilySpray' ? [0, 15] : kind === 'foliageArc' ? [-34, 52] : [0, 0];
+  const radians = angle * Math.PI / 180;
+  const startX = x + scale * (origin[0] * Math.cos(radians) - origin[1] * Math.sin(radians));
+  const startY = y + scale * (origin[0] * Math.sin(radians) + origin[1] * Math.cos(radians));
+  const spread = startX - 246;
+  const tieY = inSatin ? 515 : 492;
+  const tieX = (inSatin ? 249 : 238) - spread * .043;
+  const height = tieY - startY;
+  const bendX = startX - spread * (inSatin ? .35 : .22) + Math.sin(radians + y * .033) * 24;
+  const bendY = startY + height * .46;
+  const tuckX = tieX + spread * .18;
+  const tuckY = tieY - Math.min(51, height * .24);
+  stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
+  stalk.setAttribute('stroke-width', kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
-    const side = inSatin ? (x < 246 ? -1 : 1) : index === 1 ? 1 : -1;
-    const progress = inSatin ? .16 : .12 + index * .1;
-    const startWeight = (1 - progress) ** 2;
-    const bendWeight = 2 * progress * (1 - progress);
-    const endWeight = progress ** 2;
-    const leafX = startWeight * x + bendWeight * bendX + endWeight * 246;
-    const leafY = startWeight * y + bendWeight * bendY + endWeight * 525;
-    const leafScale = inSatin ? scale * .69 : scale * (1.04 - index * .09);
-    leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (57 + index * 7) + angle * .3}) scale(${leafScale})`);
+    const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
+    const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
+    const remaining = 1 - progress;
+    const startWeight = remaining ** 3;
+    const bendWeight = 3 * remaining ** 2 * progress;
+    const tuckWeight = 3 * remaining * progress ** 2;
+    const endWeight = progress ** 3;
+    const leafX = startWeight * startX + bendWeight * bendX + tuckWeight * tuckX + endWeight * tieX;
+    const leafY = startWeight * startY + bendWeight * bendY + tuckWeight * tuckY + endWeight * tieY;
+    const leafScale = scale * (.59 + Math.abs(Math.sin(radians + index * 1.6)) * .24);
+    leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (43 + index * 14) + angle * .33}) scale(${leafScale})`);
   });
 }
 
