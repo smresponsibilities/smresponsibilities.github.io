@@ -174,28 +174,29 @@ svg.addEventListener('lostpointercapture', event => {
 
 // Two bounded grain layers drift at different speeds across the same wrap mask.
 const grain = document.querySelector('#glimmer-drift');
+const grainsPerLayer = 360;
 for (let layer = 0; layer < 2; layer++) {
   const dust = element('g', { class: `glimmer-grain glimmer-grain-${layer}` });
-  for (let index = 0; index < 245; index++) {
+  for (let index = 0; index < grainsPerLayer; index++) {
     const angle = index * 2.39996 + layer * 1.72;
-    const distance = 217 * Math.sqrt((index + .5) / 245);
+    const distance = 217 * Math.sqrt((index + .5) / grainsPerLayer);
     dust.append(element('circle', {
       cx: 240 + Math.cos(angle) * distance,
       cy: 435 + Math.sin(angle) * distance,
-      r: .32 + index % 7 * .11,
-      opacity: .25 + index % 11 * .067,
+      r: .38 + index % 7 * .14,
+      opacity: .36 + index % 11 * .063,
       fill: index % 4 ? '#fffaf2' : '#f0dcff',
     }));
   }
   grain.append(dust);
 }
 const stars = document.querySelector('#glimmer-stars');
-const flares = [[143, 383, .74], [199, 430, 1], [269, 404, .66], [319, 429, .9], [368, 365, .8], [251, 473, .61]];
+const flares = [[143, 383, .74], [199, 430, 1], [269, 404, .66], [319, 429, .9], [368, 365, .8], [251, 473, .61], [107, 366, .62], [227, 391, .76], [294, 374, .71], [288, 448, .81]];
 for (const [index, [x, y, scale]] of flares.entries()) {
   const flare = element('g', {
     transform: `translate(${x} ${y}) rotate(${index % 2 ? 11 : -13}) scale(${scale})`,
     class: 'glimmer-star',
-    style: `animation-delay: ${-index * 2.05}s`,
+    style: `animation-delay: ${-index * .93}s`,
   });
   flare.append(
     element('ellipse', { rx: 16, ry: 13, fill: 'url(#flare-halo)' }),
