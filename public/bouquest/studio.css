@@ -29,17 +29,17 @@ li + li { margin-top: .45em; }
 @media (max-width: 700px) { .studio { grid-template-columns: minmax(0, 1fr); } svg { max-height: 65vh; } }
 
 .glimmer-grain { transform-origin: 240px 435px; animation: constellation-turn 49s linear infinite; }
-.glimmer-grain-1 { animation-duration: 86s; animation-direction: reverse; opacity: .62; }
+.glimmer-grain-1 { animation-duration: 86s; animation-direction: reverse; opacity: .87; }
 .glimmer-light { animation: constellation-light 6s ease-in-out infinite alternate; }
 .glimmer-star { animation: constellation-twinkle 9.3s linear infinite; }
 @keyframes constellation-turn { to { transform: rotate(360deg); } }
 @keyframes constellation-light { from { opacity: .42; } to { opacity: .9; } }
 @keyframes constellation-twinkle {
-  0%, 73%, 100% { opacity: 0; }
-  78% { opacity: .32; }
-  81% { opacity: 1; }
-  87% { opacity: .42; }
-  92% { opacity: 0; }
+  0%, 56%, 100% { opacity: .04; }
+  65% { opacity: .4; }
+  72%, 77% { opacity: 1; }
+  87% { opacity: .55; }
+  95% { opacity: .04; }
 }
 @media (prefers-reduced-motion: reduce) {
   .glimmer-grain, .glimmer-light, .glimmer-star { animation: none; }

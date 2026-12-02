@@ -183,9 +183,9 @@ for (let layer = 0; layer < 2; layer++) {
     dust.append(element('circle', {
       cx: 240 + Math.cos(angle) * distance,
       cy: 435 + Math.sin(angle) * distance,
-      r: .38 + index % 7 * .14,
-      opacity: .36 + index % 11 * .063,
-      fill: index % 4 ? '#fffaf2' : '#f0dcff',
+      r: index % 9 === 0 ? 1.7 : .52 + index % 7 * .14,
+      opacity: .54 + index % 8 * .06,
+      fill: index % 4 ? '#fffdf8' : '#f4eaff',
     }));
   }
   grain.append(dust);
@@ -199,10 +199,10 @@ for (const [index, [x, y, scale]] of flares.entries()) {
     style: `animation-delay: ${-index * .93}s`,
   });
   flare.append(
-    element('ellipse', { rx: 16, ry: 13, fill: 'url(#flare-halo)' }),
-    element('ellipse', { rx: 21, ry: .8, fill: 'url(#flare-ray)' }),
-    element('ellipse', { rx: 15, ry: .65, transform: 'rotate(90)', fill: 'url(#flare-ray)' }),
-    element('circle', { r: 1.1, fill: '#fffdf8' }),
+    element('ellipse', { rx: 20, ry: 17, fill: 'url(#flare-halo)' }),
+    element('ellipse', { rx: 25, ry: 1.12, fill: 'url(#flare-ray)' }),
+    element('ellipse', { rx: 19, ry: .9, transform: 'rotate(90)', fill: 'url(#flare-ray)' }),
+    element('circle', { r: 1.6, fill: '#fffdf8' }),
   );
   stars.append(flare);
 }
