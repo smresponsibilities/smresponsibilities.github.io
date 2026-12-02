@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=11">
+<link rel="stylesheet" href="./studio.css?v=12">
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
   <div class="studio">
@@ -33,7 +33,6 @@
           <filter id="soft-fold" x="-60%" y="-45%" width="220%" height="190%"><feGaussianBlur stdDeviation="9"/></filter>
           <path id="mesh-face" d="M38 308C98 359 160 382 229 366Q348 398 435 319C410 401 339 454 256 497L274 587Q242 604 207 582L224 498C157 457 89 428 38 308Z"/>
           <path id="satin-face" d="M58 306C79 337 122 353 162 350C204 345 239 374 295 357C350 341 383 355 424 307C405 391 339 459 268 501C253 513 257 529 266 546C278 566 284 580 275 589C259 578 243 579 228 591C214 578 229 552 238 528C242 515 234 505 216 496C145 465 86 411 58 306Z"/>
-          <linearGradient id="trail-light"><stop stop-color="#fff4da" stop-opacity="0"/><stop offset=".31" stop-color="#fff4da" stop-opacity=".64"/><stop offset=".64" stop-color="#fffdf5"/><stop offset="1" stop-color="#fff4da" stop-opacity="0"/></linearGradient>
           <pattern id="satin-grain" width="73" height="61" patternUnits="userSpaceOnUse"></pattern>
           <clipPath id="mesh-glint"><use href="#mesh-face"/></clipPath>
           <clipPath id="satin-glint"><use href="#satin-face"/></clipPath>
@@ -130,9 +129,12 @@
           <use href="#mesh-face" fill="url(#mesh)" stroke="#dbbc92" stroke-opacity=".7"/>
           <g clip-path="url(#mesh-glint)">
             <use href="#wrap-glimmer"/><g id="mesh-glints"></g>
-            <g class="light-trails" aria-hidden="true">
-              <path d="M55 348C119 396 212 431 318 413C356 406 386 389 407 367" pathLength="100"/>
-              <path d="M89 400C135 456 204 470 265 449C299 438 328 433 354 414" pathLength="100"/>
+            <g class="mesh-threads" aria-hidden="true">
+              <path d="M42 315Q81 410 226 496"/>
+              <path d="M70 369Q196 444 316 436"/>
+              <path d="M85 392Q204 462 273 468"/>
+              <path d="M430 326Q355 406 209 425"/>
+              <path d="M436 326Q414 394 274 479"/>
             </g>
           </g>
           <g id="mesh-edge-flares" aria-hidden="true"></g>
@@ -149,10 +151,6 @@
             </g>
             <use href="#satin-face" fill="url(#satin-grain)"/>
             <use href="#wrap-glimmer"/><g id="satin-glints"></g>
-            <g class="light-trails" aria-hidden="true">
-              <path d="M76 343C135 394 217 409 293 389C344 375 380 371 407 333" pathLength="100"/>
-              <path d="M113 421C167 444 212 478 240 505" pathLength="100"/>
-            </g>
           </g>
           <g id="satin-edge-flares" aria-hidden="true"></g>
           <path d="M63 314C89 344 129 352 162 350C204 345 239 374 295 357C350 341 383 355 420 313" fill="none" stroke="#f6c9d4" stroke-opacity=".46"/>
