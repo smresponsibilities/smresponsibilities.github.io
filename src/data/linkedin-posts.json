@@ -7969,5 +7969,14 @@
     "contentStatus": "public_json_ld",
     "date": "2026-12-01",
     "discoverySource": "direct_url"
+  },
+  {
+    "day": 1297,
+    "content": "Made an ios automation for self to push my posts manually to my portfolio using share then github actions\n#day1297 of #2002daysofcode\n\nLeetcode:\n2076. Process Restricted Friend Requests\n\nDm/comment if you need to do something similar\n\n\n#1001DaysOfCode #Dsa #Python #ios #shortcuts",
+    "publishedAt": "2026-11-29T15:47:54.589Z",
+    "url": "https://www.linkedin.com/posts/mahajanshivam_day1297-2002daysofcode-1001daysofcode-activity-7532832723682635776-fQn1",
+    "contentStatus": "public_json_ld",
+    "date": "2026-11-29",
+    "discoverySource": "direct_url"
   }
 ]
