@@ -29,8 +29,9 @@ Explore the live portfolio at **[shivammahajan.com](https://shivammahajan.com/)*
 | **SM'S DEX** | Astro, TypeScript, Web Audio | Pokédex developer portfolio with 9 handheld generation themes | [Architecture Breakdown ↗](https://shivammahajan.com/projects/sm-dex/) |
 | **Productivity Caller** | Kotlin, Jetpack Compose | Native Android reminder app replacing push notifications with automated calls | [Technical Case Study ↗](https://shivammahajan.com/projects/productivity-caller/) · [Alternatives Matrix ↗](https://shivammahajan.com/projects/productivity-caller-vs-alternatives/) · [Web Simulator ↗](https://shivammahajan.com/productivity-caller-simulator/) |
 | **Flight Sun Tracker** | TypeScript, Canvas | Solar elevation & passenger window seat shade calculator along great-circle routes | [Solar Math Case Study ↗](https://shivammahajan.com/projects/flight-sun-tracker/) · [GitHub Repo ↗](https://github.com/smresponsibilities/flight-sun-tracker) |
-| **ClickHouse Ingestion Tool** | TypeScript, SQL, ClickHouse | High-throughput bidirectional CSV <-> ClickHouse OLAP data pipeline | [Explore Portfolio ↗](https://shivammahajan.com/projects/) |
-| **Clickless** | Rust, Win32 / macOS Hooks | Mouseless grid-based pointer controller for full keyboard workstation navigation | [Explore Portfolio ↗](https://shivammahajan.com/projects/) |
+| **ClickHouse Ingestion Tool** | TypeScript, SQL, ClickHouse | CSV import and export for ClickHouse | [ClickHouse case study](https://shivammahajan.com/projects/clickhouse-ingestion/) |
+| **QuizDeck** | Node.js, Socket.IO | Multiplayer quiz rooms and scoring | [QuizDeck case study](https://shivammahajan.com/projects/quizdeck/) |
+| **Clickless** | Rust, Win32 / macOS Hooks | Keyboard grid and first-run practice view | [Clickless case study](https://shivammahajan.com/projects/clickless/) |
 
 ---
 

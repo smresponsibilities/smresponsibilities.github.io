@@ -1,0 +1,39 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+import { projectNotes } from '../../data/projectNotes';
+
+export function getStaticPaths() {
+  return projectNotes.map(note => ({ params: { project: note.slug }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const repository = `https://github.com/smresponsibilities/${note.repository}`;
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  '@id': `${url}#article`,
+  headline: note.title,
+  description: note.description,
+  url,
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+  datePublished: '2026-12-03'
+};
+---
+<EditorialShell title={`${note.title} | Shivam Mahajan`} description={note.description}
+  heading={note.name} eyebrow="Project case study" intro={note.intro} structuredData={article}>
+  <a slot="actions" href={repository}>View repository</a>
+  <a slot="actions" href="/projects/">All projects</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  {note.sections.map(section => (
+    <section>
+      <h2>{section.heading}</h2>
+      {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
+    </section>
+  ))}
+  <section>
+    <h2>Review the code</h2>
+    <p><a href={`${repository}/blob/HEAD/${note.source}`}>{note.sourceLabel}</a> · <a href="/resume/">View résumé</a></p>
+  </section>
+</EditorialShell>
