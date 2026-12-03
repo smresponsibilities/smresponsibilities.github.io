@@ -33,7 +33,7 @@ const structuredData = {
   <section>
     <h2>Follow a CSV row into ClickHouse</h2>
     <p>The import path reads the file with a CSV parser and groups rows for insertion. When it creates a destination table from the headers, it declares those columns as <code>String</code>. That leaves typed fields, such as dates and amounts, for an explicit conversion step.</p>
-    <p>Start with the <a href={`${repository}/blob/HEAD/server/src/services/clickhouseService.js`}>import and export service</a> to see the data flow. For larger exports, I’d start by streaming the result into the CSV writer because the current path reads the full query result first.</p>
+    <p>Start with the <a href={`${repository}/blob/HEAD/server/src/services/clickhouseService.js`}>import and export service</a> to see the data flow. The current path reads the full query result first. My <a href="/blog/best-way-to-export-clickhouse-to-csv/">ClickHouse CSV export guide</a> explains how I’d stream a larger result and handle a partial file.</p>
   </section>
   <section>
     <h2>Check the result after a transfer</h2>

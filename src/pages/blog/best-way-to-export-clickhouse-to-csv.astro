@@ -1,0 +1,39 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'Best way to export ClickHouse to CSV';
+const description = 'Choose an export path for ClickHouse results. See when to stream rows, how to handle partial files, and what to check before sharing the CSV.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: heading,
+  description,
+  url,
+  datePublished: '2026-12-03',
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href }
+};
+---
+<EditorialShell title="Best Way to Export ClickHouse to CSV | Large Results"
+  description={description} eyebrow="Engineering notes / Data" heading={heading}
+  intro="For a large ClickHouse export, select only the columns you need and stream the result into a CSV file. Use a temporary filename until the export finishes so a reader can tell a complete export from an interrupted one."
+  structuredData={article}>
+  <a slot="actions" href="/projects/clickhouse-ingestion/">See my ClickHouse tool</a>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  <section>
+    <h2>Pick a scope you can rerun</h2>
+    <p>Name the output columns and write down the filters. For a daily report, record its time bounds and timezone. That gives you a known query to rerun and a way to compare the export against the same source slice.</p>
+  </section>
+  <section>
+    <h2>Let the destination control the write rate</h2>
+    <p>For a small file, reading the result into memory may be fine. My <a href="/projects/clickhouse-ingestion/">ClickHouse tool</a> currently reads the full query result before writing the CSV. For a larger result, I’d use the <a href="https://clickhouse.com/docs/integrations/language-clients/js/index">ClickHouse client’s result stream</a> and let the file writer slow down consumption when its buffer fills.</p>
+    <p>If the database supplies CSV, pass those bytes through. If the app needs to change values first, use a CSV writer that escapes quotes, commas and newlines. Check the header and how the export represents nulls.</p>
+  </section>
+  <section>
+    <h2>Publish the file after the write completes</h2>
+    <p>Write to a temporary file alongside the final destination. Move it into place after the query and file write finish successfully. If either one fails, report the error and remove the temporary file. Track the row count during export if your writer exposes rows, or count the result with a CSV parser when verifying it. A quoted field can span lines, so a line count is unreliable.</p>
+  </section>
+</EditorialShell>

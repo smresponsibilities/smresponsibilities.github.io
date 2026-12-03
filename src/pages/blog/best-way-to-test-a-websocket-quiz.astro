@@ -1,0 +1,40 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'Best way to test a WebSocket quiz';
+const description = 'Test a Socket.IO quiz with a host, a player and a separate room. Verify question broadcasts, scoring and the client state after a reconnect.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: heading,
+  description,
+  url,
+  datePublished: '2026-12-03',
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href }
+};
+---
+<EditorialShell title="Best Way to Test a WebSocket Quiz | Rooms & Scoring"
+  description={description} eyebrow="Engineering notes / Backend" heading={heading}
+  intro="Start with one host and one player in a real Socket.IO room. Advance a question, submit an answer and verify what each client receives. Add a second room to check that its players stay on their own question."
+  structuredData={article}>
+  <a slot="actions" href="/projects/quizdeck/">Read the QuizDeck case study</a>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  <section>
+    <h2>Run one complete question</h2>
+    <p>Create a quiz with known answers. Connect the player and wait for the join acknowledgement before advancing. Give the question a unique label so the test can distinguish a new broadcast from an old one.</p>
+    <p>Submit the correct choice. Check the answer acknowledgement on the player connection and the answer event on the host connection. Compare the player’s score before and after the submission. In QuizDeck, the socket controller sends those events and the room service updates the score.</p>
+  </section>
+  <section>
+    <h2>Check that a broadcast stays in its room</h2>
+    <p>Join a third client to a different room. Advance the first room and wait for its player to receive the event. Check that the second room keeps its original question. Use a listener with a timeout so the test reports why it failed instead of hanging.</p>
+  </section>
+  <section>
+    <h2>Decide what reconnecting should show</h2>
+    <p>Disconnect a player after a question changes. Define the expected screen before writing the assertion. If the product supports resuming, check that the rejoined client sees the active question and its current score. QuizDeck keeps room state in the server process. A process restart is a separate case because it clears that state.</p>
+    <p>The <a href="/projects/quizdeck/">QuizDeck case study</a> links to the event handlers and room service. This is a test plan for the behavior, with reconnect expectations made explicit.</p>
+  </section>
+</EditorialShell>
