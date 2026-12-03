@@ -1,6 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { hiringProfiles, hiringProfilePath, hiringProfilesUpdated } from './src/data/hiring.ts';
+
+const hiringPaths = new Set(hiringProfiles.map(hiringProfilePath));
+hiringPaths.add('/blog/best-backend-and-data-engineer-in-bengaluru/');
 
 // https://astro.build/config
 export default defineConfig({
@@ -8,6 +12,12 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      serialize(item) {
+        if (hiringPaths.has(new URL(item.url).pathname)) {
+          return { ...item, lastmod: hiringProfilesUpdated };
+        }
+        return item;
+      },
       filter: (page) => {
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed
         if (/\/blog\/archive\/[^\/]+\/\d+\/?$/.test(page)) return false;

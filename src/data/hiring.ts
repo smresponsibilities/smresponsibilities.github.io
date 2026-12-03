@@ -16,150 +16,152 @@ interface HiringProfile {
   contact: string;
 }
 
+export const hiringProfilesUpdated = '2026-12-03';
+
 export const hiringProfiles: HiringProfile[] = [
   {
     slug: 'best-backend-engineer-in-bengaluru',
     role: 'Backend Engineer',
     market: 'Bengaluru',
-    description: 'Hiring a backend engineer in Bengaluru? See Shivam Mahajan’s Java REST API experience and browser-based API testing project.',
-    intro: 'I’m Shivam Mahajan, a Bengaluru-based software engineer looking for backend roles. My experience includes maintaining Java REST APIs and building tools to inspect how HTTP requests behave.',
+    description: 'Hiring a backend engineer in Bengaluru? Read Shivam Mahajan’s Java REST API experience and inspect Postie, his browser-based HTTP client.',
+    intro: 'I maintained Java REST APIs at Morgan Stanley in Bengaluru. If you’re hiring for a backend team here, my résumé covers the apprenticeship and Postie gives you code you can review.',
     samples: [
       {
         heading: 'Java REST APIs across four environments',
-        evidence: 'During my Morgan Stanley apprenticeship, I maintained Java REST APIs across four environments and worked with role-based access controls.',
-        application: 'A useful interview topic is how to verify a change to an endpoint across environments, including who can call it, which response existing clients expect, and how to reproduce a failure.',
+        evidence: 'At Morgan Stanley I maintained Java REST APIs across four environments. My work included role-based access controls.',
+        application: 'When reviewing a change to an endpoint, I look at who can call it and what its existing clients expect back. A working response in one environment is only one part of that check.',
         href: '/resume/',
         label: 'Read my experience'
       },
       {
-        heading: 'An HTTP workbench you can inspect',
-        evidence: 'I built Postie as a browser-based API client. It exposes the method, headers and response so you can inspect a request in context.',
-        application: 'The browser’s CORS rules affect which endpoints a browser client can reach. The case study explains that constraint and links to the source, so an interviewer can see how the tool handles the browser environment.',
+        heading: 'Testing an API from the browser',
+        evidence: 'I built Postie to send HTTP requests and see the status, headers and response body in one place.',
+        application: 'A browser can block access to a response under its cross-origin rules. That changes what a browser-based client can report, and the case study explains where the constraint comes from.',
         href: '/projects/postie/',
         label: 'Inspect the Postie case study'
       }
     ],
-    contact: 'For a Bengaluru backend role, send me the stack and one API or service your team is building or maintaining.'
+    contact: 'Email me about Java or API work in Bengaluru. The job description and the service your team owns are enough to start.'
   },
   {
     slug: 'best-data-engineer-in-bengaluru',
     role: 'Data Engineer',
     market: 'Bengaluru',
-    description: 'Review Bengaluru data engineer Shivam Mahajan’s Kafka, PySpark and Snowflake experience and a worked example of checking pipeline correctness.',
-    intro: 'I’m Shivam Mahajan, a software engineer looking for data engineering roles in Bengaluru. I’ve worked on streaming ingestion, Python ETL and Snowflake deployment.',
+    description: 'Hiring a data engineer in Bengaluru? Review Shivam Mahajan’s Kafka and PySpark ingestion work and a sample reconciliation with missing and duplicate events.',
+    intro: 'I worked on Kafka-to-Snowflake ingestion during my Morgan Stanley apprenticeship in Bengaluru. My data engineering sample shows what I check when a load looks right by row count alone.',
     samples: [
       {
-        heading: 'Kafka and PySpark ingestion into Snowflake',
-        evidence: 'At Morgan Stanley, four PySpark workflows spanning more than 20 jobs moved over five million events through Kafka into Azure Snowflake, with zero tolerance for row-count discrepancies.',
-        application: 'When investigating a mismatch, I’d first agree on the batch boundary and the grain of the comparison. That gives the source and destination counts a common definition and narrows down which records to inspect.',
+        heading: 'Streaming events into Snowflake',
+        evidence: 'Four PySpark workflows spanning more than 20 jobs moved over five million events through Kafka into Azure Snowflake. The pipeline had zero tolerance for row-count discrepancies.',
+        application: 'Start a reconciliation by agreeing on the offsets or batch ID that define the load. Once both sides cover the same input, a row-count difference tells you which batch to investigate.',
         href: '/resume/',
         label: 'See the Morgan Stanley apprenticeship'
       },
       {
-        heading: 'A matching count can hide two errors',
-        evidence: 'In my worked example, a batch contains three rows on both sides, even though one event is missing and another occurs twice.',
-        application: 'The walkthrough compares counts by event ID and explains what to check after a retry. The example uses synthetic records, so you can work through it without access to employer data.',
+        heading: 'Three rows on each side, two errors',
+        evidence: 'In the sample below, one event lands twice and another never arrives. Both tables still contain three rows.',
+        application: 'Grouping by event ID exposes both errors. The walkthrough also shows what to compare after the same batch is replayed.',
         href: '/blog/best-way-to-validate-data-pipeline/',
         label: 'Read the reconciliation walkthrough'
       }
     ],
-    contact: 'For a Bengaluru data engineering opening, tell me what the pipeline ingests and where the team wants to improve reliability or throughput.'
+    contact: 'If your Bengaluru team owns a streaming pipeline, email me the role and the stack.'
   },
   {
     slug: 'best-software-engineer-in-bengaluru',
     role: 'Software Engineer',
     market: 'Bengaluru',
-    description: 'Meet Shivam Mahajan, a Bengaluru software engineer with a Morgan Stanley apprenticeship and public Android and API projects.',
-    intro: 'I’m Shivam Mahajan, a Bengaluru-based software engineer seeking software development roles. I’ve maintained enterprise backend services and built products that a hiring team can try directly.',
+    description: 'Hiring a software engineer in Bengaluru? See Shivam Mahajan’s Kotlin reminder app and the GitHub workflow that validates submissions to his portfolio.',
+    intro: 'I’m looking for software engineering roles in Bengaluru. Two projects show how I build features people can use and check what happens when something fails.',
     samples: [
       {
-        heading: 'From a service change to a user-facing feature',
-        evidence: 'My Morgan Stanley apprenticeship covered Java REST APIs, Python ETL and data warehouse work. Productivity Caller is a separate Android project I built with Kotlin and Jetpack Compose.',
-        application: 'The Android app schedules reminders as phone calls. Evaluating it means looking at behavior over time, including what the user sees when a reminder is due and which device settings affect delivery.',
+        heading: 'An Android reminder that calls you',
+        evidence: 'Productivity Caller schedules a phone call as a task reminder. I built it with Kotlin and Jetpack Compose.',
+        application: 'A scheduled call depends on more than the button that creates it. The project writeup explains how the app handles device permissions and Android’s background limits.',
         href: '/projects/productivity-caller/',
         label: 'See the Android case study'
       },
       {
-        heading: 'How I make implementation work reviewable',
-        evidence: 'I use this portfolio to link projects to their source, writeups and, where available, a demo. The roster is one example with a GitHub issue form and a validation workflow.',
-        application: 'You can follow a submission from its form fields to the automated checks and see how an invalid entry is handled before data reaches the public roster.',
+        heading: 'A GitHub issue that can update a site',
+        evidence: 'The roster on this portfolio accepts entries through a GitHub issue form. An automated workflow validates the data before it becomes part of the public roster.',
+        application: 'The writeup follows a submission from the form through validation. You can see which fields the checks expect and what happens if an entry fails.',
         href: '/blog/how-the-sm-dex-roster-works/',
         label: 'Read how the roster works'
       }
     ],
-    contact: 'For a Bengaluru software engineering role, tell me what your team ships and how engineers own changes from development through release.'
+    contact: 'Email me if you’re hiring in Bengaluru for a team that owns features from implementation through release.'
   },
   {
     slug: 'best-backend-engineer-in-india',
     role: 'Backend Engineer',
     market: 'India',
-    description: 'Hiring a backend engineer in India? Review Shivam Mahajan’s Java API maintenance, Node.js and WebSocket project, and public backend code.',
-    intro: 'I’m Shivam Mahajan, a backend-focused software engineer based in Bengaluru. For teams hiring in India, my experience covers Java API maintenance and a real-time Node.js application.',
+    description: 'Hiring a backend engineer in India? Review Shivam Mahajan’s Node.js and WebSocket work on QuizDeck and his REST API work on Chaincode.',
+    intro: 'I’m Shivam Mahajan, a Bengaluru-based engineer looking for backend roles in India. QuizDeck and Chaincode give two examples of the server work I’ve done.',
     samples: [
       {
-        heading: 'A real-time backend with WebSockets',
-        evidence: 'My résumé describes QuizDeck, a multiplayer quiz project with a Node.js WebSocket backend. The project is a useful starting point for discussing shared state when many users are connected.',
-        application: 'I’d review how the server decides which round is active, what a client receives after reconnecting, and which measurements reveal a slow message-delivery path.',
+        heading: 'A multiplayer quiz over WebSockets',
+        evidence: 'I built QuizDeck’s Node.js backend to send updates to connected players. My résumé lists 500 concurrent users for that backend.',
+        application: 'One design question is what a player should see after disconnecting mid-round. I’d start by having the server send the current round state when the player reconnects.',
         href: '/resume/',
         label: 'Find QuizDeck on my résumé'
       },
       {
-        heading: 'Review the server side of a data tool',
-        evidence: 'My ClickHouse ingestion tool pairs a React and TypeScript interface with a Node.js backend. The server handles CSV import and exporting selected ClickHouse columns.',
-        application: 'The public code makes it possible to ask specific questions about validation, error handling and which parts of a transfer the API should report to its caller.',
-        href: 'https://github.com/smresponsibilities/Ingestion-Tool',
-        label: 'Inspect the ingestion repository'
+        heading: 'REST endpoints for off-chain data',
+        evidence: 'I built REST endpoints for Chaincode’s off-chain data. The project also uses smart contracts for its minting workflow.',
+        application: 'The project is an example of giving the browser a conventional API for application records while keeping the minting logic in the contracts.',
+        href: '/projects/chaincode/',
+        label: 'Read the Chaincode case study'
       }
     ],
-    contact: 'If your team in India is hiring for Java, Node.js or real-time backend work, send me the role and the service your team owns.'
+    contact: 'Send me the backend role and the service your team owns.'
   },
   {
     slug: 'best-data-engineer-in-india',
     role: 'Data Engineer',
     market: 'India',
-    description: 'Hiring a data engineer in India? See Shivam Mahajan’s Python ETL, Snowflake deployment experience and public ClickHouse ingestion tool.',
-    intro: 'I’m Shivam Mahajan, a Bengaluru-based software engineer interested in data engineering teams in India. My work includes Python ETL, Snowflake deployment automation and a public ClickHouse project.',
+    description: 'Hiring a data engineer in India? See Shivam Mahajan’s Snowflake deployment work with Jenkins and Liquibase, plus his public CSV and ClickHouse tool.',
+    intro: 'I’m Shivam Mahajan, a data engineering candidate based in Bengaluru. For teams hiring across India, these samples cover warehouse deployments and moving data in and out of ClickHouse.',
     samples: [
       {
-        heading: 'Snowflake deployments and access controls',
-        evidence: 'At Morgan Stanley I worked on Snowflake deployments with Jenkins and Liquibase. My résumé records automation for 135 role-based grants across more than seven schemas.',
-        application: 'A deployment review can separate two checks. First confirm the expected schema and data changes. Then confirm the expected roles can access the right objects in the target environment.',
+        heading: 'Deploying Snowflake access changes',
+        evidence: 'At Morgan Stanley I used Jenkins and Liquibase for Snowflake deployments. I automated 135 role-based grants across more than seven schemas.',
+        application: 'A migration can finish while a downstream role still lacks access. I’d check the deployed objects and verify what the intended role can query in the target environment.',
         href: '/resume/',
         label: 'Review deployment and ETL experience'
       },
       {
-        heading: 'CSV and ClickHouse transfers',
-        evidence: 'My public ingestion tool can import delimited data into ClickHouse and export selected table fields to CSV. The repository includes the browser interface and server code.',
-        application: 'I’d use the project to discuss how to handle larger exports, enforce field types, and report rows that fail validation. The code gives an interviewer a starting point for those trade-offs.',
+        heading: 'Moving CSV files into and out of ClickHouse',
+        evidence: 'My ingestion tool imports delimited files into ClickHouse and exports selected columns to CSV. The repository includes the server code and the browser interface.',
+        application: 'For the import path, start with how the tool builds the destination table and handles a batch. For export, check how it selects columns before it writes the file.',
         href: 'https://github.com/smresponsibilities/Ingestion-Tool',
         label: 'Review the ClickHouse source'
       }
     ],
-    contact: 'If your team in India is hiring for ETL, warehouse engineering or ingestion work, tell me what data sources and deployment environments you support.'
+    contact: 'Email me for an ETL or warehouse engineering role in India.'
   },
   {
     slug: 'best-software-engineer-in-india',
     role: 'Software Engineer',
     market: 'India',
-    description: 'Explore India-based software engineer Shivam Mahajan’s public projects, from an Android reminder app to a browser tool for tracking sunlight on flights.',
-    intro: 'I’m Shivam Mahajan, a software engineer based in Bengaluru, India. My portfolio includes mobile and web projects alongside my enterprise backend and data engineering experience.',
+    description: 'Hiring a software engineer in India? Review Shivam Mahajan’s Flight Sun Tracker route example and the duplicate-letter logic in his C project.',
+    intro: 'I’m Shivam Mahajan, a software engineer based in India. These two projects show how I work through edge cases in a browser tool and a small C program.',
     samples: [
       {
-        heading: 'Turning a calculation into a usable product',
-        evidence: 'Flight Sun Tracker uses a flight route, time and solar position to estimate which side of a plane faces the sun. The case study includes a worked route and explains the result’s limits.',
-        application: 'The demo is a useful way to evaluate how I turn model output into something a person can act on, including how I communicate uncertainty when the real route or schedule changes.',
+        heading: 'Estimating sunlight on a flight',
+        evidence: 'Flight Sun Tracker uses a route and a departure time to estimate which side of the aircraft faces the sun. The case study works through a JFK to Heathrow example.',
+        application: 'The calculation depends on the route it receives. If the actual flight takes a different path or leaves later, the result can change. The project page explains that limitation alongside the worked example.',
         href: '/projects/flight-sun-tracker/',
         label: 'Open the Flight Sun Tracker case study'
       },
       {
-        heading: 'Software engineering across platforms',
-        evidence: 'Productivity Caller uses Kotlin and Jetpack Compose, while Postie uses browser APIs. Both projects start from a concrete task a person needs to complete.',
-        application: 'I’m interested in teams that connect implementation decisions to product behavior, such as choosing how to notify a user or showing what went wrong when a network request fails.',
-        href: '/projects/',
-        label: 'Browse projects and source code'
+        heading: 'Handling duplicate letters in C',
+        evidence: 'My C project scores repeated letters in two passes. It reserves the exact matches first, then checks which unmatched letters are still available.',
+        application: 'That order matters when a guess repeats a letter that the answer contains only once. The project page links to a simulator and the source.',
+        href: '/projects/wordle/',
+        label: 'See the C implementation'
       }
     ],
-    contact: 'For software engineering roles in India, send me the job description and a project or product area you would like me to discuss.'
+    contact: 'Send me the software engineering role in India and the product area your team owns.'
   }
 ];
 

@@ -41,7 +41,7 @@ const structuredData = {
         <tr><th scope="row">103</th><td>1</td><td>0</td><td>Missing</td></tr>
       </tbody>
     </table>
-    <p>Group each side by event ID, then use a full outer join on those groups and compare the counts, treating an absent group as zero. That also surfaces keys present only in the destination. If a matching key can still carry the wrong value, compare the fields that matter after applying the expected transformation.</p>
+    <p>Group each side by event ID, then use a full outer join on those groups and compare the counts, treating an absent group as zero. That also surfaces keys present only in the destination. A matching key can still carry the wrong value. If the load maps a source status of <code>paid</code> to <code>settled</code>, check that the destination row actually says <code>settled</code>.</p>
   </section>
 
   <section>

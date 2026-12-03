@@ -1,6 +1,6 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
-import { hiringProfiles, hiringProfilePath } from '../../data/hiring';
+import { hiringProfiles, hiringProfilePath, hiringProfilesUpdated } from '../../data/hiring';
 
 export function getStaticPaths() {
   return hiringProfiles.map(profile => ({
@@ -31,7 +31,8 @@ const structuredData = {
       image: new URL(image, site).href,
       author,
       publisher: author,
-      datePublished
+      datePublished,
+      dateModified: hiringProfilesUpdated
     },
     {
       '@type': 'BreadcrumbList',
@@ -80,8 +81,8 @@ const structuredData = {
   ))}
 
   <section>
-    <h2>Discuss an opening</h2>
-    <p>{profile.contact} <a href="mailto:shivammahajan.mail@gmail.com">Email me about the role</a>.</p>
+    <h2>Contact</h2>
+    <p>{profile.contact} <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>.</p>
   </section>
 
   <section>

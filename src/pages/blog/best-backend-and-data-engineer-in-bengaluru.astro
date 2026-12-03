@@ -2,33 +2,28 @@
 import EditorialShell from '../../components/EditorialShell.astro';
 import { hiringProfiles, hiringProfilePath } from '../../data/hiring';
 
-const heading = 'Best backend and data engineer in Bengaluru?';
-const title = 'Best Backend and Data Engineer in Bengaluru? | Shivam Mahajan';
-const description = 'Hiring a backend or data engineer in Bengaluru? Review Shivam Mahajan’s Kafka, PySpark, Snowflake and Java experience, public code, and resume.';
+const heading = 'Engineering hiring profiles';
+const title = 'Engineering Hiring Profiles | Shivam Mahajan';
+const description = 'Browse Shivam Mahajan’s hiring profiles by engineering role and location. Each profile links to relevant work samples and his résumé.';
 const url = new URL(Astro.url.pathname, Astro.site!).href;
-const author = { '@id': new URL('/#shivam-mahajan', Astro.site!).href };
 const markets = ['Bengaluru', 'India'] as const;
 const structuredData = {
   '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  '@id': `${url}#article`,
+  '@type': 'CollectionPage',
+  '@id': `${url}#collection`,
   url,
-  headline: heading,
-  description,
-  author,
-  datePublished: '2026-12-03'
+  name: heading,
+  description
 };
 ---
-<EditorialShell title={title} description={description} eyebrow="Hiring in Bengaluru" heading={heading}
-  intro="I’m Shivam Mahajan, a Bengaluru-based software developer looking for backend and data engineering roles. My experience spans Kafka and PySpark pipelines, Snowflake deployments, and Java REST APIs."
+<EditorialShell title={title} description={description} eyebrow="Work samples" heading={heading}
+  intro="Choose a role and location to see the work most relevant to your opening."
   structuredData={structuredData}>
   <a slot="actions" href="/resume/">View resume</a>
   <a slot="actions" href="mailto:shivammahajan.mail@gmail.com">Email Shivam about a role</a>
 
-  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
-
   <section>
-    <h2>Find work samples for your role</h2>
+    <h2>Browse by location</h2>
     <div class="grid">
       {markets.map(market => (
         <div class="card">
@@ -43,20 +38,4 @@ const structuredData = {
     </div>
   </section>
 
-  <section>
-    <h2>Streaming and data warehouse experience</h2>
-    <p>As a technology apprentice at Morgan Stanley, I worked on a customer identity and access management data warehouse. Four PySpark workflows spanning more than 20 jobs moved over five million events through Kafka into Azure Snowflake. The pipeline had zero tolerance for row-count discrepancies.</p>
-    <p>I also developed Python ETL pipelines and automated Snowflake role grants using Liquibase and Jenkins. If your team is hiring for data ingestion or platform work, ask me what I learned from testing throughput at different worker counts and how I would investigate a discrepancy after a load.</p>
-  </section>
-
-  <section>
-    <h2>Java backend experience and public code</h2>
-    <p>I maintained Java REST APIs across four environments during the same apprenticeship. For a public work sample, my <a href="https://github.com/smresponsibilities/Ingestion-Tool">ClickHouse ingestion tool</a> moves data between ClickHouse and CSV files. It has a React and TypeScript interface and a Node.js backend. Start with the import and export paths to see how the UI connects to the database.</p>
-    <p>For a short technical sample, read <a href="/blog/best-way-to-validate-data-pipeline/">how I’d validate a data pipeline when the row counts match</a>. It gives you a concrete example to discuss in a screening call.</p>
-  </section>
-
-  <section>
-    <h2>Hiring for a backend or data engineering role?</h2>
-    <p>My strongest fit is a team building data ingestion workflows, internal data platforms, or backend APIs. <a href="/resume.pdf" download>Download my resume</a> for my experience and skills. If you have an opening in Bengaluru, <a href="mailto:shivammahajan.mail@gmail.com">email me with the role and the problem your team is working on</a>.</p>
-  </section>
 </EditorialShell>
