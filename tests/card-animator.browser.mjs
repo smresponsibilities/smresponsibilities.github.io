@@ -59,7 +59,7 @@ async function fixture(page, { dark, surround = true, lowContrast = false }) {
 
 test('card animator uploads, crops, previews and exports GIF and available video', { timeout: 120_000 }, async () => {
   const server = process.env.CARD_TEST_URL ? null : await startServer();
-  const base = process.env.CARD_TEST_URL ?? `http://127.0.0.1:${server.address().port}/card-flip/`;
+  const base = process.env.CARD_TEST_URL ?? `http://127.0.0.1:${server.address().port}/linkedin-business-card-animation/`;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium', args: ['--no-sandbox'] });
   const page = await browser.newPage({ viewport: { width: 1280, height: 920 }, reducedMotion: 'reduce', acceptDownloads: true });
   const errors = [];
@@ -77,6 +77,8 @@ test('card animator uploads, crops, previews and exports GIF and available video
     assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'LinkedIn Business Card Animator');
     await page.getByRole('button', { name: 'Play', exact: true }).waitFor();
     assert.ok(await page.locator('#gif-export').isDisabled());
+    assert.equal(await page.locator('.studio').evaluate(el => getComputedStyle(el).display), 'grid');
+    assert.ok(await page.locator('.stage canvas').isVisible());
     await shot('desktop');
     await page.locator('#file0').setInputFiles({ name: 'invalid.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') });
     await page.waitForFunction(() => /could not (?:open|be opened)/i.test(document.querySelector('#status').textContent));

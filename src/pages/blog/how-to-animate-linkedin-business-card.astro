@@ -4,7 +4,7 @@ import EditorialShell from '../../components/EditorialShell.astro';
 const heading = 'How to share both sides of your LinkedIn business card in one post';
 const description = 'Capture both sides of a LinkedIn business card, crop the screenshots, and attach one rotating GIF or MP4 to a LinkedIn post.';
 const url = new URL(Astro.url.pathname, Astro.site!).href;
-const image = '/card-flip/share.png';
+const image = '/linkedin-business-card-animation/share.png';
 const imageAlt = 'Front and back of a fictional business card beside a flip arrow';
 const person = { '@id': new URL('/#shivam-mahajan', Astro.site!).href };
 const structuredData = {
@@ -24,7 +24,7 @@ const structuredData = {
   description={description} heading={heading} eyebrow="Guide / Business cards"
   intro="Capture the front and back in the LinkedIn app, then turn the two screenshots into one animation. On LinkedIn, attach the exported file to a regular post."
   image={image} imageAlt={imageAlt} structuredData={structuredData}>
-  <a slot="actions" href="/card-flip/">Open the free animator</a>
+  <a slot="actions" href="/linkedin-business-card-animation/">Open the free animator</a>
   <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
 
   <section>
@@ -35,7 +35,7 @@ const structuredData = {
   </section>
   <section>
     <h2>2. Set up the two faces</h2>
-    <p>Add each screenshot to the <a href="/card-flip/">LinkedIn Business Card Animator</a>. Use Crop front or Crop back to remove the surrounding app UI. Inspect the crop before applying it. The Front and Back buttons pause on each face so you can read the text.</p>
+    <p>Add each screenshot to the <a href="/linkedin-business-card-animation/">LinkedIn Business Card Animator</a>. Use Crop front or Crop back to remove the surrounding app UI. Inspect the crop before applying it. The Front and Back buttons pause on each face so you can read the text.</p>
     <figure class="guide-figure">
       <img src={image} alt={imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
       <figcaption>The same fictional card on both sides. A classic flip gives each face time to be read.</figcaption>

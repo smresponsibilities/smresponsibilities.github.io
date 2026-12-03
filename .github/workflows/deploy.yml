@@ -36,6 +36,19 @@ jobs:
           node scripts/test-discover-linkedin-posts.mjs
           node scripts/test-linkedin-integrity.mjs
       - uses: withastro/action@v4
+      - name: Test animator on Chromium
+        env:
+          CARD_ARTIFACTS_DIR: ${{ runner.temp }}/card-animator-screenshots
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROMIUM_PATH"
+          node --test tests/card-animator.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: card-animator-qa
+          path: ${{ runner.temp }}/card-animator-screenshots
+          if-no-files-found: ignore
 
   deploy:
     needs: build
@@ -69,6 +82,7 @@ jobs:
             echo "::error title=Public release check failed::Missing expected content at $site/$path"
             return 1
           }
-          verify card-flip/ '<link rel="canonical" href="https://shivammahajan.com/card-flip/">' 'src="./studio.mjs"'
-          verify card-flip/studio.mjs 'function exportFile'
+          verify linkedin-business-card-animation/ '<link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">' 'src="./studio.mjs"'
+          verify linkedin-business-card-animation/studio.mjs 'function exportFile'
+          verify card-flip/ '<meta http-equiv="refresh" content="0;url=/linkedin-business-card-animation/">'
           verify blog/how-to-animate-linkedin-business-card/ 'How to share both sides'

@@ -43,9 +43,25 @@ function getAllHtmlFiles(dir) {
 
 const allHtmlFiles = getAllHtmlFiles(distDir);
 // Filter out internal preview / prototype files
+const cardRedirectPath = path.join(distDir, 'card-flip', 'index.html');
 const publicHtmlFiles = allHtmlFiles.filter(f => {
+  // This exact legacy URL is a non-indexable redirect; validate its contract separately.
+  if (f === cardRedirectPath) return false;
   const rel = path.relative(distDir, f).replace(/\\/g, '/');
   return !rel.includes('casing-proto') && !rel.includes('generation-device') && !rel.includes('timelines') && !rel.includes('productivity-caller-simulator') && !rel.includes('wordle-simulator') && !rel.includes('ticket-35-flat-threejs') && !rel.includes('Postie') && !rel.includes('FEETODOWEBSITE') && !rel.includes('Wordle') && !rel.includes('Gamehub') && !rel.includes('flower-name-lab') && !rel.includes('404');
+});
+
+test('Card Flip legacy redirect points only to the new canonical page', () => {
+  const redirect = fs.readFileSync(cardRedirectPath, 'utf8');
+  const target = 'https://shivammahajan.com/linkedin-business-card-animation/';
+  assert.ok(redirect.includes('<meta name="robots" content="noindex, follow">'));
+  assert.ok(redirect.includes('<link rel="canonical" href="' + target + '">'));
+  assert.ok(redirect.includes('<meta http-equiv="refresh" content="0;url=/linkedin-business-card-animation/">'));
+  assert.ok(redirect.includes('href="/linkedin-business-card-animation/"'));
+  assert.ok(fs.existsSync(path.join(distDir,'linkedin-business-card-animation','index.html')));
+  const sitemap = fs.readFileSync(path.join(distDir,'sitemap-0.xml'),'utf8');
+  assert.ok(sitemap.includes(target));
+  assert.ok(!sitemap.includes('<loc>https://shivammahajan.com/card-flip/</loc>'));
 });
 
 // ── 1. INTERNAL PAGES & FILE LIMITS ──────────────────────────────────────────
