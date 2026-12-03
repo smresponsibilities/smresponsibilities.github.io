@@ -4,8 +4,8 @@ import EditorialShell from '../../components/EditorialShell.astro';
 const heading = 'How to share both sides of your LinkedIn business card in one post';
 const description = 'Capture both sides of a LinkedIn business card, crop the screenshots, and attach one rotating GIF or MP4 to a LinkedIn post.';
 const url = new URL(Astro.url.pathname, Astro.site!).href;
-const image = '/linkedin-business-card-animation/share.png';
-const imageAlt = 'Front and back of a fictional business card beside a flip arrow';
+const image = '/linkedin-business-card-animation/share-real-cards.png';
+const imageAlt = 'Shivam Mahajan’s actual LinkedIn business card front and back';
 const person = { '@id': new URL('/#shivam-mahajan', Astro.site!).href };
 const structuredData = {
   '@context': 'https://schema.org',
@@ -38,7 +38,7 @@ const structuredData = {
     <p>Add each screenshot to the <a href="/linkedin-business-card-animation/">LinkedIn Business Card Animator</a>. Use Crop front or Crop back to remove the surrounding app UI. Inspect the crop before applying it. The Front and Back buttons pause on each face so you can read the text.</p>
     <figure class="guide-figure">
       <img src={image} alt={imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
-      <figcaption>The same fictional card on both sides. A classic flip gives each face time to be read.</figcaption>
+      <figcaption>The actual front and back of my LinkedIn business card. A classic flip gives each face time to be read.</figcaption>
     </figure>
     <p>Choose Classic flip for a pause on each side. Card only makes a tightly framed transparent GIF; 4:5 is useful for a video in the feed. Read <a href="/blog/building-linkedin-business-card-animator/">how the animator was built</a> for the rendering and design choices.</p>
   </section>

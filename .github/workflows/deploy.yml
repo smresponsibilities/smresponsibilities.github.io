@@ -83,6 +83,9 @@ jobs:
             return 1
           }
           verify linkedin-business-card-animation/ '<link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">' 'src="./studio.mjs"'
+          verify linkedin-business-card-animation/ 'https://shivammahajan.com/linkedin-business-card-animation/share-real-cards.png'
+          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/share-real-cards.png?release=$GITHUB_SHA" -o "$RUNNER_TEMP/social-preview.png"
+          test "$(sha256sum "$RUNNER_TEMP/social-preview.png" | cut -d ' ' -f1)" = "816ee2e21a2dc89ffd3c0c65439b006f2749849486ddf4c3ac1dc4836ab85d68"
           verify linkedin-business-card-animation/studio.mjs 'function exportFile'
           curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-front.png?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-front.png"
           curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-back.png?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-back.png"
