@@ -12,6 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
+      customPages: ['https://shivammahajan.com/card-flip/'],
       serialize(item) {
         if (hiringPaths.has(new URL(item.url).pathname)) {
           return { ...item, lastmod: hiringProfilesUpdated };
