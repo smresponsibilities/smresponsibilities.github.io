@@ -82,7 +82,7 @@ test('card animator uploads, crops, previews and exports GIF and available video
     assert.ok(await page.locator('.stage canvas').isVisible());
     await page.waitForFunction(() => document.querySelector('#sample-credit').textContent === 'Original card by Shivam Mahajan');
     const demoDimensions = await page.evaluate(async () => Promise.all(['front','back'].map(async side => { const image = new Image(); image.src = './demo-'+side+'.webp'; await image.decode(); return [image.naturalWidth,image.naturalHeight]; })));
-    assert.deepEqual(demoDimensions, [[480,300],[320,200]]);
+    assert.ok(demoDimensions.every(([w,h]) => w>=320 && h>=200 && Math.abs(w/h-1.6)<.06), 'demo faces must retain landscape card proportions; higher-resolution replacements are supported');
     await page.locator('#share-tool').click();
     assert.equal(await page.locator('#share-url').inputValue(),'https://shivammahajan.com/linkedin-business-card-animation/');
     await page.locator('#close-share').click();
