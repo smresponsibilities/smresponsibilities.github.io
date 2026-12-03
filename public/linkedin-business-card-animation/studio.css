@@ -75,5 +75,5 @@ dialog::backdrop{background:#0008}.crop-canvas{display:grid;place-items:center;b
 .brand{min-width:0}.brand span{line-height:1.2}.brand svg{flex:none}.top nav{flex:none}
 @media(max-width:650px){.brand{font-size:13px;letter-spacing:-.025em;max-width:210px}.top nav{gap:9px}.top nav a[href='/blog/building-linkedin-business-card-animator/']{display:none}.nav-share{white-space:nowrap}}
 
-.brand img{width:28px;height:28px;flex:none;display:block}
-@media(max-width:650px){.brand img{width:25px;height:25px}}
+.brand img{width:40px;height:25px;flex:none;display:block}
+@media(max-width:650px){.brand img{width:32px;height:20px}}
