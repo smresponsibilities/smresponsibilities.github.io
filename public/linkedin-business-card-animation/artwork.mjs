@@ -123,6 +123,8 @@ export function prepareFaces(sides, radius) {
     const drawnHeight = rect[3] * scale;
     ctx.fillStyle = '#181b23';
     ctx.fillRect(0, 0, width, height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(image, ...rect, (width - drawnWidth) / 2, (height - drawnHeight) / 2, drawnWidth, drawnHeight);
     return canvas;
   });
@@ -205,6 +207,8 @@ export function paint(ctx, width, height, time, frames, settings) {
   if(settings.shadow){
     ctx.fillStyle='#0002';ctx.beginPath();ctx.ellipse(width/2,height/2+cardHeight/2+height*.012,cardWidth*(.14+.25*c),Math.max(1,height*.006),0,0,Math.PI*2);ctx.fill();
   }
+  // Flat holds bypass the GPU texture pass and repeated filtering for crisp lettering.
+  if(c>0.99999){ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(face,(width-cardWidth)/2,(height-cardHeight)/2,cardWidth,cardHeight);return side;}
   if(c<.009){ctx.fillStyle='#393a39';ctx.fillRect(width/2-Math.max(1,width*.0015),(height-cardHeight)/2,Math.max(2,width*.003),cardHeight);return side;}
   if(gpuFace(ctx,width,height,face,side,c,depth,cardWidth,cardHeight))return side;
   // Software fallback: columns at native output resolution, no repeated overlapping seams.

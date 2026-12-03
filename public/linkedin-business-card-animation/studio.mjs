@@ -58,7 +58,7 @@ function readSettings() {
 
 function resizePreview(){
   const ratio = settings.layout === 'card' ? (faces?.[0] ? faces[0].height/faces[0].width : .625)*1.10 : portraitRatios[settings.layout];
-  const width=Math.round(Math.min(1000,720/ratio)/2)*2;
+  const width=Math.round(Math.min(1600,1080/ratio)/2)*2;
   const [w,h]=dimensions(width);
   if(preview.width!==w||preview.height!==h){preview.width=w;preview.height=h;}
 }
