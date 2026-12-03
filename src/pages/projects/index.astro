@@ -75,10 +75,10 @@ const structuredData = {
 
 <EditorialShell
   title="Software Engineering Projects | Shivam Mahajan"
-  description="Explore Shivam Mahajan's project portfolio: Kotlin mobile apps, Astro Pokédex architecture, ClickHouse data pipelines, WebSockets, and systems tools."
+  description="Explore Shivam Mahajan’s engineering projects, including a Socket.IO quiz backend, a ClickHouse CSV tool and a Kotlin Android reminder app."
   eyebrow="Move list / Projects"
   heading="Projects & Technical Portfolio"
-  intro="Complete engineering portfolio by Shivam Mahajan. Spans native Android, distributed data tools, real-time WebSocket apps, AI code validation, and systems utilities."
+  intro="Browse my projects by the kind of work you want to review. The case studies link to source code and explain what each project does."
   structuredData={structuredData}
 >
   <a slot="actions" href="/resume/">View Resume</a>
@@ -91,12 +91,21 @@ const structuredData = {
   </nav>
 
   <section>
-    <h2>Flagship & Case Studies</h2>
+    <h2>Start with a work sample</h2>
+    <ul>
+      <li><a href="/projects/quizdeck/">Backend engineering</a> · Follow a quiz question through Socket.IO rooms and see where the server stores scores.</li>
+      <li><a href="/projects/clickhouse-ingestion/">Data engineering</a> · Follow a CSV import into ClickHouse and see how the export path selects fields.</li>
+      <li><a href="/projects/productivity-caller/">Android development</a> · See how a scheduled phone-call reminder works.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Product and application case studies</h2>
     <div class="grid">
       <ProjectCard name="Productivity Caller" stack="Kotlin / Jetpack Compose" number="001">
 
 
-        <p class="printed-summary" slot="summary">A native Android reminder application built with Kotlin and Jetpack Compose that uses automated phone calls to ensure urgent tasks are never ignored. Includes a pattern-based natural language parser for entering tasks.</p>
+        <p class="printed-summary" slot="summary">Android reminders delivered as scheduled phone calls. The Kotlin app also parses dates and times from typed tasks.</p>
         <p><a href="/productivity-caller-simulator/">Launch Simulator ↗</a> · <a href="/projects/productivity-caller/">Read Case Study →</a> · <a href="/projects/productivity-caller-vs-alternatives/">Compare Alternatives →</a> · <a href="https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch Demo ↗</a></p>
       </ProjectCard>
 
@@ -110,15 +119,15 @@ const structuredData = {
       <ProjectCard name="Chaincode" stack="Solidity / MERN / Gemini AI" number="003">
 
 
-        <p class="printed-summary" slot="summary">Web3 coding platform that validates code originality using Google Gemini AI with 95%+ accuracy and mints validated solutions as NFTs on blockchain. Placed 3rd out of 200+ competing engineering teams.</p>
+        <p class="printed-summary" slot="summary">HackIndia project that combines a Gemini-assisted code review with Solidity token minting. The team placed third at the regional event.</p>
         <p><a href="https://chain-code.vercel.app" target="_blank" rel="noopener noreferrer">Launch App ↗</a> · <a href="/projects/chaincode/">Read Case Study →</a> · <a href="https://github.com/smresponsibilities/Chain-Code" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
       </ProjectCard>
 
       <ProjectCard name="QuizDeck" stack="React / WebSockets" number="004">
 
 
-        <p class="printed-summary" slot="summary">High-concurrency multiplayer quiz engine built with React and WebSockets. Stress-tested to support up to 500 concurrent players with an average response latency of 31 milliseconds.</p>
-        <p><a href="https://github.com/smresponsibilities/QuizDeck" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
+        <p class="printed-summary" slot="summary">A multiplayer quiz app with a React frontend and a Node.js backend. Socket.IO rooms carry questions and answers during a game.</p>
+        <p><a href="/projects/quizdeck/">Read case study →</a> · <a href="https://github.com/smresponsibilities/QuizDeck" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
       </ProjectCard>
     </div>
   </section>
@@ -136,8 +145,8 @@ const structuredData = {
       <ProjectCard name="ClickHouse Data Ingestion Tool" stack="TypeScript / ClickHouse / SQL" number="006">
 
 
-        <p class="printed-summary" slot="summary">A web-based data engineering tool facilitating bidirectional data pipelines between ClickHouse OLAP databases and flat CSV files with real-time schema mapping and batch export.</p>
-        <p><a href="https://github.com/smresponsibilities/Ingestion-Tool" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
+        <p class="printed-summary" slot="summary">Imports CSV files into ClickHouse and exports selected table columns as CSV.</p>
+        <p><a href="/projects/clickhouse-ingestion/">Read case study →</a> · <a href="https://github.com/smresponsibilities/Ingestion-Tool" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
       </ProjectCard>
 
       <ProjectCard name="Fertilizer Recommendation API" stack="Python / XGBoost / Flask / ML" number="007">
@@ -173,7 +182,7 @@ const structuredData = {
         <p><a href="https://smresponsibilities.github.io/Postie/" target="_blank" rel="noopener noreferrer">Launch App ↗</a> · <a href="/projects/postie/">Read Case Study →</a> · <a href="https://github.com/smresponsibilities/Postie" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
       </ProjectCard>
 
-      <ProjectCard name="TaskFlow &amp;amp; Daily Quotes" stack="JavaScript / HTML5 / LocalStorage" number="011">
+      <ProjectCard name="TaskFlow &amp; Daily Quotes" stack="JavaScript / HTML5 / LocalStorage" number="011">
 
 
         <p class="printed-summary" slot="summary">A zero-framework client-side productivity dashboard and task manager with instant task categorization, completion tracking, daily motivational quotes, and persistent browser storage.</p>
@@ -204,78 +213,10 @@ const structuredData = {
       <ProjectCard name="2002 Days of Code Challenge" stack="Python / DSA / LeetCode" number="015">
 
 
-        <p class="printed-summary" slot="summary">Ongoing multi-year algorithmic consistency challenge. Over 1,246+ consecutive days, 2,600+ solved algorithmic problems, and 425+ test suites across Python, Kotlin, and Java.</p>
+        <p class="printed-summary" slot="summary">Daily algorithm notes and project updates from my ongoing 2,002 Days of Code challenge.</p>
         <p><a href="/blog/">Explore Daily Journal →</a> · <a href="https://github.com/smresponsibilities/1001daysofcode" target="_blank" rel="noopener noreferrer">View Repository ↗</a></p>
       </ProjectCard>
     </div>
-  </section>
-  <section class="projects-faq-section" aria-labelledby="projects-faq-heading">
-    <h2 id="projects-faq-heading">Frequently Asked Questions</h2>
-    
-    <div class="faq-card">
-      <h3>What major software projects has Shivam Mahajan engineered?</h3>
-      <p>Shivam Mahajan has engineered flagship software systems including Productivity Caller (Android Kotlin call-based task manager), SM'S DEX (zero-dependency Astro chiptune portfolio), Chaincode (EVM smart contracts with AI validation), Flight Sun Tracker (aviation trigonometry tool), and ClickHouse Data Ingestion Tool.</p>
-    </div>
-
-    <div class="faq-card">
-      <h3>What architectural patterns are demonstrated across Shivam Mahajan's projects?</h3>
-      <p>The projects demonstrate deterministic UI architecture, zero-dependency client bundles, real-time event streaming with Apache Kafka, low-latency WebSockets, and Wasm-compiled native C99 execution.</p>
-    </div>
-
-    <div class="faq-card">
-      <h3>Where are the source code repositories and live demonstrations hosted?</h3>
-      <p>All public projects feature open-source GitHub repositories under @smresponsibilities, with live browser simulators, interactive WebAssembly playgrounds, and comprehensive technical case studies.</p>
-    </div>
-
-    <h3 class="table-subheading">Flagship Systems Architecture Comparison</h3>
-    <table class="projects-comparison-table">
-      <thead>
-        <tr>
-          <th scope="col">System</th>
-          <th scope="col">Core Stack</th>
-          <th scope="col">Architectural Seam</th>
-          <th scope="col">Measured Metric</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Productivity Caller</th>
-          <td>Kotlin / Jetpack Compose</td>
-          <td>Voice-call priority interruption over standard notifications</td>
-          <td>Zero ignored tasks; pattern NLP parser</td>
-        </tr>
-        <tr>
-          <th scope="row">SM'S DEX</th>
-          <td>Astro / Web Audio Synth</td>
-          <td>Zero-JS default HTML islands &amp; automated GitHub Actions roster</td>
-          <td>0KB audio file footprint; 1,300+ static pages</td>
-        </tr>
-        <tr>
-          <th scope="row">Terminal Wordle</th>
-          <td>C99 / WebAssembly</td>
-          <td>Pure polynomial hashing &amp; two-pass evaluation</td>
-          <td>2.4 KB native Wasm binary; 0 dependencies</td>
-        </tr>
-        <tr>
-          <th scope="row">Chaincode</th>
-          <td>Solidity / MERN / Python</td>
-          <td>Gemini AI code originality validation &amp; ERC-721 minting</td>
-          <td>95%+ plagiarism detection; 3rd / 200+ teams</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <dl class="projects-definitions">
-      <dt>Zero-Dependency Synthesis</dt>
-      <dd>Synthesizing game audio in real time using browser Web Audio oscillators without downloading MP3 or WAV media assets.</dd>
-      <dt>Deterministic Validation</dt>
-      <dd>Verifying code execution semantics and algorithmic complexity in sandboxed containers with strict memory limits.</dd>
-    </dl>
-
-    <blockquote class="projects-quote">
-      <p>"Great software balances systems efficiency with architectural simplicity: zero unnecessary dependencies, deterministic state, and verifiable reliability."</p>
-      <cite>— Shivam Mahajan, Software Developer</cite>
-    </blockquote>
   </section>
 </EditorialShell>
 
@@ -300,98 +241,4 @@ const structuredData = {
     text-decoration: underline;
   }
 
-  .projects-faq-section {
-    margin-top: 3rem;
-    padding-top: 2rem;
-    border-top: 1px solid var(--border, #343840);
-  }
-  .projects-faq-section h2 {
-    font-size: 1.5rem;
-    margin-bottom: 1.5rem;
-    color: var(--ink, #fff);
-  }
-  .faq-card {
-    margin-bottom: 1.5rem;
-    padding: 1rem 1.25rem;
-    background: #161b22;
-    border-radius: 4px;
-    border: 1px solid var(--border, #343840);
-    margin-top: 1rem;
-  }
-  .faq-card h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.5rem;
-    color: var(--time-accent, #ffd75e);
-  }
-  .faq-card p {
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink, #e8eddf);
-    margin: 0;
-  }
-  .table-subheading {
-    font-size: 1.15rem;
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-    color: var(--time-accent, #ffd75e);
-  }
-  .projects-comparison-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0 2rem;
-    font-size: 13.5px;
-    background: #161b22;
-  }
-  .projects-comparison-table th, .projects-comparison-table td {
-    border: 1px solid var(--border, #343840);
-    padding: 10px 12px;
-    text-align: left;
-  }
-  .projects-comparison-table th {
-    background: #1f242d;
-    color: var(--time-accent, #ffd75e);
-  }
-  .projects-comparison-table td {
-    color: var(--ink, #e8eddf);
-  }
-  .projects-definitions {
-    margin: 1.5rem 0;
-    padding: 1rem 1.25rem;
-    background: #161b22;
-    border-left: 3px solid var(--time-accent, #ffd75e);
-    border-radius: 4px;
-  }
-  .projects-definitions dt {
-    font-weight: 600;
-    color: var(--time-accent, #ffd75e);
-    margin-top: 0.5rem;
-  }
-  .projects-definitions dt:first-child {
-    margin-top: 0;
-  }
-  .projects-definitions dd {
-    margin-left: 0;
-    margin-bottom: 0.5rem;
-    color: var(--ink, #e8eddf);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .projects-quote {
-    margin: 2rem 0 1rem;
-    padding: 1rem 1.5rem;
-    border-left: 4px solid var(--time-accent, #ffd75e);
-    background: rgba(255, 215, 94, 0.05);
-    border-radius: 0 4px 4px 0;
-  }
-  .projects-quote p {
-    font-size: 14.5px;
-    font-style: italic;
-    color: var(--ink, #fff);
-    margin-bottom: 0.5rem;
-  }
-  .projects-quote cite {
-    font-size: 12.5px;
-    font-style: normal;
-    color: var(--dim, #959ba8);
-  }
 </style>

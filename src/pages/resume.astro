@@ -52,36 +52,6 @@ const structuredData = {
       }
     },
     {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/resume/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: "What is Shivam Mahajan's core technical expertise?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan is a Software Developer specializing in distributed streaming data architectures (Kafka, PySpark, Snowflake), backend APIs (Java, Python, TypeScript), and algorithmic problem solving with over 2,680 verified DSA problems solved across LeetCode and Codeforces.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What enterprise engineering experience does Shivam Mahajan have?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'At Morgan Stanley as a Technology Apprentice, Shivam scaled CIAM data ingestion pipelines processing over 5 million daily events using Apache Kafka, PySpark, and Snowflake under a strict zero row-count discrepancy tolerance SLA.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: "How long is Shivam Mahajan's continuous coding streak?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam has maintained an active daily coding streak of over 1,250 consecutive days as part of the 2,002 Days of Code challenge, with every daily solution logged, open-sourced, and archived on GitHub and LinkedIn.'
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': 'https://shivammahajan.com/resume/#breadcrumb',
       itemListElement: [
@@ -108,12 +78,6 @@ const structuredData = {
     <a href="/resume/" aria-current="page">Resume</a>
   </nav>
 
-  <!-- Direct Answer Executive Summary (Tactic #2) -->
-  <div class="direct-answer">
-    <p><strong>Profile Summary:</strong> Shivam Mahajan is a Software Developer specializing in distributed data pipelines, backend APIs, and native mobile apps. Proven experience at Morgan Stanley scaling CIAM Kafka/Snowflake systems processing 5M+ daily events with zero row-count tolerance, alongside {dsaStats.totalSolved.toLocaleString()}+ solved algorithmic problems.</p>
-  </div>
-
-  <!-- Hard Quantitative Statistics (Tactic #3 & Tactic #69) -->
   <div class="metrics-strip">
     <div class="metric-pill">
       <span class="metric-label">Pipeline Scale</span>
@@ -128,76 +92,62 @@ const structuredData = {
       <span class="metric-value">{dailyStreakFormatted}</span>
     </div>
     <div class="metric-pill">
-      <span class="metric-label">Test Suites</span>
-      <span class="metric-value">425+ Passing</span>
+      <span class="metric-label">Android unit tests</span>
+      <span class="metric-value">425+</span>
     </div>
   </div>
 
   <p class="metrics-footnote">
-    <strong>Live Metrics:</strong> Daily streak increments automatically every day ({dailyStreakFormatted}). Problem counts combine verified solutions across LeetCode ({dsaStats.leetcode.solved.toLocaleString()}) and Codeforces ({dsaStats.codeforces.solved.toLocaleString()}), synced weekly via automated pipeline. Last synced: <time datetime={dsaStats.updatedAt}>{formattedLastUpdated}</time>.
+    <strong>Live Metrics:</strong> The challenge-day counter is based on elapsed days. Problem counts combine solutions across LeetCode ({dsaStats.leetcode.solved.toLocaleString()}) and Codeforces ({dsaStats.codeforces.solved.toLocaleString()}), synced weekly via automated pipeline. Last synced: <time datetime={dsaStats.updatedAt}>{formattedLastUpdated}</time>.
   </p>
 
-  <section><h2>Experience</h2><article class="card"><p class="meta">Aug 2025 – Aug 2026</p><h3>Morgan Stanley · Technology Apprentice</h3><p>Worked on a CIAM data warehouse using Kafka, PySpark, and Snowflake. The robust data ingestion system securely processed more than 5 million events with strict zero row-count tolerance to maintain data integrity. Work also included developing resilient Python ETL pipelines and maintaining a high-performance Java API to serve real-time analytics to clients.</p></article></section>
+  <section><h2>Experience</h2><article class="card"><p class="meta">Aug 2025 – Aug 2026</p><h3>Morgan Stanley · Technology Apprentice</h3><p>Worked on a CIAM data warehouse using Kafka, PySpark, and Snowflake. The pipeline processed more than five million events with zero tolerance for row-count discrepancies. I also developed Python ETL workflows and maintained Java REST APIs across four environments.</p></article></section>
 
   <section>
     <h2>Backend and data engineering work samples</h2>
     <ul>
       <li><a href="/blog/best-backend-and-data-engineer-in-bengaluru/">Engineering hiring profiles</a> for backend, data, and software roles in Bengaluru and India.</li>
+      <li><a href="/projects/quizdeck/">QuizDeck’s Socket.IO backend</a> for room state, question broadcasts and scoring.</li>
       <li><a href="/blog/best-way-to-validate-data-pipeline/">Pipeline validation walkthrough</a> for a worked example of finding a missing record and a duplicate.</li>
     </ul>
   </section>
 
   <section><h2>Selected projects</h2><div class="grid">
-    <article class="card"><h3><a href="/projects/productivity-caller/">Productivity Caller</a></h3><p class="meta">Kotlin / Jetpack Compose</p><p>A native Android reminder application utilizing scheduled phone calls instead of easily ignored push notifications. Demonstrates background service execution and natural language task parsing.</p></article>
-    <article class="card"><h3><a href="/projects/sm-dex/">SM'S DEX</a></h3><p class="meta">Astro / Web Audio / CI/CD</p><p>High-performance developer portfolio with Web Audio chiptune synthesis and automated community roster driven by GitHub Actions and JSON schema validation.</p></article>
-    <article class="card"><h3><a href="https://github.com/smresponsibilities/Ingestion-Tool" target="_blank" rel="noopener noreferrer">ClickHouse Ingestion Tool ↗</a></h3><p class="meta">TypeScript / ClickHouse / SQL</p><p>Bidirectional data engineering tool connecting ClickHouse OLAP databases and CSV flat files with real-time schema mapping and batch export.</p></article>
-    <article class="card"><h3><a href="https://github.com/smresponsibilities/Chain-Code" target="_blank" rel="noopener noreferrer">Chaincode ↗</a></h3><p class="meta">Solidity / MERN / Gemini AI</p><p>Web3 coding platform validating code originality with Google Gemini AI at 95%+ accuracy and minting solutions as NFTs on blockchain. 3rd of 200+ teams.</p></article>
+    <article class="card"><h3><a href="/projects/productivity-caller/">Productivity Caller</a></h3><p class="meta">Kotlin / Jetpack Compose</p><p>An Android app that schedules phone-call reminders and parses dates from typed tasks.</p></article>
+    <article class="card"><h3><a href="/projects/sm-dex/">SM'S DEX</a></h3><p class="meta">Astro / Web Audio / CI/CD</p><p>Astro portfolio with synthesized audio and a roster that validates submissions in GitHub Actions.</p></article>
+    <article class="card"><h3><a href="/projects/clickhouse-ingestion/">ClickHouse CSV import and export</a></h3><p class="meta">TypeScript / ClickHouse / SQL</p><p>Imports CSV files and exports selected ClickHouse columns.</p></article>
+    <article class="card"><h3><a href="/projects/chaincode/">Chaincode</a></h3><p class="meta">Solidity / MERN / Gemini AI</p><p>Third-place HackIndia regional project with Gemini-assisted code review and Solidity token minting.</p></article>
   </div></section>
   <section>
-    <h2>Skills &amp; Technical Capabilities</h2>
+    <h2>Skills</h2>
     <table class="skills-table">
       <thead>
         <tr>
           <th scope="col">Domain</th>
           <th scope="col">Core Technologies</th>
-          <th scope="col">Production Metric / Scale</th>
+          <th scope="col">Where I used it</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <th scope="row">Distributed Data</th>
           <td>Kafka, PySpark, Snowflake, ClickHouse, Docker</td>
-          <td>5M+ daily streaming events, zero row-count discrepancy</td>
+          <td>5M+ events processed with zero tolerance for row-count discrepancies</td>
         </tr>
         <tr>
           <th scope="row">Backend &amp; Languages</th>
           <td>Python, Kotlin, Java, TypeScript, C, Solidity</td>
-          <td>425+ automated test suites, REST APIs, smart contracts</td>
+          <td>Java REST APIs and Kotlin Android development</td>
         </tr>
         <tr>
           <th scope="row">Algorithms &amp; Web</th>
           <td>Astro, React, Next.js, Web Audio API, Tailwind CSS</td>
-          <td>2,680+ verified DSA solutions, 1,250+ day streak</td>
+          <td>Public coding journal and Astro portfolio</td>
         </tr>
       </tbody>
     </table>
   </section>
 
-  <section class="resume-faq" aria-labelledby="faq-heading">
-    <h2 id="faq-heading">Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <h3>What is Shivam Mahajan's core technical expertise?</h3>
-      <p>Shivam Mahajan is a Software Developer specializing in distributed streaming data architectures (Kafka, PySpark, Snowflake), backend APIs (Java, Python, TypeScript), and algorithmic problem solving with over 2,680 verified DSA problems solved across LeetCode and Codeforces.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What enterprise engineering experience does Shivam Mahajan have?</h3>
-      <p>At Morgan Stanley as a Technology Apprentice, Shivam scaled CIAM data ingestion pipelines processing over 5 million daily events using Apache Kafka, PySpark, and Snowflake under a strict zero row-count discrepancy tolerance SLA.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How long is Shivam Mahajan's continuous coding streak?</h3>
-      <p>Shivam has maintained an active daily coding streak of over 1,250 consecutive days as part of the 2,002 Days of Code challenge, with every daily solution logged, open-sourced, and archived on GitHub and LinkedIn.</p>
-    </div>
-  </section>
   <section><h2>Education</h2><p><strong>Chitkara University</strong><br>Bachelor of Engineering in Computer Science & Engineering<br><em>Aug 2022 – Aug 2026</em><br>Relevant Coursework: Data Structures & Algorithms, Distributed Systems, Database Management Systems, Computer Networks.</p></section>
   <section><h2>Contact & Links</h2><p><a href="mailto:shivammahajan.mail@gmail.com">Email</a> · <a href="https://github.com/smresponsibilities" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://peerlist.io/shivammahajan" target="_blank" rel="noopener noreferrer">Peerlist</a> · <a href="https://www.producthunt.com/@shivammahajan" target="_blank" rel="noopener noreferrer">Product Hunt</a></p></section>
 </EditorialShell>
@@ -293,15 +243,5 @@ const structuredData = {
   .skills-table th {
     background: var(--panel, #161b22);
     color: var(--time-accent, #ffd75e);
-  }
-  .resume-faq {
-    margin-top: 2.5rem;
-  }
-  .faq-item {
-    margin-bottom: 1.5rem;
-  }
-  .faq-item h3 {
-    margin-bottom: 0.5rem;
-    color: var(--ink, #fff);
   }
 </style>

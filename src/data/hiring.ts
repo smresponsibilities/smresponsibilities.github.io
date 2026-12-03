@@ -114,8 +114,8 @@ export const hiringProfiles: HiringProfile[] = [
         heading: 'A multiplayer quiz over WebSockets',
         evidence: 'I built QuizDeck’s Node.js backend to send updates to connected players. My résumé lists 500 concurrent users for that backend.',
         application: 'One design question is what a player should see after disconnecting mid-round. I’d start by having the server send the current round state when the player reconnects.',
-        href: '/resume/',
-        label: 'Find QuizDeck on my résumé'
+        href: '/projects/quizdeck/',
+        label: 'Read the QuizDeck case study'
       },
       {
         heading: 'REST endpoints for off-chain data',
@@ -146,8 +146,8 @@ export const hiringProfiles: HiringProfile[] = [
         heading: 'Moving CSV files into and out of ClickHouse',
         evidence: 'My ingestion tool imports delimited files into ClickHouse and exports selected columns to CSV. The repository includes the server code and the browser interface.',
         application: 'For the import path, start with how the tool builds the destination table and handles a batch. For export, check how it selects columns before it writes the file.',
-        href: 'https://github.com/smresponsibilities/Ingestion-Tool',
-        label: 'Review the ClickHouse source',
+        href: '/projects/clickhouse-ingestion/',
+        label: 'Read the ClickHouse case study',
         preview: {
           src: '/projects/clickhouse-ingestion-preview.png',
           alt: 'Source selection screen with ClickHouse and Flat File options',

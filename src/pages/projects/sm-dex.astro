@@ -79,7 +79,7 @@ const structuredData = {
   description="Technical breakdown of SM'S DEX: a Pokédex developer portfolio built with Astro, zero-dependency Web Audio synthesizers, and automated GitHub Actions." 
   eyebrow="Move 002 / Case Study" 
   heading="Building an Open-Roster Pokédex Developer Portfolio" 
-  intro="How SM'S DEX avoids standard PokeAPI tutorial cliches: combining Astro islands, a zero-library Web Audio chiptune synthesizer, and an open roster powered by automated GitHub CI pull requests." 
+  intro="SM’S DEX is this Astro portfolio. Its interactive device uses browser audio, and its public roster takes submissions through GitHub Issues and Actions."
   structuredData={structuredData}
 >
   <a slot="actions" href="/">Launch Pokédex Device</a>
@@ -104,7 +104,7 @@ const structuredData = {
 
   <!-- Direct Answer Executive Summary (Tactic #2) -->
   <div class="direct-answer">
-    <p><strong>Executive Summary:</strong> SM'S DEX is an open-source Pokédex developer portfolio built on Astro, native Web Audio API, and GitHub Actions CI. It replaces typical PokeAPI tutorial SPA clones with zero-client-JS HTML, synthesized chiptune audio (0KB assets), and automated community roster pull requests with strict JSON Schema validation.</p>
+    <p>The résumé and project pages work without the interactive device. The device adds generation skins and synthesized audio. Roster entries go through validation before publication.</p>
   </div>
 
   <!-- Hard Quantitative Statistics (Tactic #3 & Tactic #69) -->
@@ -128,20 +128,13 @@ const structuredData = {
   </div>
 
   <section>
-    <h2>The Problem with Standard PokeAPI Portfolio Projects</h2>
-    <p>A Pokédex is one of the most common projects developers build when learning frontend engineering. Hundreds of junior portfolios feature the exact same pattern: fetch 151 entries from the public PokeAPI, render static cards in a React grid, and attach a debounced search input.</p>
-    <p>While effective for understanding basic asynchronous HTTP calls and component state, standard Pokédex clones fail to impress technical recruiters and engineering managers for three critical reasons:</p>
-    <ul>
-      <li><strong>Zero architectural differentiation:</strong> Most rely on bloated client-side single-page application (SPA) bundles that deliver poor Core Web Vitals, empty initial HTML shells, and sluggish mobile performance.</li>
-      <li><strong>Passive consumption:</strong> Visitors browse static, pre-packaged data without any opportunity for real interaction, personal customization, or collaborative community contribution.</li>
-      <li><strong>No production systems integration:</strong> They demonstrate isolated UI components without integrating backend CI/CD pipelines, automated testing, or schema-driven data validation.</li>
-    </ul>
-    <p>SM'S DEX was built to invert this dynamic: treating the Pokédex theme not as a superficial skin, but as a robust platform demonstrating production-grade software engineering, strict accessibility compliance, and community participation.</p>
+    <h2>Two ways to browse the same portfolio</h2>
+    <p>The homepage has a game-inspired device and standard links to the résumé and project pages. This lets a visitor follow the work samples immediately or spend time exploring the device.</p>
   </section>
 
   <section>
-    <h2>System Architecture: Astro Islands & Semantic Performance</h2>
-    <p>Rather than shipping a heavy client-side JavaScript runtime, SM'S DEX is built on <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> with zero default client runtime overhead. Every page renders to pure, semantic HTML and CSS during the static build step, guaranteeing instant Largest Contentful Paint (LCP) and zero layout shift across devices.</p>
+    <h2>What Astro renders, and what JavaScript adds</h2>
+    <p>Astro builds the public pages as HTML. On the homepage, client-side scripts render the interactive device and handle input. The case studies and hiring links are usable without those scripts.</p>
     <div class="grid">
       <article class="card">
         <h3>Dual-View Responsive Engine</h3>
@@ -192,8 +185,8 @@ const structuredData = {
       <tbody>
         <tr>
           <th scope="row">Runtime Architecture</th>
-          <td>Heavy client-side SPA (React/Vue bundle &gt; 300KB)</td>
-          <td>Zero-JS static Astro HTML islands (0KB client JS default)</td>
+          <td>Depends on project and framework</td>
+          <td>Static Astro pages with JavaScript for device controls</td>
         </tr>
         <tr>
           <th scope="row">Audio System</th>

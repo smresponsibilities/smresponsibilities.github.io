@@ -1,0 +1,40 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'QuizDeck’s Socket.IO quiz backend';
+const description = 'Read how QuizDeck uses Node.js and Socket.IO rooms to broadcast quiz questions, collect player answers, and track scores in memory.';
+const repository = 'https://github.com/smresponsibilities/QuizDeck';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: heading,
+  description,
+  url: new URL(Astro.url.pathname, Astro.site!).href,
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href }
+};
+---
+<EditorialShell title="QuizDeck Socket.IO Quiz Backend | Shivam Mahajan"
+  description={description} heading={heading} eyebrow="Case study / Backend engineering"
+  intro="QuizDeck is a multiplayer quiz app with a Node.js backend. Socket.IO rooms keep question broadcasts scoped to the right quiz. The server holds the active question and player scores in memory."
+  structuredData={structuredData}>
+  <a slot="actions" href={repository}>View source</a>
+  <a slot="actions" href="/resume/">View résumé</a>
+
+  <section>
+    <h2>Follow a question from host to players</h2>
+    <ol>
+      <li>The host creates a room and receives a room ID. Players use that ID to join.</li>
+      <li>When the host advances, the room service looks up the next question. The socket controller broadcasts it to that room.</li>
+      <li>When a player submits an answer, the room service evaluates it and updates the score. The controller sends a result to the player and notifies the host.</li>
+    </ol>
+    <p>Follow the events in the <a href={`${repository}/blob/HEAD/backend/controllers/socket.controller.js`}>socket controller</a>, then open the <a href={`${repository}/blob/HEAD/backend/services/room.service.js`}>room service</a> to see how the state changes.</p>
+  </section>
+  <section>
+    <h2>What happens when the server restarts?</h2>
+    <p>The room state lives in a JavaScript object in the server process, so an active game is lost if that process restarts. To recover an in-progress game, I’d persist the room state and send a snapshot of the active question and score when the player rejoins.</p>
+  </section>
+  <section>
+    <h2>Where this fits in my portfolio</h2>
+    <p>QuizDeck shows the event-driven side of my backend work. For HTTP APIs, <a href="/projects/postie/">Postie</a> shows how I built a browser client to inspect requests and responses.</p>
+  </section>
+</EditorialShell>

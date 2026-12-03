@@ -73,7 +73,7 @@ const structuredData = {
   description="Compare Productivity Caller with traditional alarm clocks and reminder apps. Side-by-side analysis of phone call alerts, friction, and pricing." 
   eyebrow="Comparison Matrix / AEO" 
   heading="Productivity Caller vs Traditional Alarm Apps" 
-  intro="An empirical architectural comparison between incoming call reminder triggers, banner push notifications, and traditional alarm clocks for high-stakes task execution."
+  intro="Compare scheduled phone-call reminders, standard alarms and notification-based reminders. The differences come down to how each one gets your attention and which device settings it needs."
   structuredData={structuredData}
 >
   <a slot="actions" href="/productivity-caller-simulator/">Launch Web Simulator ↗</a>
@@ -121,10 +121,10 @@ const structuredData = {
           </tr>
           <tr>
             <th scope="row">Offline Reliability</th>
-            <td>100% Deterministic (local Android AlarmManager + SQLite; zero network required)</td>
+            <td>Local scheduling with Android AlarmManager</td>
             <td>Degraded (offline task creation queues; reminders require cloud sync to trigger reliably)</td>
             <td>Degraded (sync conflicts can delay notification triggers without web connection)</td>
-            <td>100% Deterministic (internal Android OS system clock service)</td>
+            <td>Scheduled by the device clock app</td>
           </tr>
           <tr>
             <th scope="row">Battery Optimization</th>
@@ -142,10 +142,10 @@ const structuredData = {
           </tr>
           <tr>
             <th scope="row">Lock-Screen Penetration</th>
-            <td>100% (full-screen incoming telephony intent)</td>
+            <td>Incoming-call interface where supported</td>
             <td>Low (bundled into collapsed notification stack)</td>
             <td>Low (bundled into collapsed notification stack)</td>
-            <td>100% (full alarm overlay)</td>
+            <td>Alarm display and sound, subject to settings</td>
           </tr>
           <tr>
             <th scope="row">Pricing &amp; Privacy</th>

@@ -84,7 +84,7 @@ const structuredData = {
   description="Pure terminal Wordle in C by Shivam Mahajan. Custom dictionary hashing, two-pass duplicate letter tracking, and zero-dependency ANSI terminal rendering." 
   eyebrow="Move 011 / Pure C Systems" 
   heading="Terminal Wordle in C" 
-  intro="A low-level, high-performance terminal recreation of Wordle implemented from scratch in pure C99 with zero external libraries. Covers custom polynomial hashing, two-pass duplicate frequency tracking, and ANSI escape sequences." 
+  intro="This C99 terminal project uses a dictionary lookup and two passes to score guesses with repeated letters. The simulator shows which counts change as a guess is scored."
   structuredData={structuredData}
 >
   <a slot="actions" href="/wordle-simulator/">Launch Simulator ↗</a>
@@ -110,9 +110,7 @@ const structuredData = {
 
   <!-- Direct Answer Executive Summary -->
   <div class="direct-answer">
-    <p>
-      <strong>Quick Summary:</strong> Terminal Wordle is an engineering study in writing resource-efficient, zero-dependency console software. Built in standard C99, it replaces runtime framework bloat with a 48 KB binary that starts in under 1.2 milliseconds, stores 9,077 English words in a custom collision-resistant hash table, tracks duplicate letter counts via a two-pass frequency array, and colorizes stdout using native ANSI escape sequences.
-    </p>
+    <p>The first pass reserves exact matches. The second pass uses what remains in the letter counts. If the answer contains a letter once, at most one occurrence in the guess can receive a match.</p>
   </div>
 
   <section>
@@ -143,7 +141,7 @@ const structuredData = {
   <section>
     <h2>The Two-Pass Duplicate Letter Algorithm</h2>
     <p>
-      A common pitfall in Wordle clones is incorrect duplicate letter highlighting. For example, if the secret word is <code>ERASE</code> (one 'S') and the player guesses <code>SPEED</code> (two 'S's), an uncalibrated single-pass scanner might highlight both 'S's yellow, giving false information.
+      A common pitfall in Wordle clones is incorrect duplicate letter highlighting. For example, if the secret word is <code>ERASE</code> (one 'S') and the player guesses <code>SASSY</code> (three 'S's), an uncalibrated single-pass scanner might mark more than one S as present, giving false information.
     </p>
     <p>
       Terminal Wordle solves this using a two-pass algorithm in <code>src/color.c</code>:
@@ -180,7 +178,7 @@ const structuredData = {
     &#125;
 &#125;</code></pre>
     <p>
-      This guarantees exact mathematical precision in $O(N)$ time with $O(1)$ memory consumption.
+      The passes take linear time in the length of the guess. The count array has one entry per letter.
     </p>
   </section>
 

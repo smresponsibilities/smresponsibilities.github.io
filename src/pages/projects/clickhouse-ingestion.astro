@@ -1,0 +1,48 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'ClickHouse CSV import and export';
+const description = 'See how Shivam Mahajan’s ClickHouse tool imports CSV files, exports selected columns, and handles the boundary between files and database tables.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const repository = 'https://github.com/smresponsibilities/Ingestion-Tool';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: heading,
+  description,
+  url,
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href }
+};
+---
+<EditorialShell title="ClickHouse CSV Import & Export Tool | Shivam Mahajan"
+  description={description} heading={heading} eyebrow="Case study / Data engineering"
+  intro="The ClickHouse CSV tool moves data in both directions. Pick a file to import into ClickHouse, or choose table columns to export as CSV. The repository contains the React interface and Node.js service."
+  structuredData={structuredData}>
+  <a slot="actions" href={repository}>View source</a>
+  <a slot="actions" href="/resume/">View résumé</a>
+
+  <section>
+    <h2>Choose the direction of the transfer</h2>
+    <figure class="work-preview">
+      <img src="/projects/clickhouse-ingestion-preview.png" width="1757" height="972"
+        alt="Tool showing ClickHouse and Flat File as the two source options" loading="lazy" decoding="async" />
+      <figcaption>Pick ClickHouse to export a CSV, or Flat File to import one.</figcaption>
+    </figure>
+    <p>The export path inspects the selected ClickHouse table and lets you choose which columns to include. The service reads the query result and writes those fields to a delimited file.</p>
+  </section>
+  <section>
+    <h2>Follow a CSV row into ClickHouse</h2>
+    <p>The import path reads the file with a CSV parser and groups rows for insertion. When it creates a destination table from the headers, it declares those columns as <code>String</code>. That leaves typed fields, such as dates and amounts, for an explicit conversion step.</p>
+    <p>Start with the <a href={`${repository}/blob/HEAD/server/src/services/clickhouseService.js`}>import and export service</a> to see the data flow. For larger exports, I’d start by streaming the result into the CSV writer because the current path reads the full query result first.</p>
+  </section>
+  <section>
+    <h2>Check the result after a transfer</h2>
+    <p>Compare a small batch on both sides before relying on a row total. My <a href="/blog/best-way-to-validate-data-pipeline/">pipeline validation walkthrough</a> shows how a missing record and a duplicate can leave that total unchanged.</p>
+  </section>
+</EditorialShell>
+
+<style>
+  .work-preview { margin: 1rem 0; }
+  .work-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+  .work-preview figcaption { margin-top: 0.5rem; font-size: 0.9rem; }
+</style>
