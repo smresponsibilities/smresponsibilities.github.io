@@ -4,6 +4,13 @@ interface WorkSample {
   application: string;
   href: string;
   label: string;
+  preview?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+    caption: string;
+  };
 }
 
 interface HiringProfile {
@@ -12,6 +19,7 @@ interface HiringProfile {
   market: 'Bengaluru' | 'India';
   description: string;
   intro: string;
+  titleDetail: string;
   samples: [WorkSample, WorkSample];
   contact: string;
 }
@@ -24,7 +32,8 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Backend Engineer',
     market: 'Bengaluru',
     description: 'Hiring a backend engineer in Bengaluru? Read Shivam Mahajan’s Java REST API experience and inspect Postie, his browser-based HTTP client.',
-    intro: 'I maintained Java REST APIs at Morgan Stanley in Bengaluru. If you’re hiring for a backend team here, my résumé covers the apprenticeship and Postie gives you code you can review.',
+    intro: 'For backend engineer roles in Bengaluru, my résumé covers the Java REST APIs I maintained at Morgan Stanley. You can also inspect Postie, the HTTP client I built.',
+    titleDetail: 'Java APIs & Postie',
     samples: [
       {
         heading: 'Java REST APIs across four environments',
@@ -48,7 +57,8 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Data Engineer',
     market: 'Bengaluru',
     description: 'Hiring a data engineer in Bengaluru? Review Shivam Mahajan’s Kafka and PySpark ingestion work and a sample reconciliation with missing and duplicate events.',
-    intro: 'I worked on Kafka-to-Snowflake ingestion during my Morgan Stanley apprenticeship in Bengaluru. My data engineering sample shows what I check when a load looks right by row count alone.',
+    intro: 'For data engineer roles in Bengaluru, my closest fit is streaming ingestion. I worked on Kafka-to-Snowflake pipelines at Morgan Stanley and wrote a short example of how to check the loaded rows.',
+    titleDetail: 'Kafka & PySpark Work',
     samples: [
       {
         heading: 'Streaming events into Snowflake',
@@ -72,7 +82,8 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Software Engineer',
     market: 'Bengaluru',
     description: 'Hiring a software engineer in Bengaluru? See Shivam Mahajan’s Kotlin reminder app and the GitHub workflow that validates submissions to his portfolio.',
-    intro: 'I’m looking for software engineering roles in Bengaluru. Two projects show how I build features people can use and check what happens when something fails.',
+    intro: 'Hiring a software engineer in Bengaluru? My Kotlin reminder app and the GitHub workflow behind this site’s public roster show two features I built that you can inspect.',
+    titleDetail: 'Android & GitHub Actions',
     samples: [
       {
         heading: 'An Android reminder that calls you',
@@ -96,7 +107,8 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Backend Engineer',
     market: 'India',
     description: 'Hiring a backend engineer in India? Review Shivam Mahajan’s Node.js and WebSocket work on QuizDeck and his REST API work on Chaincode.',
-    intro: 'I’m Shivam Mahajan, a Bengaluru-based engineer looking for backend roles in India. QuizDeck and Chaincode give two examples of the server work I’ve done.',
+    intro: 'For backend engineer roles in India, start with QuizDeck’s Node.js and WebSocket server. Chaincode is a second example of REST API work.',
+    titleDetail: 'Node.js & WebSockets',
     samples: [
       {
         heading: 'A multiplayer quiz over WebSockets',
@@ -120,7 +132,8 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Data Engineer',
     market: 'India',
     description: 'Hiring a data engineer in India? See Shivam Mahajan’s Snowflake deployment work with Jenkins and Liquibase, plus his public CSV and ClickHouse tool.',
-    intro: 'I’m Shivam Mahajan, a data engineering candidate based in Bengaluru. For teams hiring across India, these samples cover warehouse deployments and moving data in and out of ClickHouse.',
+    intro: 'Hiring a data engineer in India? My résumé covers Snowflake deploys at Morgan Stanley. My public ClickHouse project shows the code for moving data between ClickHouse and CSV files.',
+    titleDetail: 'Snowflake & ClickHouse',
     samples: [
       {
         heading: 'Deploying Snowflake access changes',
@@ -134,7 +147,14 @@ export const hiringProfiles: HiringProfile[] = [
         evidence: 'My ingestion tool imports delimited files into ClickHouse and exports selected columns to CSV. The repository includes the server code and the browser interface.',
         application: 'For the import path, start with how the tool builds the destination table and handles a batch. For export, check how it selects columns before it writes the file.',
         href: 'https://github.com/smresponsibilities/Ingestion-Tool',
-        label: 'Review the ClickHouse source'
+        label: 'Review the ClickHouse source',
+        preview: {
+          src: '/projects/clickhouse-ingestion-preview.png',
+          alt: 'Source selection screen with ClickHouse and Flat File options',
+          width: 1757,
+          height: 972,
+          caption: 'Choose ClickHouse to export a CSV, or Flat File to import one.'
+        }
       }
     ],
     contact: 'Email me for an ETL or warehouse engineering role in India.'
@@ -144,14 +164,22 @@ export const hiringProfiles: HiringProfile[] = [
     role: 'Software Engineer',
     market: 'India',
     description: 'Hiring a software engineer in India? Review Shivam Mahajan’s Flight Sun Tracker route example and the duplicate-letter logic in his C project.',
-    intro: 'I’m Shivam Mahajan, a software engineer based in India. These two projects show how I work through edge cases in a browser tool and a small C program.',
+    intro: 'If you’re hiring a software engineer in India, try Flight Sun Tracker for a worked route example. The C project shows how I handled guesses with repeated letters.',
+    titleDetail: 'Flight Tracker & C',
     samples: [
       {
         heading: 'Estimating sunlight on a flight',
         evidence: 'Flight Sun Tracker uses a route and a departure time to estimate which side of the aircraft faces the sun. The case study works through a JFK to Heathrow example.',
         application: 'The calculation depends on the route it receives. If the actual flight takes a different path or leaves later, the result can change. The project page explains that limitation alongside the worked example.',
         href: '/projects/flight-sun-tracker/',
-        label: 'Open the Flight Sun Tracker case study'
+        label: 'Open the Flight Sun Tracker case study',
+        preview: {
+          src: '/projects/flight-sun-tracker/app-preview.png',
+          alt: 'Flight Sun Tracker showing a JFK to London route on a globe and a seat-side result',
+          width: 1280,
+          height: 1000,
+          caption: 'The JFK–Heathrow example shows the route and the estimated sun exposure by seat side.'
+        }
       },
       {
         heading: 'Handling duplicate letters in C',

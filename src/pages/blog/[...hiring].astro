@@ -46,7 +46,7 @@ const structuredData = {
 };
 ---
 <EditorialShell
-  title={`${heading} | Shivam Mahajan`}
+  title={`${heading} ${profile.titleDetail} | Shivam Mahajan`}
   description={profile.description}
   eyebrow={`Hiring / ${profile.market}`}
   heading={heading}
@@ -56,7 +56,6 @@ const structuredData = {
   structuredData={structuredData}
 >
   <a slot="actions" href="/resume/">View résumé</a>
-  <a slot="actions" href="/resume.pdf" download>Download PDF</a>
   <a slot="actions" href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>
 
   <nav class="breadcrumb-nav" aria-label="Breadcrumb">
@@ -76,13 +75,21 @@ const structuredData = {
       <h2>{sample.heading}</h2>
       <p>{sample.evidence}</p>
       <p>{sample.application}</p>
+      {sample.preview && (
+        <figure class="work-preview">
+          <img src={sample.preview.src} alt={sample.preview.alt}
+            width={sample.preview.width} height={sample.preview.height}
+            loading="lazy" decoding="async" />
+          <figcaption>{sample.preview.caption}</figcaption>
+        </figure>
+      )}
       <p><a href={sample.href}>{sample.label}</a></p>
     </section>
   ))}
 
   <section>
     <h2>Contact</h2>
-    <p>{profile.contact} <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>.</p>
+    <p>{profile.contact} <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a> or <a href="/resume.pdf" download>download my résumé</a>.</p>
   </section>
 
   <section>
@@ -94,3 +101,21 @@ const structuredData = {
     </ul>
   </section>
 </EditorialShell>
+
+<style>
+  .work-preview {
+    margin: 1rem 0;
+  }
+
+  .work-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+  }
+
+  .work-preview figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+  }
+</style>
