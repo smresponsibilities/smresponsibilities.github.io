@@ -1,0 +1,55 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const heading = 'My First LinkedIn Business Card GIF';
+const description = 'My first LinkedIn business card GIF: how I made project stickers, captured both card faces, animated them like a LeetCode badge and shared the result.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const image = '/linkedin-business-card-animation/demo-front.png';
+const imageAlt = 'My LinkedIn business card with a black ripple pattern and a gold flower avatar';
+const person = { '@id': new URL('/#shivam-mahajan', Astro.site!).href };
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', '@id': url + '#article',
+  url, headline: heading, description, author: person, publisher: person,
+  datePublished: '2026-12-03', image: new URL(image, Astro.site!).href
+};
+---
+<EditorialShell title="My First LinkedIn Business Card GIF | Shivam Mahajan" description={description}
+  heading={heading} eyebrow="Personal project / December 2026"
+  intro="I made a business card full of little references to my projects, then turned it into a rotating GIF so I could share the front and back together."
+  image={image} imageAlt={imageAlt} structuredData={structuredData}>
+  <a slot="actions" href="https://lnkd.in/p/g64yehYF" rel="noopener noreferrer">Read my LinkedIn launch post ↗</a>
+  <a slot="actions" href="/linkedin-business-card-animation/">Make your own GIF</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+  <section>
+    <h2>Why I wanted an animated business card</h2>
+    <p>LinkedIn announced personalized digital business cards on <a href="https://news.linkedin.com/2026/new-ways-to-build-meaningful-connections">October 15, 2026</a>, then <a href="https://news.linkedin.com/2026/new-ways-to-build-and-stay-connected-with-your-professional-network">announced availability to all members on November 18</a>. I liked the idea of using both faces to show different parts of my identity. A static screenshot, though, only shows one face at a time.</p>
+    <p>I thought of the rotating badges on LeetCode: the artwork stays on the object while it turns. That was the kind of animation I wanted for my card.</p>
+  </section>
+  <section>
+    <h2>Step 1: Make the two sides personal</h2>
+    <p>The front uses a dark ripple pattern, a gold flower avatar and professional information. The reverse is a small collection of things I have worked on: the CatCaller cat, the DIYPets Highland cow, the Clickless cursor, my portfolio's pixel-art SM mark, the chrysanthemum and my signature.</p>
+    <div class="card-faces">
+      <figure><img src="/linkedin-business-card-animation/demo-front.png" alt="Front of my business card, with a black contour-line design" width="1100" height="688" loading="lazy" decoding="async"/><figcaption>Front: my professional identity.</figcaption></figure>
+      <figure><img src="/linkedin-business-card-animation/demo-back.png" alt="Back of my card showing project stickers and signature" width="1100" height="688" loading="lazy" decoding="async"/><figcaption>Back: the projects and details that make it mine.</figcaption></figure>
+    </div>
+    <p>For the stickers, I used images of my own project logos and mascots. High-contrast source images helped the phone separate the subject from the background. I placed each cutout on the reverse in the LinkedIn mobile app.</p>
+  </section>
+  <section>
+    <h2>Step 2: Take screenshots and crop the card</h2>
+    <p>After creating the card, I took a screenshot of each face. I removed the app background and kept the rounded card shape. I wanted the card itself to rotate, not an entire screenshot floating inside a square. Sharp text and the original proportions mattered more than a fancy animation effect.</p>
+  </section>
+  <section>
+    <h2>Step 3: Make a looping GIF</h2>
+    <p>I built the <a href="/linkedin-business-card-animation/">LinkedIn Business Card Animator</a> to turn the two screenshots into an animation in the browser. The default Card only format uses a transparent GIF background, with short holds on each face. The tool also offers video when the browser supports recording in a compatible format.</p>
+    <p>To try it, add your front and back images, inspect the suggested crop, preview each side and export. The images stay in your browser. See the <a href="/blog/how-to-animate-linkedin-business-card/">capture and posting guide</a> for detailed instructions, or <a href="/blog/building-linkedin-business-card-animator/">the engineering build notes</a> for the rendering implementation.</p>
+  </section>
+  <section>
+    <h2>Step 4: Share both sides in one LinkedIn post</h2>
+    <p>On December 3, I published my own animated card on LinkedIn. Here is <a href="https://lnkd.in/p/g64yehYF" rel="noopener noreferrer">the original post</a>. The experiment was a personal first, not a claim to have made the world's first animated LinkedIn business card.</p>
+    <p>If you make your own version, check the text and both faces before sharing. Use the GIF or video download and attach it to a regular LinkedIn post. You can also copy a link to the animator so someone else can create their own version.</p>
+  </section>
+</EditorialShell>
+<style>
+.card-faces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.card-faces figure{margin:0}.card-faces img{display:block;width:100%;height:auto}.card-faces figcaption{font-size:.85rem;margin-top:.5rem}
+@media(max-width:600px){.card-faces{grid-template-columns:1fr}}
+</style>
