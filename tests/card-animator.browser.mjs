@@ -77,7 +77,8 @@ test('card animator uploads, crops, previews and exports GIF and available video
     assert.equal(await page.getByRole('heading', { level: 1 }).textContent(), 'LinkedIn Business Card Animator');
     await page.getByRole('button', { name: 'Play', exact: true }).waitFor();
     assert.ok(await page.locator('#gif-export').isDisabled());
-    assert.equal(await page.locator('.studio').evaluate(el => getComputedStyle(el).display), 'grid');
+    assert.equal(await page.locator('.studio').evaluate(el => getComputedStyle(el).display), 'block');
+    assert.ok(await page.locator('.preview-panel').evaluate(el=>el.getBoundingClientRect().width>700));
     assert.ok(await page.locator('.stage canvas').isVisible());
     await page.waitForFunction(() => document.querySelector('#sample-credit').textContent === 'Original card by Shivam Mahajan');
     const demoDimensions = await page.evaluate(async () => Promise.all(['front','back'].map(async side => { const image = new Image(); image.src = './demo-'+side+'.webp'; await image.decode(); return [image.naturalWidth,image.naturalHeight]; })));

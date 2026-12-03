@@ -93,6 +93,7 @@ function tick(now) {
 function play(active) {
   running = active;
   byId('play').textContent = running ? 'Pause' : 'Play';
+  byId('play').setAttribute('aria-pressed',String(running));
   if (running) scheduleFrame();
   else stopFrame();
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f4ed">
+  <meta name="theme-color" content="#ffffff">
   <title>LinkedIn Business Card Animation | GIF &amp; Video Maker</title>
   <meta name="description" content="Turn two LinkedIn business card screenshots into one rotating GIF or video. Crop both sides, preview the flip and export privately in your browser.">
   <link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">
@@ -42,16 +42,16 @@
 <body>
   <main>
     <header class="top">
-      <a class="brand" href="/linkedin-business-card-animation/" aria-label="LinkedIn Business Card Animator home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M17 10l-5 6 5 6m-5-6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Card Animator</span></a>
+      <a class="brand" href="/linkedin-business-card-animation/" aria-label="LinkedIn Business Card Animator home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M17 10l-5 6 5 6m-5-6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Card animator</span></a>
       <nav aria-label="Site"><a href="/blog/how-to-animate-linkedin-business-card/">Guide</a><a href="/">Portfolio ↗</a><button type="button" id="share-tool" class="nav-share">Share tool <span aria-hidden="true">↗</span></button></nav>
     </header>
     <div class="hero">
-      <div><h1>LinkedIn Business Card Animator</h1><p>Show both sides in a single post.</p></div>
+      <div><h1>LinkedIn Business Card Animator</h1><p>Turn two screenshots into a rotating card.</p></div>
       <p class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Images stay on your device</p>
     </div>
     <div class="studio">
       <section class="preview-panel" aria-labelledby="preview-heading">
-        <div class="preview-header"><h2 id="preview-heading">Live preview</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
+        <div class="preview-header"><h2 id="preview-heading" class="sr-only">Live preview</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
         <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
         <div class="transport"><div class="preview-controls">
           <button id="play" type="button">Pause</button>
@@ -62,7 +62,7 @@
       </section>
 
       <section class="controls-panel" aria-labelledby="upload-heading">
-        <div class="section-line"><h2 id="upload-heading">Your card <span id="upload-count" class="small-count">0/2</span></h2><button id="demo" class="text-button" type="button">Use demo card</button></div>
+        <div class="section-line"><h2 id="upload-heading">Add your card <span id="upload-count" class="small-count">0/2</span></h2><button id="demo" class="text-button" type="button">Try the example</button></div>
         <div class="uploads" id="uploads">
           <div class="side">
             <label class="upload" for="file0">
@@ -81,8 +81,9 @@
             <button class="text-button" id="crop1" type="button" disabled>Crop back</button>
           </div>
         </div>
-        <p class="hint" id="crop-hint">Choose both sides. Card edges are detected automatically.</p>
-        <div class="section-line settings-heading"><h2>Format &amp; motion</h2></div>
+        <p class="hint" id="crop-hint">Choose screenshots of both sides. Edges are detected automatically.</p>
+        <div class="utility image-actions"><button class="text-button" id="swap" type="button" disabled>Swap sides</button><button class="text-button" id="reset" type="button">Reset</button></div>
+        <div class="format-block"><div class="section-line settings-heading"><h2>Format</h2></div>
         <div class="preset-options" role="group" aria-label="Export presets">
           <button type="button" data-preset="card" aria-pressed="true"><span class="format-shape landscape" aria-hidden="true"></span><strong>Card only</strong><small>Transparent</small></button>
           <button type="button" data-preset="portrait" aria-pressed="false"><span class="format-shape portrait" aria-hidden="true"></span><strong>LinkedIn</strong><small>4:5 portrait</small></button>
@@ -93,26 +94,9 @@
           <label>Motion<select id="motion"><option value="classic">Classic flip</option><option value="spin">Continuous spin</option></select></label>
           <label class="sr-only">Layout<select id="layout" tabindex="-1"><option value="card">Card only · tight crop</option><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
         </div>
-        <details id="advanced">
-          <summary>Fine-tune animation</summary>
-          <div class="fields">
-            <label>Loop length <output id="seconds">5 s</output><input id="duration" type="range" min="3" max="8" step=".5" value="5"></label>
-            <label>Hold per side <output id="hold-label">1.5 s</output><input id="hold" type="range" min=".5" max="2" step=".25" value="1.5"></label>
-            <label>Background<select id="background"><option value="transparent">Transparent GIF</option><option value="#ffffff">White</option><option value="#181b23">Charcoal</option><option value="#08090d">Black</option><option value="#f4ecdc">Cream</option><option value="#21334e">Deep blue</option></select></label>
-            <label>Direction<select id="direction"><option value="1">Right to left</option><option value="-1">Left to right</option></select></label>
-            <label>Starting side<select id="startingSide"><option value="0">Front</option><option value="1">Back</option></select></label>
-            <label>GIF size<select id="resolution"><option value="640">640 px wide</option><option value="800">800 px wide</option><option value="1080">1080 px · high quality</option></select></label>
-            <label>Perspective<input id="perspective" type="range" min="0" max="100" value="35"></label>
-            <label>Card size<input id="size" type="range" min="60" max="98" value="96"></label>
-            <label>Corner radius<input id="radius" type="range" min="0" max="8" value="7"></label>
-            <label class="check"><input id="shadow" type="checkbox"> Show shadow</label>
-          </div>
-        </details>
-        <div class="utility">
-          <button class="text-button" id="swap" type="button" disabled>Swap sides</button>
-          <button class="text-button" id="reset" type="button">Reset</button>
         </div>
-        <div class="section-line settings-heading"><h2>Export</h2></div>
+        
+        <div class="export-block"><h2 class="sr-only">Export</h2>
         <div class="exports">
           <button class="primary" id="video-export" type="button" disabled>Export video</button>
           <button id="gif-export" type="button" disabled>Export GIF</button>
@@ -126,7 +110,21 @@
           <div class="utility"><button id="copy-caption" class="text-button" type="button">Copy caption</button><button id="copy-link" class="text-button" type="button">Copy tool link</button><button id="cover-download" class="text-button" type="button">Save PNG cover</button></div><a class="button post-link" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
           <p class="hint">Save your file, then attach it to a new post. Nothing is posted automatically.</p>
         </section>
-        <noscript><p>Enable JavaScript to preview and export the animation.</p></noscript>
+        </div><details id="advanced">
+          <summary>Fine-tune animation</summary>
+          <div class="fields">
+            <label>Loop length <output id="seconds">5 s</output><input id="duration" type="range" min="3" max="8" step=".5" value="5"></label>
+            <label>Hold per side <output id="hold-label">1.5 s</output><input id="hold" type="range" min=".5" max="2" step=".25" value="1.5"></label>
+            <label>Background<select id="background"><option value="transparent">Transparent GIF</option><option value="#ffffff">White</option><option value="#181b23">Charcoal</option><option value="#08090d">Black</option><option value="#f4ecdc">Cream</option><option value="#21334e">Deep blue</option></select></label>
+            <label>Direction<select id="direction"><option value="1">Right to left</option><option value="-1">Left to right</option></select></label>
+            <label>Starting side<select id="startingSide"><option value="0">Front</option><option value="1">Back</option></select></label>
+            <label>GIF size<select id="resolution"><option value="640">640 px wide</option><option value="800">800 px wide</option><option value="1080">1080 px · high quality</option></select></label>
+            <label>Perspective<input id="perspective" type="range" min="0" max="100" value="35"></label>
+            <label>Card size<input id="size" type="range" min="60" max="98" value="96"></label>
+            <label>Corner radius<input id="radius" type="range" min="0" max="8" value="7"></label>
+            <label class="check"><input id="shadow" type="checkbox"> Show shadow</label>
+          </div>
+        </details><noscript><p>Enable JavaScript to preview and export the animation.</p></noscript>
       </section>
     </div>
 
@@ -142,7 +140,7 @@
       <details><summary>Why don’t I see MP4?</summary><p>Video formats depend on your browser. The export button names the format it can produce. If MP4 is unavailable, use GIF, or open the tool in a browser that offers MP4.</p></details>
       <details><summary>Can I use other cards or HEIC photos?</summary><p>Any two images your browser can decode will work. If HEIC won’t open, use a screenshot or convert it to JPEG or PNG on your device.</p></details>
     </section>
-    <section class="share-footer"><div><h2>Pass it on.</h2><p>Share the tool with someone who has a card of their own.</p></div><button type="button" id="share-settings">Share current settings</button></section>
+    <div class="share-footer"><button type="button" id="share-settings" class="text-button">Share animation settings ↗</button></div>
     <footer>Free, independent tool by <a href="/">Shivam Mahajan</a>. No watermark or account. Unaffiliated with LinkedIn.</footer>
   </main>
 
