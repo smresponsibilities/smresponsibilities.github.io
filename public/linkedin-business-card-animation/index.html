@@ -43,26 +43,26 @@
   <main>
     <header class="top">
       <a class="brand" href="/linkedin-business-card-animation/" aria-label="LinkedIn Business Card Animator home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M17 10l-5 6 5 6m-5-6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Card Animator</span></a>
-      <nav aria-label="Site"><a href="/blog/how-to-animate-linkedin-business-card/">Guide</a><a href="/">Portfolio ↗</a></nav>
+      <nav aria-label="Site"><a href="/blog/how-to-animate-linkedin-business-card/">Guide</a><a href="/">Portfolio ↗</a><button type="button" id="share-tool" class="nav-share">Share tool <span aria-hidden="true">↗</span></button></nav>
     </header>
     <div class="hero">
-      <div><h1>LinkedIn Business Card Animator</h1><p>Two screenshots. One rotating card. Ready to post.</p></div>
+      <div><h1>LinkedIn Business Card Animator</h1><p>Show both sides in a single post.</p></div>
       <p class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Images stay on your device</p>
     </div>
     <div class="studio">
       <section class="preview-panel" aria-labelledby="preview-heading">
-        <div class="preview-header"><h2 id="preview-heading">Canvas</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
+        <div class="preview-header"><h2 id="preview-heading">Live preview</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
         <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
         <div class="transport"><div class="preview-controls">
           <button id="play" type="button">Pause</button>
           <button id="show-front" type="button">Front</button>
           <button id="show-back" type="button">Back</button>
         </div>
-        <label class="scrub" for="scrub"><span>Timeline</span><input id="scrub" type="range" min="0" max="999" value="0"></label></div>
+        <label class="scrub" for="scrub"><span class="sr-only">Timeline</span><input id="scrub" type="range" min="0" max="999" value="0"><span id="timecode" aria-hidden="true">0.0 / 5.0 s</span></label></div>
       </section>
 
       <section class="controls-panel" aria-labelledby="upload-heading">
-        <div class="section-line"><h2 id="upload-heading">01 &nbsp; Images</h2><button id="demo" class="text-button" type="button">Use demo card</button></div>
+        <div class="section-line"><h2 id="upload-heading">Your card <span id="upload-count" class="small-count">0/2</span></h2><button id="demo" class="text-button" type="button">Use demo card</button></div>
         <div class="uploads" id="uploads">
           <div class="side">
             <label class="upload" for="file0">
@@ -81,14 +81,20 @@
             <button class="text-button" id="crop1" type="button" disabled>Crop back</button>
           </div>
         </div>
-        <p class="hint" id="crop-hint">Card edges are detected automatically. Review each crop before sharing.</p>
-        <div class="section-line settings-heading"><h2>02 &nbsp; Animation</h2></div>
-        <div class="fields">
+        <p class="hint" id="crop-hint">Choose both sides. Card edges are detected automatically.</p>
+        <div class="section-line settings-heading"><h2>Format &amp; motion</h2></div>
+        <div class="preset-options" role="group" aria-label="Export presets">
+          <button type="button" data-preset="card" aria-pressed="true"><span class="format-shape landscape" aria-hidden="true"></span><strong>Card only</strong><small>Transparent</small></button>
+          <button type="button" data-preset="portrait" aria-pressed="false"><span class="format-shape portrait" aria-hidden="true"></span><strong>LinkedIn</strong><small>4:5 portrait</small></button>
+          <button type="button" data-preset="square" aria-pressed="false"><span class="format-shape square" aria-hidden="true"></span><strong>Square</strong><small>1:1</small></button>
+          <button type="button" data-preset="story" aria-pressed="false"><span class="format-shape story" aria-hidden="true"></span><strong>Story</strong><small>9:16</small></button>
+        </div>
+        <div class="fields motion-fields">
           <label>Motion<select id="motion"><option value="classic">Classic flip</option><option value="spin">Continuous spin</option></select></label>
-          <label>Layout<select id="layout"><option value="card">Card only · tight crop</option><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
+          <label class="sr-only">Layout<select id="layout" tabindex="-1"><option value="card">Card only · tight crop</option><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
         </div>
         <details id="advanced">
-          <summary>Advanced settings</summary>
+          <summary>Fine-tune animation</summary>
           <div class="fields">
             <label>Loop length <output id="seconds">5 s</output><input id="duration" type="range" min="3" max="8" step=".5" value="5"></label>
             <label>Hold per side <output id="hold-label">1.5 s</output><input id="hold" type="range" min=".5" max="2" step=".25" value="1.5"></label>
@@ -106,7 +112,7 @@
           <button class="text-button" id="swap" type="button" disabled>Swap sides</button>
           <button class="text-button" id="reset" type="button">Reset</button>
         </div>
-        <div class="section-line settings-heading"><h2>03 &nbsp; Export</h2></div>
+        <div class="section-line settings-heading"><h2>Export</h2></div>
         <div class="exports">
           <button class="primary" id="video-export" type="button" disabled>Export video</button>
           <button id="gif-export" type="button" disabled>Export GIF</button>
@@ -115,10 +121,10 @@
         <p id="status" class="status" role="status" aria-live="polite">Add both screenshots or use the sample to try exporting.</p>
         <div id="progress-row" hidden><progress id="progress" max="100" value="0" aria-label="Export progress"></progress><button id="cancel" type="button">Cancel</button></div>
         <section id="output" aria-labelledby="output-heading" hidden>
-          <h3 id="output-heading">Ready to share</h3>
+          <h3 id="output-heading">Your animation is ready</h3><div class="result-preview"><img id="result-image" alt="Exported rotating business card" hidden><video id="result-video" controls playsinline muted loop hidden aria-label="Exported business card video"></video></div><p id="result-info" class="result-info"></p>
           <div class="exports"><a class="button primary" id="save" download>Download</a><button id="share" type="button" hidden>Share file</button></div>
-          <div class="utility"><button id="copy-caption" class="text-button" type="button">Copy caption</button><button id="copy-link" class="text-button" type="button">Copy tool link</button></div>
-          <p class="hint">Download the file, then attach it to a new LinkedIn post. Review both sides before uploading.</p>
+          <div class="utility"><button id="copy-caption" class="text-button" type="button">Copy caption</button><button id="copy-link" class="text-button" type="button">Copy tool link</button><button id="cover-download" class="text-button" type="button">Save PNG cover</button></div><a class="button post-link" href="https://www.linkedin.com/feed/" target="_blank" rel="noopener noreferrer">Open LinkedIn ↗</a>
+          <p class="hint">Save your file, then attach it to a new post. Nothing is posted automatically.</p>
         </section>
         <noscript><p>Enable JavaScript to preview and export the animation.</p></noscript>
       </section>
@@ -136,6 +142,7 @@
       <details><summary>Why don’t I see MP4?</summary><p>Video formats depend on your browser. The export button names the format it can produce. If MP4 is unavailable, use GIF, or open the tool in a browser that offers MP4.</p></details>
       <details><summary>Can I use other cards or HEIC photos?</summary><p>Any two images your browser can decode will work. If HEIC won’t open, use a screenshot or convert it to JPEG or PNG on your device.</p></details>
     </section>
+    <section class="share-footer"><div><h2>Pass it on.</h2><p>Share the tool with someone who has a card of their own.</p></div><button type="button" id="share-settings">Share current settings</button></section>
     <footer>Free, independent tool by <a href="/">Shivam Mahajan</a>. No watermark or account. Unaffiliated with LinkedIn.</footer>
   </main>
 
@@ -156,6 +163,13 @@
         <button class="primary" value="apply">Apply crop</button>
       </div>
     </form>
+  </dialog>
+  <dialog id="share-dialog" aria-labelledby="share-heading">
+    <div class="section-line"><h2 id="share-heading">Share the animator</h2><button type="button" id="close-share" aria-label="Close sharing">×</button></div>
+    <p class="hint" id="share-description">The link includes no photos or private information.</p>
+    <label for="share-url">Link</label><input id="share-url" type="url" readonly>
+    <div class="exports"><button type="button" id="copy-share" class="primary">Copy link</button><button type="button" id="native-share" hidden>Share…</button></div>
+    <p class="hint" id="share-status" role="status"></p>
   </dialog>
   <script type="module" src="./studio.mjs"></script>
 </body>

@@ -68,6 +68,7 @@ function paintPreview() {
   if (byId('face').textContent !== label) byId('face').textContent = label;
   byId('sample-credit').textContent = sides[face] && !sides[face].isSample ? 'Your card' : ownerSample ? 'Original card by Shivam Mahajan' : 'Demo card';
   byId('scrub').value = Math.min(999, Math.round(time / settings.duration * 1000));
+  byId('timecode').textContent = time.toFixed(1) + ' / ' + settings.duration.toFixed(1) + ' s';
 }
 
 function stopFrame() {
@@ -103,6 +104,8 @@ function selectSide(index) {
 }
 
 function clearOutput() {
+  const resultVideo=byId('result-video');resultVideo.pause();resultVideo.removeAttribute('src');resultVideo.load();resultVideo.hidden=true;
+  const resultImage=byId('result-image');resultImage.removeAttribute('src');resultImage.hidden=true;
   if (output) URL.revokeObjectURL(output.url);
   output = null;
   byId('output').hidden = true;
@@ -127,6 +130,8 @@ function updateControls() {
   byId('swap').disabled = !!exportJob || !ready;
   byId('gif-export').disabled = !!exportJob || !ready;
   byId('video-export').disabled = !!exportJob || !ready || !format;
+  byId('upload-count').textContent = sides.filter(Boolean).length + '/2';
+  for (const button of document.querySelectorAll('[data-preset]')) {button.disabled=!!exportJob;button.setAttribute('aria-pressed',String(button.dataset.preset===settings.layout));}
   byId('cancel').hidden = !exportJob;
   byId('progress-row').hidden = !exportJob;
 }
@@ -135,8 +140,9 @@ function updateSide(i) {
   const side = sides[i];
   byId('name' + i).textContent = side?.name ?? 'Choose or drop an image';
   const thumb = byId('thumb' + i);
-  thumb.hidden = !side?.url;
-  if (side?.url) thumb.src = side.url;
+  thumb.hidden = !(side?.url || (side?.isSample && ownerSample));
+  if (side?.isSample && ownerSample) thumb.src = './demo-'+(side.image===sample[1]?'back':'front')+'.webp';
+  else if (side?.url) thumb.src = side.url;
   else thumb.removeAttribute('src');
 }
 
@@ -419,10 +425,13 @@ async function exportFile(kind) {
     byId('save').download = name;
     byId('save').textContent = 'Download ' + type.label;
     byId('share').hidden = !(navigator.share && navigator.canShare?.({ files: [output.file] }));
+    const media=byId(kind==='gif'?'result-image':'result-video');media.src=output.url;media.hidden=false;
+    byId('result-info').textContent=type.label+' · '+canvas.width+' × '+canvas.height+' · '+(blob.size/1024/1024).toFixed(2)+' MB';
     byId('output').hidden = false;
     notify(type.label + ' ready · ' + canvas.width + ' × ' + canvas.height +
       ' · ' + (blob.size / 1024 / 1024).toFixed(2) + ' MB · ' + ((performance.now() - started) / 1000).toFixed(1) + ' s');
     byId('save').focus({ preventScroll: true });
+    byId('output').scrollIntoView({block:'nearest',behavior:'instant'});
   } catch (error) {
     if (controller.signal.aborted) notify('Export cancelled.');
     else notify(type.label + ' export failed. ' +
@@ -454,6 +463,57 @@ async function copy(value, message) {
   }
 }
 const toolUrl = 'https://shivammahajan.com/linkedin-business-card-animation/';
+// Only explicit, validated appearance settings are shared; never files, filenames, or crop data.
+function settingsLink(){
+  const params=new URLSearchParams();
+  for(const key of Object.keys(defaults)) if(byId(key).value!==defaults[key])params.set(key,byId(key).value);
+  if(byId('shadow').checked)params.set('shadow','1');
+  return toolUrl+'#settings='+params.toString();
+}
+function restoreSharedSettings(){
+  if(!location.hash.startsWith('#settings='))return;
+  const params=new URLSearchParams(location.hash.slice(10));
+  for(const key of Object.keys(defaults)){
+    const value=params.get(key),input=byId(key);
+    if(value===null)continue;
+    if(input.tagName==='SELECT'){if([...input.options].some(option=>option.value===value))input.value=value;}
+    else if(input.type==='range'){const n=Number(value);if(Number.isFinite(n)&&n>=+input.min&&n<=+input.max)input.value=String(n);}
+  }
+  byId('shadow').checked=params.get('shadow')==='1';
+}
+for(const button of document.querySelectorAll('[data-preset]'))button.onclick=()=>{
+  if(exportJob)return;
+  const preset=button.dataset.preset;byId('layout').value=preset;
+  byId('background').value=preset==='card'?'transparent':'#ffffff';
+  byId('size').value=preset==='card'?'96':'88';
+  applySettings();
+};
+function openShare(withSettings){
+  const url=withSettings?settingsLink():toolUrl;
+  byId('share-url').value=url;
+  byId('share-heading').textContent=withSettings?'Share these settings':'Share the animator';
+  byId('share-description').textContent=withSettings?'The link restores your animation settings. Photos and crop selections are not included.':'Share the free tool. No images or personal data are included.';
+  byId('share-status').textContent='';
+  byId('native-share').hidden=!(navigator.share&&(!navigator.canShare||navigator.canShare({url})));
+  byId('share-dialog').showModal();
+}
+byId('share-tool').onclick=()=>openShare(false);
+byId('share-settings').onclick=()=>openShare(true);
+byId('close-share').onclick=()=>byId('share-dialog').close();
+byId('copy-share').onclick=async()=>{
+  try{await navigator.clipboard.writeText(byId('share-url').value);byId('share-status').textContent='Link copied.';}
+  catch{byId('share-url').focus();byId('share-url').select();byId('share-status').textContent='Select and copy this link.';}
+};
+byId('native-share').onclick=async()=>{
+  try{await navigator.share({title:'LinkedIn Business Card Animator',url:byId('share-url').value});}
+  catch(error){if(error.name!=='AbortError')byId('share-status').textContent='Sharing unavailable. Copy the link instead.';}
+};
+byId('cover-download').onclick=()=>{
+  if(exportJob||!sides.every(Boolean))return;
+  const c=document.createElement('canvas');[c.width,c.height]=dimensions(1080);
+  paint(c.getContext('2d'),c.width,c.height,0,faces,{...settings,startingSide:0});
+  c.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='business-card-cover.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);},'image/png');
+};
 byId('copy-link').onclick = () => void copy(toolUrl, 'Tool link copied.');
 byId('copy-caption').onclick = () => void copy('Here are both sides of my LinkedIn business card. I used two screenshots to make this loop.\n' + toolUrl, 'Caption copied.');
 
@@ -467,6 +527,7 @@ if (format) {
   byId('gif-export').classList.add('primary');
   byId('format-note').textContent = 'Video recording is unavailable here. GIF export is available.';
 }
+restoreSharedSettings();
 applySettings();
 play(running);
 void loadOwnerSample();

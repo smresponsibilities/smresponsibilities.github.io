@@ -82,6 +82,22 @@ test('card animator uploads, crops, previews and exports GIF and available video
     await page.waitForFunction(() => document.querySelector('#sample-credit').textContent === 'Original card by Shivam Mahajan');
     const demoDimensions = await page.evaluate(async () => Promise.all(['front','back'].map(async side => { const image = new Image(); image.src = './demo-'+side+'.webp'; await image.decode(); return [image.naturalWidth,image.naturalHeight]; })));
     assert.deepEqual(demoDimensions, [[480,300],[320,200]]);
+    await page.locator('#share-tool').click();
+    assert.equal(await page.locator('#share-url').inputValue(),'https://shivammahajan.com/linkedin-business-card-animation/');
+    await page.locator('#close-share').click();
+    await page.locator('[data-preset="portrait"]').click();
+    assert.equal(await page.locator('#layout').inputValue(),'portrait');
+    await page.locator('#share-settings').click();
+    const presetLink=await page.locator('#share-url').inputValue();
+    assert.ok(presetLink.includes('#settings=')&&presetLink.includes('layout=portrait'));
+    assert.ok(!presetLink.includes('data:')&&!presetLink.includes('blob:'));
+    await page.locator('#close-share').click();
+    const presetPage=await browser.newPage({reducedMotion:'reduce'});
+    await presetPage.goto(base+new URL(presetLink).hash);
+    assert.equal(await presetPage.locator('#layout').inputValue(),'portrait');
+    assert.equal(await presetPage.locator('[data-preset="portrait"]').getAttribute('aria-pressed'),'true');
+    await presetPage.close();
+    await page.locator('[data-preset="card"]').click();
     await shot('desktop');
     await page.locator('#show-back').click();
     await shot('owner-demo-back');
@@ -128,6 +144,8 @@ test('card animator uploads, crops, previews and exports GIF and available video
       const start = Date.now();
       await page.locator(`#${kind}-export`).click();
       await page.locator('#output').waitFor({ timeout: 35_000 });
+      assert.ok(await page.locator(kind==='gif'?'#result-image':'#result-video').isVisible());
+      assert.ok((await page.locator('#result-info').textContent()).includes('MB'));
       const downloadEvent = page.waitForEvent('download');
       await page.locator('#save').click();
       const download = await downloadEvent;
@@ -152,6 +170,10 @@ test('card animator uploads, crops, previews and exports GIF and available video
       if (outputDir) await download.saveAs(resolve(outputDir, 'synthetic-fixture.' + extension));
       console.log(`${extension}: ${output.length} bytes, ${Date.now() - start}ms including browser decode`);
     }
+    const coverEvent=page.waitForEvent('download');
+    await page.locator('#cover-download').click();
+    const cover=await coverEvent;assert.equal(cover.suggestedFilename(),'business-card-cover.png');
+    assert.equal((await readFile(await cover.path())).subarray(1,4).toString(),'PNG');
     await shot('export-ready');
     await page.locator('#motion').selectOption('spin');
     assert.ok(await page.locator('#output').isHidden());
