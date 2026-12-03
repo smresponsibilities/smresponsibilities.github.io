@@ -1,16 +1,18 @@
+@font-face{font-family:Manrope;src:url('./manrope.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Instrument Serif;src:url('./instrument-serif.ttf') format('truetype');font-weight:400;font-display:swap}
 :root {
   color-scheme: light;
-  --background:#f6f5f1;
+  --background:#f6f4ed;
   --surface:#fff;
-  --workspace:#e8e7e2;
+  --workspace:#e6e2d9;
   --border:#d4d5cf;
   --text:#222720;
   --muted:#555d55;
-  --accent:#235a40;
+  --accent:#263e32;
   --accent-hover:#18412e;
   --focus:#1762b0;
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;
-  font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-family: Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   font-size:15px;
   background:var(--background);color:var(--text);
 }
@@ -32,7 +34,7 @@ h1{font-size:clamp(22px,2.4vw,32px);font-weight:650;line-height:1.2;letter-spaci
 .hero p{font-size:14px;color:var(--muted);margin-top:5px}
 .hero .privacy{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:13px}
 h2,h3{font-size:14px;font-weight:650;line-height:1.4}
-.studio{display:grid;grid-template-columns:minmax(0,1fr) 344px;align-items:stretch;border:1px solid var(--border);background:var(--surface);min-height:560px}
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 356px;align-items:stretch;border:1px solid var(--border);background:var(--surface);min-height:560px}
 .preview-panel,.controls-panel{min-width:0}
 .preview-panel{display:flex;flex-direction:column;background:var(--workspace)}
 .preview-header,.section-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -125,3 +127,38 @@ dialog .exports{margin-top:14px}
   .instructions{margin:28px 0}
 }
 @media(max-width:370px){.transport{display:block}.scrub{margin-top:8px}.top nav{gap:10px}.top nav a{font-size:12px}}
+
+/* Art direction: a print-like editorial masthead over a focused, high-contrast workbench. */
+main{max-width:1380px}
+.top{height:60px}
+.brand{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.065em;font-size:22px}
+.brand svg{width:27px;height:27px}
+.hero{padding:28px 0 24px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(38px,4.2vw,64px);line-height:.98;letter-spacing:-.035em}
+.hero p{font-size:14px;font-weight:500;margin-top:9px}
+.studio{border-color:#262b25;min-height:540px;box-shadow:4px 4px 0 #c5c2b9}
+.preview-header{background:#262b25;color:#fff;border:0;padding:13px 16px}
+.preview-header h2{font-weight:700}
+.canvas-meta{display:flex;align-items:center;gap:14px;font-size:11px}
+#sample-credit{color:#d5d9d1}
+#face{color:#fff}
+.stage{background-color:#e9e5dc;background-image:linear-gradient(45deg,#ded9cf 25%,transparent 25%),linear-gradient(-45deg,#ded9cf 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#ded9cf 75%),linear-gradient(-45deg,transparent 75%,#ded9cf 75%);background-size:20px 20px;background-position:0 0,0 10px,10px -10px,-10px 0;padding:22px}
+.stage canvas{box-shadow:none;width:auto;max-height:min(56vh,560px);max-width:100%}
+.controls-panel{padding:20px 20px 18px;border-left:1px solid #262b25}
+.section-line h2{font-size:13px;letter-spacing:.01em;font-weight:800}
+.upload{border:1px solid #c4c5bc;border-radius:2px;background:#fbfaf6}
+.upload:hover{border-color:#263e32;background:#f4f2ea}
+button,select,.button{border-radius:2px;font-weight:650}
+select{font-weight:500}
+.primary{background:#263e32}
+.transport{border-top:1px solid #262b25}
+.settings-heading{padding-top:14px;margin-top:14px}
+.instructions h2{font-family:"Instrument Serif",Georgia,serif;font-size:33px;font-weight:400}
+@media(max-width:800px){
+ .top{height:52px}.hero{padding:17px 0 14px}h1{font-size:clamp(35px,9vw,45px)}
+ .hero p{margin-top:6px}.hero .privacy{font-size:12px}
+ .studio{box-shadow:2px 2px 0 #c5c2b9;min-height:0}
+ .stage{padding:12px}.stage canvas{max-height:min(28vh,260px)}
+ .controls-panel{border-left:0;border-top:1px solid #262b25;padding:14px}
+ .preview-header{padding:9px 11px}.canvas-meta{gap:6px;font-size:10px}#sample-credit{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}

@@ -6,9 +6,19 @@ const preview = byId('preview');
 const context = preview.getContext('2d');
 const format = videoFormat();
 const sample = [makeSample(false), makeSample(true)];
+let ownerSample = false;
+async function loadOwnerSample(){
+  try {
+    const images=await Promise.all(['front','back'].map(async side=>{const image=new Image();image.src='./demo-'+side+'.webp';await image.decode();const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);return c;}));
+    sample.splice(0,2,...images);ownerSample=true;
+    for(let i=0;i<2;i++)if(sides[i]?.isSample)sides[i].image=sample[i];
+    if(!exportJob&&sides.some(s=>!s||s.isSample)){refreshArtwork();resizePreview();paintPreview();}
+    byId('sample-credit').textContent='Original card by Shivam Mahajan';
+  }catch{ /* Keep the neutral built-in demo if the optional assets cannot load. */ }
+}
 const defaults = {
-  motion: 'classic', layout: 'square', duration: '5', hold: '1.5', background: '#181b23',
-  resolution: '640', perspective: '50', size: '84', radius: '0', startingSide: '0', direction: '1'
+  motion: 'classic', layout: 'card', duration: '5', hold: '1.5', background: 'transparent',
+  resolution: '640', perspective: '35', size: '96', radius: '7', startingSide: '0', direction: '1'
 };
 const portraitRatios = { square: 1, portrait: 1.25, story: 16 / 9 };
 const fullCrop = [0, 0, 0, 0];
@@ -34,7 +44,7 @@ function notify(message, error = false) {
 }
 
 function dimensions(width) {
-  const ratio = portraitRatios[settings.layout];
+  const ratio = settings.layout === 'card' ? (faces?.[0] ? faces[0].height/faces[0].width : .625)*1.10 : portraitRatios[settings.layout];
   return [width, Math.round(width * ratio / 2) * 2];
 }
 
@@ -47,6 +57,12 @@ function readSettings() {
   return next;
 }
 
+function resizePreview(){
+  const ratio = settings.layout === 'card' ? (faces?.[0] ? faces[0].height/faces[0].width : .625)*1.10 : portraitRatios[settings.layout];
+  const width=Math.round(Math.min(1000,720/ratio)/2)*2;
+  const [w,h]=dimensions(width);
+  if(preview.width!==w||preview.height!==h){preview.width=w;preview.height=h;}
+}
 function paintPreview() {
   const face = paint(context, preview.width, preview.height, time, faces, settings);
   const label = (sides[face] && !sides[face].isSample ? '' : 'Sample · ') + (face ? 'Back' : 'Front');
@@ -141,13 +157,14 @@ function statusForArtwork() {
     notify('The sides have different shapes. The reverse fits inside the front’s proportions. Crop either side to adjust.');
     return;
   }
-  notify('Both sides ready.');
+  notify('Both sides ready. Review the crop before export.');
 }
 
 function syncArtwork() {
   clearOutput();
   sides.forEach((_, i) => updateSide(i));
   refreshArtwork();
+  resizePreview();
   paintPreview();
   updateControls();
   statusForArtwork();
@@ -185,7 +202,7 @@ async function loadImage(i, file) {
     exactImage.height = image.naturalHeight;
     exactImage.getContext('2d').drawImage(image, 0, 0);
     if (sides[i]?.url) URL.revokeObjectURL(sides[i].url);
-    sides[i] = { image: exactImage, name: file.name || 'Image', url, crop: fullCrop };
+    sides[i] = { image: exactImage, name: file.name || 'Image', url, crop: guessCrop(exactImage) ?? fullCrop };
     loading[i] = false;
     time = i === settings.startingSide ? 0 : settings.duration / 2;
     syncArtwork();
@@ -214,13 +231,8 @@ function applySettings() {
   settings = next;
   byId('seconds').value = settings.duration + ' s';
   byId('hold-label').value = settings.hold + ' s';
-  const width = Math.round(720 / portraitRatios[settings.layout] / 2) * 2;
-  const [w, h] = dimensions(width);
-  if (preview.width !== w || preview.height !== h) {
-    preview.width = w;
-    preview.height = h;
-  }
   if (changingFaces) refreshArtwork();
+  resizePreview();
   clearOutput();
   updateControls();
   paintPreview();
@@ -328,7 +340,7 @@ byId('demo').onclick = () => {
 byId('reset').onclick = () => {
   clearSides();
   for (const [key, value] of Object.entries(defaults)) byId(key).value = value;
-  byId('shadow').checked = true;
+  byId('shadow').checked = false;
   time = 0;
   applySettings();
   syncArtwork();
@@ -354,10 +366,11 @@ async function exportGif(canvas, artwork, opts, signal, update) {
   const { encoder, palette, quantizer } = await import('./gif.mjs');
   const { width, height } = canvas;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
-  const colors = palette(artwork, opts.background);
-  const quantize = quantizer(colors);
-  const writer = encoder(width, height, colors);
-  const frames = Math.min(Math.round(opts.duration * 16), Math.floor(36_152_320 / (width * height)));
+  const transparent = opts.background === 'transparent';
+  const colors = palette(artwork, transparent ? '#000000' : opts.background);
+  const quantize = quantizer(colors, transparent);
+  const writer = encoder(width, height, colors, transparent);
+  const frames = Math.min(Math.round(opts.duration * 25), Math.floor(36_152_320 / (width * height)));
   let lastAngle;
   let pixels;
   let delay = 0;
@@ -398,7 +411,7 @@ async function exportFile(kind) {
     const update = amount => { meter.value = Math.floor(amount * 100); };
     const blob = kind === 'gif'
       ? await exportGif(canvas, faces, settings, controller.signal, update)
-      : await recordVideo(canvas, faces, settings, format, controller.signal, update);
+      : await recordVideo(canvas, faces, {...settings, background:settings.background==='transparent'?'#ffffff':settings.background}, format, controller.signal, update);
     controller.signal.throwIfAborted();
     const name = 'business-card-animation.' + type.extension;
     output = { url: URL.createObjectURL(blob), file: new File([blob], name, { type: blob.type }) };
@@ -447,8 +460,8 @@ byId('copy-caption').onclick = () => void copy('Here are both sides of my Linked
 if (format) {
   byId('video-export').textContent = 'Export ' + format.label;
   byId('format-note').textContent = format.extension === 'mp4'
-    ? 'MP4 records the loop in real time. Keep this tab open while it exports.'
-    : 'This browser offers WebM. Use GIF if your destination does not accept WebM.';
+    ? 'MP4 uses white when transparency is selected. GIF keeps transparency. Keep the tab open during export.'
+    : 'WebM uses white when transparency is selected. GIF keeps transparency.';
 } else {
   byId('video-export').hidden = true;
   byId('gif-export').classList.add('primary');
@@ -456,3 +469,4 @@ if (format) {
 }
 applySettings();
 play(running);
+void loadOwnerSample();

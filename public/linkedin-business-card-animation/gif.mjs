@@ -62,7 +62,7 @@ export function palette(images, background) {
   return table;
 }
 
-export function quantizer(table) {
+export function quantizer(table, transparent = false) {
   const cache = new Int16Array(32768);
   cache.fill(-1);
   const [backgroundR, backgroundG, backgroundB] = table[0];
@@ -70,11 +70,12 @@ export function quantizer(table) {
     const indexed = new Uint8Array(rgba.length / 4);
     for (let i = 0, j = 0; i < rgba.length; i += 4, j++) {
       const r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
-      if (r === backgroundR && g === backgroundG && b === backgroundB) continue;
+      if (transparent ? rgba[i+3] < 128 : r === backgroundR && g === backgroundG && b === backgroundB) continue;
       const key = (r >> 3) * 1024 + (g >> 3) * 32 + (b >> 3);
       if (cache[key] < 0) {
         let best = Infinity;
         for (const [index, [red, green, blue]] of table.entries()) {
+          if (transparent && index === 0) continue;
           const distance = (red - r) ** 2 + (green - g) ** 2 + (blue - b) ** 2;
           if (distance < best) {
             best = distance;
@@ -130,7 +131,7 @@ function lzw(indices) {
   return Uint8Array.from(bytes);
 }
 
-export function encoder(width, height, table) {
+export function encoder(width, height, table, transparent = false) {
   const parts = [];
   const bytes = (...values) => parts.push(Uint8Array.from(values));
   const littleEndian = value => [value & 255, value >> 8 & 255];
@@ -145,7 +146,7 @@ export function encoder(width, height, table) {
 
   return {
     frame(indices, delay) {
-      bytes(0x21, 0xf9, 4, 4, ...littleEndian(delay), 0, 0);
+      bytes(0x21, 0xf9, 4, transparent ? 9 : 4, ...littleEndian(delay), 0, 0);
       bytes(0x2c, 0, 0, 0, 0, ...littleEndian(width), ...littleEndian(height), 0, 8);
       const compressed = lzw(indices);
       for (let i = 0; i < compressed.length; i += 255) {

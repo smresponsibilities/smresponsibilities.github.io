@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { chromium } from 'playwright-core';
 
 const outputDir = process.env.CARD_ARTIFACTS_DIR;
-const mimeTypes = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.png': 'image/png' };
+const mimeTypes = { '.html': 'text/html', '.css': 'text/css', '.mjs': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.ttf':'font/ttf' };
 
 async function startServer() {
   const publicDir = resolve('public');
@@ -90,7 +90,7 @@ test('card animator uploads, crops, previews and exports GIF and available video
     await page.waitForFunction(() => !document.querySelector('#gif-export').disabled);
     for (const id of ['crop0', 'crop1']) {
       await page.locator('#' + id).click();
-      assert.equal(await page.locator('#left').inputValue(), '0');
+      assert.ok(+await page.locator('#left').inputValue() > 0, 'auto-crop applied before review');
       await page.getByRole('button', {name:'Try suggested crop'}).click();
       assert.ok(+await page.locator('#top').inputValue() > 15);
       if (id === 'crop1') await shot('crop-dark-screenshot');
@@ -128,11 +128,11 @@ test('card animator uploads, crops, previews and exports GIF and available video
       const filename = download.suggestedFilename();
       const output = await readFile(await download.path());
       const extension = filename.split('.').at(-1);
-      if (kind === 'gif') assert.equal(output.subarray(0, 6).toString(), 'GIF89a');
+      if (kind === 'gif') {assert.equal(output.subarray(0, 6).toString(), 'GIF89a');assert.ok(output.readUInt16LE(6)>output.readUInt16LE(8),'tight landscape GIF');assert.ok(output.includes(Buffer.from([0x21,0xf9,4,9])),'transparent disposal GCE');}
       if (extension === 'mp4') assert.equal(output.subarray(4, 8).toString(), 'ftyp');
       if (extension === 'webm') assert.equal(output.subarray(0, 4).toString('hex'), '1a45dfa3');
       if (kind === 'gif') {
-        await page.evaluate(async url => { const image = new Image(); image.src = url; await image.decode(); }, await page.locator('#save').getAttribute('href'));
+        await page.evaluate(async url => { const image = new Image(); image.src = url; await image.decode();const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;const g=c.getContext('2d');g.drawImage(image,0,0);if(g.getImageData(0,0,1,1).data[3]!==0)throw Error('GIF corner not transparent'); }, await page.locator('#save').getAttribute('href'));
       } else {
         await page.evaluate(async url => {
           const video = document.createElement('video');

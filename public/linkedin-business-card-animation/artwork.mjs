@@ -29,7 +29,7 @@ export function makeSample(back) {
 export function guessCrop(image) {
   const originalWidth = image.width;
   const originalHeight = image.height;
-  const scale = Math.min(1, 360 / Math.max(originalWidth, originalHeight));
+  const scale = Math.min(1, 720 / Math.max(originalWidth, originalHeight));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(originalWidth * scale);
   canvas.height = Math.round(originalHeight * scale);
@@ -93,8 +93,8 @@ export function guessCrop(image) {
   const drift = Math.max(percentile(band.lefts, .9) - left, right - percentile(band.rights, .1));
   if (drift > width * .06 || aspect < .85 || aspect > 3.2 || left < 3 || right >= width - 3) return null;
   if (band.firstRow <= 2 || band.lastRow >= height - 3 || bodyHeight > height * .94) return null;
-  return [Math.max(0, left - 2) / width, Math.max(0, band.firstRow - 2) / height,
-    Math.max(0, width - right - 3) / width, Math.max(0, height - band.lastRow - 3) / height];
+  return [Math.max(0, left + 1) / width, Math.max(0, band.firstRow + 1) / height,
+    Math.max(0, width - right) / width, Math.max(0, height - band.lastRow) / height];
 }
 
 export function cropRect(image, [left, top, right, bottom]) {
@@ -117,7 +117,8 @@ export function prepareFaces(sides, radius) {
     ctx.roundRect(0, 0, width, height, Math.min(width, height) * radius / 100);
     ctx.clip();
     const rect = rectangles[index];
-    const scale = Math.min(width / rect[2], height / rect[3]);
+    const nearMatch = Math.abs(Math.log((rect[2] / rect[3]) / ratio)) < .035;
+    const scale = (nearMatch ? Math.max : Math.min)(width / rect[2], height / rect[3]);
     const drawnWidth = rect[2] * scale;
     const drawnHeight = rect[3] * scale;
     ctx.fillStyle = '#181b23';
@@ -138,42 +139,82 @@ export function angleAt(time, settings) {
     : Math.PI * (Math.floor(t / half) + eased)) + (settings.startingSide ? Math.PI : 0);
 }
 
+// A planar texture in homogeneous clip coordinates. The rasterizer performs
+// perspective-correct interpolation; there are no independently drawn strip seams.
+const pipelines = new WeakMap();
+function pipeline(ctx) {
+  if (pipelines.has(ctx)) return pipelines.get(ctx);
+  let result = null;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { alpha:true, premultipliedAlpha:true, antialias:true, preserveDrawingBuffer:true });
+    if (!gl) throw Error('WebGL unavailable');
+    const compile = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader,source); gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+      return shader;
+    };
+    const program=gl.createProgram();
+    gl.attachShader(program,compile(gl.VERTEX_SHADER,
+      'attribute vec2 p; uniform vec3 geometry; uniform float depth; varying vec2 uv; void main(){uv=vec2((p.x+1.0)*0.5,(1.0-p.y)*0.5);gl_Position=vec4(p.x*geometry.x*geometry.z,p.y*geometry.y,0.0,1.0-p.x*depth); }'));
+    gl.attachShader(program,compile(gl.FRAGMENT_SHADER,
+      'precision mediump float; varying vec2 uv; uniform sampler2D card; void main(){gl_FragColor=texture2D(card,uv);}'));
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const buffer=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
+    const position=gl.getAttribLocation(program,'p');
+    gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+    gl.uniform1i(gl.getUniformLocation(program,'card'),0);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    const textures=[gl.createTexture(),gl.createTexture()];
+    const loaded=[null,null];
+    result={canvas,gl,program,geometry:gl.getUniformLocation(program,'geometry'),depth:gl.getUniformLocation(program,'depth'),textures,loaded};
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pipelines.set(ctx,null)});
+  } catch { /* Preserve a CPU fallback on unsupported or restricted GPUs. */ }
+  pipelines.set(ctx,result);return result;
+}
+function gpuFace(ctx,width,height,face,side,c,depth,cardWidth,cardHeight) {
+  const p=pipeline(ctx); if(!p||p.gl.isContextLost())return false;
+  const {gl,canvas}=p;
+  if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  gl.viewport(0,0,width,height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.useProgram(p.program);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,p.textures[side]);
+  if(p.loaded[side]!==face){
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,face);
+    for(const [name,value] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,name,value);
+    p.loaded[side]=face;
+  }
+  gl.uniform3f(p.geometry,cardWidth/width,cardHeight/height,c);
+  gl.uniform1f(p.depth,depth);gl.drawArrays(gl.TRIANGLES,0,6);
+  ctx.drawImage(canvas,0,0);return true;
+}
 export function paint(ctx, width, height, time, frames, settings) {
-  ctx.fillStyle = settings.background;
-  ctx.fillRect(0, 0, width, height);
-  const angle = angleAt(time, settings) * settings.direction;
-  const cosine = Math.cos(angle);
-  const sine = Math.sin(angle);
-  const side = cosine < 0 ? 1 : 0;
-  const face = frames[side];
-  const ratio = face.width / face.height;
-  const cardWidth = Math.min(width * settings.size / 100, height * .73 * ratio);
-  const cardHeight = cardWidth / ratio;
-  const projected = Math.abs(cosine);
-  if (settings.shadow) {
-    ctx.fillStyle = '#0003';
-    ctx.beginPath();
-    ctx.ellipse(width / 2, height / 2 + cardHeight / 2 + height * .015,
-      cardWidth * (.14 + .26 * projected), height * .009, 0, 0, Math.PI * 2);
-    ctx.fill();
+  ctx.clearRect(0,0,width,height);
+  if(settings.background!=='transparent'){ctx.fillStyle=settings.background;ctx.fillRect(0,0,width,height);}
+  const angle=angleAt(time,settings)*settings.direction;
+  const cosine=Math.cos(angle), sine=Math.sin(angle), side=cosine<0?1:0, face=frames[side];
+  const ratio=face.width/face.height;
+  const tight=settings.layout==='card';
+  const cardWidth=Math.min(width*settings.size/100,height*(tight?.92:.86)*ratio);
+  const cardHeight=cardWidth/ratio;
+  const c=Math.abs(cosine);
+  const depth=sine*(side?-1:1)*settings.perspective/100*.12;
+  if(settings.shadow){
+    ctx.fillStyle='#0002';ctx.beginPath();ctx.ellipse(width/2,height/2+cardHeight/2+height*.012,cardWidth*(.14+.25*c),Math.max(1,height*.006),0,0,Math.PI*2);ctx.fill();
   }
-  if (projected < .007) {
-    ctx.fillStyle = '#88838e';
-    ctx.fillRect(width / 2 - width * .0015, (height - cardHeight) / 2, width * .003, cardHeight);
-    return side;
-  }
-  const depth = sine * (side ? -1 : 1) * settings.perspective / 100;
-  const strips = 112;
-  for (let i = 0; i < strips; i++) {
-    const a = i / strips - .5;
-    const b = (i + 1) / strips - .5;
-    const leftScale = 1 / (1 - a * depth * .43);
-    const rightScale = 1 / (1 - b * depth * .43);
-    const scale = (leftScale + rightScale) / 2;
-    const left = width / 2 + a * cardWidth * projected * leftScale;
-    const right = width / 2 + b * cardWidth * projected * rightScale;
-    ctx.drawImage(face, i * face.width / strips, 0, face.width / strips, face.height,
-      left, (height - cardHeight * scale) / 2, right - left + .45, cardHeight * scale);
+  if(c<.009){ctx.fillStyle='#393a39';ctx.fillRect(width/2-Math.max(1,width*.0015),(height-cardHeight)/2,Math.max(2,width*.003),cardHeight);return side;}
+  if(gpuFace(ctx,width,height,face,side,c,depth,cardWidth,cardHeight))return side;
+  // Software fallback: columns at native output resolution, no repeated overlapping seams.
+  const strips=Math.max(32,Math.min(face.width,Math.ceil(cardWidth*c)));
+  for(let i=0;i<strips;i++){
+    const a=i/strips-.5,b=(i+1)/strips-.5;
+    const l=1/(1-2*a*depth),r=1/(1-2*b*depth),k=(l+r)/2;
+    const x1=Math.round(width/2+a*cardWidth*c*l),x2=Math.round(width/2+b*cardWidth*c*r);
+    if(x2<=x1)continue;
+    ctx.drawImage(face,i*face.width/strips,0,face.width/strips,face.height,x1,(height-cardHeight*k)/2,x2-x1,cardHeight*k);
   }
   return side;
 }

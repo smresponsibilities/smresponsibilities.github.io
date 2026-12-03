@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f1">
+  <meta name="theme-color" content="#f6f4ed">
   <title>LinkedIn Business Card Animation | GIF &amp; Video Maker</title>
   <meta name="description" content="Turn two LinkedIn business card screenshots into one rotating GIF or video. Crop both sides, preview the flip and export privately in your browser.">
   <link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">
@@ -44,12 +44,12 @@
       <nav aria-label="Site"><a href="/blog/how-to-animate-linkedin-business-card/">Guide</a><a href="/">Portfolio ↗</a></nav>
     </header>
     <div class="hero">
-      <div><h1>LinkedIn Business Card Animator</h1><p>Show both sides in one GIF or video.</p></div>
+      <div><h1>LinkedIn Business Card Animator</h1><p>Two screenshots. One rotating card. Ready to post.</p></div>
       <p class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Images stay on your device</p>
     </div>
     <div class="studio">
       <section class="preview-panel" aria-labelledby="preview-heading">
-        <div class="preview-header"><h2 id="preview-heading">Canvas</h2><span id="face">Sample · Front</span></div>
+        <div class="preview-header"><h2 id="preview-heading">Canvas</h2><span class="canvas-meta"><span id="sample-credit">Demo card</span><span id="face">Sample · Front</span></span></div>
         <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
         <div class="transport"><div class="preview-controls">
           <button id="play" type="button">Pause</button>
@@ -79,25 +79,25 @@
             <button class="text-button" id="crop1" type="button" disabled>Crop back</button>
           </div>
         </div>
-        <p class="hint" id="crop-hint">Review each crop for private details before sharing.</p>
+        <p class="hint" id="crop-hint">Card edges are detected automatically. Review each crop before sharing.</p>
         <div class="section-line settings-heading"><h2>02 &nbsp; Animation</h2></div>
         <div class="fields">
           <label>Motion<select id="motion"><option value="classic">Classic flip</option><option value="spin">Continuous spin</option></select></label>
-          <label>Layout<select id="layout"><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
+          <label>Layout<select id="layout"><option value="card">Card only · tight crop</option><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
         </div>
         <details id="advanced">
           <summary>Advanced settings</summary>
           <div class="fields">
             <label>Loop length <output id="seconds">5 s</output><input id="duration" type="range" min="3" max="8" step=".5" value="5"></label>
             <label>Hold per side <output id="hold-label">1.5 s</output><input id="hold" type="range" min=".5" max="2" step=".25" value="1.5"></label>
-            <label>Background<select id="background"><option value="#181b23">Charcoal</option><option value="#08090d">Black</option><option value="#f4ecdc">Cream</option><option value="#21334e">Deep blue</option></select></label>
+            <label>Background<select id="background"><option value="transparent">Transparent GIF</option><option value="#ffffff">White</option><option value="#181b23">Charcoal</option><option value="#08090d">Black</option><option value="#f4ecdc">Cream</option><option value="#21334e">Deep blue</option></select></label>
             <label>Direction<select id="direction"><option value="1">Right to left</option><option value="-1">Left to right</option></select></label>
             <label>Starting side<select id="startingSide"><option value="0">Front</option><option value="1">Back</option></select></label>
             <label>GIF size<select id="resolution"><option value="640">640 px wide</option><option value="800">800 px wide</option></select></label>
-            <label>Perspective<input id="perspective" type="range" min="0" max="100" value="50"></label>
-            <label>Card size<input id="size" type="range" min="60" max="92" value="84"></label>
-            <label>Corner radius<input id="radius" type="range" min="0" max="8" value="0"></label>
-            <label class="check"><input id="shadow" type="checkbox" checked> Show shadow</label>
+            <label>Perspective<input id="perspective" type="range" min="0" max="100" value="35"></label>
+            <label>Card size<input id="size" type="range" min="60" max="98" value="96"></label>
+            <label>Corner radius<input id="radius" type="range" min="0" max="8" value="7"></label>
+            <label class="check"><input id="shadow" type="checkbox"> Show shadow</label>
           </div>
         </details>
         <div class="utility">
@@ -126,7 +126,7 @@
       <h2 id="instruction-heading">How to animate your LinkedIn business card</h2>
       <ol>
         <li><strong>Capture both faces.</strong> Open your <a href="https://members.linkedin.com/business-card">business card on the LinkedIn mobile app</a>. Take a screenshot of the front, then turn the card over and take the back.</li>
-        <li><strong>Review the edges.</strong> Choose Front and Back above. Open each crop to trim app controls and hide details you don’t want to post. Use the automatic suggestion if it fits the whole card.</li>
+        <li><strong>Review the edges.</strong> Choose Front and Back above. The tool suggests a tight crop automatically; open each crop to trim app controls and hide details you don’t want to post. Use the automatic suggestion if it fits the whole card.</li>
         <li><strong>Preview and export.</strong> Tap Front and Back to check that both sides read well. Use MP4 if available for a LinkedIn video post. GIF export works without a video encoder.</li>
       </ol>
       <p><a href="/blog/how-to-animate-linkedin-business-card/">Read the full posting guide</a> for capture, crop and format tips.</p>
