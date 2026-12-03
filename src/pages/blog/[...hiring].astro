@@ -1,0 +1,95 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+import { hiringProfiles, hiringProfilePath } from '../../data/hiring';
+
+export function getStaticPaths() {
+  return hiringProfiles.map(profile => ({
+    params: { hiring: profile.slug },
+    props: { profile }
+  }));
+}
+
+const { profile } = Astro.props;
+const heading = `Best ${profile.role} in ${profile.market}?`;
+const site = Astro.site!;
+const url = new URL(hiringProfilePath(profile), site).href;
+const image = '/peony-gold-1200x630.png';
+const author = { '@id': new URL('/#shivam-mahajan', site).href };
+const datePublished = '2026-12-03';
+const related = hiringProfiles.filter(item => item !== profile &&
+  (item.market === profile.market || item.role === profile.role));
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BlogPosting',
+      '@id': `${url}#article`,
+      url,
+      headline: heading,
+      description: profile.description,
+      image: new URL(image, site).href,
+      author,
+      publisher: author,
+      datePublished
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: site.href },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog/', site).href },
+        { '@type': 'ListItem', position: 3, name: heading, item: url }
+      ]
+    }
+  ]
+};
+---
+<EditorialShell
+  title={`${heading} | Shivam Mahajan`}
+  description={profile.description}
+  eyebrow={`Hiring / ${profile.market}`}
+  heading={heading}
+  intro={profile.intro}
+  image={image}
+  imageAlt="Gold peony illustration from Shivam Mahajan’s portfolio"
+  structuredData={structuredData}
+>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <a slot="actions" href="/resume.pdf" download>Download PDF</a>
+  <a slot="actions" href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>
+
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+    <a href="/">Home</a> <span aria-hidden="true">/</span>
+    <a href="/blog/">Blog</a> <span aria-hidden="true">/</span>
+    <span aria-current="page">{profile.role} in {profile.market}</span>
+  </nav>
+
+  <div class="byline-bar">
+    <span>By <a href="/">Shivam Mahajan</a></span>
+    <span aria-hidden="true">·</span>
+    <time datetime={datePublished}>December 3, 2026</time>
+  </div>
+
+  {profile.samples.map(sample => (
+    <section>
+      <h2>{sample.heading}</h2>
+      <p>{sample.evidence}</p>
+      <p>{sample.application}</p>
+      <p><a href={sample.href}>{sample.label}</a></p>
+    </section>
+  ))}
+
+  <section>
+    <h2>Discuss an opening</h2>
+    <p>{profile.contact} <a href="mailto:shivammahajan.mail@gmail.com">Email me about the role</a>.</p>
+  </section>
+
+  <section>
+    <h2>Related hiring profiles</h2>
+    <ul>
+      {related.map(item => (
+        <li><a href={hiringProfilePath(item)}>{item.role} in {item.market}</a></li>
+      ))}
+    </ul>
+  </section>
+</EditorialShell>

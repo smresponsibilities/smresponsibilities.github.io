@@ -2,6 +2,7 @@
 import EditorialShell from '../../components/EditorialShell.astro';
 import DaysTimeline from '../../components/DaysTimeline.astro';
 import allPosts from '../../data/linkedin-posts.json';
+import { hiringProfiles, hiringProfilePath } from '../../data/hiring';
 import { linkedInEmbedUrl } from '../../utils/linkedin.mjs';
 
 const posts = [...allPosts].sort((a, b) => b.day - a.day);
@@ -114,6 +115,16 @@ const structuredData = {
   structuredData={structuredData}
 >
   
+  <section>
+    <h2>Engineering hiring profiles</h2>
+    <ul>
+      {hiringProfiles.map(profile => (
+        <li><a href={hiringProfilePath(profile)}>{profile.role} in {profile.market}</a></li>
+      ))}
+      <li><a href="/blog/best-way-to-validate-data-pipeline/">What’s the best way to validate a data pipeline?</a></li>
+    </ul>
+  </section>
+
   <section aria-labelledby="featured-post"><span class="eyebrow">Selected update / Day {latest.day}</span><h2 id="featured-post">LinkedIn post from {latest.date}</h2><p>Read the original post{embedUrl ? ' or choose an embedded view.' : '.'}</p>
     <div class="actions">
       {postUrl ? (

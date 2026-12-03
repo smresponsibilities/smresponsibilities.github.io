@@ -1,0 +1,51 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'What’s the best way to validate a data pipeline?';
+const title = 'Best Way to Validate a Data Pipeline | Shivam Mahajan';
+const description = 'Use row counts, per-key reconciliation, and replay checks to catch missing and duplicate records. A worked example by Shivam Mahajan.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  url,
+  headline: heading,
+  description,
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+  datePublished: '2026-12-03'
+};
+---
+<EditorialShell title={title} description={description} eyebrow="Data engineering notes" heading={heading}
+  intro="Start with row counts for the same input window. Then compare records by key and test a replay. One missing event and one duplicate can cancel out in the totals."
+  structuredData={structuredData}>
+  <a slot="actions" href="/resume/">View resume</a>
+  <a slot="actions" href="/blog/best-backend-and-data-engineer-in-bengaluru/">Backend and data engineering profile</a>
+
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  <section>
+    <h2>Compare the same batch on both sides</h2>
+    <p>For a one-row-per-event load, give each batch a boundary both systems can identify, such as a batch ID or a recorded offset range. Count accepted source events and committed destination rows within that boundary. Account for rejected records explicitly. For a pipeline that aggregates or filters data, define the expected output at its own grain before making the comparison.</p>
+  </section>
+
+  <section>
+    <h2>Check what a matching count can hide</h2>
+    <p>In this synthetic batch, the source and destination both contain three rows. Counting by event ID finds two discrepancies.</p>
+    <table>
+      <caption>Event counts for one batch</caption>
+      <thead><tr><th scope="col">Event ID</th><th scope="col">Source count</th><th scope="col">Destination count</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">101</th><td>1</td><td>1</td><td>Match</td></tr>
+        <tr><th scope="row">102</th><td>1</td><td>2</td><td>Duplicate</td></tr>
+        <tr><th scope="row">103</th><td>1</td><td>0</td><td>Missing</td></tr>
+      </tbody>
+    </table>
+    <p>Group each side by event ID, then use a full outer join on those groups and compare the counts, treating an absent group as zero. That also surfaces keys present only in the destination. If a matching key can still carry the wrong value, compare the fields that matter after applying the expected transformation.</p>
+  </section>
+
+  <section>
+    <h2>Replay the same batch and reconcile again</h2>
+    <p>Test a retry after an interrupted write. For a load designed to be idempotent, replaying the same input should leave the destination at the same expected state. Check both the batch count and the counts by key after the replay. Record the batch boundary and a sample of mismatches so someone investigating can reproduce the comparison.</p>
+  </section>
+</EditorialShell>
