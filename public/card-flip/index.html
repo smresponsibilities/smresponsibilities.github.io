@@ -1,45 +1,160 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111319"><meta name="description" content="Turn both sides of your LinkedIn business card into a looping 3D flip GIF. Adjust the speed and background and export privately in your browser.">
-<title>LinkedIn Business Card Animator | Free 3D GIF Maker</title>
-<link rel="canonical" href="https://shivammahajan.com/card-flip/">
-<meta property="og:site_name" content="SM’S DEX">
-<meta property="og:type" content="website">
-<meta property="og:title" content="LinkedIn Business Card Animator | Free 3D GIF Maker">
-<meta property="og:description" content="Turn both sides of your LinkedIn business card into a looping 3D flip GIF. Adjust the speed and background and export privately in your browser.">
-<meta property="og:url" content="https://shivammahajan.com/card-flip/">
-<meta property="og:image" content="https://shivammahajan.com/card-flip/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Front and back of a fictional business card beside a flip arrow">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="LinkedIn Business Card Animator | Free 3D GIF Maker">
-<meta name="twitter:description" content="Turn both sides of your LinkedIn business card into a looping 3D flip GIF. Adjust the speed and background and export privately in your browser.">
-<meta name="twitter:image" content="https://shivammahajan.com/card-flip/share.png">
-<meta name="twitter:image:alt" content="Front and back of a fictional business card beside a flip arrow">
-<style>
-:root{color-scheme:dark;--bg:#111319;--panel:#1b1e26;--line:#353943;--text:#f6f3eb;--muted:#adb1bc;--accent:#ffce79}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--text)}main{max-width:1120px;margin:auto;padding:28px 20px 56px}header{display:flex;align-items:center;justify-content:space-between;gap:12px}a{color:var(--accent);text-underline-offset:4px}h1{font-size:clamp(2.4rem,6vw,4.2rem);letter-spacing:-.065em;line-height:1.02;margin:40px 0 12px}h2{font-size:1.15rem;margin:0 0 14px}p{color:var(--muted);margin:0 0 18px}.eyebrow{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:700}.layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}.stage{border-radius:12px;overflow:hidden;background:#181b21;aspect-ratio:1;display:grid;place-items:center}canvas{display:block;width:100%;height:auto}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.uploads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}.upload{display:block;position:relative;cursor:pointer;border:1px dashed #666d7d;border-radius:13px;padding:13px;min-height:105px;background:#151820}.upload strong{display:block}.upload small{display:block;color:var(--muted);overflow-wrap:anywhere}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.upload:focus-within{outline:2px solid var(--accent)}.upload img{width:100%;height:76px;object-fit:contain;margin-top:8px;display:none}.upload img[src]{display:block}label{font-size:.9rem}select,input[type=range]{width:100%;margin:8px 0 16px}select,button{font:inherit;border:1px solid var(--line);background:#252936;color:var(--text);padding:10px 14px;border-radius:10px}button{cursor:pointer;font-weight:650}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);color:#21180d;border-color:transparent;flex:1}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.check{display:flex;align-items:center;gap:8px;margin:0 0 16px}.check input{accent-color:var(--accent)}.status{min-height:1.6em;margin-top:12px;font-size:.86rem;color:var(--muted);overflow-wrap:anywhere}footer{margin-top:30px;color:var(--muted);font-size:.85rem}.hint{font-size:.85rem;margin-bottom:12px}#output{display:none;margin-top:12px}#output.visible{display:block}#output img{width:100%;max-width:250px;border-radius:10px;display:block;margin-top:10px}@media(max-width:740px){.layout{grid-template-columns:1fr}h1{margin-top:28px}.panel{padding:15px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
-</style></head><body><main><header><a href="/">SM / Portfolio</a><span class="eyebrow">Free creative tool</span></header><h1>LinkedIn Business Card Animator</h1><p>Turn the front and back of your business card into a smooth, looping 3D GIF. Designed for sharing in a LinkedIn post.</p><div class="layout"><section class="panel" aria-label="Animation preview"><h2>Live preview</h2><div class="stage"><canvas id="preview" width="800" height="800" role="img" aria-label="Rotating business card preview"></canvas></div><div class="row" style="margin-top:12px"><button id="play" type="button">Pause</button><button id="swap" type="button" disabled>Swap sides</button><span id="face" class="hint" style="margin:0">Sample card</span></div></section><section class="panel"><h2>Make it yours</h2><p class="hint">Take a screenshot of each side of your card. Upload them here, in either order.</p><div class="uploads"><label class="upload"><strong>01 / Front</strong><small id="name0">Choose image</small><img id="thumb0" alt="Front thumbnail"><input type="file" id="file0" accept="image/*" aria-label="Upload front image"></label><label class="upload"><strong>02 / Back</strong><small id="name1">Choose image</small><img id="thumb1" alt="Back thumbnail"><input type="file" id="file1" accept="image/*" aria-label="Upload back image"></label></div><label class="check"><input id="crop" type="checkbox" checked> Auto-trim solid screenshot margins</label><p class="hint">If the crop is incorrect, turn off auto-trim or crop your screenshots in Photos first.</p><label for="duration">Loop duration: <output id="seconds">5</output> seconds</label><input id="duration" type="range" min="3" max="8" step="0.5" value="5"><label for="background">Canvas background</label><select id="background"><option value="#181b21">Charcoal</option><option value="#0b0b0c">Black</option><option value="#f4f0e7">Cream</option><option value="#20324b">Deep blue</option></select><label for="resolution">GIF size</label><select id="resolution"><option value="640">640 × 640 · smaller</option><option value="800" selected>800 × 800 · sharper</option></select><div class="row"><button id="export" class="primary" disabled>Export looping GIF</button><button id="reset">Reset</button></div><div id="status" class="status" role="status" aria-live="polite">Upload both sides to export.</div><div id="output"><a id="save" download="card-flip.gif">Save GIF again</a><img id="gif" alt="Exported looping card GIF"></div><p class="hint" style="margin-top:18px">Your screenshots stay on this device. No login, tracking code, upload server, or external image library is used by this tool.</p></section></div><footer>Independent tool by <a href="/">Shivam Mahajan</a>. Not affiliated with LinkedIn. GIFs use a limited color palette; preview quality may differ from export.</footer></main><script>
-'use strict';
-const $=id=>document.getElementById(id), canvas=$('preview'), ctx=canvas.getContext('2d'), raw=[null,null], faces=[null,null], urls=[null,null];let running=!matchMedia('(prefers-reduced-motion: reduce)').matches, origin=performance.now(), elapsed=0, busy=false, outUrl=null;
-const defaults={duration:'5',background:'#181b21',resolution:'800'};
-function rounded(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else{c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}}
-function sample(back){let s=document.createElement('canvas');s.width=800;s.height=500;let c=s.getContext('2d');c.fillStyle=back?'#263b42':'#131820';c.fillRect(0,0,800,500);c.strokeStyle=back?'#85b5a8':'#3b4552';c.lineWidth=2;for(let i=0;i<7;i++){rounded(c,25+i*23,25+i*17,750-i*46,450-i*34,45);c.stroke()}c.fillStyle='#ffce79';c.font='bold 26px system-ui';c.fillText('CARD FLIP / SAMPLE',54,82);c.fillStyle='#f6f3eb';c.font='bold 64px system-ui';c.fillText(back?'Make it yours.':'Hello, world.',54,265);c.font='26px system-ui';c.fillText(back?'Upload the reverse side.':'Upload your own screenshots.',56,322);return s}
-const samples=[sample(false),sample(true)];
-function imageCrop(im){const w=im.naturalWidth,h=im.naturalHeight;if(!$('crop').checked)return [0,0,w,h];const sc=Math.min(1,360/Math.max(w,h)),tw=Math.max(1,Math.round(w*sc)),th=Math.max(1,Math.round(h*sc));let c=document.createElement('canvas');c.width=tw;c.height=th;const a=c.getContext('2d',{willReadFrequently:true});a.drawImage(im,0,0,tw,th);const d=a.getImageData(0,0,tw,th).data;const pix=(x,y)=>{let i=(y*tw+x)*4;return [d[i],d[i+1],d[i+2],d[i+3]]};const corners=[pix(0,0),pix(tw-1,0),pix(0,th-1),pix(tw-1,th-1)],bg=corners[0];const dist=p=>Math.max(...p.map((v,i)=>Math.abs(v-bg[i])));if(corners.some(p=>dist(p)>14))return [0,0,w,h];let minX=tw,minY=th,maxX=-1,maxY=-1;for(let y=0;y<th;y++){let n=0,l=tw,r=-1;for(let x=0;x<tw;x++)if(dist(pix(x,y))>8){n++;l=Math.min(l,x);r=x}if(n>tw*.15){minY=Math.min(minY,y);maxY=y;minX=Math.min(minX,l);maxX=Math.max(maxX,r)}}if(maxX-minX<tw*.45||maxY-minY<th*.25)return [0,0,w,h];let x=Math.max(0,Math.round(minX/sc)),y=Math.max(0,Math.round(minY/sc)),ex=Math.min(w,Math.round((maxX+1)/sc)),ey=Math.min(h,Math.round((maxY+1)/sc));if((ex-x)/(ey-y)<1.25||(ex-x)/(ey-y)>2.2)return [0,0,w,h];return [x,y,ex-x,ey-y]}
-function prepare(im){const r=imageCrop(im),c=document.createElement('canvas');c.width=800;c.height=500;let g=c.getContext('2d');rounded(g,0,0,800,500,25);g.clip();g.fillStyle='#141414';g.fillRect(0,0,800,500);let k=Math.min(800/r[2],500/r[3]),w=r[2]*k,h=r[3]*k;g.drawImage(im,...r,(800-w)/2,(500-h)/2,w,h);return c}
-function refresh(){for(let i=0;i<2;i++)faces[i]=raw[i]?prepare(raw[i]):null;const ready=faces.every(Boolean);$('export').disabled=!ready||busy;$('swap').disabled=!ready||busy;if(!busy)$('status').textContent=ready?'Both sides ready. Preview and export your GIF.':'Upload both sides to export.'}
-for(let i=0;i<2;i++)$('file'+i).addEventListener('change',()=>{const f=$('file'+i).files[0];if(!f)return;if(f.size>30*1024*1024){$('status').textContent='Please choose an image smaller than 30 MB.';return}const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=u;raw[i]=im;$('thumb'+i).src=u;$('name'+i).textContent=f.name;refresh();};im.onerror=()=>{URL.revokeObjectURL(u);$('status').textContent='This image could not be opened. Try JPEG or PNG.'};im.src=u});
-$('crop').onchange=refresh;$('duration').oninput=()=>{$('seconds').textContent=$('duration').value};$('swap').onclick=()=>{raw.reverse();urls.reverse();for(let i=0;i<2;i++){$('thumb'+i).src=urls[i];$('name'+i).textContent='Side '+(i+1)}refresh()};
-function phase(t,d){let half=d/2,part=(t%half)/half,f=Math.max(0,Math.min(1,(part-.44)/.56));return Math.PI*(Math.floor(t/half)+f*f*(3-2*f))}
-function render(g,n,t,d,bg,images){g.fillStyle=bg;g.fillRect(0,0,n,n);let a=phase(t,d),co=Math.cos(a),si=Math.sin(a),side=co>=0?0:1,c=Math.abs(co),s=si*(side?-1:1),w=n*.84,h=w*.625,depth=n*1.9;const im=images[side];if(c<.006){g.fillStyle='#626570';g.fillRect(n/2-1,n/2-h/2,2,h);return side}let strips=160;for(let i=0;i<strips;i++){let l=i/strips,r=(i+1)/strips,x1=(l-.5)*w,x2=(r-.5)*w,k1=depth/(depth-x1*s),k2=depth/(depth-x2*s),left=n/2+x1*c*k1,right=n/2+x2*c*k2,k=(k1+k2)/2,sw=im.width/strips;g.drawImage(im,l*im.width,0,sw,im.height,left,n/2-h*k/2,right-left+.55,h*k)}return side}
-function tick(now){if(running&&!busy)elapsed=(now-origin)/1000;let side=render(ctx,canvas.width,elapsed,Number($('duration').value),$('background').value,[faces[0]||samples[0],faces[1]||samples[1]]);$('face').textContent=faces[side]?(side?'Back':'Front'):'Sample card';requestAnimationFrame(tick)}$('play').textContent=running?'Pause':'Play';$('play').onclick=()=>{running=!running;if(running)origin=performance.now()-elapsed*1000;$('play').textContent=running?'Pause':'Play'};requestAnimationFrame(tick);
-function clearOutput(){if(outUrl)URL.revokeObjectURL(outUrl);outUrl=null;$('output').classList.remove('visible');$('gif').removeAttribute('src');$('save').removeAttribute('href')}
-$('reset').onclick=()=>{if(busy)return;for(let i=0;i<2;i++){if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=raw[i]=null;$('file'+i).value='';$('thumb'+i).removeAttribute('src');$('name'+i).textContent='Choose image'}for(const [k,v] of Object.entries(defaults))$(k).value=v;$('seconds').textContent='5';$('crop').checked=true;clearOutput();refresh()};
-// Adaptive 256-color palette from both images and the selected background.
-function palette(images,bg){let bins=new Map();let t=document.createElement('canvas');t.width=120;t.height=75;let g=t.getContext('2d',{willReadFrequently:true});for(let im of images){g.fillStyle=bg;g.fillRect(0,0,120,75);g.drawImage(im,0,0,120,75);let d=g.getImageData(0,0,120,75).data;for(let i=0;i<d.length;i+=4){let key=(d[i]>>3)*1024+(d[i+1]>>3)*32+(d[i+2]>>3),p=bins.get(key)||[0,0,0,0];p[0]+=d[i];p[1]+=d[i+1];p[2]+=d[i+2];p[3]++;bins.set(key,p)}}let colors=[...bins.values()].map(p=>[p[0]/p[3],p[1]/p[3],p[2]/p[3],p[3]]);let boxes=[colors];const stats=b=>{let ranges=[0,1,2].map(k=>Math.max(...b.map(p=>p[k]))-Math.min(...b.map(p=>p[k])));let k=ranges.indexOf(Math.max(...ranges));return {k,score:ranges[k]*Math.sqrt(b.reduce((s,p)=>s+p[3],0))}};while(boxes.length<255){let ix=-1,best=-1,axis=0;for(let i=0;i<boxes.length;i++)if(boxes[i].length>1){let v=stats(boxes[i]);if(v.score>best){best=v.score;ix=i;axis=v.k}}if(ix<0)break;let b=boxes.splice(ix,1)[0].sort((a,b)=>a[axis]-b[axis]),total=b.reduce((s,p)=>s+p[3],0),n=0,j=0;while(j<b.length-1&&n<total/2)n+=b[j++][3];j=Math.max(1,Math.min(j,b.length-1));boxes.push(b.slice(0,j),b.slice(j))}let p=[bg.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16))];for(let b of boxes){let n=b.reduce((s,x)=>s+x[3],0);p.push([0,1,2].map(k=>Math.round(b.reduce((s,x)=>s+x[k]*x[3],0)/n)))}while(p.length<256)p.push(p[0]);return p}
-function quantizer(p){let lut=new Int16Array(32768);lut.fill(-1);return d=>{let a=new Uint8Array(d.length/4);for(let i=0,j=0;i<d.length;i+=4,j++){let r=d[i],g=d[i+1],b=d[i+2];if(r===p[0][0]&&g===p[0][1]&&b===p[0][2]){a[j]=0;continue}let k=(r>>3)*1024+(g>>3)*32+(b>>3),v=lut[k];if(v<0){let best=Infinity;for(let n=0;n<256;n++){let q=p[n],d=(q[0]-r)**2+(q[1]-g)**2+(q[2]-b)**2;if(d<best){best=d;v=n}}lut[k]=v}a[j]=v}return a}}
-// GIF89a, fixed 9-bit LZW with periodic dictionary resets before a width change.
-function lzw(indices){let bytes=[],bits=0,acc=0,dict=new Map(),next=258;function put(v){acc|=v<<bits;bits+=9;while(bits>=8){bytes.push(acc&255);acc>>>=8;bits-=8}}put(256);let prefix=indices[0];for(let i=1;i<indices.length;i++){let v=indices[i],key=prefix*256+v,c=next<510?dict.get(key):undefined;if(c!==undefined){prefix=c;continue}put(prefix);if(next<510)dict.set(key,next++);else{put(256);dict.clear();next=258}prefix=v}put(prefix);put(257);if(bits)bytes.push(acc&255);return Uint8Array.from(bytes)}
-function encoder(n,p){let parts=[],u=(...x)=>parts.push(Uint8Array.from(x)),le=x=>[x&255,x>>8&255],ascii=s=>parts.push(new TextEncoder().encode(s));ascii('GIF89a');u(...le(n),...le(n),0xf7,0,0);parts.push(Uint8Array.from(p.flat()));u(0x21,0xff,11);ascii('NETSCAPE2.0');u(3,1,0,0,0);return {frame(a,delay){u(0x21,0xf9,4,4,...le(delay),0,0,0x2c,0,0,0,0,...le(n),...le(n),0,8);let b=lzw(a);for(let i=0;i<b.length;i+=255){u(Math.min(255,b.length-i));parts.push(b.subarray(i,i+255))}u(0)},finish(){u(0x3b);return new Blob(parts,{type:'image/gif'})}}}
-$('export').onclick=async()=>{if(busy||!faces.every(Boolean))return;busy=true;clearOutput();$('export').disabled=$('reset').disabled=$('swap').disabled=true;let images=faces.slice(),n=Number($('resolution').value),d=Number($('duration').value),bg=$('background').value,fps=16,count=Math.round(d*fps);try{let c=document.createElement('canvas');c.width=c.height=n;let g=c.getContext('2d',{willReadFrequently:true}),p=palette(images,bg),quant=quantizer(p),enc=encoder(n,p);for(let i=0;i<count;i++){render(g,n,i/fps,d,bg,images);enc.frame(quant(g.getImageData(0,0,n,n).data),Math.round((i+1)*100/fps)-Math.round(i*100/fps));if(i%4===0){$('status').textContent='Encoding GIF… '+Math.round(i/count*100)+'%';await new Promise(r=>setTimeout(r,0))}}let blob=enc.finish();outUrl=URL.createObjectURL(blob);$('save').href=outUrl;$('gif').src=outUrl;$('output').classList.add('visible');$('status').textContent='Ready — '+(blob.size/1024/1024).toFixed(1)+' MB. Use Save GIF again if the download does not start.';$('save').click()}catch(e){$('status').textContent='Export failed. Try 640 × 640 or a shorter duration.';console.error(e)}finally{busy=false;$('reset').disabled=false;$('export').disabled=!faces.every(Boolean);$('swap').disabled=!faces.every(Boolean)}};
-</script></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101217">
+  <title>LinkedIn Business Card Animator | 3D GIF &amp; Video Maker</title>
+  <meta name="description" content="Turn two LinkedIn business card screenshots into one rotating GIF or video. Crop both sides, preview the flip and export privately in your browser.">
+  <link rel="canonical" href="https://shivammahajan.com/card-flip/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./studio.css">
+  <meta property="og:site_name" content="SM’S DEX">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LinkedIn Business Card Animator">
+  <meta property="og:description" content="Two screenshots, one rotating card. Crop both sides and make a GIF or video in your browser.">
+  <meta property="og:url" content="https://shivammahajan.com/card-flip/">
+  <meta property="og:image" content="https://shivammahajan.com/card-flip/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Front and back of a fictional business card beside a flip arrow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LinkedIn Business Card Animator">
+  <meta name="twitter:description" content="Show both sides of your card in one rotating GIF or video.">
+  <meta name="twitter:image" content="https://shivammahajan.com/card-flip/share.png">
+  <meta name="twitter:image:alt" content="Front and back of a fictional business card beside a flip arrow">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "LinkedIn Business Card Animator",
+      "url": "https://shivammahajan.com/card-flip/",
+      "description": "Turn two business card screenshots into a rotating GIF or video in your browser.",
+      "applicationCategory": "MultimediaApplication",
+      "operatingSystem": "Web browser",
+      "isAccessibleForFree": true,
+      "image": "https://shivammahajan.com/card-flip/share.png"
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <a href="/">Shivam Mahajan</a>
+      <a href="/blog/how-to-animate-linkedin-business-card/">Read the guide ↗</a>
+    </header>
+    <div class="hero">
+      <p class="eyebrow">GIF &amp; video maker</p>
+      <h1>LinkedIn Business Card Animator</h1>
+      <p>Turn the front and back of your LinkedIn business card into one rotating GIF or video. Your screenshots stay in your browser.</p>
+      <a class="button primary mobile-start" href="#upload-heading">Add screenshots</a>
+    </div>
+    <div class="studio">
+      <section class="preview-panel" aria-labelledby="preview-heading">
+        <div class="preview-header"><h2 id="preview-heading">Preview</h2><span id="face">Sample · Front</span></div>
+        <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
+        <div class="preview-controls">
+          <button id="play" type="button">Pause</button>
+          <button id="show-front" type="button">Front</button>
+          <button id="show-back" type="button">Back</button>
+        </div>
+        <label class="scrub" for="scrub">Preview position<input id="scrub" type="range" min="0" max="999" value="0"></label>
+      </section>
+
+      <section class="controls-panel" aria-labelledby="upload-heading">
+        <div class="section-line"><h2 id="upload-heading">Add your screenshots</h2><button id="demo" class="text-button" type="button">Use sample</button></div>
+        <div class="uploads" id="uploads">
+          <div class="side">
+            <label class="upload" for="file0">
+              <strong>Front</strong><small id="name0">Choose or drop an image</small>
+              <input type="file" id="file0" accept="image/*">
+              <img id="thumb0" alt="" hidden>
+            </label>
+            <button class="text-button" id="crop0" type="button" disabled>Crop front</button>
+          </div>
+          <div class="side">
+            <label class="upload" for="file1">
+              <strong>Back</strong><small id="name1">Choose or drop an image</small>
+              <input type="file" id="file1" accept="image/*">
+              <img id="thumb1" alt="" hidden>
+            </label>
+            <button class="text-button" id="crop1" type="button" disabled>Crop back</button>
+          </div>
+        </div>
+        <p class="hint" id="crop-hint">Review each crop before exporting. Check the edges for QR codes or contact details you don’t want to share.</p>
+        <div class="fields">
+          <label>Motion<select id="motion"><option value="classic">Classic flip</option><option value="spin">Continuous spin</option></select></label>
+          <label>Layout<select id="layout"><option value="square">Square · 1:1</option><option value="portrait">Portrait · 4:5</option><option value="story">Vertical · 9:16</option></select></label>
+        </div>
+        <details id="advanced">
+          <summary>Advanced settings</summary>
+          <div class="fields">
+            <label>Loop length <output id="seconds">5 s</output><input id="duration" type="range" min="3" max="8" step=".5" value="5"></label>
+            <label>Hold per side <output id="hold-label">1.5 s</output><input id="hold" type="range" min=".5" max="2" step=".25" value="1.5"></label>
+            <label>Background<select id="background"><option value="#181b23">Charcoal</option><option value="#08090d">Black</option><option value="#f4ecdc">Cream</option><option value="#21334e">Deep blue</option></select></label>
+            <label>Direction<select id="direction"><option value="1">Right to left</option><option value="-1">Left to right</option></select></label>
+            <label>Starting side<select id="startingSide"><option value="0">Front</option><option value="1">Back</option></select></label>
+            <label>GIF size<select id="resolution"><option value="640">640 px wide</option><option value="800">800 px wide</option></select></label>
+            <label>Perspective<input id="perspective" type="range" min="0" max="100" value="50"></label>
+            <label>Card size<input id="size" type="range" min="60" max="92" value="84"></label>
+            <label>Corner radius<input id="radius" type="range" min="0" max="8" value="0"></label>
+            <label class="check"><input id="shadow" type="checkbox" checked> Show shadow</label>
+          </div>
+        </details>
+        <div class="utility">
+          <button class="text-button" id="swap" type="button" disabled>Swap sides</button>
+          <button class="text-button" id="reset" type="button">Reset</button>
+        </div>
+        <div class="exports">
+          <button class="primary" id="video-export" type="button" disabled>Export video</button>
+          <button id="gif-export" type="button" disabled>Export GIF</button>
+        </div>
+        <p class="hint" id="format-note"></p>
+        <p id="status" class="status" role="status" aria-live="polite">Add both screenshots or use the sample to try exporting.</p>
+        <div id="progress-row" hidden><progress id="progress" max="100" value="0" aria-label="Export progress"></progress><button id="cancel" type="button">Cancel</button></div>
+        <section id="output" aria-labelledby="output-heading" hidden>
+          <h3 id="output-heading">Ready to share</h3>
+          <div class="exports"><a class="button primary" id="save" download>Download</a><button id="share" type="button" hidden>Share file</button></div>
+          <div class="utility"><button id="copy-caption" class="text-button" type="button">Copy caption</button><button id="copy-link" class="text-button" type="button">Copy tool link</button></div>
+          <p class="hint">Download the file, then attach it to a new LinkedIn post. Review both sides before uploading.</p>
+        </section>
+        <noscript><p>Enable JavaScript to preview and export the animation.</p></noscript>
+      </section>
+    </div>
+
+    <section class="instructions" aria-labelledby="instruction-heading">
+      <h2 id="instruction-heading">How to animate your LinkedIn business card</h2>
+      <ol>
+        <li><strong>Capture both faces.</strong> Open your <a href="https://members.linkedin.com/business-card">business card on the LinkedIn mobile app</a>. Take a screenshot of the front, then turn the card over and take the back.</li>
+        <li><strong>Review the edges.</strong> Choose Front and Back above. Open each crop to trim app controls and hide details you don’t want to post. Use the automatic suggestion if it fits the whole card.</li>
+        <li><strong>Preview and export.</strong> Tap Front and Back to check that both sides read well. Use MP4 if available for a LinkedIn video post. GIF export works without a video encoder.</li>
+      </ol>
+      <p><a href="/blog/how-to-animate-linkedin-business-card/">Read the full posting guide</a> for capture, crop and format tips.</p>
+      <details><summary>What happens to my screenshots?</summary><p>They stay in this tab. The tool does not upload them, store them across visits, or use session replay. Your browser saves a new file when you choose Download or Share.</p></details>
+      <details><summary>Why don’t I see MP4?</summary><p>Video formats depend on your browser. The export button names the format it can produce. If MP4 is unavailable, use GIF, or open the tool in a browser that offers MP4.</p></details>
+      <details><summary>Can I use other cards or HEIC photos?</summary><p>Any two images your browser can decode will work. If HEIC won’t open, use a screenshot or convert it to JPEG or PNG on your device.</p></details>
+    </section>
+    <footer>Free, independent tool by <a href="/">Shivam Mahajan</a>. No watermark or account. Unaffiliated with LinkedIn.</footer>
+  </main>
+
+  <dialog id="crop-dialog" aria-labelledby="crop-heading">
+    <form method="dialog">
+      <div class="section-line"><h2 id="crop-heading">Crop screenshot</h2><button value="cancel" aria-label="Close crop">×</button></div>
+      <div class="crop-canvas"><canvas id="crop-preview" role="img" aria-label="Selected crop outline on the original screenshot"></canvas></div>
+      <div class="fields crop-fields">
+        <label>Trim left <output id="left-value">0%</output><input id="left" type="range" min="0" max="95" step=".1" value="0"></label>
+        <label>Trim right <output id="right-value">0%</output><input id="right" type="range" min="0" max="95" step=".1" value="0"></label>
+        <label>Trim top <output id="top-value">0%</output><input id="top" type="range" min="0" max="95" step=".1" value="0"></label>
+        <label>Trim bottom <output id="bottom-value">0%</output><input id="bottom" type="range" min="0" max="95" step=".1" value="0"></label>
+      </div>
+      <p id="suggest-message" class="hint"></p>
+      <div class="exports">
+        <button id="auto-crop" type="button">Try suggested crop</button>
+        <button id="full-image" type="button">Use full image</button>
+        <button class="primary" value="apply">Apply crop</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./studio.mjs"></script>
+</body>
+</html>

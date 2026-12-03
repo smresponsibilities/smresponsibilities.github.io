@@ -1,0 +1,57 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'How to share both sides of your LinkedIn business card in one post';
+const description = 'Capture both sides of a LinkedIn business card, crop the screenshots, and attach one rotating GIF or MP4 to a LinkedIn post.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const image = '/card-flip/share.png';
+const imageAlt = 'Front and back of a fictional business card beside a flip arrow';
+const person = { '@id': new URL('/#shivam-mahajan', Astro.site!).href };
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  url,
+  headline: heading,
+  description,
+  author: person,
+  publisher: person,
+  datePublished: '2026-12-03',
+  image: new URL(image, Astro.site!).href
+};
+---
+<EditorialShell title="How to Share Both Sides of a LinkedIn Business Card | Shivam Mahajan"
+  description={description} heading={heading} eyebrow="Guide / Business cards"
+  intro="Capture the front and back in the LinkedIn app, then turn the two screenshots into one animation. On LinkedIn, attach the exported file to a regular post."
+  image={image} imageAlt={imageAlt} structuredData={structuredData}>
+  <a slot="actions" href="/card-flip/">Open the free animator</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  <section>
+    <h2>1. Capture the card in the LinkedIn app</h2>
+    <p>Open <a href="https://members.linkedin.com/business-card">LinkedIn’s business card page</a> on your phone and follow its link into the app. Take a screenshot of the front, then turn the card over and take one of the back. Check both screenshots for personal contact details or a QR code before deciding what to share publicly.</p>
+    <p>LinkedIn announced the card on October 15 and said it was available to all members on November 18. Its business card page says creation is on mobile in the current English-language app.</p>
+    <p><a href="https://news.linkedin.com/2026/new-ways-to-build-and-stay-connected-with-your-professional-network">LinkedIn’s November announcement</a></p>
+  </section>
+  <section>
+    <h2>2. Set up the two faces</h2>
+    <p>Add each screenshot to the <a href="/card-flip/">LinkedIn Business Card Animator</a>. Use Crop front or Crop back to remove the surrounding app UI. Inspect the crop before applying it. The Front and Back buttons pause on each face so you can read the text.</p>
+    <figure class="guide-figure">
+      <img src={image} alt={imageAlt} width="1200" height="630" loading="lazy" decoding="async" />
+      <figcaption>The same fictional card on both sides. A classic flip gives each face time to be read.</figcaption>
+    </figure>
+    <p>Choose Classic flip for a pause on each side. Square is a good starting point. Try 4:5 if your artwork is small in the feed, then check that the card itself still has enough width.</p>
+  </section>
+  <section>
+    <h2>3. Pick the file and attach it</h2>
+    <p>Choose MP4 if your browser offers it and you want to preserve small text and colours. A GIF is a useful fallback. Download it first, then create a LinkedIn post and select the matching upload option. The browser’s share sheet may offer apps that can receive the file.</p>
+    <p>LinkedIn lists a minimum video length of three seconds on desktop and two seconds in the mobile app. Playback settings can affect what a viewer sees first. Open with the side you want people to see before the card turns.</p>
+    <p><a href="https://www.linkedin.com/help/linkedin/answer/a7494039">LinkedIn’s current video upload requirements</a></p>
+  </section>
+</EditorialShell>
+
+<style>
+  .guide-figure { margin: 1rem 0; }
+  .guide-figure img { width: 100%; height: auto; display: block; }
+  .guide-figure figcaption { margin-top: .5rem; font-size: .9rem; }
+</style>

@@ -47,3 +47,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify business card animator on the public domain
+        run: |
+          site=https://shivammahajan.com
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 "$site/card-flip/?release=$GITHUB_SHA" -o "$RUNNER_TEMP/card-animator.html"
+          rg --fixed-strings '<link rel="canonical" href="https://shivammahajan.com/card-flip/">' "$RUNNER_TEMP/card-animator.html"
+          rg --fixed-strings 'src="./studio.mjs"' "$RUNNER_TEMP/card-animator.html"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 "$site/card-flip/studio.mjs?release=$GITHUB_SHA" -o "$RUNNER_TEMP/card-animator.mjs"
+          rg --fixed-strings 'function exportFile' "$RUNNER_TEMP/card-animator.mjs"
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 5 --max-time 20 "$site/blog/how-to-animate-linkedin-business-card/?release=$GITHUB_SHA" -o "$RUNNER_TEMP/card-guide.html"
+          rg --fixed-strings 'How to share both sides' "$RUNNER_TEMP/card-guide.html"
