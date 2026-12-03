@@ -61,11 +61,13 @@ test('card animator uploads, crops, previews and exports GIF and available video
   const server = process.env.CARD_TEST_URL ? null : await startServer();
   const base = process.env.CARD_TEST_URL ?? `http://127.0.0.1:${server.address().port}/linkedin-business-card-animation/`;
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/usr/bin/chromium', args: ['--no-sandbox'] });
-  const page = await browser.newPage({ viewport: { width: 1280, height: 920 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const page = await browser.newPage({ viewport: { width: 1280, height: 920 }, reducedMotion: 'reduce', acceptDownloads: true, serviceWorkers: 'block' });
   const errors = [];
   const requests = [];
+  const sockets = [];
   page.on('pageerror', error => errors.push(error.message));
-  page.on('request', request => requests.push(request));
+  page.context().on('request', request => requests.push(request));
+  page.on('websocket', socket => sockets.push(socket));
   const shot = async (name, current = page) => {
     if (outputDir) await current.screenshot({ path: resolve(outputDir, name + '.png'), fullPage: true });
   };
@@ -111,6 +113,7 @@ test('card animator uploads, crops, previews and exports GIF and available video
     await shot('invalid-file');
     await page.locator('#file0').setInputFiles({ name: 'large.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(21 * 1024 * 1024) });
     await page.waitForFunction(() => /under 20 MB/i.test(document.querySelector('#status').textContent));
+    const firstFileRequest = requests.length;
     await page.locator('#file0').setInputFiles(await fixture(page, { dark: false }));
     await page.locator('#file1').setInputFiles(await fixture(page, { dark: true, lowContrast: true }));
     await page.waitForFunction(() => !document.querySelector('#gif-export').disabled);
@@ -178,6 +181,21 @@ test('card animator uploads, crops, previews and exports GIF and available video
     await page.locator('#cover-download').click();
     const cover=await coverEvent;assert.equal(cover.suggestedFilename(),'business-card-cover.png');
     assert.equal((await readFile(await cover.path())).subarray(1,4).toString(),'PNG');
+    const gifModule = new URL('./gif.mjs', base).href;
+    const unexpectedRequests = requests.slice(firstFileRequest)
+      .filter(request => /^https?:/.test(request.url()))
+      .filter(request => !(
+        request.url() === gifModule &&
+        request.method() === 'GET' &&
+        request.resourceType() === 'script' &&
+        request.postDataBuffer() === null
+      ));
+    assert.deepEqual(
+      unexpectedRequests.map(request => [request.method(), request.resourceType()]),
+      [],
+      'the file workflow must only fetch the static GIF encoder',
+    );
+    assert.equal(sockets.length, 0, 'the file workflow must not open a WebSocket');
     await shot('export-ready');
     await page.locator('#motion').selectOption('spin');
     assert.ok(await page.locator('#output').isHidden());

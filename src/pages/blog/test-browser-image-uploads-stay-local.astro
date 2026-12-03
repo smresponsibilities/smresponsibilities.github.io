@@ -1,0 +1,64 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const heading = 'How I test that browser image files stay local';
+const description = 'Use Playwright to check that local image export sends no file data. Reproduce the network check with synthetic cards and a real download.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  headline: heading,
+  description,
+  url,
+  datePublished: '2026-12-03',
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+};
+const excerpt = `const firstFileRequest = requests.length;
+
+// Select synthetic images, crop, export and save.
+// Wait for the download and inspect the resulting file.
+
+const gifModule = new URL('./gif.mjs', base).href;
+const unexpectedRequests = requests.slice(firstFileRequest)
+  .filter(request => /^https?:/.test(request.url()))
+  .filter(request => !(
+    request.url() === gifModule &&
+    request.method() === 'GET' &&
+    request.resourceType() === 'script' &&
+    request.postDataBuffer() === null
+  ));
+
+assert.equal(unexpectedRequests.length, 0);
+`;
+---
+<EditorialShell
+  title="How I Test That Browser Image Files Stay Local | Playwright"
+  description={description}
+  eyebrow="Engineering notes / Browser testing"
+  heading={heading}
+  intro="I test the file workflow in a real browser. Playwright selects two synthetic images, crops them, saves an animation and checks for HTTP requests from file selection through the completed download."
+  structuredData={article}>
+  <a slot="actions" href="/linkedin-business-card-animation/">Try the animator</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
+
+  <section>
+    <h2>Separate loading the app from opening a file</h2>
+    <p>The animator fetches its scripts and demo cards at startup. I record requests from navigation onward, then mark a point after the page is ready and before selecting the first valid fixture. My first version expected zero HTTP requests during export. That failed on one GET for the GIF encoder. It loads on demand when you first export, so I allow only that exact script URL with an empty request body.</p>
+    <p>A check for POST requests alone would miss a same-origin GET carrying data in a query string. The test treats any other HTTP request during the file workflow as unexpected. This also catches a query string appended to the encoder URL. A separate listener checks for WebSockets, and the Playwright context blocks service workers for this run.</p>
+  </section>
+
+  <section>
+    <h2>Use a fixture and prove that export finished</h2>
+    <p>The test draws fake front and back cards on a canvas in the browser. It passes one PNG and one JPEG to the actual file inputs, applies both crops and saves the GIF. It reads the downloaded bytes and checks the GIF header and transparency. Video checks run when the corresponding export control is available.</p>
+    <p>An empty request log can also mean the export failed before doing any work. Waiting for a download and checking the file makes the network assertion meaningful.</p>
+    <pre><code>{excerpt}</code></pre>
+    <p>Run <code>node --test tests/card-animator.browser.mjs</code> from the repository. Set <code>CHROMIUM_PATH</code> if Chromium is installed somewhere other than <code>/usr/bin/chromium</code>. The test serves the app on a loopback address by default.</p>
+  </section>
+
+  <section>
+    <h2>Keep the claim tied to the tested workflow</h2>
+    <p>This test covers the observed Chromium session, including local export and download. The native share sheet and external destinations run outside that workflow. Add separate coverage before extending the claim to service-worker configurations, other browsers or other ways of sharing a file.</p>
+    <p>Read the <a href="/blog/building-linkedin-business-card-animator/">animator build notes</a> for the rendering decisions, the <a href="https://github.com/smresponsibilities/smresponsibilities.github.io/blob/main/tests/card-animator.browser.mjs">full browser test</a> to reproduce this check, and the <a href="https://playwright.dev/docs/api/class-request">Playwright request API</a> for the events the test records.</p>
+  </section>
+</EditorialShell>

@@ -94,3 +94,4 @@ jobs:
           verify card-flip/ '<meta http-equiv="refresh" content="0;url=/linkedin-business-card-animation/">'
           verify blog/how-to-animate-linkedin-business-card/ 'How to share both sides'
           verify blog/building-linkedin-business-card-animator/ 'Building a LinkedIn Business Card Animator'
+          verify blog/test-browser-image-uploads-stay-local/ 'How I test that browser image files stay local'
