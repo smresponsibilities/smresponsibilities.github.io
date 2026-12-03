@@ -14,7 +14,8 @@ h1{font-size:clamp(22px,3.2vw,34px);font-weight:800;letter-spacing:-.06em;line-h
 .preview-header{padding:12px 16px 0;display:flex;justify-content:space-between;align-items:center}
 .canvas-meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;letter-spacing:.015em;color:#53534f}
 .stage{display:grid;place-items:center;padding:20px 28px 24px;min-height:210px;height:clamp(235px,42vh,420px)}
-.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;min-width:0;min-height:0}
+.stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.stage canvas{display:block;width:100%;height:100%;object-fit:contain;object-position:center;min-width:0;min-height:0}
 .transport{display:flex;align-items:center;gap:18px;background:white;border-bottom:1px solid var(--line);padding:9px 0}
 .preview-controls,.exports,.utility{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .preview-controls{flex-wrap:nowrap}
@@ -69,3 +70,7 @@ dialog{width:min(600px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding
 dialog::backdrop{background:#0008}.crop-canvas{display:grid;place-items:center;background:#efefec;overflow:hidden;margin-top:12px}.crop-canvas canvas{max-width:100%;max-height:min(45dvh,320px);width:auto;height:auto}.crop-fields{margin:14px 0}dialog .exports{margin-top:12px}#share-dialog{max-width:460px}#share-dialog input{display:block;width:100%;border:1px solid var(--line);padding:10px;border-radius:5px;margin:6px 0 12px;font-size:13px}
 @media(max-width:650px){main{padding-inline:16px}.top{height:54px}.top nav{gap:10px}.top nav a[href="/"]{display:none}.hero{display:block;padding:17px 0 14px}.hero .privacy{margin-top:7px}.stage{height:clamp(160px,29vh,240px);min-height:0;padding:12px 15px 16px}.preview-header{padding:9px 10px 0}.canvas-meta{font-size:9px}.transport{gap:8px;padding:8px 0}.preview-controls{gap:3px}.preview-controls button{padding:7px 9px;min-height:44px}#timecode{font-size:10px}.scrub{gap:5px}.controls-panel{display:block;padding-top:14px}.uploads{grid-template-columns:1fr;gap:8px}.side{gap:10px}.upload{min-height:62px}.format-block,.export-block{padding-top:12px;margin-top:12px}.image-actions{display:flex;margin-bottom:0}.preset-options button{min-height:44px}.text-button{min-height:44px}button,select,.button{min-height:44px}#advanced{margin-top:12px}.instructions{margin:25px 0}.export-block{border-top:0}.nav-share{min-height:44px!important}}
 @media(max-width:365px){.transport{flex-wrap:wrap}.scrub{flex-basis:100%}}
+
+/* Keep the complete product name in the masthead without truncation. */
+.brand{min-width:0}.brand span{line-height:1.2}.brand svg{flex:none}.top nav{flex:none}
+@media(max-width:650px){.brand{font-size:13px;letter-spacing:-.025em;max-width:210px}.top nav{gap:9px}.top nav a[href='/blog/building-linkedin-business-card-animator/']{display:none}.nav-share{white-space:nowrap}}

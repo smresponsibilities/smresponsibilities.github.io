@@ -9,7 +9,7 @@ const sample = [makeSample(false), makeSample(true)];
 let ownerSample = false;
 async function loadOwnerSample(){
   try {
-    const images=await Promise.all(['front','back'].map(async side=>{const image=new Image();image.src='./demo-'+side+'.webp';await image.decode();const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);return c;}));
+    const images=await Promise.all(['front','back'].map(async side=>{const image=new Image();image.src='./demo-'+side+'.png';await image.decode();const c=document.createElement('canvas');c.width=image.naturalWidth;c.height=image.naturalHeight;c.getContext('2d').drawImage(image,0,0);return c;}));
     sample.splice(0,2,...images);ownerSample=true;
     for(let i=0;i<2;i++)if(sides[i]?.isSample)sides[i].image=sample[i];
     if(!exportJob&&sides.some(s=>!s||s.isSample)){refreshArtwork();resizePreview();paintPreview();}
@@ -142,7 +142,7 @@ function updateSide(i) {
   byId('name' + i).textContent = side?.name ?? 'Choose or drop an image';
   const thumb = byId('thumb' + i);
   thumb.hidden = !(side?.url || (side?.isSample && ownerSample));
-  if (side?.isSample && ownerSample) thumb.src = './demo-'+(side.image===sample[1]?'back':'front')+'.webp';
+  if (side?.isSample && ownerSample) thumb.src = './demo-'+(side.image===sample[1]?'back':'front')+'.png';
   else if (side?.url) thumb.src = side.url;
   else thumb.removeAttribute('src');
 }

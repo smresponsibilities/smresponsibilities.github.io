@@ -84,8 +84,10 @@ jobs:
           }
           verify linkedin-business-card-animation/ '<link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">' 'src="./studio.mjs"'
           verify linkedin-business-card-animation/studio.mjs 'function exportFile'
-          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-front.webp?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-front.webp"
-          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-back.webp?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-back.webp"
-          test "$(sha1sum "$RUNNER_TEMP/demo-front.webp" | cut -d ' ' -f1)" != ''
+          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-front.png?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-front.png"
+          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-back.png?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-back.png"
+          test "$(sha256sum "$RUNNER_TEMP/demo-front.png" | cut -d ' ' -f1)" = "6580e6b9da0c6cb5d32003c4d003b6c365c6f32ebeb8b18e8a2954c0339f42fe"
+          test "$(sha256sum "$RUNNER_TEMP/demo-back.png" | cut -d ' ' -f1)" = "6feb0d402b20f7eccd6f82137b24a231b354f8bc391144e6c8a9d335acb99c01"
           verify card-flip/ '<meta http-equiv="refresh" content="0;url=/linkedin-business-card-animation/">'
           verify blog/how-to-animate-linkedin-business-card/ 'How to share both sides'
+          verify blog/building-linkedin-business-card-animator/ 'Building a LinkedIn Business Card Animator'
