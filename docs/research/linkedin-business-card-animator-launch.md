@@ -4,12 +4,12 @@ December 3, 2026. This report covers the public tool, search positioning and lau
 
 ## Release and product decisions
 
-LinkedIn Business Card Animator describes what the tool does more precisely than Card Flip. The landing page takes two existing screenshots and exports an animation. The guide covers capture, framing and what to attach to a post. The two pages target different stages of the same task.
+LinkedIn Business Card Animator is the final public product name. The landing page takes two existing screenshots and exports an animation. The guide covers capture, framing and what to attach to a post. The two pages target different stages of the same task.
 
-- Tool canonical: https://shivammahajan.com/card-flip/
+- Tool canonical: https://shivammahajan.com/linkedin-business-card-animation/
 - Instructional article: https://shivammahajan.com/blog/how-to-animate-linkedin-business-card/
-- Fictional 1200 × 630 Open Graph image: https://shivammahajan.com/card-flip/share.png
-- No second landing page or alias was created. The short existing URL already had an internal link and survives this release. GitHub Pages serves static files and this release does not depend on an HTTP redirect.
+- Fictional 1200 × 630 Open Graph image: https://shivammahajan.com/linkedin-business-card-animation/share.png
+- The final descriptive canonical URL supersedes the prototype URL. The legacy URL is an unindexed HTML refresh with a fallback link, not an HTTP 301.
 - The prototype used a fixed 800 × 500 face, a 160-strip perspective approximation and fixed-width GIF LZW. The replacement keeps a small Canvas 2D renderer, uses the front face’s crop ratio for the outer card, coalesces stationary GIF frames, and adds a native recording path. CSS 3D would simplify the visual preview but would require a second renderer for export. WebGL would give texture sampling in one pass at the cost of more GPU-specific behavior. The measured fixture outputs did not justify adding a 3D dependency.
 - Browser video uses MediaRecorder with an H.264 MP4 MIME type if supported, or VP8 WebM if supported. The exported file’s container signature is checked. Recording happens in real time. WebCodecs and a muxer could provide deterministic offline frame timing, but production compatibility and bundle cost would need a separate check. FFmpeg is used to inspect exports offline, with no ffmpeg.wasm download on the site.
 - The application keeps image bytes and settings in the current page. Nothing is posted to a server or saved in browser storage. The public page uses local CSS and modules without the parent layout’s deferred analytics. The normal editorial guide retains the site layout. Canvas output does not copy incoming EXIF metadata. The application still renders the contact details or QR codes visible in the pixels, so the uploader should review both crop selections.
@@ -23,8 +23,8 @@ The results included mature generic tools and a recent two-sided MP4 template. T
 
 | Order | Candidate | Reason |
 | --- | --- | --- |
-| 1 | `/card-flip/` | Keep the existing public route. Short to copy, and the new title supplies the product name and use. |
-| 2 | `/linkedin-business-card-animation/` | Best descriptive new address if the project ever moves to hosting with an actual permanent redirect. Covers GIF and video. |
+| 1 | `/linkedin-business-card-animation/` | Selected final canonical route: explicit product and search intent. |
+| 2 | Legacy short URL | Retained solely as an unindexed static compatibility redirect. |
 | 3 | `/linkedin-business-card-gif/` | Clear GIF intent. Omits MP4 and narrows the promise. |
 | 4 | `/business-card-gif-maker/` | Useful for non-LinkedIn cards. Loses the screenshot-specific distinction. |
 | 5 | `/linkedin-card-flip/` | Shorter, but “card” could refer to games, ads or a profile badge. |
@@ -102,7 +102,7 @@ I made it pause on each side, so there’s time to read it.
 
 If you’ve made a card, try it with your two screenshots. The images stay on your device.
 
-https://shivammahajan.com/card-flip/
+https://shivammahajan.com/linkedin-business-card-animation/
 
 ### 2. Build in public
 
@@ -114,7 +114,7 @@ So I added separate crops for each screenshot and a pause on each face. I kept t
 
 It’s free to try, and there’s a sample if you want to see it before uploading anything.
 
-https://shivammahajan.com/card-flip/
+https://shivammahajan.com/linkedin-business-card-animation/
 
 ### 3. Engineering angle
 
@@ -126,7 +126,7 @@ The crop is confirmed by the person uploading it. A low-contrast screenshot can 
 
 If you try it and hit a screenshot that’s hard to crop, I’d like to know which phone and theme you used. You can describe it without sharing the card.
 
-https://shivammahajan.com/card-flip/
+https://shivammahajan.com/linkedin-business-card-animation/
 
 ### 4. Personal portfolio angle
 
@@ -138,7 +138,7 @@ A single screenshot left half the card out. I wanted a five-second loop that sto
 
 If you made your own card, I’d like to see what you chose to put on it.
 
-https://shivammahajan.com/card-flip/
+https://shivammahajan.com/linkedin-business-card-animation/
 
 ### 5. Minimal product announcement
 
@@ -146,7 +146,7 @@ I built a free LinkedIn business card animator.
 
 Add a screenshot of each side, check the crop, and export one loop. GIF works without a video encoder. MP4 appears when your browser supports it.
 
-https://shivammahajan.com/card-flip/
+https://shivammahajan.com/linkedin-business-card-animation/
 
 ## Posting and distribution
 
@@ -185,3 +185,7 @@ The browser test is desktop Chromium plus mobile emulation. Physical iOS Safari,
 ## Private launch assets
 
 The supplied LinkedIn ZIP contains 1,305 share records. A review of 60 recent nonempty descriptions found the Days of Code format throughout and a median of 270 characters. No post-level engagement metrics or card image/video files were present in that archive. The previous sandbox outputs and IMG_0670.jpeg / IMG_0671.jpeg were unavailable. A real personal export needs those two originals. The supplied demo uses Avery Park and Studio Notes for the fictional card.
+
+## Final demo update
+
+The owner explicitly requested his real card as the public preview. The two cropped WebP faces now replace fictional artwork in the interactive demo. The local originals remain available at full resolution; the public demo uses smaller compressed assets. Transparent, tight landscape GIF is the default, with white compositing for MP4. The earlier metrics and implementation details above describe the initial release.

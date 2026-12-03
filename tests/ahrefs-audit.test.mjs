@@ -51,7 +51,7 @@ const publicHtmlFiles = allHtmlFiles.filter(f => {
   return !rel.includes('casing-proto') && !rel.includes('generation-device') && !rel.includes('timelines') && !rel.includes('productivity-caller-simulator') && !rel.includes('wordle-simulator') && !rel.includes('ticket-35-flat-threejs') && !rel.includes('Postie') && !rel.includes('FEETODOWEBSITE') && !rel.includes('Wordle') && !rel.includes('Gamehub') && !rel.includes('flower-name-lab') && !rel.includes('404');
 });
 
-test('Card Flip legacy redirect points only to the new canonical page', () => {
+test('Business card animator legacy redirect points only to the new canonical page', () => {
   const redirect = fs.readFileSync(cardRedirectPath, 'utf8');
   const target = 'https://shivammahajan.com/linkedin-business-card-animation/';
   assert.ok(redirect.includes('<meta name="robots" content="noindex, follow">'));

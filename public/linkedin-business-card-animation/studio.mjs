@@ -13,8 +13,7 @@ async function loadOwnerSample(){
     sample.splice(0,2,...images);ownerSample=true;
     for(let i=0;i<2;i++)if(sides[i]?.isSample)sides[i].image=sample[i];
     if(!exportJob&&sides.some(s=>!s||s.isSample)){refreshArtwork();resizePreview();paintPreview();}
-    byId('sample-credit').textContent='Original card by Shivam Mahajan';
-  }catch{ /* Keep the neutral built-in demo if the optional assets cannot load. */ }
+  }catch{ byId('sample-credit').textContent='Demo card'; }
 }
 const defaults = {
   motion: 'classic', layout: 'card', duration: '5', hold: '1.5', background: 'transparent',
@@ -67,6 +66,7 @@ function paintPreview() {
   const face = paint(context, preview.width, preview.height, time, faces, settings);
   const label = (sides[face] && !sides[face].isSample ? '' : 'Sample · ') + (face ? 'Back' : 'Front');
   if (byId('face').textContent !== label) byId('face').textContent = label;
+  byId('sample-credit').textContent = sides[face] && !sides[face].isSample ? 'Your card' : ownerSample ? 'Original card by Shivam Mahajan' : 'Demo card';
   byId('scrub').value = Math.min(999, Math.round(time / settings.duration * 1000));
 }
 

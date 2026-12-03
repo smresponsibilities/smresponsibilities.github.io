@@ -79,7 +79,13 @@ test('card animator uploads, crops, previews and exports GIF and available video
     assert.ok(await page.locator('#gif-export').isDisabled());
     assert.equal(await page.locator('.studio').evaluate(el => getComputedStyle(el).display), 'grid');
     assert.ok(await page.locator('.stage canvas').isVisible());
+    await page.waitForFunction(() => document.querySelector('#sample-credit').textContent === 'Original card by Shivam Mahajan');
+    const demoDimensions = await page.evaluate(async () => Promise.all(['front','back'].map(async side => { const image = new Image(); image.src = './demo-'+side+'.webp'; await image.decode(); return [image.naturalWidth,image.naturalHeight]; })));
+    assert.deepEqual(demoDimensions, [[480,300],[320,200]]);
     await shot('desktop');
+    await page.locator('#show-back').click();
+    await shot('owner-demo-back');
+    await page.locator('#show-front').click();
     await page.locator('#file0').setInputFiles({ name: 'invalid.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('not an image') });
     await page.waitForFunction(() => /could not (?:open|be opened)/i.test(document.querySelector('#status').textContent));
     await shot('invalid-file');

@@ -84,5 +84,8 @@ jobs:
           }
           verify linkedin-business-card-animation/ '<link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">' 'src="./studio.mjs"'
           verify linkedin-business-card-animation/studio.mjs 'function exportFile'
+          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-front.webp?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-front.webp"
+          curl --fail --silent --show-error --max-time 15 "$site/linkedin-business-card-animation/demo-back.webp?release=$GITHUB_SHA" -o "$RUNNER_TEMP/demo-back.webp"
+          test "$(sha1sum "$RUNNER_TEMP/demo-front.webp" | cut -d ' ' -f1)" != ''
           verify card-flip/ '<meta http-equiv="refresh" content="0;url=/linkedin-business-card-animation/">'
           verify blog/how-to-animate-linkedin-business-card/ 'How to share both sides'

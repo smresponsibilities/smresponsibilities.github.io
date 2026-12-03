@@ -8,6 +8,8 @@
   <meta name="description" content="Turn two LinkedIn business card screenshots into one rotating GIF or video. Crop both sides, preview the flip and export privately in your browser.">
   <link rel="canonical" href="https://shivammahajan.com/linkedin-business-card-animation/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./demo-front.webp">
+  <link rel="preload" as="image" href="./demo-back.webp">
   <link rel="stylesheet" href="./studio.css">
   <meta property="og:site_name" content="SM’S DEX">
   <meta property="og:type" content="website">
@@ -40,7 +42,7 @@
 <body>
   <main>
     <header class="top">
-      <a class="brand" href="/linkedin-business-card-animation/" aria-label="Card Flip home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M17 10l-5 6 5 6m-5-6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Card Flip</span></a>
+      <a class="brand" href="/linkedin-business-card-animation/" aria-label="LinkedIn Business Card Animator home"><svg viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M17 10l-5 6 5 6m-5-6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Business Card Animator</span></a>
       <nav aria-label="Site"><a href="/blog/how-to-animate-linkedin-business-card/">Guide</a><a href="/">Portfolio ↗</a></nav>
     </header>
     <div class="hero">
@@ -49,7 +51,7 @@
     </div>
     <div class="studio">
       <section class="preview-panel" aria-labelledby="preview-heading">
-        <div class="preview-header"><h2 id="preview-heading">Canvas</h2><span class="canvas-meta"><span id="sample-credit">Demo card</span><span id="face">Sample · Front</span></span></div>
+        <div class="preview-header"><h2 id="preview-heading">Canvas</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
         <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
         <div class="transport"><div class="preview-controls">
           <button id="play" type="button">Pause</button>
@@ -60,7 +62,7 @@
       </section>
 
       <section class="controls-panel" aria-labelledby="upload-heading">
-        <div class="section-line"><h2 id="upload-heading">01 &nbsp; Images</h2><button id="demo" class="text-button" type="button">Use sample</button></div>
+        <div class="section-line"><h2 id="upload-heading">01 &nbsp; Images</h2><button id="demo" class="text-button" type="button">Use demo card</button></div>
         <div class="uploads" id="uploads">
           <div class="side">
             <label class="upload" for="file0">
