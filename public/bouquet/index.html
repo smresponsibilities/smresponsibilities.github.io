@@ -23,6 +23,9 @@
     <div class="canvas" id="preview" tabindex="-1" aria-label="Bouquet preview">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
         <defs>
+          <filter id="wrap-tint"><feColorMatrix id="wrap-tint-matrix" type="hueRotate" values="0"/></filter>
+          <filter id="bow-tint"><feColorMatrix id="bow-tint-matrix" type="hueRotate" values="0"/></filter>
+          <filter id="lining-tint"><feColorMatrix id="lining-tint-matrix" type="matrix" values="0 0 0 0 1 0 0 0 0 .95 0 0 0 0 .83 0 0 0 1 0"/></filter>
           <linearGradient id="satin" gradientUnits="userSpaceOnUse" x1="92" y1="365" x2="370" y2="432">
             <stop stop-color="#2c172b"/><stop offset=".18" stop-color="#63384d"/><stop offset=".34" stop-color="#b47788"/><stop offset=".44" stop-color="#d6a3ab"/><stop offset=".56" stop-color="#855163"/><stop offset=".72" stop-color="#40213d"/><stop offset=".88" stop-color="#9b617a"/><stop offset="1" stop-color="#47263d"/>
           </linearGradient>
@@ -196,6 +199,7 @@
         <g id="sun-kraft-back" style="display:none" pointer-events="none"><path d="M238 502Q119 440 53 351Q20 311 47 274Q73 249 64 207Q103 174 168 167Q221 142 267 157Q321 133 354 156Q398 169 427 205Q454 239 442 304Q428 395 238 502Z" fill="url(#cocoa-paper)" stroke="#9c6338" stroke-width="1.15"/><path d="M238 502Q119 440 53 351Q20 311 47 274Q73 249 64 207Q103 174 168 167Q221 142 267 157Q321 133 354 156Q398 169 427 205Q454 239 442 304Q428 395 238 502Z" fill="none" stroke="#d6aa72" stroke-opacity=".65" stroke-width="3"/><path d="M65 245Q125 296 171 342Q218 390 238 493M424 230Q363 305 317 349Q259 399 238 493" fill="none" stroke="#86502b" stroke-opacity=".3" stroke-width="2"/></g>
         <g id="pixel-pink-back" style="display:none" pointer-events="none"><path d="M238 502C156 453 84 393 49 328Q19 291 46 246Q63 213 78 181Q92 154 135 163Q168 133 208 148Q242 125 278 137Q315 110 355 128Q395 138 411 185Q446 231 452 280Q456 319 415 367Q340 452 238 502Z" fill="url(#pink-paper)" stroke="#c45988" stroke-width="1.2"/><path d="M238 502C156 453 84 393 49 328Q19 291 46 246Q63 213 78 181Q92 154 135 163Q168 133 208 148Q242 125 278 137Q315 110 355 128Q395 138 411 185Q446 231 452 280Q456 319 415 367Q340 452 238 502Z" fill="url(#pixel-paper-dots)" opacity=".19"/><path d="M78 181Q121 207 151 266M355 128Q372 190 411 234" fill="none" stroke="#ffe5ef" stroke-width="2.2" stroke-opacity=".7" stroke-linecap="round"/></g>
         <g id="linen-back" style="display:none" pointer-events="none"><path d="M238 502Q132 446 66 363Q31 321 55 276Q47 248 84 222Q107 207 143 228Q169 176 204 196Q235 217 248 191Q267 153 296 185Q322 210 354 198Q397 189 422 240Q460 265 441 313Q422 404 238 502Z" fill="url(#linen-paper)" stroke="#aa9477" stroke-width="1.15"/><path d="M238 502Q132 446 66 363Q31 321 55 276Q47 248 84 222Q107 207 143 228Q169 176 204 196Q235 217 248 191Q267 153 296 185Q322 210 354 198Q397 189 422 240Q460 265 441 313Q422 404 238 502Z" fill="none" stroke="#f6eddd" stroke-opacity=".65" stroke-width="3"/><path d="M65 245Q125 296 171 342Q218 390 238 493M424 230Q363 305 317 349Q259 399 238 493" fill="none" stroke="#af9474" stroke-opacity=".3" stroke-width="2"/></g>
+        <g id="inner-lining" style="display:none" pointer-events="none" opacity=".72" transform="translate(240 492) scale(.91 .92) translate(-240 -492)" filter="url(#lining-tint)"><use id="inner-lining-art" href="#mesh-back"/></g>
         <g id="stems"></g>
         <g id="mesh-front" pointer-events="none">
           <use href="#mesh-face" fill="#c5a77d" fill-opacity=".28"/>
@@ -295,6 +299,11 @@
         <option value="pink">Blush pink silk bow</option>
         <option value="none">No bow</option>
       </select>
+      <label for="wrap-hue">Paper color shift <input id="wrap-hue" type="range" min="-180" max="180" step="10" value="0"></label>
+      <label for="lining">Inner lining</label>
+      <select id="lining"><option value="none">None (original)</option><option value="ivory">Soft ivory</option><option value="rose">Blush tissue</option><option value="sage">Sage tissue</option><option value="gold">Champagne tissue</option></select>
+      <label for="bow-hue">Ribbon color shift <input id="bow-hue" type="range" min="-180" max="180" step="10" value="0"></label>
+      <label for="bow-tails">Ribbon tail length <input id="bow-tails" type="range" min=".4" max="1.25" step=".05" value="1" disabled></label>
       <label for="bow-size">Bow size <input id="bow-size" type="range" min=".55" max="1.25" step=".05" value="1"></label>
       <label for="bow-offset">Bow vertical placement <input id="bow-offset" type="range" min="-20" max="12" step="1" value="0"></label>
       <label for="background">Preview background</label>
@@ -353,6 +362,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=20"></script>
+<script type="module" src="./studio.js?v=21"></script>
 <script type="module" src="./export.js?v=3"></script>
 </html>
