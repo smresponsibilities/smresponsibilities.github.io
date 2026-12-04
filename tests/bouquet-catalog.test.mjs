@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {catalog,assetMarkup,paletteOptions,stageable,jointFor} from '../public/bouquet/catalog-art.js';
+import {bowNames,bowMarkup} from '../public/bouquet/bow-art.js';
+import {presetNames,extraPresets} from '../public/bouquet/presets-extra.js';
+
+const original=['lily','bud','breath','eucalyptus','rose','aster','whiteRose','carnation','chrysanthemum','gerbera','iris','sunflower','lilySpray','foliageArc','pinkLily','lisianthus','statice','freesia'];
+const clean=markup=>{
+ assert.ok(!/NaN|Infinity|undefined|<script|https?:\/\//.test(markup));
+ const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(ids.length,new Set(ids).size);
+ for(const ref of markup.matchAll(/url\(#([^)]+)\)/g))assert.ok(ids.includes(ref[1]),'missing '+ref[1]);
+};
+test('all 70 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,70);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,13);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
+ for(const [id,a] of Object.entries(catalog)){
+  assert.ok(a.size>0);
+  const markup=assetMarkup(id);
+  clean(markup);
+  assert.ok(markup.includes('id="'+id+'-art"'));
+  assert.ok(markup.length>500,id);
+  for(const colors of Object.values(paletteOptions(id))){
+   const variant=assetMarkup(id,{key:'variant-'+id,colors});
+   clean(variant);assert.notEqual(markup,variant);
+  }
+  if(stageable(id)){
+   const bud=assetMarkup(id,{stage:'bud'}),half=assetMarkup(id,{stage:'half'});
+   clean(bud);clean(half);assert.notEqual(bud,markup);assert.notEqual(half,markup);
+  }
+  if(a.category==='Accessories')assert.equal(jointFor(id),null);
+ }
+});
+test('twelve bows use unique IDs and valid local gradients',()=>{
+ assert.equal(Object.keys(bowNames).length,12);
+ for(const id of Object.keys(bowNames)){
+  const markup=bowMarkup(id);clean(markup);
+  assert.ok(markup.includes('id="bow-art-'+id+'"'));assert.ok(markup.length>500);
+ }
+});
+test('all twelve new presets reference real assets and use valid coordinates',()=>{
+ assert.equal(Object.keys(extraPresets).length,12);
+ assert.deepEqual(Object.keys(extraPresets),Object.keys(presetNames));
+ for(const layout of Object.values(extraPresets)){
+  assert.ok(layout.length>=3&&layout.length<=60);
+  for(const [id,x,y,angle,view,scale] of layout){
+   assert.ok(original.includes(id)||Object.hasOwn(catalog,id));
+   assert.ok(x>=36&&x<=444&&y>=56&&y<=430);
+   assert.ok(Number.isFinite(angle)&&scale>=.35&&scale<=1.5);
+   assert.equal(view,null);
+  }
+ }
+});
+test('expanded editor preserves per-stem variants in undo and share state',()=>{
+ const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
+ for(const id of ['flower-palette','flower-stage','bow-size','bow-offset','background','catalog-search','catalog-category','forward','backward','gift-message','share-bouquet','density-add','density-remove','shuffle'])assert.ok(html.includes('id="'+id+'"'));
+ assert.ok(studio.includes('palette, stage'));
+ assert.ok(studio.includes('restoreState(previous)'));
+ assert.ok(studio.includes('removeVariant(stem)'));
+ assert.ok(studio.includes('IntersectionObserver'));
+ assert.ok(studio.includes('Object.hasOwn(kinds,v[0])'));
+});
