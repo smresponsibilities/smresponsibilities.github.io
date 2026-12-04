@@ -136,3 +136,5 @@ test('new leaf anatomy uses curved blades, differentiated forms and real transpa
 });
 
 test('single lychee has detailed rind and a valid florist support',()=>{const a=assetMarkup('lychee');clean(a);assert.ok(a.includes('d="M0 76Q'));assert.equal((a.match(/data-lychee-fruit="single"/g)||[]).length,1);assert.equal((a.match(/<clipPath/g)||[]).length,1);assert.ok(a.length>30000&&a.length<150000);assert.equal(a,assetMarkup('lychee'));assert.equal(catalog.lychee.size,58);});
+
+test('lychee crown has only red rind and the support ends inside the fruit',()=>{const a=assetMarkup('lychee'),fruit=a.split('data-lychee-fruit="single"')[1];assert.ok(fruit);assert.ok(!/#837454|#5c543c|#584c32|#968363|#c5ae80/.test(fruit));assert.ok(a.includes('M0 76Q-3 52 -1 25Q1 6 0 0'));assert.equal((a.match(/data-lychee-support="hidden"/g)||[]).length,1);});
