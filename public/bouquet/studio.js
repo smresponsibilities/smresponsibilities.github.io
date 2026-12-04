@@ -125,14 +125,16 @@ const history = [];
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
 let currentBow = 'auto';
-let bowScale = 1, bowOffset = 0;
+let bowScale = 1, bowOffset = 0, wrapHue = 0, bowHue = 0, bowTails = 1;
+let lining = 'none';
+const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
 let message = '';
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function stateSnapshot() {
   return {
-    preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, background, message, selectedIndex: stems.indexOf(selected),
+    preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
 }
@@ -154,6 +156,8 @@ function restoreState(previous) {
   controls.wrap.value = currentWrap = previous.wrap;
   controls.bow.value = currentBow = previous.bow;
   bowScale=previous.bowScale;bowOffset=previous.bowOffset;background=previous.background;
+  wrapHue=previous.wrapHue??0;bowHue=previous.bowHue??0;bowTails=previous.bowTails??1;lining=previous.lining??'none';
+  for(const [id,value] of [['wrap-hue',wrapHue],['bow-hue',bowHue],['bow-tails',bowTails],['lining',lining]])document.getElementById(id).value=value;
   document.getElementById('bow-size').value=bowScale;
   document.getElementById('bow-offset').value=bowOffset;
   document.getElementById('background').value=background;
@@ -309,6 +313,11 @@ function renderBow() {
   const custom = document.getElementById('custom-bow');
   ensureBow(currentBow);
   const art = bowArt[currentBow];
+  document.getElementById('bow-tint-matrix').setAttribute('values',bowHue);
+  for(const node of [custom,...wraps.map(w=>document.getElementById(w+'-default-bow'))]){if(bowHue)node.setAttribute('filter','url(#bow-tint)');else node.removeAttribute('filter');}
+  const tails=art?document.getElementById(art)?.querySelector('[data-bow-tails]'):null;
+  document.getElementById('bow-tails').disabled=!tails;
+  if(tails)tails.setAttribute('transform','scale(1 '+bowTails+')');
   const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
   const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
   for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
@@ -319,6 +328,16 @@ function renderBow() {
   }
 }
 
+function renderWrapFinish(){
+  document.getElementById('wrap-tint-matrix').setAttribute('values',wrapHue);
+  for(const w of wraps)for(const layer of ['front','back'])for(const node of document.getElementById(w+'-'+layer).children){
+    if(node.id===w+'-default-bow')continue;
+    if(wrapHue){if(!node.hasAttribute('data-original-filter'))node.setAttribute('data-original-filter',node.getAttribute('filter')??'');node.setAttribute('filter','url(#wrap-tint)');}
+    else if(node.hasAttribute('data-original-filter')){const original=node.getAttribute('data-original-filter');if(original)node.setAttribute('filter',original);else node.removeAttribute('filter');node.removeAttribute('data-original-filter');}
+  }
+  const panel=document.getElementById('inner-lining');panel.style.display=lining==='none'?'none':'';
+  if(lining!=='none'){document.getElementById('inner-lining-art').setAttribute('href','#'+currentWrap+'-back');const [r,g,b]=liningColors[lining];document.getElementById('lining-tint-matrix').setAttribute('values','0 0 0 0 '+r+' 0 0 0 0 '+g+' 0 0 0 0 '+b+' 0 0 0 1 0');}
+}
 const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
 function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;}
 function renderMessage(){
@@ -342,6 +361,7 @@ function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) 
     }
   }
   renderBow();
+  renderWrapFinish();
   layout.forEach(stem => addStem(...stem));
   refreshList(stems[selectedIndex]);
 }
@@ -629,11 +649,12 @@ try {
     currentBow = controls.bow.value;
     renderBow();
   });
-  for(const [id,assign] of [['bow-size',v=>bowScale=v],['bow-offset',v=>bowOffset=v]]){
+  for(const [id,assign] of [['bow-size',v=>bowScale=v],['bow-offset',v=>bowOffset=v],['bow-hue',v=>bowHue=v],['bow-tails',v=>bowTails=v],['wrap-hue',v=>wrapHue=v]]){
     const input=document.getElementById(id);let recorded=false;
-    input.addEventListener('input',()=>{if(!recorded){remember();recorded=true;}assign(+input.value);renderBow();});
+    input.addEventListener('input',()=>{if(!recorded){remember();recorded=true;}assign(+input.value);if(id==='wrap-hue')renderWrapFinish();else renderBow();});
     input.addEventListener('change',()=>{recorded=false;});
   }
+  document.getElementById('lining').addEventListener('change',event=>{remember();lining=event.target.value;renderWrapFinish();});
   document.getElementById('background').addEventListener('change',event=>{remember();background=event.target.value;renderBackground();});
   const spreadLayout=factor=>{
     if(!stems.length)return;
@@ -705,6 +726,7 @@ try {
       const data=JSON.parse(decodeURIComponent(location.hash.slice(9)));
       const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
       if(data.v!==1||!Object.hasOwn(presets,data.preset)||!wraps.includes(data.wrap)||!['auto','none',...Object.keys(bowArt)].includes(data.bow)||!Object.hasOwn(backgrounds,data.background)||!num(data.bowScale,.55,1.25)||!num(data.bowOffset,-20,12)||typeof data.message!=='string'||data.message.length>48||!Array.isArray(data.stems)||data.stems.length>60)throw Error('Invalid link');
+      if((data.wrapHue!==undefined&&!num(data.wrapHue,-180,180))||(data.bowHue!==undefined&&!num(data.bowHue,-180,180))||(data.bowTails!==undefined&&!num(data.bowTails,.4,1.25))||(data.lining!==undefined&&data.lining!=='none'&&!Object.hasOwn(liningColors,data.lining)))throw Error('Invalid finish');
       if(!data.stems.every(v=>Array.isArray(v)&&v.length===8&&Object.hasOwn(kinds,v[0])&&num(v[1],36,444)&&num(v[2],56,430)&&num(v[3],-360,360)&&[null,'face','angle','side'].includes(v[4])&&num(v[5],.25,1.5)&&(v[6]==='original'||Object.hasOwn(paletteOptions(v[0]),v[6]))&&(v[7]==='open'||stageable(v[0])&&['bud','half'].includes(v[7]))))throw Error('Invalid stem layout');
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
