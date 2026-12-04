@@ -10,7 +10,7 @@ const clean=markup=>{
  assert.ok(!/NaN|Infinity|undefined|<script|https?:\/\//.test(markup));
  const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
  assert.equal(ids.length,new Set(ids).size);
- for(const ref of markup.matchAll(/url\(#([^)]+)\)/g))assert.ok(ids.includes(ref[1]),'missing '+ref[1]);
+ for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
 };
 test('all 70 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
  assert.equal(Object.keys(catalog).length,70);
@@ -63,4 +63,25 @@ test('expanded editor preserves per-stem variants in undo and share state',()=>{
  assert.ok(studio.includes('removeVariant(stem)'));
  assert.ok(studio.includes('IntersectionObserver'));
  assert.ok(studio.includes('Object.hasOwn(kinds,v[0])'));
+});
+
+test('engraved morphology profiles retain substantial detail and distinct silhouettes',()=>{
+ const count=(markup,pattern)=>(markup.match(pattern)||[]).length;
+ const geometry=markup=>markup.replace(/#[0-9a-f]{6}/gi,'#COLOR').replace(/\b(?:floral|ink)-[a-zA-Z0-9-]+/g,'asset');
+ for(const id of ['peony','ranunculus','dahlia','marigold','camellia','pomDahlia','gardenia','strawflower']){
+  const markup=assetMarkup(id);
+  assert.ok(count(markup,/<path\b/g)>=150,id+' petal detail');
+  assert.ok(count(markup,/[MCQ][-\d.]/g)>=1000,id+' directional strokes');
+ }
+ for(const [a,b] of [['peony','marigold'],['ranunculus','gardenia'],['dahlia','pomDahlia'],['orchid','sweetPea'],['lilyValley','snowdrop'],['hydrangea','queenAnne'],['fern','dustyMiller'],['ruscus','olive'],['bunnyTail','pampas']]){
+  assert.notEqual(geometry(assetMarkup(a)),geometry(assetMarkup(b)),a+' / '+b);
+ }
+ assert.ok(assetMarkup('queenAnne').length<150000,'reuse detail in compound umbels');
+ for(const id of Object.keys(catalog)){
+  assert.ok(assetMarkup(id).length<350000,id+' geometry budget');
+ }
+ for(const id of Object.keys(bowNames).filter(id=>!['frenchKnot','curled'].includes(id))){
+  const markup=bowMarkup(id);assert.ok(markup.includes('clip-path="url(#ribbon-loop-clip-'+id+')'));
+ }
+ for(const id of Object.keys(bowNames))assert.ok(bowMarkup(id).length<180000,id+' ribbon budget');
 });
