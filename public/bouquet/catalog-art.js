@@ -1,4 +1,4 @@
-import {lycheeArt} from './lychee-art.js?v=2';
+import {lycheeArt} from './lychee-art.js?v=3';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
