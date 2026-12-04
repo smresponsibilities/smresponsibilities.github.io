@@ -103,3 +103,22 @@ test('every new asset has visible geometry at its shared editor joint, including
  assert.ok(studio.includes('catalog[kind]?.category === \'Accessories\' ? 2.3'));
  assert.ok(studio.includes('const bottom=catalog[kind]?Math.max(edge,81):edge;'));
 });
+
+test('remaining flower sheets use connected species-specific structures',()=>{
+ const spikes=['snapdragon','delphinium','gladiolus','foxglove','stock','yellowFreesia','driedLavender'];
+ for(const id of spikes){
+  const markup=assetMarkup(id);
+  assert.ok(markup.includes('id="spike-floret-'+id+'"'),id);
+  assert.ok(markup.includes('href="#spike-floret-'+id+'"'),id);
+  assert.ok(/<path d="M0 60L/.test(markup),id+' common rachis');
+  assert.ok(markup.includes('d="M0 76Q'),id+' editor support');
+  clean(markup);
+ }
+ for(const id of ['goldenrod','queenAnne','cherryBlossom','forgetMeNot','sweetPea','lilyValley','snowdrop','chamomile','waxflower','calla','anthurium','birdParadise','protea','magnolia','hibiscus']){
+  const markup=assetMarkup(id);clean(markup);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
+  assert.ok(markup.includes('d="M0 76Q'),id);
+ }
+ assert.ok(assetMarkup('goldenrod').length<150000,'reused floret geometry');
+ assert.ok(assetMarkup('sweetPea').includes('M0 58L0 33'),'connected peduncle');
+});
