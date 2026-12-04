@@ -189,11 +189,11 @@ function cup(f,c,fill){
  return path('M-2 38C-35 34 -50 -5 -33 -44Q-14 -47 1 -25Q17 -49 35 -42C47 -8 28 37 -2 38Z',fill,'stroke="'+c[0]+'" stroke-width="1.1"')+path('M-2 38C-30 16 -24 -22 -10 -40Q0 -47 17 -35C33 -8 22 26 -2 38Z',fill,'stroke="'+c[0]+'" stroke-opacity=".55" stroke-width=".8"')+line('M-2 35Q-12 9 -10 -32',c[2],1.8,.8)+line('M5 33Q17 1 14 -28',c[0],.8,.55);
 }
 function bells(c,fill){return line('M-8 60Q-17 -17 36 -62','#718955',2.4)+seq(5,i=>{const x=-4+i*9,y=28-i*20;return line('M'+x+' '+(y-13)+'q16 -5 17 8','#718955',1.3)+g(path('M-3 -12Q-15 -5 -12 9Q-6 15 0 10Q6 15 12 9Q15 -5 3 -12Z',fill,'stroke="'+c[0]+'" stroke-width=".75"')+ellipse(0,9,10,2.7,c[0])+line('M-5 -5L-6 6',c[2],1.2,.8),'translate('+(x+17)+' '+(y-4)+') rotate('+(-12+i*5)+') scale('+(1-i*.09)+')');});}
-function foliage(f,c,fill){
+function foliage(f,c,fill,id=''){
  const base=line('M-5 61Q8 4 0 -72',c[0],2.3,.9);
  if(f==='fern'||f==='leafSpray'||f==='roundLeaf'||f==='ivy'||f==='vine'){
- const n=f==='fern'?13:f==='vine'?9:6;
- return base+seq(n,i=>{const y=45-i*105/(n-1),scale=1-i/n*.58;return [-1,1].map((side,j)=>g(f==='roundLeaf'?ellipse(0,-16,13,17,fill,'stroke="'+c[0]+'" stroke-width=".7"')+line('M0 0V-30',c[2],.7,.6):f==='ivy'?path('M0 0Q-24 -6 -27 -22L-13 -20 -18 -42 -3 -33 0 -49 9 -32 22 -40 15 -19 28 -20Q21 -3 0 0Z',fill)+line('M0 0V-43',c[2],1,.6):leaf(f==='fern'?43:45,f==='fern'?5:12,fill,c[2]),'translate('+((i%2)*2)+' '+(y+j*3)+') rotate('+(side*(f==='fern'?67:43))+') scale('+scale+')')).join('');});
+ const n=f==='fern'?13:f==='vine'?9:id==='olive'?9:6;
+ return base+seq(n,i=>{const y=45-i*105/(n-1),scale=1-i/n*.58;return [-1,1].map((side,j)=>g(f==='roundLeaf'?ellipse(0,-16,13,17,fill,'stroke="'+c[0]+'" stroke-width=".7"')+line('M0 0V-30',c[2],.7,.6):f==='ivy'?path('M0 0Q-24 -6 -27 -22L-13 -20 -18 -42 -3 -33 0 -49 9 -32 22 -40 15 -19 28 -20Q21 -3 0 0Z',fill)+line('M0 0V-43',c[2],1,.6):leaf(f==='fern'?43:id==='olive'?48:45,f==='fern'?(id==='dustyMiller'?11:5):id==='olive'?6:12,fill,c[2],id==='dustyMiller'),'translate('+((i%2)*2)+' '+(y+j*3)+') rotate('+(side*(f==='fern'?67:43))+') scale('+scale+')')).join('');});
  }
  if(f==='monstera')return path('M0 52Q-10 30 -28 14Q-63 4 -57 -28Q-51 -55 -19 -53L-12 -37 -5 -62Q23 -70 44 -49L28 -28 53 -36Q66 -5 40 12L21 7Q18 29 0 52Z',fill,'stroke="'+c[0]+'" stroke-width="1"')+line('M0 52Q-6 -6 1 -59',c[2],1.8,.8)+seq(5,i=>line('M-2 '+(30-i*17)+'Q-22 '+(22-i*17)+' -38 '+(11-i*17)+'M1 '+(29-i*17)+'Q23 '+(20-i*17)+' 41 '+(6-i*17),c[2],1,.7))+seq(3,i=>ellipse(-20+i*16,-15-i*9,3,11,'#143527','opacity=".8" transform="rotate(30 '+(-20+i*16)+' '+(-15-i*9)+')"'));
  if(f==='berry'||f==='pods')return base+seq(8,i=>{const a=i*2.4,x=Math.sin(a)*(18+i%3*8),y=29-i*12;return line('M0 '+(y+12)+'Q'+x*.4+' '+(y+4)+' '+x+' '+y,'#75844f',1.3)+ellipse(x,y,f==='berry'?7:8,f==='berry'?7:11,fill,'stroke="'+c[0]+'" stroke-width=".7"')+ellipse(x-2,y-3,2,3,c[2],'opacity=".8"')+line('M'+(x-3)+' '+(y-8)+'l6 0',c[0],1);});
@@ -218,20 +218,78 @@ function accessory(f,c,fill){
  if(f==='chocolate')return seq(3,i=>g('<rect x="-17" y="-25" width="34" height="50" rx="6" fill="'+fill+'" stroke="'+c[0]+'" stroke-width="1.2"/>'+seq(3,j=>line('M-13 '+(-14+j*12)+'H13',c[2],1,.6))+line('M0 -21V21',c[0],1,.6),'translate('+((i-1)*30)+' '+(i%2*-9)+') rotate('+((i-1)*12)+')'));
  return path('M-58 -34Q-25 -51 0 -27Q28 -52 58 -34L35 45Q0 58 -35 45Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+seq(12,i=>g(path(heart,c[0],'opacity=".25"'),'translate('+(-41+i%4*26)+' '+(-24+Math.floor(i/4)*26)+') scale(.18)'));
 }
+// Structural details for forms that cannot be represented by radial petal rings.
+function tulipArt(c,fill,stage){
+ const w=stage==='bud'?.57:stage==='half'?.79:1;
+ let a=path('M0 44C-10 30 -39 2 -43 -31Q-40 -48 -24 -45Q-9 -44 2 -25Q19 -51 35 -43Q48 -35 39 -4Q25 31 0 44Z',fill,'stroke="'+c[0]+'" stroke-width="1.15"');
+ a+=g(petal('point',51,fill,c[0],c[2],23),'translate(-6 40) rotate(-22) scale(.68 1.52)')+g(petal('rolled',53,fill,c[0],c[2],9),'translate(2 40) rotate(18) scale(.72 1.45)');
+ a+=path('M0 44C-29 26 -34 -14 -14 -43Q-4 -53 7 -37Q26 -48 30 -25Q33 16 0 44Z',fill,'stroke="'+c[0]+'" stroke-width="1.1"');
+ let veins='';for(let i=0;i<15;i++){const x=(i-7)*2.8;veins+='M'+q(x*.1)+' 42C'+q(x*.78)+' 24 '+q(x*1.38)+' -9 '+q(x*.68+4)+' '+q(-35+Math.abs(i-7)*1.6);}
+ a+=line(veins,c[0],.48,.4)+line('M0 43Q-13 3 -10 -38M2 40Q16 6 13 -31',c[2],1.5,.78);
+ a+=path('M0 48Q-14 33 -11 22Q-5 30 0 39Q7 31 12 25Q13 39 0 48Z','#71834b','stroke="#4e623b" stroke-width=".65"');
+ return g(a,'scale('+w+' 1)');
+}
+function florets(id,c,fill){
+ const count=id==='hydrangea'?4:5;
+ return seq(count,i=>g(petal(id==='jasmine'?'point':'round',id==='hydrangea'?12:10,fill,c[0],c[2],i+17),'rotate('+(i*360/count+(id==='jasmine'?16:0))+') scale('+(id==='jasmine'?.58:1)+' 1)'))+circle(0,0,2.6,'#dfc68e','stroke="#8d8155" stroke-width=".45"')+seq(5,i=>circle(q(Math.cos(i*1.26)*1.8),q(Math.sin(i*1.26)*1.8),.46,'#f7e8be'));
+}
+function structuralSpray(id,c,fill){
+ if(id==='queenAnne'){
+  let a=line('M0 54Q-2 12 0 -3','#5e7948',2.1);
+  for(let i=0;i<12;i++){const t=(i-5.5)/5.5,x=q(t*51),y=q(-24+Math.abs(t)*12);
+   a+=line('M0 4Q'+q(x*.22)+' -9 '+x+' '+y,'#718659',.9);
+   for(let j=0;j<5;j++){const angle=(j-2)*.65,xx=q(x+Math.sin(angle)*8),yy=q(y-9-Math.cos(angle)*3);a+=line('M'+x+' '+y+'Q'+xx+' '+y+' '+xx+' '+yy,'#83936a',.6)+g(florets(id,c,fill),'translate('+xx+' '+yy+') scale(.29)');}
+  }return a;
+ }
+ if(id==='hydrangea'){
+  let a='';const pts=[[0,-35],[-25,-30],[24,-25],[-38,-9],[-13,-10],[11,-9],[37,-3],[-30,14],[-4,17],[24,18],[-12,36],[15,37],[1,-52]];
+  a+=g(leaf(38,15,'#527349','#a9bd83',true),'translate(-18 34) rotate(-85)')+g(leaf(37,15,'#527349','#a9bd83',true),'translate(23 30) rotate(78)');
+  return a+pts.map(([x,y],i)=>g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+q(i*37)+') scale('+q(.98+rnd(i,3)*.25)+')')).join('');
+ }
+ let a=line('M0 54Q-7 3 0 -58','#67814c',1.8);
+ const points=[[-24,-35],[5,-47],[31,-31],[-34,-4],[-7,-18],[21,-5],[35,18],[-14,22],[-40,22]];
+ for(let i=0;i<points.length;i++){const [x,y]=points[i];a+=line('M0 '+q(y+23)+'Q'+q(x*.45)+' '+q(y+10)+' '+x+' '+y,'#71854e',1.2);
+  if(id==='jasmine')a+=g(leaf(28,8,'#52764d','#9eb67b'),'translate('+q(x*.5)+' '+q(y+12)+') rotate('+(x<0?-55:50)+')');
+  a+=g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+(i*39)+') scale('+q(.77+rnd(i,9)*.23)+')');
+ }return a;
+}
+function sweetPeaArt(c,fill){
+ return g(petal('ruffle',51,fill,c[0],c[2],3),'translate(0 2) scale(1.32 .89)')+g(petal('rolled',40,fill,c[0],c[2],7),'translate(-7 4) rotate(-82) scale(.91 .85)')+g(petal('rolled',39,fill,c[0],c[2],19),'translate(9 5) rotate(79) scale(.83 .9)')+path('M-21 11Q-1 -10 22 10Q17 31 0 38Q-15 33 -21 11Z',fill,'stroke="'+c[0]+'" stroke-width=".85"')+line('M-16 14Q0 31 15 15M-13 17Q-3 26 8 22M-9 20Q0 23 8 18',c[0],.66,.58)+line('M0 39Q5 53 16 48Q25 45 20 39','#68844c',1.7);
+}
+function snowdropArt(c,fill){
+ let a=line('M-10 57Q-22 -35 7 -47Q36 -56 40 -25','#758c57',2.6);
+ a+=g(leaf(66,5,'#67854c','#aabd85'),'translate(-9 52) rotate(-22)')+g(leaf(54,4,'#66844b','#aabd85'),'translate(-9 52) rotate(29)');
+ a+=g(path('M-11 0Q0 -8 12 0L6 9H-5Z','#64874e')+seq(3,i=>g(petal('point',34,fill,c[0],c[2],i+13),'rotate('+[157,180,204][i]+') scale(.57 1)'))+path('M-8 6Q0 1 8 6L8 23Q0 30 -8 23Z',fill,'stroke="'+c[0]+'" stroke-width=".7"')+path('M-5 20Q0 13 5 20L4 24H-4Z','#6d9a5c'),'translate(40 -25) rotate(14)');
+ return a;
+}
+function pincushionArt(id,c,fill){
+ let a='';const r=id==='craspedia'?30:34;
+ if(id==='astrantia')a+=seq(12,i=>g(petal('point',48,fill,c[0],c[2],i),'rotate('+(i*30)+') scale(.46 1)'));
+ if(id==='scabiosa')a+=seq(13,i=>g(petal('ruffle',44,fill,c[0],c[2],i),'rotate('+(i*360/13)+') scale(.68 1)'));
+ a+=circle(0,0,r,fill,'stroke="'+c[0]+'" stroke-width=".8"');
+ const count=id==='craspedia'?140:105;
+ for(let i=0;i<count;i++){const theta=i*2.399,radius=Math.sqrt(i/count)*r,x=q(Math.cos(theta)*radius),y=q(Math.sin(theta)*radius);a+=line('M'+x+' '+y+'q-1.2 -2.4 -.4 -4',c[0],.68,.64)+circle(q(x-.4),q(y-4),id==='craspedia'?1.3:1.08,c[2],'stroke="'+c[0]+'" stroke-width=".28"');}
+ return a;
+}
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
- else if(a.category==='Greenery')art=foliage(f,c,fill);
+ else if(id==='tulip')art=tulipArt(c,fill,options.stage);
+ else if(id==='sweetPea')art=sweetPeaArt(c,fill);
+ else if(id==='snowdrop')art=snowdropArt(c,fill);
+ else if(['hydrangea','queenAnne','jasmine','forgetMeNot','waxflower'].includes(id))art=structuralSpray(id,c,fill);
+ else if(a.category==='Greenery')art=foliage(f,c,fill,id);
  else if(['cluster','branch','spray','sprayRay','umbel'].includes(f))art=spray(f,c,fill);
  else if(f.startsWith('spike')||f==='foxglove')art=spike(f,c,fill);
  else if(f==='bells')art=bells(c,fill);
- else if(f==='pincushion')art=circle(0,0,34,fill)+seq(83,i=>{const r=Math.sqrt(i/83)*32,a=i*2.399,x=Math.cos(a)*r,y=Math.sin(a)*r;return line('M'+x+' '+y+'l-1 -4',c[0],.8,.55)+circle(x-1,y-4,1.3+(i%3)*.2,c[2]);});
+ else if(f==='pincushion')art=pincushionArt(id,c,fill);
  else if(['cup','anthurium','calla','bird','protea','hibiscus','magnolia','orchid','sweetPea'].includes(f))art=cup(f,c,fill);
  else art=radial(f,c,fill,options.stage,id);
- if(options.stage==='bud'&&stageable(id))art=path('M0 39C-25 23 -29 -17 -12 -36Q0 -45 12 -36C29 -17 25 23 0 39Z',fill,'stroke="'+c[0]+'" stroke-width="1"')+line('M0 37Q-16 7 -9 -30',c[2],1.6,.8)+line('M0 37Q17 6 10 -30',c[0],.9,.55)+path('M0 42Q-22 28 -18 9Q-7 18 0 34Q9 16 18 10Q20 30 0 42Z','#71874e');
- else if(options.stage==='half'&&f==='cup')art=g(art,'scale(.8 .95)');
+ if(id!=='tulip'&&options.stage==='bud'&&stageable(id))art=path('M0 39C-25 23 -29 -17 -12 -36Q0 -45 12 -36C29 -17 25 23 0 39Z',fill,'stroke="'+c[0]+'" stroke-width="1"')+line('M0 37Q-16 7 -9 -30',c[2],1.6,.8)+line('M0 37Q17 6 10 -30',c[0],.9,.55)+path('M0 42Q-22 28 -18 9Q-7 18 0 34Q9 16 18 10Q20 30 0 42Z','#71874e');
+ else if(id!=='tulip'&&options.stage==='half'&&f==='cup')art=g(art,'scale(.8 .95)');
  return grad(gradient,[mix(c[0],'#46382e',.12),mix(c[1],'#b6a184',.09),mix(c[2],'#fff2d6',.12)],true)+'<g id="'+key+'-art">'+art+'</g>';
 }
 export const jointFor=id=>{const a=catalog[id];if(!a||a.category==='Accessories')return null;return a.category==='Greenery'||a.family.startsWith('spike')||a.family==='foxglove'||a.family==='bells'||['spray','sprayRay','branch','umbel'].includes(a.family)?[0,54,0,1]:null;};
