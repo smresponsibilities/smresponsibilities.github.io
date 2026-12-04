@@ -172,3 +172,13 @@ li + li { margin-top: .45em; }
 .share-panel [hidden],.prepared-asset[hidden],.prepared-asset [hidden]{display:none!important}
 #share-url{width:100%;min-width:0;box-sizing:border-box}
 .prepared-asset{display:grid;gap:7px;border:1px solid var(--border);border-radius:8px;padding:9px;overflow-wrap:anywhere}
+
+.creature-quick-panel{min-width:0;display:grid;gap:8px;margin:0;padding:10px 0 14px;border:0;border-bottom:1px solid var(--border)}
+.creature-quick-panel legend{padding:0;font-weight:600}
+.creature-quick-panel .row{display:flex;gap:8px;flex-wrap:wrap}
+.creature-quick-panel .row button{flex:1 1 90px}
+#quick-creature-kind{flex:2 1 150px;min-width:0}
+#quick-creature-status:empty{display:none}
+
+.dynamic-tile svg{width:56px;height:56px}.dynamic-tile{min-height:96px}
+#catalog-count{margin:0}

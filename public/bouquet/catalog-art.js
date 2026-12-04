@@ -1,3 +1,6 @@
+import {lycheeArt} from './lychee-art.js?v=4';
+import {reliefFlowerArt} from './relief-flower-art.js';
+import {expandedReliefArt,legacyRelief} from './relief-library.js?v=1';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
@@ -55,6 +58,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['bunnyTail','Bunny tails','grass',['#a58d69','#d3c09c','#f4e8c8'],156],
 ['pampas','Pampas grass','plume',['#a48b65','#d7c3a1','#f8eed5'],188],
 ['berry','Berry sprig','berry',['#7d273d','#bd5262','#f2a7a5'],148],
+['lychee','Lychee','lychee',['#762d36','#bf5358','#f2b39a'],58],
 ['dustyMiller','Dusty miller','fern',['#667d78','#9daea3','#dae0cf'],154],
 ['ivy','Trailing ivy','ivy',['#284d39','#6d905b','#b7ca8c'],180],
 ['monstera','Monstera','monstera',['#214e38','#588c51','#a8ba74'],164],
@@ -78,6 +82,20 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['messageCard','Message card','card',['#a38a72','#e3d4b8','#fff7e2'],130],
 ['hangingStars','Hanging stars','stars',['#9e7331','#e4bf68','#fff2ad'],144],
 ].forEach(v=>add(...v,'Accessories'));
+[
+['reliefRose','3D rose','relief',['#541426','#c54b65','#f5c0ac'],110],
+['reliefDahlia','3D dahlia','relief',['#54233f','#b8649a','#f5d0df'],112],
+['reliefAnemone','3D anemone','relief',['#65273b','#df657a','#ffe3d1'],110],
+].forEach(v=>add(...v,'3D flowers'));
+// Separate IDs keep old saved bouquets and 2D artwork unchanged.
+export const reliefFor={rose:'reliefRose',dahlia:'reliefDahlia',anemone:'reliefAnemone',lychee:'lychee'};
+const originals=[...Object.entries(catalog).filter(([,a])=>!a.category.startsWith('3D')).map(([id,a])=>[id,a.name,a.category,a.colors,a.size]),...legacyRelief];
+for(const [source,name,category,colors,size] of originals){
+ if(reliefFor[source])continue;
+ const id='relief'+source[0].toUpperCase()+source.slice(1),group=category==='Flowers'?'3D flowers':category==='Greenery'?'3D greenery':'3D accessories';
+ add(id,'3D '+name,'relief',colors,Math.max(95,size),group);catalog[id].source=source;reliefFor[source]=id;
+}
+
 const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
 const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
 const circle=(x,y,r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>';
@@ -832,6 +850,9 @@ export function assetMarkup(id,options={}){
  else if(id==='lilyValley')art=connectedBell(c,fill);
  else if(id==='snowdrop')art=snowdropArt(c,fill);
  else if(['hydrangea','queenAnne','jasmine','forgetMeNot','waxflower'].includes(id))art=structuralSpray(id,c,fill,key);
+ else if(id==='lychee')art=lycheeArt(key);
+ else if(a.source)art=expandedReliefArt(a.source,key,c,a.category);
+ else if(a.category==='3D flowers')art=reliefFlowerArt(id,key);
  else if(a.category==='Greenery')art=connectedGreenery(id,c,fill);
  else if(['cluster','branch','spray','sprayRay','umbel'].includes(f))art=spray(f,c,fill);
  else if(f.startsWith('spike')||f==='foxglove')art=spike(f,c,fill,id);

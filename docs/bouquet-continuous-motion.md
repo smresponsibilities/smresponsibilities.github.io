@@ -1,0 +1,3 @@
+# Continuous creature movement and unified assets
+
+Removed threshold-based layer reparenting, shortest-angle branch-cut interpolation, long-distance landing interpolation and the zero-width woodland turn. All creatures use a stable foreground painter order, bounded bank angles and a local orbit about one contact point. Depth now subtly scales creatures instead of hiding them behind stems. Preview frame deltas are capped after stalls. Woodland animals keep a readable side profile, including during short return movements; true multi-angle turn artwork remains future work. All 27 creatures and 14 ornaments are searchable in the existing 88-item asset grid; thumbnails load lazily. Tests exercise direct placement and actual SVG transforms over dense phase samples.

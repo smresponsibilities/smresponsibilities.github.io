@@ -20,7 +20,7 @@ export function insectMotion(kind,phase,offset,duration,wingbeat,behavior){
  const landing=crawl?1:behavior==='resting'?1:behavior==='flight'?0:contact;
  const hover=kind==='hummingbird',glide=kind==='morpho'||kind==='swallowtail'||kind==='monarch'?band(u,.78,.84,.91,.97):0;
  // Integer cycles guarantee exact loop closure. Wing frequencies are slowed for readable artwork.
- const cycles=Math.max(1,Math.round(duration*rate*wingbeat)),theta=TAU*(phase*cycles+offset);
+ const cycles=Math.max(1,Math.round(duration*Math.min(7,rate*wingbeat))),theta=TAU*(phase*cycles+offset);
  const stroke=.12+.88*Math.pow(.5+.5*Math.cos(theta),.74),restOpen=kind==='dragonfly'?.98:kind==='damselfly'?.13:kind==='luna'||kind==='rosyMaple'?.72:kind==='bumblebee'||kind==='honeybee'?.30:.20+.12*Math.sin(TAU*u)**2;
  const open=wingbeat===0?.85:clamp(stroke*(1-(hover?0:landing))+(hover?0:landing)*restOpen+.55*glide*(1-landing)*(1-stroke),.08,1);
  const hind=wingbeat===0?1:.18+.82*(.5+.5*Math.cos(theta+(kind==='dragonfly'?Math.PI*.65:Math.PI*.32)));
@@ -29,7 +29,7 @@ export function insectMotion(kind,phase,offset,duration,wingbeat,behavior){
 }
 const places=[[76,540],[403,518],[132,470],[355,558],[68,452],[410,430],[180,552],[300,548],[90,390],[390,388],[180,465],[305,455]];
 export function woodlandMotion(kind,phase,slot,behavior='mixed',speed=1){
- phase=wrap(phase);const u=wrap(phase+slot*.137),q=TAU*u,still=behavior==='resting';
+ phase=wrap(phase);const u=wrap(phase+slot*.137+.17),q=TAU*u,still=behavior==='resting';
  const hops={bunny:[10,16,.22,.67],lopBunny:[7,10,.25,.69],robin:[7,12,.32,.59],frog:[17,22,.19,.72]};
  const hop=hops[kind],walk=['hedgehog','duckling','fawn'].includes(kind),moving=!still&&(!!hop||walk);
  const step=wrap(u*2),first=u<.5,base=places[slot%places.length];
@@ -39,8 +39,8 @@ export function woodlandMotion(kind,phase,slot,behavior='mixed',speed=1){
  const travel=hop?flight:walk?interval(step,.12,.88):0,reach=hop?.[1]??(kind==='fawn'?10:kind==='duckling'?8:5);
  const dx=moving?(first?-travel:travel-1)*reach:0,gait=moving&&walk?band(step,.08,.18,.82,.92)*Math.sin(TAU*step*2):0;
  const breath=(.5+.5*Math.sin(q*(kind==='fox'?2:3)))*.009;
- const turn=step<.10?interval(step,0,.10):step>.90?1-interval(step,.90,1):1;
- const facingScale=moving?(first?1:-1)*turn:1;
+ // Keep a readable profile throughout the loop. Do not collapse a flat illustration to zero width.
+ const facingScale=1;
  return {x:base[0]+dx,y:base[1]-(hop?.[0]??0)*air,stretch:1+air*.055-crouch*.055-land*.035+breath,tilt:hop?-3*crouch+2*air-2*land:walk?1.4*gait:0,air,crouch,land,walk:gait,step,flight,facingScale,stage:air>.02?'hop':crouch>.02?'crouch':land>.02?'land':moving&&walk&&Math.abs(gait)>.01?'walk':'idle',u};
 }
 export function partPose(kind,name,phase,slot,pose,index=0){

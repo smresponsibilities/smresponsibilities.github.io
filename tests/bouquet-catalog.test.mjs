@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {catalog,assetMarkup,paletteOptions,stageable,jointFor} from '../public/bouquet/catalog-art.js';
+import {catalog,assetMarkup,paletteOptions,stageable,jointFor,reliefFor} from '../public/bouquet/catalog-art.js';
 import {bowNames,bowMarkup} from '../public/bouquet/bow-art.js';
 import {presetNames,extraPresets} from '../public/bouquet/presets-extra.js';
 
@@ -12,10 +12,10 @@ const clean=markup=>{
  assert.equal(ids.length,new Set(ids).size);
  for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
 };
-test('all 70 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
- assert.equal(Object.keys(catalog).length,70);
+test('all 159 catalog assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,159);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
- assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,13);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,14);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
  for(const [id,a] of Object.entries(catalog)){
   assert.ok(a.size>0);
@@ -133,4 +133,18 @@ test('new leaf anatomy uses curved blades, differentiated forms and real transpa
  assert.ok(assetMarkup('monstera').includes('fill-rule="evenodd"'));
  assert.ok(!assetMarkup('monstera').includes('fill="#143527"'));
  for(const id of ['fern','olive','dustyMiller','silverEucalyptus','ivy','trailingVine'])assert.ok(assetMarkup(id).includes('M0 76L'));
+});
+
+test('single lychee has detailed rind and a valid florist support',()=>{const a=assetMarkup('lychee');clean(a);assert.ok(a.includes('d="M0 76Q'));assert.equal((a.match(/data-lychee-fruit="single"/g)||[]).length,1);assert.equal((a.match(/<clipPath/g)||[]).length,1);assert.ok(a.length>30000&&a.length<350000);assert.equal(a,assetMarkup('lychee'));assert.equal(catalog.lychee.size,58);});
+
+test('lychee crown has only red rind and the support ends inside the fruit',()=>{const a=assetMarkup('lychee'),fruit=a.split('data-lychee-fruit="single"')[1];assert.ok(fruit);assert.ok(!/#837454|#5c543c|#584c32|#968363|#c5ae80/.test(fruit));assert.ok(a.includes('M0 76Q-2 60 -1 49Q-3 39 0 25Q1 10 0 0'));assert.ok(a.includes('data-bark="jagged"'));assert.ok(fruit.includes('data-rind-relief="projected"'));assert.equal((a.match(/data-lychee-support="hidden"/g)||[]).length,1);});
+
+test('three relief flowers are distinct projected petal studies and lychee has a thin bark support',()=>{const entries=Object.entries(catalog).filter(([id,a])=>a.category==='3D flowers'&&!a.source);assert.equal(entries.length,3);for(const [id] of entries){const a=assetMarkup(id);clean(a);assert.ok(a.includes('data-relief-flower="'+id+'"'));assert.ok(a.length>100000&&a.length<350000);assert.equal(a,assetMarkup(id));}assert.ok(assetMarkup('lychee').includes('data-bark="jagged" transform="scale(.58 1)"'));});
+
+test('every original static asset has a separate dimensional counterpart or approved lychee relief',()=>{
+ const sources=[...Object.keys(catalog).filter(id=>!catalog[id].category.startsWith('3D')), ...original];
+ assert.equal(sources.length,89);assert.equal(Object.keys(reliefFor).length,89);
+ for(const id of sources){const target=reliefFor[id];assert.ok(target&&catalog[target],id);if(id!=='lychee')assert.notEqual(target,id);const a=assetMarkup(target);clean(a);assert.ok(a.includes('data-joint="0 76"'),id);if(catalog[target].source)assert.ok(a.includes('data-relief-source="'+id+'"'),id);assert.ok(a.length<350000,id);}
+ for(const [group,count] of [['3D flowers',60],['3D greenery',15],['3D accessories',13]])assert.equal(Object.values(catalog).filter(a=>a.category===group).length,count);
+ assert.equal(new Set(Object.values(reliefFor)).size,89);
 });

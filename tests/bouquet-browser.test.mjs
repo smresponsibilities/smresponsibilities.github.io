@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===177&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -56,8 +56,8 @@ test('all new artwork stays attached in the real browser editor through transfor
     $('remove').click();result.push({id,before,after});
    }
    return result;
-  },Object.keys(catalog));
-  assert.equal(checked.length,70);
+  },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
+  assert.equal(checked.length,87);
   assert.deepEqual(errors,[]);
   await page.selectOption('#arrangement','spring');
   await page.selectOption('#wrap','pixel-pink');
@@ -65,8 +65,17 @@ test('all new artwork stays attached in the real browser editor through transfor
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/spring-pink.png'});
   await page.selectOption('#arrangement','bridal');
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/bridal-mounted-pearls.png'});
+  await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#kind button[data-kind="lychee"]').click();assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),2);const lycheePositions=await page.locator('#blooms use[href="#lychee-art"]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.dataset.livingAnchor));assert.notEqual(lycheePositions[0].split(' ').slice(0,2).join(' '),lycheePositions[1].split(' ').slice(0,2).join(' '));await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
+  await page.selectOption('#catalog-category','3D flowers');assert.equal(await page.locator('#kind button:visible').count(),60);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-flower-picker.png'});await page.locator('#kind button[data-kind="reliefRose"]').click();await page.locator('#preview').screenshot({path:'artifacts/bouquet/relief-flower-in-bouquet.png'});
+  await page.selectOption('#catalog-category','3D greenery');assert.equal(await page.locator('#kind button:visible').count(),16);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-greenery-picker.png'});
+  await page.selectOption('#catalog-category','3D accessories');assert.equal(await page.locator('#kind button:visible').count(),13);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-accessories-picker.png'});
+  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),89);
   await page.selectOption('#catalog-category','Accessories');
   await page.locator('#kind').screenshot({path:'artifacts/bouquet/accessory-picker.png'});
+  const reliefGroups=Object.entries(catalog).filter(([,a])=>a.category.startsWith('3D'));
+  for(let i=0;i<reliefGroups.length;i+=15){
+    const entries=reliefGroups.slice(i,i+15);await page.evaluate(async entries=>{const {assetMarkup}=await import('/bouquet/catalog-art.js');document.getElementById('relief-sheet')?.remove();const sheet=document.createElement('div');sheet.id='relief-sheet';sheet.style.cssText='position:fixed;inset:0 auto auto 0;z-index:99999;background:#f4ead5;width:900px;padding:12px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;color:#393126;font:14px Georgia';for(const [id,a] of entries){const cell=document.createElement('div');cell.style.cssText='text-align:center;background:#f8efde;padding:5px';cell.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-76 -85 152 165" width="160" height="170">'+assetMarkup(id,{key:'sheet-'+id})+'<use href="#sheet-'+id+'-art"/></svg>';const label=document.createElement('div');label.textContent=a.name;cell.append(label);sheet.append(cell);}document.body.append(sheet);},entries);await page.locator('#relief-sheet').screenshot({path:'artifacts/bouquet/relief-sheet-'+(i/15+1)+'.png'});await page.locator('#relief-sheet').evaluate(n=>n.remove());
+  }
   const downloading=page.waitForEvent('download',{timeout:30000});
   await page.click('[data-export="png"]');
   const download=await downloading;
