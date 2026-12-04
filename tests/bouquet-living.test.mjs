@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {normalizeConfig,evaluateScene,windPose,presets,species} from '../public/bouquet/living-scene.js';
+import {normalizeConfig,evaluateScene,windPose,presets,species,gardenSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
 import {creatureArt,creatureDefs} from '../public/bouquet/living-creatures.js';
 test('eight species use individually authored fore/hind geometries with distinct pigmentation',()=>{
  assert.equal(species.length,8);
@@ -49,3 +49,6 @@ test('export uses shared SVG renderer and retains global adaptive palette',()=>{
  assert.ok(source.includes('gifPalette(samples)'));
  assert.ok(!source.includes('Export-only ambient motion'));
 });
+
+import {ornamentArt} from '../public/bouquet/living-ornaments.js';
+test('garden anatomy and fourteen decorative studies are distinct and bounded',()=>{assert.equal(gardenSpecies.length,8);assert.equal(Object.keys(ornamentNames).length,14);const kinds=[...gardenSpecies,...species,'firefly'];assert.equal(normalizeConfig({types:kinds}).types.length,17);assert.equal(normalizeConfig({ornaments:Object.keys(ornamentNames)}).ornaments.length,4);for(const k of gardenSpecies){const art=creatureArt(k);assert.ok(art.length>1000);assert.ok(!/NaN|undefined|<image|<script/.test(art));}for(const k of Object.keys(ornamentNames))assert.ok(ornamentArt(k).length>500,k);});

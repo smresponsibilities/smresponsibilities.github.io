@@ -19,7 +19,8 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
   await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checks=await page.evaluate(async()=>{
-   const {renderLivingScene,normalizeConfig,presets,species}=await import('/bouquet/living-scene.js');
+   const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
+   const {ornamentArt}=await import('/bouquet/living-ornaments.js');
    const {creatureArt,creatureDefs}=await import('/bouquet/living-creatures.js');
    const svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'romantic',count:9,types:[...species,'firefly'],wind:1,particles:8,depth:.5});
    const capture=()=>Array.from(svg.querySelectorAll('[data-creature]')).map(n=>[n.dataset.creature,n.parentElement.id,n.getAttribute('transform'),n.querySelector('[data-wing="left"]').getAttribute('transform')]).sort();
@@ -32,16 +33,20 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
     return Math.hypot(point.x-(pose[0]+dx*Math.cos(rad)-dy*Math.sin(rad)),point.y-(pose[1]+dx*Math.sin(rad)+dy*Math.cos(rad)));
    });
    const sheet=document.createElement('div');sheet.id='creature-review';sheet.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#fff;font:14px Georgia;color:#41372f';
-   for(const kind of [...species,'firefly'])for(const opening of [1,.5,.12]){
+   for(const kind of [...species,'firefly',...gardenSpecies])for(const opening of gardenSpecies.includes(kind)?[1]:[1,.5,.12]){
     const cell=document.createElement('div');cell.style.cssText='padding:7px;text-align:center;background:#f5efdf';cell.textContent=kind+' · '+opening;
-    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -65 156 130" width="220" height="150"><defs>'+creatureDefs.replace('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</defs><g>'+creatureArt(kind).replaceAll('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</g></svg>';
-    cell.insertAdjacentHTML('beforeend',art);cell.querySelector('[data-wing="left"]').setAttribute('transform','scale('+(kind==='firefly'?opening:-opening)+' 1)');cell.querySelector('[data-wing="right"]').setAttribute('transform','scale('+opening+' 1)');sheet.append(cell);
+    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -65 156 130" width="220" height="150"><defs>'+creatureDefs.replace('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</defs><g>'+creatureArt(kind,'review-'+kind+'-'+opening).replaceAll('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</g></svg>';
+    cell.insertAdjacentHTML('beforeend',art);cell.querySelector('[data-wing="left"]')?.setAttribute('transform','scale('+(kind==='firefly'?opening:-opening)+' 1)');cell.querySelector('[data-wing="right"]')?.setAttribute('transform','scale('+(opening<.5?opening+.42:opening)+' 1)');cell.querySelector('[data-halo]')?.setAttribute('opacity','.65');sheet.append(cell);
    }
    document.body.append(sheet);
+   const ornaments=sheet.cloneNode(false);ornaments.id='ornament-review';ornaments.style.gridTemplateColumns='repeat(4,1fr)';for(const [kind,name] of Object.entries(ornamentNames)){const cell=document.createElement('div');cell.style.cssText='background:#d7c7a7;padding:10px;text-align:center';cell.textContent=name;cell.insertAdjacentHTML('beforeend','<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -74 156 148" width="180" height="145">'+ornamentArt(kind)+'</svg>');ornaments.append(cell);}document.body.append(ornaments);
+   const all=normalizeConfig({types:gardenSpecies,count:8,ornaments:['frame','letter','key','pearls']});renderLivingScene(svg,.3,all);if(svg.querySelectorAll('[data-creature]').length!==8||svg.querySelectorAll('[data-ornament]').length!==4)throw Error('garden/ornaments render missing');
    return {first,second,duplicateIds:ids.length-new Set(ids).size,jointErrors,maxNodes:svg.querySelectorAll('*').length,presets:Object.keys(presets)};
   });
   assert.deepEqual(checks.first,checks.second);assert.equal(checks.duplicateIds,0);assert.ok(Math.max(...checks.jointErrors)<.015);
   await page.locator('#creature-review').screenshot({path:out+'/creatures-light.png'});
+  await page.locator('#ornament-review').screenshot({path:out+'/ornaments.png'});await page.locator('#preview').screenshot({path:out+'/garden-ornaments.png'});
+  await page.evaluate(()=>document.querySelector('#ornament-review').remove());
   await page.evaluate(()=>{for(const n of document.querySelector('#creature-review').children)n.style.cssText+=';background:#202e2c;color:#e9e0ce';});
   await page.locator('#creature-review').screenshot({path:out+'/creatures-dark.png'});
   await page.evaluate(()=>document.querySelector('#creature-review').remove());
@@ -56,6 +61,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const timing=await page.evaluate(async()=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js'),svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'enchanted',wind:.6});let t=performance.now();for(let i=0;i<60;i++)renderLivingScene(svg,i/60,c);return {updates:60,totalMs:performance.now()-t,nodes:svg.querySelectorAll('*').length};});
   await page.evaluate(()=>{document.getElementById('living-panel').open=true;const preset=document.getElementById('living-preset');preset.value='romantic';preset.dispatchEvent(new Event('change'));const duration=document.getElementById('living-duration');duration.value='4';duration.dispatchEvent(new Event('change'));});
   const phase=await page.locator('#bouquet').getAttribute('data-living-phase');await page.waitForTimeout(200);assert.equal(await page.locator('#bouquet').getAttribute('data-living-phase'),phase);
+  await page.evaluate(()=>{const stem=document.querySelector('#stem'),option=Array.from(stem.options).find(o=>o.value&&document.querySelector('#blooms > [data-id="'+o.value+'"]')?.dataset.livingCategory==='Flowers');if(!option)throw Error('No flower');stem.value=option.value;stem.dispatchEvent(new Event('change'));document.getElementById('living-pin').click();const config=()=>JSON.parse(document.querySelector('#bouquet').dataset.livingConfig);if(config().pin<0)throw Error('Pin not saved');document.getElementById('undo').click();if(config().pin!==-1)throw Error('Pin undo');document.getElementById('redo').click();if(config().pin<0)throw Error('Pin redo');document.getElementById('living-unpin').click();});
   await page.setViewportSize({width:390,height:844});await page.locator('#living-panel').screenshot({path:out+'/mobile-settings.png'});
   await page.setViewportSize({width:1200,height:1000});
   let download=page.waitForEvent('download',{timeout:180000});let start=Date.now();await page.click('[data-export="gif"]');let file=await download;await file.saveAs(out+'/living.gif');let gifMs=Date.now()-start;
