@@ -52,7 +52,7 @@
           <linearGradient id="curl" x2=".2" y2="1"><stop stop-color="#fffdf4"/><stop offset=".54" stop-color="#e4e6ce"/><stop offset="1" stop-color="#acb885"/></linearGradient>
           <radialGradient id="wrap-shadow"><stop stop-color="#101910" stop-opacity=".55"/><stop offset="1" stop-color="#101910" stop-opacity="0"/></radialGradient>
           <pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><path d="M0 0Q6 2 12 0M0 6Q6 8 12 6M0 12Q6 14 12 12M0 0Q2 6 0 12M6 0Q8 6 6 12M12 0Q14 6 12 12" fill="none" stroke="#e9d0a0" stroke-opacity=".42" stroke-width=".58"/><path d="M0 0h.1M6 6h.1" stroke="#fff3d4" stroke-opacity=".65" stroke-width="1.05" stroke-linecap="round"/></pattern>
-          <g id="blade"><path d="M0 0C-19-18-1-43 15-58C11-37 23-16 0 0Z" fill="url(#leaf)"/><path d="M0 0Q8-32 15-58" fill="none" stroke="#a4ad72" stroke-opacity=".46" stroke-width=".7"/></g>
+          <g id="blade"><path d="M0 0C-19 -18 -1 -43 15 -58C11 -37 23 -16 0 0Z" fill="url(#leaf)" stroke="#354a31" stroke-width=".45"/><path d="M0 0Q8 -32 15 -58M3 -11Q-4 -18 -6 -23M6 -21Q-1 -29 0 -35M9 -31Q5 -38 7 -44M4 -17Q14 -21 17 -29M7 -27Q16 -32 17 -39M10 -39Q14 -43 15 -49" fill="none" stroke="#bbc78b" stroke-opacity=".53" stroke-width=".52" stroke-linecap="round"/><path d="M1 -3Q10 -30 15 -55" fill="none" stroke="#d7dca0" stroke-opacity=".5" stroke-width=".34"/></g>
           <g id="bud-art"><path d="M0 23C-12 13-15-9 0-36C11-23 15 6 0 23Z" fill="url(#bud)" stroke="#839256" stroke-width=".8"/><path d="M0-34Q-9-8 0 21M1-33Q9-11 2 18" fill="none" stroke="#7c8c54" stroke-width=".65"/><path d="M0-30Q-3-8 1 11" fill="none" stroke="#ffffdc" opacity=".65"/></g>
           <path id="tepal" d="M0 2C-8-12-26-19-27-38C-28-52-9-64-11-81C-2-74 4-73 14-69C32-59 28-36 16-22Q5-10 0 2Z" fill="url(#petal)" stroke="#e2e5cd" stroke-width=".55"/>
           <g id="tepal-art"><use href="#tepal"/><path d="M0 0Q-11-34-9-65M1-2Q-1-35-5-62M3-5Q12-33 6-56" fill="none" stroke="#84915f" stroke-opacity=".3" stroke-width=".65"/><path d="M-11-81Q-2-68 14-69Q-1-61-11-81" fill="#fffdf4"/></g>
@@ -356,7 +356,7 @@
       <label for="background">Preview background</label>
       <select id="background">
         <option value="forest">Forest dusk</option><option value="cream">Warm ivory</option>
-        <option value="rose">Rose blush</option><option value="night">Midnight blue</option><option value="white">White</option>
+        <option value="rose">Rose blush</option><option value="night">Midnight blue</option><option value="white">White</option><option value="sage">Sage botanical</option><option value="gallery">Old master gallery</option>
       </select>
       <div class="row"><button id="spread-in" type="button">Narrow bouquet</button><button id="spread-out" type="button">Widen bouquet</button></div>
       <div class="row"><button id="density-remove" type="button">Fewer stems</button><button id="density-add" type="button">More stems</button></div>
@@ -410,6 +410,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=48"></script>
-<script type="module" src="./export.js?v=38"></script>
+<script type="module" src="./studio.js?v=49"></script>
+<script type="module" src="./export.js?v=39"></script>
 </html>

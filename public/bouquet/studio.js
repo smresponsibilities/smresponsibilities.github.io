@@ -1,11 +1,11 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=34';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=35';
 import {creatureArt} from './living-creatures.js?v=32';
-import {ornamentArt} from './living-ornaments.js?v=32';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=14';
+import {ornamentArt} from './living-ornaments.js?v=33';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=15';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
-import {curatedPresets} from './curated-presets.js?v=2';
+import {curatedPresets} from './curated-presets.js?v=3';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings} from './asset-library.js?v=1';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime} from './gift-audio.js?v=1';
@@ -395,7 +395,7 @@ function renderWrapFinish(){
   const panel=document.getElementById('inner-lining');panel.style.display=lining==='none'?'none':'';
   if(lining!=='none'){document.getElementById('inner-lining-art').setAttribute('href','#'+currentWrap+'-back');const [r,g,b]=liningColors[lining];document.getElementById('lining-tint-matrix').setAttribute('values','0 0 0 0 '+r+' 0 0 0 0 '+g+' 0 0 0 0 '+b+' 0 0 0 1 0');}
 }
-const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
+const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff'],sage:['#a0ad91','#516957'],gallery:['#625848','#201b20']};
 function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;paintLiving();}
 function syncGiftAudio(){
  if(voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);voiceObjectUrl=giftVoice?voiceUrl(giftVoice):'';
@@ -794,7 +794,7 @@ try {
   // Public curated inspiration: no user upload, no private data, use the actual authored composition.
   const gallery=document.getElementById('inspiration-grid'),galleryPanel=document.getElementById('inspiration-panel');
   function populateInspiration(){if(gallery.childElementCount)return;
-  for(const [id,preset] of Object.entries(curatedPresets)){const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);}}
+  for(const [id,preset] of Object.entries(curatedPresets)){const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);}}
   galleryPanel.addEventListener('toggle',()=>{if(galleryPanel.open)populateInspiration();});
   if(galleryPanel.open)populateInspiration();
   document.getElementById('browse-dynamic-assets').addEventListener('click',()=>{const category=document.getElementById('catalog-category');category.value='Living creatures';document.getElementById('catalog-search').value='';libraryMode.value='all';occasion.value='all';filterCatalog();document.querySelector('.flower-picker').scrollIntoView({block:'start'});category.focus({preventScroll:true});});

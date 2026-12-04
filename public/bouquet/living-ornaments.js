@@ -35,7 +35,7 @@ export function ornamentArt(kind,key=kind){
   // Preserve fine ink strokes; bevel only the warm gold metal paths.
   if(attr==='stroke'&&!['#c6a56a','#e9d8a4'].includes(color))return all;
   const token=attr+color;if(!palette.has(token)){const name=id+'-mat-'+i++,v=rgb(color),metal=['#c6a56a','#e9d8a4','#78613e'].includes(color),light=blend(v,[255,249,224],metal?.64:.32),dark=blend(v,[49,34,28],metal?.50:.24);
-   defs+='<'+(metal?'linearGradient':'radialGradient')+' id="'+name+'" '+(metal?'x1="0" y1="0" x2=".84" y2="1"':'cx=".28" cy=".22" r=".86"')+'><stop stop-color="'+light+'"/><stop offset=".29" stop-color="'+color+'"/><stop offset=".43" stop-color="'+dark+'"/><stop offset=".64" stop-color="'+light+'"/><stop offset="1" stop-color="'+dark+'"/></'+(metal?'linearGradient':'radialGradient')+'>';palette.set(token,name);}
+   defs+='<'+(metal?'linearGradient':'radialGradient')+' id="'+name+'" '+(metal?(attr==='stroke'?'gradientUnits="userSpaceOnUse" x1="-60" y1="-48" x2="60" y2="48"':'x1="0" y1="0" x2=".84" y2="1"'):'cx=".28" cy=".22" r=".86"')+'><stop stop-color="'+light+'"/><stop offset=".29" stop-color="'+color+'"/>'+(metal?'<stop offset=".43" stop-color="'+dark+'"/><stop offset=".64" stop-color="'+light+'"/>':'<stop offset=".64" stop-color="'+color+'"/>')+'<stop offset="1" stop-color="'+dark+'"/></'+(metal?'linearGradient':'radialGradient')+'>';palette.set(token,name);}
   return attr+'="url(#'+palette.get(token)+')"';
  });
  const details={

@@ -1,4 +1,4 @@
-import {normalizeConfig,renderLivingScene} from './living-scene.js?v=34';
+import {normalizeConfig,renderLivingScene} from './living-scene.js?v=35';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;

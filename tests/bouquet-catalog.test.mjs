@@ -328,3 +328,5 @@ test('botanical foliage profiles are species-specific and continuous shaded flow
  for(const [id,profile] of [['reliefFern','pinna'],['reliefSilverEucalyptus','coin'],['reliefEucalyptus','sickle'],['reliefDustyMiller','lobed'],['reliefIvy','ivy'],['reliefOlive','lance']]){const a=assetMarkup(id);clean(a);assert.ok(a.includes('data-leaf-profile="'+profile+'"'),id);}
  for(const id of ['reliefOrchid','reliefTulip','reliefHydrangea','reliefLavender','reliefLily']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('gradientUnits="userSpaceOnUse"'),id);assert.ok(a.length<350000,id);}
 });
+
+test('tiny dimensional filler flower heads contain multiple connected florets',()=>{for(const id of ['reliefBreath','reliefQueenAnne','reliefForgetMeNot','reliefStatice','reliefWaxflower']){const a=assetMarkup(id);clean(a);assert.ok((a.match(/<use href="#[^"]+head"/g)||[]).length>=32,id);assert.ok(a.length<350000,id);}});

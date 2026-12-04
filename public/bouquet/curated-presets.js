@@ -45,3 +45,29 @@ const support={
  mixedBotanical:[s('reliefRuscus',127,178,-30,.66),s('reliefOlive',350,147,28,.62),s('reliefBreath',246,127,-4,.63),s('reliefAnemone',239,282,10,.81)]
 };
 for(const [id,stems] of Object.entries(support))curatedPresets[id].layout.unshift(...stems);
+
+// Close the focal groups and break the row-like spacing seen in the first browser
+// review. Existing saved JSON stores its own coordinates and is not reflowed.
+const focal={
+ reliefRomance:{reliefRose:[[257,278,-7,.95],[181,144,-14,1.04],[270,155,9,1.10],[133,225,-19,1.02],[337,219,18,1.08],[230,225,-5,1.27],[171,297,-17,1.12],[294,310,14,1.10]]},
+ reliefWoodland:{reliefDaisy:[[148,209,-18,1.04],[322,228,17,1.04]],reliefMarigold:[[230,216,5,1.14]],reliefDriedRose:[[180,267,-14,1.14],[279,286,12,1.12]],reliefChamomile:[[280,258,13,.74],[234,327,2,.78]]},
+ reliefWedding:{reliefGardenia:[[147,205,-15,1.10],[300,288,10,1.15]],reliefMagnolia:[[331,188,18,1.08]],reliefWhiteRose:[[269,253,8,.94],[229,211,-6,1.27],[172,285,-13,1.15]]},
+ reliefVintage:{reliefDriedRose:[[229,169,-4,1.17],[155,235,-17,1.03],[322,251,17,1.08]],reliefStrawflower:[[194,255,-12,.85],[241,258,3,1.13]]},
+ reliefButterflies:{reliefCosmos:[[267,265,12,.91],[218,145,-3,1.05],[141,222,-22,1.07],[192,296,-13,.98]],reliefAnemone:[[334,217,21,1.11]],reliefDaisy:[[237,228,3,1.10],[292,306,13,1.02]]},
+ mixedBotanical:{reliefPeony:[[224,177,-7,1.17]],orchid:[[143,224,-19,1.07]],reliefAnemone:[[248,266,9,.90],[331,223,20,1.10]],whiteRose:[[178,285,-14,1.05]],reliefRose:[[289,300,12,1.09]]}
+};
+for(const [id,byKind] of Object.entries(focal)){
+ const count={};for(const stem of curatedPresets[id].layout){const kind=stem[0],i=count[kind]??0;count[kind]=i+1;const pose=byKind[kind]?.[i];if(pose){stem[1]=pose[0];stem[2]=pose[1];stem[3]=pose[2];stem[5]=pose[3];}}
+}
+// Muted green provides contrast for ivory flowers; the previous ivory backdrop
+// remains selectable and old gift links retain it.
+curatedPresets.reliefWedding.background='sage';
+const foregroundFill={
+ reliefRomance:[s('reliefBreath',118,272,-28,.55),s('reliefBreath',346,281,29,.58),s('reliefSilverEucalyptus',211,323,-14,.57)],
+ reliefWoodland:[s('reliefDaisy',200,190,-7,.72),s('reliefBerry',302,316,22,.65),s('reliefBreath',154,309,-18,.65)],
+ reliefWedding:[s('reliefWhiteRose',203,250,-9,.94),s('reliefGardenia',281,230,11,.91),s('reliefBreath',120,273,-22,.59),s('reliefBreath',344,274,21,.59)],
+ reliefVintage:[s('reliefDriedRose',272,214,12,.86),s('reliefBunnyTail',192,310,-16,.58),s('reliefWheat',313,310,20,.58)],
+ reliefButterflies:[s('reliefCosmos',272,181,12,.82),s('reliefForgetMeNot',218,284,-13,.60),s('reliefDaisy',151,269,-21,.76)],
+ mixedBotanical:[s('reliefPeony',274,209,12,.86),s('reliefBreath',119,279,-21,.59),s('reliefBreath',351,289,22,.58)]
+};
+for(const [id,stems] of Object.entries(foregroundFill))curatedPresets[id].layout.push(...stems);

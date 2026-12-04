@@ -61,10 +61,10 @@ const flowerProfiles={
 };
 function bloom(c,key,kind,count,len,w,lift,small=false,speciesId=''){
  if(kind==='sphere')return disk(key,23,c,100);
- if(kind==='calla')return g(surface(c,-Math.PI/2,54,22,0,28,21,'cup',1),0,12)+p('M-3 3Q-6 -23 0 -38Q6 -22 3 3Z','#caa555','#927242',.6)+line('M-1 -32L0 -3','#f6d78c',1.4);
+ if(kind==='calla')return g(surface(c,-Math.PI/2,54,22,0,28,21,'cup',1,key+'-callaSpathe'),0,12)+p('M-3 3Q-6 -23 0 -38Q6 -22 3 3Z','#caa555','#927242',.6)+line('M-1 -32L0 -3','#f6d78c',1.4);
  if(kind==='anthurium')return p('M0 29C-8 9 -49 -2 -38 -33Q-25 -55 0 -34Q28 -57 40 -29Q44 -7 0 29Z',url(key+'f'),c[0],.6)+line('M0 29Q0 -1 0 -34',c[2],1.2,.65)+g(surface(c,-Math.PI/2,44,22,0,8,3,'round'),0,10,0,.65,.75)+line('M0 4Q9 -10 13 -31','#e1bc65',5)+line('M1 3Q10 -11 13 -30','#f2d98f',1.3);
  if(kind==='bird')return p('M-36 11Q-2 -7 44 -1L17 19 -36 11Z',url(key+'f'),'#485d38',.6)+seq(5,i=>g(surface(c,-Math.PI/2,38-i*2,5.5,0,14,4,'point',i),-12+i*8,4,(-26+i*12)))+g(surface(['#263a72','#537ac4','#b1c6e8'],-Math.PI/2,43,5,0,10,4,'point',0),7,3,54);
- if(kind==='bud')return petals(c,3,29,12,0,20,12,'cup')+g(surface(c,-Math.PI/2,33,10,0,15,7,'cup',3),0,5);
+ if(kind==='bud')return petals(c,3,29,12,0,20,12,'cup',0,key+'-budOuter')+g(surface(c,-Math.PI/2,33,10,0,15,7,'cup',3,key+'-budInner'),0,5);
  if(kind==='orchid'||kind==='iris'){const lip=kind==='iris'?['#6c477b','#b982ad','#fff2cb']:[mix(c[0],'#79384f',.42),c[1],c[2]];return petals(c,kind==='iris'?3:5,len,w,4,lift,6,'round',0,key+'-sepal')+g(surface(lip,Math.PI/2,len*.76,w*.85,0,16,11,'cup',4,key+'-lip'),0,0)+seq(7,i=>line('M0 1Q'+n((i-3)*1.1)+' 8 '+n((i-3)*2.1)+' '+n(14+Math.sin(i)*2),lip[0],.45,.6))+el(0,-2,4,3,c[2],c[0]);}
  if(kind==='full'){const form=({peony:'ruffle',ranunculus:'round',gardenia:'cup',camellia:'round',magnolia:'round',lotus:'point',zinnia:'strap',marigold:'ruffle',pomDahlia:'cup',protea:'point',strawflower:'point',driedRose:'ruffle',whiteRose:'cup',carnation:'ruffle',chrysanthemum:'strap',lisianthus:'cup'})[speciesId]||(count>11?'point':'ruffle');return el(0,-3,len*.65,len*.53,c[0])+petals(c,count,len,w,10,lift,6,form,0,key+'-outer')+petals(c,Math.max(5,count-3),len*.75,w*.82,5,lift+4,7,form,.28,key+'-middle')+petals(c,Math.max(4,count-6),len*.48,w*.58,2,lift+7,5,'cup',.64,key+'-inner')+petals(c,4,len*.25,w*.35,0,lift+10,3,'cup',.91,key+'-center');}
  if(kind==='cup')return petals(c,count,len,w,1,lift,10,'cup',0,key+'-cupOuter')+petals(c,3,len*.83,w*.88,0,lift+6,8,'cup',.46,key+'-cupInner');
@@ -99,7 +99,13 @@ function flowerArt(id,key,c){
    const from=kind==='umbel'?'0 27':kind==='cluster'?'0 15':'0 '+n(Math.max(tip,Math.min(56,y+24)));
    stem+=wood('M'+from+'Q'+n(x*.35)+' '+n(y+10)+' '+n(x)+' '+n(y),1.35);
   }
-  face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a})=>g('<use href="#'+symbol+'"/>',x,y,a,s)).join('');
+  face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a},i)=>{
+   const head='<use href="#'+symbol+'"/>';
+   if(!['breath','queenAnne','forgetMeNot','statice','waxflower'].includes(id))return g(head,x,y,a,s);
+   const r=id==='queenAnne'?5.5:id==='breath'?7.2:6.4;
+   let cluster='';for(let j=0;j<3;j++){const q=(j*TAU/3+i*.41),dx=r*Math.cos(q),dy=r*Math.sin(q)*.72;cluster+=wood('M0 0Q'+n(dx*.48)+' '+n(dy*.64)+' '+n(dx)+' '+n(dy),.55)+g(head,dx,dy,17*j,.72+(j%2)*.06);}
+   return g(cluster+head,x,y,a,s);
+  }).join('');
  }else{
   const shape=kind==='pincushion'?'point':'point';
   stem+=g(surface(green,-Math.PI/2,37,7,0,3,3,shape,2),0,48,-38)+g(surface(green,-Math.PI/2,29,6,0,3,3,shape,4),0,40,46);

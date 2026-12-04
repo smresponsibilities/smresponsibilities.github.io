@@ -1,5 +1,5 @@
 import {insectMotion,woodlandMotion,partPose} from './living-motion.js?v=30';
-import {ornamentArt,ornamentNames} from './living-ornaments.js?v=32';
+import {ornamentArt,ornamentNames} from './living-ornaments.js?v=33';
 import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=32';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
