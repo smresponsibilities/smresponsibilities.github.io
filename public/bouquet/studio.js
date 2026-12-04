@@ -505,6 +505,7 @@ const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const livingPanel=document.getElementById('living-panel');
 const livingKeys=['count','size','speed','wingbeat','wind','particles','brightness','glow','depth','duration','playback'];
 const livingFields=Object.fromEntries(livingKeys.map(k=>[k,document.getElementById('living-'+k)]));
+const flowerMotion=document.getElementById('living-flower-motion');
 const livingPreset=document.getElementById('living-preset'),livingEnabled=document.getElementById('living-enabled'),livingBehavior=document.getElementById('living-behavior'),livingTypes=document.getElementById('living-types'),livingPause=document.getElementById('living-pause');
 for(const [kind,name] of Object.entries(creatureNames)){
  const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;
@@ -532,6 +533,7 @@ function syncAmbientMotion(){
 function setLivingConfig(config){
  livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
  for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
+ flowerMotion.checked=livingConfig.flowerMotion;livingFields.wind.disabled=!livingConfig.flowerMotion;
  for(const check of livingTypes.querySelectorAll('input'))check.checked=livingConfig.types.includes(check.value);
  for(const check of ornamentTypes.querySelectorAll('input')){check.checked=livingConfig.ornaments.includes(check.value);check.disabled=!check.checked&&livingConfig.ornaments.length>=4;}
  paintLiving();syncAmbientMotion();
@@ -540,6 +542,7 @@ function adjustPinAfterRemoval(index){if(livingConfig.pin===index)livingConfig.p
 function editLiving(patch){remember();const resetRoster=!Object.hasOwn(patch,'instances')&&['types','count','preset'].some(k=>Object.hasOwn(patch,k));setLivingConfig({...livingConfig,...(resetRoster?{instances:null}:{}),...patch});}
 ornamentTypes.addEventListener('change',()=>editLiving({ornaments:Array.from(ornamentTypes.querySelectorAll('input:checked'),n=>n.value)}));
 livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
+flowerMotion.addEventListener('change',()=>editLiving({flowerMotion:flowerMotion.checked,...(flowerMotion.checked&&livingConfig.wind===0?{wind:.35}:{})}));
 livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
 livingBehavior.addEventListener('change',()=>editLiving({behavior:livingBehavior.value}));
 document.getElementById('living-pin').addEventListener('click',()=>{if(!selected||selected.bloom.dataset.livingCategory!=='Flowers'){controls.status.textContent='Select a flower to pin a creature.';return;}editLiving({pin:stems.indexOf(selected)});controls.status.textContent='First creature pinned to the selected flower.';});

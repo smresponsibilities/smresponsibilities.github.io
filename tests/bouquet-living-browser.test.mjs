@@ -61,8 +61,26 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
    await page.locator('#preview').screenshot({path:out+'/romantic-frame-'+String(i).padStart(2,'0')+'.png'});
   }
   for(let i=0;i<12;i++){await page.evaluate(async i=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');renderLivingScene(document.querySelector('#bouquet'),i/12,normalizeConfig({preset:'woodland',types:['bunny','squirrel','robin','frog'],count:4,wind:.5}));},i);await page.locator('#preview').screenshot({path:out+'/woodland-frame-'+String(i).padStart(2,'0')+'.png'});}
+  const sway=await page.evaluate(async()=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js'),svg=document.querySelector('#bouquet');
+   const c=normalizeConfig({preset:'romantic',wind:.8,flowerMotion:true});
+   const geometry=()=>Array.from(svg.querySelectorAll('#blooms > [data-living-anchor],#stems [data-living-path],#stems [data-living-leaf]')).map(n=>[n.getAttribute('transform'),n.getAttribute('d')]);
+   const insects=()=>Array.from(svg.querySelectorAll('[data-creature]')).map(n=>[n.dataset.instance,n.getAttribute('transform')]).sort();
+   renderLivingScene(svg,.15,{...c,flowerMotion:false});const stableA=geometry(),insectA=insects();
+   renderLivingScene(svg,.65,{...c,flowerMotion:false});const stableB=geometry(),insectB=insects();
+   renderLivingScene(svg,.15,c);const movingA=geometry();renderLivingScene(svg,.65,c);const movingB=geometry();
+   renderLivingScene(svg,.65,{...c,flowerMotion:false});return {stableA,stableB,insectA,insectB,movingA,movingB,restored:geometry()};
+  });
+  assert.deepEqual(sway.stableA,sway.stableB);assert.deepEqual(sway.restored,sway.stableA);
+  assert.notDeepEqual(sway.insectA,sway.insectB);assert.notDeepEqual(sway.movingA,sway.movingB);
+  for(const enabled of [false,true]){await page.evaluate(async enabled=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');renderLivingScene(document.querySelector('#bouquet'),.25,normalizeConfig({preset:'romantic',flowerMotion:enabled,wind:.8}));},enabled);await page.locator('#preview').screenshot({path:out+'/flower-sway-'+(enabled?'on':'off')+'.png'});}
   const timing=await page.evaluate(async()=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js'),svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'enchanted',wind:.6});let t=performance.now();for(let i=0;i<60;i++)renderLivingScene(svg,i/60,c);return {updates:60,totalMs:performance.now()-t,nodes:svg.querySelectorAll('*').length};});
   await page.evaluate(()=>{document.getElementById('living-panel').open=true;const preset=document.getElementById('living-preset');preset.value='romantic';preset.dispatchEvent(new Event('change'));const duration=document.getElementById('living-duration');duration.value='4';duration.dispatchEvent(new Event('change'));});
+  const swayToggle=page.locator('#living-flower-motion'),windSlider=page.locator('#living-wind');
+  assert.equal(await swayToggle.isChecked(),false);assert.equal(await windSlider.isDisabled(),true);
+  await swayToggle.check();assert.equal(await windSlider.isDisabled(),false);
+  assert.equal(await windSlider.inputValue(),'0.35');await swayToggle.uncheck();assert.equal(await windSlider.isDisabled(),true);
+  await page.evaluate(()=>document.getElementById('undo').click());assert.equal(await swayToggle.isChecked(),true);
+  await page.evaluate(()=>document.getElementById('redo').click());assert.equal(await swayToggle.isChecked(),false);
   const phase=await page.locator('#bouquet').getAttribute('data-living-phase');await page.waitForTimeout(200);assert.equal(await page.locator('#bouquet').getAttribute('data-living-phase'),phase);
   await page.evaluate(()=>{const stem=document.querySelector('#stem'),option=Array.from(stem.options).find(o=>o.value&&document.querySelector('#blooms > [data-id="'+o.value+'"]')?.dataset.livingCategory==='Flowers');if(!option)throw Error('No flower');stem.value=option.value;stem.dispatchEvent(new Event('change'));document.getElementById('living-pin').click();const config=()=>JSON.parse(document.querySelector('#bouquet').dataset.livingConfig);if(config().pin<0)throw Error('Pin not saved');document.getElementById('undo').click();if(config().pin!==-1)throw Error('Pin undo');document.getElementById('redo').click();if(config().pin<0)throw Error('Pin redo');document.getElementById('living-unpin').click();});
   await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:visible}'});

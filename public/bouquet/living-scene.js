@@ -19,7 +19,7 @@ export const presets=Object.freeze({
  morning:preset(['morpho','hummingbird','rosyMaple'],3,4,'seeds','#efcd9e'),
  woodland:preset(['bunny','squirrel','robin','hedgehog'],4,3,'seeds','#e9d5a8')
 });
-export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,types:presets.vintage.types,count:1,particles:0,size:1,speed:1,wingbeat:1,behavior:'mixed',wind:0,brightness:.65,glow:.4,depth:.5,duration:8,playback:1});
+export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,types:presets.vintage.types,count:1,particles:0,size:1,speed:1,wingbeat:1,behavior:'mixed',flowerMotion:false,wind:0,brightness:.65,glow:.4,depth:.5,duration:8,playback:1});
 export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
@@ -29,7 +29,7 @@ export function normalizeConfig(input={}){
  return {instances,enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,ornaments:Array.isArray(input.ornaments)?[...new Set(input.ornaments.filter(k=>Object.hasOwn(ornamentNames,k)))].slice(0,4):[],pin:Math.round(valid(input.pin,-1,-1,59)),
  count:instances?instances.length:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
- behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
+ behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',flowerMotion:typeof input.flowerMotion==='boolean'?input.flowerMotion:valid(input.wind,0,0,1)>0,wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
 }
 export function creatureRoster(config){
  const c=normalizeConfig(config);
@@ -119,9 +119,11 @@ function init(root,c){
  return {bg,atmosphere,rear,resting,ornaments,front,effects};
 }
 const fmt=n=>Number(n.toFixed(4));
+export function flowerWind(config){const c=normalizeConfig(config);return c.enabled&&c.flowerMotion?c.wind:0;}
 export function windPose(base,path,phase,wind,seed,index){
+ if(wind===0)return {base:[...base],path:[...path],da:0};
  const [x,y,angle,scale]=base,[sx,sy,c1x,c1y,c2x,c2y,tx,ty]=path;
- const a=random(seed,index,19)*TAU,q=TAU*phase;
+ const a=random(seed,index,19)*TAU,q=TAU*phaseAt(phase);
  const amount=wind*(Math.min(1,Math.hypot(sx-tx,sy-ty)/380));
  const dx=amount*(5*Math.sin(q+a*.3)+2*Math.sin(2*q+a));
  const dy=amount*(1.2*Math.sin(q+a)+.7*Math.cos(2*q+a));
@@ -132,13 +134,14 @@ export function windPose(base,path,phase,wind,seed,index){
  return {base:[x+dx,y+dy,angle+da,scale],path:[...start,...lead,c2x+dx*.16,c2y+dy*.16,tx,ty],da};
 }
 function applyWind(root,c,phase){
+ const wind=flowerWind(c);
  const branches=new Map(Array.from(root.querySelectorAll('#stems > [data-living-stem]')).map(n=>[n.dataset.livingStem,n]));
  let i=0;
  for(const bloom of root.querySelectorAll('#blooms > [data-living-anchor]')){
   const branch=branches.get(bloom.dataset.id),stalk=branch?.querySelector('[data-living-path]');
   if(!stalk)continue;
   const base=bloom.dataset.livingAnchor.split(' ').map(Number),path=stalk.dataset.livingPath.split(' ').map(Number);
-  const pose=windPose(base,path,phase,c.enabled?c.wind:0,c.seed,i++);
+  const pose=windPose(base,path,phase,wind,c.seed,i++);
   const [x,y,a,scale]=pose.base,[sx,sy,c1x,c1y,c2x,c2y,tx,ty]=pose.path;
   bloom.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(a)+') scale('+scale+')');
   bloom.dataset.livingPose=pose.base.join(' ');
@@ -146,7 +149,7 @@ function applyWind(root,c,phase){
   for(const leaf of branch.querySelectorAll('[data-living-leaf]')){
    const [t,angle,scale]=leaf.dataset.livingLeaf.split(' ').map(Number),u=1-t;
    const lx=u**3*sx+3*u*u*t*c1x+3*u*t*t*c2x+t**3*tx,ly=u**3*sy+3*u*u*t*c1y+3*u*t*t*c2y+t**3*ty;
-   const flutter=(c.enabled?c.wind:0)*2*Math.sin(TAU*phase*3+i+t*8);
+   const flutter=wind*2*Math.sin(TAU*phase*3+i+t*8);
    leaf.setAttribute('transform','translate('+fmt(lx)+' '+fmt(ly)+') rotate('+fmt(angle+pose.da*.33+flutter)+') scale('+scale+')');
   }
  }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {normalizeConfig,evaluateScene,windPose,presets,species,gardenSpecies,woodlandSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
+import {normalizeConfig,evaluateScene,windPose,flowerWind,presets,species,gardenSpecies,woodlandSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
 import {creatureArt,creatureDefs} from '../public/bouquet/living-creatures.js';
 test('eight species use individually authored fore/hind geometries with distinct pigmentation',()=>{
  assert.equal(species.length,8);
@@ -74,4 +74,17 @@ test('individual creature edits preserve stable identities, poses and old preset
  assert.equal(edited.instances[1].dx,180);assert.equal(edited.instances[1].dy,-180);assert.equal(edited.instances[1].size,1.8);
  assert.deepEqual(normalizeConfig(edited),edited);assert.equal(normalizeConfig({...c,instances:[]}).count,0);
  assert.equal(normalizeConfig({...c,instances:[a[0],a[0],{id:5,kind:'<script>'}]}).count,1);
+});
+
+test('flower sway is independent, optional, backward compatible and loops exactly',()=>{
+ const base=[130,220,30,.8],path=[110,260,120,300,230,440,238,492];
+ const stable=normalizeConfig({wind:.8,flowerMotion:false}),moving=normalizeConfig({...stable,flowerMotion:true});
+ assert.equal(normalizeConfig().flowerMotion,false);assert.equal(flowerWind({wind:.8}),.8);
+ assert.equal(flowerWind(stable),0);assert.equal(flowerWind({...moving,enabled:false}),0);
+ assert.equal(flowerWind(moving),.8);assert.deepEqual(normalizeConfig(moving),moving);
+ assert.deepEqual(windPose(base,path,.25,flowerWind(stable),43,1),{base,path,da:0});
+ assert.deepEqual(windPose(base,path,.75,flowerWind(stable),43,1),{base,path,da:0});
+ assert.deepEqual(windPose(base,path,0,flowerWind(moving),43,1),windPose(base,path,1,flowerWind(moving),43,1));
+ assert.ok(JSON.stringify(windPose(base,path,.25,flowerWind(moving),43,1))!==JSON.stringify(windPose(base,path,.75,flowerWind(moving),43,1)));
+ assert.deepEqual(evaluateScene(stable,.3),evaluateScene(moving,.3));
 });
