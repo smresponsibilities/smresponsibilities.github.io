@@ -122,3 +122,15 @@ test('remaining flower sheets use connected species-specific structures',()=>{
  assert.ok(assetMarkup('goldenrod').length<150000,'reused floret geometry');
  assert.ok(assetMarkup('sweetPea').includes('M0 58L0 33'),'connected peduncle');
 });
+
+test('new leaf anatomy uses curved blades, differentiated forms and real transparent fenestrations',()=>{
+ const forms={fern:'fern',dustyMiller:'lobed',olive:'lance',silverEucalyptus:'round',ivy:'palmate',monstera:'fenestrated',trailingVine:'ovate',tulip:'strap',camellia:'serrate',gardenia:'ovate',bunnyTail:'strap',pampas:'strap',wheat:'strap'};
+ for(const [id,form] of Object.entries(forms)){
+  const markup=assetMarkup(id);clean(markup);
+  assert.ok(markup.includes('data-leaf-form="'+form+'"'),id);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
+ }
+ assert.ok(assetMarkup('monstera').includes('fill-rule="evenodd"'));
+ assert.ok(!assetMarkup('monstera').includes('fill="#143527"'));
+ for(const id of ['fern','olive','dustyMiller','silverEucalyptus','ivy','trailingVine'])assert.ok(assetMarkup(id).includes('M0 76L'));
+});
