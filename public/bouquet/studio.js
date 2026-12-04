@@ -1,4 +1,4 @@
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=2';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=3';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
@@ -186,7 +186,8 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
   const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
-  if(isAccessory)branch.setAttribute('display','none');
+  // New accessories use a florist support continuous with their local mount.
+  if(isAccessory){stalk.setAttribute('stroke','#927b55');stalk.setAttribute('stroke-linecap','round');}
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
@@ -258,7 +259,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
   const tuckX = tieX + spread * .18;
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
-  stalk.setAttribute('stroke-width', kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -573,7 +574,10 @@ try {
     button.dataset.category = catalog[kind]?.category ?? (['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
-    const preview = element('svg', { viewBox: `${-edge} ${-edge} ${edge * 2} ${edge * 2}`, 'aria-hidden': 'true' });
+    // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
+    const top=catalog[kind]?Math.max(edge,94):edge;
+    const bottom=catalog[kind]?Math.max(edge,81):edge;
+    const preview = element('svg', { viewBox: `${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
