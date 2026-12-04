@@ -289,6 +289,17 @@
         <option value="pink">Blush pink silk bow</option>
         <option value="none">No bow</option>
       </select>
+      <label for="bow-size">Bow size <input id="bow-size" type="range" min=".55" max="1.25" step=".05" value="1"></label>
+      <label for="bow-offset">Bow vertical placement <input id="bow-offset" type="range" min="-20" max="12" step="1" value="0"></label>
+      <label for="background">Preview background</label>
+      <select id="background">
+        <option value="forest">Forest dusk</option><option value="cream">Warm ivory</option>
+        <option value="rose">Rose blush</option><option value="night">Midnight blue</option><option value="white">White</option>
+      </select>
+      <div class="row"><button id="spread-in" type="button">Narrow bouquet</button><button id="spread-out" type="button">Widen bouquet</button></div>
+      <label for="seed">Arrangement seed</label>
+      <input id="seed" type="text" value="bouquet" maxlength="80">
+      <button id="shuffle" type="button">Generate variation</button>
       <fieldset class="flower-picker">
         <legend>Add a flower, greenery or accessory</legend>
         <label for="catalog-category">Asset category</label>
@@ -327,6 +338,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=18"></script>
-<script type="module" src="./export.js?v=2"></script>
+<script type="module" src="./studio.js?v=19"></script>
+<script type="module" src="./export.js?v=3"></script>
 </html>
