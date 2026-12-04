@@ -1,3 +1,4 @@
+import {gardenArt,gardenNames,gardenSpecies} from './living-garden-art.js';
 // Original hand-authored geometry; no image files, external art or runtime randomness.
 // Positive-x wing artwork. Both sides hinge on x=0; each species has independent fore/hind contours.
 const p=(d,fill,stroke='none',w=.65)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -81,10 +82,14 @@ const wings={
  }
 };
 export const species=Object.freeze(Object.keys(wings));
-export const creatureNames=Object.freeze({monarch:'Monarch',morpho:'Blue morpho',swallowtail:'Swallowtail',paintedLady:'Painted lady',cabbageWhite:'Cabbage white',peacock:'Peacock',luna:'Luna moth',rosyMaple:'Rosy maple moth',firefly:'Firefly'});
-function butterflyWing(w){
+export const creatureNames=Object.freeze({...gardenNames,monarch:'Monarch',morpho:'Blue morpho',swallowtail:'Swallowtail',paintedLady:'Painted lady',cabbageWhite:'Cabbage white',peacock:'Peacock',luna:'Luna moth',rosyMaple:'Rosy maple moth',firefly:'Firefly'});
+function butterflyWing(w,key){
+ // Fine curved scale striations follow the outward growth of the wing, clipped to its actual contour.
+ const fine=Array.from({length:19},(_,i)=>{const t=i/18,x=8+t*48,y=-9-t*36;return 'M'+(4+t*3)+' '+(2-t*7)+'Q'+(x*.56)+' '+(y*.72)+' '+x+' '+y+'M'+(5+t*2)+' '+(8+t*2)+'Q'+(x*.6)+' '+(12+t*8)+' '+(x*.85)+' '+(13+t*25);}).join('');
+ const texture='<g clip-path="url(#'+key+'-clip)" opacity=".24">'+lines(fine,'#f7e9ca',.42)+'</g>';
+ const tone='<g clip-path="url(#'+key+'-clip)" opacity=".20"><path d="M0 -12Q38 -33 68 -45L74 54L0 28Z" fill="url(#'+key+'-shade)"/></g>';
  return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+
- lines(w.veins,ink,.85)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
+ tone+texture+lines(w.veins,ink,.67)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
  '<g opacity=".34">'+lines(w.fore,'#f6e3c5',.42)+lines(w.hind,'#f6e3c5',.42)+'</g>';
 }
 function body(w){
@@ -96,7 +101,9 @@ function body(w){
  lines(antenna,ink,.65)+(w.moth?'':dots([[-10,-26,1],[10,-25,1]],ink))+
  dots([[-2.6,-12,.8],[2.6,-12,.8]],'#171b1b');
 }
-export function creatureArt(kind){
+export {gardenSpecies};
+export function creatureArt(kind,key=kind){
+ const garden=gardenArt(kind);if(garden!==null)return garden;
  if(kind==='firefly')return '<g data-halo="" opacity="0"><circle cy="9" r="24" fill="url(#living-firefly-halo)"/></g>'+
  '<g data-wing="left">'+p('M-2 -5Q-16 -13 -20 3Q-17 13 -2 6Z','#e3e5d5','#859087',.6)+lines('M-2 -4L-17 4M-8 -1L-12 8','#89998b',.55)+'</g>'+
  '<g data-wing="right">'+p('M2 -5Q16 -13 20 3Q17 13 2 6Z','#e3e5d5','#859087',.6)+lines('M2 -4L17 4M8 -1L12 8','#89998b',.55)+'</g>'+
@@ -109,7 +116,9 @@ export function creatureArt(kind){
  p('M-5 -7Q-6 -13 0 -14Q6 -13 5 -7Z','#ad8054',ink,.7)+
  lines('M-2 -13Q-8 -18 -10 -20M2 -13Q8 -18 10 -20',ink,.8);
  const w=wings[kind];if(!w)throw new RangeError('Unknown creature');
- const wing=butterflyWing(w);
- return '<g data-wing="left" transform="scale(-1 1)">'+wing+'</g><g data-wing="right">'+wing+'</g>'+body(w);
+ const safe='living-wing-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
+ const defs='<defs><clipPath id="'+safe+'-clip"><path d="'+w.fore+'"/><path d="'+w.hind+'"/></clipPath><linearGradient id="'+safe+'-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#332c29"/><stop offset=".5" stop-color="#fff3d1" stop-opacity=".2"/><stop offset="1" stop-color="#342b32"/></linearGradient></defs>';
+ const wing=butterflyWing(w,safe);
+ return defs+'<g data-wing="left" transform="scale(-1 1)">'+wing+'</g><g data-wing="right">'+wing+'</g>'+body(w);
 }
 export const creatureDefs='<radialGradient id="living-firefly-halo"><stop stop-color="#fff7ad" stop-opacity=".56"/><stop offset=".35" stop-color="#e0d984" stop-opacity=".18"/><stop offset="1" stop-color="#c5d887" stop-opacity="0"/></radialGradient>';

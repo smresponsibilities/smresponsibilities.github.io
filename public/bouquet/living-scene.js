@@ -1,4 +1,4 @@
-import {creatureArt,creatureDefs,creatureNames,species} from './living-creatures.js';
+import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies} from './living-creatures.js';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const valid=(n,f,a,b)=>typeof n==='number'&&Number.isFinite(n)?clamp(n,a,b):f;
@@ -7,20 +7,20 @@ const preset=(types,count,particles,atmosphere,light)=>Object.freeze({types:Obje
 export const presets=Object.freeze({
  romantic:preset(['monarch','paintedLady','cabbageWhite'],3,5,'petals','#e8b49b'),
  enchanted:preset(['firefly','firefly','luna'],6,0,'none','#c5b063'),
- spring:preset(['swallowtail','cabbageWhite','paintedLady'],4,8,'pollen','#e6d6a1'),
+ spring:preset(['bumblebee','honeybee','swallowtail','cabbageWhite'],4,8,'pollen','#e6d6a1'),
  moonlit:preset(['luna','firefly'],4,0,'none','#a6bbd9'),
  autumn:preset(['monarch','paintedLady'],2,5,'leaves','#d9a16e'),
  winter:preset([],0,8,'snow','#c5d7e6'),
  vintage:preset(['cabbageWhite'],1,0,'none','#d0bd9b'),
  celestial:preset(['morpho'],1,6,'stars','#b7b3dd'),
  rain:preset([],0,13,'rain','#9abfc8'),
- morning:preset(['morpho','swallowtail','rosyMaple'],3,4,'seeds','#efcd9e')
+ morning:preset(['morpho','hummingbird','rosyMaple'],3,4,'seeds','#efcd9e')
 });
 export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,types:presets.vintage.types,count:1,particles:0,size:1,speed:1,wingbeat:1,behavior:'mixed',wind:0,brightness:.65,glow:.4,depth:.5,duration:8,playback:1});
 export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
- const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,9):[...new Set(p.types)];
+ const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,17):[...new Set(p.types)];
  return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,
  count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
@@ -44,11 +44,12 @@ export function evaluateScene(config,t){
   const y=78+r(4)*300+(17+r(5)*37)*Math.cos(f+a*.7)+11*Math.sin(3*f+a);
   const vx=(22+r(3)*46)*Math.cos(f+a)+26*Math.cos(2*f+a*.3);
   const vy=-(17+r(5)*37)*Math.sin(f+a*.7)+33*Math.cos(3*f+a);
-  const rest=c.behavior==='resting'?1:c.behavior==='flight'?0:smooth(.35,.85,Math.cos(q+a));
-  const beat=Math.max(1,Math.round(c.duration*(kind==='firefly'?4:1.5)*c.wingbeat*(.8+r(6)*.4)));
-  const open=c.wingbeat===0?.85:(.12+.88*Math.abs(Math.cos(q*beat+a)))*(1-rest)+(.23+.55*Math.pow(.5+.5*Math.cos(q+a),4))*rest;
+  const crawler=kind==='snail'||kind==='ladybird'||kind==='beetle',rest=crawler?1:c.behavior==='resting'?1:c.behavior==='flight'?0:smooth(.35,.85,Math.cos(q+a));
+  const beat=Math.max(1,Math.round(c.duration*(['firefly','bumblebee','honeybee','hummingbird','dragonfly','damselfly'].includes(kind)?3:1.5)*c.wingbeat*(.8+r(6)*.4)));
+  const open=kind==='dragonfly'&&rest>.8?.95:c.wingbeat===0?.85:(.12+.88*Math.abs(Math.cos(q*beat+a)))*(1-rest)+(.23+.55*Math.pow(.5+.5*Math.cos(q+a),4))*rest;
   const flash=Math.pow(Math.max(0,Math.cos(q*(2+Math.floor(r(7)*3))+a)),7);
-  creatures.push({kind,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(kind==='firefly'?.22:.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18});
+  const sizes={firefly:.22,bumblebee:.29,honeybee:.25,ladybird:.22,beetle:.23,dragonfly:.32,damselfly:.28,hummingbird:.45,snail:.28};
+  creatures.push({kind,crawler,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
  }
  for(let i=0;i<c.particles;i++){
   const r=k=>random(c.seed,i+90,k),u=phaseAt(phase*(presets[c.preset].atmosphere==='rain'?3:1)+r(0)),angle=q+r(1)*TAU;
@@ -88,7 +89,7 @@ function init(root,c){
  if(root.dataset.livingBuilt!==key){
   for(const g of [rear,resting,front,effects])g.replaceChildren();
   const scene=evaluateScene(c,0);
-  scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind);(a.back?rear:front).append(g);});
+  scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind,'scene-'+i);(a.back?rear:front).append(g);});
   scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
   root.dataset.livingBuilt=key;
  }
@@ -139,18 +140,27 @@ export function renderLivingScene(root,t,input){
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
-  const anchor=anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?a.rest:0;
+  const anchor=a.kind==='snail'?null:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?a.rest:0;
+  if(a.kind==='snail'){x=75+8*Math.sin(TAU*s.phase+a.anchor);y=530;angle=0;}
   if(anchor){
    const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;
-   const tx=ax+Math.sin(theta)*12*scale,ty=ay-Math.cos(theta)*12*scale;
+   const distance=a.kind==='hummingbird'?43:12;
+   const tx=ax+Math.sin(theta)*distance*scale+(a.crawler?3*Math.sin(TAU*s.phase):0),ty=ay-Math.cos(theta)*distance*scale;
    x+=(tx-x)*rest;y+=(ty-y)*rest;
    const delta=phaseAt((ar-angle+180)/360)*360-180;angle+=delta*rest;
   }
-  const parent=rest>.82?layers.resting:a.back?layers.rear:layers.front;
+  const parent=a.kind==='snail'?layers.front:rest>.82?layers.resting:a.back?layers.rear:layers.front;
   if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
   g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')');
-  g.querySelector('[data-wing="left"]').setAttribute('transform','scale('+fmt((a.kind==='firefly'?1:-1)*a.open*a.asym)+' 1)');
-  g.querySelector('[data-wing="right"]').setAttribute('transform','scale('+fmt(a.open)+' 1)');
+  const left=g.querySelector('[data-wing="left"]'),right=g.querySelector('[data-wing="right"]');
+  const lepid=species.includes(a.kind),fold=lepid?rest*(1-a.open):0;
+  const near=.46*fold,far=.14*fold;
+  const lw=a.open*a.asym+(a.side<0?near:-far),rw=a.open+(a.side>0?near:-far);
+  if(left)left.setAttribute('transform','scale('+fmt((a.kind==='firefly'?1:-1)*Math.max(.08,lw))+' 1) rotate('+fmt(lepid?-7*fold:0)+')');
+  if(right)right.setAttribute('transform','scale('+fmt(Math.max(.08,rw))+' 1) rotate('+fmt(lepid?-7*fold:0)+')');
+  if(a.crawler){if(left)left.setAttribute('opacity','0');if(right)right.setAttribute('opacity','0');}
+  for(const w of g.querySelectorAll('[data-hind-wing]'))w.setAttribute('transform','rotate('+fmt(7*Math.sin(TAU*s.phase*5+a.anchor)*(1-rest))+')');
+  const tentacle=g.querySelector('[data-tentacle]');if(tentacle)tentacle.setAttribute('transform','rotate('+fmt(6*Math.sin(TAU*s.phase))+' 31 -14)');
   if(a.kind==='firefly'){
    g.querySelector('[data-halo]').setAttribute('opacity',fmt(a.flash*c.brightness*c.glow));
    g.querySelector('[data-lantern]').setAttribute('opacity',fmt(.14+.86*a.flash*c.brightness));
@@ -171,4 +181,4 @@ export function renderLivingScene(root,t,input){
  }
  return s;
 }
-export {species,creatureNames};
+export {species,creatureNames,gardenSpecies};
