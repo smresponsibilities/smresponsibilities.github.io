@@ -452,7 +452,44 @@ function connectedBell(c,fill){
   heads+=g(path('M0 0Q-5 0 -6 5Q-17 11 -12 24Q-7 22 -4 25Q0 21 4 25Q7 22 12 24Q17 11 6 5Q5 0 0 0Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+line('M-5 6Q-10 13 -8 20M3 5Q9 12 8 20',c[2],.8,.9)+ellipse(0,22,9,2.5,c[1]),'translate('+xx+' '+yy+') scale('+sc+')');
  }return support+heads;
 }
+// A lotus in three-quarter view: backs, seed receptacle and overlapping foreground tepals.
+function lotusProfile(c,fill,stage){
+ const ink=mix(c[0],'#594042',.25),rim=mix(c[2],'#fff5e6',.45);
+ const pieces=[
+ ['M-3 22C-26 5 -45 -26 -34 -51Q-13 -45 2 -10Q-1 8 -3 22Z',.38],
+ ['M-2 22C-15 -5 -14 -45 1 -64Q19 -45 17 -17Q13 5 -2 22Z',.22],
+ ['M6 23C17 -7 21 -39 40 -49Q48 -25 31 1Q19 16 6 23Z',.28],
+ ['M-7 26C-36 20 -58 -2 -61 -32Q-30 -30 -17 -9Q-6 9 -7 26Z',.42],
+ ['M7 26C38 20 59 -2 61 -31Q35 -28 19 -9Q7 10 7 26Z',.30],
+ ['M-5 30C-41 28 -62 12 -65 -13Q-38 -14 -20 3Q-4 15 -5 30Z',.17],
+ ['M4 30C34 29 60 12 65 -11Q42 -15 20 4Q3 15 4 30Z',.21],
+ ['M-1 34C-25 29 -44 12 -43 -10Q-24 -5 -9 6Q1 20 -1 34Z',.10],
+ ['M1 34C25 29 45 12 45 -9Q24 -6 10 7Q0 20 1 34Z',.12]
+ ];
+ let out='';const pet=(d,t)=>path(d,fill,'stroke="'+ink+'" stroke-width=".65"')+path(d,mix(c[0],c[1],.35),'opacity="'+t+'"');
+ for(let i=0;i<5;i++)out+=pet(...pieces[i]);
+ out+=line('M-3 20Q-21 -13 -33 -45M0 18Q1 -22 1 -59M7 20Q29 -14 39 -43M-8 24Q-34 1 -56 -26M7 24Q34 1 55 -25',rim,1.1,.78);
+ out+=path('M-15 1Q-20 -13 -12 -20Q3 -29 16 -20Q24 -14 16 1Q1 10 -15 1Z','#b8a85a','stroke="#857b43" stroke-width=".8"')+ellipse(1,-17,17,8,'#d8c77a','stroke="#9a884d" stroke-width=".65"');
+ for(let i=0;i<12;i++){const x=q(Math.cos(i*2.399)*Math.sqrt(i/12)*13+1),y=q(-17+Math.sin(i*2.399)*Math.sqrt(i/12)*5);out+=ellipse(x,y,1.6,1.05,'#746d3d')+circle(x-.4,y-.3,.42,'#e8d999');}
+ for(let i=0;i<29;i++){const x=-25+i*1.8,y=q(-2-7*Math.sin(i/28*Math.PI));out+=line('M'+q(x*.64)+' 13Q'+x+' 4 '+x+' '+y,'#c0a650',.65,.92)+ellipse(x,y,1.2,2.2,'#e4c76a','stroke="#a18a47" stroke-width=".32"');}
+ for(let i=5;i<pieces.length;i++)out+=pet(...pieces[i]);
+ out+=pet('M0 39C-16 33 -32 15 -26 -7Q-10 -4 0 10Q14 -4 28 -7C30 14 15 35 0 39Z',.04);
+ out+=line('M0 36Q-20 17 -24 -3M0 36Q18 18 25 -3M-1 33Q-13 20 -13 9M1 33Q12 19 14 9M-4 29Q-34 17 -59 -9M4 29Q32 18 59 -7',rim,1.05,.8)+line('M0 37Q-3 23 -1 13M-5 29Q-22 16 -37 -6M7 28Q24 15 37 -6',ink,.48,.46);
+ return stage==='half'?g(out,'scale(.78 1)'):out;
+}
+// King protea: a deep cup of narrow bracts around a raised, densely packed floret dome.
+function proteaProfile(c,fill){
+ const ink=mix(c[0],'#60443c',.28),rim=mix(c[2],'#fff0d3',.4);
+ const bract=(x,y,angle,sx,sy,i)=>g(path('M0 4C-9 -6 -13 -20 -7 -39Q-3 -50 0 -58Q7 -45 10 -34C15 -15 8 -2 0 4Z',fill,'stroke="'+ink+'" stroke-width=".68"')+path('M0 4Q-8 -18 0 -58Q5 -21 0 4Z',mix(c[0],c[1],.32),'opacity=".24"')+line('M0 2Q-3 -24 0 -55M-2 -5Q-8 -23 -4 -39M3 -5Q9 -23 5 -40',rim,.65,.67)+line('M0 -55Q4 -46 6 -39',ink,.65,.7),'translate('+x+' '+y+') rotate('+angle+') scale('+sx+' '+sy+')');
+ let a='';for(let i=0;i<11;i++)a+=bract(q((i-5)*3),24,-72+i*14.2,.85+(i%3)*.07,1.03+(i%2)*.06,i);
+ a+=path('M-30 9C-37 -19 -22 -38 -2 -41C20 -43 37 -22 31 9Q2 31 -30 9Z','#bba487','stroke="#876b55" stroke-width=".9"');
+ for(let i=0;i<180;i++){const t=i*2.399,r=Math.sqrt((i+.5)/180),x=q(Math.cos(t)*r*28),y=q(-11+Math.sin(t)*r*25),h=4+rnd(i,23)*5; a+=line('M'+x+' '+y+'q-1 -3 -.5 '+q(-h),'#8a6d54',.6,.75)+ellipse(q(x-.5),q(y-h),.86,1.6,i%4?'#e6d0a5':'#f6e6ca');}
+ for(let i=0;i<7;i++){const x=(i-3)*8;a+=bract(x,35,-52+i*17,.84,.66+(i%2)*.06,20+i);}
+ return a;
+}
+
 function exoticArt(id,c,fill){
+ if(id==='protea')return proteaProfile(c,fill);
  if(id==='birdParadise'){
   // The beak-shaped spathe contains every petal base; the stalk meets its underside.
   const spathe='M-52 12Q-12 -1 51 0Q28 28 0 30Q-31 27 -52 12Z';
@@ -518,12 +555,10 @@ function ivyBlade(c,fill){
  return '<g data-leaf-form="palmate">'+path(d,fill,'stroke="'+c[0]+'" stroke-width=".9"')+path('M0 0Q-18 -7 -25 -17Q-12 -16 -15 -29L0 -49Q-5 -15 0 0Z',c[0],'opacity=".22"')+line(v,c[0],1.35,.72)+line(v,c[2],.72,.88)+line(branches,c[2],.42,.66)+line('M2 -4Q13 -7 24 -15M12 -22Q19 -26 23 -33',c[2],.85,.7)+'</g>';
 }
 function monsteraBlade(c,fill){
- // The holes are transparent subpaths, not dark patches. Veins stop at
- // the clefts; the solid central rib connects every remaining lobe.
- const outline='M0 53C-12 44 -24 41 -34 31Q-44 24 -43 16L-19 15Q-13 14 -17 8L-51 6Q-61 -3 -57 -14L-20 -5Q-13 -6 -18 -12L-61 -25Q-63 -38 -54 -44L-23 -23Q-17 -24 -21 -30L-45 -54Q-28 -65 -12 -50L0 -36Q11 -61 32 -58Q46 -57 50 -48L22 -26Q17 -20 24 -20L59 -36Q68 -25 62 -14L22 -5Q16 -3 22 2L57 -3Q58 9 50 17L23 15Q16 18 22 23L37 28Q26 44 0 53Z';
- const holes=['M-12 -32Q-6 -34 -5 -21Q-4 -13 -9 -13Q-14 -19 -12 -32Z','M8 -29Q13 -34 16 -25Q18 -16 11 -13Q7 -16 8 -29Z','M-12 1Q-7 -5 -5 3Q-5 13 -10 15Q-15 13 -12 1Z','M8 8Q12 1 16 7Q18 17 12 20Q7 18 8 8Z'];
- const ribs='M0 53Q-3 12 0 -36M-1 37Q-12 32 -29 26M-1 23Q-8 19 -16 14M-1 6Q-9 5 -17 -1M0 -9Q-9 -16 -20 -20M0 -25Q-6 -40 -23 -50M0 36Q11 31 29 28M0 23Q9 21 18 19M0 5Q8 2 20 -2M0 -10Q9 -13 21 -20M0 -26Q12 -42 28 -48';
- return '<g data-leaf-form="fenestrated">'+path(outline+holes.join(''),fill,'fill-rule="evenodd" stroke="'+c[0]+'" stroke-width="1.1" stroke-linejoin="round"')+line(ribs,c[0],1.7,.7)+line(ribs,c[2],.78,.88)+line('M-34 28Q-28 27 -25 31M-43 -32Q-36 -31 -30 -26M33 -47Q37 -47 40 -43M39 13Q43 10 46 5',c[2],.85,.65)+'</g>';
+ const outline='M0 42C-11 39 -12 49 -25 51C-40 50 -51 39 -48 30Q-40 26 -23 23Q-17 19 -24 18L-54 21Q-64 12 -60 1Q-45 -1 -25 5Q-18 5 -22 -1L-61 -10Q-62 -24 -51 -32Q-39 -24 -21 -14Q-15 -12 -18 -19L-48 -40Q-39 -55 -27 -54Q-18 -38 -10 -30Q-4 -28 -8 -37L-19 -58Q-13 -65 -7 -70Q3 -60 9 -50Q17 -57 26 -51Q22 -35 11 -24Q7 -18 14 -20L36 -43Q51 -39 54 -26Q37 -14 19 -9Q14 -5 21 -3L60 -15Q66 -3 60 8Q43 14 24 10Q18 10 22 16L52 20Q54 35 41 44Q20 53 13 45Q8 38 0 42Z';
+ const holes=['M-12 -36Q-17 -40 -19 -29Q-19 -21 -11 -18Q-7 -21 -12 -36Z','M9 -39Q15 -44 19 -35Q17 -24 10 -22Q5 -25 9 -39Z','M-13 -4Q-21 -12 -20 0Q-20 8 -12 11Q-7 5 -13 -4Z','M11 0Q18 -7 20 1Q18 12 11 14Q7 10 11 0Z','M-8 23Q-16 18 -17 26Q-17 33 -9 34Q-5 30 -8 23Z'];
+ const d=outline+holes.join(''),ribs='M0 42Q-4 1 -7 -70M-1 34Q-18 40 -33 44M-2 23Q-23 18 -42 15M-3 7Q-24 -6 -50 -14M-4 -13Q-25 -28 -38 -41M-5 -32Q-15 -43 -22 -50M-1 34Q16 39 32 40M-2 22Q21 20 42 26M-3 5Q25 0 50 -4M-4 -14Q19 -24 43 -32M-5 -33Q6 -44 13 -51';
+ return '<g data-leaf-form="fenestrated">'+path(d,fill,'fill-rule="evenodd" stroke="'+c[0]+'" stroke-width=".85" stroke-linejoin="round"')+line(ribs,c[0],1.1,.55)+line(ribs,c[2],.65,.82)+line('M-43 35Q-32 38 -25 35M-49 5Q-41 9 -35 8M36 -30Q44 -31 47 -28M43 28Q39 34 33 35',c[2],.65,.5)+'</g>';
 }
 
 // Fine divided fronds and individually folded leaves; all coordinates are local.
@@ -587,7 +622,7 @@ function connectedGreenery(id,c,fill){
  }
  if(id==='monstera'){
   // The petiole meets the lower tip; real slits are part of the leaf outline.
-  return greenStem('M0 76Q-3 61 0 52',4)+monsteraBlade(c,fill);
+  return greenStem('M0 76Q-3 61 0 42',3.6)+monsteraBlade(c,fill);
  }
  if(id==='berry'||id==='seedPods'){
   let a=woodStem('M0 76Q0 27 0 -60',2.9),fruits='';
@@ -683,6 +718,7 @@ export function assetMarkup(id,options={}){
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
+ else if(id==='lotus')art=lotusProfile(c,fill,options.stage);
  else if(id==='sweetPea')art=sweetPeaArt(c,fill);
  else if(id==='goldenrod')art=goldenrodArt(c,fill,key);
  else if(['snapdragon','delphinium','gladiolus','foxglove','stock','yellowFreesia','driedLavender'].includes(id))art=lateSpike(id,c,fill,key);
