@@ -1,7 +1,7 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
 import {creatureArt} from './living-creatures.js?v=31';
 import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=11';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=12';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
@@ -693,7 +693,7 @@ try {
     button.type = 'button';
     button.className = 'flower-tile';
     button.dataset.kind = kind;
-    button.dataset.assetType='stem';button.dataset.assetName=name;
+    button.dataset.assetType='stem';button.dataset.assetId='stem:'+kind;button.dataset.assetName=name;
     button.dataset.category = catalog[kind]?.category ?? (['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
@@ -725,7 +725,7 @@ try {
   const dynamicGroups=[['Woodland animals',woodlandSpecies,'creature'],['Butterflies & moths',species,'creature'],['Garden creatures',['firefly',...gardenSpecies],'creature'],['Botanical ornaments',Object.keys(ornamentNames),'ornament']];
   for(const [category,keys,type] of dynamicGroups)for(const kind of keys){
    const name=type==='creature'?creatureNames[kind]:ornamentNames[kind],button=document.createElement('button');
-   button.type='button';button.className='flower-tile dynamic-tile';button.dataset.kind=kind;button.dataset.category=category;button.dataset.assetType=type;button.dataset.assetName=name;button.setAttribute('aria-label','Add '+name);
+   button.type='button';button.className='flower-tile dynamic-tile';button.dataset.kind=kind;button.dataset.category=category;button.dataset.assetType=type;button.dataset.assetId=type+':'+kind;button.dataset.assetName=name;button.setAttribute('aria-label','Add '+name);
    const preview=element('svg',{viewBox:type==='creature'?'-80 -80 160 150':'-110 -100 220 200','aria-hidden':'true'});
    const label=document.createElement('span');label.textContent=name;button.append(preview,label);
    if(!tileObserver)renderAssetPreview(button,preview);

@@ -1,6 +1,6 @@
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js';
-import {expandedReliefArt,legacyRelief} from './relief-library.js?v=1';
+import {expandedReliefArt,legacyRelief} from './relief-library.js?v=2';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};

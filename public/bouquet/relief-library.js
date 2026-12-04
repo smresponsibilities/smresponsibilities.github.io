@@ -12,6 +12,9 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const tint=(c,t)=>t<.5?mix(c[0],c[1],t*2):mix(c[1],c[2],(t-.5)*2);
 const green=['#263c2c','#65834d','#c3cc8b'],gold=['#62431f','#b58a43','#f3dda0'];
 const wood=(d,w=2.5)=>line(d,'#3b4830',w)+line(d,'#89985f',w*.42,.85);
+const mount=(d,w=2.4)=>line(d,'#69543e',w)+line(d,'#b59a6f',w*.42,.85);
+// Shared quadratic for the visible axis and every branch origin.
+export function reliefAxis(t,curved=false){const u=1-t,cx=curved?-43:-5,cy=curved?20:14,ex=curved?5:3,ey=curved?-60:-65;return [2*u*t*cx+t*t*ex,u*u*76+2*u*t*cy+t*t*ey];}
 function gradients(k,c){return '<defs><radialGradient id="'+k+'s" cx=".30" cy=".24" r=".82"><stop stop-color="'+c[2]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></radialGradient><linearGradient id="'+k+'f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[2]+'"/><stop offset=".42" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></linearGradient></defs>';}
 const url=k=>'url(#'+k+')';
 function surface(c,a,len,width,base,lift,fold,shape,seed=0){
@@ -63,6 +66,10 @@ function flowerArt(id,key,c){
  let art=gradients(K,c),stem=wood('M0 76Q-3 43 0 0'),face='';
  const multi=['cluster','spike','branch','spray','bells','umbel','lilySpray'].includes(kind);
  if(multi){
+  // All pedicels join this continuous rachis, including heads above y=0.
+  // Umbel and cluster roots are lower than the heads; avoid an exposed straight tip.
+  const tip=kind==='umbel'?27:kind==='cluster'?15:kind==='lilySpray'?-28:-65;
+  stem=wood('M0 76Q0 '+n((76+tip)/2)+' 0 '+tip,2.5);
   const countHeads=kind==='cluster'?13:kind==='umbel'?16:kind==='lilySpray'?3:kind==='spray'?9:count;
   const floretKind=kind==='bells'?'cup':kind==='lilySpray'?'lily':kind==='spike'?(id==='goldenrod'?'ray':'cup'):'ray';
   const petalCount=kind==='bells'?4:kind==='lilySpray'?6:kind==='spike'?5:kind==='cluster'?4:kind==='umbel'?5:Math.min(12,count);
@@ -77,7 +84,7 @@ function flowerArt(id,key,c){
    else if(kind==='lilySpray'){x=[-33,30,0][i];y=[-8,-28,-52][i];s=[.72,.82,.88][i];a=[-22,19,0][i];}
    else{const t=i/(countHeads-1);x=(i%2?-1:1)*(17+22*Math.sin(t*Math.PI));y=27-84*t;s=.62+.20*Math.sin(i*2);a=i*31;}
    nodes.push({x,y,s,a});
-   const from=kind==='umbel'?'0 27':kind==='cluster'?'0 15':'0 '+n(Math.min(56,y+24));
+   const from=kind==='umbel'?'0 27':kind==='cluster'?'0 15':'0 '+n(Math.max(tip,Math.min(56,y+24)));
    stem+=wood('M'+from+'Q'+n(x*.35)+' '+n(y+10)+' '+n(x)+' '+n(y),1.35);
   }
   face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a})=>g('<use href="#'+symbol+'"/>',x,y,a,s)).join('');
@@ -97,6 +104,7 @@ function foliage(id,key,c){
  }
  if(['berry','seedPods','wheat','bunnyTail','pampas'].includes(id)){
   const count=id==='pampas'?3:id==='bunnyTail'?5:id==='wheat'?17:9;
+  stems=wood('M0 76Q0 8 0 -65',2.7);
   for(let i=0;i<count;i++){const t=i/(count-1),x=(i%2?-1:1)*(id==='pampas'?21:13+8*Math.sin(i)),y=37-92*t;
    stems+=wood('M0 '+n(y+17)+'Q'+n(x*.35)+' '+n(y+10)+' '+n(x)+' '+n(y),1.3);
    if(id==='berry'||id==='seedPods'){blades+=el(x,y,id==='berry'?8:7,id==='berry'?8:12,url(K+'s'),c[0],.6)+el(x-2,y-3,1.3,1,c[2]);}
@@ -108,7 +116,7 @@ function foliage(id,key,c){
  const curved=['ivy','trailingVine','foliageArc'].includes(id),paired=['fern','olive','eucalyptus','silverEucalyptus','ruscus'].includes(id);
  stems=wood('M0 76Q'+(curved?' -43 20 5 -60':'-5 14 3 -65'),2.7);
  for(let i=0;i<count;i++){
-  const t=i/(count-1),y=47-106*t,x=curved?-21*Math.sin(Math.PI*t):2*t;
+  const t=i/(count-1),[x,y]=reliefAxis(.20+.77*t,curved);
   for(const side of (paired?[-1,1]:[i%2?-1:1])){
    const L=(id==='fern'?42:id==='olive'?35:42)*(1-.55*t),W=(id==='fern'?4:id==='olive'?5:id==='eucalyptus'||id==='silverEucalyptus'?13:id==='ivy'?15:9)*(1-.36*t),angle=side*(id==='fern'?68:51)+8*Math.sin(i);
    stems+=wood('M'+n(x)+' '+n(y)+'l'+(side*3)+' -3',1.05);
@@ -118,7 +126,7 @@ function foliage(id,key,c){
  return a+stems+blades;
 }
 function accessory(id,key,c){
- const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+wood('M0 76Q-3 45 0 19',2.4),face='';
+ const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+mount('M0 76Q-3 45 0 19',2.4),face='';
  const paper=(d,dx=3,dy=4)=>g(p(d,c[0],c[0],.5),dx,dy)+p(d,fill,c[0],.7);
  if(id==='giftTag'||id==='messageCard'||id==='loveLetter'){
   const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':'M-43 -31H43V31H-43Z';

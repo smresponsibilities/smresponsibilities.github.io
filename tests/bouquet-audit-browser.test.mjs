@@ -17,7 +17,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
    const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/,'');
    const p=resolve(root,rel.endsWith('/')?rel+'index.html':rel);
    if(!p.startsWith(root+sep))throw Error('outside root');
-   res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(await readFile(p));
+   const bytes=await readFile(p);res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(bytes);
   }catch{if(!res.headersSent)res.writeHead(404);res.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -29,14 +29,19 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
   await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===218&&document.querySelectorAll('#blooms>.bloom').length>0);
   const inventory=await page.locator('#kind button').evaluateAll(nodes=>nodes.map(n=>({...n.dataset})));
-  assert.equal(new Set(inventory.map(a=>a.kind)).size,218);
+  // Original saved IDs are scoped by asset type. Raw keys pearls and charm intentionally overlap.
+  const identities=inventory.map(a=>a.assetType+':'+a.kind);
+  await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
+  assert.equal(new Set(identities).size,218);
+  const duplicates=inventory.filter((a,i)=>inventory.findIndex(b=>b.kind===a.kind)!==i).map(a=>a.kind).sort();
+  assert.deepEqual(duplicates,['charm','pearls']);
+  if(!baseline)assert.deepEqual(inventory.map(a=>a.assetId),identities);
   const original=inventory.filter(a=>a.assetType==='stem'&&!a.category.startsWith('3D '));
   const dimensional=inventory.filter(a=>a.assetType==='stem'&&(a.category.startsWith('3D ')||a.kind==='lychee'));
   const creatures=inventory.filter(a=>a.assetType==='creature'),ornaments=inventory.filter(a=>a.assetType==='ornament');
   assert.equal(original.length,89);assert.equal(dimensional.length,89);
   assert.equal(new Set([...original,...dimensional].map(a=>a.kind)).size,177);
   assert.equal(creatures.length,27);assert.equal(ornaments.length,14);
-  await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
   const manifest={sourceCommit:execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),prHead:process.env.BOUQUET_PR_HEAD||null,browser:browser.version(),baseline};
   await writeFile(out+'/manifest.json',JSON.stringify(manifest,null,2));
   await page.screenshot({path:out+'/desktop.png'});
@@ -58,6 +63,8 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   assert.equal(await page.locator('#kind button:visible').count(),0);
   assert.match(await page.locator('#catalog-count').textContent(),/no matches/i);
   await page.locator('#catalog-search').fill('');
+  // All 218 typed identities stay discoverable, including colliding raw keys.
+  for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
   // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
   // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
   for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){
@@ -76,7 +83,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
        const metrics=[];
        for(const a of batch){
         const cell=document.createElement('div');
-        const tile=document.querySelector('#kind button[data-kind="'+a.kind+'"] svg');
+        const tile=document.querySelector('#kind button[data-asset-type="stem"][data-kind="'+a.kind+'"] svg');
         const image=tile.cloneNode(true);image.setAttribute('width',px);image.setAttribute('height',px);
         image.style.cssText='display:block;margin:auto;width:'+px+'px;height:'+px+'px';
         if(catalog[a.kind]){
