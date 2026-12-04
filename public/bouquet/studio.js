@@ -1,6 +1,6 @@
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js';
-import {bowNames, bowMarkup} from './bow-art.js';
-import {presetNames, extraPresets} from './presets-extra.js';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=2';
+import {bowNames, bowMarkup} from './bow-art.js?v=2';
+import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
   ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
