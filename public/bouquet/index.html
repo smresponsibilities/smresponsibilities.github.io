@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=13">
+<link rel="stylesheet" href="./studio.css?v=14">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -192,9 +192,25 @@
         </g>
         <g id="blooms"></g>
       </svg>
+      <img id="cover-preview" alt="" hidden>
     </div>
     <section class="controls" aria-label="Bouquet controls">
       <div class="studio-toolbar"><button id="undo" disabled>Undo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
+      <fieldset class="export-panel">
+        <legend>Bouquet covers &amp; save</legend>
+        <label for="cover-select">Cover style</label>
+        <select id="cover-select"><option value="editable">Original editable bouquet</option></select>
+        <input id="cover-local" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose missing cover image" hidden>
+        <p class="hint">Illustrated covers are ready-made artworks. Return to the original bouquet to edit individual stems.</p>
+        <div class="export-buttons">
+          <button type="button" data-export="png" disabled>Save PNG</button>
+          <button type="button" data-export="gif" disabled>Save GIF</button>
+          <button type="button" data-export="mp4" disabled>Save MP4</button>
+        </div>
+        <p class="hint">PNG: 960 × 1200. GIF and MP4: 4 seconds of animated sparkles and petals.</p>
+        <p class="hint" id="mp4-note" hidden>MP4 is not supported by this browser. Try a current Safari or Chrome.</p>
+        <p id="export-status" class="hint" role="status" aria-live="polite"></p>
+      </fieldset>
       <label for="arrangement">Arrangement</label>
       <select id="arrangement">
         <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
@@ -242,4 +258,5 @@
   </div>
 </main>
 <script type="module" src="./studio.js?v=15"></script>
+<script type="module" src="./export.js?v=1"></script>
 </html>
