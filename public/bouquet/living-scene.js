@@ -1,0 +1,141 @@
+import {creatureArt,creatureDefs,creatureNames,species} from './living-creatures.js';
+const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const valid=(n,f,a,b)=>typeof n==='number'&&Number.isFinite(n)?clamp(n,a,b):f;
+export const phaseAt=t=>((t%1)+1)%1;
+const preset=(types,count,particles,atmosphere,light)=>Object.freeze({types:Object.freeze(types),count,particles,atmosphere,light});
+export const presets=Object.freeze({
+ romantic:preset(['monarch','paintedLady','cabbageWhite'],3,5,'petals','#e8b49b'),
+ enchanted:preset(['firefly','firefly','luna'],6,0,'none','#c5b063'),
+ spring:preset(['swallowtail','cabbageWhite','paintedLady'],4,8,'pollen','#e6d6a1'),
+ moonlit:preset(['luna','firefly'],4,0,'none','#a6bbd9'),
+ autumn:preset(['monarch','paintedLady'],2,5,'leaves','#d9a16e'),
+ winter:preset([],0,8,'snow','#c5d7e6'),
+ vintage:preset(['cabbageWhite'],1,0,'none','#d0bd9b'),
+ celestial:preset(['morpho'],1,6,'stars','#b7b3dd'),
+ rain:preset([],0,13,'rain','#9abfc8'),
+ morning:preset(['morpho','swallowtail','rosyMaple'],3,4,'seeds','#efcd9e')
+});
+export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,types:presets.vintage.types,count:1,particles:0,size:1,speed:1,wingbeat:1,behavior:'mixed',wind:0,brightness:.65,glow:.4,depth:.5,duration:8,playback:1});
+export function normalizeConfig(input={}){
+ if(!input||typeof input!=='object'||Array.isArray(input))input={};
+ const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
+ const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,9):[...new Set(p.types)];
+ return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,
+ count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
+ speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
+ behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
+}
+function random(seed,index,channel){
+ let n=(seed^Math.imul(index+1,0x9e3779b1)^Math.imul(channel+1,0x85ebca6b))>>>0;
+ n=Math.imul(n^(n>>>16),0x7feb352d);n=Math.imul(n^(n>>>15),0x846ca68b);
+ return ((n^(n>>>16))>>>0)/4294967296;
+}
+const smooth=(a,b,v)=>{const q=clamp((v-a)/(b-a),0,1);return q*q*(3-2*q);};
+export function evaluateScene(config,t){
+ const c=normalizeConfig(config),phase=phaseAt(t),q=TAU*phase;
+ const creatures=[],particles=[];
+ if(!c.enabled)return {creatures,particles,phase};
+ for(let i=0;i<c.count&&c.types.length;i++){
+  const kind=c.types[i%c.types.length],r=k=>random(c.seed,i,k),a=r(0)*TAU;
+  const speed=Math.max(1,Math.round(c.speed*(1+r(1)*.5))),f=q*speed;
+  // Two unequal harmonics, independent vertical phase, slow turning. Closed by construction.
+  const x=62+r(2)*356+(22+r(3)*46)*Math.sin(f+a)+13*Math.sin(2*f+a*.3);
+  const y=78+r(4)*300+(17+r(5)*37)*Math.cos(f+a*.7)+11*Math.sin(3*f+a);
+  const vx=(22+r(3)*46)*Math.cos(f+a)+26*Math.cos(2*f+a*.3);
+  const vy=-(17+r(5)*37)*Math.sin(f+a*.7)+33*Math.cos(3*f+a);
+  const rest=c.behavior==='resting'?1:c.behavior==='flight'?0:smooth(.35,.85,Math.cos(q+a));
+  const beat=Math.max(1,Math.round(c.duration*(kind==='firefly'?4:1.5)*c.wingbeat*(.8+r(6)*.4)));
+  const open=c.wingbeat===0?.85:(.12+.88*Math.abs(Math.cos(q*beat+a)))*(1-rest)+(.23+.55*Math.pow(.5+.5*Math.cos(q+a),4))*rest;
+  const flash=Math.pow(Math.max(0,Math.cos(q*(2+Math.floor(r(7)*3))+a)),7);
+  creatures.push({kind,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(kind==='firefly'?.22:.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18});
+ }
+ for(let i=0;i<c.particles;i++){
+  const r=k=>random(c.seed,i+90,k),u=phaseAt(phase*(presets[c.preset].atmosphere==='rain'?3:1)+r(0)),angle=q+r(1)*TAU;
+  particles.push({x:20+r(2)*440+12*Math.sin(angle),y:-20+u*640,angle:presets[c.preset].atmosphere==='rain'?12:Math.sin(angle)*50,opacity:Math.sin(Math.PI*u)**2*(.28+r(3)*.42),scale:.55+r(4)*.7,kind:presets[c.preset].atmosphere});
+ }
+ return {creatures,particles,phase};
+}
+const particleArt=Object.freeze({
+ petals:'<path d="M-7 -2Q-1 -8 6 -3Q11 4 1 7Q-5 6 -7 -2Z" fill="#e8bbc1" stroke="#a66e81" stroke-width=".55"/><path d="M-5 -1Q0 4 6 1" fill="none" stroke="#f8e5d7" stroke-width=".75"/>',
+ pollen:'<path d="M-2 0Q-1 -3 1 -2Q4 -1 2 2Q0 4 -2 0Z" fill="#e5ca81" stroke="#a48c58" stroke-width=".45"/><path d="M-1 0L1 -1M0 2L2 1" stroke="#f9e8b1" stroke-width=".45"/>',
+ leaves:'<path d="M0 9Q-9 4 -7 -3L-4 -2L-5 -7L-1 -5L2 -10L4 -5L8 -5L6 0L8 2Q5 7 0 9Z" fill="#bd8751" stroke="#755134" stroke-width=".6"/><path d="M0 -7Q1 1 0 11M0 1L-5 -2M1 3L5 0" fill="none" stroke="#f0c380" stroke-width=".65"/>',
+ snow:'<g stroke="#e7f3f6" stroke-width=".7" fill="none" stroke-linecap="round"><path d="M0 -6V6M-5 -3L5 3M-5 3L5 -3M-2 -4L0 -2L2 -4M-2 4L0 2L2 4M-4 -1L-2 -1L-2 -3M4 1L2 1L2 3M-4 1L-2 1L-2 3M4 -1L2 -1L2 -3"/></g>',
+ stars:'<path d="M0 -5Q.6 -.6 4 0Q.6 .6 0 5Q-.6 .6 -4 0Q-.6 -.6 0 -5Z" fill="#e4d7b3"/><path d="M-2 -2L2 2M-2 2L2 -2" stroke="#d9d4ec" stroke-width=".45"/>',
+ rain:'<path d="M0 -10Q-1 -3 -1 6Q0 10 1 6L0 -10Z" fill="#b8d6de" opacity=".55"/><path d="M0 -3V5" stroke="#e9f6f1" stroke-width=".5"/>',
+ seeds:'<path d="M0 1Q-3 3 -1 6Q2 8 2 4L0 1Z" fill="#9e8764"/><g fill="none" stroke="#eee1bf" stroke-width=".55"><path d="M0 2V-8M0 1Q-5 -2 -7 -6M0 1Q5 -2 7 -6M0 1L-4 -8M0 1L4 -8M0 -1L-1 -9"/></g>',
+ none:''
+});
+function node(tag,attrs={}){
+ const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;
+}
+function group(root,id,before){
+ let g=root.querySelector('#'+id);
+ if(!g){g=node('g',{id,'aria-hidden':'true','pointer-events':'none'});root.insertBefore(g,before||null);}
+ return g;
+}
+function init(root,c){
+ const defs=root.querySelector('defs');
+ if(!defs.querySelector('#living-firefly-halo'))defs.insertAdjacentHTML('beforeend',creatureDefs);
+ if(!defs.querySelector('#living-background-gradient'))defs.insertAdjacentHTML('beforeend','<radialGradient id="living-background-gradient" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(240 204) scale(339.411 560.029)"><stop offset="0"/><stop offset=".79"/></radialGradient><radialGradient id="living-atmosphere-gradient"><stop offset="0" stop-opacity=".7"/><stop offset="1" stop-opacity="0"/></radialGradient>');
+ const bg=group(root,'living-background',defs.nextSibling);
+ if(!bg.firstChild)bg.append(node('rect',{width:480,height:600,fill:'url(#living-background-gradient)'}),node('ellipse',{cx:240,cy:140,rx:280,ry:300,fill:'url(#living-atmosphere-gradient)','data-light':''}));
+ const rear=group(root,'living-rear',root.querySelector('#stems'));
+ const resting=group(root,'living-resting',root.querySelector('#blooms').nextSibling);
+ const front=group(root,'living-front',null);
+ const effects=group(root,'living-effects',null);
+ const key=JSON.stringify(c);
+ if(root.dataset.livingBuilt!==key){
+  for(const g of [rear,resting,front,effects])g.replaceChildren();
+  const scene=evaluateScene(c,0);
+  scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind);(a.back?rear:front).append(g);});
+  scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
+  root.dataset.livingBuilt=key;
+ }
+ return {bg,rear,resting,front,effects};
+}
+const fmt=n=>Number(n.toFixed(4));
+export function renderLivingScene(root,t,input){
+ const c=normalizeConfig(input),s=evaluateScene(c,t),layers=init(root,c);
+ root.dataset.livingConfig=JSON.stringify(c);root.dataset.livingPhase=String(s.phase);
+ const gradient=root.querySelector('#living-background-gradient');
+ gradient.children[0].setAttribute('stop-color',root.dataset.bgStart||'#354738');
+ gradient.children[1].setAttribute('stop-color',root.dataset.bgEnd||'#101c25');
+ root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
+ layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*.16:0);
+ const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
+ for(const g of root.querySelectorAll('[data-creature]')){
+  const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
+  const anchor=anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?a.rest:0;
+  if(anchor){
+   const [ax,ay,ar,scale]=anchor.dataset.livingAnchor.split(' ').map(Number),theta=ar*Math.PI/180;
+   const tx=ax+Math.sin(theta)*12*scale,ty=ay-Math.cos(theta)*12*scale;
+   x+=(tx-x)*rest;y+=(ty-y)*rest;
+   const delta=((ar-angle+540)%360)-180;angle+=delta*rest;
+  }
+  const parent=rest>.82?layers.resting:a.back?layers.rear:layers.front;
+  if(g.parentNode!==parent)parent.append(g);
+  g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')');
+  g.querySelector('[data-wing="left"]').setAttribute('transform','scale('+fmt((a.kind==='firefly'?1:-1)*a.open*a.asym)+' 1)');
+  g.querySelector('[data-wing="right"]').setAttribute('transform','scale('+fmt(a.open)+' 1)');
+  if(a.kind==='firefly'){
+   g.querySelector('[data-halo]').setAttribute('opacity',fmt(a.flash*c.brightness*c.glow));
+   g.querySelector('[data-lantern]').setAttribute('opacity',fmt(.14+.86*a.flash*c.brightness));
+   for(const wing of g.querySelectorAll('[data-wing]'))wing.setAttribute('opacity',fmt(.38*(1-rest)));
+  }
+ }
+ for(const g of layers.effects.children){const a=s.particles[Number(g.dataset.particle)];if(!a)continue;
+  g.setAttribute('transform','translate('+fmt(a.x)+' '+fmt(a.y)+') rotate('+fmt(a.angle)+') scale('+fmt(a.scale)+')');g.setAttribute('opacity',fmt(a.opacity));
+ }
+ // Disable independent CSS clocks, including on serialized SVG clones.
+ let i=0;
+ for(const g of root.querySelectorAll('.material-glint,.glimmer-light')){
+  g.style.animation='none';
+  const rest=Number.parseFloat(g.style.getPropertyValue('--rest'))||.16;
+  const a=random(c.seed,i++,12)*TAU;
+  const pulse=c.enabled?Math.pow(.5+.5*Math.sin(TAU*s.phase*(1+i%3)+a),5):0;
+  g.style.opacity=String(fmt(clamp(rest+pulse*(g.classList.contains('material-flare')?.48:.18)*c.glow,0,1)));
+ }
+ return s;
+}
+export {species,creatureNames};
