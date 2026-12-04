@@ -108,3 +108,23 @@ test('constant rate AVC mux writes fixed duration and rejects reordered or missi
  assert.throws(()=>muxAvcMp4({...input,description:Uint8Array.of(1)}),/Invalid/);
  assert.equal(frameTimestamp(48),2000000);
 });
+
+import {compactDesign,expandDesign,qrSvg} from '../public/bouquet/gift-qr.js';
+import {voiceBytes,voiceFromBlob} from '../public/bouquet/gift-audio.js';
+test('compact gift state round-trips Unicode, rejects malformed/oversized data and emits a bounded QR',async()=>{
+ const data={v:1,message:'For you 🌼',stems:[['lychee',240,220,0,null,1,'original','open']]};
+ const encoded=await compactDesign(data);assert.match(encoded,/^[A-Za-z0-9_-]+$/);assert.deepEqual(await expandDesign(encoded),data);
+ await assert.rejects(expandDesign('!invalid'),/Invalid/);
+ await assert.rejects(compactDesign({message:'x'.repeat(100001)}),/large/);
+ const huge=new Uint8Array(await new Response(new Blob(['x'.repeat(100001)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+ const token=Buffer.from(huge).toString('base64url');await assert.rejects(expandDesign(token),/large/);
+ const markup=qrSvg('https://example.org/#bouquet-z='+encoded);assert.match(markup,/<svg/);assert.match(markup,/shape-rendering="crispEdges"/);
+ assert.throws(()=>qrSvg('https://example.org/'+ 'x'.repeat(3000)),/too detailed/);
+});
+test('voice attachment rejects oversized or mismatched content and round-trips a bounded WAV',async()=>{
+ const wav=Buffer.alloc(48);wav.write('RIFF',0);wav.write('WAVE',8);
+ const voice=await voiceFromBlob(new Blob([wav],{type:'audio/wav'}));assert.deepEqual(Buffer.from(voiceBytes(voice)),wav);
+ assert.throws(()=>voiceBytes({...voice,mime:'audio/webm'}),/container/);
+ assert.throws(()=>voiceBytes({...voice,data:'A'.repeat(22000)}),/Invalid/);
+ await assert.rejects(voiceFromBlob(new Blob([Buffer.alloc(16001)],{type:'audio/wav'})),/16 KB/);
+});
