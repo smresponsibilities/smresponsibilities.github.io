@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {chromium} from 'playwright-core';
+test('living scene: actual Chromium renders, deterministic layers, animated export and reduced motion',{timeout:360000},async()=>{
+ const root=resolve('public'),out='artifacts/bouquet/living';
+ const server=createServer(async(req,res)=>{
+  try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside root');res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]??'application/octet-stream'});res.end(await readFile(file));}catch{res.statusCode=404;res.end();}
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser;
+ try{
+  await mkdir(out,{recursive:true});
+  browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
+  const checks=await page.evaluate(async()=>{
+   const {renderLivingScene,normalizeConfig,presets,species}=await import('/bouquet/living-scene.js');
+   const {creatureArt,creatureDefs}=await import('/bouquet/living-creatures.js');
+   const svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'romantic',count:9,types:[...species,'firefly'],wind:1,particles:8,depth:.5});
+   const capture=()=>Array.from(svg.querySelectorAll('[data-creature]')).map(n=>[n.dataset.creature,n.parentElement.id,n.getAttribute('transform'),n.querySelector('[data-wing="left"]').getAttribute('transform')]).sort();
+   renderLivingScene(svg,.25,c);const first=capture();renderLivingScene(svg,.75,c);renderLivingScene(svg,.25,c);const second=capture();
+   const ids=Array.from(svg.querySelectorAll('[id]'),n=>n.id);
+   const stem=svg.querySelector('#blooms > [data-living-anchor]'),branch=svg.querySelector('#stems > [data-living-stem]'),path=branch.querySelector('path');
+   // Verify the wind-updated stalk and bloom on every catalog stem with a known joint.
+   const jointErrors=Array.from(svg.querySelectorAll('#blooms > .bloom')).map((n,i)=>{
+    const p=svg.querySelectorAll('#stems > g')[i].querySelector('path'),base=n.dataset.livingAnchor.split(' ').map(Number),pose=n.dataset.livingPose.split(' ').map(Number),raw=p.dataset.livingPath.split(' ').map(Number),rad=(pose[2]-base[2])*Math.PI/180,dx=raw[0]-base[0],dy=raw[1]-base[1],point=p.getPointAtLength(0);
+    return Math.hypot(point.x-(pose[0]+dx*Math.cos(rad)-dy*Math.sin(rad)),point.y-(pose[1]+dx*Math.sin(rad)+dy*Math.cos(rad)));
+   });
+   const sheet=document.createElement('div');sheet.id='creature-review';sheet.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#fff;font:14px Georgia;color:#41372f';
+   for(const kind of [...species,'firefly'])for(const opening of [1,.5,.12]){
+    const cell=document.createElement('div');cell.style.cssText='padding:7px;text-align:center;background:#f5efdf';cell.textContent=kind+' · '+opening;
+    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -65 156 130" width="220" height="150"><defs>'+creatureDefs.replace('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</defs><g>'+creatureArt(kind).replaceAll('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</g></svg>';
+    cell.insertAdjacentHTML('beforeend',art);cell.querySelector('[data-wing="left"]').setAttribute('transform','scale('+(kind==='firefly'?opening:-opening)+' 1)');cell.querySelector('[data-wing="right"]').setAttribute('transform','scale('+opening+' 1)');sheet.append(cell);
+   }
+   document.body.append(sheet);
+   return {first,second,duplicateIds:ids.length-new Set(ids).size,jointErrors,maxNodes:svg.querySelectorAll('*').length,presets:Object.keys(presets)};
+  });
+  assert.deepEqual(checks.first,checks.second);assert.equal(checks.duplicateIds,0);assert.ok(Math.max(...checks.jointErrors)<.015);
+  await page.locator('#creature-review').screenshot({path:out+'/creatures-light.png'});
+  await page.evaluate(()=>{for(const n of document.querySelector('#creature-review').children)n.style.cssText+=';background:#202e2c;color:#e9e0ce';});
+  await page.locator('#creature-review').screenshot({path:out+'/creatures-dark.png'});
+  await page.evaluate(()=>document.querySelector('#creature-review').remove());
+  for(const preset of checks.presets){
+   await page.evaluate(async preset=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');renderLivingScene(document.querySelector('#bouquet'),.27,normalizeConfig({preset,wind:.4}));},preset);
+   await page.locator('#preview').screenshot({path:out+'/'+preset+'.png'});
+  }
+  for(let i=0;i<12;i++){
+   await page.evaluate(async i=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');renderLivingScene(document.querySelector('#bouquet'),i/12,normalizeConfig({preset:'romantic',wind:.7}));},i);
+   await page.locator('#preview').screenshot({path:out+'/romantic-frame-'+String(i).padStart(2,'0')+'.png'});
+  }
+  const timing=await page.evaluate(async()=>{const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js'),svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'enchanted',wind:.6});let t=performance.now();for(let i=0;i<60;i++)renderLivingScene(svg,i/60,c);return {updates:60,totalMs:performance.now()-t,nodes:svg.querySelectorAll('*').length};});
+  await page.evaluate(()=>{document.getElementById('living-panel').open=true;const preset=document.getElementById('living-preset');preset.value='romantic';preset.dispatchEvent(new Event('change'));const duration=document.getElementById('living-duration');duration.value='4';duration.dispatchEvent(new Event('change'));});
+  const phase=await page.locator('#bouquet').getAttribute('data-living-phase');await page.waitForTimeout(200);assert.equal(await page.locator('#bouquet').getAttribute('data-living-phase'),phase);
+  await page.setViewportSize({width:390,height:844});await page.locator('#living-panel').screenshot({path:out+'/mobile-settings.png'});
+  await page.setViewportSize({width:1200,height:1000});
+  let download=page.waitForEvent('download',{timeout:180000});let start=Date.now();await page.click('[data-export="gif"]');let file=await download;await file.saveAs(out+'/living.gif');let gifMs=Date.now()-start;
+  const bytes=await readFile(out+'/living.gif');assert.equal(bytes.subarray(0,6).toString(),'GIF89a');
+  const gif=await page.evaluate(async data=>{const decoder=new ImageDecoder({data:new Uint8Array(data),type:'image/gif'});await decoder.tracks.ready;const frames=decoder.tracks.selectedTrack.frameCount;const a=await decoder.decode({frameIndex:0}),b=await decoder.decode({frameIndex:Math.floor(frames/2)});const c=document.createElement('canvas');c.width=480;c.height=600;const ctx=c.getContext('2d');ctx.drawImage(a.image,0,0);const p=ctx.getImageData(0,0,480,600).data;ctx.drawImage(b.image,0,0);const q=ctx.getImageData(0,0,480,600).data;let diff=0;for(let i=0;i<p.length;i+=4)if(p[i]!==q[i]||p[i+1]!==q[i+1]||p[i+2]!==q[i+2])diff++;const result={frames,diff,duration:a.image.duration,background:Array.from(p.slice(0,3))};a.image.close();b.image.close();decoder.close();return result;},Array.from(bytes));
+  assert.equal(gif.frames,50);assert.ok(gif.diff>50);assert.equal(gif.duration,80000);
+  download=page.waitForEvent('download',{timeout:30000});await page.click('[data-export="png"]');file=await download;await file.saveAs(out+'/living.png');
+  const png=await readFile(out+'/living.png');assert.equal(png.subarray(1,4).toString(),'PNG');
+  let mp4={supported:await page.locator('[data-export="mp4"]').isEnabled()};
+  if(mp4.supported){download=page.waitForEvent('download',{timeout:45000});await page.click('[data-export="mp4"]');file=await download;await file.saveAs(out+'/living.mp4');const video=await readFile(out+'/living.mp4');assert.equal(video.subarray(4,8).toString(),'ftyp');mp4.bytes=video.length;}
+  assert.deepEqual(errors,[]);
+  await writeFile(out+'/measurements.json',JSON.stringify({timing,checks:{nodes:checks.maxNodes,maxJointError:Math.max(...checks.jointErrors)},gif:{...gif,bytes:bytes.length,ms:gifMs},pngBytes:png.length,mp4},null,2));
+ }finally{await browser?.close();await new Promise(r=>server.close(r));}
+});

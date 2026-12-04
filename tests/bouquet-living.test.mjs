@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {normalizeConfig,evaluateScene,windPose,presets,species} from '../public/bouquet/living-scene.js';
+import {creatureArt,creatureDefs} from '../public/bouquet/living-creatures.js';
+test('eight species use individually authored fore/hind geometries with distinct pigmentation',()=>{
+ assert.equal(species.length,8);
+ const outlines=species.map(k=>creatureArt(k).match(/<path d="([^"]+)"/)[1]);
+ assert.equal(new Set(outlines).size,8);
+ for(const k of [...species,'firefly']){
+  const svg=creatureArt(k);assert.ok(svg.length>1300,k);
+  assert.equal((svg.match(/data-wing=/g)||[]).length,2);
+  assert.ok(!/NaN|Infinity|undefined|<image|<script|https?:/.test(svg));
+ }
+ assert.ok(creatureDefs.includes('living-firefly-halo'));
+});
+test('all presets deterministically close their loop at phase 1 and remain finite',()=>{
+ for(const preset of Object.keys(presets)){
+  const c=normalizeConfig({preset,wind:1});
+  assert.deepEqual(evaluateScene(c,0),evaluateScene(c,1));
+  assert.deepEqual(evaluateScene(c,.25),evaluateScene(c,1.25));
+  for(let i=0;i<120;i++){
+   const s=evaluateScene(c,i/120);
+   assert.deepEqual(s,evaluateScene(c,i/120));
+   for(const a of s.creatures){assert.ok(Number.isFinite(a.x+a.y+a.angle+a.open));assert.ok(a.open>0&&a.open<=1);}
+  }
+ }
+});
+test('configuration fails safely for malformed shared state and bounds resource counts',()=>{
+ const c=normalizeConfig({preset:'__proto__',types:['firefly','firefly','<svg>',null],count:100000,particles:100000,wind:NaN,duration:-1});
+ assert.equal(c.preset,'vintage');assert.deepEqual(c.types,['firefly']);assert.equal(c.count,12);assert.equal(c.particles,24);assert.equal(c.wind,0);assert.equal(c.duration,4);
+ assert.deepEqual(evaluateScene({...c,enabled:false},.5).creatures,[]);
+ assert.equal(normalizeConfig(null).preset,'vintage');
+});
+test('wind keeps tie fixed and maintains exact bloom-to-stalk joint',()=>{
+ const base=[130,220,30,.8],theta=base[2]*Math.PI/180;
+ const joint=[130-.8*76*Math.sin(theta),220+.8*76*Math.cos(theta)];
+ const path=[...joint,120,300,230,440,238,492];
+ for(let i=0;i<=100;i++){
+  const v=windPose(base,path,i/100,1,43,1),[x,y,a,s]=v.base,rad=a*Math.PI/180;
+  assert.ok(Math.hypot(v.path[0]-(x-s*76*Math.sin(rad)),v.path[1]-(y+s*76*Math.cos(rad)))<1e-9);
+  assert.deepEqual(v.path.slice(-2),path.slice(-2));
+ }
+ assert.deepEqual(windPose(base,path,.4,0,43,1).path,path);
+});
+test('export uses shared SVG renderer and retains global adaptive palette',()=>{
+ const source=readFileSync(new URL('../public/bouquet/export.js',import.meta.url),'utf8');
+ assert.ok(source.includes('renderLivingScene(source.clone,phase,source.config)'));
+ assert.ok(source.includes('gifPalette(samples)'));
+ assert.ok(!source.includes('Export-only ambient motion'));
+});
