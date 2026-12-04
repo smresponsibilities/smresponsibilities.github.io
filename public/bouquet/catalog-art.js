@@ -165,6 +165,18 @@ function spray(f,c,fill){
  if(f==='branch')out+=line('M-20 54Q-8 2 10 -60','#8e6951',3,1);
  return out+points.map(([x,y],i)=>g(smallFlower(c,fill,f==='sprayRay'),'translate('+x+' '+y+') rotate('+(i*37)+') scale('+(f==='cluster'?1.35:f==='branch'?1.24:.68+rnd(i)*.4)+')')).join('');
 }
+function goldenrodArt(c,fill,key){
+ const symbol='goldenrod-floret-'+key;
+ let out='<defs><g id="'+symbol+'">'+seq(7,i=>g(petal('spoon',5,fill,c[0],c[2],i+9),'rotate('+(i*360/7)+') scale(.4 1)'))+circle(0,0,1.9,c[0])+circle(-.4,-.5,.9,c[2])+'</g></defs>'+line('M0 54Q-4 -3 9 -65','#67834a',2);
+ for(let i=0;i<11;i++){
+  const side=i%2?1:-1,t=i/10,x=q(side*(31-18*t)),y=q(32-i*8.1);
+  out+=line('M'+q(t*8)+' '+q(y+11)+'Q'+q(x*.63)+' '+q(y+2)+' '+x+' '+q(y-19),'#7a884f',1);
+  out+=g(leaf(19,3,'#748b4f','#bdc88a'),'translate('+q(x*.33)+' '+q(y+3)+') rotate('+(side*53)+')');
+  for(let j=0;j<8;j++){const u=(j+.5)/8,xx=q(x*u+(rnd(i*9+j,13)-.5)*8),yy=q(y+7-u*25);out+=g('<use href="#'+symbol+'"/>','translate('+xx+' '+yy+') rotate('+(i*17+j*29)+') scale('+q(.66+rnd(i*8+j,17)*.43)+')');}
+ }
+ return out;
+}
+
 function spike(f,c,fill,id=''){
  let out=line('M0 60Q-6 0 3 -72','#647a48',2.5);
  const n=id==='goldenrod'?15:id==='stock'?10:f==='spike'?13:8;
@@ -328,6 +340,7 @@ export function assetMarkup(id,options={}){
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
  else if(id==='sweetPea')art=sweetPeaArt(c,fill);
+ else if(id==='goldenrod')art=goldenrodArt(c,fill,key);
  else if(id==='snowdrop')art=snowdropArt(c,fill);
  else if(['hydrangea','queenAnne','jasmine','forgetMeNot','waxflower'].includes(id))art=structuralSpray(id,c,fill,key);
  else if(a.category==='Greenery')art=foliage(f,c,fill,id);
