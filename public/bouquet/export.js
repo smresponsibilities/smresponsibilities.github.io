@@ -45,7 +45,7 @@ async function snapshot() {
     }
   });
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], {type:'image/svg+xml;charset=utf-8'}));
-  try { return {image: await imageFrom(url)}; }
+  try { return {image: await imageFrom(url), bgStart:clone.dataset.bgStart, bgEnd:clone.dataset.bgEnd}; }
   finally { URL.revokeObjectURL(url); }
 }
 function makeCanvas(width) {
@@ -61,7 +61,7 @@ function painter(canvas, source) {
   const w = base.width, h = base.height, image = source.image;
   {
     const gradient = bg.createRadialGradient(w*.5,h*.34,0,w*.5,h*.34,h*.7);
-    gradient.addColorStop(0,'#354738'); gradient.addColorStop(1,'#101c25');
+    gradient.addColorStop(0,source.bgStart || '#354738'); gradient.addColorStop(1,source.bgEnd || '#101c25');
     bg.fillStyle = gradient;
   }
   bg.fillRect(0,0,w,h);
