@@ -1,4 +1,4 @@
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=4';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
