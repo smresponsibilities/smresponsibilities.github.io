@@ -1,26 +1,15 @@
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600, DURATION = 4;
-const covers = [
-  ['pink-roses', 'Pink roses in kraft'],
-  ['red-pink-roses', 'Red and pink roses'],
-  ['sunflowers', 'Sunflower illustration'],
-  ['pixel-bouquet', 'Pixel-art mixed flowers'],
-  ['pink-tulips', 'Painted pink tulips'],
-];
 const $ = id => document.getElementById(id);
-const svg = $('bouquet'), preview = $('preview'), select = $('cover-select');
-const cover = $('cover-preview'), local = $('cover-local'), status = $('export-status');
+const svg = $('bouquet'), status = $('export-status');
 const buttons = Array.from(document.querySelectorAll('[data-export]'));
-const localURLs = new Map();
-let revision = 0, active = null, busy = false;
-for (const [id, label] of covers) select.add(new Option(label, id));
-
+let busy = false;
 function mp4Type() {
   if (!globalThis.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return '';
   return ['video/mp4;codecs=avc1.42001f', 'video/mp4'].find(type => MediaRecorder.isTypeSupported(type)) || '';
 }
 function updateButtons() {
-  const ready = active || (select.value === 'editable' && svg.querySelector('#blooms').childElementCount);
+  const ready = svg.querySelector('#blooms').childElementCount || document.querySelector('#kind button');
   for (const button of buttons) {
     const unsupported = button.dataset.export === 'mp4' && !mp4Type();
     button.disabled = busy || !ready || unsupported;
@@ -35,53 +24,9 @@ function imageFrom(src) {
     image.src = src;
   });
 }
-async function showCover() {
-  const token = ++revision;
-  const id = select.value;
-  active = null;
-  preview.classList.remove('cover-active');
-  cover.hidden = true;
-  local.hidden = true;
-  status.textContent = '';
-  updateButtons();
-  if (id === 'editable') return;
-  try {
-    const image = await imageFrom(localURLs.get(id) || './covers/' + id + '.jpg');
-    if (token !== revision) return;
-    active = image;
-    cover.src = image.src;
-    cover.alt = covers.find(item => item[0] === id)[1];
-    cover.hidden = false;
-    preview.classList.add('cover-active');
-  } catch {
-    if (token !== revision) return;
-    local.hidden = false;
-    status.textContent = 'This cover file is missing. Choose its JPEG locally, or switch back to the editable bouquet.';
-  } finally {
-    if (token === revision) updateButtons();
-  }
-}
-select.addEventListener('change', showCover);
-local.addEventListener('change', () => {
-  const file = local.files[0], id = select.value;
-  if (!file || id === 'editable') return;
-  if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
-    status.textContent = 'Choose a JPEG, PNG or WebP image under 10 MB.';
-    return;
-  }
-  if (localURLs.has(id)) URL.revokeObjectURL(localURLs.get(id));
-  localURLs.set(id, URL.createObjectURL(file));
-  local.value = '';
-  void showCover();
-});
 new MutationObserver(updateButtons).observe(svg.querySelector('#blooms'), {childList: true});
-window.addEventListener('pagehide', event => {
-  if (!event.persisted) for (const url of localURLs.values()) URL.revokeObjectURL(url);
-});
-
+new MutationObserver(updateButtons).observe($('kind'), {childList: true});
 async function snapshot() {
-  if (active) return {image: active, illustrated: true};
-  if (select.value !== 'editable') throw new Error('Select a loaded cover first.');
   const clone = svg.cloneNode(true);
   clone.setAttribute('width', WIDTH);
   clone.setAttribute('height', HEIGHT);
@@ -100,7 +45,7 @@ async function snapshot() {
     }
   });
   const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], {type:'image/svg+xml;charset=utf-8'}));
-  try { return {image: await imageFrom(url), illustrated: false}; }
+  try { return {image: await imageFrom(url)}; }
   finally { URL.revokeObjectURL(url); }
 }
 function makeCanvas(width) {
@@ -114,8 +59,7 @@ function painter(canvas, source) {
   const base = makeCanvas(canvas.width);
   const bg = base.getContext('2d', {alpha:false});
   const w = base.width, h = base.height, image = source.image;
-  if (source.illustrated) bg.fillStyle = '#fff';
-  else {
+  {
     const gradient = bg.createRadialGradient(w*.5,h*.34,0,w*.5,h*.34,h*.7);
     gradient.addColorStop(0,'#354738'); gradient.addColorStop(1,'#101c25');
     bg.fillStyle = gradient;
@@ -135,7 +79,7 @@ function painter(canvas, source) {
       const x = 22+(i*137%436)+12*Math.sin(t), y=26+(i*97%548)+9*Math.cos(t);
       const glow = .15+.75*(.5+.5*Math.sin(t*2));
       ctx.globalAlpha=glow;
-      ctx.fillStyle=source.illustrated?'#d4a448':'#fff4b0';
+      ctx.fillStyle='#fff4b0';
       ctx.beginPath(); ctx.arc(x,y,1.3+(i%3)*.5,0,Math.PI*2);ctx.fill();
       ctx.globalAlpha=glow*.65; ctx.strokeStyle=ctx.fillStyle;
       ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();
@@ -143,7 +87,7 @@ function painter(canvas, source) {
     for(let i=0;i<7;i++){
       const p=(phase+i/7)%1, x=35+i*68+13*Math.sin(p*2*Math.PI+i), y=-18+p*(HEIGHT+36);
       ctx.save();ctx.translate(x,y);ctx.rotate(p*2*Math.PI+i);
-      ctx.globalAlpha=.55*Math.sin(Math.PI*p);ctx.fillStyle=source.illustrated?'#eaa4b6':'#f5dce2';
+      ctx.globalAlpha=.55*Math.sin(Math.PI*p);ctx.fillStyle='#f5dce2';
       ctx.beginPath();ctx.ellipse(0,0,5,2.6,0,0,Math.PI*2);ctx.fill();ctx.restore();
     }
     ctx.restore();
@@ -232,7 +176,7 @@ function download(blob,name){
 async function exportBouquet(format){
   if(busy)return;
   busy=true;updateButtons();
-  const name=select.value;
+  const name=$('wrap').value;
   try{
     status.textContent='Preparing bouquet…';
     const source=await snapshot();let blob;
