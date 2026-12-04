@@ -67,3 +67,23 @@ test('all seven wraps have unique front and back SVG layers around editable stem
   assert.ok(!source.includes('cover-select'));
   assert.ok(source.includes("svg.cloneNode(true)"));
 });
+
+test('bow styles are independent SVG layers and pink wrap uses smooth paths',()=>{
+  const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
+  const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+  const options=[...html.match(/<select id="bow">([\s\S]*?)<\/select>/)[1].matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(options,['auto','twine','mesh','satin','burgundy','gold','pink','none']);
+  for(const wrap of ['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen']){
+    assert.equal(html.split('id="'+wrap+'-default-bow"').length,2);
+  }
+  for(const bow of ['mesh','satin','burgundy','gold','pink'])assert.equal(html.split('id="bow-art-'+bow+'"').length,2);
+  for(const layer of ['front','back']){
+    const pink=html.match(new RegExp('<g id="pixel-pink-'+layer+'"[^>]*>[\\s\\S]*?<\\/g>'))[0];
+    assert.ok(!pink.includes('crispEdges'));
+    assert.ok(pink.includes('Q'));
+  }
+  assert.ok(studio.includes('bow: currentBow'));
+  assert.ok(studio.includes('currentBow = previous.bow'));
+  assert.ok(studio.includes("currentWrap === 'satin' ? 'translate(11 23)'"));
+  assert.ok(studio.includes("controls.bow.addEventListener('change'"));
+});
