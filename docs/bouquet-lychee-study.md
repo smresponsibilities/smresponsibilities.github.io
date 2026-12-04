@@ -1,0 +1,3 @@
+# Lychee botanical asset
+
+Original vector fruiting branch, in the static Greenery category. Four staggered ripe fruits with irregular pericarp cells, spherical pigment shading, engraved highlights, six lanceolate leaflets, branching pedicels, and the shared 0,76 support joint. No reference images embedded. References: https://www.fao.org/4/AC681E/ac681e04.htm ; https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30014909-2/general-information ; https://www.osgf.org/john-bradby-blake ; https://useful-plants.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=127848 .

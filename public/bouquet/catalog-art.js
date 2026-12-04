@@ -1,3 +1,4 @@
+import {lycheeArt} from './lychee-art.js';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
@@ -55,6 +56,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['bunnyTail','Bunny tails','grass',['#a58d69','#d3c09c','#f4e8c8'],156],
 ['pampas','Pampas grass','plume',['#a48b65','#d7c3a1','#f8eed5'],188],
 ['berry','Berry sprig','berry',['#7d273d','#bd5262','#f2a7a5'],148],
+['lychee','Lychee fruit branch','lychee',['#762d36','#bf5358','#f2b39a'],226],
 ['dustyMiller','Dusty miller','fern',['#667d78','#9daea3','#dae0cf'],154],
 ['ivy','Trailing ivy','ivy',['#284d39','#6d905b','#b7ca8c'],180],
 ['monstera','Monstera','monstera',['#214e38','#588c51','#a8ba74'],164],
@@ -832,6 +834,7 @@ export function assetMarkup(id,options={}){
  else if(id==='lilyValley')art=connectedBell(c,fill);
  else if(id==='snowdrop')art=snowdropArt(c,fill);
  else if(['hydrangea','queenAnne','jasmine','forgetMeNot','waxflower'].includes(id))art=structuralSpray(id,c,fill,key);
+ else if(id==='lychee')art=lycheeArt(key);
  else if(a.category==='Greenery')art=connectedGreenery(id,c,fill);
  else if(['cluster','branch','spray','sprayRay','umbel'].includes(f))art=spray(f,c,fill);
  else if(f.startsWith('spike')||f==='foxglove')art=spike(f,c,fill,id);

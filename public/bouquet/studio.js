@@ -1,7 +1,7 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=30';
-import {creatureArt} from './living-creatures.js?v=30';
-import {ornamentArt} from './living-ornaments.js?v=30';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
+import {creatureArt} from './living-creatures.js?v=31';
+import {ornamentArt} from './living-ornaments.js?v=31';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=6';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');

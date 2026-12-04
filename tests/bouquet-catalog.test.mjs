@@ -12,10 +12,10 @@ const clean=markup=>{
  assert.equal(ids.length,new Set(ids).size);
  for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
 };
-test('all 70 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
- assert.equal(Object.keys(catalog).length,70);
+test('all 71 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,71);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
- assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,13);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,14);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
  for(const [id,a] of Object.entries(catalog)){
   assert.ok(a.size>0);
@@ -134,3 +134,5 @@ test('new leaf anatomy uses curved blades, differentiated forms and real transpa
  assert.ok(!assetMarkup('monstera').includes('fill="#143527"'));
  for(const id of ['fern','olive','dustyMiller','silverEucalyptus','ivy','trailingVine'])assert.ok(assetMarkup(id).includes('M0 76L'));
 });
+
+test('lychee fruiting branch has textured fruits, lanceolate foliage and valid support',()=>{const a=assetMarkup('lychee');clean(a);assert.ok(a.includes('d="M0 76Q'));assert.ok((a.match(/<clipPath/g)||[]).length>=10);assert.ok(a.length>30000&&a.length<350000);assert.equal(a,assetMarkup('lychee'));});
