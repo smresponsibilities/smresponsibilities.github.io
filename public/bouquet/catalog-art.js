@@ -505,6 +505,24 @@ function mountedFlower(id,a,art,stage){
  }
  return '<g data-attachment="botanical" data-joint="0 76">'+support+'</g>'+art;
 }
+// Palmate leaves and split tropical blades require different vein topology.
+function ivyBlade(c,fill){
+ const d='M0 0C-8 -1 -19 -5 -29 -17Q-22 -17 -15 -20Q-24 -27 -23 -39Q-12 -37 -7 -31Q-6 -44 0 -52Q9 -42 11 -30Q18 -38 27 -37Q25 -25 16 -19Q24 -20 30 -16C20 -6 7 -1 0 0Z';
+ const veins=[[0,-49],[-21,-35],[23,-33],[-26,-16],[26,-15]];
+ let v='',branches='';
+ for(const [x,y] of veins){v+='M0 0Q'+q(x*.36)+' '+q(y*.56)+' '+x+' '+y;
+  for(let i=1;i<=3;i++){const t=i/4,bx=q(2*(1-t)*t*x*.36+t*t*x),by=q(2*(1-t)*t*y*.56+t*t*y);const ex=q(bx+(x<0?-1:1)*5*(1-t)),ey=q(by-5*(1-t));branches+='M'+bx+' '+by+'Q'+q((bx+ex)/2)+' '+q(by-1)+' '+ex+' '+ey;}}
+ return '<g data-leaf-form="palmate">'+path(d,fill,'stroke="'+c[0]+'" stroke-width=".9"')+path('M0 0Q-18 -7 -25 -17Q-12 -16 -15 -29L0 -49Q-5 -15 0 0Z',c[0],'opacity=".22"')+line(v,c[0],1.35,.72)+line(v,c[2],.72,.88)+line(branches,c[2],.42,.66)+line('M2 -4Q13 -7 24 -15M12 -22Q19 -26 23 -33',c[2],.85,.7)+'</g>';
+}
+function monsteraBlade(c,fill){
+ // The holes are transparent subpaths, not dark patches. Veins stop at
+ // the clefts; the solid central rib connects every remaining lobe.
+ const outline='M0 53C-12 44 -24 41 -34 31Q-44 24 -43 16L-19 15Q-13 14 -17 8L-51 6Q-61 -3 -57 -14L-20 -5Q-13 -6 -18 -12L-61 -25Q-63 -38 -54 -44L-23 -23Q-17 -24 -21 -30L-45 -54Q-28 -65 -12 -50L0 -36Q11 -61 32 -58Q46 -57 50 -48L22 -26Q17 -20 24 -20L59 -36Q68 -25 62 -14L22 -5Q16 -3 22 2L57 -3Q58 9 50 17L23 15Q16 18 22 23L37 28Q26 44 0 53Z';
+ const holes=['M-12 -32Q-6 -34 -5 -21Q-4 -13 -9 -13Q-14 -19 -12 -32Z','M8 -29Q13 -34 16 -25Q18 -16 11 -13Q7 -16 8 -29Z','M-12 1Q-7 -5 -5 3Q-5 13 -10 15Q-15 13 -12 1Z','M8 8Q12 1 16 7Q18 17 12 20Q7 18 8 8Z'];
+ const ribs='M0 53Q-3 12 0 -36M-1 37Q-12 32 -29 26M-1 23Q-8 19 -16 14M-1 6Q-9 5 -17 -1M0 -9Q-9 -16 -20 -20M0 -25Q-6 -40 -23 -50M0 36Q11 31 29 28M0 23Q9 21 18 19M0 5Q8 2 20 -2M0 -10Q9 -13 21 -20M0 -26Q12 -42 28 -48';
+ return '<g data-leaf-form="fenestrated">'+path(outline+holes.join(''),fill,'fill-rule="evenodd" stroke="'+c[0]+'" stroke-width="1.1" stroke-linejoin="round"')+line(ribs,c[0],1.7,.7)+line(ribs,c[2],.78,.88)+line('M-34 28Q-28 27 -25 31M-43 -32Q-36 -31 -30 -26M33 -47Q37 -47 40 -43M39 13Q43 10 46 5',c[2],.85,.65)+'</g>';
+}
+
 function connectedGreenery(id,c,fill){
  const leafOn=(x,y,angle,len,w,serr=false,form='lance')=>g(leaf(len,w,fill,c[2],serr,form),'translate('+q(x)+' '+q(y)+') rotate('+angle+')');
  if(id==='bunnyTail'||id==='pampas'){
@@ -523,7 +541,7 @@ function connectedGreenery(id,c,fill){
  }
  if(id==='monstera'){
   // The petiole meets the lower tip; real slits are part of the leaf outline.
-  return greenStem('M0 76Q-3 61 0 49',4)+foliage('monstera',c,fill,id);
+  return greenStem('M0 76Q-3 61 0 52',4)+monsteraBlade(c,fill);
  }
  if(id==='berry'||id==='seedPods'){
   let a=woodStem('M0 76Q0 27 0 -60',2.9),fruits='';
@@ -558,11 +576,11 @@ function connectedGreenery(id,c,fill){
    if(round){
     blades+=leafOn(px,py,ang,34*s,15*s,false,'round');
    }else if(ivy){
-    blades+=g(path('M0 0Q-14 -4 -23 -20L-12 -18 -17 -36 -5 -29 0 -47 7 -29 21 -36 15 -18 25 -20Q17 -3 0 0Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+line('M0 0V-44M0 -12L-17 -22M0 -12L18 -22M0 -24L-11 -31M0 -24L13 -32',c[2],.8,.8),'translate('+px+' '+py+') rotate('+ang+') scale('+q(s)+')');
+    blades+=g(ivyBlade(c,fill),'translate('+px+' '+py+') rotate('+ang+') scale('+q(s)+')');
    }else blades+=leafOn(px,py,ang+(i%3-1)*6,(fern?44:olive?42:dust?40:39)*s,(fern?5:olive?5.5:dust?13:10)*s,dust,fern?'fern':dust?'lobed':olive?'lance':vine?'ovate':'lance');
   }
  }
- const [tx,ty]=nodes.at(-1);blades+=leafOn(tx,ty,0,fern?19:olive?25:24,fern?3.5:6,dust,dust?'lobed':fern?'fern':round?'round':vine?'ovate':'lance');
+ const [tx,ty]=nodes.at(-1);blades+=ivy?g(ivyBlade(c,fill),'translate('+tx+' '+ty+') scale(.47)'):leafOn(tx,ty,0,fern?19:olive?25:24,fern?3.5:6,dust,dust?'lobed':fern?'fern':round?'round':vine?'ovate':'lance');
  return a+blades;
 }
 function mountedAccessory(f,c,fill,art){
@@ -638,7 +656,7 @@ export function assetMarkup(id,options={}){
  if(a.category==='Flowers')art=mountedFlower(id,a,art,options.stage);
  if(a.category==='Accessories')art=mountedAccessory(f,c,fill,art);
  if(a.category==='Greenery')art='<g data-attachment="botanical" data-joint="0 76">'+art+'</g>';
- if(a.category==='Accessories'||['cup','anthurium','calla','bird','bells','foxglove','spike','spikeCup','monstera','berry','pods','roundLeaf'].includes(f))art=surfaceFinish(art,key,c,a.category,f);
+ if(a.category==='Accessories'||['cup','anthurium','calla','bird','bells','foxglove','spike','spikeCup','berry','pods'].includes(f))art=surfaceFinish(art,key,c,a.category,f);
  return grad(gradient,[mix(c[0],'#46382e',.12),mix(c[1],'#b6a184',.09),mix(c[2],'#fff2d6',.12)],true)+'<g id="'+key+'-art">'+art+'</g>';
 }
 export const jointFor=id=>catalog[id]?[0,ATTACH_Y,0,1]:null;
