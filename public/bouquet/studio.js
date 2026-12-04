@@ -4,6 +4,7 @@ import {ornamentArt} from './living-ornaments.js?v=31';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=11';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
+import {matchesAsset} from './gallery-search.js?v=1';
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
   ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
@@ -195,7 +196,7 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const isAccessory = catalog[kind]?.category === 'Accessories';
+  const isAccessory = catalog[kind]?.category === 'Accessories' || catalog[kind]?.category === '3D accessories';
   const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
@@ -278,7 +279,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
-  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -735,7 +736,7 @@ try {
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    let visible=0;for(const button of controls.kind.children){button.hidden=(category!=='All'&&(category==='Living creatures'?button.dataset.assetType!=='creature':category==='3D assets'?!(button.dataset.category.startsWith('3D ')||button.dataset.kind==='lychee'):category==='3D greenery'?!(button.dataset.category===category||button.dataset.kind==='lychee'):button.dataset.category!==category))||!button.dataset.assetName.toLowerCase().includes(query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible+' assets';
+    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible?visible+' assets':'0 assets — no matches. Try another search or category.';
   };
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
   document.getElementById('catalog-search').addEventListener('input',filterCatalog);filterCatalog();

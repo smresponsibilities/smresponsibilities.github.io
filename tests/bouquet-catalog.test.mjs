@@ -148,3 +148,152 @@ test('every original static asset has a separate dimensional counterpart or appr
  for(const [group,count] of [['3D flowers',60],['3D greenery',15],['3D accessories',13]])assert.equal(Object.values(catalog).filter(a=>a.category===group).length,count);
  assert.equal(new Set(Object.values(reliefFor)).size,89);
 });
+
+import {matchesAsset} from '../public/bouquet/gallery-search.js';
+test('gallery supports shared lychee identity, top-level groups and common aliases',()=>{
+ for(const [a,c,q,expected] of [
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "2D assets",
+    "litchi",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "3D assets",
+    "fruit",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "3D greenery",
+    "",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "Living assets",
+    "",
+    false
+  ],
+  [
+    {
+      "kind": "lopBunny",
+      "assetType": "creature",
+      "assetName": "Lop bunny",
+      "category": "Woodland animals"
+    },
+    "Living assets",
+    "rabbit",
+    true
+  ],
+  [
+    {
+      "kind": "lopBunny",
+      "assetType": "creature",
+      "assetName": "Lop bunny",
+      "category": "Woodland animals"
+    },
+    "2D assets",
+    "rabbit",
+    false
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "3D assets",
+    "rose 3d",
+    true
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "2D assets",
+    "rose",
+    false
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "All",
+    "nonexistent",
+    false
+  ],
+  [
+    {
+      "kind": "breath",
+      "assetType": "stem",
+      "assetName": "Baby’s breath",
+      "category": "Flowers"
+    },
+    "All",
+    "baby's breath",
+    true
+  ],
+  [
+    {
+      "kind": "breath",
+      "assetType": "stem",
+      "assetName": "Baby’s breath",
+      "category": "Flowers"
+    },
+    "All",
+    "gypsophila",
+    true
+  ],
+  [
+    {
+      "kind": "key",
+      "assetType": "ornament",
+      "assetName": "Antique key",
+      "category": "Botanical ornaments"
+    },
+    "Living assets",
+    "key",
+    true
+  ],
+  [
+    {
+      "kind": "key",
+      "assetType": "ornament",
+      "assetName": "Antique key",
+      "category": "Botanical ornaments"
+    },
+    "Living creatures",
+    "key",
+    false
+  ]
+])assert.equal(matchesAsset(a,c,q),expected,[a.kind,c,q].join('/'));
+});

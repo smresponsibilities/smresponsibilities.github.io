@@ -141,13 +141,16 @@ async function encodeMp4(source) {
     // Register rejection handler immediately while frames are being rendered.
     result.catch(()=>{});
     recorder.start();
-    const start=performance.now();
+    const start=performance.now(), framePeriod=1000/24;
     while(performance.now()-start<source.duration*1000 && recorder.state==='recording'){
       if(document.hidden)throw new Error('Keep this tab visible while recording MP4.');
       const elapsed=performance.now()-start;
       await draw(elapsed/(source.duration*1000));
       status.textContent='Recording MP4: '+Math.min(99,Math.floor(elapsed/(source.duration*10)))+'%';
-      await sleep(1000/24);
+      // Absolute frame boundaries avoid adding render latency to every frame period.
+      // Missed deadlines are skipped; MediaRecorder remains a real-time encoder.
+      const next=start+(Math.floor((performance.now()-start)/framePeriod)+1)*framePeriod;
+      await sleep(Math.max(0,Math.min(next,start+source.duration*1000)-performance.now()));
     }
     if(recorder.state==='recording')recorder.stop();
     const blob=await result;
