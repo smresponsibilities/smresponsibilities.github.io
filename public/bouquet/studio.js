@@ -28,7 +28,13 @@ const art = {};
 Object.assign(kinds,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.name])));
 Object.assign(sizes,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.size])));
 const defs = svg.querySelector('defs');
-defs.insertAdjacentHTML('beforeend',Object.keys(catalog).map(assetMarkup).join('')+Object.keys(bowNames).map(bowMarkup).join(''));
+const loadedAssets=new Set(), loadedBows=new Set();
+function ensureAsset(id){
+  if(catalog[id]&&!loadedAssets.has(id)){defs.insertAdjacentHTML('beforeend',assetMarkup(id));loadedAssets.add(id);}
+}
+function ensureBow(id){
+  if(bowNames[id]&&!loadedBows.has(id)){defs.insertAdjacentHTML('beforeend',bowMarkup(id));loadedBows.add(id);}
+}
 for(const [id,name] of Object.entries(bowNames))controls.bow.add(new Option(name,id),controls.bow.options[controls.bow.options.length-1]);
 for(const [id,name] of Object.entries(presetNames))controls.arrangement.add(new Option(name,id));
 const lilyViews = ['angle', 'face', 'side'];
@@ -119,11 +125,13 @@ const history = [];
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
 let currentBow = 'auto';
+let bowScale = 1, bowOffset = 0;
+let background = 'forest';
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function remember() {
   history.push({
-    preset: currentPreset, wrap: currentWrap, bow: currentBow, selectedIndex: stems.indexOf(selected),
+    preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, background, selectedIndex: stems.indexOf(selected),
     stems: stems.map(({ kind, x, y, angle, view, scale }) => [kind, x, y, angle, view, scale]),
   });
   if (history.length > 30) history.shift();
@@ -136,12 +144,18 @@ function undo() {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
   controls.bow.value = currentBow = previous.bow;
+  bowScale=previous.bowScale;bowOffset=previous.bowOffset;background=previous.background;
+  document.getElementById('bow-size').value=bowScale;
+  document.getElementById('bow-offset').value=bowOffset;
+  document.getElementById('background').value=background;
+  renderBackground();
   renderArrangement(previous.stems, previous.selectedIndex);
   controls.undo.disabled = !history.length;
   controls.status.textContent = 'Last edit undone.';
 }
 
 function flowerArt(kind, view = 'face') {
+  ensureAsset(kind);
   const artwork = kind === 'lily' ? `lily-${view}` : kind;
   const size = sizes[kind];
   return art[kind]
@@ -260,14 +274,20 @@ function renderBow() {
     document.getElementById(`${wrap}-default-bow`).style.display = currentBow === 'auto' ? '' : 'none';
   }
   const custom = document.getElementById('custom-bow');
+  ensureBow(currentBow);
   const art = bowArt[currentBow];
+  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
+  const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
+  for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
   custom.style.display = art ? '' : 'none';
   if (art) {
     document.getElementById('custom-bow-art').setAttribute('href', '#' + art);
-    custom.setAttribute('transform', currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)');
+    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)'));
   }
 }
 
+const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
+function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;}
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
   clearHover();
   drag = undefined;
@@ -479,6 +499,12 @@ try {
       statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
     }
   }
+  const tileObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      const tile=entry.target, preview=tile.querySelector('svg');
+      preview.append(flowerArt(tile.dataset.kind));tileObserver.unobserve(tile);
+    }
+  },{root:controls.kind,rootMargin:'100px'}):null;
   for (const [kind, name] of Object.entries(kinds)) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -488,7 +514,7 @@ try {
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
     const preview = element('svg', { viewBox: `${-edge} ${-edge} ${edge * 2} ${edge * 2}`, 'aria-hidden': 'true' });
-    preview.append(flowerArt(kind));
+    if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
     button.append(preview, label);
@@ -505,6 +531,7 @@ try {
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
+    if(tileObserver && catalog[kind])tileObserver.observe(button);
   }
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
@@ -555,6 +582,29 @@ try {
     currentBow = controls.bow.value;
     renderBow();
   });
+  for(const [id,assign] of [['bow-size',v=>bowScale=v],['bow-offset',v=>bowOffset=v]]){
+    const input=document.getElementById(id);let recorded=false;
+    input.addEventListener('input',()=>{if(!recorded){remember();recorded=true;}assign(+input.value);renderBow();});
+    input.addEventListener('change',()=>{recorded=false;});
+  }
+  document.getElementById('background').addEventListener('change',event=>{remember();background=event.target.value;renderBackground();});
+  const spreadLayout=factor=>{
+    if(!stems.length)return;
+    remember();
+    for(const stem of stems){stem.x=Math.round(Math.max(36,Math.min(444,240+(stem.x-240)*factor)));position(stem);}
+    select(selected);
+  };
+  document.getElementById('spread-out').addEventListener('click',()=>spreadLayout(1.12));
+  document.getElementById('spread-in').addEventListener('click',()=>spreadLayout(.89));
+  document.getElementById('shuffle').addEventListener('click',()=>{
+    const seedText=document.getElementById('seed').value || 'bouquet';
+    let seed=2166136261;
+    for(const ch of seedText)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    remember();
+    const template=presets[currentPreset].map(([kind,x,y,angle,view,scale=1])=>[kind,Math.round(Math.max(36,Math.min(444,x+(random()-.5)*38))),Math.round(Math.max(56,Math.min(430,y+(random()-.5)*34))),Math.round(angle+(random()-.5)*24),view,Math.min(1.5,Math.max(.35,scale*(.9+random()*.2)))]);
+    renderArrangement(template);
+  });
   controls.reset.addEventListener('click', () => {
     remember();
     renderArrangement();
@@ -575,6 +625,7 @@ try {
     stems.splice(index, 1);
     refreshList(stems[Math.min(index, stems.length - 1)]);
   });
+  renderBackground();
   renderArrangement();
 } catch (error) {
   controls.status.textContent = 'Could not load the flower artwork. Reload to try again.';
