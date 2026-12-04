@@ -130,3 +130,15 @@ li + li { margin-top: .45em; }
   .firefly-pulse { opacity: .39; }
   .falling-petal { display: none; }
 }
+
+/* Cover art is an independent preview; never replace the editable SVG state. */
+#cover-preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: white; }
+#cover-preview[hidden], #cover-local[hidden], #mp4-note[hidden] { display: none; }
+.canvas.cover-active #bouquet { visibility: hidden; }
+.export-panel { min-width: 0; display: grid; gap: 9px; margin: 0; padding: 10px 0 14px; border: 0; border-bottom: 1px solid var(--border); }
+.export-panel legend { padding: 0; }
+.export-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.export-buttons button { font-size: .8rem; }
+#export-status:empty { display: none; }
+#cover-local { max-width: 100%; font-size: .8rem; }
+@media (max-width: 760px) { .canvas { position: relative; top: auto; } }
