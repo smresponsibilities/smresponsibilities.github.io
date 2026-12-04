@@ -9,6 +9,7 @@ import {curatedPresets} from './curated-presets.js?v=1';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings} from './asset-library.js?v=1';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime} from './gift-audio.js?v=1';
+import {giftLanguages,photoBytes,photoUrl,compactPhoto,validateInk,drawInk,INK_LIMIT} from './gift-personal.js?v=1';
 const svg = document.querySelector('#bouquet');
 let giftView=false,scheduleDraft=()=>{};
 const controls = Object.fromEntries(
@@ -140,7 +141,8 @@ let bowScale = 1, bowOffset = 0, wrapHue = 0, bowHue = 0, bowTails = 1;
 let lining = 'none';
 const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
-let message = '',recipientName='',senderName='',letter='',giftMusic='none',giftVoice=null;
+let message = '',recipientName='',senderName='',letter='',giftMusic='none',giftVoice=null,giftPhoto=null,giftInk=[],giftLanguage='en',giftReveal='simple';
+let photoObjectUrl='';
 let voiceObjectUrl='',captureController=null,stopCapture=null;
 const layerPicked=new Set();let layerSignature='';
 const welcomeLiving={preset:'woodland',types:['bunny','squirrel','robin','monarch'],count:4,flowerMotion:false};
@@ -151,7 +153,7 @@ function stateSnapshot() {
   return {
     preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
     living:normalizeConfig(livingConfig),
-    ...(recipientName||senderName||letter||giftMusic!=='none'||giftVoice?{gift:{recipient:recipientName,sender:senderName,letter,...(giftMusic!=='none'?{music:giftMusic}:{}),...(giftVoice?{voice:giftVoice}: {})}}:{}),
+    ...(recipientName||senderName||letter||giftMusic!=='none'||giftVoice||giftPhoto||giftInk.length||giftLanguage!=='en'||giftReveal!=='simple'?{gift:{recipient:recipientName,sender:senderName,letter,...(giftMusic!=='none'?{music:giftMusic}:{}),...(giftVoice?{voice:giftVoice}: {}),...(giftPhoto?{photo:giftPhoto}:{}),...(giftInk.length?{ink:giftInk.map(stroke=>stroke.slice())}:{}),...(giftLanguage!=='en'?{language:giftLanguage}:{}),...(giftReveal!=='simple'?{reveal:giftReveal}:{})}}:{}),
     ...(stems.some(t=>t.mirror||t.locked||t.group)?{stemOptions:stems.map(t=>({mirror:!!t.mirror,locked:!!t.locked,group:t.group||0}))}:{}),
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
@@ -185,8 +187,8 @@ function restoreState(previous) {
   document.getElementById('bow-offset').value=bowOffset;
   document.getElementById('background').value=background;
   message=previous.message??'';recipientName=previous.gift?.recipient??'';senderName=previous.gift?.sender??'';letter=previous.gift?.letter??'';
-  giftMusic=previous.gift?.music??'none';giftVoice=previous.gift?.voice??null;
-  for(const [id,v] of [['gift-message',message],['gift-recipient',recipientName],['gift-sender',senderName],['gift-letter',letter],['gift-music',giftMusic]])document.getElementById(id).value=v;syncGiftAudio();
+  giftMusic=previous.gift?.music??'none';giftVoice=previous.gift?.voice??null;giftPhoto=previous.gift?.photo??null;giftInk=(previous.gift?.ink??[]).map(stroke=>stroke.slice());giftLanguage=previous.gift?.language??'en';giftReveal=previous.gift?.reveal??'simple';
+  for(const [id,v] of [['gift-message',message],['gift-recipient',recipientName],['gift-sender',senderName],['gift-letter',letter],['gift-music',giftMusic],['gift-language',giftLanguage],['gift-reveal-style',giftReveal]])document.getElementById(id).value=v;syncGiftAudio();syncGiftPersonal();
   renderMessage();
   renderBackground();
   renderArrangement(previous.stems, previous.selectedIndex,previous.stemOptions);
@@ -397,6 +399,12 @@ function syncGiftAudio(){
  if(voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);voiceObjectUrl=giftVoice?voiceUrl(giftVoice):'';
  for(const id of ['voice-preview','gift-voice']){const audio=document.getElementById(id);audio.pause();if(voiceObjectUrl)audio.src=voiceObjectUrl;else audio.removeAttribute('src');audio.hidden=!voiceObjectUrl||id==='gift-voice'&&!giftView;audio.load();}
  document.getElementById('voice-remove').disabled=!giftVoice;document.getElementById('music-preview').disabled=giftMusic==='none';
+}
+function syncGiftPersonal(){
+ if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=giftPhoto?photoUrl(giftPhoto):'';
+ for(const id of ['photo-preview','gift-photo']){const img=document.getElementById(id);if(photoObjectUrl)img.src=photoObjectUrl;else img.removeAttribute('src');img.hidden=!photoObjectUrl||id==='gift-photo'&&!giftView;}
+ document.getElementById('photo-remove').disabled=!giftPhoto;document.getElementById('ink-clear').disabled=!giftInk.length;
+ drawInk(document.getElementById('ink-editor'),giftInk);drawInk(document.getElementById('gift-ink'),giftInk);document.getElementById('gift-ink').hidden=!giftInk.length||!giftView;
 }
 function renderMessage(){
  const card=document.getElementById('gift-message-card');
@@ -878,6 +886,20 @@ try {
     remember();message=event.target.value.trim().slice(0,48);event.target.value=message;renderMessage();
   });
   for(const [id,max,assign] of [['gift-recipient',80,v=>recipientName=v],['gift-sender',80,v=>senderName=v],['gift-letter',1000,v=>letter=v]])document.getElementById(id).addEventListener('change',event=>{remember();const v=event.target.value.trim().slice(0,max);assign(v);event.target.value=v;});
+  const photoFile=document.getElementById('photo-file'),photoStatus=document.getElementById('photo-status'),inkEditor=document.getElementById('ink-editor');
+  let photoRequest=0,activeInk=null;
+  photoFile.addEventListener('change',async()=>{const file=photoFile.files?.[0];if(!file)return;const request=++photoRequest;photoStatus.textContent='Preparing photo locally…';try{const photo=await compactPhoto(file);if(request!==photoRequest)return;remember();giftPhoto=photo;syncGiftPersonal();photoStatus.textContent='Photo attached; metadata removed by local conversion.';}catch(e){if(request===photoRequest)photoStatus.textContent=e.message;}finally{if(request===photoRequest)photoFile.value='';}});
+  document.getElementById('photo-remove').addEventListener('click',()=>{photoRequest++;if(giftPhoto){remember();giftPhoto=null;syncGiftPersonal();photoStatus.textContent='Photo removed.';}});
+  for(const [id,assign] of [['gift-language',v=>giftLanguage=v],['gift-reveal-style',v=>giftReveal=v]])document.getElementById(id).addEventListener('change',event=>{remember();assign(event.target.value);});
+  function pointInk(event){const r=inkEditor.getBoundingClientRect();return [Math.max(0,Math.min(1000,Math.round((event.clientX-r.left)*1000/r.width))),Math.max(0,Math.min(400,Math.round((event.clientY-r.top)*400/r.height)))];}
+  function usedInk(){return giftInk.reduce((n,stroke)=>n+stroke.length/2,0);}
+  inkEditor.addEventListener('pointerdown',event=>{if(event.button!==0||activeInk||giftInk.length>=80||usedInk()>=INK_LIMIT)return;event.preventDefault();activeInk={id:event.pointerId,points:pointInk(event)};inkEditor.setPointerCapture(event.pointerId);drawInk(inkEditor,giftInk,activeInk.points);});
+  inkEditor.addEventListener('pointermove',event=>{if(activeInk?.id!==event.pointerId)return;const [x,y]=pointInk(event),p=activeInk.points;if(usedInk()+p.length/2>=INK_LIMIT||Math.hypot(x-p.at(-2),y-p.at(-1))<6)return;p.push(x,y);drawInk(inkEditor,giftInk,p);});
+  inkEditor.addEventListener('pointerup',event=>{if(activeInk?.id!==event.pointerId)return;remember();giftInk=[...giftInk,activeInk.points];activeInk=null;syncGiftPersonal();});
+  for(const ev of ['pointercancel','lostpointercapture'])inkEditor.addEventListener(ev,event=>{if(activeInk?.id===event.pointerId){activeInk=null;drawInk(inkEditor,giftInk);}});
+  document.getElementById('ink-clear').addEventListener('click',()=>{if(giftInk.length){remember();giftInk=[];syncGiftPersonal();}});
+  document.getElementById('ink-undo').addEventListener('click',()=>{if(giftInk.length){remember();giftInk=giftInk.slice(0,-1);syncGiftPersonal();}});
+  window.addEventListener('pagehide',e=>{if(!e.persisted&&photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);});
   const voiceStatus=document.getElementById('voice-status'),recordButton=document.getElementById('voice-record'),stopButton=document.getElementById('voice-stop'),voiceFile=document.getElementById('voice-file');
   function cancelCapture(){captureController?.abort();captureController=null;stopCapture=null;}
   document.getElementById('gift-music').addEventListener('change',event=>{remember();giftMusic=event.target.value;stopChime();for(const k of ['music-preview','gift-play-music']){const b=document.getElementById(k);b.dataset.playing='0';b.textContent='Play chime';}syncGiftAudio();});
@@ -967,6 +989,10 @@ try {
       if(data.gift!==undefined&&(!data.gift||typeof data.gift!=='object'||Array.isArray(data.gift)||!['recipient','sender','letter'].every(k=>typeof data.gift[k]==='string'&&data.gift[k].length<=(k==='letter'?1000:80))))throw Error('Invalid gift letter');
       if(data.gift?.music!==undefined&&!['none','chime'].includes(data.gift.music))throw Error('Invalid music selection');
       if(data.gift?.voice!==undefined)voiceBytes(data.gift.voice);
+      if(data.gift?.photo!==undefined)photoBytes(data.gift.photo);
+      if(data.gift?.ink!==undefined)validateInk(data.gift.ink);
+      if(data.gift?.language!==undefined&&!Object.hasOwn(giftLanguages,data.gift.language))throw Error('Invalid gift language');
+      if(data.gift?.reveal!==undefined&&!['simple','envelope','box'].includes(data.gift.reveal))throw Error('Invalid reveal style');
       if(data.stemOptions!==undefined&&(!Array.isArray(data.stemOptions)||data.stemOptions.length!==data.stems.length||!data.stemOptions.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.mirror==='boolean'&&typeof o.locked==='boolean'&&Number.isInteger(o.group)&&o.group>=0&&o.group<=60&&Object.keys(o).every(k=>['mirror','locked','group'].includes(k)))))throw Error('Invalid layer settings');
       return data;
   }
@@ -979,12 +1005,14 @@ try {
        giftView=true;chooseQuick('');document.documentElement.classList.add('gift-view');
        document.querySelector('.controls').inert=true;document.querySelector('.controls').hidden=true;
        document.querySelector('.canvas-editor').hidden=true;document.querySelector('.canvas-history').hidden=true;
-       document.querySelector('header h1').textContent=recipientName?'A bouquet for '+recipientName:'A bouquet for you';
-       document.getElementById('gift-full-letter').textContent=letter;document.getElementById('gift-from').textContent=senderName?'From '+senderName:'';
+       const words=giftLanguages[giftLanguage];document.documentElement.lang=giftLanguage;
+       document.querySelector('header h1').textContent=recipientName?words.to+recipientName:words.title;document.getElementById('gift-reveal').textContent=words.open;document.getElementById('gift-edit').textContent=words.edit;
+       document.getElementById('gift-play-music').textContent=words.play;document.getElementById('gift-view').dataset.reveal=giftReveal;
+       document.getElementById('gift-full-letter').textContent=letter;document.getElementById('gift-from').textContent=senderName?words.from+senderName:'';
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
        panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;document.querySelector('.studio').after(panel);
        const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;
-       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;edit.hidden=false;reveal.hidden=true;preview.focus({preventScroll:true});});
+       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;preview.focus({preventScroll:true});});
       }
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }

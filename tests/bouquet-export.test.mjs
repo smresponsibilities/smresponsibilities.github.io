@@ -128,3 +128,10 @@ test('voice attachment rejects oversized or mismatched content and round-trips a
  assert.throws(()=>voiceBytes({...voice,data:'A'.repeat(22000)}),/Invalid/);
  await assert.rejects(voiceFromBlob(new Blob([Buffer.alloc(16001)],{type:'audio/wav'})),/16 KB/);
 });
+
+import {photoBytes,validateInk,inkPath,giftLanguages} from '../public/bouquet/gift-personal.js';
+test('personal photo and vector ink schema are bounded and reject unsafe formats',()=>{
+ const bytes=Buffer.alloc(16);bytes[0]=255;bytes[1]=216;bytes[2]=255;bytes[14]=255;bytes[15]=217;const photo={mime:'image/jpeg',data:bytes.toString('base64')};assert.deepEqual(Buffer.from(photoBytes(photo)),bytes);
+ assert.throws(()=>photoBytes({...photo,mime:'image/svg+xml'}),/Invalid/);assert.throws(()=>photoBytes({...photo,data:'A'.repeat(16004)}),/Invalid/);
+ assert.deepEqual(validateInk([[0,0,1000,400]]),[[0,0,1000,400]]);assert.equal(inkPath([1,2,3,4]),'M1 2L3 4');assert.throws(()=>validateInk([[1001,0]]),/Invalid/);assert.throws(()=>validateInk([Array(1202).fill(0)]),/detailed/);assert.equal(Object.keys(giftLanguages).length,4);
+});
