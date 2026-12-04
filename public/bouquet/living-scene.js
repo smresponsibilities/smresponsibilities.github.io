@@ -1,3 +1,4 @@
+import {ornamentArt,ornamentNames} from './living-ornaments.js';
 import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies} from './living-creatures.js';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -21,7 +22,7 @@ export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
  const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,17):[...new Set(p.types)];
- return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,pin:Math.round(valid(input.pin,-1,-1,59)),
+ return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,ornaments:Array.isArray(input.ornaments)?[...new Set(input.ornaments.filter(k=>Object.hasOwn(ornamentNames,k)))].slice(0,4):[],pin:Math.round(valid(input.pin,-1,-1,59)),
  count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
  behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
@@ -95,18 +96,20 @@ function init(root,c){
  const atmosphere=group(root,'living-atmosphere',bg.nextSibling);
  const rear=group(root,'living-rear',root.querySelector('#stems'));
  const resting=group(root,'living-resting',root.querySelector('#blooms').nextSibling);
+ const ornaments=group(root,'living-ornaments',root.querySelector('#living-front'));
  const front=group(root,'living-front',null);
  const effects=group(root,'living-effects',null);
  const key=JSON.stringify(c);
  if(root.dataset.livingBuilt!==key){
-  for(const g of [rear,resting,front,effects])g.replaceChildren();
+  for(const g of [rear,resting,ornaments,front,effects])g.replaceChildren();
   atmosphere.innerHTML=c.enabled?(motif[c.preset]||''):'';
   const scene=evaluateScene(c,0);
   scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind,'scene-'+i);(a.back?rear:front).append(g);});
   scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
+  c.ornaments.forEach((kind,i)=>{const g=node('g',{'data-ornament':kind,'data-slot':i});g.innerHTML=ornamentArt(kind);ornaments.append(g);});
   root.dataset.livingBuilt=key;
  }
- return {bg,atmosphere,rear,resting,front,effects};
+ return {bg,atmosphere,rear,resting,ornaments,front,effects};
 }
 const fmt=n=>Number(n.toFixed(4));
 export function windPose(base,path,phase,wind,seed,index){
@@ -183,6 +186,10 @@ export function renderLivingScene(root,t,input){
    for(const wing of g.querySelectorAll('[data-wing]'))wing.setAttribute('opacity',fmt(.38*(1-rest)));
   }
  }
+ for(const g of layers.ornaments.children){const kind=g.dataset.ornament,i=Number(g.dataset.slot),slots=[[116,448],[364,450],[92,520],[388,520]], [x,y]=slots[i];
+  const hanging=['crystal','pearls','key','charm','tag','bookmark'].includes(kind),angle=(i%2?-1:1)*7+(hanging&&c.enabled?2.2*c.wind*Math.sin(TAU*s.phase+i):0);
+  const tr=kind==='frame'?'translate(240 300) scale(3.3 5.8)':kind==='nouveau'?'translate(30 42) rotate(20) scale(.72)':'translate('+x+' '+y+') rotate('+fmt(angle)+') scale(.72)';g.setAttribute('transform',tr);
+ }
  for(const g of layers.effects.children){const a=s.particles[Number(g.dataset.particle)];if(!a)continue;
   g.setAttribute('transform','translate('+fmt(a.x)+' '+fmt(a.y)+') rotate('+fmt(a.angle)+') scale('+fmt(a.scale)+')');g.setAttribute('opacity',fmt(a.opacity));
  }
@@ -197,4 +204,4 @@ export function renderLivingScene(root,t,input){
  }
  return s;
 }
-export {species,creatureNames,gardenSpecies};
+export {species,creatureNames,gardenSpecies,ornamentNames};

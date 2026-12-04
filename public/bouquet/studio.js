@@ -1,4 +1,4 @@
-import {normalizeConfig,renderLivingScene,presets as livingPresets,creatureNames} from './living-scene.js';
+import {normalizeConfig,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames} from './living-scene.js';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -510,6 +510,8 @@ for(const [kind,name] of Object.entries(creatureNames)){
  const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;
  label.append(check,document.createTextNode(' '+name));livingTypes.append(label);
 }
+const ornamentTypes=document.getElementById('living-ornaments-select');
+for(const [kind,name] of Object.entries(ornamentNames)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;label.append(check,document.createTextNode(' '+name));ornamentTypes.append(label);}
 let lastTick=null,animationFrame=0;
 function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);}
 function tickLiving(now){
@@ -531,10 +533,12 @@ function setLivingConfig(config){
  livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
  for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
  for(const check of livingTypes.querySelectorAll('input'))check.checked=livingConfig.types.includes(check.value);
+ for(const check of ornamentTypes.querySelectorAll('input')){check.checked=livingConfig.ornaments.includes(check.value);check.disabled=!check.checked&&livingConfig.ornaments.length>=4;}
  paintLiving();syncAmbientMotion();
 }
 function adjustPinAfterRemoval(index){if(livingConfig.pin===index)livingConfig.pin=-1;else if(livingConfig.pin>index)livingConfig.pin--;document.getElementById('living-unpin').disabled=livingConfig.pin<0;}
 function editLiving(patch){remember();setLivingConfig({...livingConfig,...patch});}
+ornamentTypes.addEventListener('change',()=>editLiving({ornaments:Array.from(ornamentTypes.querySelectorAll('input:checked'),n=>n.value)}));
 livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
 livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
 livingBehavior.addEventListener('change',()=>editLiving({behavior:livingBehavior.value}));
