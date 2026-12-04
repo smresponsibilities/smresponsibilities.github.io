@@ -1,3 +1,4 @@
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames} from './living-scene.js';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -121,7 +122,8 @@ let stems = [];
 let selected;
 let drag;
 let nextId = 0;
-const history = [];
+const history = [],redoHistory=[];
+const redoButton=document.getElementById('redo');
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
 let currentBow = 'auto';
@@ -130,27 +132,34 @@ let lining = 'none';
 const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
 let message = '';
+let livingConfig=normalizeConfig(),livingPhase=0,livingPaused=false;
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function stateSnapshot() {
   return {
     preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
+    living:normalizeConfig(livingConfig),
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
 }
+function invalidateShare(){const field=document.getElementById('share-url'),link=document.getElementById('open-share-url');if(field?.value){field.value='';link.hidden=true;link.removeAttribute('href');document.getElementById('share-status').textContent='Bouquet changed. Copy a new link to share the latest version.';}}
 function remember() {
+  invalidateShare();
   history.push(stateSnapshot());
+  redoHistory.length=0;redoButton.disabled=true;
   if (history.length > 30) history.shift();
-  controls.undo.disabled = false;
+  controls.undo.disabled = false;syncQuickHistory();
 }
 
 function undo() {
   const previous = history.pop();
   if (!previous) return;
+  invalidateShare();redoHistory.push(stateSnapshot());redoButton.disabled=false;
   restoreState(previous);
   controls.undo.disabled = !history.length;
-  controls.status.textContent = 'Last edit undone.';
+  controls.status.textContent = 'Last edit undone.';syncQuickHistory();
 }
+function redo(){const next=redoHistory.pop();if(!next)return;invalidateShare();history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();}
 function restoreState(previous) {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
@@ -166,6 +175,7 @@ function restoreState(previous) {
   renderMessage();
   renderBackground();
   renderArrangement(previous.stems, previous.selectedIndex);
+  setLivingConfig(previous.living);
 }
 
 function flowerArt(kind, view = 'face') {
@@ -239,7 +249,11 @@ const stemJoints = {
   lilySide: [10, 29, 0, 1],
 };
 
-function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
+function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, stalk, leaves }) {
+  bloom.dataset.livingAnchor=[x,y,angle,scale].join(' ');
+  bloom.dataset.livingPose=bloom.dataset.livingAnchor;
+  bloom.dataset.livingCategory=catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
+  branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
   const [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
@@ -258,6 +272,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
   const bendY = joint ? startY + lead * (localDx * sin + localDy * cos) : startY + height * .46;
   const tuckX = tieX + spread * .18;
   const tuckY = tieY - Math.min(51, height * .24);
+  stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
   stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
@@ -271,6 +286,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
     const leafX = startWeight * startX + bendWeight * bendX + tuckWeight * tuckX + endWeight * tieX;
     const leafY = startWeight * startY + bendWeight * bendY + tuckWeight * tuckY + endWeight * tieY;
     const leafScale = scale * (.59 + Math.abs(Math.sin(radians + index * 1.6)) * .24);
+    leaf.dataset.livingLeaf=[progress,side*(43+index*14)+angle*.33,leafScale].join(' ');
     leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (43 + index * 14) + angle * .33}) scale(${leafScale})`);
   });
 }
@@ -340,7 +356,7 @@ function renderWrapFinish(){
   if(lining!=='none'){document.getElementById('inner-lining-art').setAttribute('href','#'+currentWrap+'-back');const [r,g,b]=liningColors[lining];document.getElementById('lining-tint-matrix').setAttribute('values','0 0 0 0 '+r+' 0 0 0 0 '+g+' 0 0 0 0 '+b+' 0 0 0 1 0');}
 }
 const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
-function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;}
+function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;paintLiving();}
 function renderMessage(){
  const card=document.getElementById('gift-message-card');
  card.style.display=message?'':'none';
@@ -348,6 +364,7 @@ function renderMessage(){
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
+  if(arguments.length===0)livingConfig={...livingConfig,pin:-1};
   clearHover();
   drag = undefined;
   for (const stem of stems) {
@@ -365,6 +382,7 @@ function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) 
   renderWrapFinish();
   layout.forEach(stem => addStem(...stem));
   refreshList(stems[selectedIndex]);
+  paintLiving();
 }
 
 function svgPoint(event) {
@@ -393,9 +411,10 @@ svg.addEventListener('pointermove', event => {
     if (drag.stem === selected) range.value = drag.stem[key];
   }
   position(drag.stem);
+  paintLiving();
 });
 svg.addEventListener('lostpointercapture', event => {
-  if (drag?.id === event.pointerId) drag = undefined;
+  if (drag?.id === event.pointerId) {drag = undefined;paintLiving();}
 });
 
 // Scatter stable points over the full cloth silhouette, then vary their light independently.
@@ -483,45 +502,120 @@ svg.addEventListener('pointerleave', clearHover);
 svg.addEventListener('pointerdown', clearHover);
 canTrack.addEventListener('change', clearHover);
 
-const fireflies = document.querySelector('#fireflies');
-const flyRoutes = [
-  [67, 122, 20, -26], [138, 73, -34, 31], [230, 54, 29, 16],
-  [350, 82, 42, 27], [428, 157, -17, -36], [447, 249, -14, 41],
-  [37, 365, 18, -26], [444, 427, -22, 21], [86, 475, -23, 43],
-  [382, 519, 33, -26], [138, 543, -17, 19],
-];
-flyRoutes.forEach(([x, y, dx, dy], i) => {
-  const anchor = element('g', { transform: `translate(${x} ${y}) scale(${.63 + i % 5 * .11})` });
-  const fly = element('g', {
-    class: 'firefly',
-    style: `--dx:${dx}px; --dy:${dy}px; --flight-delay:${-i * 1.87}s; --flight-time:${10 + i % 5 * 1.7}s; --pulse-delay:${-i * .71}s; --pulse-time:${3.8 + i % 4 * .93}s`,
-  });
-  const pulse = element('g', { class: 'firefly-pulse' });
-  pulse.append(
-    element('circle', { r: 15, fill: 'url(#firefly-halo)' }),
-    element('circle', { r: 1.75, fill: i % 3 === 0 ? '#f7f3ad' : '#fff4c0' }),
-    element('circle', { r: .62, fill: '#fffdf1' }),
-  );
-  fly.append(pulse);
-  anchor.append(fly);
-  fireflies.append(anchor);
-});
-
-const petals = document.querySelector('#falling-petals');
-for (const [i, left] of [4, 14, 26, 37, 50, 62, 74, 85, 95].entries()) {
-  const petal = element('svg', {
-    class: 'falling-petal', viewBox: '0 0 44 30',
-    style: `--left:${left}%; --size:${10 + i % 5 * 3}px; --fall:${16 + i % 4 * 3}s; --start:${-i * 2.8}s; --drift:${(i % 2 ? -1 : 1) * (32 + i % 3 * 18)}px`,
-  });
-  petal.append(element('use', { href: '#falling-petal-art' }));
-  petals.append(petal);
+// Shared SVG scene; no autonomous CSS firefly or page-level petal clock.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const livingPanel=document.getElementById('living-panel');
+const livingKeys=['count','size','speed','wingbeat','wind','particles','brightness','glow','depth','duration','playback'];
+const livingFields=Object.fromEntries(livingKeys.map(k=>[k,document.getElementById('living-'+k)]));
+const flowerMotion=document.getElementById('living-flower-motion');
+const livingPreset=document.getElementById('living-preset'),livingEnabled=document.getElementById('living-enabled'),livingBehavior=document.getElementById('living-behavior'),livingTypes=document.getElementById('living-types'),livingPause=document.getElementById('living-pause');
+for(const [kind,name] of Object.entries(creatureNames)){
+ const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;
+ label.append(check,document.createTextNode(' '+name));livingTypes.append(label);
 }
-
-function syncAmbientMotion() {
-  document.documentElement.classList.toggle('ambient-paused', document.hidden);
+const ornamentTypes=document.getElementById('living-ornaments-select');
+for(const [kind,name] of Object.entries(ornamentNames)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;label.append(check,document.createTextNode(' '+name));ornamentTypes.append(label);}
+let lastTick=null,animationFrame=0;
+function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);syncQuick();}
+function tickLiving(now){
+ animationFrame=0;
+ if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
+ if(lastTick===null)lastTick=now;
+ const delta=now-lastTick;
+ if(delta>=33){livingPhase=(livingPhase+delta*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
+ animationFrame=requestAnimationFrame(tickLiving);
 }
-document.addEventListener('visibilitychange', syncAmbientMotion);
-syncAmbientMotion();
+function syncAmbientMotion(){
+ if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;lastTick=null;
+ if(!document.hidden&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches)animationFrame=requestAnimationFrame(tickLiving);
+ document.documentElement.classList.toggle('ambient-paused',document.hidden||livingPaused||motionPreference.matches||!livingConfig.enabled);
+ livingPause.textContent=livingPaused?'Resume':'Pause';
+ livingPause.disabled=motionPreference.matches||!livingConfig.enabled;
+}
+function setLivingConfig(config){
+ livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
+ for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
+ flowerMotion.checked=livingConfig.flowerMotion;livingFields.wind.disabled=!livingConfig.flowerMotion;
+ for(const check of livingTypes.querySelectorAll('input'))check.checked=livingConfig.types.includes(check.value);
+ for(const check of ornamentTypes.querySelectorAll('input')){check.checked=livingConfig.ornaments.includes(check.value);check.disabled=!check.checked&&livingConfig.ornaments.length>=4;}
+ paintLiving();syncAmbientMotion();
+}
+function adjustPinAfterRemoval(index){if(livingConfig.pin===index)livingConfig.pin=-1;else if(livingConfig.pin>index)livingConfig.pin--;document.getElementById('living-unpin').disabled=livingConfig.pin<0;}
+function editLiving(patch){remember();const resetRoster=!Object.hasOwn(patch,'instances')&&['types','count','preset'].some(k=>Object.hasOwn(patch,k));setLivingConfig({...livingConfig,...(resetRoster?{instances:null}:{}),...patch});}
+ornamentTypes.addEventListener('change',()=>editLiving({ornaments:Array.from(ornamentTypes.querySelectorAll('input:checked'),n=>n.value)}));
+livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
+flowerMotion.addEventListener('change',()=>editLiving({flowerMotion:flowerMotion.checked,...(flowerMotion.checked&&livingConfig.wind===0?{wind:.35}:{})}));
+livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
+livingBehavior.addEventListener('change',()=>editLiving({behavior:livingBehavior.value}));
+document.getElementById('living-pin').addEventListener('click',()=>{if(!selected||selected.bloom.dataset.livingCategory!=='Flowers'){controls.status.textContent='Select a flower to pin a creature.';return;}editLiving({pin:stems.indexOf(selected)});controls.status.textContent='First creature pinned to the selected flower.';});
+document.getElementById('living-unpin').addEventListener('click',()=>editLiving({pin:-1}));
+livingTypes.addEventListener('change',()=>editLiving({types:Array.from(livingTypes.querySelectorAll('input:checked'),n=>n.value)}));
+for(const k of livingKeys){
+ const f=livingFields[k];f.addEventListener('input',()=>{f.nextElementSibling.value=f.value;});
+ f.addEventListener('change',()=>editLiving({[k]:Number(f.value)}));
+}
+livingPause.addEventListener('click',()=>{livingPaused=!livingPaused;syncAmbientMotion();});
+document.getElementById('living-reset').addEventListener('click',()=>{remember();livingPhase=0;setLivingConfig();});
+document.addEventListener('visibilitychange',syncAmbientMotion);
+motionPreference.addEventListener('change',()=>{if(motionPreference.matches){livingPhase=0;paintLiving();}syncAmbientMotion();});
+
+const quick=document.getElementById('quick-target'),actions=document.getElementById('quick-actions');
+const qButton=id=>document.getElementById('quick-'+id);
+let quickKey='',quickLocked=false,quickSignature='',quickNode=null;
+function syncQuickHistory(){qButton('undo').disabled=controls.undo.disabled;qButton('redo').disabled=redoButton.disabled;}
+function quickItems(){
+ return [...stems.map(t=>({key:'s:'+t.id,name:kinds[t.kind],node:t.bloom,stem:t})),
+  ...((livingConfig.enabled?creatureRoster(livingConfig):[]).map(a=>({key:'c:'+a.id,name:creatureNames[a.kind],node:svg.querySelector('[data-instance="'+a.id+'"]'),animal:a}))),
+  ...((livingConfig.enabled?livingConfig.ornaments:[]).map(k=>({key:'o:'+k,name:ornamentNames[k],node:svg.querySelector('[data-ornament="'+k+'"]'),ornament:k})))];
+}
+function syncQuick(){
+ const items=quickItems(),signature=JSON.stringify(items.map(a=>[a.key,a.name]));
+ if(signature!==quickSignature){quickSignature=signature;const counts={};quick.replaceChildren(new Option('Tap or hover an item',''),...items.map(a=>{counts[a.name]=(counts[a.name]||0)+1;return new Option(a.name+' '+counts[a.name],a.key);}));}
+ const item=items.find(a=>a.key===quickKey);
+ if(!item){quickKey='';quickLocked=false;}
+ if(quick.value!==quickKey)quick.value=quickKey;
+ actions.hidden=!item;qButton('close').hidden=!item;
+ if(quickNode!==item?.node){quickNode?.classList.remove('quick-selected');quickNode=item?.node??null;quickNode?.classList.add('quick-selected');}
+ const movable=!!(item?.stem||item?.animal);
+ for(const k of ['left','right','up','down','smaller','larger'])qButton(k).hidden=!movable;
+ qButton('rotate').hidden=!item?.stem;qButton('motion').hidden=!item?.animal;
+ if(item?.animal){const rest=(item.animal.behavior==='inherit'?livingConfig.behavior:item.animal.behavior)==='resting';const label=rest?'Animate':'Rest';if(qButton('motion').textContent!==label)qButton('motion').textContent=label;qButton('motion').setAttribute('aria-label',rest?'Animate selected creature':'Rest selected creature');}
+ syncQuickHistory();
+}
+function chooseQuick(key,lock=false){
+ quickKey=key;quickLocked=lock;
+ const item=quickItems().find(a=>a.key===key);
+ if(item?.stem)select(item.stem);else if(item)select(undefined);
+ syncQuick();
+}
+function targetKey(target){const item=target.closest('[data-instance],[data-ornament],.bloom');return !item?'':item.hasAttribute('data-instance')?'c:'+item.dataset.instance:item.hasAttribute('data-ornament')?'o:'+item.dataset.ornament:'s:'+item.dataset.id;}
+svg.addEventListener('pointerover',event=>{if(event.pointerType==='mouse'&&!quickLocked&&!drag){const key=targetKey(event.target);if(key&&key!==quickKey)chooseQuick(key);}});
+svg.addEventListener('pointerdown',event=>{if(event.button!==0)return;const key=targetKey(event.target);chooseQuick(key,!!key);if(key.startsWith('c:')||key.startsWith('o:'))event.preventDefault();});
+quick.addEventListener('change',()=>chooseQuick(quick.value,!!quick.value));
+qButton('close').addEventListener('click',()=>chooseQuick(''));
+qButton('undo').addEventListener('click',()=>{chooseQuick('');undo();syncQuick();});
+qButton('redo').addEventListener('click',()=>{chooseQuick('');redo();syncQuick();});
+function quickEdit(action){
+ const item=quickItems().find(a=>a.key===quickKey);if(!item)return;
+ if(action==='delete'){
+  if(item.stem){select(item.stem);chooseQuick('');controls.remove.click();}
+  else if(item.animal){const old=creatureRoster(livingConfig),instances=old.filter(a=>a.id!==item.animal.id),pin=old[0]?.id===item.animal.id?-1:livingConfig.pin;chooseQuick('');editLiving({instances,pin});}
+  else if(item.ornament){chooseQuick('');editLiving({ornaments:livingConfig.ornaments.filter(k=>k!==item.ornament)});}
+  controls.status.textContent=item.name+' deleted. Undo to restore it.';syncQuick();return;
+ }
+ if(action==='details'){const panel=item.stem?controls.stem:livingPanel;if(!item.stem)livingPanel.open=true;panel.scrollIntoView({block:'nearest'});panel.focus({preventScroll:true});return;}
+ const step={left:['x',-8],right:['x',8],up:['y',-8],down:['y',8],smaller:['scale',-.08],larger:['scale',.08],rotate:['angle',15]}[action];
+ if(item.stem&&step){const [key,delta]=step,range=controls[key];remember();item.stem[key]=Math.max(+range.min,Math.min(+range.max,Math.round((item.stem[key]+delta)*100)/100));position(item.stem);select(item.stem);paintLiving();}
+ if(item.animal&&(step||action==='motion')){
+  const instances=creatureRoster(livingConfig).map(a=>{if(a.id!==item.animal.id)return a;if(action==='motion'){const effective=a.behavior==='inherit'?livingConfig.behavior:a.behavior;return {...a,behavior:effective==='resting'?'mixed':'resting'};}const [key,delta]=step,k={x:'dx',y:'dy',scale:'size'}[key];return k?{...a,[k]:Math.round((a[k]+delta)*100)/100}:a;});
+  editLiving({instances});
+ }
+ syncQuick();
+}
+for(const a of ['left','right','up','down','smaller','larger','rotate','motion','details','delete'])qButton(a).addEventListener('click',()=>quickEdit(a));
+document.addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select,button,[contenteditable]'))return;if(event.key==='Escape'&&quickKey){chooseQuick('');return;}if((event.key==='Delete'||event.key==='Backspace')&&quickKey){event.preventDefault();quickEdit('delete');}});
+
+setLivingConfig();
 
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
@@ -593,6 +687,7 @@ try {
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
       const scale = kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
       refreshList(addStem(kind, x, y, 0, undefined, scale));
+      paintLiving();
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
@@ -610,8 +705,9 @@ try {
     if(i<0||j<0||j>=stems.length)return;
     remember();
     [stems[i],stems[j]]=[stems[j],stems[i]];
+    if(livingConfig.pin===i)livingConfig.pin=j;else if(livingConfig.pin===j)livingConfig.pin=i;
     for(const stem of stems){svg.querySelector('#stems').append(stem.branch);svg.querySelector('#blooms').append(stem.bloom);}
-    refreshList(selected);
+    refreshList(selected);paintLiving();
   };
   document.getElementById('forward').addEventListener('click',()=>reorder(1));
   document.getElementById('backward').addEventListener('click',()=>reorder(-1));
@@ -629,6 +725,7 @@ try {
       recorded = true;
       selected[key] = Number(controls[key].value);
       position(selected);
+      paintLiving();
     });
     controls[key].addEventListener('change', () => { recorded = false; });
   }
@@ -664,7 +761,7 @@ try {
     if(!stems.length)return;
     remember();
     for(const stem of stems){stem.x=Math.round(Math.max(36,Math.min(444,240+(stem.x-240)*factor)));position(stem);}
-    select(selected);
+    select(selected);paintLiving();
   };
   document.getElementById('gift-message').addEventListener('change',event=>{
     remember();message=event.target.value.trim().slice(0,48);event.target.value=message;renderMessage();
@@ -675,21 +772,30 @@ try {
     if(!base)return;
     remember();
     const dx=base.x>240?-42:42, dy=base.y>245?-24:24;
-    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));
+    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));paintLiving();
   });
   document.getElementById('density-remove').addEventListener('click',()=>{
     if(!stems.length)return;
     remember();
     const stem=selected||stems.at(-1);
     const index=stems.indexOf(stem);
-    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);refreshList(stems[Math.min(index,stems.length-1)]);
+    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);adjustPinAfterRemoval(index);refreshList(stems[Math.min(index,stems.length-1)]);paintLiving();
   });
+  const shareField=document.getElementById('share-url'),shareStatus=document.getElementById('share-status'),openShare=document.getElementById('open-share-url');
+  function designState(){const state=stateSnapshot();delete state.selectedIndex;return {v:1,...state};}
+  function generateShare(){const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify(designState()));if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
-    const state=stateSnapshot();delete state.selectedIndex;
-    const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify({v:1,...state}));
-    try{await navigator.clipboard.writeText(url.href);controls.status.textContent='Shareable bouquet link copied.';}
-    catch{const field=document.getElementById('share-url');field.hidden=false;field.value=url.href;field.select();controls.status.textContent='Copy the generated link.';}
+    try{const url=generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
+    catch(e){shareStatus.textContent=e.message;}
   });
+  const nativeShare=document.getElementById('native-share-bouquet');nativeShare.hidden=typeof navigator.share!=='function';
+  nativeShare.addEventListener('click',async()=>{try{const url=generateShare();await navigator.share({title:'A bouquet for you',url});shareStatus.textContent='Share sheet completed.';}catch(e){if(e.name!=='AbortError')shareStatus.textContent=e.message||'Copy the link instead.';}});
+  document.getElementById('save-design').addEventListener('click',()=>{
+   const url=URL.createObjectURL(new Blob([JSON.stringify(designState(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='bouquet-design.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  });
+  const designFile=document.getElementById('design-file');
+  document.getElementById('load-design').addEventListener('click',()=>designFile.click());
+  designFile.addEventListener('change',async()=>{const file=designFile.files?.[0];if(!file)return;try{if(file.size>100000)throw Error('Design file too large.');const data=validateDesign(JSON.parse(await file.text()));remember();restoreState({...data,selectedIndex:-1});shareStatus.textContent='Design imported. Undo to restore your previous bouquet.';}catch(e){shareStatus.textContent='Could not import this bouquet design: '+e.message;}finally{designFile.value='';}});
   document.getElementById('spread-out').addEventListener('click',()=>spreadLayout(1.12));
   document.getElementById('spread-in').addEventListener('click',()=>spreadLayout(.89));
   document.getElementById('shuffle').addEventListener('click',()=>{
@@ -699,18 +805,19 @@ try {
     const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
     remember();
     const template=presets[currentPreset].map(([kind,x,y,angle,view,scale=1])=>[kind,Math.round(Math.max(36,Math.min(444,x+(random()-.5)*38))),Math.round(Math.max(56,Math.min(430,y+(random()-.5)*34))),Math.round(angle+(random()-.5)*24),view,Math.min(1.5,Math.max(.35,scale*(.9+random()*.2)))]);
-    renderArrangement(template);
+    livingConfig.pin=-1;renderArrangement(template);
   });
   controls.reset.addEventListener('click', () => {
     remember();
     renderArrangement();
     controls.status.textContent = 'Arrangement reset.';
   });
-  controls.undo.addEventListener('click', undo);
+  controls.undo.addEventListener('click', undo);redoButton.addEventListener('click',redo);
   document.addEventListener('keydown', event => {
-    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== 'z' || !history.length) return;
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' || event.target.matches('input,textarea,select')) return;
+    if(event.shiftKey? !redoHistory.length:!history.length)return;
     event.preventDefault();
-    undo();
+    if(event.shiftKey)redo();else undo();
   });
   controls.remove.addEventListener('click', () => {
     remember();
@@ -719,19 +826,24 @@ try {
     selected.branch.remove();
     selected.bloom.remove();
     removeVariant(selected);
-    stems.splice(index, 1);
-    refreshList(stems[Math.min(index, stems.length - 1)]);
+    stems.splice(index, 1);adjustPinAfterRemoval(index);
+    refreshList(stems[Math.min(index, stems.length - 1)]);paintLiving();
   });
   renderBackground();
   renderArrangement();
-  if(location.hash.startsWith('#bouquet=')){
-    try{
-      if(location.hash.length>30000)throw Error('Link too large');
-      const data=JSON.parse(decodeURIComponent(location.hash.slice(9)));
+  paintLiving();
+  function validateDesign(data){
+      if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid design');
       const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
       if(data.v!==1||!Object.hasOwn(presets,data.preset)||!wraps.includes(data.wrap)||!['auto','none',...Object.keys(bowArt)].includes(data.bow)||!Object.hasOwn(backgrounds,data.background)||!num(data.bowScale,.55,1.25)||!num(data.bowOffset,-20,12)||typeof data.message!=='string'||data.message.length>48||!Array.isArray(data.stems)||data.stems.length>60)throw Error('Invalid link');
       if((data.wrapHue!==undefined&&!num(data.wrapHue,-180,180))||(data.bowHue!==undefined&&!num(data.bowHue,-180,180))||(data.bowTails!==undefined&&!num(data.bowTails,.4,1.25))||(data.lining!==undefined&&data.lining!=='none'&&!Object.hasOwn(liningColors,data.lining)))throw Error('Invalid finish');
       if(!data.stems.every(v=>Array.isArray(v)&&v.length===8&&Object.hasOwn(kinds,v[0])&&num(v[1],36,444)&&num(v[2],56,430)&&num(v[3],-360,360)&&[null,'face','angle','side'].includes(v[4])&&num(v[5],.25,1.5)&&(v[6]==='original'||Object.hasOwn(paletteOptions(v[0]),v[6]))&&(v[7]==='open'||stageable(v[0])&&['bud','half'].includes(v[7]))))throw Error('Invalid stem layout');
+      return data;
+  }
+  if(location.hash.startsWith('#bouquet=')){
+    try{
+      if(location.hash.length>30000)throw Error('Link too large');
+      const data=validateDesign(JSON.parse(decodeURIComponent(location.hash.slice(9))));
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }

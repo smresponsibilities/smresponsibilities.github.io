@@ -1,0 +1,3 @@
+# Optional flower sway
+
+The living panel has an independent flower/leaf sway switch and strength slider. New bouquets start stable; enabling sway with no previous strength selects 0.35. Turning sway off retains strength and restores the original flower/stem/leaf geometry, without pausing creatures. Legacy shared configurations with nonzero wind retain their sway. The master animation switch still disables all ambient motion. Undo, redo, share state and export use the same normalized configuration. The existing wind amount still controls hanging ornament sway independently of the flower switch.

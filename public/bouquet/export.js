@@ -1,9 +1,10 @@
+import {normalizeConfig,renderLivingScene} from './living-scene.js';
 // Client-side bouquet exports. No uploads or remote encoding services.
-const WIDTH = 480, HEIGHT = 600, DURATION = 4;
+const WIDTH = 480, HEIGHT = 600;
 const $ = id => document.getElementById(id);
 const svg = $('bouquet'), status = $('export-status');
 const buttons = Array.from(document.querySelectorAll('[data-export]'));
-let busy = false;
+let busy = false, prepared=null;
 function mp4Type() {
   if (!globalThis.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return '';
   return ['video/mp4;codecs=avc1.42001f', 'video/mp4'].find(type => MediaRecorder.isTypeSupported(type)) || '';
@@ -31,6 +32,7 @@ async function snapshot() {
   clone.setAttribute('width', WIDTH);
   clone.setAttribute('height', HEIGHT);
   clone.removeAttribute('class');
+  clone.querySelectorAll('.quick-selected').forEach(n=>n.classList.remove('quick-selected'));
   clone.querySelectorAll('.bloom > [stroke-dasharray]').forEach(node => node.remove());
   clone.querySelector('#hover-glow')?.remove();
   const selectors = '.mesh-threads, .mesh-threads path, .glimmer-light, .material-glint, .firefly, .firefly-pulse';
@@ -44,9 +46,8 @@ async function snapshot() {
       target.style.setProperty(property, style.getPropertyValue(property));
     }
   });
-  const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], {type:'image/svg+xml;charset=utf-8'}));
-  try { return {image: await imageFrom(url), bgStart:clone.dataset.bgStart, bgEnd:clone.dataset.bgEnd}; }
-  finally { URL.revokeObjectURL(url); }
+  const config=normalizeConfig(JSON.parse(svg.dataset.livingConfig||'{}'));
+  return {clone,config,phase:Number(svg.dataset.livingPhase)||0,duration:config.duration/config.playback};
 }
 function makeCanvas(width) {
   const canvas = document.createElement('canvas');
@@ -56,41 +57,16 @@ function makeCanvas(width) {
 function painter(canvas, source) {
   const ctx = canvas.getContext('2d', {alpha:false, willReadFrequently:true});
   if (!ctx) throw new Error('Canvas is unavailable.');
-  const base = makeCanvas(canvas.width);
-  const bg = base.getContext('2d', {alpha:false});
-  const w = base.width, h = base.height, image = source.image;
-  {
-    const gradient = bg.createRadialGradient(w*.5,h*.34,0,w*.5,h*.34,h*.7);
-    gradient.addColorStop(0,source.bgStart || '#354738'); gradient.addColorStop(1,source.bgEnd || '#101c25');
-    bg.fillStyle = gradient;
-  }
-  bg.fillRect(0,0,w,h);
-  const fit = Math.min(w/image.naturalWidth,h/image.naturalHeight);
-  const iw = image.naturalWidth*fit, ih = image.naturalHeight*fit;
-  bg.drawImage(image,(w-iw)/2,(h-ih)/2,iw,ih);
-  return (phase, animate = true) => {
-    ctx.drawImage(base,0,0);
-    if (!animate) return;
-    // Export-only ambient motion, looped independently of the live CSS animation.
-    ctx.save();
-    ctx.scale(w/WIDTH,h/HEIGHT);
-    for(let i=0;i<14;i++){
-      const t = phase*Math.PI*2 + i*2.399;
-      const x = 22+(i*137%436)+12*Math.sin(t), y=26+(i*97%548)+9*Math.cos(t);
-      const glow = .15+.75*(.5+.5*Math.sin(t*2));
-      ctx.globalAlpha=glow;
-      ctx.fillStyle='#fff4b0';
-      ctx.beginPath(); ctx.arc(x,y,1.3+(i%3)*.5,0,Math.PI*2);ctx.fill();
-      ctx.globalAlpha=glow*.65; ctx.strokeStyle=ctx.fillStyle;
-      ctx.beginPath();ctx.moveTo(x-4,y);ctx.lineTo(x+4,y);ctx.moveTo(x,y-4);ctx.lineTo(x,y+4);ctx.stroke();
-    }
-    for(let i=0;i<7;i++){
-      const p=(phase+i/7)%1, x=35+i*68+13*Math.sin(p*2*Math.PI+i), y=-18+p*(HEIGHT+36);
-      ctx.save();ctx.translate(x,y);ctx.rotate(p*2*Math.PI+i);
-      ctx.globalAlpha=.55*Math.sin(Math.PI*p);ctx.fillStyle='#f5dce2';
-      ctx.beginPath();ctx.ellipse(0,0,5,2.6,0,0,Math.PI*2);ctx.fill();ctx.restore();
-    }
-    ctx.restore();
+  const serializer=new XMLSerializer();
+  return async phase=>{
+    renderLivingScene(source.clone,phase,source.config);
+    const url=URL.createObjectURL(new Blob([serializer.serializeToString(source.clone)],{type:'image/svg+xml;charset=utf-8'}));
+    try{
+      const image=await imageFrom(url);
+      ctx.fillStyle=source.clone.dataset.bgEnd||'#101c25';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+    }finally{URL.revokeObjectURL(url);}
   };
 }
 
@@ -135,11 +111,13 @@ function gifEncoder(w,h,delay,palette) {
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function encodeGif(source){
   const canvas=makeCanvas(480),draw=painter(canvas,source),ctx=canvas.getContext('2d');
-  draw(0,false);
-  const palette=gifPalette(ctx.getImageData(0,0,canvas.width,canvas.height).data);
-  const frames=50, gif=gifEncoder(canvas.width,canvas.height,8,palette);
+  // One adaptive global palette sampled from four actual scene frames, never per-frame palettes.
+  const bytes=canvas.width*canvas.height*4,samples=new Uint8Array(bytes*4);
+  for(let i=0;i<4;i++){await draw(i/4);samples.set(ctx.getImageData(0,0,canvas.width,canvas.height).data,i*bytes);}
+  const palette=gifPalette(samples);
+  const frames=Math.max(1,Math.round(source.duration*12.5)), gif=gifEncoder(canvas.width,canvas.height,8,palette);
   for(let i=0;i<frames;i++){
-    draw(i/frames);
+    await draw(i/frames);
     gif.frame(ctx.getImageData(0,0,canvas.width,canvas.height).data);
     if(i%5===0){status.textContent='Creating GIF: '+Math.round(i/frames*100)+'%';await sleep(0);}
   }
@@ -149,7 +127,7 @@ async function encodeMp4(source) {
   const type=mp4Type();
   if(!type)throw new Error('MP4 recording is unavailable in this browser.');
   const canvas=makeCanvas(720),draw=painter(canvas,source);
-  draw(0);
+  await draw(0);
   const stream=canvas.captureStream(24);
   let recorder;
   try {
@@ -164,11 +142,11 @@ async function encodeMp4(source) {
     result.catch(()=>{});
     recorder.start();
     const start=performance.now();
-    while(performance.now()-start<DURATION*1000 && recorder.state==='recording'){
+    while(performance.now()-start<source.duration*1000 && recorder.state==='recording'){
       if(document.hidden)throw new Error('Keep this tab visible while recording MP4.');
       const elapsed=performance.now()-start;
-      draw(elapsed/(DURATION*1000));
-      status.textContent='Recording MP4: '+Math.floor(elapsed/(DURATION*10))+'%';
+      await draw(elapsed/(source.duration*1000));
+      status.textContent='Recording MP4: '+Math.min(99,Math.floor(elapsed/(source.duration*10)))+'%';
       await sleep(1000/24);
     }
     if(recorder.state==='recording')recorder.stop();
@@ -186,6 +164,17 @@ function download(blob,name){
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+function clearPrepared(){if(prepared)URL.revokeObjectURL(prepared.url);prepared=null;$('prepared-asset').hidden=true;$('prepared-download').removeAttribute('href');$('prepared-share').hidden=true;}
+function prepareAsset(blob,name){
+ clearPrepared();const file=new File([blob],name,{type:blob.type}),url=URL.createObjectURL(blob);prepared={file,url};
+ $('prepared-name').textContent=name+' · '+(blob.size/1024/1024).toFixed(2)+' MB';
+ const link=$('prepared-download');link.href=url;link.download=name;
+ let shareable=false;try{shareable=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch{}
+ $('prepared-share').hidden=!shareable;$('prepared-asset').hidden=false;
+}
+$('prepared-clear').addEventListener('click',clearPrepared);
+$('prepared-share').addEventListener('click',async()=>{if(!prepared)return;try{await navigator.share({files:[prepared.file],title:'A bouquet for you'});}catch(e){if(e.name!=='AbortError')status.textContent='File sharing unavailable. Use Download again.';}});
+window.addEventListener('pagehide',e=>{if(!e.persisted)clearPrepared();});
 async function exportBouquet(format){
   if(busy)return;
   busy=true;updateButtons();
@@ -194,12 +183,16 @@ async function exportBouquet(format){
     status.textContent='Preparing bouquet…';
     const source=await snapshot();let blob;
     if(format==='png'){
-      const canvas=makeCanvas(960);painter(canvas,source)(0,false);
+      const canvas=makeCanvas(960);await painter(canvas,source)(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
+     }else if(format==='svg'){
+      renderLivingScene(source.clone,source.phase,source.config);
+      source.clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      blob=new Blob([new XMLSerializer().serializeToString(source.clone)],{type:'image/svg+xml'});
     }else if(format==='gif')blob=await encodeGif(source);
     else if(format==='mp4')blob=await encodeMp4(source);
     else throw new Error('Unknown export format.');
-    download(blob,'bouquet-'+name+'.'+format);
+    const filename='bouquet-'+name+'.'+format;prepareAsset(blob,filename);download(blob,filename);
     status.textContent=format.toUpperCase()+' ready. Check your downloads.';
   }catch(error){status.textContent=error.message || 'Export failed. Try again.';console.error(error);}
   finally{busy=false;updateButtons();}

@@ -1,0 +1,90 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {normalizeConfig,evaluateScene,windPose,flowerWind,presets,species,gardenSpecies,woodlandSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
+import {creatureArt,creatureDefs} from '../public/bouquet/living-creatures.js';
+test('eight species use individually authored fore/hind geometries with distinct pigmentation',()=>{
+ assert.equal(species.length,8);
+ const outlines=species.map(k=>creatureArt(k).match(/<path d="([^"]+)"/)[1]);
+ assert.equal(new Set(outlines).size,8);
+ for(const k of [...species,'firefly']){
+  const svg=creatureArt(k);assert.ok(svg.length>1300,k);
+  assert.equal((svg.match(/data-wing=/g)||[]).length,2);
+  assert.ok(!/NaN|Infinity|undefined|<image|<script|https?:/.test(svg));
+ }
+ assert.ok(creatureDefs.includes('living-firefly-halo'));
+});
+test('all presets deterministically close their loop at phase 1 and remain finite',()=>{
+ for(const preset of Object.keys(presets)){
+  const c=normalizeConfig({preset,wind:1});
+  assert.deepEqual(evaluateScene(c,0),evaluateScene(c,1));
+  assert.deepEqual(evaluateScene(c,.25),evaluateScene(c,1.25));
+  for(let i=0;i<120;i++){
+   const s=evaluateScene(c,i/120);
+   assert.deepEqual(s,evaluateScene(c,i/120));
+   for(const a of s.creatures){assert.ok(Number.isFinite(a.x+a.y+a.angle+a.open));assert.ok(a.open>0&&a.open<=1);}
+  }
+ }
+});
+test('configuration fails safely for malformed shared state and bounds resource counts',()=>{
+ const c=normalizeConfig({preset:'__proto__',types:['firefly','firefly','<svg>',null],count:100000,particles:100000,wind:NaN,duration:-1});
+ assert.equal(c.preset,'vintage');assert.deepEqual(c.types,['firefly']);assert.equal(c.count,12);assert.equal(c.particles,24);assert.equal(c.wind,0);assert.equal(c.duration,4);
+ assert.deepEqual(evaluateScene({...c,enabled:false},.5).creatures,[]);
+ assert.equal(normalizeConfig(null).preset,'vintage');
+});
+test('wind keeps tie fixed and maintains exact bloom-to-stalk joint',()=>{
+ const base=[130,220,30,.8],theta=base[2]*Math.PI/180;
+ const joint=[130-.8*76*Math.sin(theta),220+.8*76*Math.cos(theta)];
+ const path=[...joint,120,300,230,440,238,492];
+ for(let i=0;i<=100;i++){
+  const v=windPose(base,path,i/100,1,43,1),[x,y,a,s]=v.base,rad=a*Math.PI/180;
+  assert.ok(Math.hypot(v.path[0]-(x-s*76*Math.sin(rad)),v.path[1]-(y+s*76*Math.cos(rad)))<1e-9);
+  assert.deepEqual(v.path.slice(-2),path.slice(-2));
+ }
+ assert.deepEqual(windPose(base,path,.4,0,43,1).path,path);
+});
+test('export uses shared SVG renderer and retains global adaptive palette',()=>{
+ const source=readFileSync(new URL('../public/bouquet/export.js',import.meta.url),'utf8');
+ assert.ok(source.includes('renderLivingScene(source.clone,phase,source.config)'));
+ assert.ok(source.includes('gifPalette(samples)'));
+ assert.ok(!source.includes('Export-only ambient motion'));
+});
+
+import {ornamentArt} from '../public/bouquet/living-ornaments.js';
+test('garden anatomy and fourteen decorative studies are distinct and bounded',()=>{assert.equal(gardenSpecies.length,8);assert.equal(Object.keys(ornamentNames).length,14);const kinds=[...gardenSpecies,...species,'firefly'];assert.equal(normalizeConfig({types:kinds}).types.length,17);assert.equal(normalizeConfig({ornaments:Object.keys(ornamentNames)}).ornaments.length,4);for(const k of gardenSpecies){const art=creatureArt(k);assert.ok(art.length>1000);assert.ok(!/NaN|undefined|<image|<script/.test(art));}for(const k of Object.keys(ornamentNames))assert.ok(ornamentArt(k).length>500,k);});
+
+test('ten woodland studies have unique SVG, bounded configuration and deterministic motion',()=>{assert.equal(woodlandSpecies.length,10);const kinds=[...species,...gardenSpecies,'firefly',...woodlandSpecies];assert.equal(normalizeConfig({types:kinds}).types.length,27);for(const k of woodlandSpecies){const art=creatureArt(k,'test-'+k);assert.ok(art.length>1500,k);assert.ok(art.includes('data-woodland-part'),k);assert.ok(!/NaN|undefined|<image|<script/.test(art),k);}const c=normalizeConfig({types:woodlandSpecies,count:10,preset:'woodland'});assert.deepEqual(evaluateScene(c,0),evaluateScene(c,1));assert.ok(evaluateScene(c,.3).creatures.every(a=>a.woodland&&a.crawler));});
+
+test('woodland pigment layers are local, deterministic and bounded',()=>{for(const k of woodlandSpecies){const a=creatureArt(k,'first'),b=creatureArt(k,'second');assert.equal(a,creatureArt(k,'first'));assert.ok(a.length>10000&&a.length<300000,k);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,k);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')),k);for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),k);assert.ok(a.includes('radialGradient'),k);}});
+
+test('all butterfly views include species-specific ventral pigment and local references',()=>{const a=species.map(k=>creatureArt(k,k));for(const svg of a){assert.equal((svg.match(/data-ventral=/g)||[]).length,2);const ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);for(const ref of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),ref[1]);}assert.equal(new Set(a.map(svg=>svg.split('data-ventral=')[1])).size,8);});
+
+import {insectMotion,woodlandMotion,partPose} from '../public/bouquet/living-motion.js';
+test('motion profiles close exactly, remain bounded and expose distinct phases',()=>{for(const k of [...species,...gardenSpecies,'firefly']){const states=new Set();for(let i=0;i<120;i++){const a=insectMotion(k,i/120,.23,8,1,'mixed');assert.ok(a.open>0&&a.open<=1&&a.landing>=0&&a.landing<=1,k);states.add(a.stage);}assert.deepEqual(insectMotion(k,0,.23,8,1,'mixed'),insectMotion(k,1,.23,8,1,'mixed'));if(!['ladybird','beetle','snail'].includes(k))assert.ok(states.size>=3,k);}for(const k of woodlandSpecies){const a=woodlandMotion(k,0,0),b=woodlandMotion(k,1,0);assert.deepEqual(a,b);for(let i=0;i<120;i++){const pose=woodlandMotion(k,i/120,1);assert.ok(Number.isFinite(pose.x+pose.y+pose.stretch+partPose(k,'feet',i/120,1,pose)));}}});
+
+test('motion bounds and stationary phases remain coherent',()=>{for(const k of [...species,...gardenSpecies,'firefly'])for(const offset of [0,.23,.99])for(const wingbeat of [0,1,2])for(let i=0;i<=240;i++){const a=insectMotion(k,i/240,offset,8,wingbeat,'mixed');assert.ok(a.rest>=0&&a.rest<=1&&a.landing>=0&&a.landing<=1,k);if(!wingbeat)assert.equal(a.wingAngle,0,k);}for(const k of ['bunny','lopBunny','frog','robin']){for(let i=0;i<239;i++){const a=woodlandMotion(k,i/240,0),b=woodlandMotion(k,(i+1)/240,0);if(a.air===0&&b.air===0)assert.ok(Math.abs(a.x-b.x)<1e-8,k);}assert.deepEqual(woodlandMotion(k,0,0),woodlandMotion(k,1,0));}for(const k of woodlandSpecies){const a=woodlandMotion(k,.1,0,'resting'),b=woodlandMotion(k,.5,0,'resting');assert.equal(a.x,b.x,k);assert.equal(a.y,b.y,k);}});
+
+import {creatureRoster} from '../public/bouquet/living-scene.js';
+test('individual creature edits preserve stable identities, poses and old preset compatibility',()=>{
+ const c=normalizeConfig({preset:'woodland'}),a=creatureRoster(c);assert.equal(a.length,4);
+ const before=evaluateScene(c,.35).creatures;
+ const next=normalizeConfig({...c,instances:a.filter(x=>x.id!==1)});
+ assert.equal(next.count,3);assert.deepEqual(evaluateScene(next,.35).creatures,before.filter(x=>x.id!==1));
+ const edited=normalizeConfig({...next,instances:next.instances.map(x=>x.id===2?{...x,dx:1e6,dy:-1e6,size:9,behavior:'resting'}:x)});
+ assert.equal(edited.instances[1].dx,180);assert.equal(edited.instances[1].dy,-180);assert.equal(edited.instances[1].size,1.8);
+ assert.deepEqual(normalizeConfig(edited),edited);assert.equal(normalizeConfig({...c,instances:[]}).count,0);
+ assert.equal(normalizeConfig({...c,instances:[a[0],a[0],{id:5,kind:'<script>'}]}).count,1);
+});
+
+test('flower sway is independent, optional, backward compatible and loops exactly',()=>{
+ const base=[130,220,30,.8],path=[110,260,120,300,230,440,238,492];
+ const stable=normalizeConfig({wind:.8,flowerMotion:false}),moving=normalizeConfig({...stable,flowerMotion:true});
+ assert.equal(normalizeConfig().flowerMotion,false);assert.equal(flowerWind({wind:.8}),.8);
+ assert.equal(flowerWind(stable),0);assert.equal(flowerWind({...moving,enabled:false}),0);
+ assert.equal(flowerWind(moving),.8);assert.deepEqual(normalizeConfig(moving),moving);
+ assert.deepEqual(windPose(base,path,.25,flowerWind(stable),43,1),{base,path,da:0});
+ assert.deepEqual(windPose(base,path,.75,flowerWind(stable),43,1),{base,path,da:0});
+ assert.deepEqual(windPose(base,path,0,flowerWind(moving),43,1),windPose(base,path,1,flowerWind(moving),43,1));
+ assert.ok(JSON.stringify(windPose(base,path,.25,flowerWind(moving),43,1))!==JSON.stringify(windPose(base,path,.75,flowerWind(moving),43,1)));
+ assert.deepEqual(evaluateScene(stable,.3),evaluateScene(moving,.3));
+});

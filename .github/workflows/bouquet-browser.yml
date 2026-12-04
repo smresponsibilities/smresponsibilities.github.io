@@ -14,7 +14,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -24,9 +24,11 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
       - name: SVG catalog and export regressions
-        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs
+        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs
       - name: Chromium editor and attachment regression
         run: node --test tests/bouquet-browser.test.mjs
+      - name: Living scene browser and export review
+        run: node --test tests/bouquet-living-browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
