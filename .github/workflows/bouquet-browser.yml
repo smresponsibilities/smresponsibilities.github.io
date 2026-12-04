@@ -25,6 +25,22 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - name: SVG catalog and export regressions
         run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs
+      - name: Checkout immediate pre-redraw animal source
+        uses: actions/checkout@v5
+        with:
+          ref: 7f9a90c14ef07a32ae93f20625aeb1d70ed263f3
+          path: .animal-before
+          sparse-checkout: public/bouquet
+      - name: Woodland geometry-only and colored before-after evidence
+        run: node --test tests/bouquet-animal-structure-browser.test.mjs
+      - name: Upload early woodland structure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-woodland-structure
+          path: artifacts/bouquet/woodland-structure/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Chromium editor and attachment regression
         run: node --test tests/bouquet-browser.test.mjs
       - name: Living scene browser and export review
