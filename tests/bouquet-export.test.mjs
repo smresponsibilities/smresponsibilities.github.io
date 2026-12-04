@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync(new URL('../public/bouquet/export.js',import.meta.url),'utf8');
-const encoderSource=source.slice(source.indexOf('function gifEncoder('),source.indexOf('const sleep ='));
-const gifEncoder=vm.runInNewContext(encoderSource+'\ngifEncoder',{Blob,Uint8Array});
-test('GIF encodes a loop, timed frames and exact RGB332 indices after dictionary resets',async()=>{
-  const w=64,h=64,encoder=gifEncoder(w,h,8),expected=[];
+const encoderSource=source.slice(source.indexOf('function gifPalette('),source.indexOf('const sleep ='));
+const {gifEncoder,gifPalette}=vm.runInNewContext(encoderSource+'\n({gifEncoder,gifPalette})',{Blob,Uint8Array});
+test('GIF encodes a loop, timed frames and exact palette indices after dictionary resets',async()=>{
+  const w=64,h=64,palette=Array.from({length:256},(_,i)=>[i,i,i]),encoder=gifEncoder(w,h,8,palette),expected=[];
   let seed=41;
   for(let frame=0;frame<3;frame++){
     const rgba=new Uint8Array(w*h*4),indices=[];
     for(let i=0;i<rgba.length;i+=4){
       for(let c=0;c<3;c++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;rgba[i+c]=frame===0?0:seed>>>24;}
       rgba[i+3]=255;
-      indices.push((rgba[i]&224)|((rgba[i+1]&224)>>3)|(rgba[i+2]>>6));
+      indices.push(Math.round((2*rgba[i]+4*rgba[i+1]+3*rgba[i+2])/9));
     }
     expected.push(indices);encoder.frame(rgba);
   }
@@ -86,4 +86,10 @@ test('bow styles are independent SVG layers and pink wrap uses smooth paths',()=
   assert.ok(studio.includes('currentBow = previous.bow'));
   assert.ok(studio.includes("currentWrap === 'satin' ? 'translate(11 23)'"));
   assert.ok(studio.includes("controls.bow.addEventListener('change'"));
+});
+
+test('adaptive palette preserves subtle dark background colors',()=>{
+ const rgba=new Uint8Array(256*4);for(let i=0;i<256;i++){rgba.set([16+(i%32),28+(i%32),37+(i%32),255],i*4);}
+ const palette=gifPalette(rgba);assert.equal(palette.length,256);
+ for(let i=0;i<rgba.length;i+=4){const error=Math.min(...palette.map(p=>Math.max(...p.map((v,c)=>Math.abs(v-rgba[i+c])))));assert.ok(error<=3,'dark gradient error '+error);}
 });
