@@ -21,7 +21,7 @@ export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
  const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,17):[...new Set(p.types)];
- return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,
+ return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,pin:Math.round(valid(input.pin,-1,-1,59)),
  count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
  behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
@@ -155,7 +155,8 @@ export function renderLivingScene(root,t,input){
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
-  const anchor=a.kind==='snail'?null:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?a.rest:0;
+  const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail',target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
+  const anchor=a.kind==='snail'?null:target?.dataset.livingCategory==='Flowers'?target:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?(target===anchor?1:a.rest):0;
   if(a.kind==='snail'){x=75+8*Math.sin(TAU*s.phase+a.anchor);y=530;angle=0;}
   if(anchor){
    const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;

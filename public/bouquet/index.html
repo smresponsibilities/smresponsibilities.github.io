@@ -256,7 +256,7 @@
       </svg>
     </div>
     <section class="controls" aria-label="Bouquet controls">
-      <div class="studio-toolbar"><button id="undo" disabled>Undo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
+      <div class="studio-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
       <fieldset class="export-panel">
         <legend>Save your bouquet</legend>
         <div class="export-buttons">
@@ -274,6 +274,7 @@
         <label for="living-preset">Atmosphere</label><select id="living-preset"><option value="romantic">Romantic</option><option value="enchanted">Enchanted garden</option><option value="spring">Spring meadow</option><option value="moonlit">Moonlit garden</option><option value="autumn">Autumn</option><option value="winter">Winter</option><option value="vintage">Vintage botanical</option><option value="celestial">Celestial</option><option value="rain">Rain garden</option><option value="morning">Morning garden</option></select>
         <fieldset><legend>Living creatures</legend><div id="living-types" class="living-types"></div></fieldset>
         <label for="living-behavior">Behavior</label><select id="living-behavior"><option value="mixed">Fly and rest</option><option value="resting">Rest on flowers</option><option value="flight">Flight</option></select>
+        <div class="row"><button type="button" id="living-pin">Pin first creature to selected flower</button><button type="button" id="living-unpin">Unpin</button></div>
         <label for="living-count">Creature quantity</label><div class="living-range"><input id="living-count" type="range" min="0" max="12" step="1"><output for="living-count"></output></div>
 <label for="living-size">Creature size</label><div class="living-range"><input id="living-size" type="range" min="0.45" max="1.6" step="0.05"><output for="living-size"></output></div>
 <label for="living-speed">Flight speed</label><div class="living-range"><input id="living-speed" type="range" min="0.5" max="2" step="0.1"><output for="living-speed"></output></div>

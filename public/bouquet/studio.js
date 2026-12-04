@@ -122,7 +122,8 @@ let stems = [];
 let selected;
 let drag;
 let nextId = 0;
-const history = [];
+const history = [],redoHistory=[];
+const redoButton=document.getElementById('redo');
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
 let currentBow = 'auto';
@@ -143,6 +144,7 @@ function stateSnapshot() {
 }
 function remember() {
   history.push(stateSnapshot());
+  redoHistory.length=0;redoButton.disabled=true;
   if (history.length > 30) history.shift();
   controls.undo.disabled = false;
 }
@@ -150,10 +152,12 @@ function remember() {
 function undo() {
   const previous = history.pop();
   if (!previous) return;
+  redoHistory.push(stateSnapshot());redoButton.disabled=false;
   restoreState(previous);
   controls.undo.disabled = !history.length;
   controls.status.textContent = 'Last edit undone.';
 }
+function redo(){const next=redoHistory.pop();if(!next)return;history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';}
 function restoreState(previous) {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
@@ -358,6 +362,7 @@ function renderMessage(){
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
+  if(arguments.length===0)livingConfig={...livingConfig,pin:-1};
   clearHover();
   drag = undefined;
   for (const stem of stems) {
@@ -523,15 +528,18 @@ function syncAmbientMotion(){
  livingPause.disabled=motionPreference.matches||!livingConfig.enabled;
 }
 function setLivingConfig(config){
- livingConfig=normalizeConfig(config);livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
+ livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
  for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
  for(const check of livingTypes.querySelectorAll('input'))check.checked=livingConfig.types.includes(check.value);
  paintLiving();syncAmbientMotion();
 }
+function adjustPinAfterRemoval(index){if(livingConfig.pin===index)livingConfig.pin=-1;else if(livingConfig.pin>index)livingConfig.pin--;document.getElementById('living-unpin').disabled=livingConfig.pin<0;}
 function editLiving(patch){remember();setLivingConfig({...livingConfig,...patch});}
 livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
 livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
 livingBehavior.addEventListener('change',()=>editLiving({behavior:livingBehavior.value}));
+document.getElementById('living-pin').addEventListener('click',()=>{if(!selected||selected.bloom.dataset.livingCategory!=='Flowers'){controls.status.textContent='Select a flower to pin a creature.';return;}editLiving({pin:stems.indexOf(selected)});controls.status.textContent='First creature pinned to the selected flower.';});
+document.getElementById('living-unpin').addEventListener('click',()=>editLiving({pin:-1}));
 livingTypes.addEventListener('change',()=>editLiving({types:Array.from(livingTypes.querySelectorAll('input:checked'),n=>n.value)}));
 for(const k of livingKeys){
  const f=livingFields[k];f.addEventListener('input',()=>{f.nextElementSibling.value=f.value;});
@@ -631,6 +639,7 @@ try {
     if(i<0||j<0||j>=stems.length)return;
     remember();
     [stems[i],stems[j]]=[stems[j],stems[i]];
+    if(livingConfig.pin===i)livingConfig.pin=j;else if(livingConfig.pin===j)livingConfig.pin=i;
     for(const stem of stems){svg.querySelector('#stems').append(stem.branch);svg.querySelector('#blooms').append(stem.bloom);}
     refreshList(selected);paintLiving();
   };
@@ -704,7 +713,7 @@ try {
     remember();
     const stem=selected||stems.at(-1);
     const index=stems.indexOf(stem);
-    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);refreshList(stems[Math.min(index,stems.length-1)]);paintLiving();
+    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);adjustPinAfterRemoval(index);refreshList(stems[Math.min(index,stems.length-1)]);paintLiving();
   });
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     const state=stateSnapshot();delete state.selectedIndex;
@@ -721,18 +730,19 @@ try {
     const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
     remember();
     const template=presets[currentPreset].map(([kind,x,y,angle,view,scale=1])=>[kind,Math.round(Math.max(36,Math.min(444,x+(random()-.5)*38))),Math.round(Math.max(56,Math.min(430,y+(random()-.5)*34))),Math.round(angle+(random()-.5)*24),view,Math.min(1.5,Math.max(.35,scale*(.9+random()*.2)))]);
-    renderArrangement(template);
+    livingConfig.pin=-1;renderArrangement(template);
   });
   controls.reset.addEventListener('click', () => {
     remember();
     renderArrangement();
     controls.status.textContent = 'Arrangement reset.';
   });
-  controls.undo.addEventListener('click', undo);
+  controls.undo.addEventListener('click', undo);redoButton.addEventListener('click',redo);
   document.addEventListener('keydown', event => {
-    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.key.toLowerCase() !== 'z' || !history.length) return;
+    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' || event.target.matches('input,textarea,select')) return;
+    if(event.shiftKey? !redoHistory.length:!history.length)return;
     event.preventDefault();
-    undo();
+    if(event.shiftKey)redo();else undo();
   });
   controls.remove.addEventListener('click', () => {
     remember();
@@ -741,7 +751,7 @@ try {
     selected.branch.remove();
     selected.bloom.remove();
     removeVariant(selected);
-    stems.splice(index, 1);
+    stems.splice(index, 1);adjustPinAfterRemoval(index);
     refreshList(stems[Math.min(index, stems.length - 1)]);paintLiving();
   });
   renderBackground();
