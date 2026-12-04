@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=14">
+<link rel="stylesheet" href="./studio.css?v=15">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -144,6 +144,21 @@
             <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
             <ellipse cy="-29" rx="7" ry="11"/><ellipse cx="-10" cy="-15" rx="11" ry="7" transform="rotate(24 -10 -15)"/><ellipse cx="10" cy="-9" rx="11" ry="7" transform="rotate(-24 10 -9)"/><ellipse cx="-12" cy="3" rx="12" ry="8" transform="rotate(22 -12 3)"/><ellipse cx="9" cy="11" rx="12" ry="8" transform="rotate(-22 9 11)"/>
           </g>
+        
+          <!-- Hand-drawn paper and ribbon palettes for the five editable wrappers. -->
+          <linearGradient id="kraft-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2b2"/><stop offset=".46" stop-color="#dfad73"/><stop offset="1" stop-color="#a96739"/></linearGradient>
+          <linearGradient id="cream-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9e9"/><stop offset=".52" stop-color="#f0dfbc"/><stop offset="1" stop-color="#c9a77c"/></linearGradient>
+          <linearGradient id="cocoa-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98549"/><stop offset=".55" stop-color="#9a6338"/><stop offset="1" stop-color="#664022"/></linearGradient>
+          <linearGradient id="red-bow" x2="1" y2="1"><stop stop-color="#d05863"/><stop offset=".45" stop-color="#9d2538"/><stop offset="1" stop-color="#531924"/></linearGradient>
+          <linearGradient id="gold-bow" x2="1" y2="1"><stop stop-color="#fff1bd" stop-opacity=".83"/><stop offset=".48" stop-color="#d4a23f" stop-opacity=".85"/><stop offset="1" stop-color="#fbe2a5" stop-opacity=".72"/></linearGradient>
+          <linearGradient id="linen-paper" x2="1" y2="1"><stop stop-color="#f1e7d3"/><stop offset=".48" stop-color="#d6c1a4"/><stop offset="1" stop-color="#9d8469"/></linearGradient>
+          <pattern id="paper-flecks" width="19" height="23" patternUnits="userSpaceOnUse"><path d="M2 5h2m7 12h3M16 2h1M5 21h2" stroke="#694c30" stroke-opacity=".16" stroke-width=".7"/></pattern>
+          <pattern id="pixel-paper-dots" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0h2v2H0zM4 4h2v2H4z" fill="#d85c8a" opacity=".5"/></pattern>
+          <g id="twine-tie" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M231 490Q249 501 267 487M238 493C217 473 184 466 190 485C194 500 224 501 238 493C254 470 292 464 291 482C290 502 253 502 238 493M238 496Q223 534 202 560M243 495Q254 526 275 556" stroke="#785536" stroke-width="6"/>
+            <path d="M231 489Q249 499 267 486M238 492C217 472 184 465 190 484C194 499 224 500 238 492C254 469 292 463 291 481C290 501 253 501 238 492M238 495Q223 533 202 559M243 494Q254 525 275 555" stroke="#ecd0a5" stroke-width="3"/>
+            <ellipse cx="239" cy="493" rx="6" ry="5" fill="#d6b184" stroke="#785536" stroke-width="1.3"/>
+          </g>
         </defs>
         <ellipse cx="240" cy="554" rx="207" ry="35" fill="url(#wrap-shadow)"/>
         <g id="fireflies" aria-hidden="true" pointer-events="none"></g>
@@ -155,6 +170,31 @@
         <g id="satin-back">
           <path d="M53 312C65 288 59 268 43 256C93 235 133 282 168 269C187 261 202 231 199 209C256 195 268 272 320 270C358 267 388 233 438 247C415 260 412 283 424 309C383 388 313 462 248 523C169 446 92 394 53 312Z" fill="url(#satin-back-color)"/>
           <path d="M48 256C96 244 135 290 174 271M204 211C241 214 255 260 282 271M434 248C403 242 372 269 349 273" fill="none" stroke="#e1abb7" stroke-opacity=".4" stroke-width="1.2"/>
+        </g>
+
+        <g id="kraft-back" style="display:none" pointer-events="none">
+          <path d="M238 501L42 315 58 208 264 25 445 207 452 314Z" fill="url(#kraft-paper)" stroke="#a9774c" stroke-width="1.4"/>
+          <path d="M42 315L58 208 238 501 452 314 445 207 290 416Z" fill="#ad733d" opacity=".37"/>
+          <path d="M264 25L278 57 445 207" fill="none" stroke="#ffe8c5" stroke-width="2"/>
+        </g>
+        <g id="ivory-back" style="display:none" pointer-events="none">
+          <path d="M238 502L35 310 48 223 91 195 83 155 167 103 218 115 267 70 350 95 383 150 442 193 457 286 420 349Z" fill="url(#cream-paper)" stroke="#937857" stroke-width="1.5"/>
+          <path d="M35 310L91 195 238 502M457 286L383 150 238 502" fill="none" stroke="#b89c72" stroke-width="2"/>
+          <path d="M91 195L83 155 167 103 218 115M267 70L350 95 383 150" fill="none" stroke="#fff9e9" stroke-width="4"/>
+        </g>
+        <g id="sun-kraft-back" style="display:none" pointer-events="none">
+          <path d="M238 502L30 303 75 252 64 192Q195 102 358 134L448 224 432 331Z" fill="url(#cocoa-paper)" stroke="#80502d" stroke-width="1.4"/>
+          <path d="M42 303L75 252 238 502 432 331 448 224 306 389Z" fill="#754524" opacity=".48"/>
+          <path d="M84 191Q212 116 351 143" stroke="#ebc58a" stroke-opacity=".55" stroke-dasharray="2 9" stroke-linecap="round" stroke-width="2.5" fill="none"/>
+        </g>
+        <g id="pixel-pink-back" style="display:none" pointer-events="none" shape-rendering="crispEdges">
+          <path d="M32 304V272H48V232H68V144H100V128H148V112H204V128H252V100H316V88H380V104H412V192H432V252H456V304L248 504Z" fill="#ffb5d1" stroke="#a92d60" stroke-width="3"/>
+          <path d="M32 304V272H48V232H68V144H100V128H148V112H204V128H252V100H316V88H380V104H412V192H432V252H456V304L248 504Z" fill="url(#pixel-paper-dots)"/>
+          <path d="M76 152H100V136H148V120H196M260 108H316V96H380" fill="none" stroke="#ffe5ef" stroke-width="4"/>
+        </g>
+        <g id="linen-back" style="display:none" pointer-events="none">
+          <path d="M238 502L52 323 70 239 108 205 132 233 181 172 220 209 276 164 321 212 369 195 427 251 442 315Z" fill="url(#linen-paper)" stroke="#a89072" stroke-width="1.4"/>
+          <path d="M70 239L108 205 132 233M181 172L220 209M276 164L321 212M369 195L427 251" fill="none" stroke="#f6eddf" stroke-width="5" stroke-linecap="round"/>
         </g>
         <g id="stems"></g>
         <g id="mesh-front" pointer-events="none">
@@ -190,18 +230,57 @@
           <path d="M249 515C221 486 177 482 193 505C201 518 226 520 249 515C270 489 319 485 306 504C297 519 271 521 249 515C232 535 215 562 183 561M249 516C257 540 295 543 309 564" fill="none" stroke="url(#ribbon)" stroke-width="7" stroke-linecap="round"/>
           <ellipse cx="249" cy="515" rx="9" ry="5.5" fill="#e4c6a6" transform="rotate(-17 249 515)"/>
         </g>
+
+        <g id="kraft-front" style="display:none" pointer-events="none">
+          <path id="kraft-face" d="M42 315L154 359 241 390 449 313 381 407 260 494 278 580 232 593 191 578 221 494 109 407Z" fill="url(#kraft-paper)" stroke="#9f6b41" stroke-width="1.4"/>
+          <use href="#kraft-face" fill="url(#paper-flecks)"/>
+          <path d="M42 315L154 359 241 390 268 407 260 494 278 580 243 590 239 506Z" fill="#f6d09a"/>
+          <path d="M449 313L381 407 260 494 268 407Z" fill="#b67b45"/>
+          <path d="M109 407L221 494 191 578 232 593 230 504Z" fill="#c28a50"/>
+          <path d="M42 315L154 359 241 390 268 407 260 494M449 313L268 407" fill="none" stroke="#9f6b41" stroke-width="1.3"/>
+          <use href="#twine-tie"/>
+        </g>
+        <g id="ivory-front" style="display:none" pointer-events="none">
+          <path id="ivory-face" d="M35 307Q48 342 89 345L132 360 184 354 242 388 308 351 369 360Q426 342 456 304Q452 384 392 420L262 495 285 578Q244 596 192 578L220 495 92 429Q44 384 35 307Z" fill="url(#cream-paper)" stroke="#927758" stroke-width="1.5"/>
+          <path d="M35 307Q48 342 89 345Q117 338 132 360L242 388 220 495 92 429Q44 384 35 307Z" fill="#fff6e0" stroke="#b79a72" stroke-width="1.3"/>
+          <path d="M456 304Q426 342 369 360Q349 345 308 351L242 388 262 495 392 420Q452 384 456 304Z" fill="#e4cfa7" stroke="#b79a72" stroke-width="1.3"/>
+          <path d="M89 345Q73 370 105 380L220 495M369 360Q406 369 386 389L262 495M220 505L210 577M259 505L270 577" fill="none" stroke="#b79a72" stroke-width="2"/>
+          <path d="M238 491C216 469 177 467 174 482L179 509Q196 520 233 499C205 528 201 549 197 579L216 571 228 588Q226 533 240 506Q256 548 282 581L284 563 303 561Q270 530 246 500C278 517 302 511 307 498L303 479Q279 470 238 491Z" fill="url(#red-bow)" stroke="#641f2d" stroke-width="1.6"/>
+          <path d="M181 483Q205 480 232 493M246 494Q276 480 300 483M239 505L220 553M245 504L275 550" fill="none" stroke="#ed8585" stroke-opacity=".5" stroke-width="2"/>
+          <rect x="231" y="487" width="16" height="17" rx="5" fill="url(#red-bow)" stroke="#641f2d"/>
+        </g>
+        <g id="sun-kraft-front" style="display:none" pointer-events="none">
+          <path id="sun-kraft-face" d="M30 303Q82 346 128 330Q166 318 204 360Q244 379 279 350Q314 317 351 335Q399 343 448 288L419 375 266 493 292 570Q239 596 185 569L220 493 79 390Z" fill="url(#cocoa-paper)" stroke="#704728" stroke-width="1.5"/>
+          <path d="M79 390Q112 349 128 330Q166 318 204 360L238 495 185 569 220 493Z" fill="#c39159"/>
+          <path d="M279 350Q314 317 351 335L419 375 266 493 292 570 248 580 238 495Z" fill="#b07e49"/>
+          <path d="M204 360L238 495 248 580 232 584 224 506 175 363Z" fill="#e3b979" opacity=".55"/>
+          <path d="M30 303Q82 346 128 330M351 335Q399 343 448 288" stroke="#e5bb79" fill="none" stroke-width="2"/>
+          <path d="M239 492C209 463 166 470 183 494C196 515 219 506 239 492C260 465 313 463 306 488C299 515 263 509 239 492M238 495Q224 532 211 580L231 589 244 511Q254 553 289 576L306 559Q269 537 246 495" fill="none" stroke="url(#gold-bow)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse cx="239" cy="493" rx="9" ry="7" fill="#d2a14b"/>
+        </g>
+        <g id="pixel-pink-front" style="display:none" pointer-events="none" shape-rendering="crispEdges">
+          <path id="pixel-pink-face" d="M32 304H56V320H88V336H120V352H152V368H184V384H232V392H256V376H288V360H320V344H352V328H384V312H416V296H456V328H440V360H416V384H392V408H360V432H328V456H296V480H264V512H280V560H264V576H208V560H192V528H216V488H200V472H168V448H136V424H104V400H80V376H56V352H32Z" fill="#fbc3d7" stroke="#a92d60" stroke-width="3"/>
+          <use href="#pixel-pink-face" fill="url(#pixel-paper-dots)"/>
+          <path d="M56 320H88V336H120V352H152V368H184V384H232V392H256V416H232V448H216V488H200V472H168V448H136V424H104V400H80V376H56Z" fill="#ffdeea"/>
+          <path d="M456 328H440V360H416V384H392V408H360V432H328V456H296V480H264V512H248V464H272V440H304V416H336V392H368V368H400V344H432V328Z" fill="#ed85b0"/>
+          <path d="M228 488H204V472H176V480H164V504H176V516H200V504H220V520H208V540H196V564H208V552H220V532H236V504H248V524H264V544H276V560H288V540H276V520H264V504H284V516H308V504H320V480H308V472H280V488H252Z" fill="#fff1f5" stroke="#ad2862" stroke-width="3"/>
+          <rect x="228" y="484" width="24" height="20" fill="#f48cb6" stroke="#ad2862" stroke-width="3"/>
+        </g>
+        <g id="linen-front" style="display:none" pointer-events="none">
+          <path id="linen-face" d="M52 323L91 337 132 356 171 351 233 390 292 352 343 357 389 328 442 315 408 390 263 494 277 581Q236 592 192 578L219 494 82 390Z" fill="url(#linen-paper)" stroke="#a08b70" stroke-width="1.4"/>
+          <path d="M52 323L91 337 132 356 171 351 233 390 219 494 82 390Z" fill="#e8dbc4"/>
+          <path d="M442 315L389 328 343 357 292 352 233 390 263 494 408 390Z" fill="#c9b293"/>
+          <path d="M91 337L121 375 219 494M171 351L185 391 233 470M389 328L348 389 263 494M292 352L274 415 242 474M219 507L206 574M254 505L268 576" fill="none" stroke="#f7eee1" stroke-opacity=".8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M95 347L118 383 217 486M395 337L356 395 268 488M227 515L220 567" fill="none" stroke="#9c8264" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+          <use href="#twine-tie"/>
+        </g>
         <g id="blooms"></g>
       </svg>
-      <img id="cover-preview" alt="" hidden>
     </div>
     <section class="controls" aria-label="Bouquet controls">
       <div class="studio-toolbar"><button id="undo" disabled>Undo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
       <fieldset class="export-panel">
-        <legend>Bouquet covers &amp; save</legend>
-        <label for="cover-select">Cover style</label>
-        <select id="cover-select"><option value="editable">Original editable bouquet</option></select>
-        <input id="cover-local" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose missing cover image" hidden>
-        <p class="hint">Illustrated covers are ready-made artworks. Return to the original bouquet to edit individual stems.</p>
+        <legend>Save your bouquet</legend>
         <div class="export-buttons">
           <button type="button" data-export="png" disabled>Save PNG</button>
           <button type="button" data-export="gif" disabled>Save GIF</button>
@@ -223,7 +302,14 @@
         <option value="crescent">Asymmetrical crescent · Lily spray</option>
       </select>
       <label for="wrap">Wrap</label>
-      <select id="wrap"><option value="mesh">Natural mesh</option><option value="satin">Plum satin</option></select>
+      <select id="wrap">
+        <option value="mesh">Natural mesh</option><option value="satin">Plum satin</option>
+        <option value="kraft">Folded kraft &amp; twine</option>
+        <option value="ivory">Layered ivory &amp; burgundy bow</option>
+        <option value="sun-kraft">Warm brown paper &amp; gold ribbon</option>
+        <option value="pixel-pink">Pixel pink paper &amp; ribbon</option>
+        <option value="linen">Textured beige paper &amp; twine</option>
+      </select>
       <fieldset class="flower-picker">
         <legend>Add a flower or stem</legend>
         <div id="kind" class="flower-grid"></div>
@@ -257,6 +343,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=15"></script>
-<script type="module" src="./export.js?v=1"></script>
+<script type="module" src="./studio.js?v=16"></script>
+<script type="module" src="./export.js?v=2"></script>
 </html>
