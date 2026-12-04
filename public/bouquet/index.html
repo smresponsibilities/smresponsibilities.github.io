@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=34">
+<link rel="stylesheet" href="./studio.css?v=35">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -273,13 +273,14 @@
       <fieldset class="creature-quick-panel" aria-label="Add animals and insects"><legend>Animals &amp; butterflies</legend><p class="hint">Add individual creatures directly to your bouquet.</p><div class="row"><button type="button" id="quick-woodland">Woodland animals</button><button type="button" id="quick-butterflies">Butterfly garden</button></div><label for="quick-creature-kind">Choose a creature</label><div class="row"><select id="quick-creature-kind"><option value="">Loading creatures…</option></select><button type="button" id="quick-add-creature">Add</button></div><p id="quick-creature-status" class="hint" role="status" aria-live="polite"></p><button id="browse-dynamic-assets" type="button">Browse all illustrated animals</button><button id="quick-creature-settings" type="button">Motion &amp; animal settings</button></fieldset>
       <fieldset class="export-panel">
         <legend>Save your bouquet</legend>
+        <label for="export-aspect">Output shape</label><select id="export-aspect"><option value="portrait">Original portrait (4:5)</option><option value="square">Square (1:1)</option><option value="story">Story (9:16)</option></select>
         <div class="export-buttons">
           <button type="button" data-export="png" disabled>Save PNG</button><button type="button" data-export="png-transparent" disabled>Transparent PNG</button>
           <button type="button" data-export="gif" disabled>Save GIF</button>
           <button type="button" data-export="mp4" disabled>Save MP4</button>
           <button type="button" data-export="svg" disabled>Save SVG</button>
         </div>
-        <p class="hint">PNG: 960 × 1200, optional transparent background. MP4 uses fixed 24 FPS when supported; real-time fallback varies by device.</p>
+        <p class="hint">PNG: original 960 × 1200, square 960 × 960 or story 1080 × 1920; optional transparent background. MP4 uses fixed 24 FPS when supported; real-time fallback varies by device.</p>
         <p class="hint" id="mp4-note" hidden>MP4 is not supported by this browser. Try a current Safari or Chrome.</p>
         <p id="export-status" class="hint" role="status" aria-live="polite"></p>
         <div id="prepared-asset" class="prepared-asset" hidden><span id="prepared-name"></span><div class="row"><a id="prepared-download" download>Download again</a><button id="prepared-share" type="button" hidden>Share file</button><button id="prepared-clear" type="button">Clear</button></div><p class="hint">This file is a snapshot of your bouquet when exported. It is stored locally, not uploaded.</p></div>
@@ -288,7 +289,8 @@
         <legend>Share your bouquet</legend>
         <label for="share-url">Bouquet link</label>
         <input id="share-url" type="url" readonly placeholder="Generate a link to this bouquet" aria-label="Generated shareable bouquet URL">
-        <div class="row"><button id="share-bouquet" type="button">Copy link</button><button id="share-gift" type="button">Copy gift link</button><button id="native-share-bouquet" type="button" hidden>Share link</button><a id="open-share-url" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a></div>
+        <div class="row"><button id="share-bouquet" type="button">Copy link</button><button id="share-gift" type="button">Copy gift link</button><button id="make-qr" type="button">Gift QR</button><button id="native-share-bouquet" type="button" hidden>Share link</button><a id="open-share-url" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a></div>
+        <div id="gift-qr" hidden></div><button type="button" id="save-qr" hidden>Download QR SVG</button>
         <div class="row"><button id="save-design" type="button">Save design JSON</button><button id="load-design" type="button">Import design</button><input id="design-file" type="file" accept=".json,application/json" hidden></div>
         <label class="living-toggle"><input id="draft-auto" type="checkbox"> Autosave draft on this browser (includes gift message)</label><div class="row"><button id="draft-restore" type="button" disabled>Restore local draft</button><button id="draft-clear" type="button" disabled>Clear local draft</button></div><p class="hint" id="draft-status" role="status">Off by default. Nothing is uploaded.</p>
         <p class="hint" id="share-status" role="status" aria-live="polite">Anyone with the generated URL can recreate the bouquet and read its gift message. No account or upload needed.</p>
@@ -370,9 +372,10 @@
         <legend>Assets · flowers, animals & ornaments</legend>
         <label for="catalog-category">Asset category</label>
         <select id="catalog-category"><option>All</option><optgroup label="Original 2D"><option>2D assets</option><option>Flowers</option><option>Greenery</option><option>Accessories</option></optgroup><optgroup label="Dimensional 3D"><option>3D assets</option><option>3D flowers</option><option>3D greenery</option><option>3D accessories</option></optgroup><optgroup label="Living &amp; ornaments"><option>Living assets</option><option>Living creatures</option><option>Woodland animals</option><option>Butterflies &amp; moths</option><option>Garden creatures</option><option>Botanical ornaments</option></optgroup></select>
+        <div class="row"><label for="library-mode">Library</label><select id="library-mode"><option value="all">All assets</option><option value="favorites">Favorites</option><option value="recent">Recently used</option></select></div><label for="library-occasion">Occasion inspiration</label><select id="library-occasion"><option value="all">Any occasion</option><option value="romance">Romance</option><option value="gratitude">Gratitude</option><option value="wedding">Wedding</option><option value="celebration">Celebration</option><option value="sympathy">Remembrance</option><option value="nature">Botanical</option></select>
         <label for="catalog-search">Find an asset</label>
         <input id="catalog-search" type="search" placeholder="Search flowers, animals, ornaments…" autocomplete="off">
-        <p id="catalog-count" class="hint" aria-live="polite"></p><div id="kind" class="flower-grid"></div>
+        <p id="catalog-count" class="hint" aria-live="polite"></p><div id="kind" class="flower-grid"></div><label for="asset-choice">Asset details (select without adding)</label><select id="asset-choice"><option value="">Choose an asset</option></select><p id="asset-meaning" class="hint"></p><div class="row"><button id="asset-favorite" type="button" disabled>Add favorite</button><button id="asset-download" type="button" disabled>Download asset SVG</button></div>
       </fieldset>
       <p id="status" role="status"></p>
       <div class="edit-controls">
@@ -409,6 +412,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=41"></script>
-<script type="module" src="./export.js?v=33"></script>
+<script type="module" src="./studio.js?v=42"></script>
+<script type="module" src="./export.js?v=34"></script>
 </html>

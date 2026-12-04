@@ -6,6 +6,8 @@ import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
 import {curatedPresets} from './curated-presets.js?v=1';
+import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
+import {baseAsset,matchesOccasion,meanings} from './asset-library.js?v=1';
 const svg = document.querySelector('#bouquet');
 let giftView=false,scheduleDraft=()=>{};
 const controls = Object.fromEntries(
@@ -152,7 +154,7 @@ function stateSnapshot() {
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
 }
-function invalidateShare(){const field=document.getElementById('share-url'),link=document.getElementById('open-share-url');if(field?.value){field.value='';link.hidden=true;link.removeAttribute('href');document.getElementById('share-status').textContent='Bouquet changed. Copy a new link to share the latest version.';}}
+function invalidateShare(){document.getElementById('gift-qr').hidden=true;document.getElementById('gift-qr').replaceChildren();document.getElementById('save-qr').hidden=true;const field=document.getElementById('share-url'),link=document.getElementById('open-share-url');if(field?.value){field.value='';link.hidden=true;link.removeAttribute('href');document.getElementById('share-status').textContent='Bouquet changed. Copy a new link to share the latest version.';}}
 function remember() {
   invalidateShare();
   history.push(stateSnapshot());
@@ -771,14 +773,25 @@ try {
    button.addEventListener('click',()=>{if(type==='creature')addCreature(kind);else{if(livingConfig.ornaments.includes(kind)){chooseQuick('o:'+kind,true);return;}if(livingConfig.ornaments.length>=4){controls.status.textContent='Maximum four ornaments. Delete one first.';return;}editLiving({enabled:true,ornaments:[...livingConfig.ornaments,kind]});chooseQuick('o:'+kind,true);controls.status.textContent=name+' added.';}});
    controls.kind.append(button);if(tileObserver)tileObserver.observe(button);
   }
-  document.getElementById('browse-dynamic-assets').addEventListener('click',()=>{const category=document.getElementById('catalog-category');category.value='Living creatures';document.getElementById('catalog-search').value='';filterCatalog();document.querySelector('.flower-picker').scrollIntoView({block:'start'});category.focus({preventScroll:true});});
+  document.getElementById('browse-dynamic-assets').addEventListener('click',()=>{const category=document.getElementById('catalog-category');category.value='Living creatures';document.getElementById('catalog-search').value='';libraryMode.value='all';occasion.value='all';filterCatalog();document.querySelector('.flower-picker').scrollIntoView({block:'start'});category.focus({preventScroll:true});});
+  const libraryMode=document.getElementById('library-mode'),occasion=document.getElementById('library-occasion'),assetChoice=document.getElementById('asset-choice'),favoriteButton=document.getElementById('asset-favorite'),meaning=document.getElementById('asset-meaning');
+  const tiles=[...controls.kind.children],byId=new Map(tiles.map(n=>[n.dataset.assetId,n]));
+  function readKeys(key){try{const a=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(a)?[...new Set(a.filter(id=>byId.has(id)))]:[];}catch{return [];}}
+  let favorites=readKeys('bouquet:favorites'),recent=readKeys('bouquet:recent').slice(0,24);
+  function persistKeys(key,values){try{localStorage.setItem(key,JSON.stringify(values));}catch{}}
+  for(const tile of tiles)assetChoice.add(new Option(tile.dataset.assetName+' · '+tile.dataset.category,tile.dataset.assetId));
+  function syncAssetChoice(){const id=assetChoice.value,tile=byId.get(id);favoriteButton.disabled=!tile;document.getElementById('asset-download').disabled=!tile;favoriteButton.textContent=favorites.includes(id)?'Remove favorite':'Add favorite';meaning.textContent=tile?(meanings[baseAsset(tile.dataset.kind)]||''):' ';}
+  assetChoice.addEventListener('change',syncAssetChoice);syncAssetChoice();
+  controls.kind.addEventListener('click',event=>{const tile=event.target.closest('button[data-asset-id]');if(!tile)return;const id=tile.dataset.assetId;assetChoice.value=id;recent=[id,...recent.filter(k=>k!==id)].slice(0,24);persistKeys('bouquet:recent',recent);syncAssetChoice();if(libraryMode.value==='recent')filterCatalog();});
+  favoriteButton.addEventListener('click',()=>{const id=assetChoice.value;if(!byId.has(id))return;favorites=favorites.includes(id)?favorites.filter(k=>k!==id):[...favorites,id];persistKeys('bouquet:favorites',favorites);syncAssetChoice();filterCatalog();});
+  document.getElementById('asset-download').addEventListener('click',()=>{const tile=byId.get(assetChoice.value);if(!tile)return;const standalone=element('svg',{xmlns:svg.namespaceURI,viewBox:tile.querySelector('svg').getAttribute('viewBox'),width:512,height:512});const preview=element('g',{});renderAssetPreview(tile,preview);standalone.append(defs.cloneNode(true),preview);const a=document.createElement('a'),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(standalone)],{type:'image/svg+xml'}));a.href=url;a.download='bouquet-'+tile.dataset.assetType+'-'+tile.dataset.kind+'.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible?visible+' assets':'0 assets — no matches. Try another search or category.';
+    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query)||!matchesOccasion(button.dataset,occasion.value)||(libraryMode.value==='favorites'&&!favorites.includes(button.dataset.assetId))||(libraryMode.value==='recent'&&!recent.includes(button.dataset.assetId));if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible?visible+' assets':'0 assets — no matches. Try another search or category.';
   };
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
-  document.getElementById('catalog-search').addEventListener('input',filterCatalog);filterCatalog();
+  document.getElementById('catalog-search').addEventListener('input',filterCatalog);libraryMode.addEventListener('change',filterCatalog);occasion.addEventListener('change',filterCatalog);filterCatalog();
   for(const action of ['group','ungroup','left','right','up','down','mirror'])document.getElementById('layer-'+action).addEventListener('click',()=>editLayers(action));
   document.getElementById('layer-clear').addEventListener('click',()=>{layerPicked.clear();layerSignature='';syncLayers();});
   const reorder=delta=>{
@@ -873,6 +886,8 @@ try {
     catch(e){shareStatus.textContent=e.message;}
   });
   document.getElementById('share-gift').addEventListener('click',async()=>{try{const url=generateShare('gift');try{await navigator.clipboard.writeText(url);shareStatus.textContent='Gift link copied. The recipient opens a clean bouquet reveal.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the gift URL, or open it to preview.';}}catch(e){shareStatus.textContent=e.message;}});
+  let qrVersion=0;document.getElementById('make-qr').addEventListener('click',async()=>{const version=++qrVersion,raw=JSON.stringify(designState());try{const url=new URL(location.href);url.searchParams.set('view','gift');url.hash='bouquet-z='+await compactDesign(JSON.parse(raw));if(version!==qrVersion||raw!==JSON.stringify(designState()))return;const markup=qrSvg(url.href),panel=document.getElementById('gift-qr');panel.innerHTML=markup;panel.hidden=false;document.getElementById('save-qr').hidden=false;shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;shareStatus.textContent='QR generated locally. Anyone scanning it can read the gift.';}catch(e){shareStatus.textContent=e.message;}});
+  document.getElementById('save-qr').addEventListener('click',()=>{const q=document.querySelector('#gift-qr svg');if(!q)return;const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(q)],{type:'image/svg+xml'})),a=document.createElement('a');a.href=url;a.download='bouquet-gift-qr.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
   const nativeShare=document.getElementById('native-share-bouquet');nativeShare.hidden=typeof navigator.share!=='function';
   nativeShare.addEventListener('click',async()=>{try{const url=generateShare();await navigator.share({title:'A bouquet for you',url});shareStatus.textContent='Share sheet completed.';}catch(e){if(e.name!=='AbortError')shareStatus.textContent=e.message||'Copy the link instead.';}});
   document.getElementById('save-design').addEventListener('click',()=>{
@@ -928,10 +943,10 @@ try {
       if(data.stemOptions!==undefined&&(!Array.isArray(data.stemOptions)||data.stemOptions.length!==data.stems.length||!data.stemOptions.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.mirror==='boolean'&&typeof o.locked==='boolean'&&Number.isInteger(o.group)&&o.group>=0&&o.group<=60&&Object.keys(o).every(k=>['mirror','locked','group'].includes(k)))))throw Error('Invalid layer settings');
       return data;
   }
-  if(location.hash.startsWith('#bouquet=')){
+  if(location.hash.startsWith('#bouquet=')||location.hash.startsWith('#bouquet-z=')){
     try{
       if(location.hash.length>30000)throw Error('Link too large');
-      const data=validateDesign(JSON.parse(decodeURIComponent(location.hash.slice(9))));
+      const data=validateDesign(location.hash.startsWith('#bouquet-z=')?await expandDesign(location.hash.slice(11)):JSON.parse(decodeURIComponent(location.hash.slice(9))));
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
       if(new URL(location.href).searchParams.get('view')==='gift'){
        giftView=true;chooseQuick('');document.documentElement.classList.add('gift-view');

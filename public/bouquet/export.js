@@ -7,6 +7,7 @@ const svg = $('bouquet'), status = $('export-status');
 const buttons = Array.from(document.querySelectorAll('[data-export]'));
 let busy = false, prepared=null, offlineSupported=false;
 const avcConfig={codec:'avc1.42001f',width:720,height:900,framerate:24,bitrate:3500000,latencyMode:'realtime',avc:{format:'avc'}};
+const outputSize=(width,aspect)=>aspect==='story'?[width===960?1080:width===480?450:720,width===960?1920:width===480?800:1280]:aspect==='square'?[width,width]:[width,width*HEIGHT/WIDTH];
 async function probeOffline(){try{offlineSupported=!!(globalThis.VideoEncoder&&globalThis.VideoFrame&&(await VideoEncoder.isConfigSupported(avcConfig)).supported);}catch{offlineSupported=false;}updateButtons();$('mp4-note').hidden=offlineSupported||!!mp4Type();}
 function mp4Type() {
   if (!globalThis.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return '';
@@ -50,14 +51,21 @@ async function snapshot() {
     }
   });
   const config=normalizeConfig(JSON.parse(svg.dataset.livingConfig||'{}'));
-  return {clone,config,phase:Number(svg.dataset.livingPhase)||0,duration:config.duration/config.playback};
+  const aspect=$('export-aspect').value;
+  return {clone,config,aspect,phase:Number(svg.dataset.livingPhase)||0,duration:config.duration/config.playback};
 }
-function makeCanvas(width) {
+function makeCanvas(width,aspect='portrait') {
   const canvas = document.createElement('canvas');
-  canvas.width = width; canvas.height = width * HEIGHT / WIDTH;
+  [canvas.width,canvas.height]=outputSize(width,aspect);
   return canvas;
 }
+function setOutputView(clone,aspect,width,height,transparent=false){
+ clone.setAttribute('width',width);clone.setAttribute('height',height);
+ const w=aspect==='square'?600:480,h=aspect==='story'?480*16/9:600,x=(480-w)/2,y=(600-h)/2;clone.setAttribute('viewBox',[x,y,w,h].join(' '));
+ clone.querySelector('#export-padding')?.remove();if(!transparent&&aspect!=='portrait'){const rect=document.createElementNS(clone.namespaceURI,'rect');for(const [k,v] of Object.entries({id:'export-padding',x,y,width:w,height:h,fill:clone.dataset.bgEnd||'#101c25'}))rect.setAttribute(k,v);clone.insertBefore(rect,clone.querySelector('#living-background'));}
+}
 function painter(canvas, source, transparent=false) {
+  setOutputView(source.clone,source.aspect,canvas.width,canvas.height,transparent);
   const ctx = canvas.getContext('2d', {alpha:transparent, willReadFrequently:true});
   if (!ctx) throw new Error('Canvas is unavailable.');
   const serializer=new XMLSerializer();
@@ -114,7 +122,7 @@ function gifEncoder(w,h,delay,palette) {
 }
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function encodeGif(source){
-  const canvas=makeCanvas(480),draw=painter(canvas,source),ctx=canvas.getContext('2d');
+  const canvas=makeCanvas(480,source.aspect),draw=painter(canvas,source),ctx=canvas.getContext('2d');
   // One adaptive global palette sampled from four actual scene frames, never per-frame palettes.
   const bytes=canvas.width*canvas.height*4,samples=new Uint8Array(bytes*4);
   for(let i=0;i<4;i++){await draw(i/4);samples.set(ctx.getImageData(0,0,canvas.width,canvas.height).data,i*bytes);}
@@ -128,7 +136,7 @@ async function encodeGif(source){
   return gif.finish();
 }
 async function encodeOfflineMp4(source){
- const canvas=makeCanvas(720),draw=painter(canvas,source),frames=Math.max(1,Math.round(source.duration*24));
+ const canvas=makeCanvas(720,source.aspect),draw=painter(canvas,source),frames=Math.max(1,Math.round(source.duration*24));
  const samples=[];let description=null,failure=null,total=0;
  const encoder=new VideoEncoder({output(chunk,meta){
   try{
@@ -139,7 +147,7 @@ async function encodeOfflineMp4(source){
   }catch(e){failure=e;}
  },error(e){failure=e;}});
  try{
-  encoder.configure(avcConfig);
+  const config={...avcConfig,width:canvas.width,height:canvas.height};if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('This output shape is unavailable for offline AVC');encoder.configure(config);
   for(let i=0;i<frames;i++){
    if(failure)throw failure;
    if(document.hidden)throw Error('Keep this tab visible while encoding MP4.');
@@ -156,7 +164,7 @@ async function encodeOfflineMp4(source){
 async function encodeMp4(source) {
   const type=mp4Type();
   if(!type)throw new Error('MP4 recording is unavailable in this browser.');
-  const canvas=makeCanvas(720),draw=painter(canvas,source);
+  const canvas=makeCanvas(720,source.aspect),draw=painter(canvas,source);
   await draw(0);
   const stream=canvas.captureStream(24);
   let recorder;
@@ -216,10 +224,11 @@ async function exportBouquet(format){
     status.textContent='Preparing bouquet…';
     const source=await snapshot();let blob,mode='';
     if(format==='png'||format==='png-transparent'){
-      const canvas=makeCanvas(960);await painter(canvas,source,format==='png-transparent')(source.phase);
+      const canvas=makeCanvas(960,source.aspect);await painter(canvas,source,format==='png-transparent')(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
      }else if(format==='svg'){
       renderLivingScene(source.clone,source.phase,source.config);
+      const [w,h]=outputSize(480,source.aspect);setOutputView(source.clone,source.aspect,w,h);
       source.clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
       blob=new Blob([new XMLSerializer().serializeToString(source.clone)],{type:'image/svg+xml'});
     }else if(format==='gif')blob=await encodeGif(source);
@@ -228,7 +237,7 @@ async function exportBouquet(format){
       if(!blob){blob=await encodeMp4(source);mode='real-time';}
     }
     else throw new Error('Unknown export format.');
-    const filename='bouquet-'+name+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
+    const filename='bouquet-'+name+(source.aspect==='portrait'?'':'-'+source.aspect)+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
     status.dataset.videoMode=mode;status.textContent=(format==='png-transparent'?'Transparent PNG':format.toUpperCase())+' ready'+(mode==='24fps'?' · 24 FPS':mode==='real-time'?' · real-time recording, variable frame rate':'')+'. Check your downloads.';
   }catch(error){status.textContent=error.message || 'Export failed. Try again.';console.error(error);}
   finally{busy=false;updateButtons();}
