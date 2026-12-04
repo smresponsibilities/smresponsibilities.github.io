@@ -1,3 +1,6 @@
+import {catalog, assetMarkup, jointFor} from './catalog-art.js';
+import {bowNames, bowMarkup} from './bow-art.js';
+import {presetNames, extraPresets} from './presets-extra.js';
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
   ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
@@ -22,6 +25,12 @@ async function recolor(name, palette) {
   return `data:image/svg+xml,${encodeURIComponent(art)}`;
 }
 const art = {};
+Object.assign(kinds,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.name])));
+Object.assign(sizes,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.size])));
+const defs = svg.querySelector('defs');
+defs.insertAdjacentHTML('beforeend',Object.keys(catalog).map(assetMarkup).join('')+Object.keys(bowNames).map(bowMarkup).join(''));
+for(const [id,name] of Object.entries(bowNames))controls.bow.add(new Option(name,id),controls.bow.options[controls.bow.options.length-1]);
+for(const [id,name] of Object.entries(presetNames))controls.arrangement.add(new Option(name,id));
 const lilyViews = ['angle', 'face', 'side'];
 const mesh = [
   ['breath', 102, 212, -22], ['breath', 133, 163, -30], ['breath', 211, 153, -10],
@@ -94,6 +103,8 @@ const presets = {
   ],
 };
 
+Object.assign(presets,extraPresets);
+
 function element(name, attributes) {
   const el = document.createElementNS(svg.namespaceURI, name);
   for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
@@ -143,9 +154,11 @@ function addStem(kind, x, y, angle, view, scale = 1) {
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const leafCount = { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
+  const isAccessory = catalog[kind]?.category === 'Accessories';
+  const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
+  if(isAccessory)branch.setAttribute('display','none');
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
@@ -157,7 +170,7 @@ function addStem(kind, x, y, angle, view, scale = 1) {
     artwork.setAttribute('pointer-events', 'visiblePainted');
     outline = element('path', { ...outlineStyle, d: 'M-89 21Q-74 55-41 59M53-88Q77-83 89-65M-6-116Q8-124 24-122' });
   } else {
-    const radius = size * (kind === 'foliageArc' ? .47 : .36);
+    const radius = size * (catalog[kind] || kind === 'foliageArc' ? .47 : .36);
     bloom.append(element('circle', { r: radius, fill: 'transparent' }));
     outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
   }
@@ -183,7 +196,7 @@ const stemJoints = {
 
 function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind];
+  const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
   const [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
   const radians = angle * Math.PI / 180;
   const cos = Math.cos(radians);
@@ -227,6 +240,8 @@ function select(stem) {
   }
   controls.stem.disabled = !stems.length;
   controls.remove.disabled = !stem;
+  document.getElementById('forward').disabled = !stem || stems.indexOf(stem) === stems.length-1;
+  document.getElementById('backward').disabled = !stem || stems.indexOf(stem) === 0;
 }
 
 function refreshList(stem) {
@@ -238,7 +253,7 @@ function refreshList(stem) {
   select(stem);
 }
 
-const bowArt = { twine: 'twine-tie', mesh: 'bow-art-mesh', satin: 'bow-art-satin', burgundy: 'bow-art-burgundy', gold: 'bow-art-gold', pink: 'bow-art-pink' };
+const bowArt = { twine: 'twine-tie', mesh: 'bow-art-mesh', satin: 'bow-art-satin', burgundy: 'bow-art-burgundy', gold: 'bow-art-gold', pink: 'bow-art-pink', ...Object.fromEntries(Object.keys(bowNames).map(id=>[id,'bow-art-'+id])) };
 
 function renderBow() {
   for (const wrap of wraps) {
@@ -469,6 +484,7 @@ try {
     button.type = 'button';
     button.className = 'flower-tile';
     button.dataset.kind = kind;
+    button.dataset.category = catalog[kind]?.category ?? (['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
     const preview = element('svg', { viewBox: `${-edge} ${-edge} ${edge * 2} ${edge * 2}`, 'aria-hidden': 'true' });
@@ -490,6 +506,23 @@ try {
     });
     controls.kind.append(button);
   }
+  const filterCatalog=()=>{
+    const category=document.getElementById('catalog-category').value;
+    const query=document.getElementById('catalog-search').value.trim().toLowerCase();
+    for(const button of controls.kind.children)button.hidden=(category!=='All'&&button.dataset.category!==category)||!kinds[button.dataset.kind].toLowerCase().includes(query);
+  };
+  document.getElementById('catalog-category').addEventListener('change',filterCatalog);
+  document.getElementById('catalog-search').addEventListener('input',filterCatalog);
+  const reorder=delta=>{
+    const i=stems.indexOf(selected),j=i+delta;
+    if(i<0||j<0||j>=stems.length)return;
+    remember();
+    [stems[i],stems[j]]=[stems[j],stems[i]];
+    for(const stem of stems){svg.querySelector('#stems').append(stem.branch);svg.querySelector('#blooms').append(stem.bloom);}
+    refreshList(selected);
+  };
+  document.getElementById('forward').addEventListener('click',()=>reorder(1));
+  document.getElementById('backward').addEventListener('click',()=>reorder(-1));
   controls.stem.addEventListener('change', () => select(stems.find(stem => stem.id === controls.stem.value)));
   for (const key of ['x', 'y', 'angle', 'scale']) {
     let recorded = false;
