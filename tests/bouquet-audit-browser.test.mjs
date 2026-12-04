@@ -1,0 +1,139 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve,extname,sep} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {chromium} from 'playwright-core';
+
+const baseline=process.env.BOUQUET_AUDIT_BASELINE==='1';
+const root=resolve(process.env.BOUQUET_AUDIT_ROOT||'public');
+const out='artifacts/bouquet/post-130/'+(baseline?'baseline':'candidate');
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
+test('post-130 evidence: runtime inventory, browser contact sheets and scene workloads',{timeout:420000},async()=>{
+ await mkdir(out,{recursive:true});
+ const server=createServer(async(req,res)=>{
+  try{
+   const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/,'');
+   const p=resolve(root,rel.endsWith('/')?rel+'index.html':rel);
+   if(!p.startsWith(root+sep))throw Error('outside root');
+   res.writeHead(200,{'Content-Type':mime[extname(p)]||'application/octet-stream'});res.end(await readFile(p));
+  }catch{if(!res.headersSent)res.writeHead(404);res.end();}
+ });
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+  await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===218&&document.querySelectorAll('#blooms>.bloom').length>0);
+  const inventory=await page.locator('#kind button').evaluateAll(nodes=>nodes.map(n=>({...n.dataset})));
+  assert.equal(new Set(inventory.map(a=>a.kind)).size,218);
+  const original=inventory.filter(a=>a.assetType==='stem'&&!a.category.startsWith('3D '));
+  const dimensional=inventory.filter(a=>a.assetType==='stem'&&(a.category.startsWith('3D ')||a.kind==='lychee'));
+  const creatures=inventory.filter(a=>a.assetType==='creature'),ornaments=inventory.filter(a=>a.assetType==='ornament');
+  assert.equal(original.length,89);assert.equal(dimensional.length,89);
+  assert.equal(new Set([...original,...dimensional].map(a=>a.kind)).size,177);
+  assert.equal(creatures.length,27);assert.equal(ornaments.length,14);
+  await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
+  const manifest={sourceCommit:execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),prHead:process.env.BOUQUET_PR_HEAD||null,browser:browser.version(),baseline};
+  await writeFile(out+'/manifest.json',JSON.stringify(manifest,null,2));
+  await page.screenshot({path:out+'/desktop.png'});
+  await page.locator('#catalog-category').scrollIntoViewIfNeeded();
+  await page.locator('.flower-picker').screenshot({path:out+'/gallery.png'});
+  await page.setViewportSize({width:390,height:844});
+  await page.evaluate(()=>scrollTo(0,0));
+  await page.screenshot({path:out+'/mobile.png'});
+  await page.locator('.flower-picker').screenshot({path:out+'/mobile-gallery.png'});
+  await page.setViewportSize({width:1200,height:1000});
+  if(baseline){assert.deepEqual(errors,[]);return;}
+  for(const [group,count] of [['2D assets',89],['3D assets',89],['Living assets',41],['All',218]]){
+   await page.selectOption('#catalog-category',group);assert.equal(await page.locator('#kind button:visible').count(),count);
+  }
+  await page.locator('#catalog-search').fill('litchi');
+  assert.equal(await page.locator('#kind button:visible').count(),1);
+  assert.equal(await page.locator('#kind button:visible').getAttribute('data-kind'),'lychee');
+  await page.locator('#catalog-search').fill('a-no-such-asset');
+  assert.equal(await page.locator('#kind button:visible').count(),0);
+  assert.match(await page.locator('#catalog-count').textContent(),/no matches/i);
+  await page.locator('#catalog-search').fill('');
+  // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
+  // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
+  for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){
+   for(const [bg,color] of [['ivory','#f8efde'],['forest','#173729'],['transparent','transparent']]){
+    for(const [size,px] of [['thumbnail',72],['enlarged',190]]){
+     for(let offset=0;offset<assets.length;offset+=15){
+      const batch=assets.slice(offset,offset+15);
+      const measured=await page.evaluate(async({batch,color,px})=>{
+       const {catalog,assetMarkup}=await import('/bouquet/catalog-art.js');
+       document.querySelector('#audit-sheet')?.remove();
+       const sheet=document.createElement('section');sheet.id='audit-sheet';
+       document.documentElement.style.background='transparent';document.body.style.background='transparent';
+       for(const node of document.body.children)if(node.tagName!=='SCRIPT')node.style.opacity='0';
+       sheet.style.cssText='position:fixed;top:0;left:0;z-index:999999;display:grid;grid-template-columns:repeat(5,'+(px+22)+'px);gap:8px;padding:12px;background:'+color+';color:'+(color==='#173729'?'#f8efde':'#30291e')+';font:12px Georgia;text-align:center';
+       document.body.append(sheet);
+       const metrics=[];
+       for(const a of batch){
+        const cell=document.createElement('div');
+        const tile=document.querySelector('#kind button[data-kind="'+a.kind+'"] svg');
+        const image=tile.cloneNode(true);image.setAttribute('width',px);image.setAttribute('height',px);
+        image.style.cssText='display:block;margin:auto;width:'+px+'px;height:'+px+'px';
+        if(catalog[a.kind]){
+         const key='audit-'+a.kind;
+         image.innerHTML='<defs>'+assetMarkup(a.kind,{key})+'</defs><use href="#'+key+'-art"/>';
+        }
+        cell.append(image);const name=document.createElement('div');name.textContent=a.assetName;cell.append(name);sheet.append(cell);
+        const content=image.querySelector(':scope > use,:scope > image');
+        if(!content)throw Error('missing art '+a.kind);
+        const b=content.getBBox();
+        if(![b.x,b.y,b.width,b.height].every(Number.isFinite)||b.width<=0||b.height<=0)throw Error('invalid bounds '+a.kind);
+        if(px>100){const pad=Math.max(b.width,b.height)*.06;image.setAttribute('viewBox',[b.x-pad,b.y-pad,b.width+2*pad,b.height+2*pad].join(' '));}
+        metrics.push({id:a.kind,bounds:[b.x,b.y,b.width,b.height]});
+       }
+       await document.fonts.ready;
+       return metrics;
+      },{batch,color,px});
+      assert.equal(measured.length,batch.length);
+      const name=[collection,bg,size,String(offset/15+1).padStart(2,'0')].join('-');
+      await page.locator('#audit-sheet').screenshot({path:out+'/'+name+'.png',omitBackground:true});
+      await writeFile(out+'/'+name+'.json',JSON.stringify(measured));
+     }
+    }
+   }
+  }
+  await page.evaluate(()=>{document.querySelector('#audit-sheet')?.remove();for(const node of document.body.children)node.style.removeProperty('opacity');document.documentElement.style.removeProperty('background');document.body.style.removeProperty('background');});
+  // Sample actual per-species poses on the same bouquet. One sheet would hide motion discontinuities.
+  for(const a of creatures){
+   for(const phase of [0,.125,.25,.375,.5,.625,.75,.875]){
+    await page.evaluate(async({kind,phase})=>{
+     const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');
+     renderLivingScene(document.querySelector('#bouquet'),phase,normalizeConfig({types:[kind],count:1,particles:0,seed:43,flowerMotion:false}));
+    },{kind:a.kind,phase});
+    await page.locator('#preview').screenshot({path:out+'/creature-'+a.kind+'-'+String(phase*8).padStart(2,'0')+'.png'});
+   }
+  }
+  const download=page.waitForEvent('download');await page.locator('#save-design').click();
+  const backup=await download;await backup.saveAs(out+'/initial-design.json');
+  const design=JSON.parse(await readFile(out+'/initial-design.json','utf8'));
+  const perf=[];
+  for(const count of [10,30,60]){
+   const layout={...design,stems:Array.from({length:count},(_,i)=>[['lychee','reliefRose','rose','reliefFern'][i%4],70+(i%8)*47,90+Math.floor(i/8)*40,0,null,.65,'original','open']),living:{...design.living,instances:null,types:['bunny','monarch','robin'],count:3,particles:0}};
+   await page.locator('#design-file').setInputFiles({name:'workload.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(layout))});
+   await page.waitForFunction(n=>document.querySelectorAll('#blooms>.bloom').length===n,count);
+   const measured=await page.evaluate(async()=>{
+    const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');
+    const root=document.querySelector('#bouquet'),config=normalizeConfig(JSON.parse(root.dataset.livingConfig)),times=[];
+    for(let i=0;i<24;i++){
+     await new Promise(requestAnimationFrame);
+     const t=performance.now();renderLivingScene(root,i/24,config);times.push(performance.now()-t);
+    }
+    return {nodes:root.querySelectorAll('*').length,defsNodes:root.querySelector('defs').querySelectorAll('*').length,updateMs:times,meanMs:times.reduce((a,b)=>a+b,0)/times.length,heapBytes:performance.memory?.usedJSHeapSize??null};
+   });
+   perf.push({count,...measured});
+   await page.locator('#preview').screenshot({path:out+'/workload-'+count+'.png'});
+  }
+  await writeFile(out+'/performance.json',JSON.stringify(perf,null,2));
+  assert.deepEqual(errors,[]);
+ }finally{await browser?.close();await new Promise(r=>server.close(r));}
+});

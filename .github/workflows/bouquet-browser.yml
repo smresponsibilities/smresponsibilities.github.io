@@ -14,7 +14,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -29,9 +29,35 @@ jobs:
         run: node --test tests/bouquet-browser.test.mjs
       - name: Living scene browser and export review
         run: node --test tests/bouquet-living-browser.test.mjs
+      - name: Checkout exact post-130 baseline for comparison
+        uses: actions/checkout@v5
+        with:
+          ref: fdde591eebbe39d181d45be1f9ba709c3d740a2a
+          path: .audit-baseline
+          sparse-checkout: |
+            public/bouquet
+            public/floral
+            public/fonts
+      - name: Baseline editor evidence
+        env:
+          BOUQUET_AUDIT_ROOT: .audit-baseline/public
+          BOUQUET_AUDIT_BASELINE: '1'
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Candidate exhaustive static contact sheets and motion samples
+        env:
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Inspect actual MP4 timing
+        if: always()
+        run: |
+          if test -f artifacts/bouquet/living/living.mp4 && command -v ffprobe >/dev/null; then
+            ffprobe -v error -show_streams -show_format -of json artifacts/bouquet/living/living.mp4 > artifacts/bouquet/living/mp4-probe.json
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bouquet-browser-review
           path: artifacts/bouquet/
           if-no-files-found: ignore
+          retention-days: 7
