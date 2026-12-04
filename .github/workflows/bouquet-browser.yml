@@ -38,6 +38,8 @@ jobs:
             public/bouquet
             public/floral
             public/fonts
+      - name: Enlarged creature before-after comparison
+        run: node --test tests/bouquet-creature-art-browser.test.mjs
       - name: Baseline editor evidence
         env:
           BOUQUET_AUDIT_ROOT: .audit-baseline/public

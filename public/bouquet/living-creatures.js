@@ -140,17 +140,27 @@ export {gardenSpecies,woodlandSpecies};
 export function creatureArt(kind,key=kind){
  const woodland=woodlandArt(kind,key);if(woodland!==null)return woodland;
  const garden=gardenArt(kind,key);if(garden!==null)return garden;
- if(kind==='firefly')return '<g data-halo="" opacity="0"><circle cy="9" r="24" fill="url(#living-firefly-halo)"/></g>'+
- '<g data-wing="left">'+p('M-2 -5Q-16 -13 -20 3Q-17 13 -2 6Z','#e3e5d5','#859087',.6)+lines('M-2 -4L-17 4M-8 -1L-12 8','#89998b',.55)+'</g>'+
- '<g data-wing="right">'+p('M2 -5Q16 -13 20 3Q17 13 2 6Z','#e3e5d5','#859087',.6)+lines('M2 -4L17 4M8 -1L12 8','#89998b',.55)+'</g>'+
- lines('M-3 -4L-10 -1L-12 4M3 -4L10 -1L12 4M-4 1L-10 8M4 1L10 8M-3 5L-6 13M3 5L6 13',ink,.9)+
- p('M-5 -7Q-7 1 -4 10Q0 15 4 10Q7 1 5 -7Z','#766449',ink,.8)+
- p('M-4 5Q0 8 4 5L4 11Q0 15 -4 11Z','#c9c784',ink,.6)+
- '<g data-lantern="">'+p('M-3 7Q0 8 3 7L3 11Q0 14 -3 11Z','#fff5a8')+'</g>'+
- p('M0 -8Q-7 -10 -6 0L-3 7L0 5L3 7L6 0Q7 -10 0 -8Z','#534b38',ink,.7)+
- lines('M0 -7V5M-4 -5L-3 3M4 -5L3 3M-2 -6L-2 3M2 -6L2 3M-5 -4L-4 1M5 -4L4 1','#b4a16b',.65)+
- p('M-5 -7Q-6 -13 0 -14Q6 -13 5 -7Z','#ad8054',ink,.7)+
- lines('M-2 -13Q-8 -18 -10 -20M2 -13Q8 -18 10 -20',ink,.8);
+ if(kind==='firefly'){
+  // Lampyrid beetle: dark striated elytra, warm pronotum, translucent flight
+  // membrane and distinct abdominal lantern. Keep the original rig hooks.
+  const id='firefly-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
+  const paint=name=>'url(#'+id+'-'+name+')';
+  const gradient=(name,colors)=>'<radialGradient id="'+id+'-'+name+'" cx=".28" cy=".18" r=".96">'+colors.map((color,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+color+'"/>').join('')+'</radialGradient>';
+  const defs='<defs>'+gradient('wing',['#f3f1d5','#c5d4bc','#759387'])+gradient('shell',['#b0a274','#675b42','#302a25'])+gradient('neck',['#e2bd71','#b97d45','#654333'])+gradient('body',['#d8bc83','#7a6644','#4b4134'])+gradient('lamp',['#fffcd2','#f8ea89','#b7bb54'])+'</defs>';
+  const wing=p('M1 -6C9 -18 24 -16 27 -5C29 8 16 15 2 7Z',paint('wing'),'#697d6c',.48)+lines('M2 -4Q12 -7 25 -4M7 -7L15 -14M10 -6L20 -10M14 -6L24 0M6 1Q14 5 21 10M11 4L17 0M16 7L24 5','#849e88',.45)+lines('M2 -4Q12 -7 25 -4M6 1Q14 5 21 10','#fff0cf',.22);
+  const shell=p('M0 -9C6 -12 8 -7 7 1L5 9Q2 12 0 7Z',paint('shell'),ink,.48)+lines('M1 -7Q4 -8 4 0L3 7M3 -7Q6 -6 6 0L5 5','#c1ae7b',.36)+lines('M2 -5L3 5M5 -4L5 4','#433c2d',.28);
+  return defs+'<g data-halo="" opacity="0"><circle cy="9" r="24" fill="url(#living-firefly-halo)"/></g>'+
+   '<g data-wing="left"><g transform="scale(-1 1)">'+wing+'</g></g><g data-wing="right">'+wing+'</g>'+
+   lines('M-4 -5L-10 -7L-13 -2M4 -5L10 -7L13 -2M-5 0L-13 5L-14 9M5 0L13 5L14 9M-4 5L-9 11L-7 15M4 5L9 11L7 15',ink,.82)+
+   p('M-5 -7C-8 -1 -6 9 -4 13Q0 17 4 13C6 9 8 -1 5 -7Z',paint('body'),ink,.65)+
+   lines('M-5 2Q0 4 5 2M-5 6Q0 8 5 6M-4 10Q0 12 4 10','#9f9362',.5)+
+   '<g data-lantern="">'+p('M-4 7Q0 9 4 7L4 12Q0 16 -4 12Z',paint('lamp'),'#a1a457',.35)+lines('M-3 11Q0 13 3 11','#fff9b8',.38)+'</g>'+
+   '<g transform="scale(-1 1)">'+shell+'</g>'+shell+
+   p('M-6 -8C-7 -13 -3 -15 0 -15C4 -15 7 -12 6 -8Q0 -5 -6 -8Z',paint('neck'),ink,.55)+
+   p('M-3 -13Q0 -14 3 -13L2 -9L-2 -9Z','#594335','none')+dots([[-2.6,-14,.8],[2.6,-14,.8]],'#24241f')+
+   lines('M-2 -14Q-5 -18 -8 -18L-11 -21M2 -14Q5 -18 8 -18L11 -21',ink,.65)+
+   lines('M-4 -12Q0 -15 4 -12','#f1d39a',.43);
+ }
  const w=wings[kind];if(!w)throw new RangeError('Unknown creature');
  const safe='living-wing-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
  const hue=({morpho:'#80e8fa',monarch:'#ffd27a',luna:'#dceba8',rosyMaple:'#f9c6ca',swallowtail:'#ffe6a0',paintedLady:'#f9ba81',peacock:'#ec9a65',cabbageWhite:'#fff9e7'})[kind];
