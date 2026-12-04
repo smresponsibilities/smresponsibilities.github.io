@@ -1,0 +1,34 @@
+name: Bouquet visual baseline snapshot
+on:
+  push:
+    branches: ['review/bouquet-engraving-v2']
+    paths: ['.github/workflows/bouquet-visual-snapshot.yml']
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 6aca18823f49338fe5c2d5774204ca6c436b33df
+          path: baseline
+      - uses: actions/checkout@v5
+        with:
+          ref: 0c2c523b2b2c8c771b6d916a719d4709a61c150d
+          path: candidate
+      - name: Collect exact source for offline visual audit
+        run: |
+          mkdir -p snapshot/baseline snapshot/candidate
+          cp -r baseline/public/bouquet baseline/public/floral snapshot/baseline/
+          cp -r candidate/public/bouquet candidate/public/floral snapshot/candidate/
+          cp -r candidate/tests snapshot/candidate/
+          cp candidate/package.json snapshot/candidate/
+          git -C baseline rev-parse HEAD > snapshot/baseline/SHA
+          git -C candidate rev-parse HEAD > snapshot/candidate/SHA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-exact-source-snapshot
+          path: snapshot/
+          if-no-files-found: error
