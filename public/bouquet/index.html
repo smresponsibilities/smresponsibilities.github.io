@@ -15,11 +15,11 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=33">
+<link rel="stylesheet" href="./studio.css?v=34">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
-  <section id="gift-view" hidden aria-label="Your bouquet"><button type="button" id="gift-reveal">Open your bouquet</button><p id="gift-note" hidden></p><a id="gift-edit">Make your own version</a></section>
+  <section id="gift-view" hidden aria-label="Your bouquet"><button type="button" id="gift-reveal">Open your bouquet</button><p id="gift-note" hidden></p><p id="gift-full-letter" hidden></p><p id="gift-from" hidden></p><a id="gift-edit">Make your own version</a></section>
   <div class="studio">
     <div class="canvas" id="preview" tabindex="-1" aria-label="Bouquet preview">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
@@ -185,6 +185,8 @@
         </defs>
         <ellipse cx="240" cy="554" rx="207" ry="35" fill="url(#wrap-shadow)"/>
         <g id="fireflies" aria-hidden="true" pointer-events="none"></g>
+        <g id="ceramic-vase-back" style="display:none" pointer-events="none"><ellipse cx="240" cy="409" rx="75" ry="15" fill="#526c69" stroke="#acbfb1" stroke-width="2"/><ellipse cx="240" cy="409" rx="62" ry="9" fill="#273d40"/></g>
+        <g id="wicker-basket-back" style="display:none" pointer-events="none"><path d="M100 454Q103 290 240 292Q377 290 380 454" fill="none" stroke="#6b492e" stroke-width="19"/><path d="M100 454Q103 290 240 292Q377 290 380 454" fill="none" stroke="#c4a16c" stroke-width="12" stroke-dasharray="5 2"/><ellipse cx="240" cy="450" rx="146" ry="24" fill="#64452d" stroke="#b29161" stroke-width="5"/></g>
         <g id="mesh-back">
           <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="#a78b66" opacity=".24"/>
           <path d="M246 523C190 460 67 388 38 313C5 231 48 159 108 125Q194 83 274 39C312 46 319 95 357 120C429 167 475 216 448 289Q410 405 246 523Z" fill="url(#mesh)" stroke="#d6bc8b" stroke-opacity=".45"/>
@@ -246,6 +248,8 @@
         </g>
         <g id="linen-front" style="display:none" pointer-events="none"><path d="M46 318Q78 350 114 339Q144 330 178 358Q213 389 237 383Q273 366 301 348Q341 326 370 340Q413 349 442 309C436 361 415 397 373 427Q309 471 260 493Q262 539 280 580Q241 596 190 578Q212 537 220 493Q106 442 46 318Z" fill="url(#linen-paper)" id="linen-face" stroke="#aa9477" stroke-width="1.1"/><path d="M46 318Q76 357 114 339Q144 330 178 358Q213 389 237 383Q221 433 220 493Q106 442 67 370Z" fill="url(#linen-left)" /><path d="M442 309Q413 349 370 340Q341 326 301 348Q273 366 237 383Q263 429 260 493Q364 448 414 377Z" fill="url(#linen-right)" /><path d="M220 493Q237 502 260 493Q262 539 280 580Q259 589 244 582Q249 545 235 513Q223 548 213 583L190 578Q212 537 220 493Z" fill="url(#linen-tail)" /><path d="M55 330Q96 377 145 359Q180 349 206 403Q220 450 220 493M435 323Q403 370 366 354Q325 342 296 391Q266 435 260 493M227 515Q229 548 215 580M250 515Q257 550 267 580" fill="none" stroke="#f6eddd" stroke-opacity=".75" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M225 488Q244 503 257 489" fill="none" stroke="#af9474" stroke-opacity=".65" stroke-width="2.5"/><path d="M46 318Q78 350 114 339Q144 330 178 358Q213 389 237 383Q273 366 301 348Q341 326 370 340Q413 349 442 309C436 361 415 397 373 427Q309 471 260 493Q262 539 280 580Q241 596 190 578Q212 537 220 493Q106 442 46 318Z" fill="url(#paper-flecks)" opacity=".48"/><g id="linen-default-bow"><use href="#twine-tie"/></g>
         </g>
+        <g id="ceramic-vase-front" style="display:none" pointer-events="none"><defs><linearGradient id="vase-glaze"><stop stop-color="#405f5d"/><stop offset=".22" stop-color="#a9c3b6"/><stop offset=".48" stop-color="#dce3c8"/><stop offset=".78" stop-color="#789e94"/><stop offset="1" stop-color="#37575a"/></linearGradient></defs><ellipse cx="240" cy="574" rx="88" ry="8" fill="#172b2c" opacity=".26"/><path d="M165 409Q240 431 315 409C296 449 337 475 325 526Q315 570 240 574Q165 570 155 526C143 475 184 449 165 409Z" fill="url(#vase-glaze)" stroke="#587674" stroke-width="1.5"/><path d="M165 409Q240 427 315 409M177 419Q240 435 303 419M178 546Q240 572 302 546" stroke="#e9eed8" fill="none" opacity=".65" stroke-width="2"/><path d="M192 452Q169 500 188 531" fill="none" stroke="#fff9e5" stroke-width="4" stroke-linecap="round" opacity=".45"/><g id="ceramic-vase-default-bow"/></g>
+        <g id="wicker-basket-front" style="display:none" pointer-events="none"><defs><pattern id="basket-weave" width="18" height="13" patternUnits="userSpaceOnUse"><rect width="18" height="13" fill="#a27a4d"/><path d="M-4 3Q5 -2 14 3T32 3M-4 10Q5 5 14 10T32 10" fill="none" stroke="#e1c28b" stroke-width="4"/><path d="M4 0V13M13 0V13" stroke="#6e4a2b" opacity=".45" stroke-width="2"/></pattern></defs><path d="M94 450Q240 479 386 450L359 552Q240 585 121 552Z" fill="url(#basket-weave)" stroke="#6e4a2b" stroke-width="2"/><path d="M94 450Q240 479 386 450M121 552Q240 585 359 552" stroke="#b88d56" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M94 450Q240 479 386 450M121 552Q240 585 359 552" stroke="#e8cd97" stroke-width="3" stroke-dasharray="5 3" fill="none"/><g id="wicker-basket-default-bow"/></g>
         <g id="custom-bow" pointer-events="none" style="display:none"><use id="custom-bow-art" href="#twine-tie"/></g>
         <g id="blooms"></g>
         <g id="gift-message-card" style="display:none" pointer-events="none" transform="translate(312 402) rotate(-9)">
@@ -260,7 +264,7 @@
         <div class="quick-heading"><label for="quick-target">Quick edit</label><select id="quick-target" aria-label="Choose an item to edit"><option value="">Tap or hover an item</option></select><button type="button" id="quick-close" aria-label="Clear selection" hidden>×</button></div>
         <div id="quick-actions" hidden>
           <div class="quick-action-row"><button type="button" id="quick-left" aria-label="Move left" title="Move left">←</button><button type="button" id="quick-right" aria-label="Move right" title="Move right">→</button><button type="button" id="quick-up" aria-label="Move up" title="Move up">↑</button><button type="button" id="quick-down" aria-label="Move down" title="Move down">↓</button><button type="button" id="quick-smaller" aria-label="Make smaller" title="Make smaller">−</button><button type="button" id="quick-larger" aria-label="Make larger" title="Make larger">+</button><button type="button" id="quick-delete" aria-label="Delete selected item">Delete</button></div>
-          <div class="quick-action-row"><button type="button" id="quick-rotate" title="Rotate selected stem">Rotate</button><button type="button" id="quick-motion" title="Change selected creature's motion">Rest</button><button type="button" id="quick-duplicate" title="Duplicate selected item (Ctrl/⌘ D)">Duplicate</button><button type="button" id="quick-details">More controls</button></div>
+          <div class="quick-action-row"><button type="button" id="quick-rotate" title="Rotate selected stem">Rotate</button><button type="button" id="quick-motion" title="Change selected creature's motion">Rest</button><button type="button" id="quick-duplicate" title="Duplicate selected item (Ctrl/⌘ D)">Duplicate</button><button type="button" id="quick-mirror">Mirror</button><button type="button" id="quick-lock">Lock</button><button type="button" id="quick-details">More controls</button></div>
         </div>
       </div>
     </div>
@@ -329,7 +333,7 @@
         <option value="ivory">Layered ivory &amp; burgundy bow</option>
         <option value="sun-kraft">Warm brown paper &amp; gold ribbon</option>
         <option value="pixel-pink">Soft pink paper &amp; ribbon</option>
-        <option value="linen">Textured beige paper &amp; twine</option>
+        <option value="linen">Textured beige paper &amp; twine</option><optgroup label="Containers"><option value="ceramic-vase">Glazed ceramic vase</option><option value="wicker-basket">Woven wicker basket</option></optgroup>
       </select>
       <label for="bow">Bow</label>
       <select id="bow">
@@ -358,6 +362,7 @@
       <div class="row"><button id="density-remove" type="button">Fewer stems</button><button id="density-add" type="button">More stems</button></div>
       <label for="gift-message">Gift message (optional)</label>
       <input id="gift-message" type="text" maxlength="48" placeholder="For someone special…">
+      <details><summary>Personal letter and names</summary><label for="gift-recipient">Recipient</label><input id="gift-recipient" maxlength="80" autocomplete="off"><label for="gift-sender">From</label><input id="gift-sender" maxlength="80" autocomplete="off"><label for="gift-letter">Letter (up to 1,000 characters)</label><textarea id="gift-letter" maxlength="1000" rows="5" placeholder="Write something personal…"></textarea><p class="hint">The letter appears on the gift reveal page, not in the short card printed on artwork.</p></details>
       <label for="seed">Arrangement seed</label>
       <input id="seed" type="text" value="bouquet" maxlength="80">
       <button id="shuffle" type="button">Generate variation</button>
@@ -383,6 +388,7 @@
         <label for="flower-stage">Bloom stage</label>
         <select id="flower-stage" disabled><option value="open">Fully open</option><option value="half">Half open</option><option value="bud">Closed bud</option></select>
         <div class="row"><button id="backward" type="button" disabled>Send backward</button><button id="forward" type="button" disabled>Bring forward</button></div>
+        <details id="layer-panel"><summary>Layers, groups &amp; locks</summary><p class="hint">Topmost stems first. Check multiple layers to group or move them together. Locked stems are protected from individual edits; replacing/resetting the arrangement still replaces all stems.</p><p id="layer-count">0 selected</p><ol id="layer-list"></ol><div class="row"><button type="button" id="layer-group" disabled>Group</button><button type="button" id="layer-ungroup" disabled>Ungroup</button><button type="button" id="layer-mirror" disabled>Mirror</button><button type="button" id="layer-clear">Clear selection</button></div><div class="row"><button type="button" id="layer-left" disabled>←</button><button type="button" id="layer-right" disabled>→</button><button type="button" id="layer-up" disabled>↑</button><button type="button" id="layer-down" disabled>↓</button></div></details>
         <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
       </div>
       <details>
@@ -403,6 +409,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=40"></script>
+<script type="module" src="./studio.js?v=41"></script>
 <script type="module" src="./export.js?v=33"></script>
 </html>

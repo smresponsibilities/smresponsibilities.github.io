@@ -91,6 +91,19 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await draft.reload();await draft.waitForFunction(()=>document.querySelector('#gift-message').value==='Recover this draft');
   await draft.goto(giftUrl);await draft.locator('#gift-reveal').waitFor();assert.equal(await draft.evaluate(()=>JSON.parse(localStorage.getItem('bouquet-studio:draft:v1')).message),'Recover this draft');
   await draft.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await draft.waitForFunction(()=>document.querySelector('#gift-message').value==='Recover this draft');await draft.locator('#draft-clear').click();assert.equal(await draft.evaluate(()=>localStorage.getItem('bouquet-studio:draft:v1')),null);await draft.close();
+  // New optional schema fields round-trip without altering the legacy eight-field stem tuples.
+  const extended=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await extended.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await extended.locator('#kind button').first().waitFor();
+  await extended.selectOption('#wrap','ceramic-vase');assert.equal(await extended.locator('#ceramic-vase-front').isVisible(),true);await extended.locator('#preview').screenshot({path:out+'/ceramic-vase.png'});
+  await extended.selectOption('#wrap','wicker-basket');assert.equal(await extended.locator('#wicker-basket-front').isVisible(),true);await extended.locator('#preview').screenshot({path:out+'/wicker-basket.png'});
+  await extended.locator('#layer-panel').evaluate(n=>n.open=true);
+  const rows=extended.locator('#layer-list li');await rows.nth(0).locator('input').check();await rows.nth(1).locator('input').check();await extended.locator('#layer-group').click();assert.match(await rows.nth(0).innerText(),/Group/);
+  await extended.locator('#layer-mirror').click();assert.equal(await extended.locator('#blooms>.bloom[data-mirror="true"]').count(),2);
+  await rows.nth(0).locator('button').last().click();assert.equal(await extended.locator('#blooms>.bloom[data-locked="true"]').count(),1);
+  await rows.nth(0).locator('button').first().click();assert.equal(await extended.locator('#remove').isDisabled(),true);
+  await extended.locator('#gift-recipient').evaluate(n=>n.closest('details').open=true);await extended.locator('#gift-recipient').fill('A friend');await extended.locator('#gift-recipient').dispatchEvent('change');await extended.locator('#gift-letter').fill('A longer letter. <script>not markup</script>');await extended.locator('#gift-letter').dispatchEvent('change');
+  await extended.locator('#share-gift').click();const enriched=await extended.locator('#share-url').inputValue();const data=JSON.parse(decodeURIComponent(new URL(enriched).hash.slice(9)));assert.ok(data.stems.every(t=>t.length===8));assert.equal(data.gift.recipient,'A friend');assert.equal(data.stemOptions.filter(o=>o.mirror).length,2);
+  await extended.goto(enriched);await extended.locator('#gift-reveal').click();assert.equal(await extended.locator('#gift-full-letter').textContent(),'A longer letter. <script>not markup</script>');assert.equal(await extended.locator('#gift-full-letter script').count(),0);assert.equal(await extended.locator('#blooms>.bloom[data-locked="true"]').count(),1);await extended.close();
   // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
   // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
   for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){
