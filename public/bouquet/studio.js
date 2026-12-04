@@ -1,3 +1,4 @@
+import {normalizeConfig,renderLivingScene,presets as livingPresets,creatureNames} from './living-scene.js';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -130,11 +131,13 @@ let lining = 'none';
 const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
 let message = '';
+let livingConfig=normalizeConfig(),livingPhase=0,livingPaused=false;
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function stateSnapshot() {
   return {
     preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
+    living:normalizeConfig(livingConfig),
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
 }
@@ -166,6 +169,7 @@ function restoreState(previous) {
   renderMessage();
   renderBackground();
   renderArrangement(previous.stems, previous.selectedIndex);
+  setLivingConfig(previous.living);
 }
 
 function flowerArt(kind, view = 'face') {
@@ -239,7 +243,11 @@ const stemJoints = {
   lilySide: [10, 29, 0, 1],
 };
 
-function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
+function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, stalk, leaves }) {
+  bloom.dataset.livingAnchor=[x,y,angle,scale].join(' ');
+  bloom.dataset.livingPose=bloom.dataset.livingAnchor;
+  bloom.dataset.livingCategory=catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
+  branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
   const [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
@@ -258,6 +266,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
   const bendY = joint ? startY + lead * (localDx * sin + localDy * cos) : startY + height * .46;
   const tuckX = tieX + spread * .18;
   const tuckY = tieY - Math.min(51, height * .24);
+  stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
   stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
@@ -271,6 +280,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
     const leafX = startWeight * startX + bendWeight * bendX + tuckWeight * tuckX + endWeight * tieX;
     const leafY = startWeight * startY + bendWeight * bendY + tuckWeight * tuckY + endWeight * tieY;
     const leafScale = scale * (.59 + Math.abs(Math.sin(radians + index * 1.6)) * .24);
+    leaf.dataset.livingLeaf=[progress,side*(43+index*14)+angle*.33,leafScale].join(' ');
     leaf.setAttribute('transform', `translate(${leafX} ${leafY}) rotate(${side * (43 + index * 14) + angle * .33}) scale(${leafScale})`);
   });
 }
@@ -340,7 +350,7 @@ function renderWrapFinish(){
   if(lining!=='none'){document.getElementById('inner-lining-art').setAttribute('href','#'+currentWrap+'-back');const [r,g,b]=liningColors[lining];document.getElementById('lining-tint-matrix').setAttribute('values','0 0 0 0 '+r+' 0 0 0 0 '+g+' 0 0 0 0 '+b+' 0 0 0 1 0');}
 }
 const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
-function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;}
+function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;paintLiving();}
 function renderMessage(){
  const card=document.getElementById('gift-message-card');
  card.style.display=message?'':'none';
@@ -365,6 +375,7 @@ function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) 
   renderWrapFinish();
   layout.forEach(stem => addStem(...stem));
   refreshList(stems[selectedIndex]);
+  paintLiving();
 }
 
 function svgPoint(event) {
@@ -393,9 +404,10 @@ svg.addEventListener('pointermove', event => {
     if (drag.stem === selected) range.value = drag.stem[key];
   }
   position(drag.stem);
+  paintLiving();
 });
 svg.addEventListener('lostpointercapture', event => {
-  if (drag?.id === event.pointerId) drag = undefined;
+  if (drag?.id === event.pointerId) {drag = undefined;paintLiving();}
 });
 
 // Scatter stable points over the full cloth silhouette, then vary their light independently.
@@ -483,45 +495,53 @@ svg.addEventListener('pointerleave', clearHover);
 svg.addEventListener('pointerdown', clearHover);
 canTrack.addEventListener('change', clearHover);
 
-const fireflies = document.querySelector('#fireflies');
-const flyRoutes = [
-  [67, 122, 20, -26], [138, 73, -34, 31], [230, 54, 29, 16],
-  [350, 82, 42, 27], [428, 157, -17, -36], [447, 249, -14, 41],
-  [37, 365, 18, -26], [444, 427, -22, 21], [86, 475, -23, 43],
-  [382, 519, 33, -26], [138, 543, -17, 19],
-];
-flyRoutes.forEach(([x, y, dx, dy], i) => {
-  const anchor = element('g', { transform: `translate(${x} ${y}) scale(${.63 + i % 5 * .11})` });
-  const fly = element('g', {
-    class: 'firefly',
-    style: `--dx:${dx}px; --dy:${dy}px; --flight-delay:${-i * 1.87}s; --flight-time:${10 + i % 5 * 1.7}s; --pulse-delay:${-i * .71}s; --pulse-time:${3.8 + i % 4 * .93}s`,
-  });
-  const pulse = element('g', { class: 'firefly-pulse' });
-  pulse.append(
-    element('circle', { r: 15, fill: 'url(#firefly-halo)' }),
-    element('circle', { r: 1.75, fill: i % 3 === 0 ? '#f7f3ad' : '#fff4c0' }),
-    element('circle', { r: .62, fill: '#fffdf1' }),
-  );
-  fly.append(pulse);
-  anchor.append(fly);
-  fireflies.append(anchor);
-});
-
-const petals = document.querySelector('#falling-petals');
-for (const [i, left] of [4, 14, 26, 37, 50, 62, 74, 85, 95].entries()) {
-  const petal = element('svg', {
-    class: 'falling-petal', viewBox: '0 0 44 30',
-    style: `--left:${left}%; --size:${10 + i % 5 * 3}px; --fall:${16 + i % 4 * 3}s; --start:${-i * 2.8}s; --drift:${(i % 2 ? -1 : 1) * (32 + i % 3 * 18)}px`,
-  });
-  petal.append(element('use', { href: '#falling-petal-art' }));
-  petals.append(petal);
+// Shared SVG scene; no autonomous CSS firefly or page-level petal clock.
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+const livingPanel=document.getElementById('living-panel');
+const livingKeys=['count','size','speed','wingbeat','wind','particles','brightness','glow','depth','duration','playback'];
+const livingFields=Object.fromEntries(livingKeys.map(k=>[k,document.getElementById('living-'+k)]));
+const livingPreset=document.getElementById('living-preset'),livingEnabled=document.getElementById('living-enabled'),livingBehavior=document.getElementById('living-behavior'),livingTypes=document.getElementById('living-types'),livingPause=document.getElementById('living-pause');
+for(const [kind,name] of Object.entries(creatureNames)){
+ const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;
+ label.append(check,document.createTextNode(' '+name));livingTypes.append(label);
 }
-
-function syncAmbientMotion() {
-  document.documentElement.classList.toggle('ambient-paused', document.hidden);
+let lastTick=null,animationFrame=0;
+function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);}
+function tickLiving(now){
+ animationFrame=0;
+ if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
+ if(lastTick===null)lastTick=now;
+ const delta=now-lastTick;
+ if(delta>=33){livingPhase=(livingPhase+delta*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
+ animationFrame=requestAnimationFrame(tickLiving);
 }
-document.addEventListener('visibilitychange', syncAmbientMotion);
-syncAmbientMotion();
+function syncAmbientMotion(){
+ if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;lastTick=null;
+ if(!document.hidden&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches)animationFrame=requestAnimationFrame(tickLiving);
+ document.documentElement.classList.toggle('ambient-paused',document.hidden||livingPaused||motionPreference.matches||!livingConfig.enabled);
+ livingPause.textContent=livingPaused?'Resume':'Pause';
+ livingPause.disabled=motionPreference.matches||!livingConfig.enabled;
+}
+function setLivingConfig(config){
+ livingConfig=normalizeConfig(config);livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
+ for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
+ for(const check of livingTypes.querySelectorAll('input'))check.checked=livingConfig.types.includes(check.value);
+ paintLiving();syncAmbientMotion();
+}
+function editLiving(patch){remember();setLivingConfig({...livingConfig,...patch});}
+livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
+livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
+livingBehavior.addEventListener('change',()=>editLiving({behavior:livingBehavior.value}));
+livingTypes.addEventListener('change',()=>editLiving({types:Array.from(livingTypes.querySelectorAll('input:checked'),n=>n.value)}));
+for(const k of livingKeys){
+ const f=livingFields[k];f.addEventListener('input',()=>{f.nextElementSibling.value=f.value;});
+ f.addEventListener('change',()=>editLiving({[k]:Number(f.value)}));
+}
+livingPause.addEventListener('click',()=>{livingPaused=!livingPaused;syncAmbientMotion();});
+document.getElementById('living-reset').addEventListener('click',()=>{remember();livingPhase=0;setLivingConfig();});
+document.addEventListener('visibilitychange',syncAmbientMotion);
+motionPreference.addEventListener('change',()=>{if(motionPreference.matches){livingPhase=0;paintLiving();}syncAmbientMotion();});
+setLivingConfig();
 
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
@@ -593,6 +613,7 @@ try {
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
       const scale = kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
       refreshList(addStem(kind, x, y, 0, undefined, scale));
+      paintLiving();
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
@@ -611,7 +632,7 @@ try {
     remember();
     [stems[i],stems[j]]=[stems[j],stems[i]];
     for(const stem of stems){svg.querySelector('#stems').append(stem.branch);svg.querySelector('#blooms').append(stem.bloom);}
-    refreshList(selected);
+    refreshList(selected);paintLiving();
   };
   document.getElementById('forward').addEventListener('click',()=>reorder(1));
   document.getElementById('backward').addEventListener('click',()=>reorder(-1));
@@ -629,6 +650,7 @@ try {
       recorded = true;
       selected[key] = Number(controls[key].value);
       position(selected);
+      paintLiving();
     });
     controls[key].addEventListener('change', () => { recorded = false; });
   }
@@ -664,7 +686,7 @@ try {
     if(!stems.length)return;
     remember();
     for(const stem of stems){stem.x=Math.round(Math.max(36,Math.min(444,240+(stem.x-240)*factor)));position(stem);}
-    select(selected);
+    select(selected);paintLiving();
   };
   document.getElementById('gift-message').addEventListener('change',event=>{
     remember();message=event.target.value.trim().slice(0,48);event.target.value=message;renderMessage();
@@ -675,14 +697,14 @@ try {
     if(!base)return;
     remember();
     const dx=base.x>240?-42:42, dy=base.y>245?-24:24;
-    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));
+    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));paintLiving();
   });
   document.getElementById('density-remove').addEventListener('click',()=>{
     if(!stems.length)return;
     remember();
     const stem=selected||stems.at(-1);
     const index=stems.indexOf(stem);
-    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);refreshList(stems[Math.min(index,stems.length-1)]);
+    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);refreshList(stems[Math.min(index,stems.length-1)]);paintLiving();
   });
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     const state=stateSnapshot();delete state.selectedIndex;
@@ -720,10 +742,11 @@ try {
     selected.bloom.remove();
     removeVariant(selected);
     stems.splice(index, 1);
-    refreshList(stems[Math.min(index, stems.length - 1)]);
+    refreshList(stems[Math.min(index, stems.length - 1)]);paintLiving();
   });
   renderBackground();
   renderArrangement();
+  paintLiving();
   if(location.hash.startsWith('#bouquet=')){
     try{
       if(location.hash.length>30000)throw Error('Link too large');
