@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===89&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===92&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -57,7 +57,7 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog));
-  assert.equal(checked.length,71);
+  assert.equal(checked.length,74);
   assert.deepEqual(errors,[]);
   await page.selectOption('#arrangement','spring');
   await page.selectOption('#wrap','pixel-pink');
@@ -66,6 +66,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   await page.selectOption('#arrangement','bridal');
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/bridal-mounted-pearls.png'});
   await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#kind button[data-kind="lychee"]').click();assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),2);const lycheePositions=await page.locator('#blooms use[href="#lychee-art"]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.dataset.livingAnchor));assert.notEqual(lycheePositions[0].split(' ').slice(0,2).join(' '),lycheePositions[1].split(' ').slice(0,2).join(' '));await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
+  await page.selectOption('#catalog-category','3D flowers');assert.equal(await page.locator('#kind button:visible').count(),3);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-flower-picker.png'});await page.locator('#kind button[data-kind="reliefRose"]').click();await page.locator('#preview').screenshot({path:'artifacts/bouquet/relief-flower-in-bouquet.png'});
   await page.selectOption('#catalog-category','Accessories');
   await page.locator('#kind').screenshot({path:'artifacts/bouquet/accessory-picker.png'});
   const downloading=page.waitForEvent('download',{timeout:30000});

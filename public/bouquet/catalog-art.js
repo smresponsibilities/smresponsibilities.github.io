@@ -1,4 +1,5 @@
-import {lycheeArt} from './lychee-art.js?v=3';
+import {lycheeArt} from './lychee-art.js?v=4';
+import {reliefFlowerArt} from './relief-flower-art.js';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
@@ -80,6 +81,11 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['messageCard','Message card','card',['#a38a72','#e3d4b8','#fff7e2'],130],
 ['hangingStars','Hanging stars','stars',['#9e7331','#e4bf68','#fff2ad'],144],
 ].forEach(v=>add(...v,'Accessories'));
+[
+['reliefRose','3D rose','relief',['#541426','#c54b65','#f5c0ac'],110],
+['reliefDahlia','3D dahlia','relief',['#54233f','#b8649a','#f5d0df'],112],
+['reliefAnemone','3D anemone','relief',['#65273b','#df657a','#ffe3d1'],110],
+].forEach(v=>add(...v,'3D flowers'));
 const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
 const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
 const circle=(x,y,r,fill,extra='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" '+extra+'/>';
@@ -835,6 +841,7 @@ export function assetMarkup(id,options={}){
  else if(id==='snowdrop')art=snowdropArt(c,fill);
  else if(['hydrangea','queenAnne','jasmine','forgetMeNot','waxflower'].includes(id))art=structuralSpray(id,c,fill,key);
  else if(id==='lychee')art=lycheeArt(key);
+ else if(a.category==='3D flowers')art=reliefFlowerArt(id,key);
  else if(a.category==='Greenery')art=connectedGreenery(id,c,fill);
  else if(['cluster','branch','spray','sprayRay','umbel'].includes(f))art=spray(f,c,fill);
  else if(f.startsWith('spike')||f==='foxglove')art=spike(f,c,fill,id);

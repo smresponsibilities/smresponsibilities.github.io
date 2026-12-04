@@ -1,7 +1,7 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
 import {creatureArt} from './living-creatures.js?v=31';
 import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=9';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=10';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
@@ -256,7 +256,7 @@ const stemJoints = {
 function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, stalk, leaves }) {
   bloom.dataset.livingAnchor=[x,y,angle,scale].join(' ');
   bloom.dataset.livingPose=bloom.dataset.livingAnchor;
-  bloom.dataset.livingCategory=catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
+  bloom.dataset.livingCategory=catalog[kind]?.category==='3D flowers'?'Flowers':catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
   branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
@@ -278,7 +278,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
-  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -699,7 +699,7 @@ try {
     // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
-    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-58 -55 116 112':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;

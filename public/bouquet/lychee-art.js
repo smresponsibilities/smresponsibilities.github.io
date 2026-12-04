@@ -57,7 +57,7 @@ function fruit(key){
 function twig(){
  // Uneven taper, branch collar, small snapped side shoot and bark grain.
  const shape='M-1.5 76L-2.2 69 -1.6 61 -3.1 54 -2.5 47 -3.8 42 -5.7 38 -6.8 34 -5.7 33 -3.1 37 -1.8 39 -.8 32 -1.2 25 0 0 1.7 23 1.5 32 2.5 38 1.6 43 2.3 51 1.4 59 2 65 1.1 72 1.5 76Z';
- return '<g data-lychee-support="hidden" data-bark="jagged">'+p(shape,'#795839','#493725',.42)+p('M-1.5 76L-1.1 64 -2.3 54 -1.6 46 -2.6 41 -.9 34 -.5 25 0 0 .5 31 .3 42 1.1 54 .2 67 .3 76Z','#b29467','none',0,.85)+line('M0 76Q-2 60 -1 49Q-3 39 0 25Q1 10 0 0','#8c6945',.7)+line('M-.7 72L-.9 65 -1.8 60M.9 54L.2 49 .8 44M-2.5 39L-5.4 35M.2 36L-.1 32M-1.6 48L.6 47M-1 60L1.1 59','#463322',.36,.85)+line('M-1 69L-.8 63M-1.8 56L-1.3 51M-1.7 43L-1.3 41M-5.8 34L-5.1 35','#d4b582',.4,.8)+p('M-2.4 47Q-1.2 45 .9 47Q-.3 49 -2.4 47Z','#58402b','none',0,.8)+'</g>';
+ return '<g data-lychee-support="hidden" data-bark="jagged" transform="scale(.58 1)">'+p(shape,'#795839','#493725',.42)+p('M-1.5 76L-1.1 64 -2.3 54 -1.6 46 -2.6 41 -.9 34 -.5 25 0 0 .5 31 .3 42 1.1 54 .2 67 .3 76Z','#b29467','none',0,.85)+line('M0 76Q-2 60 -1 49Q-3 39 0 25Q1 10 0 0','#8c6945',.7)+line('M-.7 72L-.9 65 -1.8 60M.9 54L.2 49 .8 44M-2.5 39L-5.4 35M.2 36L-.1 32M-1.6 48L.6 47M-1 60L1.1 59','#463322',.36,.85)+line('M-1 69L-.8 63M-1.8 56L-1.3 51M-1.7 43L-1.3 41M-5.8 34L-5.1 35','#d4b582',.4,.8)+p('M-2.4 47Q-1.2 45 .9 47Q-.3 49 -2.4 47Z','#58402b','none',0,.8)+'</g>';
 }
 export function lycheeArt(key='lychee'){
  return twig()+'<g data-lychee-fruit="single">'+fruit('litchi-'+key+'f')+'</g>';
