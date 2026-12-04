@@ -1,6 +1,6 @@
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
-  ['arrangement', 'wrap', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
+  ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
 );
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
@@ -107,11 +107,12 @@ let nextId = 0;
 const history = [];
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
+let currentBow = 'auto';
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function remember() {
   history.push({
-    preset: currentPreset, wrap: currentWrap, selectedIndex: stems.indexOf(selected),
+    preset: currentPreset, wrap: currentWrap, bow: currentBow, selectedIndex: stems.indexOf(selected),
     stems: stems.map(({ kind, x, y, angle, view, scale }) => [kind, x, y, angle, view, scale]),
   });
   if (history.length > 30) history.shift();
@@ -123,6 +124,7 @@ function undo() {
   if (!previous) return;
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
+  controls.bow.value = currentBow = previous.bow;
   renderArrangement(previous.stems, previous.selectedIndex);
   controls.undo.disabled = !history.length;
   controls.status.textContent = 'Last edit undone.';
@@ -236,6 +238,21 @@ function refreshList(stem) {
   select(stem);
 }
 
+const bowArt = { twine: 'twine-tie', mesh: 'bow-art-mesh', satin: 'bow-art-satin', burgundy: 'bow-art-burgundy', gold: 'bow-art-gold', pink: 'bow-art-pink' };
+
+function renderBow() {
+  for (const wrap of wraps) {
+    document.getElementById(`${wrap}-default-bow`).style.display = currentBow === 'auto' ? '' : 'none';
+  }
+  const custom = document.getElementById('custom-bow');
+  const art = bowArt[currentBow];
+  custom.style.display = art ? '' : 'none';
+  if (art) {
+    document.getElementById('custom-bow-art').setAttribute('href', '#' + art);
+    custom.setAttribute('transform', currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)');
+  }
+}
+
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
   clearHover();
   drag = undefined;
@@ -249,6 +266,7 @@ function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) 
       document.getElementById(`${type}-${layer}`).style.display = type === currentWrap ? '' : 'none';
     }
   }
+  renderBow();
   layout.forEach(stem => addStem(...stem));
   refreshList(stems[selectedIndex]);
 }
@@ -497,6 +515,12 @@ try {
     currentWrap = controls.wrap.value;
     const previous = history.at(-1);
     renderArrangement(previous.stems, previous.selectedIndex);
+  });
+  controls.bow.addEventListener('change', () => {
+    if (controls.bow.value === currentBow) return;
+    remember();
+    currentBow = controls.bow.value;
+    renderBow();
   });
   controls.reset.addEventListener('click', () => {
     remember();
