@@ -84,6 +84,32 @@ const wings={
 };
 export const species=Object.freeze(Object.keys(wings));
 export const creatureNames=Object.freeze({...gardenNames,...woodlandNames,monarch:'Monarch',morpho:'Blue morpho',swallowtail:'Swallowtail',paintedLady:'Painted lady',cabbageWhite:'Cabbage white',peacock:'Peacock',luna:'Luna moth',rosyMaple:'Rosy maple moth',firefly:'Firefly'});
+
+const underside={
+ monarch:['#9b744a','#d4af77','M5 -5Q20 -32 48 -41L52 -34Q37 -11 5 5Z M6 8Q24 0 41 10Q43 25 27 30Q14 32 6 8Z','#e8c99a'],
+ morpho:['#6b4a37','#b28a63','M5 -6Q25 -40 54 -42Q67 -30 49 -15L6 5Z M6 8Q29 -1 51 14Q56 35 30 39Q13 33 6 8Z','#dbc09a'],
+ swallowtail:['#82734a','#dccb8e','M5 -4Q25 -34 50 -43Q46 -18 5 6Z M6 8Q26 -2 41 8Q45 20 30 28Q16 29 6 8Z','#eee0b2'],
+ paintedLady:['#796252','#c8ab86','M5 -4Q18 -32 37 -35L52 -24L42 -11L6 6Z M6 8Q24 -1 41 10L41 24Q25 36 13 24Z','#eee0b9'],
+ cabbageWhite:['#a29e78','#dfd9b1','M4 -5Q22 -40 43 -41Q57 -37 54 -26Q38 -8 5 5Z M4 8Q24 2 36 10Q46 26 26 32Q12 34 4 8Z','#f4edd2'],
+ peacock:['#352f2a','#655344','M4 -4Q24 -41 45 -39L52 -28L47 -14L6 6Z M5 7Q24 -1 43 10Q47 27 27 31Q14 29 5 7Z','#9b8060'],
+ luna:['#7e906a','#c4d3a3','M5 -5Q27 -34 58 -36L62 -32Q44 -15 5 5Z M5 7Q28 -5 42 6L32 22Q31 43 40 51Q28 42 24 30L13 23Z','#e4e5b8'],
+ rosyMaple:['#bc8582','#eed1a0','M4 -5Q19 -31 33 -33L43 -23Q40 -11 5 5Z M5 7Q24 -1 34 9Q39 24 17 27L5 7Z','#f4deb4']
+};
+function undersideWing(w,key,kind){
+ const [base,inner,shape,light]=underside[kind];
+ let marks='';
+ if(kind==='morpho')for(const [x,y,r] of [[43,-30,6],[50,-19,7],[39,-9,4],[44,14,7],[33,26,7],[20,27,4]])marks+=eye(x,y,r,['#d6b482','#614a3d','#332c2a','#ddc3a1','#443832']);
+ if(kind==='paintedLady')for(const [x,y,r] of [[15,22,3],[22,27,4],[30,25,4],[38,18,3]])marks+=eye(x,y,r,['#d7b68e','#69574a','#cbb7a0','#433d37']);
+ if(kind==='peacock'||kind==='paintedLady'||kind==='morpho')marks+=lines('M8 -2Q18 -15 24 -8T42 -20M11 6Q21 18 32 8T42 20M10 14Q20 8 26 26M18 -22Q28 -12 40 -31',light,1.5);
+ if(kind==='monarch')marks+=w.marks;
+ if(kind==='swallowtail')marks+=lines('M13 -12L22 -25M28 -13L39 -35M23 12L35 23',base,3)+eye(32,27,3,['#725340','#be8150','#e8bd7d']);
+ if(kind==='luna')marks+=w.marks;
+ if(kind==='rosyMaple')marks+=p('M30 -35Q44 -39 49 -28L43 -17L35 -24Z','#cc9b9b')+p('M28 6Q43 12 36 24L23 29L25 22Z','#ca9994');
+ let h='';for(let i=0;i<115;i++){const x=5+i*23%62,y=-49+i*41%103;h+='M'+x+' '+y+'q1 -1 2 -1.5';}
+ return '<g clip-path="url(#'+key+'-clip)">'+p(w.hind,base)+p(w.fore,base)+p(shape,inner)+
+ '<g opacity=".42">'+lines(h,light,.6)+'</g>'+lines(w.veins,kind==='morpho'?'#6b5141':'#8c7858',.8)+marks+'</g>';
+}
+
 function butterflyWing(w,key,kind){
  // Fine curved scale striations follow the outward growth of the wing, clipped to its actual contour.
  const fine=Array.from({length:19},(_,i)=>{const t=i/18,x=8+t*48,y=-9-t*36;return 'M'+(4+t*3)+' '+(2-t*7)+'Q'+(x*.56)+' '+(y*.72)+' '+x+' '+y+'M'+(5+t*2)+' '+(8+t*2)+'Q'+(x*.6)+' '+(12+t*8)+' '+(x*.85)+' '+(13+t*25);}).join('');
@@ -91,9 +117,10 @@ function butterflyWing(w,key,kind){
  const tone='<g clip-path="url(#'+key+'-clip)" opacity=".20"><path d="M0 -12Q38 -33 68 -45L74 54L0 28Z" fill="url(#'+key+'-shade)"/></g>';
  const pigment={monarch:'#e7a45f',morpho:'#a9e1e4',swallowtail:'#f5e2a5',paintedLady:'#f2c28e',cabbageWhite:'#faf2db',peacock:'#d98e69',luna:'#e3ebc7',rosyMaple:'#f5d5b9'}[kind];
  let grain='';for(let i=0;i<150;i++){const x=4+(i*37%65),y=-50+(i*29%105),n=1.1+(i%5)*.28;grain+='M'+x+' '+y+'q'+n+' -.8 '+(n*1.7)+' -1.6';}
+ const wash='<g clip-path="url(#'+key+'-clip)" opacity=".30"><path d="'+w.fore+' '+w.hind+'" fill="url(#'+key+'-pigment)"/></g>';
  const scales='<g clip-path="url(#'+key+'-clip)" opacity=".32">'+lines(grain,pigment,.55)+'</g>';
  const extra=kind==='monarch'?dots([[49,-37,1],[51,-30,.9],[47,-23,1],[44,-17,.8],[39,12,.9],[38,21,1],[29,29,.9]],'#f8e9cc'):kind==='paintedLady'?p('M20 -18L28 -23L31 -18L26 -12L19 -12Z','#735044')+p('M32 8L36 13L31 18L26 13Z','#8e5846'):kind==='peacock'?lines('M32 -32Q44 -39 48 -27M26 10Q38 5 43 18','#e5b480',1.2):kind==='luna'?lines('M26 26Q28 39 38 50','#e8ebc8',1.1):'';
- return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+extra+scales+
+ return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+wash+extra+scales+
  tone+texture+lines(w.veins,ink,.67)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
  '<g opacity=".34">'+lines(w.fore,'#f6e3c5',.42)+lines(w.hind,'#f6e3c5',.42)+'</g>';
 }
@@ -123,8 +150,9 @@ export function creatureArt(kind,key=kind){
  lines('M-2 -13Q-8 -18 -10 -20M2 -13Q8 -18 10 -20',ink,.8);
  const w=wings[kind];if(!w)throw new RangeError('Unknown creature');
  const safe='living-wing-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
- const defs='<defs><clipPath id="'+safe+'-clip"><path d="'+w.fore+'"/><path d="'+w.hind+'"/></clipPath><linearGradient id="'+safe+'-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#332c29"/><stop offset=".5" stop-color="#fff3d1" stop-opacity=".2"/><stop offset="1" stop-color="#342b32"/></linearGradient></defs>';
- const wing=butterflyWing(w,safe,kind);
- return defs+'<g data-wing="left" transform="scale(-1 1)">'+wing+'</g><g data-wing="right">'+wing+'</g>'+body(w);
+ const defs='<defs><clipPath id="'+safe+'-clip"><path d="'+w.fore+'"/><path d="'+w.hind+'"/></clipPath><linearGradient id="'+safe+'-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#332c29"/><stop offset=".5" stop-color="#fff3d1" stop-opacity=".2"/><stop offset="1" stop-color="#342b32"/></linearGradient><radialGradient id="'+safe+'-pigment" cx=".24" cy=".54" r=".86"><stop stop-color="#fff6d5" stop-opacity=".65"/><stop offset=".55" stop-color="#f6c88a" stop-opacity="0"/><stop offset="1" stop-color="#241e2d" stop-opacity=".6"/></radialGradient></defs>';
+ const wing=butterflyWing(w,safe,kind),reverse=undersideWing(w,safe,kind);
+ const faces='<g data-dorsal="">'+wing+'</g><g data-ventral="" opacity="0">'+reverse+'</g>';
+ return defs+'<g data-wing="left" transform="scale(-1 1)">'+faces+'</g><g data-wing="right">'+faces+'</g>'+body(w);
 }
 export const creatureDefs='<radialGradient id="living-firefly-halo"><stop stop-color="#fff7ad" stop-opacity=".56"/><stop offset=".35" stop-color="#e0d984" stop-opacity=".18"/><stop offset="1" stop-color="#c5d887" stop-opacity="0"/></radialGradient>';

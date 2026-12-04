@@ -19,16 +19,16 @@ function material(d,key,colors,flow='down',density=.46){
  const [hi,mid,lo]=palette[colors]||colors,id=key+'-p';
  const nums=(d.match(/-?(?:\d*\.?\d+)/g)||[]).map(Number),xs=nums.filter((_,i)=>i%2===0),ys=nums.filter((_,i)=>i%2);
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;
- const count=Math.min(1050,Math.max(45,Math.ceil((x1-x0)*(y1-y0)*density)));
+ const count=Math.min(1100,Math.max(45,Math.ceil((x1-x0)*(y1-y0)*density*1.12)));
  const strokes=['','','',''];
  for(let i=0;i<count;i++){
   const x=x0+(x1-x0)*hash(i,1),y=y0+(y1-y0)*hash(i,2),u=(x-cx)/Math.max(1,x1-x0),v=(y-cy)/Math.max(1,y1-y0);
-  const angle=(flow==='tail'?Math.atan2(v+.12,u-.12)+.55:flow==='face'?.65+u*.8+v*.65:flow==='feather'?.42+v*.5:flow==='skin'?.2:1.1+u*.75)+(hash(i,3)-.5)*.75;
+  const angle=(flow==='tail'?1.1+u*1.9-v*.55:flow==='face'?.65+u*.8+v*.65:flow==='feather'? .55+v*.8:flow==='skin'?.2:1.1+u*.75)+(hash(i,3)-.5)*.75;
   const len=(flow==='skin'?.65:flow==='tail'?3.8:2.3)*(.45+hash(i,4)*1.25),dx=Math.cos(angle)*len,dy=Math.sin(angle)*len;
-  strokes[i%4]+='M'+n(x)+' '+n(y)+'q'+n(dx*.35-dy*.12)+' '+n(dy*.45+dx*.12)+' '+n(dx)+' '+n(dy);
+  strokes[i%4]+='M'+n(x)+' '+n(y)+(flow==='skin'?'l.15 .12':'q'+n(dx*.35-dy*.12)+' '+n(dy*.45+dx*.12)+' '+n(dx)+' '+n(dy));
  }
  return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><radialGradient id="'+id+'-g" cx=".32" cy=".23" r=".87"><stop stop-color="'+hi+'"/><stop offset=".5" stop-color="'+mid+'"/><stop offset="1" stop-color="'+lo+'"/></radialGradient></defs>'+
- p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(l(strokes[0],lo,.56),.28)+g(l(strokes[1],hi,.65),.48)+g(l(strokes[2],mid,.8),.36)+g(l(strokes[3],hi,.35),.62)+'</g>'+g(l(d,lo,.55),.46);
+ p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(l(strokes[0],lo,.56),.28)+g(l(strokes[1],hi,.65),.48)+g(l(strokes[2],mid,.8),.36)+g(l(strokes[3],hi,.35),.62)+'</g>'+g(l(d,lo,.34),.22);
 }
 const m=material;
 const eye=(x,y,r=4)=>e(x,y,r*1.42,r*1.32,'#9e7957')+e(x,y,r*1.13,r*1.12,'#4e382b')+e(x-.15,y-.1,r*.85,r*.91,'#231e1b')+e(x-r*.3,y-r*.34,r*.28,r*.25,'#fff4df')+e(x+r*.3,y+r*.4,r*.12,r*.11,'#d9b99b')+l('M'+n(x-r*1.2)+' '+n(y-.3)+'q'+n(r*1.05)+' '+n(-r*1.5)+' '+n(r*2.3)+' '+n(-r*.25),'#584234',.65);
@@ -38,7 +38,7 @@ const pawLines=(x,y)=>g(l('M'+x+' '+y+'q-1 2 0 3m3 -3q-1 2 0 3m3 -3q-1 2 0 3','#
 function rabbit(k,lop=false){
  const coat=lop?'cream':'rabbit',dark=lop?'rabbit':'gray';
  const earFar=lop?'M-14 -37C-2 -45 12 -33 12 -16C11 -3 3 6 -3 1C-8 -5 -11 -22 -14 -37Z':'M-14 -35C-13 -49 -13 -70 -4 -73C4 -75 5 -64 1 -51L-6 -32Z';
- const earNear=lop?'M-29 -37C-44 -39 -48 -28 -49 -11C-51 4 -47 17 -38 15C-27 12 -27 -16 -25 -28Z':'M-26 -36C-35 -47 -44 -64 -37 -72C-29 -79 -19 -60 -15 -38Z';
+ const earNear=lop?'M-14 -36C-3 -38 3 -28 3 -16C3 -4 0 10 -9 11C-20 12 -19 -7 -19 -20Q-19 -30 -14 -36Z':'M-26 -36C-35 -47 -44 -64 -37 -72C-29 -79 -19 -60 -15 -38Z';
  return part('tail','33 19',m('M27 13C36 5 47 11 48 21C49 29 38 33 28 29Z',k+'t','white','tail'))+
  m('M-17 -17C-4 -27 17 -23 31 -6C43 7 44 27 29 37C19 44 -10 42 -23 30C-32 18 -27 -3 -17 -17Z',k+'b',coat)+
  m('M-22 -8C-12 1 -13 13 -8 23C-10 34 -19 39 -25 28C-32 17 -29 4 -22 -8Z',k+'ch','white')+
@@ -51,7 +51,7 @@ function rabbit(k,lop=false){
  m('M-41 -21C-37 -35 -24 -42 -10 -36C1 -31 5 -18 -1 -6C-6 5 -22 8 -35 2C-44 -1 -50 -8 -46 -15Z',k+'f',coat,'face')+
  m('M-45 -15C-35 -19 -23 -11 -25 -4C-28 5 -41 3 -46 -3C-50 -7 -49 -12 -45 -15Z',k+'mu','white','face')+
  eye(-28,-23,4.1)+part('nose','-47 -12',nose(-47,-12)+l('M-47 -10Q-46 -5 -42 -5M-46 -6Q-41 -3 -38 -5','#8e6b5d',.65))+whiskers(-42,-8)+
- (lop?part('ear','-27 -35',m(earNear,k+'en',coat,'down')+g(l('M-30 -32C-41 -26 -44 -7 -41 8','#9d8474',.7),.6)):''));
+ (lop?part('ear','-14 -35',m(earNear,k+'en',coat,'down')+g(l('M-13 -32C-8 -23 -8 -5 -11 6','#9d8474',.7),.6)):''));
 }
 function squirrel(k){
  return part('tail','23 20',m('M16 25C39 28 51 12 46 -5C41 -19 15 -18 13 -34C9 -50 26 -65 44 -59C68 -50 72 -16 61 7C53 25 36 40 16 31Z',k+'t','red','tail',.55)+
@@ -70,11 +70,11 @@ function squirrel(k){
 }
 function hedgehog(k){
  const shape='M-23 -9C-20 -29 -2 -40 22 -36C43 -33 54 -15 53 5C52 27 37 39 11 38C-8 37 -24 22 -23 -9Z';
- let sp=['','',''];for(let i=0;i<660;i++){const u=hash(i,8)*2-1,v=hash(i,9)*2-1;if(u*u+v*v>.96)continue;const x=15+37*u,y=1+35*v,a=Math.atan2(v,u)+.35,len=4+hash(i,10)*7;const dx=Math.cos(a)*len,dy=Math.sin(a)*len;sp[i%3]+='M'+n(x)+' '+n(y)+'l'+n(dx)+' '+n(dy);}
- const id=k+'-quills';
+ let sp=['','',''];for(let i=0;i<660;i++){const u=hash(i,8)*2-1,v=hash(i,9)*2-1;if(u*u+v*v>.96)continue;const x=15+37*u,y=1+35*v,a=-.8+u*.65+v*.85+(hash(i,12)-.5)*.65,len=3+hash(i,10)*6;const dx=Math.cos(a)*len,dy=Math.sin(a)*len;sp[i%3]+='M'+n(x)+' '+n(y)+'l'+n(dx)+' '+n(dy);}
+ const id=k+'-quills';let fringe='';for(let i=0;i<58;i++){const a=3.37+i/57*3.05,x=15+37*Math.cos(a),y=1+35*Math.sin(a);fringe+='M'+n(x)+' '+n(y)+'l'+n(3*Math.cos(a)+2)+' '+n(5*Math.sin(a));}
  return m('M-23 23Q-11 20 -7 31Q-9 40 -24 40Q-32 39 -30 34Z',k+'foot','gray')+m('M22 24Q36 24 38 35Q35 41 25 40Z',k+'foot2','gray')+
  '<defs><clipPath id="'+id+'"><path d="'+shape+'"/></clipPath></defs>'+m(shape,k+'shell','black','tail',.25)+
- '<g clip-path="url(#'+id+')">'+l(sp[0],'#4e382b',1.25)+l(sp[1],'#ac8b65',1.05)+l(sp[2],'#e5cc9e',.7)+'</g>'+
+ '<g clip-path="url(#'+id+')">'+l(sp[0],'#4e382b',1.25)+l(sp[1],'#ac8b65',1.05)+l(sp[2],'#e5cc9e',.7)+'</g>'+g(l(fringe,'#967957',.75),.8)+
  m('M-25 -11C-16 -11 -9 2 -9 15C-11 28 -23 35 -34 29C-44 23 -45 18 -55 14C-58 11 -54 7 -49 5C-37 -2 -38 -10 -25 -11Z',k+'face','gray','face')+
  m('M-22 -5C-31 -13 -37 -3 -31 6Q-25 10 -22 4Z',k+'ear','rabbit','face')+e(-28,-1,3.5,4.3,'#af877b')+
  m('M-47 7Q-37 5 -30 13Q-29 24 -40 22Q-47 17 -55 13Z',k+'m','white','face')+
@@ -98,7 +98,7 @@ function robin(k){
  m('M-28 -13C-12 -31 14 -25 28 -7C42 12 26 35 4 37C-16 39 -35 28 -36 9C-37 -1 -34 -8 -28 -13Z',k+'b','olive','feather')+
  m('M-31 -1C-20 -10 0 -6 9 6C17 19 4 34 -9 34C-29 32 -40 15 -31 -1Z',k+'bel','white','feather')+
  m('M-32 -14C-21 -20 -8 -16 -3 -4C3 7 -2 22 -16 25C-33 28 -42 7 -32 -14Z',k+'bib','rust','feather')+
- part('wing','10 -4',m('M0 -12C13 -19 29 -8 31 7C29 20 21 27 10 23C0 19 -6 0 0 -12Z',k+'w','olive','feather')+feathers+
+ part('wing','10 -4',m('M0 -12C13 -19 29 -8 31 7C29 20 21 27 10 23C0 19 -6 0 0 -12Z',k+'w','olive','feather') +feathers+Array.from({length:13},(_,i)=>l('M'+n(-1+i%5*4)+' '+n(-8+Math.floor(i/5)*4)+'q2 3 5 0','#d1bb93',.48)).join('')+
  g(l('M0 -7Q11 -12 23 -3M0 -3Q12 -7 26 1M1 1Q12 -3 26 5','#dcc6a0',.75),.7))+
  part('head','-23 -11',m('M-41 -21C-36 -36 -19 -42 -5 -33C7 -23 5 -10 -7 -3C-19 4 -35 -1 -42 -11Z',k+'h','olive','feather')+
  m('M-40 -20C-34 -27 -24 -28 -16 -20C-8 -10 -20 3 -33 -2C-42 -5 -45 -13 -40 -20Z',k+'mask','rust','feather')+
@@ -108,18 +108,18 @@ function fawn(k){
  const legsFar=m('M-17 4Q-10 3 -8 12L-13 25L-12 39L-18 43L-20 39L-17 25Z',k+'lf','gray')+m('M20 4Q33 8 29 19L24 27L28 40L21 43L18 39L18 25Z',k+'rf','gray');
  const legsNear=m('M-21 8Q-12 11 -12 20L-16 32L-15 41Q-20 45 -25 42L-23 36L-23 25Z',k+'ln','fawn')+m('M27 7Q38 12 32 23L26 29L32 39Q32 44 25 44L20 38L21 26Z',k+'rn','fawn');
  const spots=[[-8,-12,2.6],[-1,-14,2.1],[8,-14,2.8],[18,-11,2.3],[28,-7,2.4],[-12,-4,2],[-3,-3,2.2],[7,-4,2.8],[15,-2,2],[26,1,2.5],[-6,5,1.8],[4,6,2],[15,8,2.1],[25,8,1.7]];
- return part('feet','2 13',legsFar)+part('tail','34 -4',m('M30 -9Q46 -13 46 -6Q43 3 34 4Z',k+'t','fawn')+p('M38 -8Q47 -12 46 -6L40 -3Z','#f4e4c7'))+
+ return part('feet','2 13','<g transform="translate(0 -10) scale(1 1.24)">'+legsFar+'</g>')+part('tail','34 -4',m('M30 -9Q46 -13 46 -6Q43 3 34 4Z',k+'t','fawn')+p('M38 -8Q47 -12 46 -6L40 -3Z','#f4e4c7'))+
  m('M-23 -15C-7 -22 14 -21 29 -14C45 -6 44 11 34 19C20 28 -8 23 -24 15C-33 9 -32 -7 -23 -15Z',k+'b','fawn')+
  m('M-15 12Q5 17 18 13Q26 10 33 15Q25 25 7 22Q-8 21 -15 12Z',k+'bel','white')+
  spots.map(([x,y,a])=>e(x,y,a,a*.68,'#f4dfbc')).join('')+
- part('feet','2 14',legsNear+p('M-24 39L-15 40L-15 44L-26 44Z','#5f4c40')+p('M25 39L32 39L33 44L23 44Z','#5f4c40'))+
+ part('feet','2 14','<g transform="translate(0 -10) scale(1 1.24)">'+legsNear+p('M-24 39L-15 40L-15 44L-26 44Z','#5f4c40')+p('M25 39L32 39L33 44L23 44Z','#5f4c40')+'</g>')+
  m('M-24 16C-34 4 -38 -9 -37 -26L-19 -35C-8 -23 -11 -8 -5 8Q-10 23 -24 16Z',k+'n','fawn')+
  m('M-35 -26C-26 -19 -22 -4 -19 9Q-22 18 -27 10C-34 -3 -40 -17 -35 -26Z',k+'th','white')+
- part('head','-29 -28',
+ part('head','-29 -28','<g transform="translate(-29 -28) scale(.91) translate(29 28)">'+
  part('ear','-22 -45',m('M-25 -44C-22 -57 -11 -69 -4 -64C0 -55 -12 -42 -22 -40Z',k+'ef','fawn')+m('M-20 -45Q-12 -60 -7 -60Q-6 -52 -17 -45Z',k+'efi','pink'))+
  part('ear','-36 -43',m('M-37 -41C-55 -43 -65 -60 -59 -64C-47 -66 -36 -54 -31 -44Z',k+'en','fawn')+m('M-39 -46Q-54 -50 -56 -60Q-45 -58 -37 -47Z',k+'eni','pink'))+
  m('M-46 -36C-45 -49 -32 -55 -20 -48C-8 -41 -10 -25 -21 -19C-30 -15 -40 -21 -50 -25C-56 -28 -53 -33 -46 -36Z',k+'h','fawn','face')+
- m('M-50 -32Q-37 -33 -32 -24Q-38 -18 -50 -24Q-56 -27 -50 -32Z',k+'mu','white','face')+eye(-33,-38,4.6)+nose(-53,-28)+l('M-51 -25Q-45 -22 -42 -24','#8b6c52',.6));
+ m('M-50 -32Q-37 -33 -32 -24Q-38 -18 -50 -24Q-56 -27 -50 -32Z',k+'mu','white','face')+eye(-33,-38,4.6)+nose(-53,-28)+l('M-51 -25Q-45 -22 -42 -24','#8b6c52',.6)+'</g>');
 }
 function fox(k){
  return m('M-28 11C-23 -17 -1 -32 26 -24C54 -16 59 11 45 30C29 48 -6 45 -26 30Z',k+'b','red')+

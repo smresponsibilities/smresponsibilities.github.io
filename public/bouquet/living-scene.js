@@ -161,7 +161,7 @@ export function renderLivingScene(root,t,input){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
   const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail'&&!a.woodland,target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
   const anchor=a.kind==='snail'||a.woodland?null:target?.dataset.livingCategory==='Flowers'?target:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?(target===anchor?1:a.rest):0;
-  if(a.woodland){const slot=Number(g.dataset.creature),q=TAU*s.phase;const hop=['bunny','lopBunny','robin','frog','duckling'].includes(a.kind)?Math.pow(Math.max(0,Math.sin(2*q+slot)),5)*5:0;x=55+(slot%4)*123+5*Math.sin(q+slot);y=535-Math.floor(slot/4)*72-hop;angle=0;rest=1;}
+  if(a.woodland){const slot=Number(g.dataset.creature),q=TAU*s.phase;const hop=['bunny','lopBunny','robin','frog','duckling'].includes(a.kind)?Math.pow(Math.max(0,Math.sin(2*q+slot)),5)*5:0;const places=[[76,540],[403,518],[132,470],[355,558],[68,452],[410,430],[180,552],[300,548],[90,390],[390,388],[180,465],[305,455]];const pos=places[slot%places.length];x=pos[0]+5*Math.sin(q+slot);y=pos[1]-hop;angle=0;rest=1;}
   if(a.kind==='snail'){x=75+8*Math.sin(TAU*s.phase+a.anchor);y=530;angle=0;}
   if(anchor){
    const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;
@@ -192,6 +192,7 @@ export function renderLivingScene(root,t,input){
   if(a.crawler){if(left)left.setAttribute('opacity','0');if(right)right.setAttribute('opacity','0');}
   for(const w of g.querySelectorAll('[data-hind-wing]'))w.setAttribute('transform','rotate('+fmt(7*Math.sin(TAU*s.phase*5+a.anchor)*(1-rest))+')');
   const tentacle=g.querySelector('[data-tentacle]');if(tentacle)tentacle.setAttribute('transform','rotate('+fmt(6*Math.sin(TAU*s.phase))+' 31 -14)');
+  if(lepid){const turn=clamp((.62-wingOpen)/.48,0,1);for(const wing of g.querySelectorAll('[data-wing]')){const nearSide=wing.dataset.wing===(a.side<0?'left':'right');const opacity=turn*(nearSide?.94:.38);wing.querySelector('[data-ventral]').setAttribute('opacity',fmt(opacity));}}
   if(a.kind==='firefly'){
    g.querySelector('[data-halo]').setAttribute('opacity',fmt(a.flash*c.brightness*c.glow));
    g.querySelector('[data-lantern]').setAttribute('opacity',fmt(.14+.86*a.flash*c.brightness));

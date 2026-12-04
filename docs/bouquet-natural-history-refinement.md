@@ -1,0 +1,5 @@
+# Natural-history refinement pass
+
+Eight butterfly underside paintings, directional scale wash, profile-inspired hummingbird and feather geometry, shell growth marks, species-specific insect accents, softened woodland contours, corrected lop ear visibility, directional hedgehog quills and longer fawn legs. Ground positions staggered. No embedded raster art. Wing folding remains stylized foreshortening, not a true 3D simulation.
+
+References: https://www.nga.gov/stories/articles/marvelous-details-joris-hoefnagels-animal-and-insect-studies ; https://www.themorgan.org/exhibitions/online/drawn-to-nature/5 ; https://www.vam.ac.uk/articles/beatrix-potter-a-life-drawing-nature ; https://www.amnh.org/exhibitions/butterflies/anatomy ; https://pmc.ncbi.nlm.nih.gov/articles/PMC2606806/ ; https://www.allaboutbirds.org/guide/Ruby-throated_Hummingbird/id ; https://british-dragonflies.org.uk/odonata/dragonfly-and-damselfly-identification-help/ ; https://www.bumblebeeconservation.org/using-photos-for-id/ ; https://www.nhm.ac.uk/discover/news/2022/january/snails-narrow-down-impacts-of-largest-ever-extinction.html .
