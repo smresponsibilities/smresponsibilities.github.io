@@ -1,0 +1,3 @@
+# Motion coherence correction
+
+Clamped quintic easing to fix painted lady floating-point regression. Species-specific hop timing and reach, translation only during airborne phases, independent front/hind paw articulation, frog landing preparation, snail pedal-wave highlights and bill-tip contact geometry. Side-on turns use silhouette foreshortening, not alternative drawn poses or IK. Sources: https://pmc.ncbi.nlm.nih.gov/articles/PMC8216972/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC7993613/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC10354154/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC1312389/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5772656/ ; https://pubmed.ncbi.nlm.nih.gov/21037072/ ; https://besjournals.onlinelibrary.wiley.com/doi/full/10.1111/1365-2435.12024 .

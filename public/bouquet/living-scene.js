@@ -167,15 +167,15 @@ export function renderLivingScene(root,t,input){
   if(a.kind==='snail'){x=75+7*Math.sin(TAU*s.phase+a.anchor);y=530;angle=0;}
   if(anchor){
    const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;
-   const distance=a.kind==='hummingbird'?43*a.scale:12*scale;
-   const tx=ax+Math.sin(theta)*distance+(a.crawler?3*Math.sin(TAU*s.phase):0),ty=ay-Math.cos(theta)*distance;
-   x+=(tx-x)*rest;y+=(ty-y)*rest;
    const aim=a.kind==='hummingbird'?ar+180:ar;const delta=phaseAt((aim-angle+180)/360)*360-180;angle+=delta*rest;
+   const rad=aim*Math.PI/180,contact=a.kind==='hummingbird'?[-17,-68]:[0,12],distance=a.kind==='hummingbird'?0:3*scale;
+   const tx=ax-(contact[0]*Math.cos(rad)-contact[1]*Math.sin(rad))*a.scale+Math.sin(theta)*distance+(a.crawler?3*Math.sin(TAU*s.phase):0),ty=ay-(contact[0]*Math.sin(rad)+contact[1]*Math.cos(rad))*a.scale-Math.cos(theta)*distance;
+   x+=(tx-x)*rest;y+=(ty-y)*rest;
   }
   const parent=a.kind==='snail'||a.woodland?layers.front:rest>.82?layers.resting:a.back?layers.rear:layers.front;
   if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
   g.dataset.motionStage=a.wood?a.wood.stage:a.motion.stage;
-  g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')'+(a.wood?' translate(0 42) scale(1 '+fmt(a.wood.stretch)+') translate(0 -42)':''));
+  g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')'+(a.wood?' translate(0 42) scale('+fmt(a.wood.facingScale)+' '+fmt(a.wood.stretch)+') translate(0 -42)':''));
   if(a.woodland){const slot=Number(g.dataset.creature);let i=0;for(const part of g.querySelectorAll('[data-woodland-part]')){const name=part.dataset.woodlandPart,origin=part.dataset.origin;part.setAttribute('transform','rotate('+fmt(partPose(a.kind,name,s.phase,slot,a.wood,i++))+' '+origin+')');}}
   const left=g.querySelector('[data-wing="left"]'),right=g.querySelector('[data-wing="right"]');
   const lepid=species.includes(a.kind),fold=lepid?rest*(1-a.open):0;
@@ -187,7 +187,8 @@ export function renderLivingScene(root,t,input){
   if(a.crawler){if(left)left.setAttribute('opacity','0');if(right)right.setAttribute('opacity','0');}
   for(const w of g.querySelectorAll('[data-hind-wing]'))w.setAttribute('transform','scale('+fmt(.55+.45*a.motion.hind*(1-a.motion.landing)+.45*a.motion.landing)+' 1) rotate('+fmt((a.motion.hind-.5)*18*(1-a.motion.landing))+')');
   for(const leg of g.querySelectorAll('[data-insect-legs]'))leg.setAttribute('transform','scale(1 '+fmt(.68+.32*a.motion.landing)+')');
-  const foot=g.querySelector('[data-snail-foot]');if(foot)foot.setAttribute('transform','translate(0 15) scale('+fmt(1+.035*Math.sin(TAU*s.phase*2))+' '+fmt(1+.08*Math.sin(TAU*s.phase*3))+') translate(0 -15)');
+  const foot=g.querySelector('[data-snail-foot]');if(foot)foot.setAttribute('transform','translate(0 15) scale('+fmt(1+.018*Math.sin(TAU*s.phase*2))+' '+1+') translate(0 -15)');
+  for(const [i,w] of Array.from(g.querySelectorAll('[data-pedal-wave]')).entries())w.setAttribute('opacity',fmt(.18+.55*(.5+.5*Math.sin(TAU*s.phase*3-i*.65))));
   const tentacle=g.querySelector('[data-tentacle]');if(tentacle)tentacle.setAttribute('transform','rotate('+fmt(3*Math.sin(TAU*s.phase*2)+2*Math.sin(TAU*s.phase*3))+' 31 -14)');
   if(lepid){const turn=clamp((.62-wingOpen)/.48,0,1);for(const wing of g.querySelectorAll('[data-wing]')){const nearSide=wing.dataset.wing===(a.side<0?'left':'right');const opacity=turn*(nearSide?.94:.38);wing.querySelector('[data-ventral]').setAttribute('opacity',fmt(opacity));}}
   if(a.kind==='firefly'){

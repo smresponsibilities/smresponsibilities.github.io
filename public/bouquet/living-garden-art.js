@@ -85,7 +85,7 @@ function snail(key='snail'){
  let rings='';for(let i=0;i<55;i++){const a=i*.115-2.8,r=22+1.2*Math.sin(i*.8),x=-1+Math.cos(a)*r,y=-12+Math.sin(a)*r;const x2=-1+Math.cos(a+.09)*(r-5),y2=-12+Math.sin(a+.09)*(r-5);rings+='M'+x.toFixed(2)+' '+y.toFixed(2)+'Q'+((x+x2)/2+1).toFixed(2)+' '+((y+y2)/2).toFixed(2)+' '+x2.toFixed(2)+' '+y2.toFixed(2);}
  const defs='<defs><radialGradient id="'+id+'" cx=".35" cy=".28" r=".75"><stop stop-color="#e4ca98"/><stop offset=".55" stop-color="#ae8055"/><stop offset="1" stop-color="#715440"/></radialGradient><clipPath id="'+id+'-clip"><path d="'+shell+'"/></clipPath></defs>';
  return defs+'<g data-snail-foot="">'+p('M-32 10Q-19 13 -9 7Q5 0 15 -1Q23 -2 27 -15Q33 -22 38 -14Q39 -6 34 2Q29 11 17 14L-28 15Q-35 14 -32 10Z','#ac9c70')+
- p('M-29 12Q-3 12 17 9Q31 7 35 -3Q33 8 24 12Q8 17 -27 16Z','#d5c59e','none')+'</g>'+
+ p('M-29 12Q-3 12 17 9Q31 7 35 -3Q33 8 24 12Q8 17 -27 16Z','#d5c59e','none')+Array.from({length:9},(_,i)=>'<g data-pedal-wave="">'+l('M'+(-26+i*5)+' 13q2 -2 4 -.5','#e1cba0',.7)+'</g>').join('')+'</g>'+
  p(shell,'url(#'+id+')',ink,.75)+
  p('M-20 -4Q-27 -18 -15 -29Q-4 -36 8 -29Q20 -20 17 -8Q12 5 -2 5Q-14 4 -17 -5Q-20 -13 -11 -21Q-2 -27 6 -20Q13 -13 6 -7Q-2 -2 -5 -10Q-8 -15 -2 -16Q3 -17 4 -13','#c6a174','#765942',1.2)+
  l('M-23 -17Q-19 -29 -7 -32M-22 -10Q-20 -20 -14 -24M-17 1Q-6 10 9 5M11 -28Q21 -17 18 -9M-15 -14Q-13 -20 -7 -21M-7 -9Q-5 -5 0 -5','#e2c39a')+
