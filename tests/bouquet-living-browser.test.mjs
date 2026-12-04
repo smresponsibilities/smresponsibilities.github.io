@@ -19,7 +19,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
   await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checks=await page.evaluate(async()=>{
-   const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
+   const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
    const {ornamentArt}=await import('/bouquet/living-ornaments.js');
    const {creatureArt,creatureDefs}=await import('/bouquet/living-creatures.js');
    const svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'romantic',count:9,types:[...species,'firefly'],wind:1,particles:8,depth:.5});
@@ -33,9 +33,9 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
     return Math.hypot(point.x-(pose[0]+dx*Math.cos(rad)-dy*Math.sin(rad)),point.y-(pose[1]+dx*Math.sin(rad)+dy*Math.cos(rad)));
    });
    const sheet=document.createElement('div');sheet.id='creature-review';sheet.style.cssText='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;background:#fff;font:14px Georgia;color:#41372f';
-   for(const kind of [...species,'firefly',...gardenSpecies])for(const opening of gardenSpecies.includes(kind)?[1]:[1,.5,.12]){
+   for(const kind of [...species,'firefly',...gardenSpecies,...woodlandSpecies])for(const opening of (gardenSpecies.includes(kind)||woodlandSpecies.includes(kind))?[1]:[1,.5,.12]){
     const cell=document.createElement('div');cell.style.cssText='padding:7px;text-align:center;background:#f5efdf';cell.textContent=kind+' · '+opening;
-    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-78 -65 156 130" width="220" height="150"><defs>'+creatureDefs.replace('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</defs><g>'+creatureArt(kind,'review-'+kind+'-'+opening).replaceAll('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</g></svg>';
+    const art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 150" width="220" height="150"><defs>'+creatureDefs.replace('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</defs><g>'+creatureArt(kind,'review-'+kind+'-'+opening).replaceAll('living-firefly-halo','review-firefly-halo-'+kind+'-'+opening)+'</g></svg>';
     cell.insertAdjacentHTML('beforeend',art);cell.querySelector('[data-wing="left"]')?.setAttribute('transform','scale('+(kind==='firefly'?opening:-opening)+' 1)');cell.querySelector('[data-wing="right"]')?.setAttribute('transform','scale('+(opening<.5?opening+.42:opening)+' 1)');cell.querySelector('[data-halo]')?.setAttribute('opacity','.65');sheet.append(cell);
    }
    document.body.append(sheet);

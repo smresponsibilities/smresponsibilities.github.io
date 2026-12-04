@@ -5,7 +5,7 @@ const l=(d,s=ink,w=.7)=>p(d,'none',s,w);
 const el=(x,y,rx,ry,f,s='none')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width=".7"/>';
 const legs=d=>l(d,ink,1.2)+l(d,'#aa906b',.38);
 const wings=a=>'<g data-wing="left" transform="scale(-1 1)">'+a+'</g><g data-wing="right">'+a+'</g>';
-const glass=(d,v,tip='')=>'<g opacity=".75">'+p(d,'#d9e3d5','#778e85',.65)+l(v,'#82998b',.55)+tip+'</g>';
+const glass=(d,v,tip='')=>'<g opacity=".75">'+p(d,'#d9e3d5','#778e85',.65)+l(v,'#82998b',.55)+l(v,'#eef1d9',.20)+tip+'</g>';
 const beeAntennae=l('M-3 -27Q-8 -35 -13 -32M3 -27Q8 -35 13 -32',ink,.8);
 function bumblebee(){
  const a=glass('M1 -7Q10 -24 25 -30Q39 -34 40 -21Q39 -7 20 0L1 4Z','M3 -5Q21 -11 37 -23M13 -9L20 -26M23 -14L31 -29M22 -13L35 -9')+glass('M2 0Q20 -5 28 2Q35 11 19 16L4 6Z','M3 1Q18 4 29 7M13 3L21 12');
@@ -79,4 +79,14 @@ function snail(){
 const art={bumblebee,honeybee,ladybird,dragonfly,damselfly,beetle,hummingbird,snail};
 export const gardenSpecies=Object.freeze(Object.keys(art));
 export const gardenNames=Object.freeze({bumblebee:'Bumblebee',honeybee:'Honeybee',ladybird:'Ladybird',dragonfly:'Dragonfly',damselfly:'Damselfly',beetle:'Garden beetle',hummingbird:'Hummingbird',snail:'Garden snail'});
-export function gardenArt(kind){return Object.hasOwn(art,kind)?art[kind]():null;}
+export function gardenArt(kind,key=kind){
+ if(!Object.hasOwn(art,kind))return null;
+ const id='garden-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
+ const grad='<defs><linearGradient id="'+id+'-tone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e6c1" stop-opacity=".25"/><stop offset=".5" stop-color="#f8e6c1" stop-opacity="0"/><stop offset="1" stop-color="#302d28" stop-opacity=".23"/></linearGradient></defs>';
+ // Directional micro-hatching follows each species' body, avoiding the transparent wings.
+ const ranges={bumblebee:[12,-17,31],honeybee:[8,-20,27],ladybird:[17,-9,26],dragonfly:[3,6,52],damselfly:[1.5,6,48],beetle:[12,-8,24],hummingbird:[10,-16,23],snail:[0,0,0]};
+ const [w,top,bottom]=ranges[kind];let hatch='';
+ if(w)for(let i=0;i<58;i++){const y=top+(bottom-top)*(i*17%59)/59,x=(i*31%59/59-.5)*w*1.5;hatch+='M'+x.toFixed(2)+' '+y.toFixed(2)+'q.6 .8 1.1 2.1';}
+ const shade=kind==='snail'?p('M-24 -18Q-12 -38 6 -28Q-6 -29 -19 -13Z','url(#'+id+'-tone)','none'):kind==='hummingbird'?p('M-9 -17Q-19 3 -9 22Q-3 28 4 26Q-8 14 -9 -17Z','url(#'+id+'-tone)','none'):'';
+ return grad+art[kind]()+shade+'<g opacity=".38">'+l(hatch,kind==='ladybird'||kind==='beetle'?'#e5c4a0':'#efe0b8',.38)+'</g>';
+}

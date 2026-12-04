@@ -1,5 +1,5 @@
 import {ornamentArt,ornamentNames} from './living-ornaments.js';
-import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies} from './living-creatures.js';
+import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const valid=(n,f,a,b)=>typeof n==='number'&&Number.isFinite(n)?clamp(n,a,b):f;
@@ -15,13 +15,14 @@ export const presets=Object.freeze({
  vintage:preset(['cabbageWhite'],1,0,'none','#d0bd9b'),
  celestial:preset(['morpho'],1,6,'stars','#b7b3dd'),
  rain:preset([],0,13,'rain','#9abfc8'),
- morning:preset(['morpho','hummingbird','rosyMaple'],3,4,'seeds','#efcd9e')
+ morning:preset(['morpho','hummingbird','rosyMaple'],3,4,'seeds','#efcd9e'),
+ woodland:preset(['bunny','squirrel','robin','hedgehog'],4,3,'seeds','#e9d5a8')
 });
 export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,types:presets.vintage.types,count:1,particles:0,size:1,speed:1,wingbeat:1,behavior:'mixed',wind:0,brightness:.65,glow:.4,depth:.5,duration:8,playback:1});
 export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
- const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,17):[...new Set(p.types)];
+ const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,Object.keys(creatureNames).length):[...new Set(p.types)];
  return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,ornaments:Array.isArray(input.ornaments)?[...new Set(input.ornaments.filter(k=>Object.hasOwn(ornamentNames,k)))].slice(0,4):[],pin:Math.round(valid(input.pin,-1,-1,59)),
  count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
@@ -45,12 +46,12 @@ export function evaluateScene(config,t){
   const y=78+r(4)*300+(17+r(5)*37)*Math.cos(f+a*.7)+11*Math.sin(3*f+a);
   const vx=(22+r(3)*46)*Math.cos(f+a)+26*Math.cos(2*f+a*.3);
   const vy=-(17+r(5)*37)*Math.sin(f+a*.7)+33*Math.cos(3*f+a);
-  const crawler=kind==='snail'||kind==='ladybird'||kind==='beetle',rest=crawler?1:c.behavior==='resting'?1:c.behavior==='flight'?0:smooth(.35,.85,Math.cos(q+a));
+  const woodland=woodlandSpecies.includes(kind),crawler=woodland||kind==='snail'||kind==='ladybird'||kind==='beetle',rest=crawler?1:c.behavior==='resting'?1:c.behavior==='flight'?0:smooth(.35,.85,Math.cos(q+a));
   const beat=Math.max(1,Math.round(c.duration*(['firefly','bumblebee','honeybee','hummingbird','dragonfly','damselfly'].includes(kind)?3:1.5)*c.wingbeat*(.8+r(6)*.4)));
   const open=kind==='dragonfly'&&rest>.8?.95:c.wingbeat===0?.85:(.12+.88*Math.abs(Math.cos(q*beat+a)))*(1-rest)+(.23+.55*Math.pow(.5+.5*Math.cos(q+a),4))*rest;
   const flash=Math.pow(Math.max(0,Math.cos(q*(2+Math.floor(r(7)*3))+a)),7);
-  const sizes={firefly:.22,bumblebee:.29,honeybee:.25,ladybird:.22,beetle:.23,dragonfly:.32,damselfly:.28,hummingbird:.45,snail:.28};
-  creatures.push({kind,crawler,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
+  const sizes={firefly:.22,bumblebee:.29,honeybee:.25,ladybird:.22,beetle:.23,dragonfly:.32,damselfly:.28,hummingbird:.45,snail:.28,bunny:.74,lopBunny:.72,squirrel:.65,hedgehog:.58,dormouse:.51,robin:.49,fawn:.86,fox:.72,frog:.45,duckling:.57};
+  creatures.push({kind,crawler,woodland,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
  }
  for(let i=0;i<c.particles;i++){
   const r=k=>random(c.seed,i+90,k),u=phaseAt(phase*(presets[c.preset].atmosphere==='rain'?3:1)+r(0)),angle=q+r(1)*TAU;
@@ -69,7 +70,7 @@ const particleArt=Object.freeze({
  none:''
 });
 // Distinct restrained color grades preserve the chosen background as the base.
-const grades={romantic:['#6a494a','#2a182c',.42],enchanted:['#414c2e','#101f19',.65],spring:['#708462','#263b31',.50],moonlit:['#3e506c','#131c36',.64],autumn:['#805c3b','#38251f',.62],winter:['#64798a','#283c50',.65],vintage:['#74664c','#302c25',.16],celestial:['#514568','#17162d',.66],rain:['#48636a','#20313b',.58],morning:['#8c7858','#34483e',.52]};
+const grades={romantic:['#6a494a','#2a182c',.42],enchanted:['#414c2e','#101f19',.65],spring:['#708462','#263b31',.50],moonlit:['#3e506c','#131c36',.64],autumn:['#805c3b','#38251f',.62],winter:['#64798a','#283c50',.65],vintage:['#74664c','#302c25',.16],celestial:['#514568','#17162d',.66],rain:['#48636a','#20313b',.58],morning:['#8c7858','#34483e',.52],woodland:['#738263','#403b2b',.45]};
 function mixHex(a,b,t){if(!/^#[0-9a-f]{6}$/i.test(a))return a;return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');}
 const motif={
  moonlit:'<path d="M411 37A24 24 0 1 0 438 67A27 27 0 0 1 411 37Z" fill="#ced8d9" opacity=".5"/><path d="M392 75Q419 81 452 72" fill="none" stroke="#ced8d9" stroke-width=".6" opacity=".2"/>',
@@ -158,8 +159,9 @@ export function renderLivingScene(root,t,input){
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
-  const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail',target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
-  const anchor=a.kind==='snail'?null:target?.dataset.livingCategory==='Flowers'?target:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?(target===anchor?1:a.rest):0;
+  const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail'&&!a.woodland,target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
+  const anchor=a.kind==='snail'||a.woodland?null:target?.dataset.livingCategory==='Flowers'?target:anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?(target===anchor?1:a.rest):0;
+  if(a.woodland){const slot=Number(g.dataset.creature),q=TAU*s.phase;const hop=['bunny','lopBunny','robin','frog','duckling'].includes(a.kind)?Math.pow(Math.max(0,Math.sin(2*q+slot)),5)*5:0;x=55+(slot%4)*123+5*Math.sin(q+slot);y=535-Math.floor(slot/4)*72-hop;angle=0;rest=1;}
   if(a.kind==='snail'){x=75+8*Math.sin(TAU*s.phase+a.anchor);y=530;angle=0;}
   if(anchor){
    const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;
@@ -168,13 +170,23 @@ export function renderLivingScene(root,t,input){
    x+=(tx-x)*rest;y+=(ty-y)*rest;
    const delta=phaseAt((ar-angle+180)/360)*360-180;angle+=delta*rest;
   }
-  const parent=a.kind==='snail'?layers.front:rest>.82?layers.resting:a.back?layers.rear:layers.front;
+  const parent=a.kind==='snail'||a.woodland?layers.front:rest>.82?layers.resting:a.back?layers.rear:layers.front;
   if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
   g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')');
+  if(a.woodland){
+   const q=TAU*s.phase,slot=Number(g.dataset.creature);
+   for(const part of g.querySelectorAll('[data-woodland-part]')){
+    const name=part.dataset.woodlandPart,origin=part.dataset.origin;
+    const amp={ear:4,head:2.1,tail:5,nose:2,paw:4,wing:3,feet:2}[name]||1;
+    const wave=Math.sin(q*(name==='nose'?5:2)+slot+(name==='ear'?Number(origin.split(' ')[0])*.1:0));
+    part.setAttribute('transform','rotate('+fmt(amp*wave)+' '+origin+')');
+   }
+  }
   const left=g.querySelector('[data-wing="left"]'),right=g.querySelector('[data-wing="right"]');
   const lepid=species.includes(a.kind),fold=lepid?rest*(1-a.open):0;
   const near=.46*fold,far=.14*fold;
-  const lw=a.open*a.asym+(a.side<0?near:-far),rw=a.open+(a.side>0?near:-far);
+  const wingOpen=a.kind==='damselfly'&&rest>.8?.15:a.open;
+  const lw=wingOpen*a.asym+(a.side<0?near:-far),rw=wingOpen+(a.side>0?near:-far);
   if(left)left.setAttribute('transform','scale('+fmt((a.kind==='firefly'?1:-1)*Math.max(.08,lw))+' 1) rotate('+fmt(lepid?-7*fold:0)+')');
   if(right)right.setAttribute('transform','scale('+fmt(Math.max(.08,rw))+' 1) rotate('+fmt(lepid?-7*fold:0)+')');
   if(a.crawler){if(left)left.setAttribute('opacity','0');if(right)right.setAttribute('opacity','0');}
