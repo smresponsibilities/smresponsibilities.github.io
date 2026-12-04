@@ -161,8 +161,12 @@ function smallFlower(c,fill,ray=false){
 }
 function spray(f,c,fill){
  const points=f==='cluster'?[[0,-38],[-22,-26],[22,-26],[-39,-8],[-15,-6],[12,-8],[36,-6],[-27,15],[1,17],[27,17],[-9,37]]:f==='branch'?[[-39,-40],[9,-53],[39,-30],[-26,-10],[23,4],[-7,22]]:[[-28,-39],[0,-48],[28,-34],[-39,-5],[-11,-14],[18,-3],[39,14],[-14,22]];
- let out=f==='cluster'?'':seq(points.length,i=>line('M0 54Q'+points[i][0]*.55+' 17 '+points[i][0]+' '+points[i][1],'#71845a',1.5,.9));
- if(f==='branch')out+=line('M-20 54Q-8 2 10 -60','#8e6951',3,1);
+ let out='';
+ if(f==='branch'){
+  out=woodStem('M-20 54L-12 26L-4 -2L4 -31L10 -60',3);
+  const nodes=[[-4,-2],[4,-31],[4,-31],[-12,26],[-4,-2],[-12,26]];
+  points.forEach(([x,y],i)=>{const [sx,sy]=nodes[i];out+=woodStem('M'+sx+' '+sy+'Q'+q((sx+x)/2)+' '+q((sy+y)/2+5)+' '+x+' '+y,1.7);});
+ }else{out=greenStem('M0 54L0 -48',2.4);points.forEach(([x,y])=>{out+=greenStem('M0 '+q(y+16)+'Q'+q(x*.45)+' '+q(y+9)+' '+x+' '+y,1.45);});}
  return out+points.map(([x,y],i)=>g(smallFlower(c,fill,f==='sprayRay'),'translate('+x+' '+y+') rotate('+(i*37)+') scale('+(f==='cluster'?1.35:f==='branch'?1.24:.68+rnd(i)*.4)+')')).join('');
 }
 function goldenrodArt(c,fill,key){
@@ -178,14 +182,14 @@ function goldenrodArt(c,fill,key){
 }
 
 function spike(f,c,fill,id=''){
- let out=line('M0 60Q-6 0 3 -72','#647a48',2.5);
+ let out=greenStem('M0 60L0 -72',2.6);
  const n=id==='goldenrod'?15:id==='stock'?10:f==='spike'?13:8;
  for(let i=0;i<n;i++){
   const y=40-i*104/(n-1),w=1-i/n*.48;
   for(const side of [-1,1]){
    const x=side*(f==='spike'?8:14)*w;
    let flower=f==='spike'?path('M0 9Q-6 4 -4 -4Q-3 -11 0 -10Q5 -10 5 -3Q6 4 0 9Z',fill,'stroke="'+c[0]+'" stroke-width=".65"')+line('M-2 -7Q-4 0 0 6M1 -8Q4 0 1 5',c[2],.52,.8)+g(petal('round',5,fill,c[0],c[2],i+7),'translate(0 -4) scale(.78 1)'):f==='foxglove'?path('M-9 -8Q0 -16 9 -8L13 7Q0 17 -13 7Z',fill,'stroke="'+c[0]+'" stroke-width=".7"')+ellipse(0,7,9,3,c[0])+seq(4,j=>circle(-5+j*3,4+(j%2)*3,.8,c[2])):f==='spikeTrumpet'?g(petal('ruffle',18,fill,c[0],c[2]),'rotate(-30)')+g(petal('round',17,fill,c[0],c[2]),'rotate(30)')+ellipse(0,0,5,3,'#eed287'):f==='spikeCup'?g(petal('rolled',14,fill,c[0],c[2],i+3),'rotate(-25)')+g(petal('ruffle',11,fill,c[0],c[2],i+12),'rotate(155)')+path('M-7 0Q0 -5 7 0Q5 6 0 6Q-5 6 -7 0Z',c[2],'stroke="'+c[0]+'" stroke-width=".45"'):f==='spikeRuffle'?seq(4,j=>g(petal('ruffle',13,fill,c[0],c[2],i*4+j),'rotate('+(j*90)+')')):smallFlower(c,fill,f==='spikeStar');
-   out+=g(flower,'translate('+x+' '+y+') rotate('+(side*(f==='spike'?30:16))+') scale('+w+')');
+   out+=greenStem('M0 '+q(y+5)+'Q'+q(x*.58)+' '+q(y+4)+' '+q(x)+' '+q(y),1.25)+g(flower,'translate('+x+' '+y+') rotate('+(side*(f==='spike'?30:16))+') scale('+w+')');
   }
  }
  return out;
@@ -264,21 +268,23 @@ function florets(id,c,fill){
 function structuralSpray(id,c,fill,key){
  if(id==='queenAnne'){
   const floretId='umbel-floret-'+key;
-  let a='<defs><g id="'+floretId+'">'+florets(id,c,fill)+'</g></defs>'+line('M0 54Q-2 12 0 -3','#5e7948',2.1);
+  let a='<defs><g id="'+floretId+'">'+florets(id,c,fill)+'</g></defs>'+greenStem('M0 54L0 -3',2.1);
   for(let i=0;i<12;i++){const t=(i-5.5)/5.5,x=q(t*51),y=q(-24+Math.abs(t)*12);
    a+=line('M0 4Q'+q(x*.22)+' -9 '+x+' '+y,'#718659',.9);
    for(let j=0;j<5;j++){const angle=(j-2)*.65,xx=q(x+Math.sin(angle)*8),yy=q(y-9-Math.cos(angle)*3);a+=line('M'+x+' '+y+'Q'+xx+' '+y+' '+xx+' '+yy,'#83936a',.6)+g('<use href="#'+floretId+'"/>','translate('+xx+' '+yy+') rotate('+(i*19+j*31)+') scale(.29)');}
   }return a;
  }
  if(id==='hydrangea'){
-  let a='';const pts=[[0,-35],[-25,-30],[24,-25],[-38,-9],[-13,-10],[11,-9],[37,-3],[-30,14],[-4,17],[24,18],[-12,36],[15,37],[1,-52]];
+  let a=greenStem('M0 54L0 -48',2.7);const pts=[[0,-35],[-25,-30],[24,-25],[-38,-9],[-13,-10],[11,-9],[37,-3],[-30,14],[-4,17],[24,18],[-12,36],[15,37],[1,-52]];
+  for(const [x,y] of pts){a+=greenStem('M0 '+q(Math.min(48,y+19))+'Q'+q(x*.5)+' '+q(y+8)+' '+x+' '+y,1.15);}
+  a+=greenStem('M0 42L-18 34',1.8)+greenStem('M0 42L23 30',1.8);
   a+=g(leaf(38,15,'#527349','#a9bd83',true),'translate(-18 34) rotate(-85)')+g(leaf(37,15,'#527349','#a9bd83',true),'translate(23 30) rotate(78)');
   return a+pts.map(([x,y],i)=>g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+q(i*37)+') scale('+q(.98+rnd(i,3)*.25)+')')).join('');
  }
- let a=line('M0 54Q-7 3 0 -58','#67814c',1.8);
+ let a=greenStem('M0 54L0 -58',2.2);
  const points=[[-24,-35],[5,-47],[31,-31],[-34,-4],[-7,-18],[21,-5],[35,18],[-14,22],[-40,22]];
  for(let i=0;i<points.length;i++){const [x,y]=points[i];a+=line('M0 '+q(y+23)+'Q'+q(x*.45)+' '+q(y+10)+' '+x+' '+y,'#71854e',1.2);
-  if(id==='jasmine')a+=g(leaf(28,8,'#52764d','#9eb67b'),'translate('+q(x*.5)+' '+q(y+12)+') rotate('+(x<0?-55:50)+')');
+  if(id==='jasmine')a+=g(leaf(28,8,'#52764d','#9eb67b'),'translate(0 '+q(y+23)+') rotate('+(x<0?-55:50)+')');
   a+=g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+(i*39)+') scale('+q(.77+rnd(i,9)*.23)+')');
  }return a;
 }
@@ -348,15 +354,15 @@ function mountedFlower(id,a,art,stage){
  const existing={
   tulip:[0,48],sweetPea:[0,39],snowdrop:[-10,57],lilyValley:[-8,60],
   queenAnne:[0,54],goldenrod:[0,54],cherryBlossom:[-20,54],
-  jasmine:[0,54],forgetMeNot:[0,54],waxflower:[0,54],chamomile:[0,54]
+  jasmine:[0,54],forgetMeNot:[0,54],waxflower:[0,54],chamomile:[0,54],hydrangea:[0,54]
  };
- const embedded=existing[id]??(f.startsWith('spike')||f==='foxglove'?[0,60]:null);
+ const embedded=(stage==='bud'&&id!=='tulip')?null:existing[id]??(f.startsWith('spike')||f==='foxglove'?[0,60]:null);
  const x=embedded?.[0]??0,y=embedded?.[1]??(f==='anthurium'?40:f==='calla'?38:f==='bird'?22:25);
  const d='M0 '+ATTACH_Y+'Q'+q(x*.45)+' '+q((y+ATTACH_Y)/2)+' '+x+' '+y;
  let support=(id==='cherryBlossom'?woodStem(d):greenStem(d));
  if(!embedded){
   // Broad leaves and small sepals are behind the head, not painted over it.
-  const yy=stage==='half'?28:40;
+  const yy=stage==='half'?28:stage==='bud'?37:40;
   support+=g(greenLeaf(28,6),'translate(0 66) rotate(-53)')+
    g(greenLeaf(24,5),'translate(0 59) rotate(61)')+
    g(greenLeaf(24,5),'translate(0 '+yy+') rotate(-49)')+
