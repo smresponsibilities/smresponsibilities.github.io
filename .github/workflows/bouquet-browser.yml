@@ -52,7 +52,9 @@ jobs:
         if: always()
         run: |
           if test -f artifacts/bouquet/living/living.mp4 && command -v ffprobe >/dev/null; then
-            ffprobe -v error -show_streams -show_format -of json artifacts/bouquet/living/living.mp4 > artifacts/bouquet/living/mp4-probe.json
+            ffprobe -v error -count_frames -show_streams -show_format -of json artifacts/bouquet/living/living.mp4 > artifacts/bouquet/living/mp4-probe.json
+            ffmpeg -v error -i artifacts/bouquet/living/living.mp4 -f null -
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/living/mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/living/measurements.json'));if(m.mp4.mode==='24fps'){const s=p.streams.find(s=>s.codec_type==='video');assert.equal(s.avg_frame_rate,'24/1');assert.equal(Number(s.nb_read_frames),Math.round(Number(s.duration)*24));console.log('Decoded fixed-rate MP4:',s.nb_read_frames,s.duration,s.avg_frame_rate);}else console.log('Real-time fallback, not certified fixed rate');"
           fi
       - uses: actions/upload-artifact@v4
         if: always()

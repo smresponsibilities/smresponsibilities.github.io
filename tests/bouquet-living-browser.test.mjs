@@ -143,8 +143,11 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   assert.equal(gif.frames,50);assert.ok(gif.diff>50);assert.equal(gif.duration,80000);
   download=page.waitForEvent('download',{timeout:30000});await page.click('[data-export="png"]');file=await download;await file.saveAs(out+'/living.png');
   const png=await readFile(out+'/living.png');assert.equal(png.subarray(1,4).toString(),'PNG');
+  download=page.waitForEvent('download',{timeout:30000});await page.click('[data-export="png-transparent"]');file=await download;await file.saveAs(out+'/living-transparent.png');
+  const transparent=await readFile(out+'/living-transparent.png');assert.equal(transparent[25],6,'PNG RGBA');
+  const alpha=await page.evaluate(async data=>{const im=new Image();im.src='data:image/png;base64,'+data;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return [ctx.getImageData(0,0,1,1).data[3],ctx.getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)];},transparent.toString('base64'));assert.deepEqual(alpha,[0,true]);
   let mp4={supported:await page.locator('[data-export="mp4"]').isEnabled()};
-  if(mp4.supported){download=page.waitForEvent('download',{timeout:45000});await page.click('[data-export="mp4"]');file=await download;await file.saveAs(out+'/living.mp4');const video=await readFile(out+'/living.mp4');assert.equal(video.subarray(4,8).toString(),'ftyp');mp4.bytes=video.length;}
+  if(mp4.supported){download=page.waitForEvent('download',{timeout:45000});await page.click('[data-export="mp4"]');file=await download;await file.saveAs(out+'/living.mp4');const video=await readFile(out+'/living.mp4');assert.equal(video.subarray(4,8).toString(),'ftyp');mp4.bytes=video.length;mp4.mode=await page.locator('#export-status').getAttribute('data-video-mode');assert.ok(['24fps','real-time'].includes(mp4.mode));}
   assert.deepEqual(errors,[]);
   await writeFile(out+'/measurements.json',JSON.stringify({timing,checks:{nodes:checks.maxNodes,maxJointError:Math.max(...checks.jointErrors)},gif:{...gif,bytes:bytes.length,ms:gifMs},pngBytes:png.length,mp4},null,2));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

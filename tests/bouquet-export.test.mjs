@@ -93,3 +93,18 @@ test('adaptive palette preserves subtle dark background colors',()=>{
  const palette=gifPalette(rgba);assert.equal(palette.length,256);
  for(let i=0;i<rgba.length;i+=4){const error=Math.min(...palette.map(p=>Math.max(...p.map((v,c)=>Math.abs(v-rgba[i+c])))));assert.ok(error<=3,'dark gradient error '+error);}
 });
+
+import {muxAvcMp4,frameTimestamp} from '../public/bouquet/mp4-mux.js';
+test('constant rate AVC mux writes fixed duration and rejects reordered or missing samples',async()=>{
+ const description=Uint8Array.of(1,66,0,31,255,225,0);
+ const samples=Array.from({length:48},(_,i)=>({timestamp:frameTimestamp(i),key:i===0||i===24,data:Uint8Array.of(0,0,0,1,0x65)}));
+ const input={width:720,height:900,samples,description};
+ const bytes=new Uint8Array(await muxAvcMp4(input).arrayBuffer()),view=new DataView(bytes.buffer),text=new TextDecoder('latin1').decode(bytes);
+ assert.equal(text.slice(4,8),'ftyp');
+ const stts=text.indexOf('stts');assert.ok(stts>0);assert.equal(view.getUint32(stts+8),1);assert.equal(view.getUint32(stts+12),48);assert.equal(view.getUint32(stts+16),1000);
+ const stco=text.indexOf('stco');assert.equal(view.getUint32(stco+12),text.indexOf('mdat')+4);
+ assert.throws(()=>muxAvcMp4({...input,samples:[samples[0],samples[2]]}),/reordered/);
+ assert.throws(()=>muxAvcMp4({...input,samples:samples.slice(1)}),/reordered/);
+ assert.throws(()=>muxAvcMp4({...input,description:Uint8Array.of(1)}),/Invalid/);
+ assert.equal(frameTimestamp(48),2000000);
+});

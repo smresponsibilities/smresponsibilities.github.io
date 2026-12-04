@@ -270,12 +270,12 @@
       <fieldset class="export-panel">
         <legend>Save your bouquet</legend>
         <div class="export-buttons">
-          <button type="button" data-export="png" disabled>Save PNG</button>
+          <button type="button" data-export="png" disabled>Save PNG</button><button type="button" data-export="png-transparent" disabled>Transparent PNG</button>
           <button type="button" data-export="gif" disabled>Save GIF</button>
           <button type="button" data-export="mp4" disabled>Save MP4</button>
           <button type="button" data-export="svg" disabled>Save SVG</button>
         </div>
-        <p class="hint">PNG: 960 × 1200. GIF and MP4: shared botanical animation timeline.</p>
+        <p class="hint">PNG: 960 × 1200, optional transparent background. MP4 uses fixed 24 FPS when supported; real-time fallback varies by device.</p>
         <p class="hint" id="mp4-note" hidden>MP4 is not supported by this browser. Try a current Safari or Chrome.</p>
         <p id="export-status" class="hint" role="status" aria-live="polite"></p>
         <div id="prepared-asset" class="prepared-asset" hidden><span id="prepared-name"></span><div class="row"><a id="prepared-download" download>Download again</a><button id="prepared-share" type="button" hidden>Share file</button><button id="prepared-clear" type="button">Clear</button></div><p class="hint">This file is a snapshot of your bouquet when exported. It is stored locally, not uploaded.</p></div>
@@ -403,5 +403,5 @@
   </div>
 </main>
 <script type="module" src="./studio.js?v=39"></script>
-<script type="module" src="./export.js?v=32"></script>
+<script type="module" src="./export.js?v=33"></script>
 </html>
