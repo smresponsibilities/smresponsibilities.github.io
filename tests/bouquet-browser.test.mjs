@@ -8,7 +8,7 @@ import {catalog} from '../public/bouquet/catalog-art.js';
 
 test('all new artwork stays attached in the real browser editor through transforms and wrap changes', {timeout:180000}, async()=>{
  const root=resolve('public');
- const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
+ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
  const server=createServer(async(req,res)=>{
   try{
    const url=new URL(req.url,'http://localhost');

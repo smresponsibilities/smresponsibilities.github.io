@@ -47,12 +47,12 @@ test('GIF encodes a loop, timed frames and exact palette indices after dictionar
   assert.equal(bytes[p],59);assert.equal(p,bytes.length-1);
 });
 
-test('all seven wraps have unique front and back SVG layers around editable stems',()=>{
+test('all seven original wraps and two containers have unique front/back/face layers around editable stems',()=>{
   const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
   const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
   const wrapSelect=html.match(/<select id="wrap">([\s\S]*?)<\/select>/)[1];
   const options=[...wrapSelect.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
-  assert.deepEqual(options,['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen']);
+  assert.deepEqual(options,['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen','ceramic-vase','wicker-basket']);
   const wraps=studio.match(/const wraps = \[([^\]]+)\]/)[1].match(/'[^']+'/g).map(x=>x.slice(1,-1));
   assert.deepEqual(wraps,options);
   const stems=html.indexOf('id="stems"'),blooms=html.indexOf('id="blooms"');

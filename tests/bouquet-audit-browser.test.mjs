@@ -9,7 +9,7 @@ import {chromium} from 'playwright-core';
 const baseline=process.env.BOUQUET_AUDIT_BASELINE==='1';
 const root=resolve(process.env.BOUQUET_AUDIT_ROOT||'public');
 const out='artifacts/bouquet/post-130/'+(baseline?'baseline':'candidate');
-const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
 test('post-130 evidence: runtime inventory, browser contact sheets and scene workloads',{timeout:420000},async()=>{
  await mkdir(out,{recursive:true});
  const server=createServer(async(req,res)=>{

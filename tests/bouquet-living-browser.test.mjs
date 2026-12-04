@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core';
 test('living scene: actual Chromium renders, deterministic layers, animated export and reduced motion',{timeout:360000},async()=>{
  const root=resolve('public'),out='artifacts/bouquet/living';
  const server=createServer(async(req,res)=>{
-  try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside root');res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]??'application/octet-stream'});res.end(await readFile(file));}catch{res.statusCode=404;res.end();}
+  try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside root');res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]??'application/octet-stream'});res.end(await readFile(file));}catch{res.statusCode=404;res.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
