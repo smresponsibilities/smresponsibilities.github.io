@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=16">
+<link rel="stylesheet" href="./studio.css?v=17">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -290,7 +290,11 @@
         <option value="none">No bow</option>
       </select>
       <fieldset class="flower-picker">
-        <legend>Add a flower or stem</legend>
+        <legend>Add a flower, greenery or accessory</legend>
+        <label for="catalog-category">Asset category</label>
+        <select id="catalog-category"><option>All</option><option>Flowers</option><option>Greenery</option><option>Accessories</option></select>
+        <label for="catalog-search">Find an asset</label>
+        <input id="catalog-search" type="search" placeholder="Search flowers, foliage, gifts…" autocomplete="off">
         <div id="kind" class="flower-grid"></div>
       </fieldset>
       <p id="status" role="status"></p>
@@ -302,6 +306,7 @@
         <label>Vertical position <input id="y" type="range" min="56" max="430"></label>
         <label>Angle <input id="angle" type="range" min="-180" max="180"></label>
         <label>Bloom size <input id="scale" type="range" min=".35" max="1.5" step=".01"></label>
+        <div class="row"><button id="backward" type="button" disabled>Send backward</button><button id="forward" type="button" disabled>Bring forward</button></div>
         <div class="row"><button id="remove">Remove stem</button><button id="reset">Reset arrangement</button></div>
       </div>
       <details>
@@ -322,6 +327,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=17"></script>
+<script type="module" src="./studio.js?v=18"></script>
 <script type="module" src="./export.js?v=2"></script>
 </html>
