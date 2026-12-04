@@ -320,3 +320,6 @@ test('faceted full dimensional flowers use unique local continuous shading gradi
  for(const id of ['reliefPeony','reliefRanunculus','reliefGardenia','reliefCamellia','reliefMagnolia','reliefLisianthus','reliefCarnation']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('-outer-0-long'));assert.ok(a.includes('-outer-0-side'));assert.ok(a.includes('gradientUnits="userSpaceOnUse"'));assert.equal(a,assetMarkup(id));}
  assert.notEqual(assetMarkup('reliefGardenia').replace(/#[0-9a-f]{6}/gi,'#color'),assetMarkup('reliefCamellia').replace(/#[0-9a-f]{6}/gi,'#color'));
 });
+
+import {curatedPresets} from '../public/bouquet/curated-presets.js';
+test('seven curated botanical compositions use known assets and bounded authored layouts',()=>{assert.equal(Object.keys(curatedPresets).length,7);for(const [id,p] of Object.entries(curatedPresets)){assert.ok(p.layout.length>=10&&p.layout.length<=60,id);for(const [kind,x,y,angle,view,scale] of p.layout){assert.ok(Object.hasOwn(catalog,kind)||original.includes(kind),kind);assert.ok(x>=36&&x<=444&&y>=56&&y<=430&&Number.isFinite(angle)&&scale>=.25&&scale<=1.5);assert.equal(view,null);}}assert.equal(curatedPresets.lycheeHarvest.layout.filter(s=>s[0]==='lychee').length,26);assert.equal(new Set(curatedPresets.lycheeHarvest.layout.filter(s=>s[0]==='lychee').map(s=>s.slice(1,3).join(','))).size,26);});

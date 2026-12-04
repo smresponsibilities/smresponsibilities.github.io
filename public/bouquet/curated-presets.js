@@ -1,0 +1,35 @@
+// Individually placed focal stems and supporting foliage. Back to front; no random scattering.
+const s=(kind,x,y,angle=0,scale=.8)=>[kind,x,y,angle,null,scale];
+const living=(preset,types,particles=0)=>({preset,types,count:types.length,particles,enabled:types.length>0,flowerMotion:false,seed:43,glow:.35});
+const fruitPositions=[
+ [174,132,-13,.82],[220,119,3,.85],[266,126,14,.84],[310,145,20,.82],
+ [132,172,-26,.79],[176,173,-10,.92],[224,166,0,.92],[273,173,10,.91],[320,185,24,.88],[358,205,29,.73],
+ [112,222,-25,.76],[156,220,-14,.9],[204,215,-8,.95],[254,219,4,.95],[303,230,15,.93],[347,247,27,.82],
+ [128,271,-25,.8],[179,266,-13,.94],[228,267,-4,.96],[278,273,12,.95],[325,289,26,.85],
+ [158,310,-21,.82],[209,315,-9,.92],[259,319,7,.94],[303,333,23,.76],[231,360,3,.79]
+];
+export const curatedPresets=Object.freeze({
+ lycheeHarvest:{name:'3D · Lychee harvest',wrap:'kraft',bow:'twine',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefFern',91,208,-34,.66),s('reliefFern',383,205,34,.66),s('reliefBreath',145,135,-24,.69),s('reliefBreath',332,126,24,.71),s('reliefBreath',100,272,-35,.57),s('reliefBreath',380,283,32,.57),s('reliefRuscus',236,111,0,.63),
+  ...fruitPositions.map(([x,y,a,z])=>s('lychee',x,y,a,z)),
+  s('breath',139,312,-25,.52),s('breath',330,327,24,.48),s('breath',274,362,10,.5)
+ ]},
+ reliefRomance:{name:'3D · Velvet rose',wrap:'linen',bow:'burgundy',background:'rose',living:living('romantic',['monarch']),layout:[
+  s('reliefSilverEucalyptus',91,185,-32,.73),s('reliefRuscus',385,192,35,.74),s('reliefBreath',151,130,-15,.7),s('reliefBreath',329,124,20,.72),s('reliefRose',190,145,-12,1.02),s('reliefRose',294,155,14,1.02),s('reliefRose',115,238,-24,.9),s('reliefRose',357,241,22,.91),s('reliefRose',238,228,-4,1.18),s('reliefRose',175,321,-12,1.01),s('reliefRose',303,321,13,1.04),s('reliefBreath',238,355,2,.5)
+ ]},
+ reliefWoodland:{name:'3D · Woodland story',wrap:'kraft',bow:'twine',background:'forest',living:living('woodland',['bunny','squirrel','robin','monarch'],3),layout:[
+  s('reliefFern',85,174,-37,.85),s('reliefFern',384,179,35,.85),s('reliefWheat',151,130,-15,.68),s('reliefSeedPods',319,123,18,.71),s('reliefDriedLavender',244,116,3,.7),s('reliefDaisy',138,214,-16,.91),s('reliefDaisy',340,215,17,.91),s('reliefMarigold',235,205,4,.9),s('reliefBerry',105,291,-26,.72),s('reliefBerry',370,293,25,.72),s('reliefDriedRose',185,294,-12,.9),s('reliefDriedRose',293,300,12,.9),s('reliefChamomile',239,345,2,.7)
+ ]},
+ reliefWedding:{name:'3D · Ivory wedding',wrap:'ivory',bow:'satin',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefSilverEucalyptus',91,185,-33,.8),s('reliefSilverEucalyptus',388,190,33,.8),s('reliefQueenAnne',161,112,-15,.65),s('reliefQueenAnne',319,114,15,.65),s('reliefCalla',240,112,3,.8),s('reliefGardenia',138,206,-15,.95),s('reliefMagnolia',340,213,16,.95),s('reliefWhiteRose',238,218,0,1.14),s('reliefWhiteRose',180,305,-10,1.02),s('reliefGardenia',302,310,12,1.02),s('reliefPearls',240,346,0,.75),s('breath',107,300,-21,.56),s('breath',370,300,21,.56)
+ ]},
+ reliefVintage:{name:'3D · Vintage herbarium',wrap:'linen',bow:'twine',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefPampas',108,148,-28,.83),s('reliefWheat',370,138,29,.83),s('reliefDriedLavender',179,114,-15,.75),s('reliefDriedLavender',286,112,14,.75),s('reliefDriedRose',237,166,0,1.03),s('reliefDriedRose',145,244,-18,.91),s('reliefDriedRose',334,246,18,.91),s('reliefStrawflower',237,268,3,1),s('reliefBunnyTail',100,287,-30,.69),s('reliefBunnyTail',377,286,30,.69),s('reliefSeedPods',191,330,-15,.73),s('reliefSeedPods',288,331,15,.73)
+ ]},
+ reliefButterflies:{name:'3D · Butterfly garden',wrap:'pixel-pink',bow:'pink',background:'rose',living:living('romantic',['paintedLady','morpho'],1),layout:[
+  s('reliefFern',93,190,-34,.72),s('reliefRuscus',380,183,31,.74),s('reliefLavender',156,133,-17,.72),s('reliefLavender',321,134,18,.72),s('reliefCosmos',238,142,3,.9),s('reliefCosmos',133,226,-21,.91),s('reliefAnemone',341,232,20,.9),s('reliefDaisy',236,244,0,.95),s('reliefCosmos',185,316,-12,.85),s('reliefDaisy',298,321,13,.86),s('reliefForgetMeNot',111,310,-27,.59),s('reliefForgetMeNot',369,314,28,.59)
+ ]},
+ mixedBotanical:{name:'Mixed · Botanical painting',wrap:'mesh',bow:'gold',background:'forest',living:living('vintage',['luna'],0),layout:[
+  s('fern',93,174,-35,.8),s('reliefMonstera',383,196,34,.82),s('lilySpray',170,142,-18,.68),s('reliefCherryBlossom',311,129,21,.77),s('reliefPeony',230,168,-4,1),s('orchid',128,235,-22,.94),s('reliefAnemone',342,235,17,.94),s('whiteRose',185,290,-12,.96),s('reliefRose',285,290,12,.95),s('breath',237,339,0,.67),s('reliefGiftTag',338,346,17,.57)
+ ]}
+});

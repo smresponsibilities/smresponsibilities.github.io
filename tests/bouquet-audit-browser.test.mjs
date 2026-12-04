@@ -81,6 +81,16 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   assert.equal(await recipient.locator('#blooms>.bloom').count(),countBefore+2);assert.equal(new URL(await recipient.locator('#gift-edit').getAttribute('href')).searchParams.has('view'),false);
   await recipient.screenshot({path:out+'/recipient-opened.png'});await recipient.close();
   await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();
+  const presets=['lycheeHarvest','reliefRomance','reliefWoodland','reliefWedding','reliefVintage','reliefButterflies','mixedBotanical'];
+  for(const preset of presets){await page.selectOption('#arrangement',preset);assert.ok(await page.locator('#blooms>.bloom').count()>=10);await page.locator('#preview').screenshot({path:out+'/composition-'+preset+'.png'});if(preset==='lycheeHarvest')assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),26);await page.locator('#quick-undo').click();}
+  const draft=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await draft.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await draft.locator('#kind button').first().waitFor();
+  assert.equal(await draft.locator('#draft-auto').isChecked(),false);
+  await draft.locator('#draft-auto').check();await draft.locator('#gift-message').fill('Recover this draft');await draft.locator('#gift-message').dispatchEvent('change');
+  await draft.waitForFunction(()=>JSON.parse(localStorage.getItem('bouquet-studio:draft:v1')||'{}').message==='Recover this draft');
+  await draft.reload();await draft.waitForFunction(()=>document.querySelector('#gift-message').value==='Recover this draft');
+  await draft.goto(giftUrl);await draft.locator('#gift-reveal').waitFor();assert.equal(await draft.evaluate(()=>JSON.parse(localStorage.getItem('bouquet-studio:draft:v1')).message),'Recover this draft');
+  await draft.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await draft.waitForFunction(()=>document.querySelector('#gift-message').value==='Recover this draft');await draft.locator('#draft-clear').click();assert.equal(await draft.evaluate(()=>localStorage.getItem('bouquet-studio:draft:v1')),null);await draft.close();
   // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
   // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
   for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){

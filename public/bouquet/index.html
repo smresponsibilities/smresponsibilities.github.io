@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=32">
+<link rel="stylesheet" href="./studio.css?v=33">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -282,10 +282,11 @@
       </fieldset>
       <fieldset class="share-panel">
         <legend>Share your bouquet</legend>
-        <label for="share-url">Editable bouquet URL</label>
+        <label for="share-url">Bouquet link</label>
         <input id="share-url" type="url" readonly placeholder="Generate a link to this bouquet" aria-label="Generated shareable bouquet URL">
         <div class="row"><button id="share-bouquet" type="button">Copy link</button><button id="share-gift" type="button">Copy gift link</button><button id="native-share-bouquet" type="button" hidden>Share link</button><a id="open-share-url" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a></div>
         <div class="row"><button id="save-design" type="button">Save design JSON</button><button id="load-design" type="button">Import design</button><input id="design-file" type="file" accept=".json,application/json" hidden></div>
+        <label class="living-toggle"><input id="draft-auto" type="checkbox"> Autosave draft on this browser (includes gift message)</label><div class="row"><button id="draft-restore" type="button" disabled>Restore local draft</button><button id="draft-clear" type="button" disabled>Clear local draft</button></div><p class="hint" id="draft-status" role="status">Off by default. Nothing is uploaded.</p>
         <p class="hint" id="share-status" role="status" aria-live="polite">Anyone with the generated URL can recreate the bouquet and read its gift message. No account or upload needed.</p>
       </fieldset>
       <details id="living-panel" class="living-panel">
@@ -402,6 +403,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=39"></script>
+<script type="module" src="./studio.js?v=40"></script>
 <script type="module" src="./export.js?v=33"></script>
 </html>

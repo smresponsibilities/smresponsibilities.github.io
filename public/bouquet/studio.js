@@ -5,8 +5,9 @@ import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catal
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
+import {curatedPresets} from './curated-presets.js?v=1';
 const svg = document.querySelector('#bouquet');
-let giftView=false;
+let giftView=false,scheduleDraft=()=>{};
 const controls = Object.fromEntries(
   ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
@@ -42,6 +43,7 @@ function ensureBow(id){
 }
 for(const [id,name] of Object.entries(bowNames))controls.bow.add(new Option(name,id),controls.bow.options[controls.bow.options.length-1]);
 for(const [id,name] of Object.entries(presetNames))controls.arrangement.add(new Option(name,id));
+const curatedGroup=document.createElement('optgroup');curatedGroup.label='Curated botanical collections';for(const [id,p] of Object.entries(curatedPresets))curatedGroup.append(new Option(p.name,id));controls.arrangement.append(curatedGroup);
 const lilyViews = ['angle', 'face', 'side'];
 const mesh = [
   ['breath', 102, 212, -22], ['breath', 133, 163, -30], ['breath', 211, 153, -10],
@@ -114,7 +116,7 @@ const presets = {
   ],
 };
 
-Object.assign(presets,extraPresets);
+Object.assign(presets,extraPresets,Object.fromEntries(Object.entries(curatedPresets).map(([id,p])=>[id,p.layout])));
 
 function element(name, attributes) {
   const el = document.createElementNS(svg.namespaceURI, name);
@@ -153,7 +155,7 @@ function remember() {
   history.push(stateSnapshot());
   redoHistory.length=0;redoButton.disabled=true;
   if (history.length > 30) history.shift();
-  controls.undo.disabled = false;syncQuickHistory();
+  controls.undo.disabled = false;syncQuickHistory();scheduleDraft();
 }
 
 function undo() {
@@ -162,9 +164,9 @@ function undo() {
   invalidateShare();redoHistory.push(stateSnapshot());redoButton.disabled=false;
   restoreState(previous);
   controls.undo.disabled = !history.length;
-  controls.status.textContent = 'Last edit undone.';syncQuickHistory();
+  controls.status.textContent = 'Last edit undone.';syncQuickHistory();scheduleDraft();
 }
-function redo(){const next=redoHistory.pop();if(!next)return;invalidateShare();history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();}
+function redo(){const next=redoHistory.pop();if(!next)return;invalidateShare();history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();scheduleDraft();}
 function restoreState(previous) {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
@@ -420,7 +422,7 @@ svg.addEventListener('pointermove', event => {
   paintLiving();
 });
 svg.addEventListener('lostpointercapture', event => {
-  if (drag?.id === event.pointerId) {drag = undefined;paintLiving();}
+  if (drag?.id === event.pointerId) {const changed=drag.recorded;drag = undefined;paintLiving();if(changed)scheduleDraft();}
 });
 
 // Scatter stable points over the full cloth silhouette, then vary their light independently.
@@ -758,7 +760,7 @@ try {
   };
   document.getElementById('forward').addEventListener('click',()=>reorder(1));
   document.getElementById('backward').addEventListener('click',()=>reorder(-1));
-  controls.stem.addEventListener('change', () => select(stems.find(stem => stem.id === controls.stem.value)));
+  controls.stem.addEventListener('change', () => chooseQuick(controls.stem.value?'s:'+controls.stem.value:'',!!controls.stem.value));
   for(const [id,key] of [['flower-palette','palette'],['flower-stage','stage']]){
     document.getElementById(id).addEventListener('change',event=>{
       if(!selected||event.target.disabled)return;
@@ -779,6 +781,8 @@ try {
   controls.arrangement.addEventListener('change', () => {
     remember();
     currentPreset = controls.arrangement.value;
+    const curated=curatedPresets[currentPreset];
+    if(curated){controls.wrap.value=currentWrap=curated.wrap;controls.bow.value=currentBow=curated.bow;document.getElementById('background').value=background=curated.background;renderBackground();renderArrangement();setLivingConfig(curated.living);controls.status.textContent=curated.name+' loaded. Undo to restore your design.';return;}
     // Paper wraps remain selected when changing the flower arrangement.
     if (['mesh', 'satin'].includes(currentWrap)) {
       controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
@@ -899,11 +903,25 @@ try {
        document.querySelector('.canvas-editor').hidden=true;document.querySelector('.canvas-history').hidden=true;
        document.querySelector('header h1').textContent='A bouquet for you';
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
-       panel.hidden=false;preview.hidden=true;note.textContent=message;
+       panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;document.querySelector('.studio').after(panel);
        const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;
-       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;reveal.hidden=true;preview.focus({preventScroll:true});});
+       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;edit.hidden=false;reveal.hidden=true;preview.focus({preventScroll:true});});
       }
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
+  }
+  if(!giftView){
+   const key='bouquet-studio:draft:v1',setting='bouquet-studio:draft-enabled',toggle=document.getElementById('draft-auto'),restore=document.getElementById('draft-restore'),clear=document.getElementById('draft-clear'),status=document.getElementById('draft-status');
+   let timer=0,dirty=false;
+   function readDraft(){const raw=localStorage.getItem(key);if(!raw)return null;if(raw.length>100000)throw Error('Saved draft too large');return validateDesign(JSON.parse(raw));}
+   function saveDraft(){clearTimeout(timer);timer=0;if(!toggle.checked||!dirty)return;try{const raw=JSON.stringify(designState());if(raw.length>100000)throw Error('Draft too large');localStorage.setItem(key,raw);dirty=false;restore.disabled=clear.disabled=false;status.textContent='Draft saved on this browser, including your gift message.';}catch{status.textContent='Could not save locally. Download the design JSON instead.';}}
+   scheduleDraft=()=>{if(!toggle.checked)return;dirty=true;clearTimeout(timer);timer=setTimeout(saveDraft,300);};
+   try{const raw=localStorage.getItem(key);restore.disabled=clear.disabled=!raw;toggle.checked=!location.hash&&localStorage.getItem(setting)==='1';if(toggle.checked&&raw){const draft=readDraft();restoreState({...draft,selectedIndex:-1});status.textContent='Local draft recovered.';}}catch{status.textContent='Saved draft unavailable. Use design JSON or clear the local draft.';}
+   toggle.addEventListener('change',()=>{try{localStorage.setItem(setting,toggle.checked?'1':'0');if(toggle.checked){scheduleDraft();saveDraft();}else{clearTimeout(timer);dirty=false;status.textContent='Autosave is off. Existing local draft is kept until cleared.';}}catch{toggle.checked=false;status.textContent='Local storage unavailable.';}});
+   restore.addEventListener('click',()=>{try{const draft=readDraft();if(!draft)return;remember();restoreState({...draft,selectedIndex:-1});status.textContent='Local draft restored. Undo to return.';}catch{status.textContent='Could not restore this draft.';}});
+   clear.addEventListener('click',()=>{clearTimeout(timer);dirty=false;try{localStorage.removeItem(key);localStorage.removeItem(setting);toggle.checked=false;restore.disabled=clear.disabled=true;status.textContent='Local draft cleared.';}catch{status.textContent='Could not clear local storage.';}});
+   document.querySelector('.controls').addEventListener('input',event=>{if(event.target.matches('input[type=range]'))scheduleDraft();});
+   document.querySelector('.controls').addEventListener('change',event=>{if(event.target.matches('input[type=range]'))scheduleDraft();});
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});window.addEventListener('pagehide',saveDraft);
   }
 } catch (error) {
   controls.status.textContent = 'Could not load the flower artwork. Reload to try again.';
