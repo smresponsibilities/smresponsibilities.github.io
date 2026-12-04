@@ -3,7 +3,7 @@ const ink='#39372e';
 const p=(d,f='none',s=ink,w=.8)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
 const l=(d,s=ink,w=.7)=>p(d,'none',s,w);
 const el=(x,y,rx,ry,f,s='none')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width=".7"/>';
-const legs=d=>l(d,ink,1.2)+l(d,'#aa906b',.38);
+const legs=d=>'<g data-insect-legs="">'+l(d,ink,1.2)+l(d,'#aa906b',.38)+'</g>';
 const wings=a=>'<g data-wing="left" transform="scale(-1 1)">'+a+'</g><g data-wing="right">'+a+'</g>';
 const glass=(d,v,tip='')=>'<g opacity=".75">'+p(d,'#d9e3d5','#778e85',.65)+l(v,'#82998b',.55)+l(v,'#eef1d9',.20)+tip+'</g>';
 const beeAntennae=l('M-3 -27Q-8 -35 -13 -32M3 -27Q8 -35 13 -32',ink,.8);
@@ -84,8 +84,8 @@ function snail(key='snail'){
  const shell='M-17 5Q-31 -9 -24 -25Q-17 -39 1 -35Q22 -33 24 -14Q25 6 9 10Q-7 15 -17 5Z';
  let rings='';for(let i=0;i<55;i++){const a=i*.115-2.8,r=22+1.2*Math.sin(i*.8),x=-1+Math.cos(a)*r,y=-12+Math.sin(a)*r;const x2=-1+Math.cos(a+.09)*(r-5),y2=-12+Math.sin(a+.09)*(r-5);rings+='M'+x.toFixed(2)+' '+y.toFixed(2)+'Q'+((x+x2)/2+1).toFixed(2)+' '+((y+y2)/2).toFixed(2)+' '+x2.toFixed(2)+' '+y2.toFixed(2);}
  const defs='<defs><radialGradient id="'+id+'" cx=".35" cy=".28" r=".75"><stop stop-color="#e4ca98"/><stop offset=".55" stop-color="#ae8055"/><stop offset="1" stop-color="#715440"/></radialGradient><clipPath id="'+id+'-clip"><path d="'+shell+'"/></clipPath></defs>';
- return defs+p('M-32 10Q-19 13 -9 7Q5 0 15 -1Q23 -2 27 -15Q33 -22 38 -14Q39 -6 34 2Q29 11 17 14L-28 15Q-35 14 -32 10Z','#ac9c70')+
- p('M-29 12Q-3 12 17 9Q31 7 35 -3Q33 8 24 12Q8 17 -27 16Z','#d5c59e','none')+
+ return defs+'<g data-snail-foot="">'+p('M-32 10Q-19 13 -9 7Q5 0 15 -1Q23 -2 27 -15Q33 -22 38 -14Q39 -6 34 2Q29 11 17 14L-28 15Q-35 14 -32 10Z','#ac9c70')+
+ p('M-29 12Q-3 12 17 9Q31 7 35 -3Q33 8 24 12Q8 17 -27 16Z','#d5c59e','none')+'</g>'+
  p(shell,'url(#'+id+')',ink,.75)+
  p('M-20 -4Q-27 -18 -15 -29Q-4 -36 8 -29Q20 -20 17 -8Q12 5 -2 5Q-14 4 -17 -5Q-20 -13 -11 -21Q-2 -27 6 -20Q13 -13 6 -7Q-2 -2 -5 -10Q-8 -15 -2 -16Q3 -17 4 -13','#c6a174','#765942',1.2)+
  l('M-23 -17Q-19 -29 -7 -32M-22 -10Q-20 -20 -14 -24M-17 1Q-6 10 9 5M11 -28Q21 -17 18 -9M-15 -14Q-13 -20 -7 -21M-7 -9Q-5 -5 0 -5','#e2c39a')+
