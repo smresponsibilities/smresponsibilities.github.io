@@ -1,5 +1,5 @@
 import {insectMotion,woodlandMotion,partPose} from './living-motion.js?v=30';
-import {ornamentArt,ornamentNames} from './living-ornaments.js?v=30';
+import {ornamentArt,ornamentNames} from './living-ornaments.js?v=32';
 import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=32';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
@@ -98,8 +98,9 @@ function init(root,c){
  const defs=root.querySelector('defs');
  if(!defs.querySelector('#living-firefly-halo'))defs.insertAdjacentHTML('beforeend',creatureDefs);
  if(!defs.querySelector('#living-background-gradient'))defs.insertAdjacentHTML('beforeend','<radialGradient id="living-background-gradient" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(240 204) scale(339.411 560.029)"><stop offset="0"/><stop offset=".79"/></radialGradient><radialGradient id="living-atmosphere-gradient"><stop offset="0" stop-opacity=".7"/><stop offset="1" stop-opacity="0"/></radialGradient>');
+ if(!defs.querySelector('#living-studio-grain'))defs.insertAdjacentHTML('beforeend','<pattern id="living-studio-grain" width="34" height="31" patternUnits="userSpaceOnUse"><path d="M3 5l2 1M14 2l3 1M26 11l3 -1M7 18l3 1M20 26l2 -1M31 23l2 1" stroke="#fff3d1" stroke-opacity=".13" stroke-width=".5" fill="none"/><path d="M12 12l2 -1M29 3l2 2M4 27l3 -1" stroke="#201d19" stroke-opacity=".11" stroke-width=".5" fill="none"/></pattern><radialGradient id="living-studio-vignette" cx=".44" cy=".30" r=".78"><stop offset=".30" stop-color="#211a19" stop-opacity="0"/><stop offset="1" stop-color="#211a19" stop-opacity=".24"/></radialGradient>');
  const bg=group(root,'living-background',defs.nextSibling);
- if(!bg.firstChild)bg.append(node('rect',{width:480,height:600,fill:'url(#living-background-gradient)'}),node('ellipse',{cx:240,cy:140,rx:280,ry:300,fill:'url(#living-atmosphere-gradient)','data-light':''}));
+ if(!bg.firstChild)bg.append(node('rect',{width:480,height:600,fill:'url(#living-background-gradient)'}),node('ellipse',{cx:240,cy:140,rx:280,ry:300,fill:'url(#living-atmosphere-gradient)','data-light':''}),node('rect',{width:480,height:600,fill:'url(#living-studio-grain)','data-studio-grain':''}),node('rect',{width:480,height:600,fill:'url(#living-studio-vignette)','data-studio-vignette':''}));
  const atmosphere=group(root,'living-atmosphere',bg.nextSibling);
  const rear=group(root,'living-rear',root.querySelector('#stems'));
  const resting=group(root,'living-resting',root.querySelector('#blooms').nextSibling);
@@ -113,7 +114,7 @@ function init(root,c){
   const scene=evaluateScene(c,0);
   scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-instance':a.id,'data-species':a.kind,'pointer-events':'visiblePainted'});g.innerHTML=creatureArt(a.kind,'scene-'+a.id);front.append(g);});
   scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
-  c.ornaments.forEach((kind,i)=>{const g=node('g',{'data-ornament':kind,'data-slot':i,'pointer-events':'visiblePainted'});g.innerHTML=ornamentArt(kind);ornaments.append(g);});
+  c.ornaments.forEach((kind,i)=>{const g=node('g',{'data-ornament':kind,'data-slot':i,'pointer-events':'visiblePainted'});g.innerHTML=ornamentArt(kind,'scene-'+i+'-'+kind);ornaments.append(g);});
   root.dataset.livingBuilt=key;
  }
  return {bg,atmosphere,rear,resting,ornaments,front,effects};
@@ -193,6 +194,8 @@ export function renderLivingScene(root,t,input){
  const [g0,g1,strength]=grades[c.preset],grade=c.enabled?strength*c.glow:0;
  gradient.children[0].setAttribute('stop-color',mixHex(root.dataset.bgStart||'#354738',g0,grade));
  gradient.children[1].setAttribute('stop-color',mixHex(root.dataset.bgEnd||'#101c25',g1,grade));
+ const neutral=root.dataset.bgStart==='#ffffff'&&root.dataset.bgEnd==='#ffffff';
+ layers.bg.querySelector('[data-studio-grain]')?.setAttribute('opacity',neutral?'0':'.65');layers.bg.querySelector('[data-studio-vignette]')?.setAttribute('opacity',neutral?'0':root.dataset.bgStart==='#fffaf0'?'.22':'.65');
  layers.atmosphere.setAttribute('opacity',c.enabled?String(c.glow):'0');
  root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
  layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*(c.preset==='vintage'?.12:.40):0);

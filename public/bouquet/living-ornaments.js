@@ -27,4 +27,32 @@ const art={
  tag:()=>p('M-25 -33L-10 -44H10L25 -33V40H-25Z','#e7d6b7','#a48a61',1)+p('M-21 -30L-8 -39H8L21 -30V36H-21Z','none',gold,.7)+el(0,-34,3,3,'#725d41',gold)+p('M0 -34Q-14 -52 -4 -59Q9 -63 0 -34','none','#ad9268',1.2)+'<g transform="translate(0 7) scale(.72)">'+botanical()+'</g>'
 };
 export const ornamentNames=Object.freeze({filigree:'Gold filigree',frame:'Victorian frame',nouveau:'Art Nouveau corner',lace:'Embroidered lace',embroidery:'Embroidered ribbon',organza:'Organza ribbon',crystal:'Crystal pendant',pearls:'Pearl strand',key:'Antique key',seal:'Botanical wax seal',letter:'Love letter',bookmark:'Pressed flower bookmark',charm:'Celestial charm',tag:'Botanical paper tag'});
-export function ornamentArt(kind){return Object.hasOwn(art,kind)?art[kind]():'';}
+export function ornamentArt(kind,key=kind){
+ if(!Object.hasOwn(art,kind))return '';
+ const id='ornament-'+String(key).replace(/[^a-zA-Z0-9_-]/g,''),palette=new Map();let defs='',i=0;
+ const rgb=h=>[1,3,5].map(j=>parseInt(h.slice(j,j+2),16)),blend=(a,b,t)=>'#'+a.map((v,j)=>Math.round(v+(b[j]-v)*t).toString(16).padStart(2,'0')).join('');
+ let svg=art[kind]().replace(/(fill|stroke)="(#[0-9a-f]{6})"/gi,(all,attr,color)=>{
+  // Preserve fine ink strokes; bevel only the warm gold metal paths.
+  if(attr==='stroke'&&!['#c6a56a','#e9d8a4'].includes(color))return all;
+  const token=attr+color;if(!palette.has(token)){const name=id+'-mat-'+i++,v=rgb(color),metal=['#c6a56a','#e9d8a4','#78613e'].includes(color),light=blend(v,[255,249,224],metal?.64:.32),dark=blend(v,[49,34,28],metal?.50:.24);
+   defs+='<'+(metal?'linearGradient':'radialGradient')+' id="'+name+'" '+(metal?'x1="0" y1="0" x2=".84" y2="1"':'cx=".28" cy=".22" r=".86"')+'><stop stop-color="'+light+'"/><stop offset=".29" stop-color="'+color+'"/><stop offset=".43" stop-color="'+dark+'"/><stop offset=".64" stop-color="'+light+'"/><stop offset="1" stop-color="'+dark+'"/></'+(metal?'linearGradient':'radialGradient')+'>';palette.set(token,name);}
+  return attr+'="url(#'+palette.get(token)+')"';
+ });
+ const details={
+  filigree:p('M-35 -9Q-17 -32 0 -20Q17 -32 35 -9M-22 18Q0 31 22 18','none',pale,.45),
+  frame:p('M-65 -45H65V45H-65ZM-59 -39H59V39H-59Z','none',pale,.35),
+  nouveau:p('M-36 -5Q-19 -10 -7 -1','none','#e2cc95',.45),
+  lace:Array.from({length:16},(_,j)=>el(-54+j*7.2,16,1.1,1.1,'#f7e8c7')).join(''),
+  embroidery:p('M-46 -8Q0 2 46 -8M-43 10Q0 20 43 10','none','#e8c795',.5),
+  organza:p('M-44 -21Q-27 -13 -6 1M44 -21Q27 -13 6 1M-15 32Q-3 18 0 9M16 16L29 36','none','#fff4df',.55),
+  crystal:p('M-11 -4L0 -8L11 -4L0 23L-11 -4M0 -20L-4 -4L0 23L4 -4Z','none','#f3f7e6',.42),
+  pearls:p('M-45 -23Q-37 28 0 34Q37 28 45 -23','none','#e5d3ad',.4),
+  key:p('M-1 -6V40M6 32H15M-12 -26Q-20 -35 -21 -23M12 -26Q20 -35 21 -23','none','#ffedba',.5),
+  seal:p('M-18 -10Q-22 -1 -18 9M-13 -15Q0 -24 13 -15M11 15Q19 9 20 0','none','#f0b49d',.52),
+  letter:p('M-45 -25L0 10L37 -28M-41 29L-17 3M44 28L18 1','none','#d8ba8b',.48),
+  bookmark:p('M-12 -43V35L0 29L12 35V-43Z','none','#f7e8ca',.48),
+  charm:p('M-9 -14Q-28 8 -9 23M11 -9L11 9M2 0H20','none','#fff1ba',.48),
+  tag:p('M-19 -28L-7 -37H7L19 -28V34H-19Z','none','#fff0d0',.48)
+ };
+ return '<defs>'+defs+'</defs>'+svg+(details[kind]||'');
+}

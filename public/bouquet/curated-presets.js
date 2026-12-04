@@ -33,3 +33,15 @@ export const curatedPresets=Object.freeze({
   s('fern',93,174,-35,.8),s('reliefMonstera',383,196,34,.82),s('lilySpray',170,142,-18,.68),s('reliefCherryBlossom',311,129,21,.77),s('reliefPeony',230,168,-4,1),s('orchid',128,235,-22,.94),s('reliefAnemone',342,235,17,.94),s('whiteRose',185,290,-12,.96),s('reliefRose',285,290,12,.95),s('breath',237,339,0,.67),s('reliefGiftTag',338,346,17,.57)
  ]}
 });
+
+// Supporting stems add depth without replacing or relocating any of the original layout.
+const support={
+ lycheeHarvest:[s('reliefSilverEucalyptus',123,192,-38,.55),s('reliefRuscus',346,241,32,.54)],
+ reliefRomance:[s('reliefFern',114,145,-42,.68),s('reliefRuscus',352,163,31,.67),s('reliefBreath',248,124,8,.58),s('reliefRose',265,285,6,.88)],
+ reliefWoodland:[s('reliefIvy',101,267,-45,.64),s('reliefRuscus',313,165,22,.65),s('reliefBreath',200,190,-13,.61),s('reliefChamomile',276,275,10,.66)],
+ reliefWedding:[s('reliefRuscus',125,169,-30,.72),s('reliefFern',354,160,33,.64),s('reliefSilverEucalyptus',234,157,8,.72),s('reliefBreath',273,270,9,.58),s('reliefWhiteRose',269,259,5,.86)],
+ reliefVintage:[s('reliefOlive',118,186,-32,.66),s('reliefSeedPods',347,181,27,.65),s('reliefDriedLavender',248,193,13,.66),s('reliefStrawflower',198,254,-12,.76)],
+ reliefButterflies:[s('reliefIvy',104,160,-32,.64),s('reliefFern',350,151,35,.68),s('reliefForgetMeNot',207,190,-16,.64),s('reliefCosmos',273,276,14,.75)],
+ mixedBotanical:[s('reliefRuscus',127,178,-30,.66),s('reliefOlive',350,147,28,.62),s('reliefBreath',246,127,-4,.63),s('reliefAnemone',239,282,10,.81)]
+};
+for(const [id,stems] of Object.entries(support))curatedPresets[id].layout.unshift(...stems);

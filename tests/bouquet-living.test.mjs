@@ -98,3 +98,5 @@ test('every creature has a continuous rendered position and rotation across the 
   assert.deepEqual(creaturePlacement(evaluateScene(c,0).creatures[0],0,anchor),creaturePlacement(evaluateScene(c,1).creatures[0],1,anchor));
  }assert.equal(count,175689);
 });
+
+test('all 14 ornament material definitions are isolated by gallery/scene instance',()=>{for(const kind of Object.keys(ornamentNames)){const a=ornamentArt(kind,'gallery-'+kind),b=ornamentArt(kind,'scene-'+kind);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.ok(ids.length>0,kind);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')));for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),kind);assert.ok(!/<image|<script|NaN|undefined/.test(a));}});

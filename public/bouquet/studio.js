@@ -1,11 +1,11 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=32';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=33';
 import {creatureArt} from './living-creatures.js?v=32';
-import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=13';
-import {bowNames, bowMarkup} from './bow-art.js?v=2';
+import {ornamentArt} from './living-ornaments.js?v=32';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=14';
+import {bowNames, bowMarkup} from './bow-art.js?v=3';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
-import {curatedPresets} from './curated-presets.js?v=1';
+import {curatedPresets} from './curated-presets.js?v=2';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings} from './asset-library.js?v=1';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime} from './gift-audio.js?v=1';
@@ -736,7 +736,7 @@ try {
   function renderAssetPreview(tile,preview){
    const kind=tile.dataset.kind,type=tile.dataset.assetType;
    if(type==='creature'){preview.innerHTML=creatureArt(kind,'catalog-'+kind);const halo=preview.querySelector('[data-halo]');if(halo)halo.setAttribute('opacity','.55');}
-   else if(type==='ornament')preview.innerHTML=ornamentArt(kind);
+   else if(type==='ornament')preview.innerHTML=ornamentArt(kind,'gallery-'+kind);
    else preview.append(flowerArt(kind));
   }
   const tileObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
