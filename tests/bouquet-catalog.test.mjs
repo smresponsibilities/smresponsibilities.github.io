@@ -31,7 +31,8 @@ test('all 70 assets and supported palette and growth variants produce self-conta
    const bud=assetMarkup(id,{stage:'bud'}),half=assetMarkup(id,{stage:'half'});
    clean(bud);clean(half);assert.notEqual(bud,markup);assert.notEqual(half,markup);
   }
-  if(a.category==='Accessories')assert.equal(jointFor(id),null);
+  assert.deepEqual(jointFor(id),[0,76,0,1]);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
  }
 });
 test('twelve bows use unique IDs and valid local gradients',()=>{
@@ -84,4 +85,21 @@ test('engraved morphology profiles retain substantial detail and distinct silhou
   const markup=bowMarkup(id);assert.ok(markup.includes('clip-path="url(#ribbon-loop-clip-'+id+')'));
  }
  for(const id of Object.keys(bowNames))assert.ok(bowMarkup(id).length<180000,id+' ribbon budget');
+});
+
+test('every new asset has visible geometry at its shared editor joint, including variants',()=>{
+ for(const [id,a] of Object.entries(catalog)){
+  for(const options of [{},...Object.values(paletteOptions(id)).map(colors=>({key:'variant-'+id,colors})),...(stageable(id)?['bud','half'].map(stage=>({stage})):[])]){
+   const markup=assetMarkup(id,options);
+   assert.ok(markup.includes('data-attachment="'+(a.category==='Accessories'?'mounted':'botanical')+'"'),id);
+   assert.ok(/<path d="M0 76(?:Q|L)/.test(markup),id+' actual support path');
+   assert.deepEqual(jointFor(id),[0,76,0,1]);
+   clean(markup);
+  }
+ }
+ for(const id of original)assert.equal(jointFor(id),null);
+ const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+ assert.ok(!studio.includes("if(isAccessory)branch.setAttribute('display','none')"));
+ assert.ok(studio.includes('catalog[kind]?.category === \'Accessories\' ? 2.3'));
+ assert.ok(studio.includes('const bottom=catalog[kind]?Math.max(edge,81):edge;'));
 });
