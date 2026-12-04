@@ -49,7 +49,12 @@ export function bowMarkup(id){
   const d='M0 0C-15 -17 -48 -19 -48 -1C-49 14 -15 12 0 0C17 -18 47 -20 48 -3C49 13 16 12 0 0Q-4 32 -30 60M4 1Q18 27 33 56';
   art=l(d,dark,8)+l(d,c[1],5)+l(d,light,1.4,.9)+p('M-8 -4Q0 -13 9 -4L8 7Q0 12 -8 6Z',paint,edge);
  }else if(id==='curled'){
-  art=repeat(6,i=>{const x=-53+i*21;return l('M0 -1C'+x+' -44 '+x+' 15 0 4C'+x+' 24 '+(x-12)+' 36 '+x+' 45S'+(x+18)+' 67 '+x+' 80',dark,5,.8)+l('M0 -1C'+x+' -44 '+x+' 15 0 4C'+x+' 24 '+(x-12)+' 36 '+x+' 45S'+(x+18)+' 67 '+x+' 80',light,2.5,.9);});
+  const strands=[[-42,-32,-52,80],[-23,-20,-29,98],[12,-28,20,90],[42,-23,53,70]];
+  art=strands.map(([x,top,tip,bottom],i)=>{
+   const a='M'+(i-2)*2+' 2C'+x+' '+top+' '+(x*1.42)+' -1 '+(x*.6)+' 11Q'+(x*.3)+' 19 '+(x*.66)+' 30C'+(tip*1.42)+' 47 '+(tip*.45)+' 56 '+tip+' '+bottom;
+   const b='M'+(x*.66)+' 30C'+(tip*1.42)+' 47 '+(tip*.45)+' 56 '+tip+' '+bottom;
+   return l(a,dark,9,.95)+l(a,c[1],7,1)+l(b,light,4.8,.92)+l(a,light,1.05,.84)+p('M'+(tip-4)+' '+(bottom-2)+'l7 -3 1 8 -7 1Z',c[1],edge);
+  }).join('')+p('M-5 2C-29 -6 -40 -30 -23 -35Q-7 -36 1 -6C14 -32 38 -37 42 -20Q44 -5 6 5Z',paint,edge)+l('M-5 0Q-19 -9 -24 -30M6 0Q23 -15 38 -20',light,1.2,.82);
  }else if(id==='pomPom'||id==='rosette'){
   art='<g data-bow-tails="true">'+tail(1)+tail(-1)+'</g>'+repeat(id==='pomPom'?9:12,i=>group(loop,'rotate('+(i*360/(id==='pomPom'?9:12))+') scale('+(id==='pomPom'?.58:.45)+')'))+repeat(5,i=>group(loop,'rotate('+(i*72+18)+') scale(.31)'));
  }else{
