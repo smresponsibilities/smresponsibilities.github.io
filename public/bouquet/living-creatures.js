@@ -1,5 +1,5 @@
-import {woodlandArt,woodlandNames,woodlandSpecies} from './living-woodland-art.js?v=30';
-import {gardenArt,gardenNames,gardenSpecies} from './living-garden-art.js?v=30';
+import {woodlandArt,woodlandNames,woodlandSpecies} from './living-woodland-art.js?v=31';
+import {gardenArt,gardenNames,gardenSpecies} from './living-garden-art.js?v=31';
 // Original hand-authored geometry; no image files, external art or runtime randomness.
 // Positive-x wing artwork. Both sides hinge on x=0; each species has independent fore/hind contours.
 const p=(d,fill,stroke='none',w=.65)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
@@ -114,13 +114,16 @@ function butterflyWing(w,key,kind){
  // Fine curved scale striations follow the outward growth of the wing, clipped to its actual contour.
  const fine=Array.from({length:19},(_,i)=>{const t=i/18,x=8+t*48,y=-9-t*36;return 'M'+(4+t*3)+' '+(2-t*7)+'Q'+(x*.56)+' '+(y*.72)+' '+x+' '+y+'M'+(5+t*2)+' '+(8+t*2)+'Q'+(x*.6)+' '+(12+t*8)+' '+(x*.85)+' '+(13+t*25);}).join('');
  const texture='<g clip-path="url(#'+key+'-clip)" opacity=".24">'+lines(fine,'#f7e9ca',.42)+'</g>';
- const tone='<g clip-path="url(#'+key+'-clip)" opacity=".20"><path d="M0 -12Q38 -33 68 -45L74 54L0 28Z" fill="url(#'+key+'-shade)"/></g>';
+ const tone='<g clip-path="url(#'+key+'-clip)" opacity=".14"><path d="M0 -12Q38 -33 68 -45L74 54L0 28Z" fill="url(#'+key+'-shade)"/></g>';
  const pigment={monarch:'#e7a45f',morpho:'#a9e1e4',swallowtail:'#f5e2a5',paintedLady:'#f2c28e',cabbageWhite:'#faf2db',peacock:'#d98e69',luna:'#e3ebc7',rosyMaple:'#f5d5b9'}[kind];
- let grain='';for(let i=0;i<150;i++){const x=4+(i*37%65),y=-50+(i*29%105),n=1.1+(i%5)*.28;grain+='M'+x+' '+y+'q'+n+' -.8 '+(n*1.7)+' -1.6';}
+ let grain='';for(let i=0;i<310;i++){const x=4+(i*37%67),y=-50+(i*29%107),len=1.3+(i%5)*.28,a=Math.atan2(y-2,x+4),dx=Math.cos(a)*len,dy=Math.sin(a)*len;grain+='M'+x+' '+y+'q'+(dx*.4-dy*.17).toFixed(2)+' '+(dy*.4+dx*.17).toFixed(2)+' '+dx.toFixed(2)+' '+dy.toFixed(2);}
  const wash='<g clip-path="url(#'+key+'-clip)" opacity=".30"><path d="'+w.fore+' '+w.hind+'" fill="url(#'+key+'-pigment)"/></g>';
  const scales='<g clip-path="url(#'+key+'-clip)" opacity=".32">'+lines(grain,pigment,.55)+'</g>';
  const extra=kind==='monarch'?dots([[49,-37,1],[51,-30,.9],[47,-23,1],[44,-17,.8],[39,12,.9],[38,21,1],[29,29,.9]],'#f8e9cc'):kind==='paintedLady'?p('M20 -18L28 -23L31 -18L26 -12L19 -12Z','#735044')+p('M32 8L36 13L31 18L26 13Z','#8e5846'):kind==='peacock'?lines('M32 -32Q44 -39 48 -27M26 10Q38 5 43 18','#e5b480',1.2):kind==='luna'?lines('M26 26Q28 39 38 50','#e8ebc8',1.1):'';
- return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+wash+extra+scales+
+ const hue=kind==='morpho'?'#55d0ef':kind==='luna'?'#dceba8':kind==='rosyMaple'?'#f2a6b7':kind==='monarch'?'#f7b74e':kind==='swallowtail'?'#f6d46f':kind==='peacock'?'#e78652':kind==='paintedLady'?'#e6a36b':'#f6f1dc';
+ const sheen='<g clip-path="url(#'+key+'-clip)" opacity="'+(kind==='morpho'?.48:.21)+'">'+p(w.fore+' '+w.hind,'url(#'+key+'-sheen)')+'</g>';
+ const rim='<g clip-path="url(#'+key+'-clip)" opacity=".42">'+lines(w.fore,hue,1.1)+lines(w.hind,hue,.9)+'</g>';
+ return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+wash+extra+sheen+scales+rim+
  tone+texture+lines(w.veins,ink,.67)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
  '<g opacity=".34">'+lines(w.fore,'#f6e3c5',.42)+lines(w.hind,'#f6e3c5',.42)+'</g>';
 }
@@ -150,7 +153,8 @@ export function creatureArt(kind,key=kind){
  lines('M-2 -13Q-8 -18 -10 -20M2 -13Q8 -18 10 -20',ink,.8);
  const w=wings[kind];if(!w)throw new RangeError('Unknown creature');
  const safe='living-wing-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
- const defs='<defs><clipPath id="'+safe+'-clip"><path d="'+w.fore+'"/><path d="'+w.hind+'"/></clipPath><linearGradient id="'+safe+'-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#332c29"/><stop offset=".5" stop-color="#fff3d1" stop-opacity=".2"/><stop offset="1" stop-color="#342b32"/></linearGradient><radialGradient id="'+safe+'-pigment" cx=".24" cy=".54" r=".86"><stop stop-color="#fff6d5" stop-opacity=".65"/><stop offset=".55" stop-color="#f6c88a" stop-opacity="0"/><stop offset="1" stop-color="#241e2d" stop-opacity=".6"/></radialGradient></defs>';
+ const hue=({morpho:'#80e8fa',monarch:'#ffd27a',luna:'#dceba8',rosyMaple:'#f9c6ca',swallowtail:'#ffe6a0',paintedLady:'#f9ba81',peacock:'#ec9a65',cabbageWhite:'#fff9e7'})[kind];
+ const defs='<defs><linearGradient id="'+safe+'-sheen" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#273240" stop-opacity=".6"/><stop offset=".25" stop-color="'+hue+'" stop-opacity="0"/><stop offset=".54" stop-color="'+hue+'" stop-opacity=".95"/><stop offset=".78" stop-color="'+hue+'" stop-opacity=".08"/><stop offset="1" stop-color="#291f2b" stop-opacity=".45"/></linearGradient><clipPath id="'+safe+'-clip"><path d="'+w.fore+'"/><path d="'+w.hind+'"/></clipPath><linearGradient id="'+safe+'-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#332c29"/><stop offset=".5" stop-color="#fff3d1" stop-opacity=".2"/><stop offset="1" stop-color="#342b32"/></linearGradient><radialGradient id="'+safe+'-pigment" cx=".24" cy=".54" r=".86"><stop stop-color="#fff6d5" stop-opacity=".65"/><stop offset=".55" stop-color="#f6c88a" stop-opacity="0"/><stop offset="1" stop-color="#241e2d" stop-opacity=".6"/></radialGradient></defs>';
  const wing=butterflyWing(w,safe,kind),reverse=undersideWing(w,safe,kind);
  const faces='<g data-dorsal="">'+wing+'</g><g data-ventral="" opacity="0">'+reverse+'</g>';
  return defs+'<g data-wing="left" transform="scale(-1 1)">'+faces+'</g><g data-wing="right">'+faces+'</g>'+body(w);
