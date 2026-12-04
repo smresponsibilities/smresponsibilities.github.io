@@ -67,6 +67,17 @@ const particleArt=Object.freeze({
  seeds:'<path d="M0 1Q-3 3 -1 6Q2 8 2 4L0 1Z" fill="#9e8764"/><g fill="none" stroke="#eee1bf" stroke-width=".55"><path d="M0 2V-8M0 1Q-5 -2 -7 -6M0 1Q5 -2 7 -6M0 1L-4 -8M0 1L4 -8M0 -1L-1 -9"/></g>',
  none:''
 });
+// Distinct restrained color grades preserve the chosen background as the base.
+const grades={romantic:['#6a494a','#2a182c',.42],enchanted:['#414c2e','#101f19',.65],spring:['#708462','#263b31',.50],moonlit:['#3e506c','#131c36',.64],autumn:['#805c3b','#38251f',.62],winter:['#64798a','#283c50',.65],vintage:['#74664c','#302c25',.16],celestial:['#514568','#17162d',.66],rain:['#48636a','#20313b',.58],morning:['#8c7858','#34483e',.52]};
+function mixHex(a,b,t){if(!/^#[0-9a-f]{6}$/i.test(a))return a;return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');}
+const motif={
+ moonlit:'<path d="M411 37A24 24 0 1 0 438 67A27 27 0 0 1 411 37Z" fill="#ced8d9" opacity=".5"/><path d="M392 75Q419 81 452 72" fill="none" stroke="#ced8d9" stroke-width=".6" opacity=".2"/>',
+ celestial:'<g stroke="#d8c69b" fill="none" stroke-width=".65" opacity=".7"><path d="M24 99L52 68L86 85L106 41M371 52L407 86L452 66M52 68L46 34" stroke-dasharray="2 3"/><path d="M52 62V74M46 68H58M106 36V46M101 41H111M407 80V92M401 86H413"/></g>',
+ vintage:'<g stroke="#e3d3a2" stroke-width=".45" fill="none" opacity=".45"><path d="M18 90V18H90M390 18H462V90M18 510V582H90M390 582H462V510"/><path d="M23 75V23H75M405 23H457V75M23 525V577H75M405 577H457V525"/></g>',
+ winter:'<g fill="none" stroke="#d5e5e8" stroke-width=".6" opacity=".5"><path d="M0 42Q32 18 54 0M0 57Q32 49 64 0M480 48Q453 19 421 0M480 65Q445 54 407 0"/><path d="M12 40L4 25M23 33L15 15M34 21L23 6M466 40L476 27M454 27L462 12"/></g>',
+ morning:'<g fill="none" stroke="#f1d7a0" stroke-width=".7" opacity=".27"><path d="M0 56L180 156M0 80L158 168M0 105L140 186M18 0L177 139"/></g>',
+ rain:'<g fill="none" stroke="#b7cdd4" stroke-width=".65" opacity=".3"><path d="M16 20L6 56M48 12L36 52M450 11L438 49M472 40L462 75"/></g>'
+};
 function node(tag,attrs={}){
  const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;
 }
@@ -81,6 +92,7 @@ function init(root,c){
  if(!defs.querySelector('#living-background-gradient'))defs.insertAdjacentHTML('beforeend','<radialGradient id="living-background-gradient" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(240 204) scale(339.411 560.029)"><stop offset="0"/><stop offset=".79"/></radialGradient><radialGradient id="living-atmosphere-gradient"><stop offset="0" stop-opacity=".7"/><stop offset="1" stop-opacity="0"/></radialGradient>');
  const bg=group(root,'living-background',defs.nextSibling);
  if(!bg.firstChild)bg.append(node('rect',{width:480,height:600,fill:'url(#living-background-gradient)'}),node('ellipse',{cx:240,cy:140,rx:280,ry:300,fill:'url(#living-atmosphere-gradient)','data-light':''}));
+ const atmosphere=group(root,'living-atmosphere',bg.nextSibling);
  const rear=group(root,'living-rear',root.querySelector('#stems'));
  const resting=group(root,'living-resting',root.querySelector('#blooms').nextSibling);
  const front=group(root,'living-front',null);
@@ -88,12 +100,13 @@ function init(root,c){
  const key=JSON.stringify(c);
  if(root.dataset.livingBuilt!==key){
   for(const g of [rear,resting,front,effects])g.replaceChildren();
+  atmosphere.innerHTML=c.enabled?(motif[c.preset]||''):'';
   const scene=evaluateScene(c,0);
   scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind,'scene-'+i);(a.back?rear:front).append(g);});
   scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
   root.dataset.livingBuilt=key;
  }
- return {bg,rear,resting,front,effects};
+ return {bg,atmosphere,rear,resting,front,effects};
 }
 const fmt=n=>Number(n.toFixed(4));
 export function windPose(base,path,phase,wind,seed,index){
@@ -132,10 +145,12 @@ export function renderLivingScene(root,t,input){
  const c=normalizeConfig(input),s=evaluateScene(c,t),layers=init(root,c);
  root.dataset.livingConfig=JSON.stringify(c);root.dataset.livingPhase=String(s.phase);
  const gradient=root.querySelector('#living-background-gradient');
- gradient.children[0].setAttribute('stop-color',root.dataset.bgStart||'#354738');
- gradient.children[1].setAttribute('stop-color',root.dataset.bgEnd||'#101c25');
+ const [g0,g1,strength]=grades[c.preset],grade=c.enabled?strength*c.glow:0;
+ gradient.children[0].setAttribute('stop-color',mixHex(root.dataset.bgStart||'#354738',g0,grade));
+ gradient.children[1].setAttribute('stop-color',mixHex(root.dataset.bgEnd||'#101c25',g1,grade));
+ layers.atmosphere.setAttribute('opacity',c.enabled?String(c.glow):'0');
  root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
- layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*.16:0);
+ layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*(c.preset==='vintage'?.12:.40):0);
  applyWind(root,c,s.phase);
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
