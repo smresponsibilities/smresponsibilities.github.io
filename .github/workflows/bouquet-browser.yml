@@ -1,0 +1,35 @@
+name: Bouquet browser regression
+on:
+  pull_request:
+    paths:
+      - 'public/bouquet/**'
+      - 'public/floral/**'
+      - 'tests/bouquet-*.mjs'
+      - '.github/workflows/bouquet-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: bouquet-browser-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: SVG catalog and export regressions
+        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs
+      - name: Chromium editor and attachment regression
+        run: node --test tests/bouquet-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-browser-review
+          path: artifacts/bouquet/
+          if-no-files-found: ignore
