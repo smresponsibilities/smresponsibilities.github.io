@@ -148,11 +148,16 @@ function radial(f,c,fill,stage='open',id=''){
    return g(petal(shape,r,fill,c[0],c[2],seed+i+l*37),'translate('+q(dx)+' '+q(dy)+') rotate('+q(a)+') scale('+q(local)+' '+q(h)+')');});
  }
  const closed=['peony','ranunculus','gardenia','driedRose','camellia','marigold','dahlia','pomDahlia'].includes(id);
- if(closed)return out+seq(5,i=>g(petal(shape,11,fill,c[0],c[2],seed+i),'rotate('+(i*72+12)+') scale(.83 1)'));
- const radius=id==='anemone'?14:id==='lotus'?13:11,core=id==='anemone'?'#3f314e':id==='lotus'?'#b39e49':'#aa8037';
+ if(closed){
+  if(id==='marigold')return out+seq(13,i=>g(petal('ruffle',9+i%3*2,fill,c[0],c[2],seed+i),'rotate('+(i*137.5)+') scale(.72 .94)'));
+  if(id==='camellia'||id==='gardenia'||id==='driedRose')return out+seq(id==='gardenia'?5:7,i=>g(petal('rolled',13-i*.85,fill,c[0],c[2],seed+i),'rotate('+(i*137.5+12)+') scale(.85 1)'));
+  return out+seq(5,i=>g(petal(shape,11,fill,c[0],c[2],seed+i),'rotate('+(i*72+12)+') scale(.83 1)'));
+ }
+ const radius=id==='anemone'?14:id==='lotus'?13:id==='cosmos'?7:id==='zinnia'?10:id==='strawflower'?8:11,core=id==='anemone'?'#3f314e':id==='lotus'?'#b39e49':'#aa8037';
  out+=circle(0,0,radius,core,'stroke="#6e533e" stroke-width=".75"');
  if(id==='lotus')out+=seq(13,i=>{const a=i*2.399,r=Math.sqrt(i/13)*10;return circle(q(Math.cos(a)*r),q(Math.sin(a)*r),1.65,'#6e753d')+circle(q(Math.cos(a)*r-.4),q(Math.sin(a)*r-.5),.55,'#eadb8d');});
  else out+=seq(id==='anemone'?48:73,i=>{const a=i*2.399,r=Math.sqrt(i/73)*radius,x=q(Math.cos(a)*r),y=q(Math.sin(a)*r);return line('M'+x+' '+y+'l-.35 -1.4','#765236',.55,.8)+circle(x,y,.64+(i%3)*.15,i%3?'#f1ce74':'#92703f');});
+ if(id==='cosmos'||id==='zinnia'||id==='strawflower')out+=seq(id==='cosmos'?13:22,i=>{const n=id==='cosmos'?13:22,a=i*2*Math.PI/n,x=q(Math.cos(a)*radius),y=q(Math.sin(a)*radius);return g(path('M-1.5 2L-2 -3L0 -5L2 -3L1.5 2Z','#dfb956','stroke="#987139" stroke-width=".35"'),'translate('+x+' '+y+') rotate('+i*360/n+')');});
  if(id==='anemone'||id==='lotus')out+=seq(31,i=>{const a=i*Math.PI*2/31,x=q(Math.cos(a)*(radius+2)),y=q(Math.sin(a)*(radius+2));return line('M'+q(x*.76)+' '+q(y*.76)+'L'+x+' '+y,id==='anemone'?'#b7a5bf':'#d2aa58',.7,.9)+ellipse(x,y,1.1,.65,id==='anemone'?'#54475e':'#e1c56f');});
  return out;
 }
@@ -166,7 +171,7 @@ function spray(f,c,fill){
   out=woodStem('M-20 54L-12 26L-4 -2L4 -31L10 -60',3);
   const nodes=[[-4,-2],[4,-31],[4,-31],[-12,26],[-4,-2],[-12,26]];
   points.forEach(([x,y],i)=>{const [sx,sy]=nodes[i];out+=woodStem('M'+sx+' '+sy+'Q'+q((sx+x)/2)+' '+q((sy+y)/2+5)+' '+x+' '+y,1.7);});
- }else{out=greenStem('M0 54L0 -48',2.4);points.forEach(([x,y])=>{out+=greenStem('M0 '+q(y+16)+'Q'+q(x*.45)+' '+q(y+9)+' '+x+' '+y,1.45);});}
+ }else{out=greenStem('M0 54L0 -48',2.4);points.forEach(([x,y],i)=>{out+=greenStem('M0 '+q(y+16)+'Q'+q(x*.45)+' '+q(y+9)+' '+x+' '+y,1.45);if(f==='sprayRay'&&i%2===0){out+=g(greenLeaf(19,2.4),'translate(0 '+q(y+16)+') rotate('+(x<0?58:-58)+')');}});}
  return out+points.map(([x,y],i)=>g(smallFlower(c,fill,f==='sprayRay'),'translate('+x+' '+y+') rotate('+(i*37)+') scale('+(f==='cluster'?1.35:f==='branch'?1.24:.68+rnd(i)*.4)+')')).join('');
 }
 function goldenrodArt(c,fill,key){
@@ -282,9 +287,9 @@ function structuralSpray(id,c,fill,key){
   return a+pts.map(([x,y],i)=>g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+q(i*37)+') scale('+q(.98+rnd(i,3)*.25)+')')).join('');
  }
  let a=greenStem('M0 54L0 -58',2.2);
- const points=[[-24,-35],[5,-47],[31,-31],[-34,-4],[-7,-18],[21,-5],[35,18],[-14,22],[-40,22]];
+ const points=id==='waxflower'?[[-31,-43],[4,-49],[29,-35],[-39,-12],[-10,-18],[23,-4],[37,15],[-17,26],[-37,22]]:id==='jasmine'?[[-25,-38],[5,-49],[31,-32],[-37,-7],[-7,-17],[24,-5],[35,18],[-13,25],[-38,24]]:[[-24,-35],[5,-47],[31,-31],[-34,-4],[-7,-18],[21,-5],[35,18],[-14,22],[-40,22]];
  for(let i=0;i<points.length;i++){const [x,y]=points[i];a+=line('M0 '+q(y+23)+'Q'+q(x*.45)+' '+q(y+10)+' '+x+' '+y,'#71854e',1.2);
-  if(id==='jasmine')a+=g(leaf(28,8,'#52764d','#9eb67b'),'translate(0 '+q(y+23)+') rotate('+(x<0?-55:50)+')');
+  if(id==='jasmine'||id==='waxflower')a+=g(leaf(id==='waxflower'?22:28,id==='waxflower'?2.5:8,'#52764d','#9eb67b'),'translate(0 '+q(y+23)+') rotate('+(x<0?-55:50)+')');
   a+=g(florets(id,c,fill),'translate('+x+' '+y+') rotate('+(i*39)+') scale('+q(.77+rnd(i,9)*.23)+')');
  }return a;
 }
@@ -292,16 +297,17 @@ function sweetPeaArt(c,fill){
  return g(petal('ruffle',51,fill,c[0],c[2],3),'translate(0 2) scale(1.32 .89)')+g(petal('rolled',40,fill,c[0],c[2],7),'translate(-7 4) rotate(-82) scale(.91 .85)')+g(petal('rolled',39,fill,c[0],c[2],19),'translate(9 5) rotate(79) scale(.83 .9)')+path('M-21 11Q-1 -10 22 10Q17 31 0 38Q-15 33 -21 11Z',fill,'stroke="'+c[0]+'" stroke-width=".85"')+line('M-16 14Q0 31 15 15M-13 17Q-3 26 8 22M-9 20Q0 23 8 18',c[0],.66,.58)+line('M0 39Q5 53 16 48Q25 45 20 39','#68844c',1.7);
 }
 function snowdropArt(c,fill){
- let a=line('M-10 57Q-22 -35 7 -47Q36 -56 40 -25','#758c57',2.6);
- a+=g(leaf(66,5,'#67854c','#aabd85'),'translate(-9 52) rotate(-22)')+g(leaf(54,4,'#66844b','#aabd85'),'translate(-9 52) rotate(29)');
+ let a=greenStem('M-10 57C-16 22 -20 -24 7 -47Q36 -56 40 -25',2.6);
+ a+=g(leaf(66,5,'#67854c','#aabd85'),'translate(-10 57) rotate(-22)')+g(leaf(54,4,'#66844b','#aabd85'),'translate(-10 57) rotate(29)');
  a+=g(path('M-11 0Q0 -8 12 0L6 9H-5Z','#64874e')+seq(3,i=>g(petal('point',34,fill,c[0],c[2],i+13),'rotate('+[157,180,204][i]+') scale(.57 1)'))+path('M-8 6Q0 1 8 6L8 23Q0 30 -8 23Z',fill,'stroke="'+c[0]+'" stroke-width=".7"')+path('M-5 20Q0 13 5 20L4 24H-4Z','#6d9a5c'),'translate(40 -25) rotate(14)');
  return a;
 }
 function pincushionArt(id,c,fill){
  let a='';const r=id==='craspedia'?30:34;
- if(id==='astrantia')a+=seq(12,i=>g(petal('point',48,fill,c[0],c[2],i),'rotate('+(i*30)+') scale(.46 1)'));
+ if(id==='astrantia')a+=seq(15,i=>g(petal('point',48,fill,c[0],c[2],i),'rotate('+(i*30)+') scale(.46 1)'));
  if(id==='scabiosa')a+=seq(13,i=>g(petal('ruffle',44,fill,c[0],c[2],i),'rotate('+(i*360/13)+') scale(.68 1)'));
  a+=circle(0,0,r,fill,'stroke="'+c[0]+'" stroke-width=".8"');
+ if(id==='craspedia')a+=seq(75,i=>{const rr=Math.sqrt((i+.5)/75)*28,t=i*2.399,x=q(rr*Math.cos(t)),y=q(rr*Math.sin(t));return circle(x,y,2.5,fill,'stroke="'+c[0]+'" stroke-opacity=".55" stroke-width=".45"')+circle(x-.55,y-.8,.72,c[2]);});
  const count=id==='craspedia'?140:105;
  for(let i=0;i<count;i++){const theta=i*2.399,radius=Math.sqrt(i/count)*r,x=q(Math.cos(theta)*radius),y=q(Math.sin(theta)*radius);a+=line('M'+x+' '+y+'q-1.2 -2.4 -.4 -4',c[0],.68,.64)+circle(q(x-.4),q(y-4),id==='craspedia'?1.3:1.08,c[2],'stroke="'+c[0]+'" stroke-width=".28"');}
  return a;
