@@ -1,4 +1,4 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames} from './living-scene.js';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=29';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -132,7 +132,8 @@ let lining = 'none';
 const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
 let message = '';
-let livingConfig=normalizeConfig(),livingPhase=0,livingPaused=false;
+const welcomeLiving={preset:'woodland',types:['bunny','squirrel','robin','monarch'],count:4,flowerMotion:false};
+let livingConfig=normalizeConfig(welcomeLiving),livingPhase=0,livingPaused=false;
 const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function stateSnapshot() {
@@ -615,7 +616,23 @@ function quickEdit(action){
 for(const a of ['left','right','up','down','smaller','larger','rotate','motion','details','delete'])qButton(a).addEventListener('click',()=>quickEdit(a));
 document.addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select,button,[contenteditable]'))return;if(event.key==='Escape'&&quickKey){chooseQuick('');return;}if((event.key==='Delete'||event.key==='Backspace')&&quickKey){event.preventDefault();quickEdit('delete');}});
 
-setLivingConfig();
+const quickCreatureKind=document.getElementById('quick-creature-kind'),quickCreatureStatus=document.getElementById('quick-creature-status');
+quickCreatureKind.replaceChildren();
+for(const [name,keys] of [['Woodland animals',woodlandSpecies],['Butterflies & moths',species],['Other garden creatures',['firefly',...gardenSpecies]]]){
+ const group=document.createElement('optgroup');group.label=name;for(const kind of keys)group.append(new Option(creatureNames[kind],kind));quickCreatureKind.append(group);
+}
+function quickPreset(name){const p=livingPresets[name];editLiving({enabled:true,preset:name,types:p.types,count:p.count,particles:p.particles,instances:null,pin:-1});quickCreatureStatus.textContent='Added '+p.count+' creatures. Tap an animal to edit it.';}
+document.getElementById('quick-woodland').addEventListener('click',()=>quickPreset('woodland'));
+document.getElementById('quick-butterflies').addEventListener('click',()=>quickPreset('romantic'));
+document.getElementById('quick-add-creature').addEventListener('click',()=>{
+ const kind=quickCreatureKind.value,instances=creatureRoster(livingConfig),id=Array.from({length:12},(_,i)=>i).find(i=>!instances.some(a=>a.id===i));
+ if(!Object.hasOwn(creatureNames,kind))return;
+ if(id===undefined){quickCreatureStatus.textContent='Maximum 12 creatures. Delete one to add another.';return;}
+ editLiving({enabled:true,instances:[...instances,{id,kind,size:1,dx:0,dy:0,behavior:'inherit'}]});
+ chooseQuick('c:'+id,true);quickCreatureStatus.textContent=creatureNames[kind]+' added. Undo to remove it.';
+});
+document.getElementById('quick-creature-settings').addEventListener('click',()=>{livingPanel.open=true;livingPanel.scrollIntoView({block:'nearest'});livingPreset.focus({preventScroll:true});});
+setLivingConfig(welcomeLiving);
 
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };

@@ -88,3 +88,5 @@ test('flower sway is independent, optional, backward compatible and loops exactl
  assert.ok(JSON.stringify(windPose(base,path,.25,flowerWind(moving),43,1))!==JSON.stringify(windPose(base,path,.75,flowerWind(moving),43,1)));
  assert.deepEqual(evaluateScene(stable,.3),evaluateScene(moving,.3));
 });
+
+test('woodland welcome pose is not edge-on or collapsed',()=>{const p=woodlandMotion('bunny',0,0,'mixed');assert.ok(Math.abs(p.facingScale)>.5);});

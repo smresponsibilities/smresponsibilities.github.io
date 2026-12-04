@@ -29,7 +29,7 @@ export function insectMotion(kind,phase,offset,duration,wingbeat,behavior){
 }
 const places=[[76,540],[403,518],[132,470],[355,558],[68,452],[410,430],[180,552],[300,548],[90,390],[390,388],[180,465],[305,455]];
 export function woodlandMotion(kind,phase,slot,behavior='mixed',speed=1){
- phase=wrap(phase);const u=wrap(phase+slot*.137),q=TAU*u,still=behavior==='resting';
+ phase=wrap(phase);const u=wrap(phase+slot*.137+.17),q=TAU*u,still=behavior==='resting';
  const hops={bunny:[10,16,.22,.67],lopBunny:[7,10,.25,.69],robin:[7,12,.32,.59],frog:[17,22,.19,.72]};
  const hop=hops[kind],walk=['hedgehog','duckling','fawn'].includes(kind),moving=!still&&(!!hop||walk);
  const step=wrap(u*2),first=u<.5,base=places[slot%places.length];

@@ -18,6 +18,15 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
   await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#quick-creature-kind option').length===27&&document.querySelector('[data-species="bunny"]'));
+  assert.equal(await page.locator('[data-creature]').count(),4);
+  const bunny=await page.locator('[data-species="bunny"]').boundingBox();assert.ok(bunny&&bunny.width>12&&bunny.height>12);
+  await page.locator('.creature-quick-panel').screenshot({path:out+'/animal-picker.png'});
+  await page.locator('#quick-creature-kind').selectOption('fox');await page.locator('#quick-add-creature').click();assert.equal(await page.locator('[data-species="fox"]').count(),1);
+  await page.locator('#quick-undo').click();assert.equal(await page.locator('[data-species="fox"]').count(),0);
+  await page.locator('#quick-woodland').click();assert.equal(await page.locator('[data-species="hedgehog"]').count(),1);
+  await page.locator('#quick-butterflies').click();assert.equal(await page.locator('[data-creature]').count(),3);
+  await page.locator('#quick-woodland').click();await page.locator('#preview').screenshot({path:out+'/visible-woodland.png'});
   await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:hidden}'});
   const checks=await page.evaluate(async()=>{
    const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');

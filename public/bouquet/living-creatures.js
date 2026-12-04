@@ -1,5 +1,5 @@
-import {woodlandArt,woodlandNames,woodlandSpecies} from './living-woodland-art.js';
-import {gardenArt,gardenNames,gardenSpecies} from './living-garden-art.js';
+import {woodlandArt,woodlandNames,woodlandSpecies} from './living-woodland-art.js?v=29';
+import {gardenArt,gardenNames,gardenSpecies} from './living-garden-art.js?v=29';
 // Original hand-authored geometry; no image files, external art or runtime randomness.
 // Positive-x wing artwork. Both sides hinge on x=0; each species has independent fore/hind contours.
 const p=(d,fill,stroke='none',w=.65)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';

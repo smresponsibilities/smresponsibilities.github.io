@@ -1,4 +1,4 @@
-import {normalizeConfig,renderLivingScene} from './living-scene.js';
+import {normalizeConfig,renderLivingScene} from './living-scene.js?v=29';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;
 const $ = id => document.getElementById(id);
