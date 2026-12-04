@@ -1,4 +1,6 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=29';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=30';
+import {creatureArt} from './living-creatures.js?v=30';
+import {ornamentArt} from './living-ornaments.js?v=30';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -523,7 +525,7 @@ function tickLiving(now){
  if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
  if(lastTick===null)lastTick=now;
  const delta=now-lastTick;
- if(delta>=33){livingPhase=(livingPhase+delta*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
+ if(delta>=16){livingPhase=(livingPhase+Math.min(delta,50)*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
  animationFrame=requestAnimationFrame(tickLiving);
 }
 function syncAmbientMotion(){
@@ -624,13 +626,14 @@ for(const [name,keys] of [['Woodland animals',woodlandSpecies],['Butterflies & m
 function quickPreset(name){const p=livingPresets[name];editLiving({enabled:true,preset:name,types:p.types,count:p.count,particles:p.particles,instances:null,pin:-1});quickCreatureStatus.textContent='Added '+p.count+' creatures. Tap an animal to edit it.';}
 document.getElementById('quick-woodland').addEventListener('click',()=>quickPreset('woodland'));
 document.getElementById('quick-butterflies').addEventListener('click',()=>quickPreset('romantic'));
-document.getElementById('quick-add-creature').addEventListener('click',()=>{
- const kind=quickCreatureKind.value,instances=creatureRoster(livingConfig),id=Array.from({length:12},(_,i)=>i).find(i=>!instances.some(a=>a.id===i));
+function addCreature(kind){
+ const instances=creatureRoster(livingConfig),id=Array.from({length:12},(_,i)=>i).find(i=>!instances.some(a=>a.id===i));
  if(!Object.hasOwn(creatureNames,kind))return;
  if(id===undefined){quickCreatureStatus.textContent='Maximum 12 creatures. Delete one to add another.';return;}
  editLiving({enabled:true,instances:[...instances,{id,kind,size:1,dx:0,dy:0,behavior:'inherit'}]});
- chooseQuick('c:'+id,true);quickCreatureStatus.textContent=creatureNames[kind]+' added. Undo to remove it.';
-});
+ chooseQuick('c:'+id,true);quickCreatureStatus.textContent=creatureNames[kind]+' added. Undo to remove it.';controls.status.textContent=quickCreatureStatus.textContent;
+}
+document.getElementById('quick-add-creature').addEventListener('click',()=>addCreature(quickCreatureKind.value));
 document.getElementById('quick-creature-settings').addEventListener('click',()=>{livingPanel.open=true;livingPanel.scrollIntoView({block:'nearest'});livingPreset.focus({preventScroll:true});});
 setLivingConfig(welcomeLiving);
 
@@ -671,10 +674,16 @@ try {
       statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
     }
   }
+  function renderAssetPreview(tile,preview){
+   const kind=tile.dataset.kind,type=tile.dataset.assetType;
+   if(type==='creature'){preview.innerHTML=creatureArt(kind,'catalog-'+kind);const halo=preview.querySelector('[data-halo]');if(halo)halo.setAttribute('opacity','.55');}
+   else if(type==='ornament')preview.innerHTML=ornamentArt(kind);
+   else preview.append(flowerArt(kind));
+  }
   const tileObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){
       const tile=entry.target, preview=tile.querySelector('svg');
-      preview.append(flowerArt(tile.dataset.kind));tileObserver.unobserve(tile);
+      renderAssetPreview(tile,preview);tileObserver.unobserve(tile);
     }
   },{root:controls.kind,rootMargin:'100px'}):null;
   for (const [kind, name] of Object.entries(kinds)) {
@@ -682,6 +691,7 @@ try {
     button.type = 'button';
     button.className = 'flower-tile';
     button.dataset.kind = kind;
+    button.dataset.assetType='stem';button.dataset.assetName=name;
     button.dataset.category = catalog[kind]?.category ?? (['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
@@ -710,13 +720,24 @@ try {
     controls.kind.append(button);
     if(tileObserver && catalog[kind])tileObserver.observe(button);
   }
+  const dynamicGroups=[['Woodland animals',woodlandSpecies,'creature'],['Butterflies & moths',species,'creature'],['Garden creatures',['firefly',...gardenSpecies],'creature'],['Botanical ornaments',Object.keys(ornamentNames),'ornament']];
+  for(const [category,keys,type] of dynamicGroups)for(const kind of keys){
+   const name=type==='creature'?creatureNames[kind]:ornamentNames[kind],button=document.createElement('button');
+   button.type='button';button.className='flower-tile dynamic-tile';button.dataset.kind=kind;button.dataset.category=category;button.dataset.assetType=type;button.dataset.assetName=name;button.setAttribute('aria-label','Add '+name);
+   const preview=element('svg',{viewBox:type==='creature'?'-80 -80 160 150':'-110 -100 220 200','aria-hidden':'true'});
+   const label=document.createElement('span');label.textContent=name;button.append(preview,label);
+   if(!tileObserver)renderAssetPreview(button,preview);
+   button.addEventListener('click',()=>{if(type==='creature')addCreature(kind);else{if(livingConfig.ornaments.includes(kind)){chooseQuick('o:'+kind,true);return;}if(livingConfig.ornaments.length>=4){controls.status.textContent='Maximum four ornaments. Delete one first.';return;}editLiving({enabled:true,ornaments:[...livingConfig.ornaments,kind]});chooseQuick('o:'+kind,true);controls.status.textContent=name+' added.';}});
+   controls.kind.append(button);if(tileObserver)tileObserver.observe(button);
+  }
+  document.getElementById('browse-dynamic-assets').addEventListener('click',()=>{const category=document.getElementById('catalog-category');category.value='Living creatures';document.getElementById('catalog-search').value='';filterCatalog();document.querySelector('.flower-picker').scrollIntoView({block:'start'});category.focus({preventScroll:true});});
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    for(const button of controls.kind.children)button.hidden=(category!=='All'&&button.dataset.category!==category)||!kinds[button.dataset.kind].toLowerCase().includes(query);
+    let visible=0;for(const button of controls.kind.children){button.hidden=(category!=='All'&&(category==='Living creatures'?button.dataset.assetType!=='creature':button.dataset.category!==category))||!button.dataset.assetName.toLowerCase().includes(query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible+' assets';
   };
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
-  document.getElementById('catalog-search').addEventListener('input',filterCatalog);
+  document.getElementById('catalog-search').addEventListener('input',filterCatalog);filterCatalog();
   const reorder=delta=>{
     const i=stems.indexOf(selected),j=i+delta;
     if(i<0||j<0||j>=stems.length)return;

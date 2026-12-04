@@ -179,3 +179,6 @@ li + li { margin-top: .45em; }
 .creature-quick-panel .row button{flex:1 1 90px}
 #quick-creature-kind{flex:2 1 150px;min-width:0}
 #quick-creature-status:empty{display:none}
+
+.dynamic-tile svg{width:56px;height:56px}.dynamic-tile{min-height:96px}
+#catalog-count{margin:0}

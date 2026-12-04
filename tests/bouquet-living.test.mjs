@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {normalizeConfig,evaluateScene,windPose,flowerWind,presets,species,gardenSpecies,woodlandSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
+import {normalizeConfig,evaluateScene,windPose,flowerWind,creaturePlacement,presets,species,gardenSpecies,woodlandSpecies,ornamentNames} from '../public/bouquet/living-scene.js';
 import {creatureArt,creatureDefs} from '../public/bouquet/living-creatures.js';
 test('eight species use individually authored fore/hind geometries with distinct pigmentation',()=>{
  assert.equal(species.length,8);
@@ -90,3 +90,11 @@ test('flower sway is independent, optional, backward compatible and loops exactl
 });
 
 test('woodland welcome pose is not edge-on or collapsed',()=>{const p=woodlandMotion('bunny',0,0,'mixed');assert.ok(Math.abs(p.facingScale)>.5);});
+
+test('every creature has a continuous rendered position and rotation across the loop and landing transitions',()=>{
+ let count=0;for(const kind of [...species,...gardenSpecies,'firefly',...woodlandSpecies])for(const behavior of ['mixed','resting','flight'])for(const seed of [1,43,12345])for(const anchor of [null,[210,170,179,.8],[395,280,-179,1.1]]){
+  const c=normalizeConfig({types:[kind],count:1,seed,behavior,speed:2,duration:4});let previous;
+  for(let i=0;i<=240;i++){const a=evaluateScene(c,i/240).creatures[0],p=creaturePlacement(a,i/240,anchor);assert.ok(Number.isFinite(p.x+p.y+p.angle),kind);if(previous){assert.ok(Math.hypot(p.x-previous.x,p.y-previous.y)<8,kind+' position');assert.ok(Math.abs(p.angle-previous.angle)<10,kind+' angle');}if(a.wood)assert.ok(Math.abs(a.wood.facingScale)>.8,kind);previous=p;count++;}
+  assert.deepEqual(creaturePlacement(evaluateScene(c,0).creatures[0],0,anchor),creaturePlacement(evaluateScene(c,1).creatures[0],1,anchor));
+ }assert.equal(count,175689);
+});

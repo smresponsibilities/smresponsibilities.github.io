@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=29">
+<link rel="stylesheet" href="./studio.css?v=30">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -265,7 +265,7 @@
     </div>
     <section class="controls" aria-label="Bouquet controls">
       <div class="studio-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>
-      <fieldset class="creature-quick-panel" aria-label="Add animals and insects"><legend>Animals &amp; butterflies</legend><p class="hint">Add individual creatures directly to your bouquet.</p><div class="row"><button type="button" id="quick-woodland">Woodland animals</button><button type="button" id="quick-butterflies">Butterfly garden</button></div><label for="quick-creature-kind">Choose a creature</label><div class="row"><select id="quick-creature-kind"><option value="">Loading creatures…</option></select><button type="button" id="quick-add-creature">Add</button></div><p id="quick-creature-status" class="hint" role="status" aria-live="polite"></p><button id="quick-creature-settings" type="button">Motion &amp; animal settings</button></fieldset>
+      <fieldset class="creature-quick-panel" aria-label="Add animals and insects"><legend>Animals &amp; butterflies</legend><p class="hint">Add individual creatures directly to your bouquet.</p><div class="row"><button type="button" id="quick-woodland">Woodland animals</button><button type="button" id="quick-butterflies">Butterfly garden</button></div><label for="quick-creature-kind">Choose a creature</label><div class="row"><select id="quick-creature-kind"><option value="">Loading creatures…</option></select><button type="button" id="quick-add-creature">Add</button></div><p id="quick-creature-status" class="hint" role="status" aria-live="polite"></p><button id="browse-dynamic-assets" type="button">Browse all illustrated animals</button><button id="quick-creature-settings" type="button">Motion &amp; animal settings</button></fieldset>
       <fieldset class="export-panel">
         <legend>Save your bouquet</legend>
         <div class="export-buttons">
@@ -360,12 +360,12 @@
       <input id="seed" type="text" value="bouquet" maxlength="80">
       <button id="shuffle" type="button">Generate variation</button>
       <fieldset class="flower-picker">
-        <legend>Add a flower, greenery or accessory</legend>
+        <legend>Assets · flowers, animals & ornaments</legend>
         <label for="catalog-category">Asset category</label>
-        <select id="catalog-category"><option>All</option><option>Flowers</option><option>Greenery</option><option>Accessories</option></select>
+        <select id="catalog-category"><option>All</option><option>Flowers</option><option>Greenery</option><option>Accessories</option><option>Living creatures</option><option>Woodland animals</option><option>Butterflies &amp; moths</option><option>Garden creatures</option><option>Botanical ornaments</option></select>
         <label for="catalog-search">Find an asset</label>
-        <input id="catalog-search" type="search" placeholder="Search flowers, foliage, gifts…" autocomplete="off">
-        <div id="kind" class="flower-grid"></div>
+        <input id="catalog-search" type="search" placeholder="Search flowers, animals, ornaments…" autocomplete="off">
+        <p id="catalog-count" class="hint" aria-live="polite"></p><div id="kind" class="flower-grid"></div>
       </fieldset>
       <p id="status" role="status"></p>
       <div class="edit-controls">
@@ -401,6 +401,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=29"></script>
-<script type="module" src="./export.js?v=29"></script>
+<script type="module" src="./studio.js?v=30"></script>
+<script type="module" src="./export.js?v=30"></script>
 </html>

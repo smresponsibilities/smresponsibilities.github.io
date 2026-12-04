@@ -17,7 +17,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
   await page.waitForFunction(()=>document.querySelectorAll('#quick-creature-kind option').length===27&&document.querySelector('[data-species="bunny"]'));
   assert.equal(await page.locator('[data-creature]').count(),4);
   const bunny=await page.locator('[data-species="bunny"]').boundingBox();assert.ok(bunny&&bunny.width>12&&bunny.height>12);
@@ -27,6 +27,16 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.locator('#quick-woodland').click();assert.equal(await page.locator('[data-species="hedgehog"]').count(),1);
   await page.locator('#quick-butterflies').click();assert.equal(await page.locator('[data-creature]').count(),3);
   await page.locator('#quick-woodland').click();await page.locator('#preview').screenshot({path:out+'/visible-woodland.png'});
+  await page.locator('#browse-dynamic-assets').click();assert.equal(await page.locator('#kind button:visible').count(),27);
+  await page.locator('#catalog-search').fill('fox');assert.equal(await page.locator('#kind button:visible').count(),1);
+  await page.locator('#kind button[data-kind="fox"][data-asset-type="creature"]').click();assert.equal(await page.locator('[data-species="fox"]').count(),1);
+  await page.locator('#quick-undo').click();assert.equal(await page.locator('[data-species="fox"]').count(),0);
+  await page.locator('#catalog-search').fill('');await page.locator('#catalog-category').selectOption('Woodland animals');assert.equal(await page.locator('#kind button:visible').count(),10);
+  await page.locator('#kind').screenshot({path:out+'/woodland-assets.png'});
+  await page.locator('#catalog-category').selectOption('Butterflies & moths');assert.equal(await page.locator('#kind button:visible').count(),8);
+  await page.locator('#kind').screenshot({path:out+'/butterfly-assets.png'});
+  await page.locator('#catalog-category').selectOption('Botanical ornaments');assert.equal(await page.locator('#kind button:visible').count(),14);
+  await page.locator('#catalog-category').selectOption('All');assert.equal(await page.locator('#kind button:visible').count(),129);
   await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:hidden}'});
   const checks=await page.evaluate(async()=>{
    const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
@@ -35,6 +45,13 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
    const svg=document.querySelector('#bouquet'),c=normalizeConfig({preset:'romantic',count:9,types:[...species,'firefly'],wind:1,particles:8,depth:.5});
    const capture=()=>Array.from(svg.querySelectorAll('[data-creature]')).map(n=>[n.dataset.creature,n.parentElement.id,n.getAttribute('transform'),n.querySelector('[data-wing="left"]').getAttribute('transform')]).sort();
    renderLivingScene(svg,.25,c);const first=capture();renderLivingScene(svg,.75,c);renderLivingScene(svg,.25,c);const second=capture();
+   const allKinds=[...species,...gardenSpecies,'firefly',...woodlandSpecies];let worst=0;
+   for(const kind of allKinds){const cfg=normalizeConfig({types:[kind],count:1,speed:2,duration:4});let last;
+    for(let i=0;i<=120;i++){renderLivingScene(svg,i/120,cfg);const g=svg.querySelector('[data-creature]'),m=g.transform.baseVal.consolidate().matrix;
+     if(g.parentElement.id!=='living-front')throw Error(kind+' changed layer');
+     if(last){const d=Math.hypot(m.e-last[0],m.f-last[1]);worst=Math.max(worst,d);if(d>16)throw Error(kind+' jumped '+d);}
+     last=[m.e,m.f];}
+   }renderLivingScene(svg,.25,c);
    const ids=Array.from(svg.querySelectorAll('[id]'),n=>n.id);
    const stem=svg.querySelector('#blooms > [data-living-anchor]'),branch=svg.querySelector('#stems > [data-living-stem]'),path=branch.querySelector('path');
    // Verify the wind-updated stalk and bloom on every catalog stem with a known joint.
