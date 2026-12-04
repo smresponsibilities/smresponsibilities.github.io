@@ -42,130 +42,151 @@ const eye=(x,y,r=4)=>{const q=r*.92;return p('M'+n(x-q*1.48)+' '+n(y+.15)+'q'+n(
 const whiskers=(x,y)=>g(l('M'+x+' '+y+'q-7 -5 -17 -5M'+x+' '+(y+1)+'q-9 -2 -19 1M'+x+' '+(y+2)+'q-8 3 -15 7M'+(x+1)+' '+(y+3)+'q-5 4 -9 9','#7e6a57',.4),.8);
 const nose=(x,y)=>e(x,y,2.8,2.1,'#6b5148')+e(x-.7,y-.7,1.15,.5,'#c29a87');
 const pawLines=(x,y)=>g(l('M'+x+' '+y+'q-1 2 0 3m3 -3q-1 2 0 3m3 -3q-1 2 0 3','#7c6250',.5),.8);
+
+// Anatomical silhouettes authored independently of the old rounded assembly.
+// All studies share a nominal foot plane at y=42; pivots sit inside overlapping
+// proximal anatomy. Shapes are not traced from reference photographs.
+const coat=(d,k,c,flow='down',density=.20)=>m(d,k,c,flow,density);
+const mark=(d,c,w=.7,o=.7)=>g(l(d,c,w),o);
+const toe=(x,y,c='#80604b')=>mark('M'+x+' '+y+'q2 1 1 4m4 -4q2 1 1 3',c,.55,.8);
 function rabbit(k,lop=false){
- const coat=lop?'cream':'rabbit',dark=lop?'rabbit':'gray';
- const earFar=lop?'M-14 -37C-2 -45 12 -33 12 -16C11 -3 3 6 -3 1C-8 -5 -11 -22 -14 -37Z':'M-14 -35C-13 -49 -13 -70 -4 -73C4 -75 5 -64 1 -51L-6 -32Z';
- const earNear=lop?'M-14 -36C-3 -38 3 -28 3 -16C3 -4 0 10 -9 11C-20 12 -19 -7 -19 -20Q-19 -30 -14 -36Z':'M-26 -36C-35 -47 -44 -64 -37 -72C-29 -79 -19 -60 -15 -38Z';
- return part('tail','33 19',m('M27 13C36 5 47 11 48 21C49 29 38 33 28 29Z',k+'t','white','tail'))+
- m('M-22 -22C-9 -30 3 -26 15 -17C29 -12 43 4 43 22C43 35 28 42 9 41C-5 41 -17 37 -26 29C-35 17 -29 -5 -22 -22Z',k+'b',coat)+
- m('M-29 -16C-21 -17 -12 -8 -11 3C-15 14 -9 22 -13 31C-17 37 -24 35 -29 24C-34 12 -33 -5 -29 -16Z',k+'ch','white')+
- m('M8 0C23 -8 38 7 38 22C37 34 24 39 8 36C-2 32 -4 13 8 0Z',k+'h',coat)+
- part('frontFeet','-20 15',m('M-20 12C-15 11 -13 19 -15 29C-15 34 -10 35 -12 39C-17 44 -30 42 -30 38C-30 34 -23 31 -23 24Z',k+'p',coat)+pawLines(-26,37))+
- part('hindFeet','15 32',m('M8 32C20 31 32 32 36 37C39 43 25 45 12 43C5 42 2 37 8 32Z',k+'hp',coat)+pawLines(26,39))+
- part('head','-22 -11',
- part('ear','-10 -35',m(earFar,k+'ef',dark,'down')+m(lop?'M-9 -33C4 -37 8 -24 6 -9C4 -1 0 -1 -2 -10Z':'M-8 -39C-8 -51 -7 -66 -4 -67C0 -66 -1 -52 -6 -39Z',k+'efi','pink','down'))+
- (!lop?part('ear','-24 -35',m(earNear,k+'en',coat,'down')+m('M-26 -42C-32 -50 -39 -65 -35 -67C-31 -69 -23 -55 -20 -42Z',k+'eni','pink','down')):'')+
- m('M-43 -23C-40 -34 -27 -43 -13 -37C-2 -33 4 -24 2 -13C2 -4 -6 4 -18 6C-27 8 -38 2 -45 -5Q-52 -10 -46 -16Z',k+'f',coat,'face')+
- m('M-45 -15C-35 -19 -23 -11 -25 -4C-28 5 -41 3 -46 -3C-50 -7 -49 -12 -45 -15Z',k+'mu','white','face')+
- g(l('M-40 -26Q-30 -37 -18 -30M-37 -16Q-27 -10 -17 -16M-17 1Q-6 -2 -2 -13','#f2dfbd',.85),.58)+eye(-28,-23,3.8)+part('nose','-47 -12',nose(-47,-12)+l('M-47 -10Q-46 -5 -42 -5M-46 -6Q-41 -3 -38 -5','#8e6b5d',.65))+whiskers(-42,-8)+
- (lop?part('ear','-14 -35',m(earNear,k+'en',coat,'down')+g(l('M-13 -32C-8 -23 -8 -5 -11 6','#9d8474',.7),.6)):''));
+ const color=lop?'cream':'rabbit',under='white',far=lop?'rabbit':'gray';
+ // Crouched lagomorph: high rump and a continuous arched back, compact neck,
+ // elongated folded hind foot pointing forward under the haunch.
+ const earF=lop?'M-25 -34Q-17 -53 -7 -44C6 -36 4 -18 -2 -4Q-11 8 -17 -1Q-19 -19 -25 -34Z':'M-25 -34C-25 -52 -23 -81 -14 -86C-4 -86 -7 -66 -11 -52L-16 -33Z';
+ const earN=lop?'M-30 -39C-16 -47 -8 -34 -11 -14C-14 1 -19 16 -31 13Q-40 11 -37 -7L-35 -28Z':'M-34 -36C-45 -49 -55 -76 -48 -87C-41 -94 -29 -72 -25 -52L-23 -37Z';
+ const body='M-39 -12C-30 -23 -19 -27 -5 -28C9 -35 29 -31 40 -17C54 -3 58 16 48 30C38 43 14 43 -4 38L-23 33Q-34 31 -42 17Q-47 4 -39 -12Z';
+ return part('tail','46 18',coat('M43 13Q49 4 56 7Q65 11 60 21Q55 28 46 25Z',k+'tail',under,'tail'))+
+ coat('M-23 9Q-16 9 -13 21L-17 34L-9 36Q-6 42 -22 42L-35 41Q-37 37 -30 33L-28 21Z',k+'farleg',far)+
+ coat(body,k+'trunk',color)+
+ coat('M-41 -7Q-32 -9 -25 3Q-21 13 -16 25Q-21 35 -32 29Q-44 19 -41 -7Z',k+'throat',under)+
+ coat('M14 -16C32 -20 50 -5 48 15Q46 33 28 35C16 35 2 27 5 11Q6 -6 14 -16Z',k+'thigh',color,'tail')+
+ mark('M12 -13Q-1 2 7 20Q10 28 21 30','#765438',.9,.52)+
+ part('hindFeet','28 25',coat('M28 24Q38 24 40 33Q37 40 26 41L-3 42Q-12 41 -9 36Q-7 32 8 31L21 28Z',k+'hind',color)+toe(-7,36))+
+ part('frontFeet','-29 12',coat('M-34 7Q-25 6 -24 15L-28 30Q-29 35 -22 36Q-18 40 -25 42L-39 42Q-44 40 -40 36L-36 28Z',k+'fore',color)+toe(-40,36))+
+ part('head','-27 -16',
+ part('ear','-22 -36',coat(earF,k+'earf',far)+coat(lop?'M-22 -36Q-12 -43 -8 -34Q-4 -20 -10 -7Q-14 -20 -22 -36Z':'M-21 -42Q-20 -71 -14 -79Q-10 -80 -14 -61L-18 -41Z',k+'earfi','pink'))+
+ (!lop?part('ear','-30 -37',coat(earN,k+'earn',color)+coat('M-32 -44Q-44 -60 -46 -80Q-41 -83 -34 -67L-27 -45Z',k+'earni','pink')):'')+
+ coat('M-48 -30C-39 -44 -23 -46 -13 -33Q-6 -23 -15 -10Q-21 1 -36 1Q-48 -1 -54 -8L-63 -13Q-66 -19 -58 -22Z',k+'skull',color,'face')+
+ coat('M-59 -18Q-49 -24 -42 -16Q-36 -9 -42 -4Q-51 0 -60 -8L-64 -13Z',k+'muzzle',under,'face')+
+ eye(-39,-28,3.5)+mark('M-46 -33Q-40 -38 -33 -34','#76523c',.9,.85)+
+ part('nose','-62 -17',p('M-66 -19Q-61 -22 -58 -18L-62 -14Q-65 -15 -66 -19Z','#674840')+l('M-62 -14L-61 -10Q-55 -7 -51 -10','#8d6855',.7))+whiskers(-58,-13)+
+ (lop?part('ear','-31 -38',coat(earN,k+'earn',color)+mark('M-29 -34Q-19 -23 -30 6','#98785d',1,.65)):''));
 }
 function squirrel(k){
- return part('tail','23 20',m('M16 25C38 28 49 12 43 -3C39 -12 24 -11 15 -20C-2 -36 11 -60 32 -65C51 -69 67 -54 69 -34C76 -5 61 26 39 35C29 39 21 36 16 31Z',k+'t','red','tail',.55)+
- g(l('M22 28C53 18 62 -14 43 -37M26 21C46 8 50 -9 34 -22M25 29C58 24 68 -9 57 -34M13 -35C16 -54 41 -63 55 -45M15 -30C18 -46 38 -51 48 -39M31 -59C52 -63 64 -43 63 -26M19 -24C28 -19 43 -25 48 -14','#f3c896',1),.5))+
- m('M-14 -17C2 -24 16 -13 24 5C34 27 18 43 -2 41C-20 40 -28 27 -24 12Z',k+'b','red')+
- m('M-21 -12C-8 -18 1 -3 2 13C2 27 -5 39 -16 36C-27 25 -28 2 -21 -12Z',k+'ch','white')+
- m('M6 15C20 10 29 24 22 34L28 39C25 44 7 45 -2 41C-7 38 -3 24 6 15Z',k+'h','darkRed')+pawLines(17,39)+
- part('head','-19 -15',
- part('ear','-18 -32',m('M-23 -31C-27 -43 -23 -49 -22 -56C-17 -51 -16 -45 -14 -44L-9 -50C-9 -40 -7 -34 -12 -30Z',k+'ear','red')+m('M-20 -34Q-22 -44 -19 -45Q-14 -42 -14 -35Z',k+'ei','pink'))+
- m('M-38 -25C-31 -39 -12 -41 -3 -26C6 -12 -6 1 -24 0C-37 -2 -45 -8 -45 -15Z',k+'h2','red','face')+
- m('M-44 -16C-36 -19 -25 -13 -22 -5C-27 2 -42 -2 -46 -10Z',k+'mu','white','face')+g(l('M-35 -30Q-24 -39 -12 -30M-36 -10Q-26 -5 -20 -8','#f2c386',.8),.55)+eye(-28,-24,3.8)+nose(-45,-14)+whiskers(-41,-10))+
- part('paw','-12 -1',m('M-14 -5C-5 -8 -4 0 -11 7L-25 15C-30 15 -31 10 -27 6Z',k+'p','red')+
- m('M-30 6C-40 10 -37 24 -28 25C-18 25 -17 14 -20 9Z',k+'nut','gold','down',.7)+p('M-37 8Q-29 -1 -21 5L-18 10Q-29 15 -37 8Z','#826244')+
- g(l('M-35 8l5 -4m-1 7l5 -5m-1 6l5 -4','#c6a574',.8),.8)+l('M-26 4Q-23 0 -22 -2','#79533b',1)+
- m('M-19 9Q-14 8 -15 14L-23 21Q-29 23 -30 19Z',k+'p2','red'));
+ // Upright feeding pose with distinct long heel, flexed elbow, and S-shaped brush.
+ return part('tail','19 30',coat('M15 34C38 34 60 13 55 -10C52 -26 29 -31 25 -47C19 -65 36 -83 55 -75C79 -65 83 -33 76 -12C68 15 46 40 20 40Z',k+'brush','red','tail',.33)+coat('M26 -50Q30 -70 48 -70Q62 -65 68 -48Q58 -58 49 -53Q39 -43 42 -32Z',k+'brushlight','darkRed','tail',.16)+mark('M22 34Q56 13 60 -16Q60 -37 45 -46M32 30Q72 2 69 -29M42 -71Q62 -69 70 -49','#d99a58',1,.7))+
+ coat('M-14 -25Q2 -31 15 -17C30 -2 35 21 20 33Q8 45 -12 39Q-30 31 -26 12L-22 -9Z',k+'body','red')+
+ coat('M-21 -19Q-12 -17 -7 -6Q3 9 -4 25Q-10 37 -20 31Q-28 18 -24 1Z',k+'chest','white')+
+ coat('M3 2Q21 -7 27 13Q32 29 17 34L6 31Z',k+'thigh','darkRed','tail')+
+ coat('M15 28Q25 31 24 37Q18 42 5 42L-21 42Q-26 40 -21 36L-4 32Z',k+'foot','red')+toe(-20,36)+
+ part('head','-17 -22',
+ part('ear','-13 -40',coat('M-20 -41Q-25 -55 -20 -64L-17 -57L-13 -66L-9 -56L-6 -60Q0 -48 -8 -39Z',k+'ear','red')+coat('M-17 -43Q-18 -55 -14 -56Q-9 -53 -11 -43Z',k+'earinside','pink'))+
+ coat('M-36 -39C-26 -51 -10 -51 -1 -38Q7 -25 -5 -15Q-17 -6 -31 -13L-45 -22Q-48 -29 -36 -39Z',k+'head','red','face')+
+ coat('M-44 -28Q-33 -31 -26 -21Q-24 -14 -33 -13L-45 -21Z',k+'jaw','white','face')+eye(-29,-37,3.7)+nose(-45,-26)+whiskers(-41,-24))+
+ part('paw','-14 -9',coat('M-18 -12Q-8 -17 -6 -8L-9 3Q-16 10 -26 8L-31 4Q-34 0 -27 -2L-18 -3Z',k+'arm','red')+
+ coat('M-38 1Q-32 -8 -23 -1Q-15 8 -23 18Q-31 21 -37 12Z',k+'acorn','gold')+p('M-40 2Q-35 -9 -25 -5L-21 1Q-30 8 -40 2Z','#775235')+mark('M-37 0l6 -4m-1 7l6 -5m-1 6l4 -4','#d7af75',.7)+l('M-30 -5Q-30 -10 -26 -12','#6a482d',1.2)+
+ coat('M-10 5Q-5 9 -12 15L-25 17Q-30 15 -27 11L-19 10Z',k+'hand','red')+toe(-27,12));
 }
 function hedgehog(k){
- const shape='M-23 -9C-20 -29 -2 -40 22 -36C43 -33 54 -15 53 5C52 27 37 39 11 38C-8 37 -24 22 -23 -9Z';
- let sp=['','',''],tips='';for(let i=0;i<660;i++){const u=hash(i,8)*2-1,v=hash(i,9)*2-1;if(u*u+v*v>.96)continue;const x=15+37*u,y=1+35*v,a=-.8+u*.65+v*.85+(hash(i,12)-.5)*.65,len=3+hash(i,10)*6;const dx=Math.cos(a)*len,dy=Math.sin(a)*len;sp[i%3]+='M'+n(x)+' '+n(y)+'q'+n(dx*.43-dy*.13)+' '+n(dy*.43+dx*.13)+' '+n(dx)+' '+n(dy);tips+='M'+n(x+dx*.68)+' '+n(y+dy*.68)+'l'+n(dx*.32)+' '+n(dy*.32);}
- const id=k+'-quills';let fringe='';for(let i=0;i<58;i++){const a=3.37+i/57*3.05,x=15+37*Math.cos(a),y=1+35*Math.sin(a);fringe+='M'+n(x)+' '+n(y)+'l'+n(3*Math.cos(a)+2)+' '+n(5*Math.sin(a));}
- return m('M-23 23Q-11 20 -7 31Q-9 40 -24 40Q-32 39 -30 34Z',k+'foot','gray')+m('M22 24Q36 24 38 35Q35 41 25 40Z',k+'foot2','gray')+
- '<defs><clipPath id="'+id+'"><path d="'+shape+'"/></clipPath></defs>'+m(shape,k+'shell','black','tail',.25)+
- '<g clip-path="url(#'+id+')">'+l(sp[0],'#4e382b',1.25)+l(sp[1],'#ac8b65',1.05)+l(sp[2],'#c6a47c',.8)+g(l(tips,'#f0dcb4',.52),.82)+'</g>'+g(l(fringe,'#967957',.75),.8)+
- m('M-25 -11C-16 -11 -9 2 -9 15C-11 28 -23 35 -34 29C-44 23 -45 18 -55 14C-58 11 -54 7 -49 5C-37 -2 -38 -10 -25 -11Z',k+'face','gray','face')+
- m('M-22 -5C-31 -13 -37 -3 -31 6Q-25 10 -22 4Z',k+'ear','rabbit','face')+e(-28,-1,3.5,4.3,'#af877b')+
- m('M-47 7Q-37 5 -30 13Q-29 24 -40 22Q-47 17 -55 13Z',k+'m','white','face')+
- eye(-37,6,3.3)+part('nose','-55 12',nose(-55,12))+whiskers(-48,13);
+ // Low, forward-facing wedge-shaped mammal rather than a spherical shell.
+ const pts=[];for(let i=0;i<=39;i++){const a=Math.PI+i*Math.PI/39,r=1+(i%2?.065:0),x=12+44*Math.cos(a)*r,y=11+41*Math.sin(a)*r;pts.push([n(x),n(y)]);}
+ const outline='M-32 11'+pts.map(([x,y])=>'L'+x+' '+y).join('')+'Q61 22 48 33Q29 43 4 37L-24 27Z';
+ let quills=['','',''];for(let i=0;i<380;i++){const x=-31+88*hash(i,5),y=-31+69*hash(i,6),a=-.90+(x-12)*.018+(y-4)*.017,len=5+hash(i,7)*7,dx=Math.cos(a)*len,dy=Math.sin(a)*len;quills[i%3]+='M'+n(x)+' '+n(y)+'q'+n(dx*.36-dy*.16)+' '+n(dy*.36+dx*.16)+' '+n(dx)+' '+n(dy);}
+ return part('feet','-17 29',coat('M-27 25Q-18 24 -13 32L-15 38L-7 39Q-8 43 -24 42Q-31 39 -27 25Z',k+'footf','gray')+toe(-24,38))+
+ part('feet','35 28',coat('M28 24Q39 24 42 34L47 38Q43 43 31 42Q25 36 28 24Z',k+'footb','gray')+toe(38,37))+
+ coat(outline,k+'mantle','black','tail',.13)+'<defs><clipPath id="'+k+'quillclip"><path d="'+outline+'"/></clipPath></defs><g clip-path="url(#'+k+'quillclip)">'+l(quills[0],'#392c25',1.4)+l(quills[1],'#b89a73',1.1)+l(quills[2],'#e4c8a0',.65)+'</g>'+
+ coat('M-31 -5Q-21 -7 -13 10Q-11 28 -26 34Q-42 35 -50 23L-64 16Q-68 13 -60 9L-47 5Q-39 -4 -31 -5Z',k+'face','gray','face')+
+ coat('M-30 -5Q-35 -17 -43 -9Q-47 -1 -37 4Z',k+'ear','rabbit','face')+e(-39,-4,3.2,4.1,'#9c7269')+
+ coat('M-61 11Q-48 7 -43 16Q-42 24 -49 24L-65 16Z',k+'muzzle','cream','face')+eye(-45,8,2.9)+part('nose','-64 13',nose(-64,13))+whiskers(-60,15);
 }
 function dormouse(k){
- return part('tail','25 22',m('M20 23C40 34 60 20 58 1C56 -14 41 -24 30 -19C23 -15 24 -6 33 -5C44 -2 46 10 37 16Q29 20 20 14Z',k+'t','gold','tail'))+
- m('M-20 -2C-6 -17 19 -14 31 1C45 18 31 39 9 41C-14 43 -28 27 -20 -2Z',k+'b','gold')+
- m('M-20 5C-9 -5 4 4 9 17C12 32 2 42 -13 37C-27 30 -27 13 -20 5Z',k+'bel','white')+
- m('M-6 30Q9 28 17 36Q19 42 5 43Q-8 43 -6 30Z',k+'ft','gold')+pawLines(5,39)+
- part('head','-20 -5',m('M-35 -20C-48 -37 -24 -43 -17 -27Z',k+'earf','gold')+m('M-14 -26C-12 -43 8 -38 7 -23Q4 -15 -8 -16Z',k+'ear','gold')+e(0,-27,5.5,6.5,'#c39a85')+
- m('M-42 -19C-34 -34 -14 -36 -2 -22C11 -7 0 9 -18 13C-33 17 -47 6 -49 -5Z',k+'h','gold','face')+
- m('M-47 -7C-35 -14 -23 -5 -24 4C-27 13 -40 10 -47 4Z',k+'m','white','face')+
- g(l('M-39 -21Q-30 -30 -19 -24M-36 5Q-23 12 -13 4','#ffe2ae',.9),.55)+eye(-29,-16,4.4)+nose(-49,-3)+whiskers(-44,1))+
- part('paw','-18 18',m('M-18 15Q-11 11 -9 20L-19 32Q-28 36 -28 30Z',k+'p','gold')+pawLines(-24,29));
+ // A small quadruped with a long tapered furry tail; no squirrel-like upright posture.
+ return part('tail','32 21',coat('M31 17C52 24 76 14 75 -4C74 -18 59 -24 51 -14Q45 -5 57 -1Q64 1 60 7Q52 17 35 10Z',k+'tail','gold','tail',.30)+mark('M36 19Q65 20 69 -2Q71 -12 62 -17','#b08045',.75))+
+ coat('M-29 6C-16 -15 12 -19 30 -7C44 2 47 24 32 33Q18 42 -8 36Q-25 34 -32 22Z',k+'body','gold')+
+ coat('M-30 15Q-13 21 4 24Q18 27 32 23Q23 37 1 38Q-21 35 -30 26Z',k+'belly','cream')+
+ coat('M20 13Q39 13 36 30L43 36Q43 42 30 42L12 41Q9 37 17 34Z',k+'hind','gold')+toe(31,36)+
+ part('paw','-21 19',coat('M-25 16Q-16 16 -17 25L-23 34L-16 38Q-15 42 -30 42Q-36 40 -33 35L-29 25Z',k+'paw','gold')+toe(-30,37))+
+ part('head','-27 3',coat('M-39 -9Q-43 -28 -31 -29Q-20 -29 -20 -13Z',k+'earfar','gold')+
+ coat('M-49 -9Q-38 -23 -20 -16C-9 -9 -8 5 -18 16Q-31 26 -45 16L-61 7Q-64 2 -56 -2Z',k+'head','gold','face')+
+ coat('M-23 -13Q-30 -33 -13 -34Q0 -32 -5 -17Q-10 -10 -23 -13Z',k+'earnear','gold')+coat('M-20 -16Q-23 -29 -13 -29Q-5 -27 -10 -19Z',k+'earinside','pink')+
+ coat('M-58 1Q-48 -2 -42 7Q-38 15 -48 16L-61 8Z',k+'muzzle','cream','face')+eye(-39,-7,4)+nose(-61,4)+whiskers(-57,7));
 }
 function robin(k){
- let feathers='';for(let i=0;i<9;i++){const x=1+i*2.3,y=1+i*.7;feathers+=p('M'+n(x)+' '+n(y)+'q14 3 20 17q-6 6 -15 -2Z',i%2?'#88785c':'#77694f','#b6a384',.4)+l('M'+n(x+2)+' '+n(y+2)+'q10 5 14 13','#cfb995',.45)+g(l('M'+n(x+5)+' '+n(y+5)+'l4 1m-2 2l5 1m-2 2l5 1','#e2cda9',.42),.72);}
- return part('tail','23 14',m('M18 12L48 13Q57 15 56 18L53 21L55 25L50 28L47 31L18 22Z',k+'t','olive','feather')+l('M25 17L52 18M25 20L52 24M24 23L48 29','#c4b798',.55))+
- part('feet','-2 29',l('M-9 28Q-10 35 -12 39L-19 41M-12 39L-7 42M-12 39L-14 43M5 28L6 39L-1 41M6 39L13 41M6 39L8 43','#8b6c55',1.2)+l('M-12 34L-9 35M4 34L7 35','#dfbc94',.6))+
- m('M-28 -13C-12 -31 14 -25 28 -7C42 12 26 35 4 37C-16 39 -35 28 -36 9C-37 -1 -34 -8 -28 -13Z',k+'b','olive','feather')+
- m('M-31 -1C-20 -10 0 -6 9 6C17 19 4 34 -9 34C-29 32 -40 15 -31 -1Z',k+'bel','white','feather')+
- m('M-32 -14C-21 -20 -8 -16 -3 -4C3 7 -2 22 -16 25C-33 28 -42 7 -32 -14Z',k+'bib','rust','feather')+
- part('wing','10 -4',m('M0 -12C13 -19 29 -8 31 7C29 20 21 27 10 23C0 19 -6 0 0 -12Z',k+'w','olive','feather') +feathers+Array.from({length:13},(_,i)=>l('M'+n(-1+i%5*4)+' '+n(-8+Math.floor(i/5)*4)+'q2 3 5 0','#d1bb93',.48)).join('')+
- g(l('M0 -7Q11 -12 23 -3M0 -3Q12 -7 26 1M1 1Q12 -3 26 5','#dcc6a0',.75),.7))+
- part('head','-23 -11',m('M-41 -21C-36 -36 -19 -42 -5 -33C7 -23 5 -10 -7 -3C-19 4 -35 -1 -42 -11Z',k+'h','olive','feather')+
- m('M-40 -20C-34 -27 -24 -28 -16 -20C-8 -10 -20 3 -33 -2C-42 -5 -45 -13 -40 -20Z',k+'mask','rust','feather')+
- p('M-42 -19L-54 -15L-43 -11Q-39 -15 -42 -19Z','#675345')+l('M-53 -15L-43 -15','#b99a78',.55)+eye(-30,-22,3.3)+g(l('M-37 -27Q-26 -36 -16 -28M-35 -13Q-27 -7 -19 -12','#eab986',.7),.60));
+ // A bird's streamlined breast-to-tail silhouette, tapered pointed bill, tarsus
+ // and individual toes. The folded wing is a layered flight-feather fan.
+ let feathers='';for(let i=0;i<8;i++){const x=5+i*2.5,y=-6+i*2.4;feathers+=p('M'+n(x)+' '+n(y)+'Q'+n(x+16)+' '+n(y+5)+' '+n(x+29-i*.7)+' '+n(y+17-i*.5)+'Q'+n(x+15)+' '+n(y+17)+' '+n(x-2)+' '+n(y+5)+'Z',i%2?'#76674e':'#8a7859','#564a37',.38)+mark('M'+n(x+2)+' '+n(y+3)+'Q'+n(x+15)+' '+n(y+7)+' '+n(x+24-i*.7)+' '+n(y+13-i*.5),'#c2ac83',.55);}
+ return part('tail','29 7',coat('M25 3L64 9Q69 13 65 17L60 19L62 24L54 26L28 17Z',k+'tail','olive','feather')+mark('M32 9L64 14M33 13L60 21','#c1ad83',.65))+
+ part('feet','2 24',l('M-7 23L-4 33L-12 39L-22 40M-12 39L-6 42M-12 39L-13 43M10 23L12 33L7 39L-2 41M7 39L15 41M7 39L8 43','#8a674b',1.45)+mark('M-6 29L-3 30M10 29L13 30','#e3be8e',.65))+
+ coat('M-34 -17C-20 -31 5 -25 23 -10Q35 -1 40 13Q25 24 9 31C-9 40 -31 31 -39 14Q-44 0 -34 -17Z',k+'body','olive','feather')+
+ coat('M-39 3Q-20 3 -11 13Q-2 25 14 28Q-7 40 -24 29Q-37 21 -39 3Z',k+'belly','cream','feather')+
+ coat('M-35 -17Q-24 -23 -13 -12Q0 3 -8 19Q-19 28 -32 18Q-44 3 -35 -17Z',k+'bib','rust','feather')+
+ part('wing','10 -9',coat('M-4 -18Q13 -25 27 -12Q40 0 42 14Q27 26 11 18Q-5 8 -4 -18Z',k+'wing','olive','feather')+feathers+
+ Array.from({length:12},(_,i)=>mark('M'+n(-1+i%4*5)+' '+n(-14+Math.floor(i/4)*5)+'q3 5 7 1','#d4bb91',.65)).join(''))+
+ part('head','-25 -13',coat('M-44 -25Q-38 -42 -20 -43Q-3 -40 3 -27Q7 -14 -7 -6Q-27 4 -42 -11Z',k+'head','olive','feather')+
+ coat('M-44 -25Q-36 -33 -25 -27Q-16 -19 -19 -9Q-29 0 -42 -10Z',k+'mask','rust','feather')+
+ p('M-44 -24L-63 -19L-44 -15L-39 -19Z','#594b39','#3e372c',.5)+mark('M-61 -19L-43 -19','#c3ab85',.6)+eye(-33,-28,3.15));
 }
 function fawn(k){
- const legsFar=m('M-17 4Q-10 3 -8 12L-13 25L-12 39L-18 43L-20 39L-17 25Z',k+'lf','gray')+m('M20 4Q33 8 29 19L24 27L28 40L21 43L18 39L18 25Z',k+'rf','gray');
- const legsNear=m('M-21 8Q-12 11 -12 20L-16 32L-15 41Q-20 45 -25 42L-23 36L-23 25Z',k+'ln','fawn')+m('M27 7Q38 12 32 23L26 29L32 39Q32 44 25 44L20 38L21 26Z',k+'rn','fawn');
- const spots=[[-8,-12,2.6],[-1,-14,2.1],[8,-14,2.8],[18,-11,2.3],[28,-7,2.4],[-12,-4,2],[-3,-3,2.2],[7,-4,2.8],[15,-2,2],[26,1,2.5],[-6,5,1.8],[4,6,2],[15,8,2.1],[25,8,1.7]];
- return part('feet','2 13','<g transform="translate(0 -10) scale(1 1.24)">'+legsFar+'</g>')+part('tail','34 -4',m('M30 -9Q46 -13 46 -6Q43 3 34 4Z',k+'t','fawn')+p('M38 -8Q47 -12 46 -6L40 -3Z','#f4e4c7'))+
- m('M-23 -15C-7 -22 14 -21 29 -14C45 -6 44 11 34 19C20 28 -8 23 -24 15C-33 9 -32 -7 -23 -15Z',k+'b','fawn')+
- m('M-15 12Q5 17 18 13Q26 10 33 15Q25 25 7 22Q-8 21 -15 12Z',k+'bel','white')+
- spots.map(([x,y,a],i)=>g(e(x,y,a*(.9+i%3*.09),a*.66,'#fff0ce')+l('M'+n(x-a*.6)+' '+n(y)+'q'+n(a*.65)+' '+n(-a*.8)+' '+n(a*1.3)+' '+n(-a*.2),'#fff4da',.4),.88)).join('')+
- part('feet','2 14','<g transform="translate(0 -10) scale(1 1.24)">'+legsNear+p('M-24 39L-15 40L-15 44L-26 44Z','#5f4c40')+p('M25 39L32 39L33 44L23 44Z','#5f4c40')+'</g>')+
- m('M-24 16C-33 4 -40 -12 -39 -30L-21 -38C-12 -30 -14 -13 -9 -2Q-4 10 -9 17Q-17 23 -24 16Z',k+'n','fawn')+
- m('M-35 -26C-26 -19 -22 -4 -19 9Q-22 18 -27 10C-34 -3 -40 -17 -35 -26Z',k+'th','white')+
- part('head','-29 -28','<g transform="translate(-29 -28) scale(.91) translate(29 28)">'+
- part('ear','-22 -45',m('M-25 -44C-22 -57 -11 -69 -4 -64C0 -55 -12 -42 -22 -40Z',k+'ef','fawn')+m('M-20 -45Q-12 -60 -7 -60Q-6 -52 -17 -45Z',k+'efi','pink'))+
- part('ear','-36 -43',m('M-37 -41C-55 -43 -65 -60 -59 -64C-47 -66 -36 -54 -31 -44Z',k+'en','fawn')+m('M-39 -46Q-54 -50 -56 -60Q-45 -58 -37 -47Z',k+'eni','pink'))+
- m('M-46 -36C-45 -49 -32 -55 -20 -48C-8 -41 -10 -25 -21 -19C-30 -15 -40 -21 -50 -25C-56 -28 -53 -33 -46 -36Z',k+'h','fawn','face')+
- m('M-50 -32Q-37 -33 -32 -24Q-38 -18 -50 -24Q-56 -27 -50 -32Z',k+'mu','white','face')+g(l('M-43 -40Q-34 -49 -24 -42M-40 -30Q-34 -26 -28 -29','#f7e5bf',.85),.65)+eye(-33,-38,4.1)+nose(-53,-28)+l('M-51 -25Q-45 -22 -42 -24','#8b6c52',.6)+'</g>');
+ // Standing ungulate. A compact torso above four individually articulated
+ // long limbs. Hocks bend backwards; forelimbs have distinct carpus/hoof.
+ const leg=(id,d,origin,far,hoof)=>part('feet',origin,coat(d,k+id,far?'gray':'fawn','down',.15)+p(hoof,'#4a3a31','#392e28',.4));
+ const ears=part('ear','-27 -63',coat('M-30 -62Q-39 -80 -54 -83Q-60 -77 -47 -66L-34 -58Z',k+'earfar','fawn')+coat('M-34 -64Q-43 -76 -51 -78Q-49 -71 -38 -64Z',k+'earfarin','pink'))+
+ part('ear','-13 -64',coat('M-18 -64Q-11 -82 2 -85Q9 -81 1 -72Q-4 -64 -14 -60Z',k+'earnear','fawn')+coat('M-14 -66Q-8 -78 0 -80Q-1 -73 -10 -67Z',k+'earnearin','pink'));
+ return leg('farfore','M-26 -16Q-18 -18 -16 -8L-19 9L-16 24L-17 39L-25 39L-24 24L-28 10Z','-22 -12',true,'M-25 36L-17 36L-16 42L-26 42Z')+
+ leg('farhind','M27 -18Q40 -15 38 -4L30 9L36 22L31 39L23 39L27 23L21 10L22 -4Z','29 -12',true,'M23 36L31 36L31 42L21 42Z')+
+ part('tail','43 -27',coat('M38 -32Q51 -36 56 -29Q53 -19 43 -19Z',k+'tail','fawn')+p('M46 -31Q54 -32 54 -28L48 -24Z','#f5e4c6'))+
+ coat('M-35 -37C-18 -48 15 -46 36 -38Q52 -29 48 -13Q44 -2 30 -1Q14 4 -1 -5Q-16 -3 -27 -7Q-40 -12 -35 -37Z',k+'torso','fawn')+
+ coat('M-23 -10Q-5 -4 11 -10Q25 -16 38 -10Q33 2 16 1Q-4 4 -23 -10Z',k+'belly','cream')+
+ Array.from({length:19},(_,i)=>{const x=-23+i%7*9+(Math.floor(i/7)%2)*3,y=-35+Math.floor(i/7)*9+2*Math.sin(i);return e(x,y,1.9+(i%3)*.26,1.4+(i%2)*.20,'#f8e8cb');}).join('')+
+ leg('nearfore','M-33 -25Q-22 -27 -21 -16L-27 7L-31 23L-28 39L-36 39L-39 23L-34 6Z','-28 -20',false,'M-36 36L-28 36L-27 42L-38 42Z')+
+ leg('nearhind','M31 -30Q48 -26 45 -13Q43 -2 33 9L40 21L36 39L28 39L30 23L22 10Q19 -1 24 -10Z','34 -19',false,'M28 36L36 36L37 42L27 42Z')+
+ coat('M-39 -19Q-47 -31 -43 -47L-34 -63Q-25 -69 -17 -57Q-18 -45 -20 -37L-17 -18Q-23 -8 -32 -12Z',k+'neck','fawn')+
+ coat('M-39 -51Q-29 -48 -27 -38L-28 -19Q-36 -18 -38 -29L-43 -43Z',k+'throat','cream')+
+ part('head','-29 -54',ears+coat('M-46 -64Q-36 -76 -21 -72Q-9 -68 -10 -55Q-11 -44 -24 -42L-43 -46L-57 -51Q-60 -57 -51 -59Z',k+'head','fawn','face')+
+ coat('M-54 -54Q-44 -59 -35 -51Q-31 -45 -39 -44L-55 -49Z',k+'muzzle','cream','face')+eye(-36,-61,3.8)+nose(-56,-54)+mark('M-53 -49Q-46 -45 -40 -47','#8c674e',.7));
 }
 function fox(k){
- return m('M-28 11C-23 -17 -1 -32 26 -24C54 -16 59 11 45 30C29 48 -6 45 -26 30Z',k+'b','red')+
- m('M-6 22C3 6 22 5 31 20Q34 36 18 40Q-5 42 -6 22Z',k+'h','darkRed')+
- part('head','-25 4',
- part('ear','-33 -15',m('M-41 -13C-46 -26 -45 -41 -41 -43C-31 -39 -23 -27 -23 -17Z',k+'ef','darkRed')+m('M-39 -21Q-42 -32 -40 -36Q-32 -29 -29 -20Z',k+'efi','pink'))+
- part('ear','-12 -15',m('M-22 -17C-17 -29 -7 -40 -4 -39Q2 -30 -1 -12Z',k+'en','red')+m('M-16 -19Q-9 -32 -6 -33Q-3 -25 -8 -19Z',k+'eni','pink'))+
- m('M-44 -16C-30 -27 -9 -25 1 -12C6 -4 3 3 -4 10Q-11 17 -23 24Q-31 27 -38 17L-47 7Q-56 -3 -44 -16Z',k+'face','red','face')+
- m('M-48 -7C-37 -9 -33 2 -28 12L-23 20Q-34 24 -43 12Q-51 3 -48 -7Z',k+'mu','white','face')+
- m('M-1 -5Q-11 -8 -18 8L-23 20Q-9 17 -2 5Z',k+'mu2','white','face')+
- g(l('M-45 -10Q-35 -14 -26 -8M-24 -13Q-17 -12 -11 -7M-43 4L-31 12M-5 4L-17 13','#f4c58b',.85),.58)+l('M-39 -4Q-34 2 -27 -2M-17 -2Q-11 0 -8 -5','#51362c',1.1)+nose(-23,20))+
- part('tail','39 19',m('M40 -1C58 5 63 25 47 39C30 54 -3 50 -26 39C-40 32 -51 25 -45 18C-38 10 -23 20 -7 24C13 31 30 23 40 -1Z',k+'t','red','tail',.63)+
- m('M-45 19C-39 11 -29 18 -18 22L-24 24L-16 28L-25 30L-19 35L-29 37C-40 32 -50 26 -45 19Z',k+'tip','white','tail',.65)+
- g(l('M-8 37Q20 46 42 28M-5 32Q21 39 37 23','#e9be88',1),.55));
+ // Sleeping fox is a curled lateral pose, with the narrow muzzle tucked across
+ // its forepaws rather than a front-facing triangular mask.
+ return coat('M-37 5C-36 -15 -17 -32 9 -34C36 -37 58 -20 60 5Q63 30 39 39Q18 45 -7 36L-27 30Z',k+'body','red','tail')+
+ coat('M15 -15Q36 -23 48 -7Q58 14 42 27Q29 35 11 24Q2 10 15 -15Z',k+'haunch','darkRed','tail')+
+ coat('M-34 0Q-19 -8 -11 5Q-7 19 -24 27L-38 24Z',k+'chest','white','tail')+
+ coat('M-17 19Q-8 17 -5 24L-11 31L-30 31Q-36 28 -30 25Z',k+'paws','darkRed')+p('M-31 25L-15 25Q-10 29 -17 32L-31 32Z','#49372d')+
+ part('head','-24 -8',
+ part('ear','-34 -21',coat('M-41 -19Q-49 -39 -43 -50Q-31 -45 -25 -23Z',k+'earf','darkRed')+coat('M-39 -26Q-43 -42 -41 -44Q-33 -36 -31 -27Z',k+'earfi','pink'))+
+ part('ear','-12 -23',coat('M-18 -25Q-14 -43 -2 -48Q4 -39 -2 -21Z',k+'earn','red')+coat('M-13 -27Q-9 -39 -3 -41Q-2 -32 -7 -26Z',k+'earni','pink'))+
+ coat('M-45 -22Q-28 -34 -12 -26Q4 -17 -5 -5L-20 8L-40 17Q-49 20 -51 13L-42 4Q-53 -8 -45 -22Z',k+'head','red','face')+
+ coat('M-43 -6Q-32 -7 -24 0L-39 15Q-47 19 -51 13Z',k+'muzzle','white','face')+
+ mark('M-39 -15Q-32 -10 -25 -14','#4b3226',1.15,1)+nose(-48,14)+whiskers(-46,11))+
+ part('tail','47 14',coat('M48 -2C69 8 67 28 47 39Q17 56 -16 43Q-41 36 -53 22Q-56 14 -48 13Q-29 17 -9 24Q24 36 48 -2Z',k+'brush','red','tail',.33)+coat('M-53 22Q-57 14 -48 13Q-35 16 -24 21L-31 25L-22 30L-32 33L-27 38Q-43 31 -53 22Z',k+'tip','white','tail')+mark('M-13 36Q18 49 44 29M3 32Q28 38 49 17','#b77242',1,.6));
 }
 function frog(k){
- // Three-quarter tree frog; folded hind limbs, lateral stripe, tympanum and digital pads.
- const pad=(x,y)=>e(x,y,2.8,2.1,'#a8bd7d','#658254',.4);
- return m('M18 -5C35 -20 51 -6 51 8C51 19 39 25 31 28L39 33L49 30L52 34L39 40L23 34Z',k+'far','green','skin',.22)+
- m('M-13 -18C4 -28 28 -17 36 2C43 20 28 33 8 32C-12 31 -28 19 -26 0Z',k+'b','green','skin',.35)+
- m('M-23 3Q-7 15 16 16Q25 20 20 29Q3 38 -16 26Q-26 18 -23 3Z',k+'bel','belly','skin',.3)+Array.from({length:15},(_,i)=>g(e(-7+i*17%31,-11+i*7%20,1.1+i%3*.3,.65,'#58783d'),.46)).join('')+
- part('head','-15 -8',m('M-42 -8C-44 -16 -36 -25 -28 -28C-22 -39 -9 -34 -5 -26C9 -29 17 -18 12 -7C9 4 -5 10 -21 9C-31 8 -42 1 -42 -8Z',k+'h','green','skin',.3)+
- p('M-42 -9Q-28 -12 -17 -4Q0 6 12 -1L10 4Q-7 12 -23 7Q-37 3 -42 -9Z','#536c46')+
- p('M-40 -6Q-24 4 -9 8Q-23 13 -35 4Z','#dce0b0')+e(-5,-10,4.6,5.3,'#79915c','#5d7349',.5)+
- e(-23,-24,8.7,8.5,'#b5ce7e','#48673a',.65)+e(-23,-24,6.7,6.1,'#cba65d','#a77d39')+g(l('M-28 -27l2 -1m1 -2l1 2m4 -1l1 2M-29 -22l2 1m3 2l2 -1m2 -1l1 -1','#f2d893',.75),.85)+e(-23,-24,5.4,2.3,'#282c20')+e(-25,-26,1.7,1.1,'#fff2c0')+e(-38,-13,1.1,.8,'#607a4b'))+
- part('feet','15 13',m('M13 -1C33 -11 45 5 35 20Q25 30 11 25L24 33L37 32L42 35L31 39L16 37L3 25Z',k+'hind','green','skin',.28)+
- l('M24 33L35 27M29 36L44 32M29 38L40 41','#658254',1.35)+pad(35,27)+pad(44,32)+pad(40,41))+
- part('paw','-16 7',m('M-18 7C-8 6 -5 13 -11 23L-23 34L-31 34L-30 29L-22 24Z',k+'front','green','skin',.3)+
- l('M-25 31L-39 29M-26 33L-40 36M-25 34L-33 42','#658254',1.3)+pad(-39,29)+pad(-40,36)+pad(-33,42));
+ // Tree frog in low three-quarter crouch: short torso, broad wedge skull,
+ // folded thigh/shank and four splayed foredigits with real terminal pads.
+ const pad=(x,y)=>e(x,y,2.6,1.85,'#a5b96d','#41633d',.45);
+ const digits=(x,y,ends)=>ends.map(([a,b])=>l('M'+x+' '+y+'Q'+n((a+x)/2)+' '+n((b+y)/2-2)+' '+a+' '+b,'#597941',2.1)+pad(a,b)).join('');
+ return coat('M23 -5Q42 -21 53 -7Q62 7 43 20L33 29L47 32Q55 29 58 33L45 39L27 35Z',k+'farhind','green','skin',.14)+
+ coat('M-22 -16Q0 -31 26 -20Q43 -10 39 9Q35 27 9 30Q-17 31 -28 15Z',k+'torso','green','skin',.20)+
+ coat('M-26 8Q-6 12 9 16Q23 16 29 23Q8 37 -14 28Q-28 21 -26 8Z',k+'belly','belly','skin',.12)+
+ part('head','-20 -7',coat('M-54 -12Q-54 -22 -43 -25Q-42 -39 -29 -40Q-20 -39 -15 -30Q0 -34 8 -23Q15 -11 3 -3Q-9 10 -33 8Q-52 3 -54 -12Z',k+'head','green','skin',.18)+
+ p('M-54 -12Q-35 -7 -22 -1Q-4 4 7 -9L3 -2Q-15 10 -33 6Q-48 1 -54 -12Z','#415e36')+
+ p('M-51 -8Q-32 5 -17 5Q-28 14 -43 4Z','#d9dca1')+
+ e(-14,-17,5.2,5.8,'#7d9b51','#537342',.7)+e(-32,-30,9,9,'#afc778','#486837',.8)+e(-32,-30,6.8,6.1,'#bd9850','#8f6c33',.5)+e(-32,-30,5.7,2.1,'#232a1b')+e(-34,-32,1.65,1,'#f9f3c1')+e(-49,-17,1.25,.8,'#526a3d'))+
+ part('feet','22 5',coat('M11 -7Q31 -20 43 -6Q54 8 34 23Q25 28 13 21L24 29L40 28Q47 32 38 37L18 37Q10 34 7 24Z',k+'thigh','green','skin',.18)+
+ mark('M16 -4Q31 -10 39 0Q44 11 28 20','#45693d',1,.7)+digits(30,33,[[43,24],[50,31],[46,40],[36,42]]))+
+ part('paw','-25 5',coat('M-31 1Q-19 -1 -17 9L-21 22L-35 32Q-42 34 -44 28L-32 18Z',k+'fore','green','skin',.18)+digits(-38,30,[[-52,25],[-55,32],[-50,39],[-42,42]]))+
+ mark('M-12 -16Q5 -22 19 -14M2 -9Q12 -12 22 -5','#c0d189',.8,.65);
 }
 function duck(k){
- return part('feet','0 27',p('M-11 26L-10 35Q-19 37 -23 40Q-17 43 -5 42L0 38L-3 26Z','#b98b56','#8e6847',.5)+p('M6 26L9 35Q2 37 -2 41L15 43L21 40L15 36L13 25Z','#c99a5d','#8e6847',.5)+l('M-11 36L-16 40M-9 37L-7 40M11 36L9 41M13 37L17 40','#936e4b',.5))+
- m('M-26 -4C-12 -18 6 -15 21 -11L35 -14Q42 -17 40 -10L35 -4C47 9 40 26 24 34C4 43 -21 35 -29 22C-36 12 -32 2 -26 -4Z',k+'b','duck','feather',.65)+
- m('M-12 -12C1 -18 21 -11 33 -11L41 -13L36 -3Q38 4 34 10C21 4 9 7 0 1Z',k+'back','gold','feather',.7)+
- part('wing','8 5',m('M-5 0C7 -6 26 1 28 13C30 25 11 29 1 22C-7 18 -10 8 -5 0Z',k+'w','duck','feather',.65)+g(l('M1 7Q11 5 22 12M1 11Q11 10 24 16M4 15Q13 15 22 20','#b7955b',.65),.5))+
- part('head','-22 -10',m('M-43 -20C-44 -34 -35 -44 -25 -45L-20 -49L-17 -46L-12 -49L-9 -45C3 -43 10 -27 3 -11C-2 1 -17 7 -32 0C-41 -3 -46 -11 -43 -20Z',k+'h','duck','feather',.75)+
- m('M-42 -27C-38 -43 -25 -49 -13 -44C-1 -42 5 -35 6 -26C-9 -33 -19 -25 -30 -27Z',k+'cap','gold','feather',.65)+
- g(p('M-41 -24Q-31 -30 -20 -27Q-9 -24 -3 -19Q-10 -18 -18 -22Q-28 -25 -41 -20Z','#9b784c'),.65)+
- p('M-43 -21Q-49 -16 -57 -14Q-62 -9 -56 -5Q-47 -2 -38 -9L-35 -15Z','#d49a50','#986433',.65)+l('M-57 -9Q-47 -10 -38 -13','#896748',.65)+e(-47,-15,1.1,.65,'#8a6949')+eye(-29,-25,3.7)+g(l('M-38 -32Q-31 -40 -22 -41M-35 -36l-1 -5M-26 -41l1 -4M-17 -40l2 -3','#fff1be',.78),.75));
+ // Young duck's low elongated body, small tail tufts, short upright neck,
+ // broad flattened bill and webbed feet. No detached cap shape.
+ return part('feet','-2 24',p('M-10 23L-7 34L-18 39Q-22 43 -11 42L1 40L4 35L1 24Z','#c78b49','#815633',.65)+p('M12 24L13 34L4 39Q1 43 11 42L25 39L22 35L21 24Z','#d69b52','#815633',.65)+mark('M-7 35L-12 40M-7 35L-1 40M14 35L10 40M14 35L21 38','#996535',.6))+
+ coat('M-35 -8Q-26 -20 -9 -17Q9 -17 26 -9L42 -15L39 -8L48 -12L43 -3Q48 12 35 25Q18 39 -6 36Q-29 33 -37 16Q-42 3 -35 -8Z',k+'body','duck','feather',.24)+
+ coat('M-35 0Q-19 4 -8 16Q3 29 21 30Q0 42 -22 31Q-39 21 -35 0Z',k+'belly','cream','feather')+
+ part('wing','11 -3',coat('M-5 -11Q11 -19 30 -6Q42 4 33 15Q18 25 4 17Q-7 9 -5 -11Z',k+'wing','duck','feather')+mark('M2 -4Q17 -8 29 3M2 1Q17 -2 31 8M6 7Q19 5 29 13','#ae8549',.7,.65))+
+ part('head','-28 -12',coat('M-49 -22Q-52 -38 -39 -48L-35 -53L-30 -49L-24 -52L-21 -48Q-3 -42 -7 -24Q-10 -8 -24 -5Q-39 -5 -49 -16Z',k+'head','duck','feather',.26)+
+ p('M-49 -26Q-58 -22 -69 -21Q-76 -19 -73 -14Q-65 -9 -54 -12L-44 -18Z','#d39a51','#996333',.65)+mark('M-72 -15Q-62 -15 -48 -20','#8b5d38',.75)+e(-54,-22,1.15,.7,'#885b38')+eye(-36,-31,3.5)+mark('M-44 -39Q-37 -46 -28 -46','#fff2bc',1,.7));
 }
 const art={bunny:k=>rabbit(k),lopBunny:k=>rabbit(k,true),squirrel,hedgehog,dormouse,robin,fawn,fox,frog,duckling:duck};
 export const woodlandSpecies=Object.freeze(Object.keys(art));

@@ -103,3 +103,10 @@ test('all 14 ornament material definitions are isolated by gallery/scene instanc
 
 import {ribbonTailPose} from '../public/bouquet/living-scene.js';
 test('independent ribbon tail sway closes exactly and has a stationary disabled state',()=>{for(const side of [-1,1]){assert.deepEqual(ribbonTailPose(0,1,side),ribbonTailPose(1,1,side));for(let i=0;i<240;i++){const p=ribbonTailPose(i/240,1,side);assert.ok(Math.abs(p.angle)<=3.7&&p.stretch>=.988&&p.stretch<=1.012);const off=ribbonTailPose(i/240,0,side);assert.equal(Math.abs(off.angle),0);assert.equal(off.stretch,1);}}assert.notDeepEqual(ribbonTailPose(.3,1,-1),ribbonTailPose(.3,1,1));});
+
+test('woodland anatomy uses distinct silhouettes and anatomically articulated limbs',()=>{
+ const a=kind=>creatureArt(kind,'structure');
+ assert.equal((a('fawn').match(/data-woodland-part="feet"/g)||[]).length,4);
+ assert.equal((a('hedgehog').match(/data-woodland-part="feet"/g)||[]).length,2);
+ for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.ok(outline.length>=5,k);assert.ok(svg.length<300000,k);}
+});
