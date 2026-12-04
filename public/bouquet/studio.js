@@ -1,7 +1,7 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
 import {creatureArt} from './living-creatures.js?v=31';
 import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=10';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=11';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
@@ -256,7 +256,7 @@ const stemJoints = {
 function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, stalk, leaves }) {
   bloom.dataset.livingAnchor=[x,y,angle,scale].join(' ');
   bloom.dataset.livingPose=bloom.dataset.livingAnchor;
-  bloom.dataset.livingCategory=catalog[kind]?.category==='3D flowers'?'Flowers':catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
+  bloom.dataset.livingCategory=({'3D flowers':'Flowers','3D greenery':'Greenery','3D accessories':'Accessories'})[catalog[kind]?.category]??catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
   branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
@@ -699,7 +699,7 @@ try {
     // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
-    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-58 -55 116 112':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
@@ -735,7 +735,7 @@ try {
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    let visible=0;for(const button of controls.kind.children){button.hidden=(category!=='All'&&(category==='Living creatures'?button.dataset.assetType!=='creature':button.dataset.category!==category))||!button.dataset.assetName.toLowerCase().includes(query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible+' assets';
+    let visible=0;for(const button of controls.kind.children){button.hidden=(category!=='All'&&(category==='Living creatures'?button.dataset.assetType!=='creature':category==='3D assets'?!(button.dataset.category.startsWith('3D ')||button.dataset.kind==='lychee'):category==='3D greenery'?!(button.dataset.category===category||button.dataset.kind==='lychee'):button.dataset.category!==category))||!button.dataset.assetName.toLowerCase().includes(query);if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible+' assets';
   };
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
   document.getElementById('catalog-search').addEventListener('input',filterCatalog);filterCatalog();

@@ -1,0 +1,143 @@
+// Dimensional botanical studies. Original SVG geometry, no raster or runtime 3D dependency.
+// Small projected meshes for petal/leaf surfaces, plus shaded solid primitives.
+const TAU=Math.PI*2,n=x=>Math.round(x*100)/100,clamp=x=>Math.max(0,Math.min(1,x));
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-clamp(t))+parseInt(b.slice(i,i+2),16)*clamp(t)).toString(16).padStart(2,'0')).join('');
+const p=(d,f='none',s='none',w=.5,o=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const line=(d,s,w=1,o=1)=>p(d,'none',s,w,o);
+const el=(x,y,rx,ry,f,s='none',w=.4)=>'<ellipse cx="'+n(x)+'" cy="'+n(y)+'" rx="'+n(rx)+'" ry="'+n(ry)+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const g=(a,x=0,y=0,angle=0,sx=1,sy=sx)=>'<g transform="translate('+n(x)+' '+n(y)+') rotate('+n(angle)+') scale('+n(sx)+' '+n(sy)+')">'+a+'</g>';
+const seq=(k,fn)=>Array.from({length:k},(_,i)=>fn(i)).join('');
+const xy=a=>n(a[0])+' '+n(a[1]),poly=a=>a.map((v,i)=>(i?'L':'M')+xy(v)).join('')+'Z';
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const tint=(c,t)=>t<.5?mix(c[0],c[1],t*2):mix(c[1],c[2],(t-.5)*2);
+const green=['#263c2c','#65834d','#c3cc8b'],gold=['#62431f','#b58a43','#f3dda0'];
+const wood=(d,w=2.5)=>line(d,'#3b4830',w)+line(d,'#89985f',w*.42,.85);
+function gradients(k,c){return '<defs><radialGradient id="'+k+'s" cx=".30" cy=".24" r=".82"><stop stop-color="'+c[2]+'"/><stop offset=".48" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></radialGradient><linearGradient id="'+k+'f" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+c[2]+'"/><stop offset=".42" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></linearGradient></defs>';}
+const url=k=>'url(#'+k+')';
+function surface(c,a,len,width,base,lift,fold,shape,seed=0){
+ const cs=Math.cos(a),sn=Math.sin(a);
+ function model(t,v){
+  const wave=Math.sin(Math.PI*t),profile=shape==='round'?Math.pow(Math.max(0,wave),.48):shape==='cup'?Math.pow(Math.max(0,Math.sin(Math.PI*t*.83)),.76):shape==='strap'?Math.pow(Math.max(0,wave),.65):Math.pow(Math.max(0,wave),.87);
+  const w=width*profile*(shape==='point'?1-.28*t:1),side=w*v,rad=base+len*t+(shape==='cup'?-3*t**4*v*v:0);
+  const frill=shape==='ruffle'?2.5*Math.sin(v*11+seed)*t**3:0;
+  const z=lift*Math.sin(t*Math.PI*.68)+fold*v*v*wave+frill+.6*Math.sin(seed+v*6)*wave;
+  return [rad*cs-side*sn,rad*sn+side*cs,z];
+ }
+ const at=(t,v)=>{const [x,y,z]=model(t,v);return [x,y*.88-z*.52];};
+ const rows=8,cols=5,edge=[...Array.from({length:rows+1},(_,i)=>at(i/rows,-1)),...Array.from({length:rows+1},(_,i)=>at(1-i/rows,1))],buckets=new Map();
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+  const t=(i+.5)/rows,v=(j+.5)*2/cols-1,N=cross(sub(model(t+.001,v),model(t-.001,v)),sub(model(t,v+.001),model(t,v-.001))),m=Math.hypot(...N)||1;
+  const lit=clamp((-N[0]*.42-N[1]*.51+N[2]*.75)/m),tone=Math.round(clamp(.16+.66*lit+.11*t-.08*Math.abs(v)**3+.045*Math.sin(seed+t*7))*20)/20,color=tint(c,tone);
+  const d=poly([at(i/rows,j*2/cols-1),at((i+1)/rows,j*2/cols-1),at((i+1)/rows,(j+1)*2/cols-1),at(i/rows,(j+1)*2/cols-1)]);
+  buckets.set(color,(buckets.get(color)||'')+d);
+ }
+ let veins='';for(let j=-2;j<=2;j++){const pts=Array.from({length:7},(_,i)=>at(.12+i*.12,j*.32));veins+=pts.map((v,i)=>(i?'L':'M')+xy(v)).join('');}
+ return p(poly(edge),c[1],c[0],.31)+[...buckets].map(([color,d])=>p(d,color,color,.18)).join('')+line(veins,c[2],.27,.31);
+}
+function petals(c,count,len,w,base,lift,fold,form,offset=0){
+ const angles=Array.from({length:count},(_,i)=>i*TAU/count+offset+.035*Math.sin(i*5.3));
+ angles.sort((a,b)=>Math.sin(a)-Math.sin(b));
+ return angles.map((a,i)=>surface(c,a,len*(1+.035*Math.sin(i*4.2)),w,base,lift,fold,form,i+offset)).join('');
+}
+function disk(k,r,c,count=48){let a=el(0,0,r,r*.86,url(k+'s'),c[0]);for(let i=0;i<count;i++){const t=i*2.399963,R=r*.91*Math.sqrt((i+.5)/count),x=R*Math.cos(t),y=R*Math.sin(t)*.86,sz=Math.max(.65,r/9);a+=el(x,y,sz,sz*.72,tint(c,.28+.48*(1-R/r)+.12*Math.sin(i*2.1)),c[0],.19)+el(x-.25,y-.25,sz*.33,sz*.27,c[2]);}return a;}
+const flowerProfiles={
+ tulip:['cup',6,37,17,23],peony:['full',11,40,16,15],ranunculus:['full',10,36,13,19],hydrangea:['cluster',13,12,5,4],daisy:['ray',18,32,5,5],lavender:['spike',14,9,4,6],orchid:['orchid',5,29,13,8],cherryBlossom:['branch',5,13,6,6],forgetMeNot:['spray',5,9,4,4],lilyValley:['bells',7,12,5,9],lotus:['full',9,43,13,22],gardenia:['full',8,36,15,14],camellia:['full',8,38,16,13],hibiscus:['ray',5,41,20,8],magnolia:['full',6,38,16,18],snapdragon:['spike',9,15,8,10],delphinium:['spike',12,12,6,7],gladiolus:['spike',7,20,11,11],foxglove:['bells',9,15,7,12],stock:['spike',12,11,7,9],sweetPea:['orchid',4,26,15,13],cosmos:['ray',8,40,10,6],jasmine:['spray',5,12,4,5],snowdrop:['bells',3,16,5,12],yellowFreesia:['spike',6,15,8,12],zinnia:['full',13,35,8,7],marigold:['full',12,31,12,13],pomDahlia:['full',12,28,7,14],scabiosa:['pincushion',18,30,5,4],calla:['calla',1,39,21,30],protea:['full',12,41,7,23],anthurium:['anthurium',1,38,25,6],birdParadise:['bird',5,40,6,25],waxflower:['spray',5,10,5,5],chamomile:['spray',12,12,3,3],queenAnne:['umbel',16,6,2,3],goldenrod:['spike',17,7,3,4],astrantia:['pincushion',12,29,5,6],strawflower:['full',12,34,8,8],driedLavender:['spike',13,9,3,4],driedRose:['full',8,32,13,11],craspedia:['sphere',1,23,9,9],
+ lily:['lily',6,44,11,12],bud:['bud',3,26,11,19],breath:['spray',5,6,3,3],whiteRose:['full',9,36,16,16],carnation:['full',13,35,13,15],chrysanthemum:['full',15,38,6,9],gerbera:['ray',21,37,6,5],iris:['iris',6,38,13,16],sunflower:['ray',22,40,8,5],lilySpray:['lilySpray',6,34,9,10],pinkLily:['lily',6,43,12,12],lisianthus:['full',7,35,13,15],statice:['branch',5,8,4,5],freesia:['spike',7,15,7,10],aster:['ray',20,29,4,4]
+};
+function bloom(c,key,kind,count,len,w,lift,small=false){
+ if(kind==='sphere')return disk(key,23,c,100);
+ if(kind==='calla')return g(surface(c,-Math.PI/2,54,22,0,28,21,'cup',1),0,12)+p('M-3 3Q-6 -23 0 -38Q6 -22 3 3Z','#caa555','#927242',.6)+line('M-1 -32L0 -3','#f6d78c',1.4);
+ if(kind==='anthurium')return p('M0 29C-8 9 -49 -2 -38 -33Q-25 -55 0 -34Q28 -57 40 -29Q44 -7 0 29Z',url(key+'f'),c[0],.6)+line('M0 29Q0 -1 0 -34',c[2],1.2,.65)+g(surface(c,-Math.PI/2,44,22,0,8,3,'round'),0,10,0,.65,.75)+line('M0 4Q9 -10 13 -31','#e1bc65',5)+line('M1 3Q10 -11 13 -30','#f2d98f',1.3);
+ if(kind==='bird')return p('M-36 11Q-2 -7 44 -1L17 19 -36 11Z',url(key+'f'),'#485d38',.6)+seq(5,i=>g(surface(c,-Math.PI/2,38-i*2,5.5,0,14,4,'point',i),-12+i*8,4,(-26+i*12)))+g(surface(['#263a72','#537ac4','#b1c6e8'],-Math.PI/2,43,5,0,10,4,'point',0),7,3,54);
+ if(kind==='bud')return petals(c,3,29,12,0,20,12,'cup')+g(surface(c,-Math.PI/2,33,10,0,15,7,'cup',3),0,5);
+ if(kind==='orchid'||kind==='iris'){return petals(c,kind==='iris'?3:5,len,w,4,lift,6,'round')+g(surface(c,Math.PI/2,len*.76,w*.85,0,16,11,'cup',4),0,0)+el(0,-2,4,3,c[2],c[0]);}
+ if(kind==='full'){const form=count>11?'point':'ruffle';return el(0,-3,len*.65,len*.53,c[0])+petals(c,count,len,w,10,lift,6,form)+petals(c,Math.max(5,count-3),len*.75,w*.82,5,lift+4,7,form,.28)+petals(c,Math.max(4,count-6),len*.48,w*.58,2,lift+7,5,'cup',.64)+petals(c,4,len*.25,w*.35,0,lift+10,3,'cup',.91);}
+ if(kind==='cup')return petals(c,count,len,w,1,lift,10,'cup')+petals(c,3,len*.83,w*.88,0,lift+6,8,'cup',.46);
+ if(kind==='lily')return petals(c,3,len,w,1,lift,5,'point')+petals(c,3,len*.91,w*.82,1,lift+2,6,'point',Math.PI/3)+seq(6,i=>{const a=i*TAU/6,x=Math.cos(a)*13,y=Math.sin(a)*12-6;return line('M0 2Q'+n(x*.6)+' '+n(y-5)+' '+n(x)+' '+n(y),'#b5a65d',.8)+el(x,y,2.6,1.2,'#945a36');})+el(0,-9,2.4,2.1,'#c6ad68');
+ const core=kind==='pincushion'?12:kind==='ray'?len*.31:5;
+ const diskColors=kind==='pincushion'?c:kind==='ray'?['#55351f','#b3883c','#eed493']:c;
+ return petals(c,count,len,w,core*.65,lift,kind==='ray'?2.5:4,kind==='ray'&&count>9?'strap':'round')+disk(key,core,diskColors,small?12:kind==='pincushion'?65:48);
+}
+function flowerArt(id,key,c){
+ const [kind,count,len,w,lift]=flowerProfiles[id]||['full',8,32,12,12],K='rel-'+key;
+ let art=gradients(K,c),stem=wood('M0 76Q-3 43 0 0'),face='';
+ const multi=['cluster','spike','branch','spray','bells','umbel','lilySpray'].includes(kind);
+ if(multi){
+  const countHeads=kind==='cluster'?13:kind==='umbel'?16:kind==='lilySpray'?3:kind==='spray'?9:count;
+  const floretKind=kind==='bells'?'cup':kind==='lilySpray'?'lily':kind==='spike'?(id==='goldenrod'?'ray':'cup'):'ray';
+  const petalCount=kind==='bells'?4:kind==='lilySpray'?6:kind==='spike'?5:kind==='cluster'?4:kind==='umbel'?5:Math.min(12,count);
+  const symbol=K+'head';
+  art+='<defs><g id="'+symbol+'">'+bloom(c,K,floretKind,petalCount,len,w,lift,true)+'</g></defs>';
+  const nodes=[];
+  for(let i=0;i<countHeads;i++){
+   let x,y,s,a;
+   if(kind==='cluster'){const R=34*Math.sqrt((i+.5)/countHeads),t=i*2.39996;x=R*Math.cos(t);y=-15+R*Math.sin(t)*.73;s=.9+.13*Math.sin(i);a=i*23;}
+   else if(kind==='spike'||kind==='bells'){const t=i/(countHeads-1||1);x=(i%2?-1:1)*(10+7*Math.sin(t*Math.PI))*(1-.5*t);y=37-100*t;s=1-.40*t;a=kind==='bells'?145+(i%2?-27:27):(i%2?-40:40);}
+   else if(kind==='umbel'){x=-41+82*i/(countHeads-1);y=-34-17*Math.sin(i*Math.PI/(countHeads-1));s=.65+.10*Math.sin(i);a=i*29;}
+   else if(kind==='lilySpray'){x=[-33,30,0][i];y=[-8,-28,-52][i];s=[.72,.82,.88][i];a=[-22,19,0][i];}
+   else{const t=i/(countHeads-1);x=(i%2?-1:1)*(17+22*Math.sin(t*Math.PI));y=27-84*t;s=.62+.20*Math.sin(i*2);a=i*31;}
+   nodes.push({x,y,s,a});
+   const from=kind==='umbel'?'0 27':kind==='cluster'?'0 15':'0 '+n(Math.min(56,y+24));
+   stem+=wood('M'+from+'Q'+n(x*.35)+' '+n(y+10)+' '+n(x)+' '+n(y),1.35);
+  }
+  face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a})=>g('<use href="#'+symbol+'"/>',x,y,a,s)).join('');
+ }else{
+  const shape=kind==='pincushion'?'point':'point';
+  stem+=g(surface(green,-Math.PI/2,37,7,0,3,3,shape,2),0,48,-38)+g(surface(green,-Math.PI/2,29,6,0,3,3,shape,4),0,40,46);
+  face=bloom(c,K,kind,count,len,w,lift);
+ }
+ return art+stem+face;
+}
+function foliage(id,key,c){
+ const K='rel-'+key;let a=gradients(K,c),stems=wood('M0 76Q-5 29 3 -65',2.7),blades='';
+ const leaf=(len,w,i,form='point')=>surface(c,-Math.PI/2,len,w,0,5,4,form,i);
+ if(id==='monstera'){
+  const d='M0 32C-46 20 -62 -31 -29 -54Q-10 -62 0 -43Q10 -62 29 -54C62 -31 46 20 0 32Z M-15 -30Q-27 -34 -31 -21Q-25 -9 -15 -17Z M15 -30Q27 -34 31 -21Q25 -9 15 -17Z M-13 -6Q-31 -9 -31 4Q-20 14 -13 4Z M13 -6Q31 -9 31 4Q20 14 13 4Z';
+  return a+wood('M0 76Q-4 50 0 32',3.1)+ '<path d="'+d+'" fill="'+url(K+'f')+'" fill-rule="evenodd" stroke="'+c[0]+'" stroke-width=".8"/>'+line('M0 32Q-2 -7 0 -43M0 14Q-22 7 -39 -5M0 1Q22 -6 40 -19M0 -19Q-20 -27 -30 -42M0 -18Q15 -27 28 -41',c[2],.95,.7);
+ }
+ if(['berry','seedPods','wheat','bunnyTail','pampas'].includes(id)){
+  const count=id==='pampas'?3:id==='bunnyTail'?5:id==='wheat'?17:9;
+  for(let i=0;i<count;i++){const t=i/(count-1),x=(i%2?-1:1)*(id==='pampas'?21:13+8*Math.sin(i)),y=37-92*t;
+   stems+=wood('M0 '+n(y+17)+'Q'+n(x*.35)+' '+n(y+10)+' '+n(x)+' '+n(y),1.3);
+   if(id==='berry'||id==='seedPods'){blades+=el(x,y,id==='berry'?8:7,id==='berry'?8:12,url(K+'s'),c[0],.6)+el(x-2,y-3,1.3,1,c[2]);}
+   else if(id==='wheat')blades+=g(leaf(16,4.5,i,'round'),x,y,i%2?-40:40)+line('M'+n(x)+' '+n(y-8)+'l'+(i%2?-5:5)+' -12',c[2],.55);
+   else{const h=id==='pampas'?40:22,w=id==='pampas'?12:8;blades+=g(el(0,-h*.36,w,h*.63,url(K+'s'),c[0]),x,y);let hairs='';for(let j=0;j<90;j++){const t=j/90,yy=-h*t,xx=Math.sin(j*2.399)*w*Math.sin(Math.PI*t);hairs+='M'+n(xx*.45)+' '+n(yy+5)+'Q'+n(xx)+' '+n(yy)+' '+n(xx+Math.sign(xx)*3)+' '+n(yy-5);}blades+=g(line(hairs,c[2],.43,.73),x,y);}
+  }return a+stems+blades;
+ }
+ const count=id==='fern'?10:id==='eucalyptus'||id==='silverEucalyptus'?7:id==='foliageArc'?8:7;
+ const curved=['ivy','trailingVine','foliageArc'].includes(id),paired=['fern','olive','eucalyptus','silverEucalyptus','ruscus'].includes(id);
+ stems=wood('M0 76Q'+(curved?' -43 20 5 -60':'-5 14 3 -65'),2.7);
+ for(let i=0;i<count;i++){
+  const t=i/(count-1),y=47-106*t,x=curved?-21*Math.sin(Math.PI*t):2*t;
+  for(const side of (paired?[-1,1]:[i%2?-1:1])){
+   const L=(id==='fern'?42:id==='olive'?35:42)*(1-.55*t),W=(id==='fern'?4:id==='olive'?5:id==='eucalyptus'||id==='silverEucalyptus'?13:id==='ivy'?15:9)*(1-.36*t),angle=side*(id==='fern'?68:51)+8*Math.sin(i);
+   stems+=wood('M'+n(x)+' '+n(y)+'l'+(side*3)+' -3',1.05);
+   blades+=g(leaf(L,W,i,id==='silverEucalyptus'||id==='eucalyptus'?'round':id==='dustyMiller'||id==='ivy'?'ruffle':'point'),x+side*3,y-3,angle);
+  }
+ }
+ return a+stems+blades;
+}
+function accessory(id,key,c){
+ const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+wood('M0 76Q-3 45 0 19',2.4),face='';
+ const paper=(d,dx=3,dy=4)=>g(p(d,c[0],c[0],.5),dx,dy)+p(d,fill,c[0],.7);
+ if(id==='giftTag'||id==='messageCard'||id==='loveLetter'){
+  const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':'M-43 -31H43V31H-43Z';
+  face=paper(d)+(id==='loveLetter'?p('M-43 -31L0 7 43 -31M-43 31L-11 -1M43 31L11 -1','none',c[0],1)+el(0,7,8,7,ball,c[0]):seq(4,i=>line('M-24 '+(-10+i*9)+'H'+(24-i*4),c[0],.8,.65)));
+  if(id==='giftTag')face+=el(0,-33,4,3,c[0])+line('M0 -35Q-15 -57 0 -56Q14 -56 0 -35','#9b8251',1.6);
+ }else if(id==='pearls'){face=line('M-50 -22Q0 65 50 -22','#8a7655',1.1)+seq(17,i=>{const t=i/16,x=-50+100*t,y=-22+52*Math.sin(Math.PI*t);return el(x,y,4.7,4.7,ball,c[0],.45)+el(x-1.3,y-1.4,1.1,.8,c[2]);});}
+ else if(id==='teddy'){face=el(-22,-24,11,11,ball,c[0])+el(22,-24,11,11,ball,c[0])+el(0,15,25,30,ball,c[0])+el(-24,17,11,20,ball,c[0])+el(24,17,11,20,ball,c[0])+el(-16,39,13,11,ball,c[0])+el(16,39,13,11,ball,c[0])+el(0,-13,26,24,ball,c[0])+el(0,-5,13,9,c[2],c[0])+el(-9,-17,2.6,3,'#332822')+el(9,-17,2.6,3,'#332822')+el(0,-9,4,2.8,'#55372a')+line('M0 -6V-1Q-5 2 -7 -2M0 -1Q5 2 7 -2','#674537',.9);}
+ else if(id==='chocolate'){face=seq(3,i=>g(p('M-17 -15L11 -15 18 -6 18 15 -9 21 -18 11Z',c[0],c[0],.6)+p('M-17 -15H11L18 -6 -9 1Z',fill,c[0],.5)+p('M-9 1L18 -6V15L-9 21Z',mix(c[0],c[1],.3))+line('M-13 -11L9 -11','#e5b984',.7,.5),-28+i*28,(i%2)*14-9,-12+i*12));}
+ else if(id==='butterfly'){face=seq(2,i=>g(surface(c,-Math.PI/2,39,19,0,9,8,'round',i)+g(surface(c,Math.PI/2,25,16,0,6,7,'round',i+3),0,2),0,0,i?50:-50,i?-1:1,1))+el(0,0,2.8,17,'#594332')+line('M-1 -14Q-7 -24 -9 -24M1 -14Q7 -24 9 -24','#594332',.9);}
+ else if(id==='heartPick'){face=paper('M0 38C-8 26 -44 2 -40 -17Q-36 -42 -14 -35Q0 -31 0 -20Q5 -38 24 -35Q46 -31 40 -9Q35 10 0 38Z')+line('M-30 -20Q-21 -35 -8 -23',c[2],1.8,.8);}
+ else if(id==='waxSeal'){face=el(0,4,29,28,c[0])+el(0,0,28,27,ball,c[0])+el(0,0,21,20,'none',c[2],1.1)+p('M-12 3Q-17 -15 -4 -14Q0 -14 0 -8Q9 -21 15 -10Q22 1 0 15Z',fill,c[0],.8);}
+ else if(id==='charm'||id==='hangingStars'){const star=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?10:23;return [r*Math.cos(a),r*Math.sin(a)];});face=seq(id==='charm'?1:3,i=>{const x=id==='charm'?0:(i-1)*31,y=id==='charm'?0:i%2*11;return line('M0 -45Q'+x+' -48 '+x+' '+(y-23),'#a28a51',1)+g(p(poly(star),fill,c[0],.8)+p('M0 0L0 -23 6 -8Z',c[2])+p('M0 0L22 -7 10 4Z',c[0]),x,y,0,id==='charm'?1:.66);});}
+ else if(id==='laceOverlay'||id==='tissue'){face=paper('M-50 -25Q-26 -42 0 -26Q25 -42 50 -25L31 36Q0 47 -31 36Z')+seq(8,i=>g(line('M0 -18Q-18 -9 0 0Q18 -9 0 -18M0 0Q-18 9 0 18Q18 9 0 0',c[2],.8)+el(0,0,2,2,c[0]),-35+i*10,0,0,.6));}
+ return art+face;
+}
+export function expandedReliefArt(source,key,colors,category){
+ const K='rel-'+key,body=category==='3D flowers'?flowerArt(source,K,colors):category==='3D greenery'?foliage(source,K,colors):accessory(source,K,colors);
+ return '<g data-attachment="botanical" data-joint="0 76" data-relief-source="'+source+'">'+body+'</g>';
+}
+export const legacyRelief=[
+ ['lily','White lily','Flowers',['#a7a589','#eee8d1','#fffdf2'],162],['bud','Lily bud','Flowers',['#657853','#b9c797','#f4edcc'],78],['breath','Baby’s breath','Flowers',['#a7a88c','#f0ead4','#fffef6'],82],['eucalyptus','Eucalyptus','Greenery',['#3d6252','#86a393','#d0d9ba'],100],['rose','Red rose','Flowers',['#541426','#c54b65','#f5c0ac'],110],['aster','White aster','Flowers',['#a7a589','#eee8d1','#fffdf2'],90],['whiteRose','Ivory rose','Flowers',['#9e957b','#e8dec4','#fff9e8'],108],['carnation','Blush carnation','Flowers',['#a04a6d','#e5a0b9','#ffe0dc'],110],['chrysanthemum','Cream chrysanthemum','Flowers',['#aa955d','#e9d99b','#fff8db'],110],['gerbera','White gerbera','Flowers',['#ada38f','#e8e2cf','#fff9eb'],110],['iris','Blue iris','Flowers',['#494583','#8784c3','#d8ccf1'],119],['sunflower','Sunflower','Flowers',['#a46b22','#ecb743','#ffe5a0'],134],['lilySpray','Branched lily','Flowers',['#969c78','#e9e6c9','#fffef0'],190],['foliageArc','Arching foliage','Greenery',['#2d4632','#6b8b50','#b7c991'],172],['pinkLily','Pink lily','Flowers',['#a65072','#e7a0b7','#ffe0d9'],162],['lisianthus','Lisianthus','Flowers',['#78658e','#c4abd9','#efe1f5'],117],['statice','Purple statice','Flowers',['#5d497b','#9373b4','#ddc6e9'],100],['freesia','Red freesia','Flowers',['#9b3c48','#d76c73','#ffd1b8'],115]
+];
