@@ -107,6 +107,7 @@ let nextId = 0;
 const history = [];
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
+const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
 function remember() {
   history.push({
@@ -243,7 +244,7 @@ function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) 
     stem.bloom.remove();
   }
   stems = [];
-  for (const type of ['mesh', 'satin']) {
+  for (const type of wraps) {
     for (const layer of ['front', 'back']) {
       document.getElementById(`${type}-${layer}`).style.display = type === currentWrap ? '' : 'none';
     }
@@ -357,6 +358,7 @@ function clearHover() {
 svg.addEventListener('pointermove', event => {
   if (!canTrack.matches || drag || event.pointerType !== 'mouse') return clearHover();
   const point = svgPoint(event);
+  if (!['mesh', 'satin'].includes(currentWrap)) return clearHover();
   const face = document.getElementById(`${currentWrap}-face`);
   if (!face.isPointInFill(point)) return clearHover();
   // Tune the glow position in SVG units, independent of preview zoom.
@@ -484,7 +486,10 @@ try {
   controls.arrangement.addEventListener('change', () => {
     remember();
     currentPreset = controls.arrangement.value;
-    controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
+    // Paper wraps remain selected when changing the flower arrangement.
+    if (['mesh', 'satin'].includes(currentWrap)) {
+      controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
+    }
     renderArrangement();
   });
   controls.wrap.addEventListener('change', () => {
