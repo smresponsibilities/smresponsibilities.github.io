@@ -181,6 +181,56 @@ function engravedLeaf(len,width,fill,vein='#bac49a',serrated=false,form='lance')
 
 const leaf=engravedLeaf;
 const petal=engravedPetal;
+// Botanical plates: separate organ silhouettes and local light fields. No global radial wash.
+function specimenBloom(id,c,key,stage){
+ const ink=mix(c[0],'#42312c',.28), light=mix(c[2],'#fff4df',.28), mid=c[1];
+ const shade=mix(c[0],mid,.28); let serial=0,defs='',body='';
+ const forms={
+  guard:['M0 8C-11 2 -31 -8 -35 -27C-38 -42 -28 -50 -19 -46Q-13 -55 -4 -50Q5 -59 15 -49Q30 -54 35 -38C44 -20 21 5 0 8Z','M-30 -37Q-15 -50 -4 -45Q12 -54 29 -38','M0 5Q-14 -13 -26 -36M0 5Q5 -21 15 -44M1 5Q24 -11 30 -29'],
+  peony:['M0 9C-11 5 -25 -4 -29 -21Q-33 -33 -25 -36Q-30 -48 -17 -43Q-10 -52 -4 -42Q5 -50 13 -41Q25 -48 30 -34C39 -20 18 5 0 9Z','M-25 -36Q-20 -31 -14 -40Q-5 -35 2 -40Q14 -30 25 -36','M0 6Q-12 -9 -19 -34M0 6Q-3 -13 1 -38M2 4Q19 -10 23 -29'],
+  paper:['M0 4C-10 3 -24 -4 -28 -16C-32 -29 -22 -37 -7 -38C9 -41 24 -34 28 -23C34 -12 16 1 0 4Z','M-25 -22C-15 -34 8 -41 24 -24','M0 2Q-17 -10 -22 -22M0 2Q-3 -18 -4 -34M1 1Q17 -13 23 -24'],
+  camellia:['M0 8C-15 5 -35 -13 -36 -29C-38 -47 -25 -52 -13 -48C-3 -55 9 -54 19 -49C35 -51 42 -37 35 -20Q25 1 0 8Z','M-31 -39Q-21 -47 -13 -43Q3 -50 15 -44Q26 -46 34 -32','M0 6Q-16 -13 -27 -35M0 6Q-3 -20 -8 -44M0 6Q20 -15 27 -35'],
+  gardenia:['M0 7C-15 5 -29 -6 -31 -23C-33 -39 -17 -49 0 -46C21 -51 39 -39 37 -26C30 -15 14 -21 12 -9Q8 2 0 7Z','M-26 -32Q-8 -48 14 -41Q31 -38 32 -27','M0 4Q-11 -10 -18 -34M2 3Q-2 -17 11 -40M3 2Q10 -11 25 -30'],
+  ray:['M0 6C-9 -5 -15 -21 -12 -39C-10 -49 -3 -54 3 -58Q9 -51 12 -43C20 -27 12 -4 0 6Z','M-10 -40Q-5 -49 3 -58Q7 -49 10 -43','M0 4Q-6 -17 -6 -40M0 4Q5 -19 5 -45'],
+  pom:['M0 4C-11 0 -18 -12 -16 -25C-14 -39 -2 -43 7 -37Q22 -32 18 -18C17 -7 8 2 0 4Z','M-15 -27Q-3 -43 13 -30','M0 2Q-12 -13 -10 -28M0 2Q10 -13 11 -29'],
+  marigold:['M0 6C-10 4 -22 -8 -23 -23Q-30 -27 -20 -34Q-24 -44 -13 -40Q-8 -47 -3 -40Q6 -48 11 -39Q22 -45 20 -34Q31 -34 25 -24C23 -7 10 4 0 6Z','M-20 -34Q-15 -27 -9 -36Q-4 -28 2 -35Q10 -28 17 -35Q21 -28 25 -27','M0 3Q-11 -12 -14 -29M0 3Q2 -15 2 -34M0 3Q15 -10 19 -28']
+ };
+ function organ(type,x,y,angle,sx,sy,tone,fold=false){
+  const [d,rim,veins]=forms[type],uid='specimen-'+key+'-'+serial++, bright=mix(mid,light,.34+tone*.40), base=mix(shade,ink,.30+(.8-tone)*.30);
+  defs+='<linearGradient id="'+uid+'" x1=".34" y1="1" x2=".62" y2="0"><stop stop-color="'+base+'"/><stop offset=".35" stop-color="'+mix(base,mid,.43)+'"/><stop offset=".76" stop-color="'+bright+'"/><stop offset="1" stop-color="'+mix(bright,light,.42)+'"/></linearGradient><clipPath id="'+uid+'-clip"><path d="'+d+'"/></clipPath>';
+  let h='';const wide=['ray','pom'].includes(type)?10:25;
+  for(let i=0;i<17;i++){const t=(i-8)/8, xx=t*wide, a=2.2+(i%3)*.8;h+='M'+q(t*3)+' 5Q'+q(xx*.38)+' -10 '+q(xx)+' '+q(-23-a-Math.abs(t)*5);}
+  let p=path(d,'url(#'+uid+')','stroke="'+mix(ink,mid,.28)+'" stroke-width=".43"')+'<g clip-path="url(#'+uid+'-clip)">'+line(h,ink,.40,.34)+line(veins,ink,.65,.28)+line(rim,light,.82,.73);
+  if(fold){const f=type==='ray'?'M0 6Q-12 -18 3 -58Q-1 -23 0 6Z':type==='pom'?'M0 4Q-19 -16 -9 -33Q-6 -9 0 4Q12 -13 13 -30Q23 -13 0 4Z':type==='gardenia'?'M0 7Q14 -21 37 -26Q27 -13 12 -9Q8 2 0 7Z':'M0 8Q-17 -6 -24 -28Q-9 -12 0 8Z';p+=path(f,base,'opacity=".62"')+line(veins,light,.45,.39);}
+  return g(p+'</g>','translate('+q(x)+' '+q(y)+') rotate('+q(angle)+') scale('+q(sx)+' '+q(sy)+')');
+ }
+ // These are displaced overlapping organs on an oblique receptacle, not stacked flat disks.
+ function row(type,n,rx,ry,scaleX,scaleY,offset,cy,tone,fold=false){
+  const slots=Array.from({length:n},(_,i)=>{const a=(i*360/n+offset+(rnd(i,n)-.5)*16)*Math.PI/180;return {a,i,y:Math.sin(a)*ry};}).sort((a,b)=>a.y-b.y);
+  for(const {a,i,y} of slots){const x=Math.cos(a)*rx;body+=organ(type,x,y+cy,a*180/Math.PI+90,(.84+rnd(i,n+5)*.30)*scaleX,(.82+rnd(i,n+9)*.31)*scaleY,tone+(rnd(i,n+13)-.5)*.23,fold);}
+ }
+ if(id==='peony'){
+  row('guard',8,13,8,1.08,.94,12,1,.65);row('peony',10,15,11,.93,.83,35,-5,.52,true);row('peony',11,10,8,.73,.66,9,-10,.72,true);row('peony',8,6,5,.56,.56,44,-13,.62,true);row('peony',5,3,3,.38,.42,7,-15,.8,true);
+  body+=organ('guard',-9,11,152,.92,.49,.85,true)+organ('peony',13,12,207,.82,.49,.79,true);
+ }else if(id==='ranunculus'){
+  for(let j=0;j<7;j++)row('paper',14-j,21-j*2.65,13-j*1.65,1-j*.108,.66-j*.07,j*19+8,-4-j*1.3,.48+j*.045,j%2===0);
+  body+=organ('paper',-3,-12,20,.29,.27,.75)+organ('paper',2,-14,155,.24,.25,.8);
+ }else if(id==='camellia'){
+  row('camellia',6,13,8,1.02,.94,17,0,.62);row('camellia',5,9,5,.83,.78,49,-3,.74);row('camellia',4,5,3,.61,.58,21,-6,.82);
+  body+=ellipse(0,-6,12,8,'#9a673b');for(let i=0;i<37;i++){const a=i*2.399,r=Math.sqrt((i+.5)/37),x=q(Math.cos(a)*r*11),y=q(-8+Math.sin(a)*r*7);body+=line('M'+q(x*.5)+' -2Q'+q(x*.7)+' '+(y+4)+' '+x+' '+y,'#d6ae59',.65,.93)+ellipse(x,y,1.25,.75,i%3?'#eac66b':'#f4e0a3');}
+  body+=organ('camellia',-2,14,178,.76,.39,.72);
+ }else if(id==='gardenia'){
+  row('gardenia',6,13,8,1.03,.94,9,0,.72,true);row('gardenia',5,8,5,.85,.76,39,-5,.84,true);row('gardenia',4,4,3,.62,.51,14,-9,.93,true);row('gardenia',3,2,2,.37,.31,75,-10,.7,true);
+ }else if(id==='dahlia'||id==='pomDahlia'){
+  const pom=id==='pomDahlia',kind=pom?'pom':'ray';for(let j=0;j<(pom?7:5);j++)row(kind,(pom?20:18)-j*2,18-j*2,12-j*1.4,(pom?.76:.81)-j*.075,(pom?.94:.77)-j*.075,11+j*19,-3-j*1.1,.57+j*.04,true);
+  body+=ellipse(0,-8,6,5,shade);for(let i=0;i<7;i++)body+=organ(kind,Math.cos(i*2.4)*2.8,-8+Math.sin(i*2.4)*2.8,i*137.5,.19,.18,.63,true);
+ }else if(id==='marigold'){
+  for(let j=0;j<5;j++)row('marigold',14-j*2,24-j*5,16-j*3.2,1-j*.14,.86-j*.10,18+j*21,-3-j*1.6,.55+j*.045,true);
+  row('marigold',7,5,4,.42,.41,36,-13,.66,true);for(let i=0;i<6;i++)body+=organ('marigold',Math.cos(i*2.4)*3,-12+Math.sin(i*2.4)*3,i*137.5,.26,.24,.62+(i%3)*.09,true);
+ }
+ return '<defs>'+defs+'</defs><g data-botanical-profile="'+id+'">'+(stage==='half'?g(body,'translate(0 6) scale(.76 .83)'):body)+'</g>';
+}
+
 function radial(f,c,fill,stage='open',id=''){
  const profiles={
  peony:[6,[10,12,13,11,9,7],'ruffle',1.06,.94],ranunculus:[8,[14,15,15,14,12,10,8,6],'rolled',.88,.98],gardenia:[4,[7,7,6,4],'rolled',1.12,.87],driedRose:[6,[7,9,9,8,6,5],'rolled',.92,.83],camellia:[5,[9,10,9,7,5],'round',1.03,.96],
@@ -735,6 +785,7 @@ export function assetMarkup(id,options={}){
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
  else if(id==='lotus')art=lotusProfile(c,fill,options.stage);
+ else if(['peony','ranunculus','camellia','gardenia','dahlia','pomDahlia','marigold'].includes(id))art=specimenBloom(id,c,key,options.stage);
  else if(id==='sweetPea')art=sweetPeaArt(c,fill);
  else if(id==='goldenrod')art=goldenrodArt(c,fill,key);
  else if(['snapdragon','delphinium','gladiolus','foxglove','stock','yellowFreesia','driedLavender'].includes(id))art=lateSpike(id,c,fill,key);
