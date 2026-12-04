@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {catalog,assetMarkup,paletteOptions,stageable,jointFor} from '../public/bouquet/catalog-art.js';
+import {bowNames,bowMarkup} from '../public/bouquet/bow-art.js';
+import {presetNames,extraPresets} from '../public/bouquet/presets-extra.js';
+
+const original=['lily','bud','breath','eucalyptus','rose','aster','whiteRose','carnation','chrysanthemum','gerbera','iris','sunflower','lilySpray','foliageArc','pinkLily','lisianthus','statice','freesia'];
+const clean=markup=>{
+ assert.ok(!/NaN|Infinity|undefined|<script|https?:\/\//.test(markup));
+ const ids=[...markup.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(ids.length,new Set(ids).size);
+ for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
+};
+test('all 70 assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,70);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,13);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
+ for(const [id,a] of Object.entries(catalog)){
+  assert.ok(a.size>0);
+  const markup=assetMarkup(id);
+  clean(markup);
+  assert.ok(markup.includes('id="'+id+'-art"'));
+  assert.ok(markup.length>500,id);
+  for(const colors of Object.values(paletteOptions(id))){
+   const variant=assetMarkup(id,{key:'variant-'+id,colors});
+   clean(variant);assert.notEqual(markup,variant);
+  }
+  if(stageable(id)){
+   const bud=assetMarkup(id,{stage:'bud'}),half=assetMarkup(id,{stage:'half'});
+   clean(bud);clean(half);assert.notEqual(bud,markup);assert.notEqual(half,markup);
+  }
+  assert.deepEqual(jointFor(id),[0,76,0,1]);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
+ }
+});
+test('twelve bows use unique IDs and valid local gradients',()=>{
+ assert.equal(Object.keys(bowNames).length,12);
+ for(const id of Object.keys(bowNames)){
+  const markup=bowMarkup(id);clean(markup);
+  assert.ok(markup.includes('id="bow-art-'+id+'"'));assert.ok(markup.length>500);
+ }
+});
+test('all twelve new presets reference real assets and use valid coordinates',()=>{
+ assert.equal(Object.keys(extraPresets).length,12);
+ assert.deepEqual(Object.keys(extraPresets),Object.keys(presetNames));
+ for(const layout of Object.values(extraPresets)){
+  assert.ok(layout.length>=3&&layout.length<=60);
+  for(const [id,x,y,angle,view,scale] of layout){
+   assert.ok(original.includes(id)||Object.hasOwn(catalog,id));
+   assert.ok(x>=36&&x<=444&&y>=56&&y<=430);
+   assert.ok(Number.isFinite(angle)&&scale>=.35&&scale<=1.5);
+   assert.equal(view,null);
+  }
+ }
+});
+test('expanded editor preserves per-stem variants in undo and share state',()=>{
+ const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
+ for(const id of ['flower-palette','flower-stage','bow-size','bow-offset','background','catalog-search','catalog-category','forward','backward','gift-message','share-bouquet','density-add','density-remove','shuffle'])assert.ok(html.includes('id="'+id+'"'));
+ assert.ok(studio.includes('palette, stage'));
+ assert.ok(studio.includes('restoreState(previous)'));
+ assert.ok(studio.includes('removeVariant(stem)'));
+ assert.ok(studio.includes('IntersectionObserver'));
+ assert.ok(studio.includes('Object.hasOwn(kinds,v[0])'));
+});
+
+test('engraved morphology profiles retain substantial detail and distinct silhouettes',()=>{
+ const count=(markup,pattern)=>(markup.match(pattern)||[]).length;
+ const geometry=markup=>markup.replace(/#[0-9a-f]{6}/gi,'#COLOR').replace(/\b(?:floral|ink)-[a-zA-Z0-9-]+/g,'asset');
+ for(const id of ['peony','ranunculus','dahlia','marigold','camellia','pomDahlia','gardenia','strawflower']){
+  const markup=assetMarkup(id);
+  assert.ok(count(markup,/<path\b/g)>=150,id+' petal detail');
+  assert.ok(count(markup,/[MCQ][-\d.]/g)>=1000,id+' directional strokes');
+ }
+ for(const [a,b] of [['peony','marigold'],['ranunculus','gardenia'],['dahlia','pomDahlia'],['orchid','sweetPea'],['lilyValley','snowdrop'],['hydrangea','queenAnne'],['fern','dustyMiller'],['ruscus','olive'],['bunnyTail','pampas']]){
+  assert.notEqual(geometry(assetMarkup(a)),geometry(assetMarkup(b)),a+' / '+b);
+ }
+ assert.ok(assetMarkup('queenAnne').length<150000,'reuse detail in compound umbels');
+ for(const id of Object.keys(catalog)){
+  assert.ok(assetMarkup(id).length<350000,id+' geometry budget');
+ }
+ for(const id of Object.keys(bowNames).filter(id=>!['frenchKnot','curled'].includes(id))){
+  const markup=bowMarkup(id);assert.ok(markup.includes('clip-path="url(#ribbon-loop-clip-'+id+')'));
+ }
+ for(const id of Object.keys(bowNames))assert.ok(bowMarkup(id).length<180000,id+' ribbon budget');
+});
+
+test('every new asset has visible geometry at its shared editor joint, including variants',()=>{
+ for(const [id,a] of Object.entries(catalog)){
+  for(const options of [{},...Object.values(paletteOptions(id)).map(colors=>({key:'variant-'+id,colors})),...(stageable(id)?['bud','half'].map(stage=>({stage})):[])]){
+   const markup=assetMarkup(id,options);
+   assert.ok(markup.includes('data-attachment="'+(a.category==='Accessories'?'mounted':'botanical')+'"'),id);
+   assert.ok(/<path d="M0 76(?:Q|L)/.test(markup),id+' actual support path');
+   assert.deepEqual(jointFor(id),[0,76,0,1]);
+   clean(markup);
+  }
+ }
+ for(const id of original)assert.equal(jointFor(id),null);
+ const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+ assert.ok(!studio.includes("if(isAccessory)branch.setAttribute('display','none')"));
+ assert.ok(studio.includes('catalog[kind]?.category === \'Accessories\' ? 2.3'));
+ assert.ok(studio.includes('const bottom=catalog[kind]?Math.max(edge,81):edge;'));
+});
+
+test('remaining flower sheets use connected species-specific structures',()=>{
+ const spikes=['snapdragon','delphinium','gladiolus','foxglove','stock','yellowFreesia','driedLavender'];
+ for(const id of spikes){
+  const markup=assetMarkup(id);
+  assert.ok(markup.includes('id="spike-floret-'+id+'"'),id);
+  assert.ok(markup.includes('href="#spike-floret-'+id+'"'),id);
+  assert.ok(/<path d="M0 60L/.test(markup),id+' common rachis');
+  assert.ok(markup.includes('d="M0 76Q'),id+' editor support');
+  clean(markup);
+ }
+ for(const id of ['goldenrod','queenAnne','cherryBlossom','forgetMeNot','sweetPea','lilyValley','snowdrop','chamomile','waxflower','calla','anthurium','birdParadise','protea','magnolia','hibiscus']){
+  const markup=assetMarkup(id);clean(markup);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
+  assert.ok(markup.includes('d="M0 76Q'),id);
+ }
+ assert.ok(assetMarkup('goldenrod').length<150000,'reused floret geometry');
+ assert.ok(assetMarkup('sweetPea').includes('M0 58L0 33'),'connected peduncle');
+});
+
+test('new leaf anatomy uses curved blades, differentiated forms and real transparent fenestrations',()=>{
+ const forms={fern:'fern',dustyMiller:'lobed',olive:'lance',silverEucalyptus:'round',ivy:'palmate',monstera:'fenestrated',trailingVine:'ovate',tulip:'strap',camellia:'serrate',gardenia:'ovate',bunnyTail:'strap',pampas:'strap',wheat:'strap'};
+ for(const [id,form] of Object.entries(forms)){
+  const markup=assetMarkup(id);clean(markup);
+  assert.ok(markup.includes('data-leaf-form="'+form+'"'),id);
+  assert.ok(markup.includes('data-joint="0 76"'),id);
+ }
+ assert.ok(assetMarkup('monstera').includes('fill-rule="evenodd"'));
+ assert.ok(!assetMarkup('monstera').includes('fill="#143527"'));
+ for(const id of ['fern','olive','dustyMiller','silverEucalyptus','ivy','trailingVine'])assert.ok(assetMarkup(id).includes('M0 76L'));
+});

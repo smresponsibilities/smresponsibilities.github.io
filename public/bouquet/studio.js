@@ -1,6 +1,9 @@
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
+import {bowNames, bowMarkup} from './bow-art.js?v=2';
+import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
 const controls = Object.fromEntries(
-  ['arrangement', 'wrap', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
+  ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
 );
 const kinds = { lily: 'White lily', bud: 'Lily bud', breath: 'Baby’s breath', eucalyptus: 'Eucalyptus', rose: 'Red rose', aster: 'White aster',
@@ -22,6 +25,18 @@ async function recolor(name, palette) {
   return `data:image/svg+xml,${encodeURIComponent(art)}`;
 }
 const art = {};
+Object.assign(kinds,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.name])));
+Object.assign(sizes,Object.fromEntries(Object.entries(catalog).map(([id,a])=>[id,a.size])));
+const defs = svg.querySelector('defs');
+const loadedAssets=new Set(), loadedBows=new Set();
+function ensureAsset(id){
+  if(catalog[id]&&!loadedAssets.has(id)){defs.insertAdjacentHTML('beforeend',assetMarkup(id));loadedAssets.add(id);}
+}
+function ensureBow(id){
+  if(bowNames[id]&&!loadedBows.has(id)){defs.insertAdjacentHTML('beforeend',bowMarkup(id));loadedBows.add(id);}
+}
+for(const [id,name] of Object.entries(bowNames))controls.bow.add(new Option(name,id),controls.bow.options[controls.bow.options.length-1]);
+for(const [id,name] of Object.entries(presetNames))controls.arrangement.add(new Option(name,id));
 const lilyViews = ['angle', 'face', 'side'];
 const mesh = [
   ['breath', 102, 212, -22], ['breath', 133, 163, -30], ['breath', 211, 153, -10],
@@ -94,6 +109,8 @@ const presets = {
   ],
 };
 
+Object.assign(presets,extraPresets);
+
 function element(name, attributes) {
   const el = document.createElementNS(svg.namespaceURI, name);
   for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
@@ -107,12 +124,22 @@ let nextId = 0;
 const history = [];
 let currentPreset = 'mesh';
 let currentWrap = 'mesh';
+let currentBow = 'auto';
+let bowScale = 1, bowOffset = 0, wrapHue = 0, bowHue = 0, bowTails = 1;
+let lining = 'none';
+const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
+let background = 'forest';
+let message = '';
+const wraps = ['mesh', 'satin', 'kraft', 'ivory', 'sun-kraft', 'pixel-pink', 'linen'];
 
+function stateSnapshot() {
+  return {
+    preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
+    stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
+  };
+}
 function remember() {
-  history.push({
-    preset: currentPreset, wrap: currentWrap, selectedIndex: stems.indexOf(selected),
-    stems: stems.map(({ kind, x, y, angle, view, scale }) => [kind, x, y, angle, view, scale]),
-  });
+  history.push(stateSnapshot());
   if (history.length > 30) history.shift();
   controls.undo.disabled = false;
 }
@@ -120,14 +147,29 @@ function remember() {
 function undo() {
   const previous = history.pop();
   if (!previous) return;
-  controls.arrangement.value = currentPreset = previous.preset;
-  controls.wrap.value = currentWrap = previous.wrap;
-  renderArrangement(previous.stems, previous.selectedIndex);
+  restoreState(previous);
   controls.undo.disabled = !history.length;
   controls.status.textContent = 'Last edit undone.';
 }
+function restoreState(previous) {
+  controls.arrangement.value = currentPreset = previous.preset;
+  controls.wrap.value = currentWrap = previous.wrap;
+  controls.bow.value = currentBow = previous.bow;
+  bowScale=previous.bowScale;bowOffset=previous.bowOffset;background=previous.background;
+  wrapHue=previous.wrapHue??0;bowHue=previous.bowHue??0;bowTails=previous.bowTails??1;lining=previous.lining??'none';
+  for(const [id,value] of [['wrap-hue',wrapHue],['bow-hue',bowHue],['bow-tails',bowTails],['lining',lining]])document.getElementById(id).value=value;
+  document.getElementById('bow-size').value=bowScale;
+  document.getElementById('bow-offset').value=bowOffset;
+  document.getElementById('background').value=background;
+  message=previous.message??'';
+  document.getElementById('gift-message').value=message;
+  renderMessage();
+  renderBackground();
+  renderArrangement(previous.stems, previous.selectedIndex);
+}
 
 function flowerArt(kind, view = 'face') {
+  ensureAsset(kind);
   const artwork = kind === 'lily' ? `lily-${view}` : kind;
   const size = sizes[kind];
   return art[kind]
@@ -135,14 +177,17 @@ function flowerArt(kind, view = 'face') {
     : element('use', { href: `#${artwork}-art`, 'pointer-events': 'none' });
 }
 
-function addStem(kind, x, y, angle, view, scale = 1) {
+function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='open') {
   const id = String(++nextId);
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const leafCount = { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
+  const isAccessory = catalog[kind]?.category === 'Accessories';
+  const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   branch.append(stalk, ...leaves);
+  // New accessories use a florist support continuous with their local mount.
+  if(isAccessory){stalk.setAttribute('stroke','#927b55');stalk.setAttribute('stroke-linecap','round');}
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
   const size = sizes[kind];
@@ -154,18 +199,34 @@ function addStem(kind, x, y, angle, view, scale = 1) {
     artwork.setAttribute('pointer-events', 'visiblePainted');
     outline = element('path', { ...outlineStyle, d: 'M-89 21Q-74 55-41 59M53-88Q77-83 89-65M-6-116Q8-124 24-122' });
   } else {
-    const radius = size * (kind === 'foliageArc' ? .47 : .36);
+    const radius = size * (catalog[kind] || kind === 'foliageArc' ? .47 : .36);
     bloom.append(element('circle', { r: radius, fill: 'transparent' }));
     outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
   }
   bloom.append(artwork, outline);
   svg.querySelector('#blooms').append(bloom);
-  const stem = { id, kind, x, y, angle, view: lilyView, scale, inSatin, bloom, outline, branch, stalk, leaves };
+  const stem = { id, kind, x, y, angle, view: lilyView, scale, palette, stage, artwork, inSatin, bloom, outline, branch, stalk, leaves };
+  applyVariant(stem);
   stems.push(stem);
   position(stem);
   return stem;
 }
 
+function removeVariant(stem){
+  if(!stem.variantKey)return;
+  for(const id of ['floral-'+stem.variantKey,stem.variantKey+'-art'])document.getElementById(id)?.remove();
+  stem.variantKey=null;
+}
+function applyVariant(stem){
+  removeVariant(stem);
+  if(!catalog[stem.kind])return;
+  const colors=paletteOptions(stem.kind)[stem.palette];
+  if(!colors&&stem.stage==='open'){stem.artwork.setAttribute('href','#'+stem.kind+'-art');return;}
+  const key='variant-'+stem.id;
+  defs.insertAdjacentHTML('beforeend',assetMarkup(stem.kind,{key,colors,stage:stem.stage}));
+  stem.variantKey=key;
+  stem.artwork.setAttribute('href','#'+key+'-art');
+}
 // Local attachment and outgoing direction for artwork that includes a stem.
 const stemJoints = {
   bud: [0, 22, 0, 1],
@@ -180,7 +241,7 @@ const stemJoints = {
 
 function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leaves }) {
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
-  const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind];
+  const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
   const [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
   const radians = angle * Math.PI / 180;
   const cos = Math.cos(radians);
@@ -198,7 +259,7 @@ function position({ kind, view, x, y, angle, scale, inSatin, bloom, stalk, leave
   const tuckX = tieX + spread * .18;
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
-  stalk.setAttribute('stroke-width', kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Accessories' ? 2.3 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -222,8 +283,17 @@ function select(stem) {
     controls[key].disabled = !stem;
     if (stem) controls[key].value = stem[key];
   }
+  const palette=document.getElementById('flower-palette'),stage=document.getElementById('flower-stage');
+  const alternatives=stem?paletteOptions(stem.kind):{};
+  palette.replaceChildren(new Option('Original','original'),...Object.keys(alternatives).map(name=>new Option(name[0].toUpperCase()+name.slice(1),name)));
+  palette.disabled=!stem||!Object.keys(alternatives).length;
+  palette.value=stem?.palette??'original';
+  stage.disabled=!stem||!stageable(stem.kind);
+  stage.value=stem?.stage??'open';
   controls.stem.disabled = !stems.length;
   controls.remove.disabled = !stem;
+  document.getElementById('forward').disabled = !stem || stems.indexOf(stem) === stems.length-1;
+  document.getElementById('backward').disabled = !stem || stems.indexOf(stem) === 0;
 }
 
 function refreshList(stem) {
@@ -235,19 +305,64 @@ function refreshList(stem) {
   select(stem);
 }
 
+const bowArt = { twine: 'twine-tie', mesh: 'bow-art-mesh', satin: 'bow-art-satin', burgundy: 'bow-art-burgundy', gold: 'bow-art-gold', pink: 'bow-art-pink', ...Object.fromEntries(Object.keys(bowNames).map(id=>[id,'bow-art-'+id])) };
+
+function renderBow() {
+  for (const wrap of wraps) {
+    document.getElementById(`${wrap}-default-bow`).style.display = currentBow === 'auto' ? '' : 'none';
+  }
+  const custom = document.getElementById('custom-bow');
+  ensureBow(currentBow);
+  const art = bowArt[currentBow];
+  document.getElementById('bow-tint-matrix').setAttribute('values',bowHue);
+  for(const node of [custom,...wraps.map(w=>document.getElementById(w+'-default-bow'))]){if(bowHue)node.setAttribute('filter','url(#bow-tint)');else node.removeAttribute('filter');}
+  const tails=art?document.getElementById(art)?.querySelector('[data-bow-tails]'):null;
+  document.getElementById('bow-tails').disabled=!tails;
+  if(tails)tails.setAttribute('transform','scale(1 '+bowTails+')');
+  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
+  const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
+  for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
+  custom.style.display = art ? '' : 'none';
+  if (art) {
+    document.getElementById('custom-bow-art').setAttribute('href', '#' + art);
+    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)'));
+  }
+}
+
+function renderWrapFinish(){
+  document.getElementById('wrap-tint-matrix').setAttribute('values',wrapHue);
+  for(const w of wraps)for(const layer of ['front','back'])for(const node of document.getElementById(w+'-'+layer).children){
+    if(node.id===w+'-default-bow')continue;
+    if(wrapHue){if(!node.hasAttribute('data-original-filter'))node.setAttribute('data-original-filter',node.getAttribute('filter')??'');node.setAttribute('filter','url(#wrap-tint)');}
+    else if(node.hasAttribute('data-original-filter')){const original=node.getAttribute('data-original-filter');if(original)node.setAttribute('filter',original);else node.removeAttribute('filter');node.removeAttribute('data-original-filter');}
+  }
+  const panel=document.getElementById('inner-lining');panel.style.display=lining==='none'?'none':'';
+  if(lining!=='none'){document.getElementById('inner-lining-art').setAttribute('href','#'+currentWrap+'-back');const [r,g,b]=liningColors[lining];document.getElementById('lining-tint-matrix').setAttribute('values','0 0 0 0 '+r+' 0 0 0 0 '+g+' 0 0 0 0 '+b+' 0 0 0 1 0');}
+}
+const backgrounds={forest:['#354738','#101c25'],cream:['#fffaf0','#e4d4bd'],rose:['#fce2e9','#cda1b5'],night:['#26334e','#090c18'],white:['#ffffff','#ffffff']};
+function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.forest;const preview=document.getElementById('preview');preview.style.background='radial-gradient(ellipse at 50% 34%, '+a+', '+b+' 79%)';svg.dataset.bgStart=a;svg.dataset.bgEnd=b;}
+function renderMessage(){
+ const card=document.getElementById('gift-message-card');
+ card.style.display=message?'':'none';
+ const label=document.getElementById('gift-message-text');label.textContent=message;
+ if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
+}
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
   clearHover();
   drag = undefined;
   for (const stem of stems) {
     stem.branch.remove();
     stem.bloom.remove();
+    removeVariant(stem);
   }
   stems = [];
-  for (const type of ['mesh', 'satin']) {
+  for (const type of wraps) {
     for (const layer of ['front', 'back']) {
       document.getElementById(`${type}-${layer}`).style.display = type === currentWrap ? '' : 'none';
     }
   }
+  renderBow();
+  renderWrapFinish();
   layout.forEach(stem => addStem(...stem));
   refreshList(stems[selectedIndex]);
 }
@@ -357,6 +472,7 @@ function clearHover() {
 svg.addEventListener('pointermove', event => {
   if (!canTrack.matches || drag || event.pointerType !== 'mouse') return clearHover();
   const point = svgPoint(event);
+  if (!['mesh', 'satin'].includes(currentWrap)) return clearHover();
   const face = document.getElementById(`${currentWrap}-face`);
   if (!face.isPointInFill(point)) return clearHover();
   // Tune the glow position in SVG units, independent of preview zoom.
@@ -444,19 +560,30 @@ try {
       statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
     }
   }
+  const tileObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+    for(const entry of entries)if(entry.isIntersecting){
+      const tile=entry.target, preview=tile.querySelector('svg');
+      preview.append(flowerArt(tile.dataset.kind));tileObserver.unobserve(tile);
+    }
+  },{root:controls.kind,rootMargin:'100px'}):null;
   for (const [kind, name] of Object.entries(kinds)) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'flower-tile';
     button.dataset.kind = kind;
+    button.dataset.category = catalog[kind]?.category ?? (['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
     button.setAttribute('aria-label', `Add ${name}`);
     const edge = sizes[kind] / 2;
-    const preview = element('svg', { viewBox: `${-edge} ${-edge} ${edge * 2} ${edge * 2}`, 'aria-hidden': 'true' });
-    preview.append(flowerArt(kind));
+    // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
+    const top=catalog[kind]?Math.max(edge,94):edge;
+    const bottom=catalog[kind]?Math.max(edge,81):edge;
+    const preview = element('svg', { viewBox: `${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
     button.append(preview, label);
     button.addEventListener('click', () => {
+      if(stems.length>=60){controls.status.textContent='Maximum 60 stems. Remove one before adding another.';return;}
       remember();
       const inSatin = currentWrap === 'satin';
       const slots = kind === 'lilySpray'
@@ -469,8 +596,32 @@ try {
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
+    if(tileObserver && catalog[kind])tileObserver.observe(button);
   }
+  const filterCatalog=()=>{
+    const category=document.getElementById('catalog-category').value;
+    const query=document.getElementById('catalog-search').value.trim().toLowerCase();
+    for(const button of controls.kind.children)button.hidden=(category!=='All'&&button.dataset.category!==category)||!kinds[button.dataset.kind].toLowerCase().includes(query);
+  };
+  document.getElementById('catalog-category').addEventListener('change',filterCatalog);
+  document.getElementById('catalog-search').addEventListener('input',filterCatalog);
+  const reorder=delta=>{
+    const i=stems.indexOf(selected),j=i+delta;
+    if(i<0||j<0||j>=stems.length)return;
+    remember();
+    [stems[i],stems[j]]=[stems[j],stems[i]];
+    for(const stem of stems){svg.querySelector('#stems').append(stem.branch);svg.querySelector('#blooms').append(stem.bloom);}
+    refreshList(selected);
+  };
+  document.getElementById('forward').addEventListener('click',()=>reorder(1));
+  document.getElementById('backward').addEventListener('click',()=>reorder(-1));
   controls.stem.addEventListener('change', () => select(stems.find(stem => stem.id === controls.stem.value)));
+  for(const [id,key] of [['flower-palette','palette'],['flower-stage','stage']]){
+    document.getElementById(id).addEventListener('change',event=>{
+      if(!selected||event.target.disabled)return;
+      remember();selected[key]=event.target.value;applyVariant(selected);
+    });
+  }
   for (const key of ['x', 'y', 'angle', 'scale']) {
     let recorded = false;
     controls[key].addEventListener('input', () => {
@@ -484,7 +635,10 @@ try {
   controls.arrangement.addEventListener('change', () => {
     remember();
     currentPreset = controls.arrangement.value;
-    controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
+    // Paper wraps remain selected when changing the flower arrangement.
+    if (['mesh', 'satin'].includes(currentWrap)) {
+      controls.wrap.value = currentWrap = ['mesh', 'garden'].includes(currentPreset) ? 'mesh' : 'satin';
+    }
     renderArrangement();
   });
   controls.wrap.addEventListener('change', () => {
@@ -492,6 +646,60 @@ try {
     currentWrap = controls.wrap.value;
     const previous = history.at(-1);
     renderArrangement(previous.stems, previous.selectedIndex);
+  });
+  controls.bow.addEventListener('change', () => {
+    if (controls.bow.value === currentBow) return;
+    remember();
+    currentBow = controls.bow.value;
+    renderBow();
+  });
+  for(const [id,assign] of [['bow-size',v=>bowScale=v],['bow-offset',v=>bowOffset=v],['bow-hue',v=>bowHue=v],['bow-tails',v=>bowTails=v],['wrap-hue',v=>wrapHue=v]]){
+    const input=document.getElementById(id);let recorded=false;
+    input.addEventListener('input',()=>{if(!recorded){remember();recorded=true;}assign(+input.value);if(id==='wrap-hue')renderWrapFinish();else renderBow();});
+    input.addEventListener('change',()=>{recorded=false;});
+  }
+  document.getElementById('lining').addEventListener('change',event=>{remember();lining=event.target.value;renderWrapFinish();});
+  document.getElementById('background').addEventListener('change',event=>{remember();background=event.target.value;renderBackground();});
+  const spreadLayout=factor=>{
+    if(!stems.length)return;
+    remember();
+    for(const stem of stems){stem.x=Math.round(Math.max(36,Math.min(444,240+(stem.x-240)*factor)));position(stem);}
+    select(selected);
+  };
+  document.getElementById('gift-message').addEventListener('change',event=>{
+    remember();message=event.target.value.trim().slice(0,48);event.target.value=message;renderMessage();
+  });
+  document.getElementById('density-add').addEventListener('click',()=>{
+    if(stems.length>=60)return;
+    const base=selected||stems.findLast(stem=>catalog[stem.kind]?.category!=='Accessories');
+    if(!base)return;
+    remember();
+    const dx=base.x>240?-42:42, dy=base.y>245?-24:24;
+    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));
+  });
+  document.getElementById('density-remove').addEventListener('click',()=>{
+    if(!stems.length)return;
+    remember();
+    const stem=selected||stems.at(-1);
+    const index=stems.indexOf(stem);
+    stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);refreshList(stems[Math.min(index,stems.length-1)]);
+  });
+  document.getElementById('share-bouquet').addEventListener('click',async()=>{
+    const state=stateSnapshot();delete state.selectedIndex;
+    const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify({v:1,...state}));
+    try{await navigator.clipboard.writeText(url.href);controls.status.textContent='Shareable bouquet link copied.';}
+    catch{const field=document.getElementById('share-url');field.hidden=false;field.value=url.href;field.select();controls.status.textContent='Copy the generated link.';}
+  });
+  document.getElementById('spread-out').addEventListener('click',()=>spreadLayout(1.12));
+  document.getElementById('spread-in').addEventListener('click',()=>spreadLayout(.89));
+  document.getElementById('shuffle').addEventListener('click',()=>{
+    const seedText=document.getElementById('seed').value || 'bouquet';
+    let seed=2166136261;
+    for(const ch of seedText)seed=Math.imul(seed^ch.charCodeAt(0),16777619)>>>0;
+    const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+    remember();
+    const template=presets[currentPreset].map(([kind,x,y,angle,view,scale=1])=>[kind,Math.round(Math.max(36,Math.min(444,x+(random()-.5)*38))),Math.round(Math.max(56,Math.min(430,y+(random()-.5)*34))),Math.round(angle+(random()-.5)*24),view,Math.min(1.5,Math.max(.35,scale*(.9+random()*.2)))]);
+    renderArrangement(template);
   });
   controls.reset.addEventListener('click', () => {
     remember();
@@ -510,10 +718,23 @@ try {
     controls.status.textContent = `${kinds[selected.kind]} removed.`;
     selected.branch.remove();
     selected.bloom.remove();
+    removeVariant(selected);
     stems.splice(index, 1);
     refreshList(stems[Math.min(index, stems.length - 1)]);
   });
+  renderBackground();
   renderArrangement();
+  if(location.hash.startsWith('#bouquet=')){
+    try{
+      if(location.hash.length>30000)throw Error('Link too large');
+      const data=JSON.parse(decodeURIComponent(location.hash.slice(9)));
+      const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
+      if(data.v!==1||!Object.hasOwn(presets,data.preset)||!wraps.includes(data.wrap)||!['auto','none',...Object.keys(bowArt)].includes(data.bow)||!Object.hasOwn(backgrounds,data.background)||!num(data.bowScale,.55,1.25)||!num(data.bowOffset,-20,12)||typeof data.message!=='string'||data.message.length>48||!Array.isArray(data.stems)||data.stems.length>60)throw Error('Invalid link');
+      if((data.wrapHue!==undefined&&!num(data.wrapHue,-180,180))||(data.bowHue!==undefined&&!num(data.bowHue,-180,180))||(data.bowTails!==undefined&&!num(data.bowTails,.4,1.25))||(data.lining!==undefined&&data.lining!=='none'&&!Object.hasOwn(liningColors,data.lining)))throw Error('Invalid finish');
+      if(!data.stems.every(v=>Array.isArray(v)&&v.length===8&&Object.hasOwn(kinds,v[0])&&num(v[1],36,444)&&num(v[2],56,430)&&num(v[3],-360,360)&&[null,'face','angle','side'].includes(v[4])&&num(v[5],.25,1.5)&&(v[6]==='original'||Object.hasOwn(paletteOptions(v[0]),v[6]))&&(v[7]==='open'||stageable(v[0])&&['bud','half'].includes(v[7]))))throw Error('Invalid stem layout');
+      restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
+    }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
+  }
 } catch (error) {
   controls.status.textContent = 'Could not load the flower artwork. Reload to try again.';
   console.error(error);

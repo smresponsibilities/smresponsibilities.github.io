@@ -14,7 +14,7 @@
     "postbuild": "node scripts/audit-seo.mjs && node --test tests/ahrefs-audit.test.mjs && node scripts/test-blog-output.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
-    "test": "node --test tests/ahrefs-audit.test.mjs",
+    "test": "node --test tests/ahrefs-audit.test.mjs && node --test tests/bouquet-export.test.mjs tests/bouquet-catalog.test.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
