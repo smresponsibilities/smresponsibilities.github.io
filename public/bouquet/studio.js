@@ -324,7 +324,8 @@ function renderBackground(){const [a,b]=backgrounds[background]??backgrounds.for
 function renderMessage(){
  const card=document.getElementById('gift-message-card');
  card.style.display=message?'':'none';
- document.getElementById('gift-message-text').textContent=message;
+ const label=document.getElementById('gift-message-text');label.textContent=message;
+ if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1) {
   clearHover();
@@ -558,6 +559,7 @@ try {
     label.textContent = name;
     button.append(preview, label);
     button.addEventListener('click', () => {
+      if(stems.length>=60){controls.status.textContent='Maximum 60 stems. Remove one before adding another.';return;}
       remember();
       const inSatin = currentWrap === 'satin';
       const slots = kind === 'lilySpray'
@@ -648,7 +650,7 @@ try {
     if(!base)return;
     remember();
     const dx=base.x>240?-42:42, dy=base.y>245?-24:24;
-    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),base.angle+8,base.view,base.scale*.92,base.palette,base.stage));
+    refreshList(addStem(base.kind,Math.max(36,Math.min(444,base.x+dx)),Math.max(56,Math.min(430,base.y+dy)),Math.min(180,base.angle+8),base.view,Math.max(.35,base.scale*.92),base.palette,base.stage));
   });
   document.getElementById('density-remove').addEventListener('click',()=>{
     if(!stems.length)return;
