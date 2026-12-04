@@ -1,0 +1,115 @@
+// Original hand-authored geometry; no image files, external art or runtime randomness.
+// Positive-x wing artwork. Both sides hinge on x=0; each species has independent fore/hind contours.
+const p=(d,fill,stroke='none',w=.65)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const lines=(d,c,w=.65)=>p(d,'none',c,w);
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const dots=(list,c)=>list.map(v=>dot(...v,c)).join('');
+const eye=(x,y,r,colors)=>colors.map((c,i)=>dot(x,y,r*(1-i*.23),c)).join('');
+const ink='#332b28';
+const wings={
+ monarch:{
+  fore:'M1 -7C10 -29 29 -47 52 -47Q61 -40 57 -28C55 -14 43 -5 31 3L2 9Z',
+  hind:'M2 5C18 -4 34 -2 45 9Q52 21 40 30Q26 42 12 29Q3 21 2 5Z',
+  base:'#392a27',body:'#392b28',
+  pigment:p('M5 -6Q24 -35 48 -42L51 -34Q42 -15 26 -4L6 3Z','#cf7138')+p('M8 8Q29 1 39 10Q47 19 34 28Q22 36 12 22Z','#e49a4e')+p('M8 -5Q25 -28 35 -31L24 -9L8 3Z','#f2b267')+p('M29 -8L42 -34L49 -38Q49 -22 36 -13Z','#d78843'),
+  veins:'M4 3Q20 -12 49 -42M15 -9L25 -31M22 -15L40 -36M18 -10Q40 -5 54 -25M5 7Q24 12 43 9M7 10Q17 24 23 33M15 14Q29 17 39 25M21 17L36 12M30 -10L54 -13',
+  marks:dots([[53,-39,1.7],[54,-33,1.4],[51,-26,1.5],[48,-20,1.2],[43,-14,1.2],[42,8,1.3],[45,14,1.4],[41,23,1.4],[34,29,1.3],[25,33,1.4],[17,28,1.1]],'#f5e6c9'),
+  hatch:'M11 -3L18 -15M15 -2L22 -15M22 -2L31 -13M30 -4L38 -15M13 14L17 22M17 13L22 23M22 15L28 24'
+ },
+ morpho:{
+  fore:'M1 -8Q7 -29 29 -44C44 -54 62 -47 66 -36C70 -24 55 -7 34 4L3 9Z',
+  hind:'M2 7Q24 -2 44 5C58 10 63 23 49 36Q33 50 15 34Q3 24 2 7Z',
+  base:'#202c3e',body:'#26333d',
+  pigment:p('M5 -7Q14 -34 38 -45Q54 -49 60 -37C59 -20 37 -7 7 4Z','#3e81aa')+p('M6 8Q30 0 47 10Q57 19 44 31Q27 43 13 28Z','#427eab')+p('M8 -3Q27 -36 53 -40Q42 -16 8 -3Z','#87c1cc')+p('M9 10Q26 4 43 13L31 31Q19 26 9 10Z','#74aebf')+p('M36 -42Q51 -48 59 -38L50 -28Q45 -37 36 -42Z','#b8d4ce'),
+  veins:'M4 3Q32 -19 60 -37M17 -8Q19 -25 32 -43M25 -14L46 -43M30 -13Q49 -13 58 -24M4 8Q26 15 51 17M11 11Q16 29 26 39M21 13Q37 23 42 34M26 14L47 9',
+  marks:dots([[62,-36,1.3],[60,-29,1.2],[55,-20,1.1],[53,22,1.4],[48,29,1.3],[39,36,1.3]],'#b7c6bd'),
+  hatch:'M13 -8L29 -31M19 -9L36 -34M25 -10L42 -34M31 -11L47 -33M13 13L24 29M18 12L31 30M24 12L38 26'
+ },
+ swallowtail:{
+  fore:'M1 -6Q15 -31 56 -51L53 -35Q56 -20 40 -7L3 10Z',
+  hind:'M2 7Q23 -3 42 4Q52 13 44 21L39 23L49 45Q42 47 33 30Q27 38 19 31L13 26Q3 20 2 7Z',
+  base:'#3a3327',body:'#403b2c',
+  pigment:p('M5 -5Q23 -32 49 -43Q48 -27 35 -11L7 3Z','#e7cc83')+p('M8 7Q29 -1 41 8Q48 18 33 24Q23 30 13 20Z','#e4c57a')+p('M22 -21L28 -28L25 -9L18 -5Z','#62543b')+p('M39 -34L44 -38L39 -16L33 -12Z','#61513c'),
+  veins:'M4 3Q22 -13 50 -43M12 -5L17 -23M24 -13L36 -36M27 -11Q40 -6 48 -23M6 8Q25 12 43 10M11 13Q19 21 22 30M19 13Q32 19 37 26M35 25L46 43',
+  marks:p('M22 27Q27 23 30 27L28 31Z','#8ab4b3')+p('M32 24Q37 19 40 21L37 27Z','#88adad')+eye(34,29,3.7,['#382e2b','#c27544','#e4ab58']),
+  hatch:'M9 -5L18 -17M12 -4L21 -15M26 -9L33 -23M11 11L15 19M16 10L23 21M24 10L30 19'
+ },
+ paintedLady:{
+  fore:'M1 -7Q16 -35 36 -42L48 -40Q58 -34 56 -24L52 -19L53 -13Q42 -4 28 1L2 9Z',
+  hind:'M2 6Q20 -4 39 6L45 13L43 18L46 24Q33 40 17 30L11 27Q4 20 2 6Z',
+  base:'#62413a',body:'#51443a',
+  pigment:p('M5 -5Q17 -25 31 -32L40 -22L34 -15L44 -8L26 0L6 5Z','#c98957')+p('M7 7Q22 -1 37 9Q44 19 31 27Q18 33 11 21Z','#ce986b')+p('M9 -3L18 -16L24 -13L19 -4Z','#e5ad74')+p('M26 -27L35 -35L42 -28L35 -23Z','#dfaa76'),
+  veins:'M4 3Q22 -12 49 -38M13 -6L21 -24M24 -12L35 -31M26 -11L48 -15M5 8Q22 11 40 9M10 12L18 28M19 12L30 28M26 13L42 19',
+  marks:p('M39 -36L48 -33L46 -27L39 -29Z','#f3e9d6')+p('M49 -25L54 -24L51 -19L46 -19Z','#f3e9d6')+p('M43 -16L47 -14L43 -10L39 -12Z','#f4e4ce')+dots([[19,22,2.4],[25,25,2.6],[32,23,2.7],[37,17,2.3]],'#4a3831')+dots([[25,25,.8],[32,23,.8]],'#b2bac0'),
+  hatch:'M10 -2L18 -12M15 -2L23 -11M28 -4L36 -9M12 12L17 20M17 12L23 21M24 12L29 19'
+ },
+ cabbageWhite:{
+  fore:'M1 -6C7 -25 21 -39 40 -44Q56 -45 58 -33Q59 -20 44 -10L2 8Z',
+  hind:'M2 6Q19 0 34 7C49 15 45 30 29 35Q11 38 5 22Z',
+  base:'#827c68',body:'#6d6d58',
+  pigment:p('M3 -6Q19 -39 40 -42Q54 -43 56 -32Q51 -17 30 -7L4 6Z','#eee6cd')+p('M4 7Q20 1 34 9Q44 17 37 28Q22 39 10 25Z','#e2ddbc')+p('M8 6Q19 5 30 9L17 27Z','#b9ba8e'),
+  veins:'M4 2Q24 -13 53 -36M14 -6L22 -29M24 -13L37 -37M30 -13L52 -22M5 8Q21 13 40 17M10 10L18 31M19 13L29 31',
+  marks:p('M40 -43Q56 -45 58 -33L52 -24L46 -30L42 -36Z','#57574e')+dots([[30,-17,3.2],[38,-9,2.6],[34,11,1.8]],'#817c66'),
+  hatch:'M11 -5L17 -15M15 -5L22 -16M24 -7L32 -18M13 11L18 21M18 11L23 23M23 13L29 25'
+ },
+ peacock:{
+  fore:'M1 -7Q11 -33 31 -41Q45 -49 55 -37L54 -30L59 -24L54 -17L56 -11Q43 -2 30 3L2 9Z',
+  hind:'M2 6Q21 -2 39 5L48 11L46 18L49 23L41 32L32 35L24 33L18 35Q6 25 2 6Z',
+  base:'#492e32',body:'#463632',
+  pigment:p('M5 -6Q20 -35 38 -40Q49 -42 52 -33Q52 -14 28 -3L5 5Z','#ae563b')+p('M6 7Q28 0 42 10Q46 22 32 29Q17 35 9 22Z','#a45a43')+p('M8 -4L22 -22L31 -26L19 -4Z','#d08b52'),
+  veins:'M4 3Q22 -10 49 -35M15 -6L22 -25M24 -12L35 -35M30 -12L50 -20M5 8Q23 13 43 12M11 12L19 29M19 12L32 28M29 13L43 24',
+  marks:eye(39,-25,10,['#d2a365','#4e3a39','#7593a5','#302f3b'])+eye(33,18,10,['#b49b76','#41343a','#688596','#2e313d'])+p('M36 -29Q42 -31 45 -26L41 -25Z','#e9d9b3')+p('M30 14Q35 12 38 16L34 17Z','#d7c5a8'),
+  hatch:'M10 -4L17 -16M15 -3L22 -15M21 -2L28 -12M11 11L16 21M16 11L23 25M21 11L26 22'
+ },
+ luna:{
+  fore:'M1 -8Q17 -32 48 -39Q61 -41 67 -33Q57 -17 38 -10L2 7Z',
+  hind:'M2 4Q24 -8 43 3Q51 11 41 20L31 23C43 38 33 45 44 55Q29 55 26 42Q23 27 15 25Q4 19 2 4Z',
+  base:'#708768',body:'#b2b89a',moth:true,
+  pigment:p('M4 -7Q27 -35 51 -37Q61 -37 63 -32Q46 -16 5 3Z','#c3d4a5')+p('M5 6Q24 -4 40 4Q47 11 34 20L28 22Q36 37 31 42L40 52Q29 46 25 35Q21 26 12 21Z','#b6c99c')+p('M12 -7Q29 -28 51 -32L41 -22L12 -4Z','#e3e5bb'),
+  veins:'M4 2Q27 -17 62 -33M16 -8L24 -25M29 -14L43 -31M6 6Q25 9 42 9M11 9L20 22M20 10Q28 20 30 33M26 27Q30 42 39 51',
+  marks:eye(37,-20,5.2,['#a27c69','#6d7761','#e6dfbd','#9baf9b'])+eye(28,10,5.5,['#977d65','#6d7761','#eadfbe','#a4b49c'])+lines('M2 -8Q29 -35 57 -39','#a16e79',2.2),
+  hatch:'M11 -6L21 -17M16 -5L27 -18M22 -7L35 -21M10 10L17 19M15 10L22 20M22 13L26 21'
+ },
+ rosyMaple:{
+  fore:'M1 -7Q10 -30 29 -36Q44 -39 50 -27Q55 -15 40 -5L2 9Z',
+  hind:'M2 5Q20 -3 32 4Q45 12 37 25Q25 35 13 27Q4 20 2 5Z',
+  base:'#a86f79',body:'#c9a36f',moth:true,
+  pigment:p('M4 -6Q15 -28 29 -34L35 -25L24 -15L42 -11L34 -3L5 5Z','#e5c78c')+p('M5 6Q18 1 30 5L32 14Q23 25 13 23Z','#f0d59c')+p('M28 -35Q43 -40 50 -27L45 -17L38 -21L35 -25Z','#c78391')+p('M28 6Q43 11 37 25Q24 34 15 27L21 21L31 15Z','#cb8790'),
+  veins:'M4 2Q23 -12 46 -27M14 -6L22 -24M22 -11L35 -28M24 -9L43 -13M5 8Q19 12 36 12M11 11L17 25M20 12L28 25',
+  marks:lines('M8 -6Q18 -24 28 -31M8 9Q17 22 27 23','#f5d9a1',1.3),
+  hatch:'M10 -5L16 -16M15 -4L22 -17M23 -4L31 -13M30 -4L38 -9M10 10L15 19M15 10L20 20M22 11L27 19'
+ }
+};
+export const species=Object.freeze(Object.keys(wings));
+export const creatureNames=Object.freeze({monarch:'Monarch',morpho:'Blue morpho',swallowtail:'Swallowtail',paintedLady:'Painted lady',cabbageWhite:'Cabbage white',peacock:'Peacock',luna:'Luna moth',rosyMaple:'Rosy maple moth',firefly:'Firefly'});
+function butterflyWing(w){
+ return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+
+ lines(w.veins,ink,.85)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
+ '<g opacity=".34">'+lines(w.fore,'#f6e3c5',.42)+lines(w.hind,'#f6e3c5',.42)+'</g>';
+}
+function body(w){
+ const antenna=w.moth?'M-1 -12Q-7 -25 -14 -25M1 -12Q7 -25 14 -25M-5 -18l-5 0m7 -3l-5 -1m12 1l5 -1m-3 4l5 0':'M-1 -12Q-3 -23 -10 -26M1 -12Q4 -22 10 -25';
+ return lines('M-2 -3L-8 3L-10 9M2 -3L8 2L11 8M-2 1L-7 9L-6 14M2 1L7 8L6 14M-1 5L-4 14M1 5L4 14',ink,.85)+
+ p('M-3 -8Q-7 -2 -4 5L-2 17Q0 21 2 17L4 5Q7 -2 3 -8Z',w.body,ink,.8)+
+ p('M-3 -9Q-5 -14 0 -15Q5 -14 3 -9Q0 -6 -3 -9Z',w.body,ink,.7)+
+ lines('M-3 4Q0 6 3 4M-2.6 8Q0 10 2.6 8M-2 12Q0 14 2 12M-1 -7L-2 0M1 -7L2 0','#d4c5a3',.6)+
+ lines(antenna,ink,.65)+(w.moth?'':dots([[-10,-26,1],[10,-25,1]],ink))+
+ dots([[-2.6,-12,.8],[2.6,-12,.8]],'#171b1b');
+}
+export function creatureArt(kind){
+ if(kind==='firefly')return '<g data-halo="" opacity="0"><circle cy="9" r="24" fill="url(#living-firefly-halo)"/></g>'+
+ '<g data-wing="left">'+p('M-2 -5Q-16 -13 -20 3Q-17 13 -2 6Z','#e3e5d5','#859087',.6)+lines('M-2 -4L-17 4M-8 -1L-12 8','#89998b',.55)+'</g>'+
+ '<g data-wing="right">'+p('M2 -5Q16 -13 20 3Q17 13 2 6Z','#e3e5d5','#859087',.6)+lines('M2 -4L17 4M8 -1L12 8','#89998b',.55)+'</g>'+
+ lines('M-3 -4L-10 -1L-12 4M3 -4L10 -1L12 4M-4 1L-10 8M4 1L10 8M-3 5L-6 13M3 5L6 13',ink,.9)+
+ p('M-5 -7Q-7 1 -4 10Q0 15 4 10Q7 1 5 -7Z','#766449',ink,.8)+
+ p('M-4 5Q0 8 4 5L4 11Q0 15 -4 11Z','#c9c784',ink,.6)+
+ '<g data-lantern="">'+p('M-3 7Q0 8 3 7L3 11Q0 14 -3 11Z','#fff5a8')+'</g>'+
+ p('M0 -8Q-7 -10 -6 0L-3 7L0 5L3 7L6 0Q7 -10 0 -8Z','#534b38',ink,.7)+
+ lines('M0 -7V5M-4 -5L-3 3M4 -5L3 3','#b4a16b',.65)+
+ p('M-5 -7Q-6 -13 0 -14Q6 -13 5 -7Z','#ad8054',ink,.7)+
+ lines('M-2 -13Q-8 -18 -10 -20M2 -13Q8 -18 10 -20',ink,.8);
+ const w=wings[kind];if(!w)throw new RangeError('Unknown creature');
+ const wing=butterflyWing(w);
+ return '<g data-wing="left" transform="scale(-1 1)">'+wing+'</g><g data-wing="right">'+wing+'</g>'+body(w);
+}
+export const creatureDefs='<radialGradient id="living-firefly-halo"><stop stop-color="#fff7ad" stop-opacity=".56"/><stop offset=".35" stop-color="#e0d984" stop-opacity=".18"/><stop offset="1" stop-color="#c5d887" stop-opacity="0"/></radialGradient>';
