@@ -315,3 +315,8 @@ test('dimensional spray pedicels have a continuous rachis and curved leaf bases 
  }
  assert.ok(assetMarkup('reliefGiftTag').includes('stroke="#69543e"'));
 });
+
+test('faceted full dimensional flowers use unique local continuous shading gradients',()=>{
+ for(const id of ['reliefPeony','reliefRanunculus','reliefGardenia','reliefCamellia','reliefMagnolia','reliefLisianthus','reliefCarnation']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('-outer-0-long'));assert.ok(a.includes('-outer-0-side'));assert.ok(a.includes('gradientUnits="userSpaceOnUse"'));assert.equal(a,assetMarkup(id));}
+ assert.notEqual(assetMarkup('reliefGardenia').replace(/#[0-9a-f]{6}/gi,'#color'),assetMarkup('reliefCamellia').replace(/#[0-9a-f]{6}/gi,'#color'));
+});

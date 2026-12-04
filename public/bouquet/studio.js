@@ -1,11 +1,12 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
 import {creatureArt} from './living-creatures.js?v=31';
 import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=12';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=13';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
 const svg = document.querySelector('#bouquet');
+let giftView=false;
 const controls = Object.fromEntries(
   ['arrangement', 'wrap', 'bow', 'kind', 'stem', 'x', 'y', 'angle', 'scale', 'undo', 'remove', 'reset', 'status']
     .map(id => [id, document.getElementById(id)]),
@@ -584,13 +585,14 @@ function syncQuick(){
  const movable=!!(item?.stem||item?.animal);
  for(const k of ['left','right','up','down','smaller','larger'])qButton(k).hidden=!movable;
  qButton('rotate').hidden=!item?.stem;qButton('motion').hidden=!item?.animal;
+ qButton('duplicate').hidden=!movable;qButton('duplicate').disabled=!!(item?.stem&&stems.length>=60||item?.animal&&creatureRoster(livingConfig).length>=12);
  if(item?.animal){const rest=(item.animal.behavior==='inherit'?livingConfig.behavior:item.animal.behavior)==='resting';const label=rest?'Animate':'Rest';if(qButton('motion').textContent!==label)qButton('motion').textContent=label;qButton('motion').setAttribute('aria-label',rest?'Animate selected creature':'Rest selected creature');}
  syncQuickHistory();
 }
 function chooseQuick(key,lock=false){
  quickKey=key;quickLocked=lock;
  const item=quickItems().find(a=>a.key===key);
- if(item?.stem)select(item.stem);else if(item)select(undefined);
+ if(item?.stem)select(item.stem);else select(undefined);
  syncQuick();
 }
 function targetKey(target){const item=target.closest('[data-instance],[data-ornament],.bloom');return !item?'':item.hasAttribute('data-instance')?'c:'+item.dataset.instance:item.hasAttribute('data-ornament')?'o:'+item.dataset.ornament:'s:'+item.dataset.id;}
@@ -602,6 +604,11 @@ qButton('undo').addEventListener('click',()=>{chooseQuick('');undo();syncQuick()
 qButton('redo').addEventListener('click',()=>{chooseQuick('');redo();syncQuick();});
 function quickEdit(action){
  const item=quickItems().find(a=>a.key===quickKey);if(!item)return;
+ if(action==='duplicate'){
+  if(item.stem&&stems.length<60){const t=item.stem;remember();const x=Math.max(36,Math.min(444,t.x+(t.x>420?-18:18))),y=Math.max(56,Math.min(430,t.y+(t.y>410?-14:14)));const copy=addStem(t.kind,x,y,t.angle,t.view,t.scale,t.palette,t.stage);refreshList(copy);paintLiving();chooseQuick('s:'+copy.id,true);controls.status.textContent=item.name+' duplicated.';}
+  else if(item.animal){const instances=creatureRoster(livingConfig),id=Array.from({length:12},(_,i)=>i).find(i=>!instances.some(a=>a.id===i));if(id!==undefined){editLiving({instances:[...instances,{...item.animal,id,dx:Math.max(-180,Math.min(180,item.animal.dx+12))}]});chooseQuick('c:'+id,true);controls.status.textContent=item.name+' duplicated.';}}
+  return;
+ }
  if(action==='delete'){
   if(item.stem){select(item.stem);chooseQuick('');controls.remove.click();}
   else if(item.animal){const old=creatureRoster(livingConfig),instances=old.filter(a=>a.id!==item.animal.id),pin=old[0]?.id===item.animal.id?-1:livingConfig.pin;chooseQuick('');editLiving({instances,pin});}
@@ -617,8 +624,8 @@ function quickEdit(action){
  }
  syncQuick();
 }
-for(const a of ['left','right','up','down','smaller','larger','rotate','motion','details','delete'])qButton(a).addEventListener('click',()=>quickEdit(a));
-document.addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select,button,[contenteditable]'))return;if(event.key==='Escape'&&quickKey){chooseQuick('');return;}if((event.key==='Delete'||event.key==='Backspace')&&quickKey){event.preventDefault();quickEdit('delete');}});
+for(const a of ['left','right','up','down','smaller','larger','rotate','motion','details','duplicate','delete'])qButton(a).addEventListener('click',()=>quickEdit(a));
+document.addEventListener('keydown',event=>{if(giftView||event.target.matches('input,textarea,select,[contenteditable]'))return;if(event.key==='Escape'&&quickKey){chooseQuick('');return;}if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==='d'&&quickKey){const item=quickItems().find(a=>a.key===quickKey);if(item?.stem||item?.animal){event.preventDefault();quickEdit('duplicate');}return;}if(event.target.matches('button,a')||event.ctrlKey||event.metaKey||event.altKey||!quickKey)return;const direction={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'}[event.key];if(direction){event.preventDefault();quickEdit(direction);}else if(event.key==='Delete'||event.key==='Backspace'){event.preventDefault();quickEdit('delete');}});
 
 const quickCreatureKind=document.getElementById('quick-creature-kind'),quickCreatureStatus=document.getElementById('quick-creature-status');
 quickCreatureKind.replaceChildren();
@@ -715,8 +722,8 @@ try {
       const clearance = ([x, y]) => Math.min(...stems.map(stem => Math.hypot(stem.x - x, stem.y - y)));
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
       const scale = kind === 'lychee' ? .85 : kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
-      refreshList(addStem(kind, x, y, kind==='lychee'?((stems.filter(t=>t.kind==='lychee').length*19)%37)-18:0, undefined, scale));
-      paintLiving();
+      const added=addStem(kind, x, y, kind==='lychee'?((stems.filter(t=>t.kind==='lychee').length*19)%37)-18:0, undefined, scale);
+      refreshList(added);paintLiving();chooseQuick('s:'+added.id,true);
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
@@ -823,11 +830,12 @@ try {
   });
   const shareField=document.getElementById('share-url'),shareStatus=document.getElementById('share-status'),openShare=document.getElementById('open-share-url');
   function designState(){const state=stateSnapshot();delete state.selectedIndex;return {v:1,...state};}
-  function generateShare(){const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify(designState()));if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
+  function generateShare(view='edit'){const url=new URL(location.href);url.searchParams.delete('view');if(view==='gift')url.searchParams.set('view','gift');url.hash='bouquet='+encodeURIComponent(JSON.stringify(designState()));if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     try{const url=generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
     catch(e){shareStatus.textContent=e.message;}
   });
+  document.getElementById('share-gift').addEventListener('click',async()=>{try{const url=generateShare('gift');try{await navigator.clipboard.writeText(url);shareStatus.textContent='Gift link copied. The recipient opens a clean bouquet reveal.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the gift URL, or open it to preview.';}}catch(e){shareStatus.textContent=e.message;}});
   const nativeShare=document.getElementById('native-share-bouquet');nativeShare.hidden=typeof navigator.share!=='function';
   nativeShare.addEventListener('click',async()=>{try{const url=generateShare();await navigator.share({title:'A bouquet for you',url});shareStatus.textContent='Share sheet completed.';}catch(e){if(e.name!=='AbortError')shareStatus.textContent=e.message||'Copy the link instead.';}});
   document.getElementById('save-design').addEventListener('click',()=>{
@@ -854,7 +862,7 @@ try {
   });
   controls.undo.addEventListener('click', undo);redoButton.addEventListener('click',redo);
   document.addEventListener('keydown', event => {
-    if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' || event.target.matches('input,textarea,select')) return;
+    if (giftView || !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'z' || event.target.matches('input,textarea,select')) return;
     if(event.shiftKey? !redoHistory.length:!history.length)return;
     event.preventDefault();
     if(event.shiftKey)redo();else undo();
@@ -885,6 +893,16 @@ try {
       if(location.hash.length>30000)throw Error('Link too large');
       const data=validateDesign(JSON.parse(decodeURIComponent(location.hash.slice(9))));
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
+      if(new URL(location.href).searchParams.get('view')==='gift'){
+       giftView=true;chooseQuick('');document.documentElement.classList.add('gift-view');
+       document.querySelector('.controls').inert=true;document.querySelector('.controls').hidden=true;
+       document.querySelector('.canvas-editor').hidden=true;document.querySelector('.canvas-history').hidden=true;
+       document.querySelector('header h1').textContent='A bouquet for you';
+       const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
+       panel.hidden=false;preview.hidden=true;note.textContent=message;
+       const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;
+       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;reveal.hidden=true;preview.focus({preventScroll:true});});
+      }
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }
 } catch (error) {

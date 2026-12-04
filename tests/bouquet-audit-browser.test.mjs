@@ -65,6 +65,22 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('#catalog-search').fill('');
   // All 218 typed identities stay discoverable, including colliding raw keys.
   for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
+  // Direct duplication preserves source settings and undo; recipient link is a separate presentation.
+  const countBefore=await page.locator('#blooms>.bloom').count();
+  await page.locator('#kind button[data-asset-id="stem:lychee"]').click();
+  const originalPose=await page.locator('#blooms>.bloom').last().getAttribute('data-living-anchor');
+  await page.locator('#quick-duplicate').click();assert.equal(await page.locator('#blooms>.bloom').count(),countBefore+2);
+  assert.notEqual(await page.locator('#blooms>.bloom').last().getAttribute('data-living-anchor'),originalPose);
+  await page.locator('#quick-undo').click();assert.equal(await page.locator('#blooms>.bloom').count(),countBefore+1);
+  await page.locator('#quick-redo').click();assert.equal(await page.locator('#blooms>.bloom').count(),countBefore+2);
+  await page.locator('#gift-message').fill('A gift for you');await page.locator('#gift-message').dispatchEvent('change');
+  await page.locator('#share-gift').click();const giftUrl=await page.locator('#share-url').inputValue();assert.equal(new URL(giftUrl).searchParams.get('view'),'gift');
+  const recipient=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+  await recipient.goto(giftUrl);await recipient.locator('#gift-reveal').waitFor();assert.equal(await recipient.locator('.controls').isVisible(),false);assert.equal(await recipient.locator('#preview').isVisible(),false);
+  await recipient.screenshot({path:out+'/recipient-before-open.png'});await recipient.locator('#gift-reveal').click();assert.equal(await recipient.locator('#preview').isVisible(),true);assert.equal(await recipient.locator('#gift-note').textContent(),'A gift for you');
+  assert.equal(await recipient.locator('#blooms>.bloom').count(),countBefore+2);assert.equal(new URL(await recipient.locator('#gift-edit').getAttribute('href')).searchParams.has('view'),false);
+  await recipient.screenshot({path:out+'/recipient-opened.png'});await recipient.close();
+  await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();
   // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
   // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
   for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){

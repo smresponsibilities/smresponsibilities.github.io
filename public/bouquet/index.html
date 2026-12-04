@@ -15,10 +15,11 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=31">
+<link rel="stylesheet" href="./studio.css?v=32">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
+  <section id="gift-view" hidden aria-label="Your bouquet"><button type="button" id="gift-reveal">Open your bouquet</button><p id="gift-note" hidden></p><a id="gift-edit">Make your own version</a></section>
   <div class="studio">
     <div class="canvas" id="preview" tabindex="-1" aria-label="Bouquet preview">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
@@ -259,7 +260,7 @@
         <div class="quick-heading"><label for="quick-target">Quick edit</label><select id="quick-target" aria-label="Choose an item to edit"><option value="">Tap or hover an item</option></select><button type="button" id="quick-close" aria-label="Clear selection" hidden>×</button></div>
         <div id="quick-actions" hidden>
           <div class="quick-action-row"><button type="button" id="quick-left" aria-label="Move left" title="Move left">←</button><button type="button" id="quick-right" aria-label="Move right" title="Move right">→</button><button type="button" id="quick-up" aria-label="Move up" title="Move up">↑</button><button type="button" id="quick-down" aria-label="Move down" title="Move down">↓</button><button type="button" id="quick-smaller" aria-label="Make smaller" title="Make smaller">−</button><button type="button" id="quick-larger" aria-label="Make larger" title="Make larger">+</button><button type="button" id="quick-delete" aria-label="Delete selected item">Delete</button></div>
-          <div class="quick-action-row"><button type="button" id="quick-rotate" title="Rotate selected stem">Rotate</button><button type="button" id="quick-motion" title="Change selected creature's motion">Rest</button><button type="button" id="quick-details">More controls</button></div>
+          <div class="quick-action-row"><button type="button" id="quick-rotate" title="Rotate selected stem">Rotate</button><button type="button" id="quick-motion" title="Change selected creature's motion">Rest</button><button type="button" id="quick-duplicate" title="Duplicate selected item (Ctrl/⌘ D)">Duplicate</button><button type="button" id="quick-details">More controls</button></div>
         </div>
       </div>
     </div>
@@ -283,7 +284,7 @@
         <legend>Share your bouquet</legend>
         <label for="share-url">Editable bouquet URL</label>
         <input id="share-url" type="url" readonly placeholder="Generate a link to this bouquet" aria-label="Generated shareable bouquet URL">
-        <div class="row"><button id="share-bouquet" type="button">Copy link</button><button id="native-share-bouquet" type="button" hidden>Share link</button><a id="open-share-url" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a></div>
+        <div class="row"><button id="share-bouquet" type="button">Copy link</button><button id="share-gift" type="button">Copy gift link</button><button id="native-share-bouquet" type="button" hidden>Share link</button><a id="open-share-url" target="_blank" rel="noopener noreferrer" hidden>Open link ↗</a></div>
         <div class="row"><button id="save-design" type="button">Save design JSON</button><button id="load-design" type="button">Import design</button><input id="design-file" type="file" accept=".json,application/json" hidden></div>
         <p class="hint" id="share-status" role="status" aria-live="polite">Anyone with the generated URL can recreate the bouquet and read its gift message. No account or upload needed.</p>
       </fieldset>
@@ -401,6 +402,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=38"></script>
+<script type="module" src="./studio.js?v=39"></script>
 <script type="module" src="./export.js?v=32"></script>
 </html>

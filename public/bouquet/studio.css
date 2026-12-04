@@ -182,3 +182,12 @@ li + li { margin-top: .45em; }
 
 .dynamic-tile svg{width:56px;height:56px}.dynamic-tile{min-height:96px}
 #catalog-count{margin:0}
+
+/* Recipient-only mode is presentation, not access control: editable URL remains available. */
+.gift-view .studio{display:block;max-width:620px;margin:auto}
+.gift-view #preview{position:relative;top:auto}
+.gift-view #bouquet{pointer-events:none;max-height:75vh}
+.gift-view [hidden]{display:none!important}
+#gift-view:not([hidden]){display:grid;justify-items:center;gap:12px;text-align:center;margin:16px auto;max-width:620px}
+#gift-view #gift-reveal{padding:12px 24px;background:#493c35;border-color:#d9be8b;color:#fff1d6}
+#gift-note{white-space:pre-wrap;overflow-wrap:anywhere;color:#f6e6ca;font:1.15rem Georgia,serif;margin:0}

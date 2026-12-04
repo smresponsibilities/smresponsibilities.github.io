@@ -48,3 +48,28 @@ Independent artifact decoding: GIF 480x600, 50 frames, 4,000 ms, loop=0 (infinit
 New research: [Montana Natural Heritage Program botanical terminology](https://mtnhp.mt.gov/resources/botany/terminology) and [UBC E-Flora glossary](https://linnet.geog.ubc.ca/biodiversity/eflora/ifbc_glossary.html) define pedicel, rachis and petiole; translated directly into continuous shared-axis geometry. [W3C SVG paths](https://www.w3.org/TR/svg-paths/) informs exact quadratic coordinate attachment. [SVG paint servers](https://www.w3.org/TR/SVG/pservers.html) supports later smooth shading review. [W3C WebCodecs](https://www.w3.org/TR/webcodecs/) and [MDN VideoFrame timestamp](https://developer.mozilla.org/en-US/docs/Web/API/VideoFrame/timestamp) establish explicit microsecond timestamp approach for future deterministic encoding; no muxer added yet. Total ledger 18 entries, not 50.
 
 Next: inspect new run, compare new browser captures against six actual before sheets. Round 1 is only complete after actual after images inspected. Remaining rounds, all original/background variants, species-specific motion, presets, export parity, performance and browser coverage remain open.
+
+
+## Competitive review and visual round 2 candidate
+
+Run 47427066069 passed every step; artifact 15891861550 (152,612,041 bytes), PR head 04ef5155ab49e3e4baddbb6bc54a3e61a4d5d383, actual tested merge checkout e9d87c4b3b9a5addb08ca671095b5fa77071d1c9. Browser captures show connected upper flower stalks, connected vine leaf bases, brown accessory supports. Enlarged ivory sheets for both collections reviewed (89 choices each); no blanket claim of every background or every creature phase manually inspected. Round 1 closes for these specific changes. Actual 10/30/60 scene mean DOM update times 3.7625/3.2083/4.4292 ms (24 samples each); nodes 16171/16296/16484; defs nodes 14220 each; heap counter 12.7 MB each (coarse Chromium metric). Not complete frame/render/GPU timing.
+
+Competitive primary sources, accessed 2026-12-05:
+- https://www.virtualbouquetmaker.com/ — recipient preview, envelope reveal, basket, QR, longer letter, browser drafts, story image. Prioritize clean recipient view and opt-in local drafts; no server-side links required.
+- https://www.virtualbouquetmaker.com/help — expiry, gift controls; our fragment URLs are snapshots, not revocable links.
+- https://thebouquet.me/ — gift box reveal and personal message. Implement simple original reveal, no copied art.
+- https://thebouquet.me/showcase — public showcase; only opt-in curated local presets recommended (privacy).
+- https://thebouquet.me/supporter — voice notes and handwriting; defer storage/audio uploads, avoid autoplay.
+- https://mydayflower.com/bouquet — vase, tiers, recipient name, photo, browser draft; vase and draft are gaps.
+- https://flos.garden/ — vase, basket, mirroring, bread accents, florist reference, bilingual content; mirroring and containers warrant schema-safe work.
+- https://mydigitalbouquet.com/ — music and longer card, no account; optional music only with user gesture and original/public-domain audio, not yet implemented.
+- https://apps.apple.com/in/app/florelle-flower-bouquet-maker/id6830861946 — story/square exports, inspiration by occasion/color, multiple languages; export canvas options and preset browsing needed.
+- https://www.myguldasta.com/blog/make-your-own-bouquet-online — staged reveal and letter; simple accessible reveal first.
+- https://dmplease.com/experiences/build-your-bouquet — hidden flower messages/media; defer large media and privacy-sensitive features.
+- https://www.canva.com/help/add-elements/ — duplicate and multiselect. Add direct duplicate stem/creature, keep original IDs and offsets.
+- https://www.canva.com/en_in/help/canva-keyboard-shortcuts/ — Ctrl/Cmd+D, grouping, locking; add duplicate and arrow nudge without intercepting text inputs.
+- https://www.canva.com/en_in/help/finding-and-arranging-layers/ — layers panel and overlap resolution. Existing quick dropdown helps but visual layer panel missing.
+- https://www.canva.com/help/layer-group-align/ — alignment/group actions; defer until selection state and undo model support it.
+- https://www.canva.com/en_in/help/lock-and-unlock-elements/ — lock objects and multi-select; defer schema work.
+
+BQ-010: real enlarged ivory contact sheets show faceted multi-ring relief flowers; replace flat polygon buckets for full blooms with a continuous sampled-normal longitudinal gradient plus lateral shading and smoothed projected edge, species-specific profile selection, unique deterministic local gradient IDs. Original art and approved lychee remain untouched. Needs actual after-image inspection. BQ-011: dedicated duplicate action and keyboard nudging, clear stale selection, newly added stem selected; browser regression added. BQ-012: separate gift link with explicit recipient reveal and safe textContent note; existing editable URLs unchanged, gift view is presentation not authorization. Browser mobile test verifies reveal and retained layout. Other gaps: local drafts, favorites/recent, full letter/recipient names, containers, flip/lock/group, layer panel, story/square/transparent output, deterministic MP4, accessible keyboard drag parity, QR, curated 3D layouts and SEO/occasion pages. Not all are justified for immediate scope; no public gallery or remote storage added. 16 competitive sources added to ledger (34 cumulative including previous 18), not full 50 technical research completion.
