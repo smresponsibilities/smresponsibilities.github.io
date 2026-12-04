@@ -100,3 +100,6 @@ test('every creature has a continuous rendered position and rotation across the 
 });
 
 test('all 14 ornament material definitions are isolated by gallery/scene instance',()=>{for(const kind of Object.keys(ornamentNames)){const a=ornamentArt(kind,'gallery-'+kind),b=ornamentArt(kind,'scene-'+kind);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.ok(ids.length>0,kind);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')));for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),kind);assert.ok(!/<image|<script|NaN|undefined/.test(a));}});
+
+import {ribbonTailPose} from '../public/bouquet/living-scene.js';
+test('independent ribbon tail sway closes exactly and has a stationary disabled state',()=>{for(const side of [-1,1]){assert.deepEqual(ribbonTailPose(0,1,side),ribbonTailPose(1,1,side));for(let i=0;i<240;i++){const p=ribbonTailPose(i/240,1,side);assert.ok(Math.abs(p.angle)<=3.7&&p.stretch>=.988&&p.stretch<=1.012);const off=ribbonTailPose(i/240,0,side);assert.equal(Math.abs(off.angle),0);assert.equal(off.stretch,1);}}assert.notDeepEqual(ribbonTailPose(.3,1,-1),ribbonTailPose(.3,1,1));});

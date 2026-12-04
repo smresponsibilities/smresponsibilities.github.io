@@ -1,8 +1,8 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=33';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=34';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=32';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=14';
-import {bowNames, bowMarkup} from './bow-art.js?v=3';
+import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
 import {curatedPresets} from './curated-presets.js?v=2';
@@ -212,7 +212,8 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
   const isAccessory = catalog[kind]?.category === 'Accessories' || catalog[kind]?.category === '3D accessories';
   const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
-  branch.append(stalk, ...leaves);
+  const stemHighlight=element('path',{fill:'none',stroke:isAccessory?'#d6ba86':kind==='lychee'?'#b38a56':'#b0bf78','stroke-width':.65,'stroke-opacity':.63,'stroke-linecap':'round','pointer-events':'none','data-stem-highlight':''});
+  branch.append(stalk,stemHighlight,...leaves);
   // New accessories use a florist support continuous with their local mount.
   if(isAccessory){stalk.setAttribute('stroke','#927b55');stalk.setAttribute('stroke-linecap','round');}
   if(kind==='lychee'){stalk.setAttribute('stroke','#795839');stalk.setAttribute('stroke-linecap','round');}
@@ -295,6 +296,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   const tuckY = tieY - Math.min(51, height * .24);
   stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
+  branch.querySelector('[data-stem-highlight]')?.setAttribute('d',stalk.getAttribute('d'));
   stalk.setAttribute('stroke-width', catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
@@ -372,7 +374,7 @@ function renderBow() {
   for(const node of [custom,...wraps.map(w=>document.getElementById(w+'-default-bow'))]){if(bowHue)node.setAttribute('filter','url(#bow-tint)');else node.removeAttribute('filter');}
   const tails=art?document.getElementById(art)?.querySelector('[data-bow-tails]'):null;
   document.getElementById('bow-tails').disabled=!tails;
-  if(tails)tails.setAttribute('transform','scale(1 '+bowTails+')');
+  if(tails){tails.dataset.tailLength=String(bowTails);tails.setAttribute('transform','scale(1 '+bowTails+')');}
   const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
   const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
   for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
@@ -1012,7 +1014,8 @@ try {
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
        panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;document.querySelector('.studio').after(panel);
        const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;
-       reveal.addEventListener('click',()=>{preview.hidden=false;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;preview.focus({preventScroll:true});});
+       const completeReveal=()=>{panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;preview.focus({preventScroll:true});};
+       reveal.addEventListener('click',()=>{if(panel.classList.contains('opening')||panel.classList.contains('revealed'))return;if(giftReveal==='simple'||motionPreference.matches){completeReveal();return;}reveal.disabled=true;panel.classList.add('opening');panel.setAttribute('aria-busy','true');setTimeout(completeReveal,560);});
       }
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }

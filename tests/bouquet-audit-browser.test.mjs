@@ -65,6 +65,14 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('#catalog-search').fill('');
   // All 218 typed identities stay discoverable, including colliding raw keys.
   for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
+  // Material and motion evidence: actual editor, all existing wrap and bow options.
+  const beforeWrap=await page.locator('#wrap').inputValue(),beforeBow=await page.locator('#bow').inputValue();
+  for(const id of ['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen','ceramic-vase','wicker-basket']){await page.selectOption('#wrap',id);assert.equal(await page.locator('#'+id+'-front').isVisible(),true);await page.locator('#bouquet').screenshot({path:out+'/finish-wrap-'+id+'.png'});}
+  await page.selectOption('#wrap',beforeWrap);
+  for(const id of ['doubleLoop','organza','velvet','longTail','pomPom','twoTone','lace','frenchKnot','rosette','gingham','pearl','curled']){await page.selectOption('#bow',id);await page.locator('#bouquet').screenshot({path:out+'/finish-bow-'+id+'.png'});}
+  await page.selectOption('#bow','longTail');
+  const ribbon=await page.evaluate(async()=>{const svg=document.querySelector('#bouquet'),{renderLivingScene}=await import('/bouquet/living-scene.js?v=34'),base=JSON.parse(svg.dataset.livingConfig),cfg={...base,enabled:true,flowerMotion:true,wind:.85},sample=(phase)=>{renderLivingScene(svg,phase,cfg);const tails=[...svg.querySelectorAll('#bow-art-longTail [data-ribbon-tail-side]')].map(n=>n.getAttribute('transform'));const paths=[...svg.querySelectorAll('#stems > g')].map(n=>n.querySelector('[data-living-path]').getAttribute('d')===n.querySelector('[data-stem-highlight]').getAttribute('d'));return {tails,paths};};const zero=sample(0),mid=sample(.27),end=sample(1);renderLivingScene(svg,0,base);return {zero,mid,end};});
+  assert.equal(ribbon.zero.tails.length,2);assert.deepEqual(ribbon.zero,ribbon.end);assert.notDeepEqual(ribbon.zero.tails,ribbon.mid.tails);assert.ok(ribbon.mid.paths.every(Boolean));await page.selectOption('#bow',beforeBow);
   // Direct duplication preserves source settings and undo; recipient link is a separate presentation.
   const countBefore=await page.locator('#blooms>.bloom').count();
   await page.locator('#kind button[data-asset-id="stem:lychee"]').click();

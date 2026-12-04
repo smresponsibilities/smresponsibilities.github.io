@@ -60,8 +60,8 @@ export function evaluateScene(config,t){
   creatures.push({id:i,kind,phaseOffset:a,flightCycles:speed,dx:instance.dx,dy:instance.dy,crawler,woodland,motion,wood,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*instance.size*(.7+r(9)*.5)*(r(8)<c.depth?.92:1),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
  }
  for(let i=0;i<c.particles;i++){
-  const r=k=>random(c.seed,i+90,k),u=phaseAt(phase*(presets[c.preset].atmosphere==='rain'?3:1)+r(0)),angle=q+r(1)*TAU;
-  particles.push({x:20+r(2)*440+12*Math.sin(angle),y:-20+u*640,angle:presets[c.preset].atmosphere==='rain'?12:Math.sin(angle)*50,opacity:Math.sin(Math.PI*u)**2*(.28+r(3)*.42),scale:.55+r(4)*.7,kind:presets[c.preset].atmosphere});
+  const r=k=>random(c.seed,i+90,k),kind=presets[c.preset].atmosphere,u=phaseAt(phase*(kind==='rain'?3:1)+r(0)),angle=q+r(1)*TAU,drift=kind==='rain'?3:kind==='pollen'?8:kind==='seeds'?17:14;
+  particles.push({x:20+r(2)*440+drift*Math.sin(angle)+drift*.28*Math.sin(2*angle+r(5)*TAU),y:-20+u*640,angle:kind==='rain'?12:Math.sin(angle)*43+12*Math.sin(2*angle+r(6)*TAU),opacity:Math.sin(Math.PI*u)**2*(.28+r(3)*.42),scale:.55+r(4)*.7,kind,flutter:kind==='petals'||kind==='leaves'||kind==='seeds'?.55+.45*Math.abs(Math.cos(2*angle)):1});
  }
  return {creatures,particles,phase};
 }
@@ -147,6 +147,7 @@ function applyWind(root,c,phase){
   bloom.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(a)+') scale('+scale+')');
   bloom.dataset.livingPose=pose.base.join(' ');
   stalk.setAttribute('d','M'+sx+' '+sy+'C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+tx+' '+ty);
+  branch.querySelector('[data-stem-highlight]')?.setAttribute('d',stalk.getAttribute('d'));
   for(const leaf of branch.querySelectorAll('[data-living-leaf]')){
    const [t,angle,scale]=leaf.dataset.livingLeaf.split(' ').map(Number),u=1-t;
    const lx=u**3*sx+3*u*u*t*c1x+3*u*t*t*c2x+t**3*tx,ly=u**3*sy+3*u*u*t*c1y+3*u*t*t*c2y+t**3*ty;
@@ -187,6 +188,15 @@ export function creaturePlacement(a,phase,anchor=null,pinned=false){
  }
  return {x:clamp(x+a.dx,10,470),y:clamp(y+a.dy,10,575),angle,rest};
 }
+// Ribbon motion is periodic, shares flower-wind control and does not alter the knot.
+export function ribbonTailPose(phase,wind,side){const q=TAU*phaseAt(phase),w=clamp(wind,0,1),sign=side<0?-1:1;return {angle:w*(2.6*Math.sin(q+sign*.65)+1.1*Math.sin(2*q-sign*.4)),stretch:1+w*.012*Math.sin(q*2+sign*.7)};}
+function applyRibbonWind(root,c,phase){
+ const href=root.querySelector('#custom-bow-art')?.getAttribute('href');if(!href||!/^#[a-zA-Z0-9_-]+$/.test(href))return;
+ const tails=root.querySelector(href)?.querySelector('[data-bow-tails]');if(!tails)return;
+ const length=Number(tails.dataset.tailLength)||1,wind=flowerWind(c),parts=tails.querySelectorAll('[data-ribbon-tail-side]');
+ if(parts.length){tails.setAttribute('transform','scale(1 '+length+')');for(const part of parts){const pose=ribbonTailPose(phase,wind,Number(part.dataset.ribbonTailSide));part.setAttribute('transform','rotate('+fmt(pose.angle)+') scale(1 '+fmt(pose.stretch)+')');}}
+ else{const pose=ribbonTailPose(phase,wind,1);tails.setAttribute('transform','rotate('+fmt(pose.angle*.65)+') scale(1 '+fmt(length*pose.stretch)+')');}
+}
 export function renderLivingScene(root,t,input){
  const c=normalizeConfig(input),s=evaluateScene(c,t),layers=init(root,c);
  root.dataset.livingConfig=JSON.stringify(c);root.dataset.livingPhase=String(s.phase);
@@ -199,12 +209,12 @@ export function renderLivingScene(root,t,input){
  layers.atmosphere.setAttribute('opacity',c.enabled?String(c.glow):'0');
  root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
  layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*(c.preset==='vintage'?.12:.40):0);
- applyWind(root,c,s.phase);
+ applyWind(root,c,s.phase);applyRibbonWind(root,c,s.phase);
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
   const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail'&&!a.woodland,target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
-  const leaves=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory!=='Flowers');
+  const leaves=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Greenery');
   const perch=['dragonfly','damselfly','morpho','luna','rosyMaple','ladybird','beetle','firefly'].includes(a.kind)&&leaves.length?leaves:anchors;
   const anchor=a.kind==='snail'||a.woodland?null:target?.dataset.livingCategory==='Flowers'?target:perch[a.anchor%perch.length];
   const pose=anchor?(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number):null;
@@ -241,7 +251,7 @@ export function renderLivingScene(root,t,input){
   const tr=kind==='frame'?'translate(240 300) scale(3.3 5.8)':kind==='nouveau'?'translate(30 42) rotate(20) scale(.72)':'translate('+x+' '+y+') rotate('+fmt(angle)+') scale(.72)';g.setAttribute('transform',tr);
  }
  for(const g of layers.effects.children){const a=s.particles[Number(g.dataset.particle)];if(!a)continue;
-  g.setAttribute('transform','translate('+fmt(a.x)+' '+fmt(a.y)+') rotate('+fmt(a.angle)+') scale('+fmt(a.scale)+')');g.setAttribute('opacity',fmt(a.opacity));
+  g.setAttribute('transform','translate('+fmt(a.x)+' '+fmt(a.y)+') rotate('+fmt(a.angle)+') scale('+fmt(a.scale*a.flutter)+' '+fmt(a.scale)+')');g.setAttribute('opacity',fmt(a.opacity));
  }
  // Disable independent CSS clocks, including on serialized SVG clones.
  let i=0;

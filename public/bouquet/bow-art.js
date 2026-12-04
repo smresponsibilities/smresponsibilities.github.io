@@ -39,9 +39,9 @@ export function bowMarkup(id){
   const shape=side===1?(long?'M-8 0C-17 30 -42 48 -31 100L-47 86 -64 94C-64 55 -38 18 -19 0Z':'M-7 0C-19 21 -40 44 -34 75L-49 65 -66 72C-60 38 -39 14 -18 0Z'):(long?'M-7 0C-16 25 -51 56 -45 106L-57 94 -70 102C-72 60 -44 17 -19 0Z':'M-7 0C-15 24 -46 36 -41 70L-54 60 -66 67C-63 40 -38 15 -18 0Z');
   const clip='ribbon-tail-'+id+'-'+(side===1?'l':'r');defs+='<clipPath id="'+clip+'">'+p(shape,'white')+'</clipPath>';
   let grain='';for(let i=0;i<18;i++){const t=i/17;grain+='M'+q(-7-13*t)+' 0C'+q(-19-16*t)+' 25 '+q(-35-20*t)+' 48 '+q(-30-36*t)+' '+(long?105:75);}
-  return group(p(shape,surface,edge)+p('M-18 0Q-44 23 -49 52Q-37 32 -10 0Z',dark,'opacity=".22"')+
+  return '<g data-ribbon-tail-side="'+side+'">'+group(p(shape,surface,edge)+p('M-18 0Q-44 23 -49 52Q-37 32 -10 0Z',dark,'opacity=".22"')+
   '<g clip-path="url(#'+clip+')">'+l(grain,dark,.4,.28)+l(long?'M-13 5C-23 39 -50 56 -43 89':'M-13 5C-23 27 -48 42 -44 65',light,1.8,.74)+'</g>'+
-  l(long?'M-19 8Q-35 31 -44 50':'M-19 8Q-37 26 -43 46',dark,.85,.54),'scale('+side+' 1)');
+  l(long?'M-19 8Q-35 31 -44 50':'M-19 8Q-37 26 -43 46',dark,.85,.54),'scale('+side+' 1)')+'</g>';
  };
  const shaped=(markup,t='')=>group(group(markup,'scale('+loopX+' '+loopY+')'),t);
  let art='';
