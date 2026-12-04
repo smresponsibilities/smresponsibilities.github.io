@@ -63,3 +63,30 @@ jobs:
           path: artifacts/bouquet/
           if-no-files-found: ignore
           retention-days: 7
+
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Cross-browser gift and export smoke
+        env:
+          BOUQUET_ENGINE: ${{ matrix.engine }}
+        run: node --test tests/bouquet-cross-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-cross-browser-${{ matrix.engine }}
+          path: artifacts/bouquet/cross-browser/
+          if-no-files-found: ignore
+          retention-days: 7

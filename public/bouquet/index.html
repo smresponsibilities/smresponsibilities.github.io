@@ -15,11 +15,11 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=35">
+<link rel="stylesheet" href="./studio.css?v=36">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
-  <section id="gift-view" hidden aria-label="Your bouquet"><button type="button" id="gift-reveal">Open your bouquet</button><p id="gift-note" hidden></p><p id="gift-full-letter" hidden></p><p id="gift-from" hidden></p><a id="gift-edit">Make your own version</a></section>
+  <section id="gift-view" hidden aria-label="Your bouquet"><button type="button" id="gift-reveal">Open your bouquet</button><p id="gift-note" hidden></p><p id="gift-full-letter" hidden></p><p id="gift-from" hidden></p><button id="gift-play-music" type="button" hidden>Play chime</button><audio id="gift-voice" controls preload="none" hidden aria-label="Gift voice note"></audio><a id="gift-edit">Make your own version</a></section>
   <div class="studio">
     <div class="canvas" id="preview" tabindex="-1" aria-label="Bouquet preview">
       <svg id="bouquet" viewBox="0 0 480 600" role="group" aria-label="Editable bouquet">
@@ -317,6 +317,7 @@
         <div class="row"><button type="button" id="living-pause">Pause</button><button type="button" id="living-reset">Reset animation</button></div>
         <p class="hint">Reduced-motion preference stops automatic playback. Animated exports use the selected loop.</p>
       </details>
+      <details id="inspiration-panel"><summary>Curated inspiration gallery</summary><p class="hint">Seven public studio-authored designs. Thumbnails are static compositions; open one to see its full wrap and living scene. Your private gifts are never posted.</p><div id="inspiration-grid"></div></details>
       <label for="arrangement">Arrangement</label>
       <select id="arrangement">
         <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
@@ -364,7 +365,7 @@
       <div class="row"><button id="density-remove" type="button">Fewer stems</button><button id="density-add" type="button">More stems</button></div>
       <label for="gift-message">Gift message (optional)</label>
       <input id="gift-message" type="text" maxlength="48" placeholder="For someone special…">
-      <details><summary>Personal letter and names</summary><label for="gift-recipient">Recipient</label><input id="gift-recipient" maxlength="80" autocomplete="off"><label for="gift-sender">From</label><input id="gift-sender" maxlength="80" autocomplete="off"><label for="gift-letter">Letter (up to 1,000 characters)</label><textarea id="gift-letter" maxlength="1000" rows="5" placeholder="Write something personal…"></textarea><p class="hint">The letter appears on the gift reveal page, not in the short card printed on artwork.</p></details>
+      <details><summary>Personal letter and names</summary><label for="gift-recipient">Recipient</label><input id="gift-recipient" maxlength="80" autocomplete="off"><label for="gift-sender">From</label><input id="gift-sender" maxlength="80" autocomplete="off"><label for="gift-letter">Letter (up to 1,000 characters)</label><textarea id="gift-letter" maxlength="1000" rows="5" placeholder="Write something personal…"></textarea><p class="hint">The letter appears on the gift reveal page, not in the short card printed on artwork.</p><label for="gift-music">Optional gift music</label><select id="gift-music"><option value="none">None</option><option value="chime">Original gentle chime</option></select><button id="music-preview" type="button" disabled>Play chime</button><p class="hint">The recipient must choose to play audio. Music and voice are not included in image or video exports.</p><label for="voice-file">Voice note (up to 16 KB)</label><input id="voice-file" type="file" accept="audio/webm,audio/mp4,audio/ogg,audio/wav,audio/x-wav"><div class="row"><button id="voice-record" type="button">Record up to 6 seconds</button><button id="voice-stop" type="button" disabled>Stop</button><button id="voice-remove" type="button" disabled>Remove voice</button></div><audio id="voice-preview" controls preload="none" hidden aria-label="Voice preview"></audio><p id="voice-status" class="hint" role="status">Only record with permission. Audio is embedded in the gift link or JSON; anyone with it can listen. Large gifts may need JSON instead of QR.</p></details>
       <label for="seed">Arrangement seed</label>
       <input id="seed" type="text" value="bouquet" maxlength="80">
       <button id="shuffle" type="button">Generate variation</button>
@@ -412,6 +413,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=42"></script>
+<script type="module" src="./studio.js?v=43"></script>
 <script type="module" src="./export.js?v=34"></script>
 </html>
