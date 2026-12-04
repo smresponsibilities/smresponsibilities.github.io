@@ -289,7 +289,23 @@ function foliage(f,c,fill,id=''){
  if(f==='wheat')return base+seq(12,i=>g(leaf(21,5,fill,c[2])+line('M0 -18L0 -34',c[1],.7),'translate(0 '+(19-i*6)+') rotate('+(i%2?38:-38)+') scale('+(1-i*.035)+')'));
  return base+seq(f==='plume'?80:38,i=>{const y=-65+rnd(i,4)*(f==='plume'?98:42),x=(rnd(i,8)-.5)*(f==='plume'?48:22)*(1-Math.abs(y+30)/100);return line('M0 '+(y+9)+'Q'+x*.55+' '+(y-4)+' '+x+' '+(y-15),i%3===0?c[2]:c[1],.8+rnd(i)*1.2,.7)+ellipse(x,y-9,1.3,4,fill,'transform="rotate('+(x*1.5)+' '+x+' '+(y-9)+')"');});
 }
+function butterflyProfile(c){
+ const ink=mix(c[0],'#50363b',.35),light=mix(c[2],'#fff2de',.24),mid=mix(c[1],c[0],.15);
+ let a='';for(let i=0;i<2;i++){
+  const upper='M0 1C-10 -10 -14 -30 -32 -46C-48 -59 -62 -51 -57 -32C-54 -17 -37 -5 -21 0Q-8 6 0 1Z';
+  const lower='M0 2C-15 -4 -35 2 -42 14Q-48 26 -35 34C-22 43 -8 23 0 2Z';
+  let wing=path(lower,mid,'stroke="'+ink+'" stroke-width=".7"')+path('M0 2Q-23 5 -38 17Q-43 30 -33 34Q-17 37 0 2Z',c[0],'opacity=".36"')+path(upper,c[1],'stroke="'+ink+'" stroke-width=".8"')+path('M0 1Q-21 -9 -34 -29Q-47 -48 -55 -37C-50 -12 -18 4 0 1Z',light,'opacity=".66"');
+  wing+=path('M-32 -46C-48 -59 -62 -51 -57 -32Q-55 -21 -45 -14Q-52 -31 -48 -41Q-43 -47 -32 -46Z',ink,'opacity=".65"');
+  wing+=line('M0 1Q-23 -6 -52 -38M0 1Q-15 -19 -31 -44M-18 -13Q-32 -16 -46 -28M-27 -23Q-27 -34 -34 -43M0 2Q-23 10 -39 21M0 2Q-12 21 -27 34M-16 11Q-23 12 -33 16M-18 19Q-25 22 -32 29',ink,.67,.78);
+  for(let j=0;j<6;j++){const x=-50+j*3,y=-35-j*.7;wing+=ellipse(x,y,1.3,.8,light,'transform="rotate(30 '+x+' '+y+')"');}
+  wing+=ellipse(-31,22,5,6,ink,'opacity=".64"')+ellipse(-31,22,3,3.7,c[2])+circle(-30.5,21.4,1.6,ink);
+  a+=g(wing,i?'rotate(9) scale(-.91 1.04)':'rotate(-5)');
+ }
+ return a+ellipse(0,1,2.8,17,ink)+ellipse(0,-13,3.6,5,ink)+line('M0 -15Q-6 -29 -13 -32M0 -15Q5 -28 12 -30',ink,1.05)+circle(-13,-32,1.15,ink)+circle(12,-30,1.15,ink)+line('M-1 -9L-1 13',light,.7,.68);
+}
+
 function accessory(f,c,fill){
+ if(f==='butterfly')return butterflyProfile(c);
  const heart='M0 19C-48 -12 -23 -39 0 -17C23 -39 48 -12 0 19Z';
  if(f==='tag'||f==='card'||f==='letter'){
  let out=f==='tag'?path('M-36 -24L-18 -43H22L38 -24V44H-36Z',fill,'stroke="'+c[0]+'" stroke-width="1.2"')+circle(0,-32,4,c[0])+line('M0 -32Q-30 -60 -2 -55',c[0],2):'<rect x="-49" y="-33" width="98" height="66" rx="5" fill="'+fill+'" stroke="'+c[0]+'" stroke-width="1.2"/>';
@@ -687,9 +703,9 @@ function mountedAccessory(f,c,fill,art){
   mount=wire(0,8);
   face=g(art,'rotate(-12)')+ellipse(0,12,3,6,'#7b614d');
  }else if(f==='pearls'){
-  mount=wire(-63,-20)+wire(63,-20);
+  mount=wireStem('M0 76Q-3 48 0 28',1.15);
   let strand='M-63 -20';for(let i=1;i<=20;i++)strand+='L'+q(-63+i*6.3)+' '+q(-20+49*Math.sin(i*Math.PI/20));
-  face=wireStem(strand,1.35)+art+circle(-63,-20,2.2,'#a38a58')+circle(63,-20,2.2,'#a38a58');
+  face=wireStem(strand,1.25)+art+seq(15,i=>{const x=-52+i*104/14,y=-9+48*Math.sin(i*Math.PI/14);return circle(q(x),q(y),3.25,fill,'stroke="'+c[0]+'" stroke-width=".45"')+circle(q(x-.8),q(y-1),.9,c[2]);})+circle(-63,-20,2.2,'#a38a58')+circle(63,-20,2.2,'#a38a58');
  }else if(f==='teddy'){
   mount=pick(0,40)+wireStem('M-15 40Q0 47 15 40',1.6);
  }else if(f==='chocolate'){
