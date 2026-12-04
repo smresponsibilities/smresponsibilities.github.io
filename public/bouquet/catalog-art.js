@@ -118,14 +118,65 @@ function engravedPetal(shape,r,fill,stroke,light,seed=0){
  out+=line('M'+n(left*.48)+' '+n(-r*.77)+'Q'+n(tip)+' '+n(-r*.88)+' '+n(right*.48)+' '+n(-r*.77),rim,Math.max(.38,r*.012),.73);
  return out;
 }
-function engravedLeaf(len,width,fill,vein='#bac49a',serrated=false){
- const l=len,w=width;let d='M0 0';
- if(serrated){for(let i=1;i<=12;i++){const t=i/12,x=-w*Math.sin(t*Math.PI)*(i%2?1:.82);d+='L'+q(x)+' '+q(-l*t);}for(let i=11;i>=0;i--){const t=i/12;d+='L'+q(w*Math.sin(t*Math.PI)*(i%2?1:.82))+' '+q(-l*t);}d+='Z';}
- else d+='C'+q(-w*.9)+' '+q(-l*.23)+' '+q(-w*1.05)+' '+q(-l*.63)+' 0 '+(-l)+'C'+q(w*.78)+' '+q(-l*.65)+' '+q(w*.97)+' '+q(-l*.22)+' 0 0Z';
- let veins='',secondary='',hatches='';
- for(let i=0;i<8;i++){const t=.12+i*.095,y=-l*t,span=w*Math.sin(Math.PI*t)*.78;for(const side of [-1,1]){veins+='M0 '+q(y)+'Q'+q(side*span*.42)+' '+q(y-l*.025)+' '+q(side*span)+' '+q(y-l*.09);for(let j=1;j<=3;j++){const x=side*span*j/4;secondary+='M'+q(x)+' '+q(y-l*.09*j/4)+'q'+q(side*span*.12)+' '+q(-l*.025)+' '+q(side*span*.16)+' '+q(-l*.062);}}}
- for(let i=0;i<17;i++){const t=.15+i*.04,y=-l*t,span=w*Math.sin(Math.PI*t)*.55;hatches+='M'+q(-span)+' '+q(y)+'q'+q(span*.35)+' '+q(-l*.018)+' '+q(span*.67)+' '+q(-l*.026);}
- return path(d,fill,'stroke="#344d39" stroke-opacity=".68" stroke-width=".65" stroke-linejoin="round"')+path('M0 0Q'+q(-w*.72)+' '+q(-l*.48)+' 0 '+(-l)+'Q'+q(-w*.17)+' '+q(-l*.42)+' 0 0Z','#243e2d','opacity=".12"')+line(veins,vein,.63,.72)+line(secondary,vein,.33,.51)+line(hatches,'#263d2c',.32,.32)+line('M0 0Q-2 '+q(-l*.45)+' 0 '+(-l),vein,1,.85);
+// Blade geometry and vein endpoints share the same parametric surface.
+// The petiole starts at (0,0); no detached strokes or duplicate clip IDs.
+function engravedLeaf(len,width,fill,vein='#bac49a',serrated=false,form='lance'){
+ const l=len,w=width,shape=serrated&&form==='lance'?'serrate':form;
+ const mid=t=>w*(.17*Math.sin(Math.PI*t)-.16*t*t);
+ const breadth=t=>{
+  const power=shape==='round'?.65:shape==='strap'? .42:shape==='ovate'?.88:1.05;
+  const bias=shape==='ovate'?1.20-.48*t:shape==='strap'?1.03-.26*t:1.05-.15*t;
+  return w*Math.pow(Math.max(0,Math.sin(Math.PI*t)),power)*bias;
+ };
+ const edge=(t,side)=>{
+  let r=breadth(t);
+  if(shape==='serrate')r*=1-.16*(.5+.5*Math.cos(t*26*Math.PI));
+  if(shape==='lobed')r*=.77+.23*Math.cos(t*10*Math.PI);
+  if(shape==='fern')r*=.88+.12*Math.sin(t*18*Math.PI);
+  return mid(t)+side*r*(side<0?1.04:.94);
+ };
+ const xy=(x,t)=>q(x)+' '+q(-l*t);
+ const pt=(t,side)=>[edge(t,side),-l*t];
+ const n=shape==='serrate'?38:shape==='lobed'?32:22;
+ let d='M0 0';
+ // Short quadratic segments produce rounded organic margins even on teeth.
+ for(const side of [-1,1]){
+  for(let i=1;i<=n;i++){
+   const t=side===-1?i/n:1-i/n, prev=side===-1?(i-1)/n:1-(i-1)/n;
+   const p=pt((t+prev)/2,side),e=pt(t,side);
+   d+='Q'+q(p[0])+' '+q(p[1])+' '+q(e[0])+' '+q(e[1]);
+  }
+ }
+ d+='Z';
+ let shade='M0 0',rim='',midrib='M0 0',primary='',secondary='',hatch='',glint='';
+ for(let i=1;i<=18;i++){const t=i/18;shade+='L'+xy(mid(t),t);midrib+='L'+xy(mid(t),t);}
+ for(let i=17;i>=0;i--){const t=i/18;shade+='L'+xy(mid(t)+(edge(t,-1)-mid(t))*.94,t);}
+ shade+='Z';
+ for(let i=2;i<=18;i++){const t=i/20;rim+=(i===2?'M':'L')+xy(mid(t)+(edge(t,1)-mid(t))*.91,t);}
+ const count=Math.max(3,Math.min(12,Math.round(l/4)));
+ for(let i=0;i<count;i++){
+  const t=.12+i*.69/(count-1),end=Math.min(.96,t+(shape==='strap'?.14:.105));
+  for(const side of [-1,1]){
+   const origin=mid(t),tip=mid(end)+(edge(end,side)-mid(end))*.79;
+   const ct=t+(end-t)*.38,cx=origin+(tip-origin)*.47;
+   // Quadratic vein, then secondary veins start ON that exact curve.
+   primary+='M'+xy(origin,t)+'Q'+xy(cx,ct)+' '+xy(tip,end);
+   if(w>=4)for(let j=1;j<=3;j++){
+    const u=j/4,v=1-u,bt=v*v*t+2*v*u*ct+u*u*end,bx=v*v*origin+2*v*u*cx+u*u*tip,et=Math.min(.97,bt+.065);
+    const ex=mid(et)+(edge(et,side)-mid(et))*(.38+u*.45);
+    secondary+='M'+xy(bx,bt)+'Q'+xy((bx+ex)/2,bt+.035)+' '+xy(ex,et);
+   }
+  }
+ }
+ for(let i=0;i<19;i++){
+  const t=.10+i*.043,et=Math.min(.96,t+.025);
+  const x=mid(t)+(edge(t,-1)-mid(t))*.72,ex=mid(et)+(edge(et,-1)-mid(et))*.38;
+  hatch+='M'+xy(x,t)+'Q'+xy((x+ex)/2,t+.014)+' '+xy(ex,et);
+  if(i%2===0){const a=mid(t)+(edge(t,1)-mid(t))*.35,b=mid(et)+(edge(et,1)-mid(et))*.64;glint+='M'+xy(a,t)+'L'+xy(b,et);}
+ }
+ const sw=Math.max(.22,Math.min(.62,w*.07));
+ return '<g data-leaf-form="'+shape+'">'+path(d,fill,'stroke="#354b35" stroke-opacity=".78" stroke-width="'+sw+'" stroke-linejoin="round"')+
+ path(shade,'#243d2a','opacity=".16"')+line(primary,vein,Math.max(.25,sw*.78),.78)+line(secondary,vein,Math.max(.16,sw*.43),.56)+line(hatch,'#2d422c',Math.max(.18,sw*.48),.42)+line(glint,'#e1e9b5',Math.max(.16,sw*.44),.30)+line(midrib,'#405b36',Math.max(.5,sw*1.55),.82)+line(midrib,vein,Math.max(.24,sw*.66),.96)+line(rim,vein,Math.max(.2,sw*.62),.64)+'</g>';
 }
 
 const leaf=engravedLeaf;
@@ -356,7 +407,7 @@ const ATTACH_Y=76;
 const greenStem=(d,w=3.1)=>line(d,'#405b37',w)+line(d,'#839b59',w*.49,.94);
 const woodStem=(d,w=2.8)=>line(d,'#69563d',w)+line(d,'#b49c70',w*.42,.92);
 const wireStem=(d,w=2)=>line(d,'#71694f',w)+line(d,'#d9c9a1',w*.42,.95);
-const greenLeaf=(len,w,serrated=false)=>leaf(len,w,'#617b49','#bac68e',serrated);
+const greenLeaf=(len,w,serrated=false,form='lance')=>leaf(len,w,'#617b49','#bac68e',serrated,form);
 // Individual morphology for the remaining flower sheets. All coordinates
 // are local to the bloom; support meets the actual receptacle or rachis.
 function lateSpike(id,c,fill,key){
@@ -445,8 +496,9 @@ function mountedFlower(id,a,art,stage){
   // Broad leaves and small sepals are behind the head, not painted over it.
   const yy=stage==='half'?28:stage==='bud'?37:Math.max(40,y-3);
   const profile={lotus:[32,12,43],gardenia:[30,12,49],camellia:[34,11,55],hibiscus:[34,10,55],magnolia:[36,9,41],cosmos:[29,3,65],zinnia:[28,9,49],marigold:[29,5,64],pomDahlia:[31,8,48],scabiosa:[31,4,60],calla:[42,8,26],protea:[35,7,38],anthurium:[30,9,33],birdParadise:[45,6,24],astrantia:[28,5,55],strawflower:[26,4,48],driedRose:[26,8,45],craspedia:[34,3,28]}[id]??[28,6,53];
-  support+=g(greenLeaf(profile[0],profile[1],['camellia','hibiscus','driedRose'].includes(id)),'translate(0 66) rotate('+(-profile[2])+')')+
-   g(greenLeaf(profile[0]*.84,profile[1]*.83),'translate(0 59) rotate('+(profile[2]+8)+')')+
+  const form=['marigold','scabiosa','astrantia'].includes(id)?'lobed':['camellia','hibiscus','driedRose','zinnia'].includes(id)?'serrate':['lotus','gardenia','magnolia','anthurium'].includes(id)?'ovate':['calla','birdParadise','craspedia','cosmos'].includes(id)?'strap':'lance';
+  support+=g(greenLeaf(profile[0],profile[1],false,form),'translate(0 66) rotate('+(-profile[2])+')')+
+   g(greenLeaf(profile[0]*.84,profile[1]*.83,false,form),'translate(0 59) rotate('+(profile[2]+8)+')')+
    g(greenLeaf(24,5),'translate(0 '+yy+') rotate(-49)')+
    g(greenLeaf(22,5),'translate(0 '+yy+') rotate(47)');
   support+=path('M-9 '+(yy-8)+'Q-4 '+(yy+5)+' 0 '+(yy+7)+'Q4 '+(yy+5)+' 9 '+(yy-8)+'L0 '+(yy-2)+'Z','#657c42','stroke="#455c35" stroke-width=".65"');
@@ -454,7 +506,7 @@ function mountedFlower(id,a,art,stage){
  return '<g data-attachment="botanical" data-joint="0 76">'+support+'</g>'+art;
 }
 function connectedGreenery(id,c,fill){
- const leafOn=(x,y,angle,len,w,serr=false)=>g(leaf(len,w,fill,c[2],serr),'translate('+q(x)+' '+q(y)+') rotate('+angle+')');
+ const leafOn=(x,y,angle,len,w,serr=false,form='lance')=>g(leaf(len,w,fill,c[2],serr,form),'translate('+q(x)+' '+q(y)+') rotate('+angle+')');
  if(id==='bunnyTail'||id==='pampas'){
   // Three independent culms converge at one binding point, each reaching
   // inside its own plume, rather than dangling from a decorative outline.
@@ -504,14 +556,13 @@ function connectedGreenery(id,c,fill){
    a+=greenStem('M'+x+' '+y+'Q'+q((x+px)/2)+' '+q(y-1)+' '+px+' '+py,fern?1.05:1.5);
    const ang=side*(fern?69:olive?53:ivy?42:round?55:46);
    if(round){
-    // Start at the actual leaf base, not the ellipse centre.
-    blades+=g(path('M0 0C-14 -2 -19 -16 -12 -27Q0 -38 12 -27C19 -16 14 -2 0 0Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+line('M0 0Q-2 -16 0 -32M0 -8Q-8 -13 -12 -20M0 -8Q8 -13 12 -20',c[2],.85,.8),'translate('+px+' '+py+') rotate('+ang+') scale('+q(s)+')');
+    blades+=leafOn(px,py,ang,34*s,15*s,false,'round');
    }else if(ivy){
     blades+=g(path('M0 0Q-14 -4 -23 -20L-12 -18 -17 -36 -5 -29 0 -47 7 -29 21 -36 15 -18 25 -20Q17 -3 0 0Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+line('M0 0V-44M0 -12L-17 -22M0 -12L18 -22M0 -24L-11 -31M0 -24L13 -32',c[2],.8,.8),'translate('+px+' '+py+') rotate('+ang+') scale('+q(s)+')');
-   }else blades+=leafOn(px,py,ang,(fern?44:olive?42:dust?40:39)*s,(fern?5:olive?5.5:dust?13:10)*s,dust);
+   }else blades+=leafOn(px,py,ang+(i%3-1)*6,(fern?44:olive?42:dust?40:39)*s,(fern?5:olive?5.5:dust?13:10)*s,dust,fern?'fern':dust?'lobed':olive?'lance':vine?'ovate':'lance');
   }
  }
- const [tx,ty]=nodes.at(-1);blades+=leafOn(tx,ty,0,fern?19:olive?25:24,fern?3.5:6,dust);
+ const [tx,ty]=nodes.at(-1);blades+=leafOn(tx,ty,0,fern?19:olive?25:24,fern?3.5:6,dust,dust?'lobed':fern?'fern':round?'round':vine?'ovate':'lance');
  return a+blades;
 }
 function mountedAccessory(f,c,fill,art){
