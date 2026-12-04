@@ -93,13 +93,13 @@ function petal(shape,r,fill,stroke,light){
  const d=shape==='point'?'M0 5C'+(-w)+' '+(-r*.22)+' '+(-w*.72)+' '+(-r*.76)+' 0 '+(-r)+'C'+(w*.72)+' '+(-r*.76)+' '+w+' '+(-r*.22)+' 0 5Z':shape==='ruffle'?'M0 5C'+(-w)+' '+(-r*.21)+' '+(-w*1.2)+' '+(-r*.72)+' '+(-w*.65)+' '+(-r*.88)+'Q'+(-w*.4)+' '+(-r*1.04)+' 0 '+(-r*.95)+'Q'+(w*.42)+' '+(-r*1.06)+' '+(w*.7)+' '+(-r*.88)+'C'+(w*1.25)+' '+(-r*.62)+' '+w+' '+(-r*.18)+' 0 5Z':'M0 5C'+(-w)+' '+(-r*.2)+' '+(-w*1.1)+' '+(-r*.66)+' '+(-w*.58)+' '+(-r*.88)+'Q0 '+(-r*1.08)+' '+(w*.58)+' '+(-r*.88)+'C'+(w*1.1)+' '+(-r*.66)+' '+w+' '+(-r*.2)+' 0 5Z';
  return path(d,fill,'stroke="'+stroke+'" stroke-opacity=".45" stroke-width=".7"')+line('M0 1Q'+(-w*.13)+' '+(-r*.48)+' '+(-w*.14)+' '+(-r*.83),light,.8,.65)+line('M1 0Q'+w*.26+' '+(-r*.37)+' '+w*.4+' '+(-r*.66),stroke,.6,.24);
 }
-function radial(f,c,fill){
+function radial(f,c,fill,stage='open'){
  const isRay=['ray','cosmos','anemone','zinnia'].includes(f), narrow=f==='dahlia', ruffle=f==='ruffle', lotus=f==='lotus', camellia=f==='camellia';
- const rings=isRay?(f==='zinnia'?3:1):f==='rosette'?6:ruffle?5:narrow?5:lotus?3:camellia?4:3;
+ const rings=stage==='half'?3:isRay?(f==='zinnia'?3:1):f==='rosette'?6:ruffle?5:narrow?5:lotus?3:camellia?4:3;
  let out='';
  for(let l=0;l<rings;l++){
   const n=isRay?(f==='ray'?19:f==='cosmos'?8:f==='anemone'?9:14-l*2):narrow?18-l*2:Math.max(5,12-l);
-  const radius=(f==='ray'?46:51)*(1-l/(rings+1)*.88);
+  const radius=(f==='ray'?46:51)*(stage==='half'?.78:1)*(1-l/(rings+1)*.88);
   out+=seq(n,i=>{const a=i*360/n+l*19+(rnd(i,l+3)-.5)*8;const shape=narrow||lotus?'point':ruffle||f==='cosmos'?'ruffle':'round';return g(petal(shape,radius,fill,c[0],c[2]),'rotate('+a+') scale('+(narrow?.61:isRay&&f==='ray'?.45:.9+rnd(i,l)*.16)+' '+(.88+rnd(i,l+8)*.14)+')');});
  }
  if(f==='rosette'||ruffle||camellia||narrow){out+=seq(5,i=>g(petal('ruffle',9,fill,c[0],c[2]),'rotate('+i*72+')'));return out;}
@@ -167,9 +167,9 @@ function accessory(f,c,fill){
  if(f==='chocolate')return seq(3,i=>g('<rect x="-17" y="-25" width="34" height="50" rx="6" fill="'+fill+'" stroke="'+c[0]+'" stroke-width="1.2"/>'+seq(3,j=>line('M-13 '+(-14+j*12)+'H13',c[2],1,.6))+line('M0 -21V21',c[0],1,.6),'translate('+((i-1)*30)+' '+(i%2*-9)+') rotate('+((i-1)*12)+')'));
  return path('M-58 -34Q-25 -51 0 -27Q28 -52 58 -34L35 45Q0 58 -35 45Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+seq(12,i=>g(path(heart,c[0],'opacity=".25"'),'translate('+(-41+i%4*26)+' '+(-24+Math.floor(i/4)*26)+') scale(.18)'));
 }
-export function assetMarkup(id){
+export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
- const c=a.colors, gradient='floral-'+id, fill='url(#'+gradient+')', f=a.family;
+ const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(a.category==='Greenery')art=foliage(f,c,fill);
@@ -178,7 +178,25 @@ export function assetMarkup(id){
  else if(f==='bells')art=bells(c,fill);
  else if(f==='pincushion')art=circle(0,0,34,fill)+seq(83,i=>{const r=Math.sqrt(i/83)*32,a=i*2.399,x=Math.cos(a)*r,y=Math.sin(a)*r;return line('M'+x+' '+y+'l-1 -4',c[0],.8,.55)+circle(x-1,y-4,1.3+(i%3)*.2,c[2]);});
  else if(['cup','anthurium','calla','bird','protea','hibiscus','magnolia','orchid','sweetPea'].includes(f))art=cup(f,c,fill);
- else art=radial(f,c,fill);
- return grad(gradient,c,true)+'<g id="'+id+'-art">'+art+'</g>';
+ else art=radial(f,c,fill,options.stage);
+ if(options.stage==='bud'&&stageable(id))art=path('M0 39C-25 23 -29 -17 -12 -36Q0 -45 12 -36C29 -17 25 23 0 39Z',fill,'stroke="'+c[0]+'" stroke-width="1"')+line('M0 37Q-16 7 -9 -30',c[2],1.6,.8)+line('M0 37Q17 6 10 -30',c[0],.9,.55)+path('M0 42Q-22 28 -18 9Q-7 18 0 34Q9 16 18 10Q20 30 0 42Z','#71874e');
+ else if(options.stage==='half'&&f==='cup')art=g(art,'scale(.8 .95)');
+ return grad(gradient,c,true)+'<g id="'+key+'-art">'+art+'</g>';
 }
 export const jointFor=id=>{const a=catalog[id];if(!a||a.category==='Accessories')return null;return a.category==='Greenery'||a.family.startsWith('spike')||a.family==='foxglove'||a.family==='bells'||['spray','sprayRay','branch','umbel'].includes(a.family)?[0,54,0,1]:null;};
+
+export const stageable=id=>['cup','ruffle','rosette','camellia','lotus','dahlia'].includes(catalog[id]?.family);
+const pink=['#9c345f','#e67ba3','#ffd5e2'], white=['#b3ae8b','#e9e6cc','#fffdf4'], yellow=['#ac741f','#edbe53','#fff0a8'], lavender=['#59428c','#9e8acb','#e5d5fb'], red=['#7f263d','#c64e60','#f9a7ab'], peach=['#a35f43','#e9a47e','#ffe0be'], blue=['#3c659b','#8cb5df','#e3efff'];
+export function paletteOptions(id){
+ const a=catalog[id];if(!a||a.category!=='Flowers')return {};
+ const families={
+  cup:{ivory:white,crimson:red,sunny:yellow,lavender},ruffle:{ivory:white,blush:pink,peach,crimson:red},rosette:{ivory:white,blush:pink,sunny:yellow,peach},
+  cluster:{ivory:white,blush:pink,lavender,blue},ray:{blush:pink,sunny:yellow},anemone:{ivory:white,crimson:red,lavender},dahlia:{ivory:white,crimson:red,peach,sunny:yellow},
+  orchid:{ivory:white,blush:pink,lavender},lotus:{ivory:white,blush:pink},camellia:{ivory:white,crimson:red,blush:pink},hibiscus:{sunny:yellow,blush:pink,crimson:red},
+  magnolia:{ivory:white,blush:pink},spray:{ivory:white,blush:pink,lavender},spikeStar:{ivory:white,blue,lavender},spikeCup:{ivory:white,peach,crimson:red},
+  spikeTrumpet:{ivory:white,sunny:yellow,blush:pink},foxglove:{ivory:white,blush:pink,lavender},sweetPea:{ivory:white,lavender,blush:pink},cosmos:{ivory:white,blush:pink,crimson:red},
+  zinnia:{sunny:yellow,crimson:red,peach},calla:{ivory:white,crimson:red,sunny:yellow},anthurium:{ivory:white,blush:pink,crimson:red},branch:{ivory:white,blush:pink},
+  pincushion:{ivory:white,lavender,blush:pink}
+ };
+ return families[a.family]??{};
+}
