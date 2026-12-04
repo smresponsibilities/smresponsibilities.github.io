@@ -216,4 +216,4 @@ export function renderLivingScene(root,t,input){
  }
  return s;
 }
-export {species,creatureNames,gardenSpecies,ornamentNames};
+export {species,creatureNames,gardenSpecies,woodlandSpecies,ornamentNames};
