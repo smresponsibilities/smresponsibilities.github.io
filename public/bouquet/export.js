@@ -4,7 +4,7 @@ const WIDTH = 480, HEIGHT = 600;
 const $ = id => document.getElementById(id);
 const svg = $('bouquet'), status = $('export-status');
 const buttons = Array.from(document.querySelectorAll('[data-export]'));
-let busy = false;
+let busy = false, prepared=null;
 function mp4Type() {
   if (!globalThis.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) return '';
   return ['video/mp4;codecs=avc1.42001f', 'video/mp4'].find(type => MediaRecorder.isTypeSupported(type)) || '';
@@ -164,6 +164,17 @@ function download(blob,name){
   a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
+function clearPrepared(){if(prepared)URL.revokeObjectURL(prepared.url);prepared=null;$('prepared-asset').hidden=true;$('prepared-download').removeAttribute('href');$('prepared-share').hidden=true;}
+function prepareAsset(blob,name){
+ clearPrepared();const file=new File([blob],name,{type:blob.type}),url=URL.createObjectURL(blob);prepared={file,url};
+ $('prepared-name').textContent=name+' · '+(blob.size/1024/1024).toFixed(2)+' MB';
+ const link=$('prepared-download');link.href=url;link.download=name;
+ let shareable=false;try{shareable=typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({files:[file]});}catch{}
+ $('prepared-share').hidden=!shareable;$('prepared-asset').hidden=false;
+}
+$('prepared-clear').addEventListener('click',clearPrepared);
+$('prepared-share').addEventListener('click',async()=>{if(!prepared)return;try{await navigator.share({files:[prepared.file],title:'A bouquet for you'});}catch(e){if(e.name!=='AbortError')status.textContent='File sharing unavailable. Use Download again.';}});
+window.addEventListener('pagehide',e=>{if(!e.persisted)clearPrepared();});
 async function exportBouquet(format){
   if(busy)return;
   busy=true;updateButtons();
@@ -174,10 +185,14 @@ async function exportBouquet(format){
     if(format==='png'){
       const canvas=makeCanvas(960);await painter(canvas,source)(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
+     }else if(format==='svg'){
+      renderLivingScene(source.clone,source.phase,source.config);
+      source.clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+      blob=new Blob([new XMLSerializer().serializeToString(source.clone)],{type:'image/svg+xml'});
     }else if(format==='gif')blob=await encodeGif(source);
     else if(format==='mp4')blob=await encodeMp4(source);
     else throw new Error('Unknown export format.');
-    download(blob,'bouquet-'+name+'.'+format);
+    const filename='bouquet-'+name+'.'+format;prepareAsset(blob,filename);download(blob,filename);
     status.textContent=format.toUpperCase()+' ready. Check your downloads.';
   }catch(error){status.textContent=error.message || 'Export failed. Try again.';console.error(error);}
   finally{busy=false;updateButtons();}

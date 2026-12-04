@@ -142,7 +142,9 @@ function stateSnapshot() {
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
 }
+function invalidateShare(){const field=document.getElementById('share-url'),link=document.getElementById('open-share-url');if(field?.value){field.value='';link.hidden=true;link.removeAttribute('href');document.getElementById('share-status').textContent='Bouquet changed. Copy a new link to share the latest version.';}}
 function remember() {
+  invalidateShare();
   history.push(stateSnapshot());
   redoHistory.length=0;redoButton.disabled=true;
   if (history.length > 30) history.shift();
@@ -152,12 +154,12 @@ function remember() {
 function undo() {
   const previous = history.pop();
   if (!previous) return;
-  redoHistory.push(stateSnapshot());redoButton.disabled=false;
+  invalidateShare();redoHistory.push(stateSnapshot());redoButton.disabled=false;
   restoreState(previous);
   controls.undo.disabled = !history.length;
   controls.status.textContent = 'Last edit undone.';syncQuickHistory();
 }
-function redo(){const next=redoHistory.pop();if(!next)return;history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();}
+function redo(){const next=redoHistory.pop();if(!next)return;invalidateShare();history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();}
 function restoreState(previous) {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
@@ -779,12 +781,21 @@ try {
     const index=stems.indexOf(stem);
     stem.branch.remove();stem.bloom.remove();removeVariant(stem);stems.splice(index,1);adjustPinAfterRemoval(index);refreshList(stems[Math.min(index,stems.length-1)]);paintLiving();
   });
+  const shareField=document.getElementById('share-url'),shareStatus=document.getElementById('share-status'),openShare=document.getElementById('open-share-url');
+  function designState(){const state=stateSnapshot();delete state.selectedIndex;return {v:1,...state};}
+  function generateShare(){const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify(designState()));if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
-    const state=stateSnapshot();delete state.selectedIndex;
-    const url=new URL(location.href);url.hash='bouquet='+encodeURIComponent(JSON.stringify({v:1,...state}));
-    try{await navigator.clipboard.writeText(url.href);controls.status.textContent='Shareable bouquet link copied.';}
-    catch{const field=document.getElementById('share-url');field.hidden=false;field.value=url.href;field.select();controls.status.textContent='Copy the generated link.';}
+    try{const url=generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
+    catch(e){shareStatus.textContent=e.message;}
   });
+  const nativeShare=document.getElementById('native-share-bouquet');nativeShare.hidden=typeof navigator.share!=='function';
+  nativeShare.addEventListener('click',async()=>{try{const url=generateShare();await navigator.share({title:'A bouquet for you',url});shareStatus.textContent='Share sheet completed.';}catch(e){if(e.name!=='AbortError')shareStatus.textContent=e.message||'Copy the link instead.';}});
+  document.getElementById('save-design').addEventListener('click',()=>{
+   const url=URL.createObjectURL(new Blob([JSON.stringify(designState(),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='bouquet-design.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  });
+  const designFile=document.getElementById('design-file');
+  document.getElementById('load-design').addEventListener('click',()=>designFile.click());
+  designFile.addEventListener('change',async()=>{const file=designFile.files?.[0];if(!file)return;try{if(file.size>100000)throw Error('Design file too large.');const data=validateDesign(JSON.parse(await file.text()));remember();restoreState({...data,selectedIndex:-1});shareStatus.textContent='Design imported. Undo to restore your previous bouquet.';}catch(e){shareStatus.textContent='Could not import this bouquet design: '+e.message;}finally{designFile.value='';}});
   document.getElementById('spread-out').addEventListener('click',()=>spreadLayout(1.12));
   document.getElementById('spread-in').addEventListener('click',()=>spreadLayout(.89));
   document.getElementById('shuffle').addEventListener('click',()=>{
@@ -821,14 +832,18 @@ try {
   renderBackground();
   renderArrangement();
   paintLiving();
-  if(location.hash.startsWith('#bouquet=')){
-    try{
-      if(location.hash.length>30000)throw Error('Link too large');
-      const data=JSON.parse(decodeURIComponent(location.hash.slice(9)));
+  function validateDesign(data){
+      if(!data||typeof data!=='object'||Array.isArray(data))throw Error('Invalid design');
       const num=(v,min,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=min&&v<=max;
       if(data.v!==1||!Object.hasOwn(presets,data.preset)||!wraps.includes(data.wrap)||!['auto','none',...Object.keys(bowArt)].includes(data.bow)||!Object.hasOwn(backgrounds,data.background)||!num(data.bowScale,.55,1.25)||!num(data.bowOffset,-20,12)||typeof data.message!=='string'||data.message.length>48||!Array.isArray(data.stems)||data.stems.length>60)throw Error('Invalid link');
       if((data.wrapHue!==undefined&&!num(data.wrapHue,-180,180))||(data.bowHue!==undefined&&!num(data.bowHue,-180,180))||(data.bowTails!==undefined&&!num(data.bowTails,.4,1.25))||(data.lining!==undefined&&data.lining!=='none'&&!Object.hasOwn(liningColors,data.lining)))throw Error('Invalid finish');
       if(!data.stems.every(v=>Array.isArray(v)&&v.length===8&&Object.hasOwn(kinds,v[0])&&num(v[1],36,444)&&num(v[2],56,430)&&num(v[3],-360,360)&&[null,'face','angle','side'].includes(v[4])&&num(v[5],.25,1.5)&&(v[6]==='original'||Object.hasOwn(paletteOptions(v[0]),v[6]))&&(v[7]==='open'||stageable(v[0])&&['bud','half'].includes(v[7]))))throw Error('Invalid stem layout');
+      return data;
+  }
+  if(location.hash.startsWith('#bouquet=')){
+    try{
+      if(location.hash.length>30000)throw Error('Link too large');
+      const data=validateDesign(JSON.parse(decodeURIComponent(location.hash.slice(9))));
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }

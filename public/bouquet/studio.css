@@ -163,3 +163,12 @@ li + li { margin-top: .45em; }
 #bouquet [data-creature],#bouquet [data-ornament] { cursor:pointer; }
 #bouquet .quick-selected { filter:drop-shadow(0 0 2px #ffebae) drop-shadow(0 0 1px #ffebae); }
 @media(max-width:600px){.canvas {position:relative;} .canvas-editor { position:relative; inset:auto; margin:0 5px 5px; } .canvas-history{inset:5px auto auto 5px;} .quick-action-row button{flex:1 0 44px; min-width:44px;} }
+
+.share-panel {min-width:0;display:grid;gap:9px;margin:0;padding:10px 0 14px;border:0;border-bottom:1px solid var(--border);}
+.share-panel legend{padding:0}
+.share-panel .row,.prepared-asset .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.share-panel .row button{flex:1 1 110px}
+.share-panel a,.prepared-asset a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 9px;color:var(--accent);overflow-wrap:anywhere}
+.share-panel [hidden],.prepared-asset[hidden],.prepared-asset [hidden]{display:none!important}
+#share-url{width:100%;min-width:0;box-sizing:border-box}
+.prepared-asset{display:grid;gap:7px;border:1px solid var(--border);border-radius:8px;padding:9px;overflow-wrap:anywhere}
