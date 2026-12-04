@@ -46,3 +46,24 @@ test('GIF encodes a loop, timed frames and exact RGB332 indices after dictionary
   }
   assert.equal(bytes[p],59);assert.equal(p,bytes.length-1);
 });
+
+test('all seven wraps have unique front and back SVG layers around editable stems',()=>{
+  const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
+  const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
+  const wrapSelect=html.match(/<select id="wrap">([\s\S]*?)<\/select>/)[1];
+  const options=[...wrapSelect.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
+  assert.deepEqual(options,['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen']);
+  const wraps=studio.match(/const wraps = \[([^\]]+)\]/)[1].match(/'[^']+'/g).map(x=>x.slice(1,-1));
+  assert.deepEqual(wraps,options);
+  const stems=html.indexOf('id="stems"'),blooms=html.indexOf('id="blooms"');
+  for(const wrap of wraps){
+    for(const layer of ['back','front','face'])assert.equal(html.split('id="'+wrap+'-'+layer+'"').length,2);
+    assert.ok(html.indexOf('id="'+wrap+'-back"')<stems);
+    assert.ok(html.indexOf('id="'+wrap+'-front"')>stems);
+    assert.ok(html.indexOf('id="'+wrap+'-front"')<blooms);
+  }
+  assert.ok(studio.includes('for (const type of wraps)'));
+  assert.ok(!html.includes('cover-preview'));
+  assert.ok(!source.includes('cover-select'));
+  assert.ok(source.includes("svg.cloneNode(true)"));
+});
