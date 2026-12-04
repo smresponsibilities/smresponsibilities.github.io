@@ -23,11 +23,17 @@ export const defaultConfig=Object.freeze({enabled:true,preset:'vintage',seed:43,
 export function normalizeConfig(input={}){
  if(!input||typeof input!=='object'||Array.isArray(input))input={};
  const name=Object.hasOwn(presets,input.preset)?input.preset:defaultConfig.preset,p=presets[name];
- const types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,Object.keys(creatureNames).length):[...new Set(p.types)];
- return {enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,ornaments:Array.isArray(input.ornaments)?[...new Set(input.ornaments.filter(k=>Object.hasOwn(ornamentNames,k)))].slice(0,4):[],pin:Math.round(valid(input.pin,-1,-1,59)),
- count:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
+ let types=Array.isArray(input.types)?[...new Set(input.types.filter(k=>Object.hasOwn(creatureNames,k)))].slice(0,Object.keys(creatureNames).length):[...new Set(p.types)];
+ const instances=Array.isArray(input.instances)?[]:null;
+ if(instances){const seen=new Set();for(const item of input.instances.slice(0,12)){if(!item||!Number.isInteger(item.id)||item.id<0||item.id>11||seen.has(item.id)||!Object.hasOwn(creatureNames,item.kind))continue;seen.add(item.id);instances.push({id:item.id,kind:item.kind,size:valid(item.size,1,.5,1.8),dx:valid(item.dx,0,-180,180),dy:valid(item.dy,0,-180,180),behavior:['inherit','mixed','resting','flight'].includes(item.behavior)?item.behavior:'inherit'});}if(instances.length)types=[...new Set(instances.map(a=>a.kind))];}
+ return {instances,enabled:typeof input.enabled==='boolean'?input.enabled:true,preset:name,seed:Math.floor(valid(input.seed,43,0,4294967295)),types,ornaments:Array.isArray(input.ornaments)?[...new Set(input.ornaments.filter(k=>Object.hasOwn(ornamentNames,k)))].slice(0,4):[],pin:Math.round(valid(input.pin,-1,-1,59)),
+ count:instances?instances.length:Math.round(valid(input.count,p.count,0,12)),particles:Math.round(valid(input.particles,p.particles,0,24)),size:valid(input.size,1,.45,1.6),
  speed:valid(input.speed,1,.5,2),wingbeat:valid(input.wingbeat,1,0,2),
  behavior:['mixed','resting','flight'].includes(input.behavior)?input.behavior:'mixed',wind:valid(input.wind,0,0,1),brightness:valid(input.brightness,.65,0,1),glow:valid(input.glow,.4,0,1),depth:valid(input.depth,.5,0,1),duration:valid(input.duration,8,4,16),playback:valid(input.playback,1,.5,2)};
+}
+export function creatureRoster(config){
+ const c=normalizeConfig(config);
+ return c.instances??Array.from({length:c.types.length?c.count:0},(_,id)=>({id,kind:c.types[id%c.types.length],size:1,dx:0,dy:0,behavior:'inherit'}));
 }
 function random(seed,index,channel){
  let n=(seed^Math.imul(index+1,0x9e3779b1)^Math.imul(channel+1,0x85ebca6b))>>>0;
@@ -39,8 +45,8 @@ export function evaluateScene(config,t){
  const c=normalizeConfig(config),phase=phaseAt(t),q=TAU*phase;
  const creatures=[],particles=[];
  if(!c.enabled)return {creatures,particles,phase};
- for(let i=0;i<c.count&&c.types.length;i++){
-  const kind=c.types[i%c.types.length],r=k=>random(c.seed,i,k),a=r(0)*TAU;
+ for(const instance of creatureRoster(c)){
+  const {id:i,kind}=instance,r=k=>random(c.seed,i,k),a=r(0)*TAU,behavior=instance.behavior==='inherit'?c.behavior:instance.behavior;
   const speed=Math.max(1,Math.round(c.speed*(1+r(1)*.5))),f=q*speed;
   // Two unequal harmonics, independent vertical phase, slow turning. Closed by construction.
   const x=62+r(2)*356+(22+r(3)*46)*Math.sin(f+a)+13*Math.sin(2*f+a*.3);
@@ -48,10 +54,10 @@ export function evaluateScene(config,t){
   const vx=(22+r(3)*46)*Math.cos(f+a)+26*Math.cos(2*f+a*.3);
   const vy=-(17+r(5)*37)*Math.sin(f+a*.7)+33*Math.cos(3*f+a);
   const woodland=woodlandSpecies.includes(kind),crawler=woodland||kind==='snail'||kind==='ladybird'||kind==='beetle';
-  const motion=insectMotion(kind,phase,r(0),c.duration,c.wingbeat,c.behavior),{rest,open,flash}=motion;
-  const wood=woodland?woodlandMotion(kind,phase,i,c.behavior,c.speed):null;
+  const motion=insectMotion(kind,phase,r(0),c.duration,c.wingbeat,behavior),{rest,open,flash}=motion;
+  const wood=woodland?woodlandMotion(kind,phase,i,behavior,c.speed):null;
   const sizes={firefly:.22,bumblebee:.29,honeybee:.25,ladybird:.22,beetle:.23,dragonfly:.32,damselfly:.28,hummingbird:.45,snail:.28,bunny:.74,lopBunny:.72,squirrel:.65,hedgehog:.58,dormouse:.51,robin:.49,fawn:.86,fox:.72,frog:.45,duckling:.57};
-  creatures.push({kind,crawler,woodland,motion,wood,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
+  creatures.push({id:i,kind,dx:instance.dx,dy:instance.dy,crawler,woodland,motion,wood,x:clamp(x,25,455),y:clamp(y,35,480),angle:Math.atan2(vy,vx)*180/Math.PI+90,rest,open,flash,back:r(8)<c.depth,scale:(sizes[kind]||.39)*c.size*instance.size*(.7+r(9)*.5),anchor:Math.floor(r(10)*1000),asym:.88+r(11)*.18,side:r(12)<.5?-1:1});
  }
  for(let i=0;i<c.particles;i++){
   const r=k=>random(c.seed,i+90,k),u=phaseAt(phase*(presets[c.preset].atmosphere==='rain'?3:1)+r(0)),angle=q+r(1)*TAU;
@@ -105,9 +111,9 @@ function init(root,c){
   for(const g of [rear,resting,ornaments,front,effects])g.replaceChildren();
   atmosphere.innerHTML=c.enabled?(motif[c.preset]||''):'';
   const scene=evaluateScene(c,0);
-  scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-species':a.kind});g.innerHTML=creatureArt(a.kind,'scene-'+i);(a.back?rear:front).append(g);});
+  scene.creatures.forEach((a,i)=>{const g=node('g',{'data-creature':i,'data-instance':a.id,'data-species':a.kind,'pointer-events':'visiblePainted'});g.innerHTML=creatureArt(a.kind,'scene-'+a.id);(a.back?rear:front).append(g);});
   scene.particles.forEach((a,i)=>{const g=node('g',{'data-particle':i});g.innerHTML=particleArt[a.kind];effects.append(g);});
-  c.ornaments.forEach((kind,i)=>{const g=node('g',{'data-ornament':kind,'data-slot':i});g.innerHTML=ornamentArt(kind);ornaments.append(g);});
+  c.ornaments.forEach((kind,i)=>{const g=node('g',{'data-ornament':kind,'data-slot':i,'pointer-events':'visiblePainted'});g.innerHTML=ornamentArt(kind);ornaments.append(g);});
   root.dataset.livingBuilt=key;
  }
  return {bg,atmosphere,rear,resting,ornaments,front,effects};
@@ -174,9 +180,10 @@ export function renderLivingScene(root,t,input){
   }
   const parent=a.kind==='snail'||a.woodland?layers.front:rest>.82?layers.resting:a.back?layers.rear:layers.front;
   if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
+  x=clamp(x+a.dx,10,470);y=clamp(y+a.dy,10,575);
   g.dataset.motionStage=a.wood?a.wood.stage:a.motion.stage;
   g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')'+(a.wood?' translate(0 42) scale('+fmt(a.wood.facingScale)+' '+fmt(a.wood.stretch)+') translate(0 -42)':''));
-  if(a.woodland){const slot=Number(g.dataset.creature);let i=0;for(const part of g.querySelectorAll('[data-woodland-part]')){const name=part.dataset.woodlandPart,origin=part.dataset.origin;part.setAttribute('transform','rotate('+fmt(partPose(a.kind,name,s.phase,slot,a.wood,i++))+' '+origin+')');}}
+  if(a.woodland){const slot=a.id;let i=0;for(const part of g.querySelectorAll('[data-woodland-part]')){const name=part.dataset.woodlandPart,origin=part.dataset.origin;part.setAttribute('transform','rotate('+fmt(partPose(a.kind,name,s.phase,slot,a.wood,i++))+' '+origin+')');}}
   const left=g.querySelector('[data-wing="left"]'),right=g.querySelector('[data-wing="right"]');
   const lepid=species.includes(a.kind),fold=lepid?rest*(1-a.open):0;
   const near=.46*fold,far=.14*fold;

@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=26">
+<link rel="stylesheet" href="./studio.css?v=27">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -254,6 +254,14 @@
           <text id="gift-message-text" x="0" y="5" text-anchor="middle" fill="#725443" font-family="serif" font-size="11" textLength="102" lengthAdjust="spacingAndGlyphs"></text>
         </g>
       </svg>
+      <div class="canvas-history" aria-label="Preview edit history"><button type="button" id="quick-undo" disabled aria-label="Undo last edit" title="Undo last edit">↶ Undo</button><button type="button" id="quick-redo" disabled aria-label="Redo last edit" title="Redo last edit">↷ Redo</button></div>
+      <div class="canvas-editor" aria-label="Quick edit bouquet">
+        <div class="quick-heading"><label for="quick-target">Quick edit</label><select id="quick-target" aria-label="Choose an item to edit"><option value="">Tap or hover an item</option></select><button type="button" id="quick-close" aria-label="Clear selection" hidden>×</button></div>
+        <div id="quick-actions" hidden>
+          <div class="quick-action-row"><button type="button" id="quick-left" aria-label="Move left" title="Move left">←</button><button type="button" id="quick-right" aria-label="Move right" title="Move right">→</button><button type="button" id="quick-up" aria-label="Move up" title="Move up">↑</button><button type="button" id="quick-down" aria-label="Move down" title="Move down">↓</button><button type="button" id="quick-smaller" aria-label="Make smaller" title="Make smaller">−</button><button type="button" id="quick-larger" aria-label="Make larger" title="Make larger">+</button><button type="button" id="quick-delete" aria-label="Delete selected item">Delete</button></div>
+          <div class="quick-action-row"><button type="button" id="quick-rotate" title="Rotate selected stem">Rotate</button><button type="button" id="quick-motion" title="Change selected creature's motion">Rest</button><button type="button" id="quick-details">More controls</button></div>
+        </div>
+      </div>
     </div>
     <section class="controls" aria-label="Bouquet controls">
       <div class="studio-toolbar"><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><a href="#preview" class="preview-link">View bouquet ↑</a></div>

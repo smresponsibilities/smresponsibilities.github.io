@@ -32,6 +32,7 @@ async function snapshot() {
   clone.setAttribute('width', WIDTH);
   clone.setAttribute('height', HEIGHT);
   clone.removeAttribute('class');
+  clone.querySelectorAll('.quick-selected').forEach(n=>n.classList.remove('quick-selected'));
   clone.querySelectorAll('.bloom > [stroke-dasharray]').forEach(node => node.remove());
   clone.querySelector('#hover-glow')?.remove();
   const selectors = '.mesh-threads, .mesh-threads path, .glimmer-light, .material-glint, .firefly, .firefly-pulse';

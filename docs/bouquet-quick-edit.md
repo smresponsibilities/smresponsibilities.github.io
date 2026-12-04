@@ -1,0 +1,3 @@
+# Contextual preview editing
+
+Desktop hover or tap/click selects a flower, individual creature or ornament. The preview toolbar provides undo/redo and contextual delete, size, movement, stem rotation and individual rest/animate controls. Native selection supplies keyboard/touch access without tracking a moving animal. Editing UI lives outside the SVG; exports remain clean. Stable creature IDs retain motion and random placement after deletion. Individual overrides are saved by existing undo/share state. Changing global count, species selection or atmosphere regenerates the roster and clears individual overrides. Existing pin applies to the first creature; deleting it clears the pin. No change to main.

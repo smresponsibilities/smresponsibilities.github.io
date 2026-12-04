@@ -145,3 +145,21 @@ li + li { margin-top: .45em; }
 
 /* Living scene settings inherit existing studio typography and controls. */
 .living-panel{margin:12px 0;padding:12px;border:1px solid #c7ad8050;border-radius:12px}.living-panel summary{cursor:pointer;font-weight:600;padding:6px 0}.living-panel fieldset{margin:10px 0;padding:9px;border:1px solid #c7ad8050;border-radius:8px}.living-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.living-panel .living-types label,.living-panel .living-toggle{display:flex;align-items:center;gap:5px;font-size:.85rem;margin:0}.living-panel input[type=checkbox]{width:auto;min-width:18px;min-height:18px;accent-color:#a88757}.living-range{display:flex;align-items:center;gap:8px}.living-range input{min-width:0;flex:1}.living-range output{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}.living-panel .row{margin-top:12px}#falling-petals{display:none}
+
+/* Editing chrome stays outside the exported SVG. Hover and touch use the same controls. */
+.canvas-history { position:absolute; inset:8px auto auto 8px; display:flex; gap:6px; z-index:4; }
+.canvas-history button,.canvas-editor button,.canvas-editor select { min-height:44px; font-size:.78rem; color:#f5edda; border:1px solid #bba98470; background:#172b30f0; border-radius:8px; }
+.canvas-history button { padding:6px 10px; }
+.canvas-editor { position:absolute; z-index:5; bottom:8px; left:8px; right:8px; padding:7px; background:#12252cf2; border:1px solid #bba98465; border-radius:12px; box-shadow:0 6px 18px #0005; color:#f5edda; }
+.canvas-editor [hidden] { display:none !important; }
+.quick-heading,.quick-action-row { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+.quick-heading label { font-size:.74rem; font-weight:600; }
+.quick-heading select { flex:1; min-width:90px; max-width:100%; }
+.quick-action-row { margin-top:5px; }
+.quick-action-row button { flex:1 0 44px; padding:4px 7px; }
+#quick-delete { background:#683d3b; border-color:#d5a195; flex-basis:66px; }
+#quick-close { width:44px; }
+#quick-details { flex-basis:95px; }
+#bouquet [data-creature],#bouquet [data-ornament] { cursor:pointer; }
+#bouquet .quick-selected { filter:drop-shadow(0 0 2px #ffebae) drop-shadow(0 0 1px #ffebae); }
+@media(max-width:600px){.canvas {position:relative;} .canvas-editor { position:relative; inset:auto; margin:0 5px 5px; } .canvas-history{inset:5px auto auto 5px;} .quick-action-row button{flex:1 0 44px; min-width:44px;} }

@@ -63,3 +63,15 @@ import {insectMotion,woodlandMotion,partPose} from '../public/bouquet/living-mot
 test('motion profiles close exactly, remain bounded and expose distinct phases',()=>{for(const k of [...species,...gardenSpecies,'firefly']){const states=new Set();for(let i=0;i<120;i++){const a=insectMotion(k,i/120,.23,8,1,'mixed');assert.ok(a.open>0&&a.open<=1&&a.landing>=0&&a.landing<=1,k);states.add(a.stage);}assert.deepEqual(insectMotion(k,0,.23,8,1,'mixed'),insectMotion(k,1,.23,8,1,'mixed'));if(!['ladybird','beetle','snail'].includes(k))assert.ok(states.size>=3,k);}for(const k of woodlandSpecies){const a=woodlandMotion(k,0,0),b=woodlandMotion(k,1,0);assert.deepEqual(a,b);for(let i=0;i<120;i++){const pose=woodlandMotion(k,i/120,1);assert.ok(Number.isFinite(pose.x+pose.y+pose.stretch+partPose(k,'feet',i/120,1,pose)));}}});
 
 test('motion bounds and stationary phases remain coherent',()=>{for(const k of [...species,...gardenSpecies,'firefly'])for(const offset of [0,.23,.99])for(const wingbeat of [0,1,2])for(let i=0;i<=240;i++){const a=insectMotion(k,i/240,offset,8,wingbeat,'mixed');assert.ok(a.rest>=0&&a.rest<=1&&a.landing>=0&&a.landing<=1,k);if(!wingbeat)assert.equal(a.wingAngle,0,k);}for(const k of ['bunny','lopBunny','frog','robin']){for(let i=0;i<239;i++){const a=woodlandMotion(k,i/240,0),b=woodlandMotion(k,(i+1)/240,0);if(a.air===0&&b.air===0)assert.ok(Math.abs(a.x-b.x)<1e-8,k);}assert.deepEqual(woodlandMotion(k,0,0),woodlandMotion(k,1,0));}for(const k of woodlandSpecies){const a=woodlandMotion(k,.1,0,'resting'),b=woodlandMotion(k,.5,0,'resting');assert.equal(a.x,b.x,k);assert.equal(a.y,b.y,k);}});
+
+import {creatureRoster} from '../public/bouquet/living-scene.js';
+test('individual creature edits preserve stable identities, poses and old preset compatibility',()=>{
+ const c=normalizeConfig({preset:'woodland'}),a=creatureRoster(c);assert.equal(a.length,4);
+ const before=evaluateScene(c,.35).creatures;
+ const next=normalizeConfig({...c,instances:a.filter(x=>x.id!==1)});
+ assert.equal(next.count,3);assert.deepEqual(evaluateScene(next,.35).creatures,before.filter(x=>x.id!==1));
+ const edited=normalizeConfig({...next,instances:next.instances.map(x=>x.id===2?{...x,dx:1e6,dy:-1e6,size:9,behavior:'resting'}:x)});
+ assert.equal(edited.instances[1].dx,180);assert.equal(edited.instances[1].dy,-180);assert.equal(edited.instances[1].size,1.8);
+ assert.deepEqual(normalizeConfig(edited),edited);assert.equal(normalizeConfig({...c,instances:[]}).count,0);
+ assert.equal(normalizeConfig({...c,instances:[a[0],a[0],{id:5,kind:'<script>'}]}).count,1);
+});

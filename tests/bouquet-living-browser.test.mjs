@@ -18,6 +18,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
   await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===88&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:hidden}'});
   const checks=await page.evaluate(async()=>{
    const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
    const {ornamentArt}=await import('/bouquet/living-ornaments.js');
@@ -64,8 +65,21 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.evaluate(()=>{document.getElementById('living-panel').open=true;const preset=document.getElementById('living-preset');preset.value='romantic';preset.dispatchEvent(new Event('change'));const duration=document.getElementById('living-duration');duration.value='4';duration.dispatchEvent(new Event('change'));});
   const phase=await page.locator('#bouquet').getAttribute('data-living-phase');await page.waitForTimeout(200);assert.equal(await page.locator('#bouquet').getAttribute('data-living-phase'),phase);
   await page.evaluate(()=>{const stem=document.querySelector('#stem'),option=Array.from(stem.options).find(o=>o.value&&document.querySelector('#blooms > [data-id="'+o.value+'"]')?.dataset.livingCategory==='Flowers');if(!option)throw Error('No flower');stem.value=option.value;stem.dispatchEvent(new Event('change'));document.getElementById('living-pin').click();const config=()=>JSON.parse(document.querySelector('#bouquet').dataset.livingConfig);if(config().pin<0)throw Error('Pin not saved');document.getElementById('undo').click();if(config().pin!==-1)throw Error('Pin undo');document.getElementById('redo').click();if(config().pin<0)throw Error('Pin redo');document.getElementById('living-unpin').click();});
-  await page.setViewportSize({width:390,height:844});await page.locator('#living-panel').screenshot({path:out+'/mobile-settings.png'});
+  await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:visible}'});
+  const config=()=>page.evaluate(()=>JSON.parse(document.querySelector('#bouquet').dataset.livingConfig));
+  const initial=await config();await page.locator('#quick-target').selectOption('c:1');
+  await page.locator('#quick-larger').click();assert.equal((await config()).instances.find(x=>x.id===1).size,1.08);
+  await page.locator('#quick-right').click();assert.equal((await config()).instances.find(x=>x.id===1).dx,8);
+  await page.locator('#quick-motion').click();assert.equal((await config()).instances.find(x=>x.id===1).behavior,'resting');
+  await page.locator('#quick-delete').click();assert.equal((await config()).count,initial.count-1);assert.equal(await page.locator('[data-instance="1"]').count(),0);
+  await page.locator('#quick-undo').click();assert.equal((await config()).count,initial.count);assert.equal(await page.locator('[data-instance="1"]').count(),1);
+  await page.locator('#quick-redo').click();assert.equal(await page.locator('[data-instance="1"]').count(),0);
+  await page.locator('#quick-undo').click();await page.locator('#quick-target').selectOption('c:1');
+  await page.locator('#preview').screenshot({path:out+'/quick-edit-desktop.png'});
+  await page.setViewportSize({width:390,height:844});await page.locator('#quick-target').selectOption('c:1');await page.locator('#preview').screenshot({path:out+'/quick-edit-mobile.png'});
+  await page.locator('#quick-close').click();await page.locator('#living-panel').screenshot({path:out+'/mobile-settings.png'});
   await page.setViewportSize({width:1200,height:1000});
+  await page.evaluate(()=>{const p=document.getElementById('living-preset');p.value='romantic';p.dispatchEvent(new Event('change'));});
   let download=page.waitForEvent('download',{timeout:180000});let start=Date.now();await page.click('[data-export="gif"]');let file=await download;await file.saveAs(out+'/living.gif');let gifMs=Date.now()-start;
   const bytes=await readFile(out+'/living.gif');assert.equal(bytes.subarray(0,6).toString(),'GIF89a');
   const gif=await page.evaluate(async data=>{const decoder=new ImageDecoder({data:new Uint8Array(data),type:'image/gif'});await decoder.tracks.ready;const frames=decoder.tracks.selectedTrack.frameCount;const a=await decoder.decode({frameIndex:0}),b=await decoder.decode({frameIndex:Math.floor(frames/2)});const c=document.createElement('canvas');c.width=480;c.height=600;const ctx=c.getContext('2d');ctx.drawImage(a.image,0,0);const p=ctx.getImageData(0,0,480,600).data;ctx.drawImage(b.image,0,0);const q=ctx.getImageData(0,0,480,600).data;let diff=0;for(let i=0;i<p.length;i+=4)if(p[i]!==q[i]||p[i+1]!==q[i+1]||p[i+2]!==q[i+2])diff++;const result={frames,diff,duration:a.image.duration,background:Array.from(p.slice(0,3))};a.image.close();b.image.close();decoder.close();return result;},Array.from(bytes));

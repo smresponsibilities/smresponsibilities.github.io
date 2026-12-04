@@ -1,4 +1,4 @@
-import {normalizeConfig,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames} from './living-scene.js';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames} from './living-scene.js';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=5';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
@@ -146,7 +146,7 @@ function remember() {
   history.push(stateSnapshot());
   redoHistory.length=0;redoButton.disabled=true;
   if (history.length > 30) history.shift();
-  controls.undo.disabled = false;
+  controls.undo.disabled = false;syncQuickHistory();
 }
 
 function undo() {
@@ -155,9 +155,9 @@ function undo() {
   redoHistory.push(stateSnapshot());redoButton.disabled=false;
   restoreState(previous);
   controls.undo.disabled = !history.length;
-  controls.status.textContent = 'Last edit undone.';
+  controls.status.textContent = 'Last edit undone.';syncQuickHistory();
 }
-function redo(){const next=redoHistory.pop();if(!next)return;history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';}
+function redo(){const next=redoHistory.pop();if(!next)return;history.push(stateSnapshot());restoreState(next);controls.undo.disabled=false;redoButton.disabled=!redoHistory.length;controls.status.textContent='Edit restored.';syncQuickHistory();}
 function restoreState(previous) {
   controls.arrangement.value = currentPreset = previous.preset;
   controls.wrap.value = currentWrap = previous.wrap;
@@ -513,7 +513,7 @@ for(const [kind,name] of Object.entries(creatureNames)){
 const ornamentTypes=document.getElementById('living-ornaments-select');
 for(const [kind,name] of Object.entries(ornamentNames)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;label.append(check,document.createTextNode(' '+name));ornamentTypes.append(label);}
 let lastTick=null,animationFrame=0;
-function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);}
+function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);syncQuick();}
 function tickLiving(now){
  animationFrame=0;
  if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
@@ -537,7 +537,7 @@ function setLivingConfig(config){
  paintLiving();syncAmbientMotion();
 }
 function adjustPinAfterRemoval(index){if(livingConfig.pin===index)livingConfig.pin=-1;else if(livingConfig.pin>index)livingConfig.pin--;document.getElementById('living-unpin').disabled=livingConfig.pin<0;}
-function editLiving(patch){remember();setLivingConfig({...livingConfig,...patch});}
+function editLiving(patch){remember();const resetRoster=!Object.hasOwn(patch,'instances')&&['types','count','preset'].some(k=>Object.hasOwn(patch,k));setLivingConfig({...livingConfig,...(resetRoster?{instances:null}:{}),...patch});}
 ornamentTypes.addEventListener('change',()=>editLiving({ornaments:Array.from(ornamentTypes.querySelectorAll('input:checked'),n=>n.value)}));
 livingEnabled.addEventListener('change',()=>editLiving({enabled:livingEnabled.checked}));
 livingPreset.addEventListener('change',()=>{const p=livingPresets[livingPreset.value];editLiving({preset:livingPreset.value,types:p.types,count:p.count,particles:p.particles});});
@@ -553,6 +553,63 @@ livingPause.addEventListener('click',()=>{livingPaused=!livingPaused;syncAmbient
 document.getElementById('living-reset').addEventListener('click',()=>{remember();livingPhase=0;setLivingConfig();});
 document.addEventListener('visibilitychange',syncAmbientMotion);
 motionPreference.addEventListener('change',()=>{if(motionPreference.matches){livingPhase=0;paintLiving();}syncAmbientMotion();});
+
+const quick=document.getElementById('quick-target'),actions=document.getElementById('quick-actions');
+const qButton=id=>document.getElementById('quick-'+id);
+let quickKey='',quickLocked=false,quickSignature='',quickNode=null;
+function syncQuickHistory(){qButton('undo').disabled=controls.undo.disabled;qButton('redo').disabled=redoButton.disabled;}
+function quickItems(){
+ return [...stems.map(t=>({key:'s:'+t.id,name:kinds[t.kind],node:t.bloom,stem:t})),
+  ...((livingConfig.enabled?creatureRoster(livingConfig):[]).map(a=>({key:'c:'+a.id,name:creatureNames[a.kind],node:svg.querySelector('[data-instance="'+a.id+'"]'),animal:a}))),
+  ...((livingConfig.enabled?livingConfig.ornaments:[]).map(k=>({key:'o:'+k,name:ornamentNames[k],node:svg.querySelector('[data-ornament="'+k+'"]'),ornament:k})))];
+}
+function syncQuick(){
+ const items=quickItems(),signature=JSON.stringify(items.map(a=>[a.key,a.name]));
+ if(signature!==quickSignature){quickSignature=signature;const counts={};quick.replaceChildren(new Option('Tap or hover an item',''),...items.map(a=>{counts[a.name]=(counts[a.name]||0)+1;return new Option(a.name+' '+counts[a.name],a.key);}));}
+ const item=items.find(a=>a.key===quickKey);
+ if(!item){quickKey='';quickLocked=false;}
+ if(quick.value!==quickKey)quick.value=quickKey;
+ actions.hidden=!item;qButton('close').hidden=!item;
+ if(quickNode!==item?.node){quickNode?.classList.remove('quick-selected');quickNode=item?.node??null;quickNode?.classList.add('quick-selected');}
+ const movable=!!(item?.stem||item?.animal);
+ for(const k of ['left','right','up','down','smaller','larger'])qButton(k).hidden=!movable;
+ qButton('rotate').hidden=!item?.stem;qButton('motion').hidden=!item?.animal;
+ if(item?.animal){const rest=(item.animal.behavior==='inherit'?livingConfig.behavior:item.animal.behavior)==='resting';const label=rest?'Animate':'Rest';if(qButton('motion').textContent!==label)qButton('motion').textContent=label;qButton('motion').setAttribute('aria-label',rest?'Animate selected creature':'Rest selected creature');}
+ syncQuickHistory();
+}
+function chooseQuick(key,lock=false){
+ quickKey=key;quickLocked=lock;
+ const item=quickItems().find(a=>a.key===key);
+ if(item?.stem)select(item.stem);else if(item)select(undefined);
+ syncQuick();
+}
+function targetKey(target){const item=target.closest('[data-instance],[data-ornament],.bloom');return !item?'':item.hasAttribute('data-instance')?'c:'+item.dataset.instance:item.hasAttribute('data-ornament')?'o:'+item.dataset.ornament:'s:'+item.dataset.id;}
+svg.addEventListener('pointerover',event=>{if(event.pointerType==='mouse'&&!quickLocked&&!drag){const key=targetKey(event.target);if(key&&key!==quickKey)chooseQuick(key);}});
+svg.addEventListener('pointerdown',event=>{if(event.button!==0)return;const key=targetKey(event.target);chooseQuick(key,!!key);if(key.startsWith('c:')||key.startsWith('o:'))event.preventDefault();});
+quick.addEventListener('change',()=>chooseQuick(quick.value,!!quick.value));
+qButton('close').addEventListener('click',()=>chooseQuick(''));
+qButton('undo').addEventListener('click',()=>{chooseQuick('');undo();syncQuick();});
+qButton('redo').addEventListener('click',()=>{chooseQuick('');redo();syncQuick();});
+function quickEdit(action){
+ const item=quickItems().find(a=>a.key===quickKey);if(!item)return;
+ if(action==='delete'){
+  if(item.stem){select(item.stem);chooseQuick('');controls.remove.click();}
+  else if(item.animal){const old=creatureRoster(livingConfig),instances=old.filter(a=>a.id!==item.animal.id),pin=old[0]?.id===item.animal.id?-1:livingConfig.pin;chooseQuick('');editLiving({instances,pin});}
+  else if(item.ornament){chooseQuick('');editLiving({ornaments:livingConfig.ornaments.filter(k=>k!==item.ornament)});}
+  controls.status.textContent=item.name+' deleted. Undo to restore it.';syncQuick();return;
+ }
+ if(action==='details'){const panel=item.stem?controls.stem:livingPanel;if(!item.stem)livingPanel.open=true;panel.scrollIntoView({block:'nearest'});panel.focus({preventScroll:true});return;}
+ const step={left:['x',-8],right:['x',8],up:['y',-8],down:['y',8],smaller:['scale',-.08],larger:['scale',.08],rotate:['angle',15]}[action];
+ if(item.stem&&step){const [key,delta]=step,range=controls[key];remember();item.stem[key]=Math.max(+range.min,Math.min(+range.max,Math.round((item.stem[key]+delta)*100)/100));position(item.stem);select(item.stem);paintLiving();}
+ if(item.animal&&(step||action==='motion')){
+  const instances=creatureRoster(livingConfig).map(a=>{if(a.id!==item.animal.id)return a;if(action==='motion'){const effective=a.behavior==='inherit'?livingConfig.behavior:a.behavior;return {...a,behavior:effective==='resting'?'mixed':'resting'};}const [key,delta]=step,k={x:'dx',y:'dy',scale:'size'}[key];return k?{...a,[k]:Math.round((a[k]+delta)*100)/100}:a;});
+  editLiving({instances});
+ }
+ syncQuick();
+}
+for(const a of ['left','right','up','down','smaller','larger','rotate','motion','details','delete'])qButton(a).addEventListener('click',()=>quickEdit(a));
+document.addEventListener('keydown',event=>{if(event.target.matches('input,textarea,select,button,[contenteditable]'))return;if(event.key==='Escape'&&quickKey){chooseQuick('');return;}if((event.key==='Delete'||event.key==='Backspace')&&quickKey){event.preventDefault();quickEdit('delete');}});
+
 setLivingConfig();
 
 try {
