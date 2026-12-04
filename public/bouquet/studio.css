@@ -137,3 +137,8 @@ li + li { margin-top: .45em; }
 .export-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
 .export-buttons button { font-size: .8rem; }
 #export-status:empty { display: none; }
+
+.flower-picker { display:grid; gap:8px; }
+.flower-grid { max-height: 440px; overflow-y:auto; overscroll-behavior:contain; padding:2px; }
+.flower-tile[hidden] { display:none !important; }
+#catalog-search { min-width:0; width:100%; min-height:44px; border:1px solid var(--border); border-radius:4px; background:var(--screen); color:inherit; padding:8px; }
