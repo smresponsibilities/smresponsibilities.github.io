@@ -94,11 +94,22 @@ function painter(canvas, source) {
   };
 }
 
-// GIF89a global RGB332 palette; dictionary is deliberately reset before 10-bit codes.
-function gifEncoder(w,h,delay) {
+// Stable adaptive global palette; reserve exact dark-gradient shades before quantizing artwork.
+function gifPalette(rgba) {
+  const bins=new Map();
+  for(let i=0;i<rgba.length;i+=4){const r=rgba[i],g=rgba[i+1],b=rgba[i+2],k=(r>>2)*4096+(g>>2)*64+(b>>2);let v=bins.get(k);if(!v)bins.set(k,v=[0,0,0,0]);v[0]+=r;v[1]+=g;v[2]+=b;v[3]++;}
+  const points=Array.from(bins.values(),v=>[v[0]/v[3],v[1]/v[3],v[2]/v[3],v[3]]);
+  const box=p=>{const lo=[255,255,255],hi=[0,0,0];let n=0;for(const v of p){n+=v[3];for(let c=0;c<3;c++){lo[c]=Math.min(lo[c],v[c]);hi[c]=Math.max(hi[c],v[c]);}}const ranges=hi.map((v,c)=>v-lo[c]),axis=ranges.indexOf(Math.max(...ranges));return {p,axis,score:ranges[axis]*Math.sqrt(n),n};};
+  const boxes=[box(points)];while(boxes.length<252){let j=-1;for(let i=0;i<boxes.length;i++)if(boxes[i].p.length>1&&(j<0||boxes[i].score>boxes[j].score))j=i;if(j<0)break;const {p,axis,n}=boxes[j];p.sort((a,b)=>a[axis]-b[axis]);let k=0,sum=0;while(k<p.length-1&&sum<n/2)sum+=p[k++][3];k=Math.max(1,k);boxes.splice(j,1,box(p.slice(0,k)),box(p.slice(k)));}
+  const palette=boxes.map(({p,n})=>[0,1,2].map(c=>Math.round(p.reduce((sum,v)=>sum+v[c]*v[3],0)/n)));palette.push([255,244,176],[245,220,226],[255,255,255],[0,0,0]);while(palette.length<256)palette.push(palette[0]);return palette;
+}
+// GIF89a global palette; dictionary resets before 10-bit codes.
+function gifEncoder(w,h,delay,palette) {
+  const cache=new Map();
+  const index=(r,g,b)=>{const key=(r<<16)|(g<<8)|b;let best=cache.get(key);if(best!==undefined)return best;let distance=Infinity;for(let j=0;j<palette.length;j++){const p=palette[j],d=2*(r-p[0])**2+4*(g-p[1])**2+3*(b-p[2])**2;if(d<distance){distance=d;best=j;if(!d)break;}}if(cache.size<262144)cache.set(key,best);return best;};
   const bytes = [], word = n => {bytes.push(n&255,(n>>8)&255);};
   bytes.push(...Array.from('GIF89a',c=>c.charCodeAt(0)));word(w);word(h);bytes.push(0xf7,0,0);
-  for(let i=0;i<256;i++) bytes.push(Math.round((i>>5)*255/7),Math.round(((i>>2)&7)*255/7),Math.round((i&3)*255/3));
+  for(const color of palette)bytes.push(...color);
   bytes.push(0x21,0xff,11,...Array.from('NETSCAPE2.0',c=>c.charCodeAt(0)),3,1,0,0,0);
   function frame(rgba) {
     bytes.push(0x21,0xf9,4,4);word(delay);bytes.push(0,0,0x2c);word(0);word(0);word(w);word(h);bytes.push(0,8);
@@ -106,7 +117,7 @@ function gifEncoder(w,h,delay) {
     const emit=code=>{buffer|=code<<bits;bits+=9;while(bits>=8){packed.push(buffer&255);buffer>>>=8;bits-=8;}};
     let dict=new Map(), next=258, prefix=-1;emit(256);
     for(let i=0;i<rgba.length;i+=4){
-      const pixel=(rgba[i]&224)|((rgba[i+1]&224)>>3)|(rgba[i+2]>>6);
+      const pixel=index(rgba[i],rgba[i+1],rgba[i+2]);
       if(prefix<0){prefix=pixel;continue;}
       const key=prefix*256+pixel, found=dict.get(key);
       if(found!==undefined){prefix=found;continue;}
@@ -124,7 +135,9 @@ function gifEncoder(w,h,delay) {
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 async function encodeGif(source){
   const canvas=makeCanvas(480),draw=painter(canvas,source),ctx=canvas.getContext('2d');
-  const frames=50, gif=gifEncoder(canvas.width,canvas.height,8);
+  draw(0,false);
+  const palette=gifPalette(ctx.getImageData(0,0,canvas.width,canvas.height).data);
+  const frames=50, gif=gifEncoder(canvas.width,canvas.height,8,palette);
   for(let i=0;i<frames;i++){
     draw(i/frames);
     gif.frame(ctx.getImageData(0,0,canvas.width,canvas.height).data);
