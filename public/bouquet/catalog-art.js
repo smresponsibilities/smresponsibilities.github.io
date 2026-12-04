@@ -492,6 +492,9 @@ function mountedFlower(id,a,art,stage){
  const x=embedded?.[0]??(f==='calla'?-4:0),y=embedded?.[1]??(f==='anthurium'?47:f==='calla'?47:f==='bird'?28:stage==='bud'?41:stage==='half'?22:25);
  const d='M0 '+ATTACH_Y+'Q'+q(x*.45)+' '+q((y+ATTACH_Y)/2)+' '+x+' '+y;
  let support=(id==='cherryBlossom'?woodStem(d):greenStem(d));
+ if(id==='tulip')support+=g(greenLeaf(51,8,false,'strap'),'translate(0 67) rotate(-27)')+g(greenLeaf(38,6,false,'strap'),'translate(0 58) rotate(34)');
+ if(id==='lavender'||id==='driedLavender')support+=g(greenLeaf(35,2.6,false,'strap'),'translate(0 69) rotate(-40)')+g(greenLeaf(31,2.3,false,'strap'),'translate(0 63) rotate(42)');
+ if(id==='gladiolus'||id==='yellowFreesia')support+=g(greenLeaf(52,4.5,false,'strap'),'translate(0 70) rotate(-23)')+g(greenLeaf(43,3.8,false,'strap'),'translate(0 64) rotate(27)');
  if(!embedded){
   // Broad leaves and small sepals are behind the head, not painted over it.
   const yy=stage==='half'?28:stage==='bud'?37:Math.max(40,y-3);
@@ -537,7 +540,7 @@ function connectedGreenery(id,c,fill){
     plume+=line('M'+q(xx*.2)+' '+q(yy+6)+'Q'+q(xx*.8)+' '+q(yy-2)+' '+q(xx+(xx>0?3:-3))+' '+q(yy-(bunny?4:12)),i%3===0?c[0]:i%3===1?c[1]:c[2],bunny?.75:.66,.84);}
    plumes+=g(plume,'translate('+x+' '+y+') rotate('+[-15,7,19][k]+') scale('+scale+')');
   }
-  return stems+plumes;
+  return stems+g(greenLeaf(44,3,false,'strap'),'translate(0 76) rotate(-35)')+g(greenLeaf(36,2.5,false,'strap'),'translate(0 76) rotate(40)')+plumes;
  }
  if(id==='monstera'){
   // The petiole meets the lower tip; real slits are part of the leaf outline.
@@ -555,7 +558,7 @@ function connectedGreenery(id,c,fill){
   }return a+fruits;
  }
  if(id==='wheat'){
-  let a=woodStem('M0 76Q-1 12 0 -65',2.1);
+  let a=woodStem('M0 76L0 -65',2.1)+g(greenLeaf(44,3,false,'strap'),'translate(0 68) rotate(-27)')+g(greenLeaf(32,2.4,false,'strap'),'translate(0 54) rotate(32)');
   for(let i=0;i<12;i++){const y=17-i*6.5,side=i%2?1:-1;
    a+=g(leaf(20-i*.55,4.8,fill,c[2])+line('M0 -16L0 -29',c[1],.75),'translate(0 '+q(y)+') rotate('+(side*35)+')');
   }return a;
