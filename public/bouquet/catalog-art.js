@@ -56,7 +56,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['bunnyTail','Bunny tails','grass',['#a58d69','#d3c09c','#f4e8c8'],156],
 ['pampas','Pampas grass','plume',['#a48b65','#d7c3a1','#f8eed5'],188],
 ['berry','Berry sprig','berry',['#7d273d','#bd5262','#f2a7a5'],148],
-['lychee','Lychee fruit branch','lychee',['#762d36','#bf5358','#f2b39a'],226],
+['lychee','Lychee','lychee',['#762d36','#bf5358','#f2b39a'],58],
 ['dustyMiller','Dusty miller','fern',['#667d78','#9daea3','#dae0cf'],154],
 ['ivy','Trailing ivy','ivy',['#284d39','#6d905b','#b7ca8c'],180],
 ['monstera','Monstera','monstera',['#214e38','#588c51','#a8ba74'],164],

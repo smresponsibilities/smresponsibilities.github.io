@@ -135,4 +135,4 @@ test('new leaf anatomy uses curved blades, differentiated forms and real transpa
  for(const id of ['fern','olive','dustyMiller','silverEucalyptus','ivy','trailingVine'])assert.ok(assetMarkup(id).includes('M0 76L'));
 });
 
-test('lychee fruiting branch has textured fruits, lanceolate foliage and valid support',()=>{const a=assetMarkup('lychee');clean(a);assert.ok(a.includes('d="M0 76Q'));assert.ok((a.match(/<clipPath/g)||[]).length>=10);assert.ok(a.length>30000&&a.length<350000);assert.equal(a,assetMarkup('lychee'));});
+test('single lychee has detailed rind and a valid florist support',()=>{const a=assetMarkup('lychee');clean(a);assert.ok(a.includes('d="M0 76Q'));assert.equal((a.match(/data-lychee-fruit="single"/g)||[]).length,1);assert.equal((a.match(/<clipPath/g)||[]).length,1);assert.ok(a.length>30000&&a.length<150000);assert.equal(a,assetMarkup('lychee'));assert.equal(catalog.lychee.size,58);});

@@ -1,7 +1,7 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=31';
 import {creatureArt} from './living-creatures.js?v=31';
 import {ornamentArt} from './living-ornaments.js?v=31';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=6';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=7';
 import {bowNames, bowMarkup} from './bow-art.js?v=2';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 const svg = document.querySelector('#bouquet');
@@ -698,7 +698,7 @@ try {
     // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
-    const preview = element('svg', { viewBox: `${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
@@ -707,13 +707,13 @@ try {
       if(stems.length>=60){controls.status.textContent='Maximum 60 stems. Remove one before adding another.';return;}
       remember();
       const inSatin = currentWrap === 'satin';
-      const slots = kind === 'lilySpray'
+      const slots = kind === 'lychee' ? Array.from({length:7},(_,row)=>Array.from({length:9},(_,col)=>[80+col*40+(row%2)*20,100+row*37])).flat().filter(([x,y])=>((x-240)/170)**2+((y-211)/132)**2<=1) : kind === 'lilySpray'
         ? [[345, 184], [125, 178], [246, 155], [331, 291], [148, 306]]
         : [[412, 140], [65, 149], [210, 104], [371, 278], [126, 311], [261, 238]];
       const clearance = ([x, y]) => Math.min(...stems.map(stem => Math.hypot(stem.x - x, stem.y - y)));
       const [x, y] = slots.reduce((best, slot) => clearance(slot) > clearance(best) ? slot : best);
-      const scale = kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
-      refreshList(addStem(kind, x, y, 0, undefined, scale));
+      const scale = kind === 'lychee' ? .85 : kind === 'lilySpray' ? .79 : inSatin ? .66 : .76;
+      refreshList(addStem(kind, x, y, kind==='lychee'?((stems.filter(t=>t.kind==='lychee').length*19)%37)-18:0, undefined, scale));
       paintLiving();
       controls.status.textContent = `${name} added.`;
     });

@@ -1,3 +1,3 @@
-# Lychee botanical asset
+# Single lychee botanical asset
 
-Original vector fruiting branch, in the static Greenery category. Four staggered ripe fruits with irregular pericarp cells, spherical pigment shading, engraved highlights, six lanceolate leaflets, branching pedicels, and the shared 0,76 support joint. No reference images embedded. References: https://www.fao.org/4/AC681E/ac681e04.htm ; https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:30014909-2/general-information ; https://www.osgf.org/john-bradby-blake ; https://useful-plants.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?cat=TAB_DESCRIPTION&id=127848 .
+One independently placeable ripe Litchi chinensis fruit replaces the four-fruit branch. The fine deterministic rind is retained, with deeper red pigment, a standard florist support joint and no attached foliage. Every click adds exactly one fruit, with densely spaced placement candidates and mild initial rotation so repeated clicks can build a fruit bouquet. The static Greenery asset picker displays the fruit itself. Existing saved designs referencing lychee now use the single-fruit illustration.

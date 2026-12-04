@@ -65,7 +65,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/spring-pink.png'});
   await page.selectOption('#arrangement','bridal');
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/bridal-mounted-pearls.png'});
-  await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
+  await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#kind button[data-kind="lychee"]').click();assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),2);const lycheePositions=await page.locator('#blooms use[href="#lychee-art"]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.dataset.livingAnchor));assert.notEqual(lycheePositions[0].split(' ').slice(0,2).join(' '),lycheePositions[1].split(' ').slice(0,2).join(' '));await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
   await page.selectOption('#catalog-category','Accessories');
   await page.locator('#kind').screenshot({path:'artifacts/bouquet/accessory-picker.png'});
   const downloading=page.waitForEvent('download',{timeout:30000});
