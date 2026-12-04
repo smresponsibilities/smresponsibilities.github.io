@@ -95,6 +95,38 @@ function init(root,c){
  return {bg,rear,resting,front,effects};
 }
 const fmt=n=>Number(n.toFixed(4));
+export function windPose(base,path,phase,wind,seed,index){
+ const [x,y,angle,scale]=base,[sx,sy,c1x,c1y,c2x,c2y,tx,ty]=path;
+ const a=random(seed,index,19)*TAU,q=TAU*phase;
+ const amount=wind*(Math.min(1,Math.hypot(sx-tx,sy-ty)/380));
+ const dx=amount*(5*Math.sin(q+a*.3)+2*Math.sin(2*q+a));
+ const dy=amount*(1.2*Math.sin(q+a)+.7*Math.cos(2*q+a));
+ const da=amount*(2.8*Math.sin(q+a*.4)+1.1*Math.sin(3*q+a));
+ const rad=da*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad);
+ const rotate=(px,py)=>[x+dx+(px-x)*cs-(py-y)*sn,y+dy+(px-x)*sn+(py-y)*cs];
+ const start=rotate(sx,sy),lead=rotate(c1x,c1y);
+ return {base:[x+dx,y+dy,angle+da,scale],path:[...start,...lead,c2x+dx*.16,c2y+dy*.16,tx,ty],da};
+}
+function applyWind(root,c,phase){
+ const branches=new Map(Array.from(root.querySelectorAll('#stems > [data-living-stem]')).map(n=>[n.dataset.livingStem,n]));
+ let i=0;
+ for(const bloom of root.querySelectorAll('#blooms > [data-living-anchor]')){
+  const branch=branches.get(bloom.dataset.id),stalk=branch?.querySelector('[data-living-path]');
+  if(!stalk)continue;
+  const base=bloom.dataset.livingAnchor.split(' ').map(Number),path=stalk.dataset.livingPath.split(' ').map(Number);
+  const pose=windPose(base,path,phase,c.enabled?c.wind:0,c.seed,i++);
+  const [x,y,a,scale]=pose.base,[sx,sy,c1x,c1y,c2x,c2y,tx,ty]=pose.path;
+  bloom.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(a)+') scale('+scale+')');
+  bloom.dataset.livingPose=pose.base.join(' ');
+  stalk.setAttribute('d','M'+sx+' '+sy+'C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+tx+' '+ty);
+  for(const leaf of branch.querySelectorAll('[data-living-leaf]')){
+   const [t,angle,scale]=leaf.dataset.livingLeaf.split(' ').map(Number),u=1-t;
+   const lx=u**3*sx+3*u*u*t*c1x+3*u*t*t*c2x+t**3*tx,ly=u**3*sy+3*u*u*t*c1y+3*u*t*t*c2y+t**3*ty;
+   const flutter=(c.enabled?c.wind:0)*2*Math.sin(TAU*phase*3+i+t*8);
+   leaf.setAttribute('transform','translate('+fmt(lx)+' '+fmt(ly)+') rotate('+fmt(angle+pose.da*.33+flutter)+') scale('+scale+')');
+  }
+ }
+}
 export function renderLivingScene(root,t,input){
  const c=normalizeConfig(input),s=evaluateScene(c,t),layers=init(root,c);
  root.dataset.livingConfig=JSON.stringify(c);root.dataset.livingPhase=String(s.phase);
@@ -103,18 +135,19 @@ export function renderLivingScene(root,t,input){
  gradient.children[1].setAttribute('stop-color',root.dataset.bgEnd||'#101c25');
  root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
  layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*.16:0);
+ applyWind(root,c,s.phase);
  const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
- for(const g of root.querySelectorAll('[data-creature]')){
+ for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
   const anchor=anchors[a.anchor%anchors.length];let x=a.x,y=a.y,angle=a.angle,rest=anchor?a.rest:0;
   if(anchor){
-   const [ax,ay,ar,scale]=anchor.dataset.livingAnchor.split(' ').map(Number),theta=ar*Math.PI/180;
+   const [ax,ay,ar,scale]=(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number),theta=ar*Math.PI/180;
    const tx=ax+Math.sin(theta)*12*scale,ty=ay-Math.cos(theta)*12*scale;
    x+=(tx-x)*rest;y+=(ty-y)*rest;
-   const delta=((ar-angle+540)%360)-180;angle+=delta*rest;
+   const delta=phaseAt((ar-angle+180)/360)*360-180;angle+=delta*rest;
   }
   const parent=rest>.82?layers.resting:a.back?layers.rear:layers.front;
-  if(g.parentNode!==parent)parent.append(g);
+  if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
   g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')');
   g.querySelector('[data-wing="left"]').setAttribute('transform','scale('+fmt((a.kind==='firefly'?1:-1)*a.open*a.asym)+' 1)');
   g.querySelector('[data-wing="right"]').setAttribute('transform','scale('+fmt(a.open)+' 1)');
