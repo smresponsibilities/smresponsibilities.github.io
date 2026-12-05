@@ -430,3 +430,82 @@ Keep previous rejection history; no approved design, no production edits, no mer
 - **Alchemical Release:** Talos's documented rejected paths x independent Nous print-process studies. Compare launch art in three truly different compositions with the same content and separately judge legible targeting states. No literal alchemy interface or revived hardware/terminal direction.
 
 Next gate: compare real state screenshots, grayscale, actual-size glyphs and mobile interaction before any hybrid selection. Do not rename modes, add a mythology theme to native code or infer user approval. PR #133 stays draft; PR #10 remains separate. No production edits or deployment.
+
+
+## Extension 7 — a Hindu-rooted technology identity, beyond the Nous analogy
+
+2026-12-06. This is a conceptual expansion, not a proposed religious equivalence, trademark clearance, approved rename or implemented feature. The novelty hypothesis is the specific combination of Hindu-rooted narrative, independent print identity and actual keyboard targeting behavior; Hindu-inspired AI naming itself is demonstrably not unprecedented. Hanooman, Airavata and ParamTatva's 100-sage roadmap are counterexamples. Roadmap claims are not proof of shipping. All proposed labels are working titles only. No religious tradition is reduced to one universal account.
+
+### Functional parallels, not equivalents
+
+| Greek reference | Hindu/Indic association | Proposed technical metaphor | Guardrail |
+|---|---|---|---|
+| Hermes | Narada / Agni | communication and input-to-output mediation | Agni is a sacred ritual deity, not merely a messenger; no divine persona |
+| Athena / Muses | Saraswati / Gandharvas | learning, expression and practice | Distinct religious roles; do not claim identity |
+| Hephaestus | Vishvakarma / Tvashtr | architecture and engineering | Do not use sacred figure as tool mascot |
+| Pegasus | Garuda | rapid transport and navigation | Not the same creature or story; no copied icon |
+| Aeolus | Vayu | continuous motion, acceleration | No mystical performance claims |
+| Zeus | Indra | orchestration | Not a theological equivalence |
+| Poseidon | Varuna | water, boundaries, flow | Varuna also has Vedic associations with order |
+| Hades | Yama | judgment and lifecycle | No death-themed accessibility controls |
+| Apollo | Surya / Saraswati | light, perception, arts | Roles overlap only in selected attributes |
+| Nomos | Rita / Dharma | invariants and rules | Neither is merely a legal system; prefer neutral working titles |
+| Arete | Kaushala | skill | linguistic analogy, not deity |
+| Pythia | Sanjaya | communicating otherwise unseen information | Narration is not prophecy or prediction |
+| Prometheus | Agni | transformation through fire | Different stories; no claim Agni stole fire |
+
+### Deeper narrative and intellectual references
+
+| Source | Grounded reference | Proposed experiment |
+|---|---|---|
+| [Ganguli Mahabharata, Adi Parva 135](https://www.wisdomlib.org/hinduism/book/the-mahabharata-mohan/d/doc4128.html) | Arjuna sees only the bird's head in Drona's test; popular retelling emphasizes eye. | LAKSHYA / focus: progressively suppress nonmatching hints; keep coordinates and labels fixed. |
+| [Bhishma Parva](https://mahabharatkatha.org/en/parva/parva-6/) | Sanjaya narrates events to Dhritarashtra with sight granted by Vyasa. | SANJAYA / semantic provider metaphor: report available elements explicitly, distinguish unknown vs verified, never claim omniscience. |
+| [Cambridge: mediatorial office of Agni](https://www.cambridge.org/core/journals/harvard-theological-review/article/mediatorial-office-of-the-vedic-firegod/E4D25B22B25EDCCA6F60ECF3AE12BF84) | Agni's role mediating between humans and gods. | Event bridge artwork: input and output linked by a single geometric transformation. |
+| [Oxford: Hanuman](https://academic.oup.com/reference/62357/reference-article-abstract/554518489) | Exemplary devotee of Rama in the epic. | Service, user-directed action; avoid anthropomorphizing assistant as deity. |
+| [Rubin Museum: Vishnu Riding on Garuda](https://rubinmuseum.org/projecthimalayanart/essays/vishnu-riding-on-garuda/) | Garuda is Vishnu's mount; image has specific religious context. | Abstract transport/arrival geometry, not copied figure. |
+| [Met: Garuda](https://www.metmuseum.org/art/collection/search/38134) | Museum documents winged mount. | Compare original motion glyphs at 16px. |
+| [Iranica: Vayu](https://www.iranicaonline.org/articles/vayu/) | Vedic wind deity. | GATI / free pointer: movement trails in instructional illustration only; operational pointer remains exact. |
+| [Kinsley: Sarasvati](https://www.degruyterbrill.com/document/doi/10.1525/9780520908833-006/html) | Learning, speech, poetry and music associations, living worship. | Educational mode: commands taught through real actions. |
+| [Puranic glossary: Vishvakarma](https://www.wisdomlib.org/definition/vishvakarma) | Architect in cited Shiva Purana translation. | Builder metaphor for configurable keymaps; original construction drawings. |
+| [LACMA: Ganesha, Lord of Obstacles](https://collections.lacma.org/object/46260) | Sacred figure associated with obstacles. | Remove usability friction rather than naming errors or invalid keys after deity. |
+| [Met: Vamana and King Bali](https://www.metmuseum.org/art/collection/search/851483) | Three paces story. | Three-scale editorial specimen: screen, selected region, precise point; not literal new key count. |
+| [Walters: Vamana](https://art.thewalters.org/object/25.260/) | Small form transforms into Trivikrama of three strides. | Scale reversal as release illustration only; preserve hit geometry. |
+| [National Museum: Samudramanthana](https://museumsofindia.gov.in/repository/record/nat_del-62-2634-26989) | Churning of the ocean narrative represented in painting. | Stable center, changing surrounding context; compare prefix filtering. |
+| [Salar Jung Museum: Samudra Manthan](https://artsandculture.google.com/asset/samudra-manthan/kwE915LtRd8fsQ?hl=en) | Kurma supports central rock, Vasuki used in churning. | Stable parent bounds in interactive lesson; no literal sacred representation. |
+| [St Andrews Encyclopaedia: Nyaya](https://www.saet.ac.uk/Hinduism/TheNyayaSchoolofIndianPhilosophy) | Distinguishes evidence, inference, doubt and evaluative reasoning. | PRAMANA / verified target, SAMSHAYA / unresolved ambiguity, TARKA / test reasoning; distinguish real accessibility data from heuristics. |
+| [Internet Encyclopedia of Philosophy: Hindu philosophy](https://iep.utm.edu/hindu-ph/) | Nyaya categories include purpose, example, established doctrine and doubt. | QA ledger that distinguishes direct inspection, inference and experiment. |
+| [Routledge: epistemic concerns](https://www.rep.routledge.com/articles/overview/hindu-philosophy/v-1/sections/epistemic-concerns) | Philosophical schools differ on sources of knowledge. | Never present model guesses as native target evidence. |
+| [Sarma: Katapayadi notation](https://www.numdam.org/item/RHM_2012__18_1_37_0/) | Historical letter-digit notation widely used in Kerala, elsewhere less prevalent. | Compare mnemonic address practice without modifying native sequences. Historical mathematics, not mythology or a modern computer claim. |
+| [Numbers in Sanskrit Verse](https://sankara.net/katapayadi/index.html) | Worked decoding of Sanskrit/Malayalam astronomical passages. | Build original explainable address decoder specimen; no claim Clickless uses Katapayadi. |
+| [Cologne Sanskrit dictionaries](https://www.sanskrit-lexicon.uni-koeln.de/) | Lexicographic reference for working names. | Check pronunciation, meaning, transliteration and regional connotation before any final naming. |
+| [Horniman Sanskrit manuscript](https://www.horniman.ac.uk/object/nn15457/) | Nagari manuscript includes charts. | Black/red ink diagram plus modern explanatory typography. |
+| [PANDiT](https://www.panditproject.org/) | Retrieved image: concentric red-ink geometric diagrams and black annotated text on manuscript fragment. | Original precise geometry and marginalia; no texture in actual overlay. |
+| [UNESCO Bhagavadgita manuscript collection](https://www.unesco.org/en/memory-world/manuscript-collection-bhagavadgita-ancient-samgraha-grantha-indian-thought-world-wide-readership-and) | Retrieved image: ruled textual register adjacent to colorful illustration. | Separate readable operational instruction from expressive editorial plate. Do not reproduce sacred text as filler. |
+| [Wikimedia: Dhritarashtra listens to Sanjaya](https://commons.wikimedia.org/wiki/File:The_blind_king_Dhrtarastra_listens_as_the_visionary_narrator_Sanjaya_relates_the_events_of_the_battle_between_the_Kaurava_and_the_Pandava_clans.jpg) | Retrieved image: hierarchical court composition, red figure and repeated background marks. | Visual separation of source, report and recipient in an original diagram; no copying religious figures. |
+| [AI4Bharat Airavata](https://ai4bharat.github.io/airavata/) | Released Hindi instruction-tuned model. | Existing naming collision; exclude Airavata as novel claim. |
+| [Economic Times: Hanooman](https://economictimes.indiatimes.com/tech/technology/iit-b-project-draws-inspiration-from-lord-hanuman-for-indic-language-ai-model/articleshow/108401500.cms) | Explicit Hanuman-inspired model naming. | Existing precedent; no first-ever claim. |
+| [ParamTatva roadmap](https://paramtatva.org/roadmap.html) | Explicit 100-sage naming plan for AI/hardware. | Direct conceptual precedent; independent release verification needed. |
+| [BRAHM-AI docs](https://www.brahm-ai.in/docs.php) | Lists Garudaa and other Indic product names. | Additional naming collision; claims not independently verified. |
+
+### Proposed Clickless release architecture: retain clear English operational mode names
+
+| Working label | Meaning / association | Role | Graphic mechanism |
+|---|---|---|---|
+| LAKSHYA | target/aim | existing spatial grid | successive rectangular reductions from broad region to point |
+| DRISHTI | sight/view | semantic hints (PR #10, incomplete) | labeled visible objects; remove unmatched addresses without moving target |
+| GATI | movement | existing free-pointer mode | continuous line with explicit stop, speed variation represented in artwork |
+| SUTRA | thread/concise rule | potential keymap/config documentation | aligned short instruction sequences with consistent baseline |
+| PRAMANA | means of valid knowledge in philosophy | testing/evidence publication | distinguish measured, inferred and unknown with redundant text/shape |
+| ABHYASA | practice | existing practice concept | small reversible tasks, repeated genuine feedback |
+| BINDU | point | precision refinement specimen | one exact point inside preserved parent bounds |
+| REKHA | line | movement-specimen illustration | original path generated from deliberate practice movements |
+
+Names not individually trademark/package/domain checked; no renames. Prefer neutral Sanskrit concepts over sacred personal names for product operations; use narrative sources as acknowledged conceptual background. No claims of ancient AI or divine capabilities. No invented native support.
+
+### Three radically distinct publication systems (unbuilt)
+A. **Lakshya / The field disappears**: warm uncoated paper, dark ink, one red accent, big modern Latin headline with small correctly typeset Devanagari subtitle. An original diagram begins with full grid, sheds nonmatching cells, and ends with one exact point. No stock deity imagery, retro distress or text behind overlay.
+B. **Rekha / A moving line**: indigo and ivory, elongated original linework and contemporary editorial lettering. Real free-pointer movements produce optional local print specimens. Static and reduced-motion alternatives. No mandatory sound, arbitrary key logging or sacred diagram reproduction.
+C. **Pramana / Evidence atlas**: disciplined two-ink scientific plates using actual grid dimensions, fixture screenshots and measured results only. Marginal annotations explain source, state and uncertainty. No fake manuscript text, fabricated metrics or decorative charts. Art direction from historic technical manuscripts, not a reproduction.
+
+### Evidence and next gate
+Three new retrieved image captures were visually reviewed within image-search results (PANDiT diagram, UNESCO folio, Sanjaya illustration); not independent live site audits. 28 linked source rows in this section, cumulative 275 rows before deduplication, 59 reported captures. No official Nous PDF inspection, new prototype, native provider implementation, trademark clearance, merge or deployment. Existing rejection history remains untouched. Next experiment should compare three original publication specimens and actual interaction states independently, using the same tasks and grayscale checks. Respect living Hindu traditions, consult cultural readers before commercial use, and avoid making worshipped figures into click targets, mascots or success/failure tokens.
