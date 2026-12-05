@@ -1,9 +1,31 @@
+import {OPEN_SECONDS,packagingSvg} from './reveal-art.js?v=1';
 export const REVEAL_SECONDS=7;
-export function revealPhase(phase){const t=Math.max(0,Math.min(1,phase))*REVEAL_SECONDS;const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};return {t,intro:1-smooth((t-1.3)/.9),scene:smooth((t-1.3)/.9),letter:smooth((t-4.5)/.7)};}
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
+export function revealPhase(phase){const t=Math.max(0,Math.min(1,Number.isFinite(phase)?phase:0))*REVEAL_SECONDS;return {t,intro:1-smooth((t-2.45)/.45),scene:smooth((t-2.45)/.45),letter:smooth((t-4.55)/.65)};}
 function lines(ctx,value,maxWidth,maxLines){const result=[];let line='';for(const word of String(value||'').split(/\s+/)){if(!word)continue;const next=line?line+' '+word:word;if(ctx.measureText(next).width>maxWidth&&line){result.push(line);line=word;if(result.length===maxLines)break;}else line=next;}if(result.length<maxLines&&line)result.push(line);if(result.join(' ').length<String(value||'').trim().length&&result.length)result[result.length-1]=result.at(-1).replace(/[\s.,;:]+$/,'')+'…';return result;}
 function centered(ctx,value,x,y,w,maxLines,step){const rows=lines(ctx,value,w,maxLines);rows.forEach((row,i)=>ctx.fillText(row,x,y+(i-(rows.length-1)/2)*step,w));}
-export function paintReveal(ctx,canvas,phase,meta){const {t,intro,letter}=revealPhase(phase),w=canvas.width,h=canvas.height,s=w/480,cx=w/2;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
- if(intro>0){ctx.globalAlpha=intro;const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#35473e');gradient.addColorStop(1,'#101c25');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);ctx.strokeStyle='#c6aa76';ctx.lineWidth=1.2*s;ctx.strokeRect(16*s,16*s,w-32*s,h-32*s);const ew=240*s,eh=140*s,x=cx-ew/2,y=h*.45-eh/2;ctx.fillStyle='#e6d1ad';ctx.fillRect(x,y,ew,eh);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(cx,y+eh*.62);ctx.lineTo(x+ew,y);ctx.closePath();ctx.fillStyle='#fff0ce';ctx.fill();ctx.strokeStyle='#9e7b4f';ctx.stroke();ctx.beginPath();ctx.moveTo(x,y+eh);ctx.lineTo(cx,y+eh*.50);ctx.lineTo(x+ew,y+eh);ctx.stroke();ctx.beginPath();ctx.arc(cx,y+eh*.62,15*s,0,Math.PI*2);ctx.fillStyle='#a84b5e';ctx.fill();ctx.strokeStyle='#e4a5a7';ctx.stroke();ctx.fillStyle='#f9edcc';ctx.font=(26*s)+'px Georgia,serif';centered(ctx,meta.recipient?meta.title+meta.recipient:meta.fallback,cx,h*.68,w*.82,2,31*s);}
- if(meta.photos?.length&&t>4.5){const alpha=Math.min(1,(t-4.5)/.65),gap=8*s,count=meta.photos.length,tile=Math.min(w*.25,(w*.86-gap*(count-1))/count,h*.17),start=cx-(tile*count+gap*(count-1))/2,top=h*.51;ctx.globalAlpha=alpha;for(const [i,img] of meta.photos.entries()){const x=start+i*(tile+gap),ratio=Math.min(tile/img.naturalWidth,tile/img.naturalHeight),iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;ctx.fillStyle='#f9edd5';ctx.fillRect(x-3*s,top-3*s,tile+6*s,tile+6*s);ctx.fillStyle='#27382e';ctx.fillRect(x,top,tile,tile);ctx.drawImage(img,x+(tile-iw)/2,top+(tile-ih)/2,iw,ih);}}
- if(letter>0){ctx.globalAlpha=letter;const y=h*.71,hh=h*.25;ctx.fillStyle='#17251f';ctx.fillRect(w*.07,y,w*.86,hh);ctx.strokeStyle='#c6aa76';ctx.strokeRect(w*.07,y,w*.86,hh);ctx.fillStyle='#f8edce';ctx.font=(20*s)+'px Georgia,serif';centered(ctx,meta.message||meta.letter||meta.fallback,cx,y+hh*.39,w*.72,3,24*s);ctx.font=(12*s)+'px Georgia,serif';centered(ctx,meta.sender?meta.from+meta.sender:'',cx,y+hh*.80,w*.72,1,15*s);}
- ctx.restore();}
+
+export async function paintReveal(ctx,canvas,phase,meta,imageFrom){
+ const {t,intro,letter}=revealPhase(phase),w=canvas.width,h=canvas.height,s=w/480,cx=w/2;
+ ctx.save();try{
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ if(intro>0){
+  ctx.globalAlpha=intro;const g=ctx.createRadialGradient(cx,h*.35,0,cx,h*.44,Math.max(w,h)*.72);g.addColorStop(0,'#586351');g.addColorStop(.7,'#293d34');g.addColorStop(1,'#162821');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  const pw=Math.min(w*.94,h*.83),ph=pw*280/360;
+  const svg=packagingSvg(meta.style,Math.min(t,OPEN_SECONDS));
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+  try{ctx.drawImage(await imageFrom(url),cx-pw/2,h*.44-ph/2,pw,ph);}finally{URL.revokeObjectURL(url);}
+  ctx.fillStyle='#f7e9c9';ctx.font=(24*s)+'px Georgia,serif';centered(ctx,meta.recipient?meta.title+meta.recipient:meta.fallback,cx,h*.81,w*.83,2,29*s);
+ }
+ // Separate letter chapter rather than putting a dark card over the vase.
+ if(letter>0){
+  ctx.globalAlpha=letter;const paper=ctx.createLinearGradient(0,0,w,h);paper.addColorStop(0,'#fff3d9');paper.addColorStop(1,'#e3cfa8');ctx.fillStyle=paper;ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle='#aa8d61';ctx.lineWidth=.75*s;ctx.strokeRect(18*s,18*s,w-36*s,h-36*s);ctx.strokeStyle='#c8b18a';ctx.strokeRect(22*s,22*s,w-44*s,h-44*s);
+  const mark=(x,y,flip)=>{ctx.save();ctx.translate(x,y);ctx.scale(flip*s,s);ctx.strokeStyle='#7c845d';ctx.lineWidth=1*s/s;ctx.beginPath();ctx.moveTo(0,22);ctx.quadraticCurveTo(12,3,34,0);ctx.moveTo(10,9);ctx.quadraticCurveTo(2,-4,17,2);ctx.moveTo(19,4);ctx.quadraticCurveTo(26,-10,33,-3);ctx.stroke();ctx.restore();};mark(29*s,30*s,1);mark(w-29*s,30*s,-1);
+  ctx.fillStyle='#354b3c';ctx.font=(15*s)+'px Georgia,serif';centered(ctx,meta.recipient?meta.title+meta.recipient:meta.fallback,cx,h*.17,w*.78,2,19*s);
+  ctx.font=(24*s)+'px Georgia,serif';centered(ctx,meta.message||meta.letter||meta.fallback,cx,meta.photos?.length?h*.34:h*.45,w*.76,3,29*s);
+  if(meta.photos?.length){const gap=8*s,count=meta.photos.length,tile=Math.min(w*.25,(w*.86-gap*(count-1))/count,h*.17),start=cx-(tile*count+gap*(count-1))/2,top=h*.51;for(const [i,img] of meta.photos.entries()){const x=start+i*(tile+gap),ratio=Math.min(tile/img.naturalWidth,tile/img.naturalHeight),iw=img.naturalWidth*ratio,ih=img.naturalHeight*ratio;ctx.fillStyle='#c2aa83';ctx.fillRect(x-4*s,top-3*s,tile+8*s,tile+8*s);ctx.fillStyle='#fff9e9';ctx.fillRect(x-3*s,top-3*s,tile+6*s,tile+6*s);ctx.drawImage(img,x+(tile-iw)/2,top+(tile-ih)/2,iw,ih);}}
+  ctx.fillStyle='#4a5945';ctx.font='italic '+(15*s)+'px Georgia,serif';centered(ctx,meta.sender?meta.from+meta.sender:'',cx,h*.82,w*.76,2,19*s);
+ }
+ }finally{ctx.restore();}
+}

@@ -1,6 +1,6 @@
 import {normalizeConfig,renderLivingScene} from './living-scene.js?v=47';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
-import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=2';
+import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=3';
 import {giftLanguages} from './gift-personal.js?v=1';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;
@@ -80,7 +80,7 @@ function painter(canvas, source, transparent=false) {
       const image=await imageFrom(url);
       if(transparent)ctx.clearRect(0,0,canvas.width,canvas.height);
       else{ctx.fillStyle=source.clone.dataset.bgEnd||'#101c25';ctx.fillRect(0,0,canvas.width,canvas.height);}
-      ctx.drawImage(image,0,0,canvas.width,canvas.height);if(source.reveal)paintReveal(ctx,canvas,phase,source.reveal);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);if(source.reveal)await paintReveal(ctx,canvas,phase,source.reveal,imageFrom);
     }finally{URL.revokeObjectURL(url);}
   };
 }
@@ -225,7 +225,7 @@ async function exportBouquet(format){
   const name=$('wrap').value;
   try{
     status.textContent='Preparing bouquet…';
-    const source=await snapshot();let blob,mode='';const reveal=format.startsWith('reveal-');if(reveal){format=format.slice(7);const words=giftLanguages[$('gift-language').value]||giftLanguages.en;source.duration=REVEAL_SECONDS;source.hd=format==='mp4'&&$('reveal-resolution').value==='hd';const photoSources=$('reveal-photos').checked?[$('photo-preview'),...$('photo-album-preview').querySelectorAll('img')].filter(img=>img?.getAttribute('src')?.startsWith('blob:')).map(img=>img.src):[];const photos=await Promise.all(photoSources.slice(0,3).map(imageFrom));source.reveal={photos,recipient:$('gift-recipient').value,sender:$('gift-sender').value,message:$('gift-message').value,letter:$('gift-letter').value,title:words.to,fallback:words.title,from:words.from};}
+    const source=await snapshot();let blob,mode='';const reveal=format.startsWith('reveal-');if(reveal){format=format.slice(7);const words=giftLanguages[$('gift-language').value]||giftLanguages.en;source.duration=REVEAL_SECONDS;source.hd=format==='mp4'&&$('reveal-resolution').value==='hd';const photoSources=$('reveal-photos').checked?[$('photo-preview'),...$('photo-album-preview').querySelectorAll('img')].filter(img=>img?.getAttribute('src')?.startsWith('blob:')).map(img=>img.src):[];const photos=await Promise.all(photoSources.slice(0,3).map(imageFrom));source.reveal={style:$('gift-reveal-style').value,photos,recipient:$('gift-recipient').value,sender:$('gift-sender').value,message:$('gift-message').value,letter:$('gift-letter').value,title:words.to,fallback:words.title,from:words.from};}
     if(format==='png'||format==='png-transparent'){
       const canvas=makeCanvas(960,source.aspect);await painter(canvas,source,format==='png-transparent')(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
