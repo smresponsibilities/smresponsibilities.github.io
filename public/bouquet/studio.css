@@ -447,3 +447,28 @@ html:not(.gift-view) .controls :focus-visible,html:not(.gift-view) .canvas-histo
 }
 .gift-view:not(.recipient-opened) #recipient-presentation{min-height:calc(100dvh - 84px);align-content:safe center;padding-top:0;padding-bottom:12px}
 .gift-view #recipient-colophon #gift-edit:not([hidden]){font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+
+/* Batch 2: a usable first viewport, plus real recipient preview. */
+html:not(.gift-view) #gift-preview-open{min-height:48px;background:var(--screen);border-color:var(--accent);font-weight:650}
+#gift-preview-dialog{box-sizing:border-box;width:min(1160px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:clamp(10px,2vw,20px);background:var(--panel);color:inherit;border:1px solid var(--border);border-radius:12px;overflow:auto}
+#gift-preview-dialog[open]{display:grid;gap:10px;overscroll-behavior:contain}
+#gift-preview-dialog::backdrop{background:#07100cbb}
+.gift-preview-toolbar,.gift-preview-sizes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gift-preview-toolbar h3{font:400 1.6rem/1.15 "Bouquet Display",Georgia,serif;margin:0}
+.gift-preview-sizes{justify-content:flex-start}
+.gift-preview-sizes button[aria-pressed=true]{background:#e1d5af;color:#18231f}
+#gift-preview-stage{display:grid;justify-items:center;min-width:0}
+#gift-preview-stage iframe{display:block;width:min(100%,390px);height:min(68dvh,760px);min-height:180px;border:1px solid var(--border);background:#f5efe4;border-radius:5px}
+#gift-preview-stage[data-size=desktop] iframe{width:100%}
+#gift-preview-status:empty{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) main{padding-top:10px}
+ html:not(.gift-view) header{margin-bottom:10px;padding-bottom:9px}
+ html:not(.gift-view) header h1{font-size:clamp(2.15rem,8vw,2.8rem);margin-top:.12em}
+ html:not(.gift-view) .studio:not(.canvas-focused) #bouquet{max-height:40dvh;min-height:0}
+ html:not(.gift-view) #preview .canvas-history{margin-top:4px}
+ html:not(.gift-view) #preview .canvas-editor{margin-bottom:5px}
+ #gift-preview-desktop{display:none}
+ #gift-preview-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}
+ #gift-preview-stage iframe{height:60dvh}
+}

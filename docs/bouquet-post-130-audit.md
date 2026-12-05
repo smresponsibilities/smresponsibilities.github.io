@@ -309,3 +309,5 @@ Run 97 exact head 2eeb1c0d passed all four jobs; inspected actual WebKit artifac
 
 ## Comprehensive UI/UX follow-up
 Baseline actual WebKit artifact 15945831890 reviewed. See docs/bouquet-ui-ux-audit.md and docs/bouquet-competitor-matrix.md. First candidate reorders existing control markup, improves editor text and sealed layout; exact candidate CI pending. No asset replacement or privacy changes.
+
+Batch 2: actual WebKit artifact 15947857044 inspected; documented 320px first-viewport issue. Local recipient preview, viewport-height-aware mobile canvas, and language selector placement candidate implemented; see new UI audit for limitations. No merge or deploy.

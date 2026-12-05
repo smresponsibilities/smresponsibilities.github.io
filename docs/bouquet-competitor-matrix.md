@@ -26,3 +26,20 @@ Public text/docs research only; not a live interactive or screenshot-based compe
 | Virtual Bouquet Maker privacy | https://www.virtualbouquetmaker.com/terms | Public terms: publishing default differs; retain local-first and no automatic publishing | Not visually benchmarked |
 | W3C reflow | https://www.w3.org/WAI/WCAG22/Understanding/reflow | Standard guidance: 320 CSS px reflow | Not visually benchmarked |
 | W3C targets | https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum | Standard guidance: target size and spacing | Not visually benchmarked |
+
+## Batch 2 — deeper product and source comparison
+
+Retrieved public pages and two actual source blobs; some duplicate prior entries are deeper evidence, not new distinct reference count. No interactive competitor screenshot or comparative visual score claimed. No code, images or font assets copied.
+
+| Reference | Exact URL | Observation and action |
+|---|---|---|
+| Virtual Bouquet Maker getting started | https://www.virtualbouquetmaker.com/guides/how-to-make-a-virtual-bouquet | Four stages, explicit preview before publish; newly implemented local-only preview. Default public showcase differs; keep ours opt-in. |
+| Dayflower builder | https://mydayflower.com/bouquet | Direct public page: 54 illustrated flowers and three-step flow; our 269 inventory verified, not a quality comparison. |
+| flos.garden guide | https://flos.garden/guide/en/ | October 1 2026 product guide: mobile artwork above tools and context-specific adjustment; compact first viewport. |
+| PocketGreeting creator | https://www.pocketgreeting.com/bouquet/create | Actual retrieved builder markup: three steps and ready/custom alternatives; improve template discovery later. |
+| DigiBouquet FAQ | https://digibouquet.net/faq | Five-step workflow, viewing password, eight card templates; asset reuse restricted per FAQ. No copied art. |
+| dev-arctik public source | https://github.com/dev-arctik/digital-bouquet/blob/HEAD/src/features/builder/BouquetCanvas.tsx | Fetched actual blob 5b2d613fc97cb987b331ebcd8cee693772fad648. Calculates scale from width AND viewport height; independent CSS height bound here. No source copied. |
+| BloomLink public source | https://github.com/daystar-1nine/bloomlink/blob/HEAD/src/components/bouquet/BouquetWrapper.tsx | Fetched actual blob 70c8c3a3cf4cbdf32c590705e42da3d1bd42f501. Rear and opaque foreground wrap geometry; existing project already has support masking, no artwork change. |
+| Paperless Post preview help | https://paperlesspost.zendesk.com/hc/en-us/articles/4410084225179-How-do-I-preview-my-Card-or-Flyer-Can-I-send-myself-a-test | Public documentation updated Aug 20 2026 describes mobile/desktop preview, actual envelope animation. Preview real recipient renderer. |
+| DMplease | https://dmplease.com/experiences/build-your-bouquet | Public listing: hidden flower-specific message/photo/voice and paid preview-first creation; feature expansion deferred. |
+| The Little Bloom Atelier | https://github.com/nugrohofebri681-oss/The-Little-Bloom-Atelier | Public README: mobile expandable bottom sheet and preserved saved design format; future candidate not yet inspected at source level. |

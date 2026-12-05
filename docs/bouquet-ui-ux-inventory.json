@@ -2686,6 +2686,116 @@
       "purpose": "Unidentified static element; manual classification pending",
       "status": "inventoried; manual per-control audit pending",
       "evidence": "static markup only"
+    },
+    {
+      "key": "gift-preview-open",
+      "domId": "gift-preview-open",
+      "selector": "#gift-preview-open",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview open",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-dialog",
+      "domId": "gift-preview-dialog",
+      "selector": "#gift-preview-dialog",
+      "tag": "dialog",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview dialog",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-title",
+      "domId": "gift-preview-title",
+      "selector": "#gift-preview-title",
+      "tag": "h3",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview title",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-close",
+      "domId": "gift-preview-close",
+      "selector": "#gift-preview-close",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview close",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-explanation",
+      "domId": "gift-preview-explanation",
+      "selector": "#gift-preview-explanation",
+      "tag": "p",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview explanation",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-phone",
+      "domId": "gift-preview-phone",
+      "selector": "#gift-preview-phone",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview phone",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-desktop",
+      "domId": "gift-preview-desktop",
+      "selector": "#gift-preview-desktop",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview desktop",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-restart",
+      "domId": "gift-preview-restart",
+      "selector": "#gift-preview-restart",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview restart",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-status",
+      "domId": "gift-preview-status",
+      "selector": "#gift-preview-status",
+      "tag": "p",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview status",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-stage",
+      "domId": "gift-preview-stage",
+      "selector": "#gift-preview-stage",
+      "tag": "div",
+      "source": "public/bouquet/index.html",
+      "purpose": "gift preview stage",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
+    },
+    {
+      "key": "gift-preview-frame",
+      "domId": "gift-preview-frame",
+      "selector": "#gift-preview-frame",
+      "tag": "iframe",
+      "source": "public/bouquet/studio.js",
+      "purpose": "Dynamically mounted real recipient preview",
+      "status": "batch 2 implemented; CI pending",
+      "evidence": "source only"
     }
   ],
   "journeys": [

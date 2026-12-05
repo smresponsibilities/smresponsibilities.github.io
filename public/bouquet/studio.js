@@ -10,7 +10,7 @@ import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
-import {initEditorLocale} from './editor-locale.js?v=2';
+import {initEditorLocale} from './editor-locale.js?v=3';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -976,7 +976,20 @@ try {
   });
   const shareField=document.getElementById('share-url'),shareStatus=document.getElementById('share-status'),openShare=document.getElementById('open-share-url');
   function designState(){const state=stateSnapshot();delete state.selectedIndex;return {v:1,...state};}
-  async function generateShare(view='edit'){const url=new URL(location.href),data=designState();url.searchParams.delete('view');if(view==='gift')url.searchParams.set('view','gift');url.hash='bouquet='+encodeURIComponent(JSON.stringify(data));if(url.hash.length>30000)url.hash='bouquet-z='+await compactDesign(data);if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
+  async function buildShareUrl(view='edit',data=designState()){const url=new URL(location.href);url.searchParams.delete('view');if(view==='gift')url.searchParams.set('view','gift');url.hash='bouquet='+encodeURIComponent(JSON.stringify(data));if(url.hash.length>30000)url.hash='bouquet-z='+await compactDesign(data);if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');return url.href;}
+  async function generateShare(view='edit'){const url=await buildShareUrl(view);shareField.value=url;openShare.href=url;openShare.hidden=false;return url;}
+  // Preview uses the real recipient renderer, never the clipboard or hosted service.
+  const previewDialog=document.getElementById('gift-preview-dialog'),previewStage=document.getElementById('gift-preview-stage'),previewStatus=document.getElementById('gift-preview-status'),previewOpen=document.getElementById('gift-preview-open'),previewPhone=document.getElementById('gift-preview-phone'),previewDesktop=document.getElementById('gift-preview-desktop'),previewRestart=document.getElementById('gift-preview-restart');
+  let previewGeneration=0,previewUrl='';
+  function setPreviewSize(size){previewStage.dataset.size=size;previewPhone.setAttribute('aria-pressed',String(size==='phone'));previewDesktop.setAttribute('aria-pressed',String(size==='desktop'));}
+  function mountGiftPreview(url){const frame=document.createElement('iframe');frame.id='gift-preview-frame';frame.title='Recipient gift preview';frame.referrerPolicy='no-referrer';frame.src=url;previewStage.replaceChildren(frame);}
+  previewPhone.addEventListener('click',()=>setPreviewSize('phone'));
+  previewDesktop.addEventListener('click',()=>setPreviewSize('desktop'));
+  previewRestart.addEventListener('click',()=>{if(previewUrl)mountGiftPreview(previewUrl);});
+  document.getElementById('gift-preview-close').addEventListener('click',()=>previewDialog.close());
+  previewDialog.addEventListener('close',()=>{previewGeneration++;previewUrl='';previewStage.replaceChildren();previewStatus.textContent='';previewRestart.disabled=true;previewOpen.focus({preventScroll:true});});
+  previewOpen.addEventListener('click',async()=>{if(previewDialog.open)return;const generation=++previewGeneration;previewRestart.disabled=true;setPreviewSize('phone');previewDialog.showModal();previewStatus.textContent='Preparing preview…';try{const url=await buildShareUrl('gift');if(generation!==previewGeneration||!previewDialog.open)return;previewUrl=url;mountGiftPreview(url);previewStatus.textContent='';previewRestart.disabled=false;}catch(error){if(generation===previewGeneration&&previewDialog.open)previewStatus.textContent=error.message||'Could not prepare preview.';}});
+
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     try{const url=await generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
     catch(e){shareStatus.textContent=e.message;}
