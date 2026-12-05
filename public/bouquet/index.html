@@ -126,13 +126,24 @@
             <circle cy="-6" r="4" fill="#eae1aa"/>
           </g>
           <g id="statice-art"></g>
-          <g id="freesia-art">
-            <path d="M-22 42Q-15 1 32-17" fill="none" stroke="#7e945b" stroke-width="2"/>
-            <path d="M-18 25Q-22 7-41 6C-51-1-47-12-39-9Q-34-21-24-13Q-10-17-8-5C-7 3-15 11-18 25Z" fill="#de5c67" stroke="#f39c9c"/>
-            <path d="M-3 10Q-5-9-19-17C-27-26-19-34-12-31Q-4-40 5-32Q17-34 18-23C17-12 5-8-3 10Z" fill="#c53d53" stroke="#e8848d"/>
-            <path d="M15-7Q15-22 10-30Q10-43 21-41Q34-46 37-35Q40-28 32-24Z" fill="#a63750"/>
-            <path d="M32-17Q34-31 45-28Q52-24 42-19Z" fill="#b88670"/>
-            <path d="m-17 9-21-14m36 2-11-20" stroke="#ffd596" opacity=".75" fill="none"/>
+          <linearGradient id="freesia-tube-pigment" x1=".05" y1="1" x2=".75" y2="0"><stop stop-color="#94364e"/><stop offset=".58" stop-color="#dc7787"/><stop offset="1" stop-color="#f7c0bf"/></linearGradient>
+          <radialGradient id="freesia-throat-pigment" cx=".55" cy=".9" r=".95"><stop stop-color="#f6d59c"/><stop offset=".45" stop-color="#f5acac"/><stop offset="1" stop-color="#bb405c"/></radialGradient>
+          <g id="freesia-tubular-floret">
+            <path d="M0 0C-5-7-8-12-15-16Q-19-23-16-27Q-9-31-3-27Q1-34 7-29Q13-28 14-22Q18-20 15-15C11-8 4-6 2 0Z" fill="url(#freesia-tube-pigment)" stroke="#b75f70" stroke-width=".45"/>
+            <path d="M-14-19Q-17-25-11-27Q-5-30-2-24Q0-31 5-29Q11-27 8-22Q15-25 15-19Q14-14 8-14Q10-10 4-9Q-2-9-4-13Q-10-10-13-15Z" fill="url(#freesia-throat-pigment)" stroke="#f1a2a7" stroke-width=".5"/>
+            <path d="M-10-22Q-3-18-1-13M0-24Q2-18 1-13M8-20Q5-17 3-13" fill="none" stroke="#ffe5bd" stroke-width=".65" opacity=".8"/>
+            <path d="M-3-13Q-3-17-5-18M1-12Q2-18 4-19M3-11L8-16" fill="none" stroke="#a7684e" stroke-width=".5"/>
+            <ellipse cx="-5" cy="-18" rx="1.2" ry=".65" fill="#e9bb58"/><ellipse cx="4" cy="-19" rx="1.1" ry=".65" fill="#e9bb58"/>
+            <path d="M-2 0L-6-7L-3-5L0-2L3-6L2 0Z" fill="#7b9463"/>
+          </g>
+          <g id="freesia-art" data-anatomy="one-sided-tubular-raceme">
+            <path d="M-22 42C-18 26-15 14-5 4Q10-10 32-17" fill="none" stroke="#718657" stroke-width="1.9" stroke-linecap="round"/>
+            <path d="M-22 42C-26 28-35 19-43 12Q-38 29-22 42Z" fill="#7e986c" stroke="#647c54" stroke-width=".5"/>
+            <use href="#freesia-tubular-floret" transform="translate(-18 25) rotate(-43) scale(1.12)"/>
+            <use href="#freesia-tubular-floret" transform="translate(-8 9) rotate(-17) scale(.94)"/>
+            <use href="#freesia-tubular-floret" transform="translate(8 -4) rotate(3) scale(.77)"/>
+            <path d="M23-13Q17-25 21-30Q28-37 32-28Q35-22 25-14Z" fill="url(#freesia-tube-pigment)" stroke="#a35763" stroke-width=".5"/>
+            <path d="M32-17Q30-25 36-28Q44-32 46-26Q45-20 32-17Z" fill="#b98670" stroke="#829469" stroke-width=".6"/>
           </g>
           <g id="wrap-glimmer" aria-hidden="true">
             <circle class="glimmer-light" cx="253" cy="424" r="72" fill="url(#wrap-light)"/>
@@ -142,11 +153,28 @@
               <circle r="1.05" fill="#fff8ea"/>
             </g>
           </g>
-          <g id="eucalyptus-art" fill="#90aa90" stroke="#4e6e55" stroke-width="1">
-            <path d="M-6 37Q3 2 0-32" fill="none" stroke-width="2"/>
-            <ellipse cy="-29" rx="7" ry="11"/><ellipse cx="-10" cy="-15" rx="11" ry="7" transform="rotate(24 -10 -15)"/><ellipse cx="10" cy="-9" rx="11" ry="7" transform="rotate(-24 10 -9)"/><ellipse cx="-12" cy="3" rx="12" ry="8" transform="rotate(22 -12 3)"/><ellipse cx="9" cy="11" rx="12" ry="8" transform="rotate(-22 9 11)"/>
+          <linearGradient id="eucalyptus-waxy-face" x1="0" y1=".1" x2="1" y2=".85"><stop stop-color="#c6d6c8"/><stop offset=".47" stop-color="#91b2a1"/><stop offset="1" stop-color="#587c71"/></linearGradient>
+          <linearGradient id="eucalyptus-waxy-back" x1=".1" y1=".1" x2=".85" y2="1"><stop stop-color="#b7c7b3"/><stop offset=".55" stop-color="#82a18b"/><stop offset="1" stop-color="#62866e"/></linearGradient>
+          <g id="eucalyptus-leaf-face">
+            <path d="M0 0C-4-5-3-11 1-15C5-20 13-19 17-13C21-7 15-2 10 0Q5 2 0 0Z" fill="url(#eucalyptus-waxy-face)" stroke="#608475" stroke-width=".45"/>
+            <path d="M0 0Q7-5 14-12M5-4Q3-9 4-12M8-7Q13-6 16-8M10-9L9-15" stroke="#d3e2cf" stroke-width=".38" fill="none" opacity=".85"/>
           </g>
-        
+          <g id="eucalyptus-leaf-back">
+            <path d="M0 0C-4-4-4-10 0-14C5-19 12-18 16-14Q23-5 12-1Q6 1 0 0Z" fill="url(#eucalyptus-waxy-back)" stroke="#668a73" stroke-width=".45"/>
+            <path d="M0 0Q9-5 15-13M5-4L4-11M9-8L16-7" stroke="#c8d7bd" stroke-width=".38" fill="none" opacity=".8"/>
+          </g>
+          <g id="eucalyptus-art" data-anatomy="opposite-glaucous-leaves">
+            <path d="M-6 37C-3 20 2 2 1-10Q1-25 0-32" fill="none" stroke="#6d866a" stroke-width="1.7" stroke-linecap="round"/>
+            <use href="#eucalyptus-leaf-back" transform="translate(-2 21) rotate(31) scale(1.05)"/>
+            <use href="#eucalyptus-leaf-face" transform="translate(-2 21) rotate(-14) scale(-1.05 1.05)"/>
+            <use href="#eucalyptus-leaf-face" transform="translate(0 5) rotate(14) scale(.95)"/>
+            <use href="#eucalyptus-leaf-back" transform="translate(0 5) rotate(-25) scale(-.96 .96)"/>
+            <use href="#eucalyptus-leaf-back" transform="translate(1 -10) rotate(3) scale(.79)"/>
+            <use href="#eucalyptus-leaf-face" transform="translate(1 -10) rotate(-5) scale(-.82 .82)"/>
+            <use href="#eucalyptus-leaf-face" transform="translate(0 -23) rotate(-14) scale(.6)"/>
+            <use href="#eucalyptus-leaf-back" transform="translate(0 -23) rotate(-3) scale(-.55 .55)"/>
+          </g>
+
           <!-- Hand-drawn paper and ribbon palettes for the five editable wrappers. -->
           <linearGradient id="kraft-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe2b2"/><stop offset=".46" stop-color="#dfad73"/><stop offset="1" stop-color="#a96739"/></linearGradient>
           <linearGradient id="cream-paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9e9"/><stop offset=".52" stop-color="#f0dfbc"/><stop offset="1" stop-color="#c9a77c"/></linearGradient>
