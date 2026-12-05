@@ -143,7 +143,7 @@ let bowScale = 1, bowOffset = 0, wrapHue = 0, bowHue = 0, bowTails = 1;
 let lining = 'none';
 const liningColors={ivory:[1,.95,.83],rose:[.98,.74,.78],sage:[.72,.82,.67],gold:[.94,.8,.53]};
 let background = 'forest';
-let message = '',recipientName='',senderName='',letter='',giftMusic='none',giftVoice=null,giftPhoto=null,giftPhotos=[],giftInk=[],giftLanguage='en',giftReveal='simple';
+let message = '',recipientName='',senderName='',letter='',giftMusic='none',giftVoice=null,giftPhoto=null,giftPhotos=[],giftInk=[],giftLanguage='en',giftReveal='simple',giftCardStyle='paper',giftFrame='none';
 let photoObjectUrl='',extraPhotoUrls=[];
 let voiceObjectUrl='',captureController=null,stopCapture=null;
 const layerPicked=new Set();let layerSignature='';
@@ -155,7 +155,7 @@ function stateSnapshot() {
   return {
     preset: currentPreset, wrap: currentWrap, bow: currentBow, bowScale, bowOffset, wrapHue, bowHue, bowTails, lining, background, message, selectedIndex: stems.indexOf(selected),
     living:normalizeConfig(livingConfig),
-    ...(recipientName||senderName||letter||giftMusic!=='none'||giftVoice||giftPhoto||giftInk.length||giftLanguage!=='en'||giftReveal!=='simple'?{gift:{recipient:recipientName,sender:senderName,letter,...(giftMusic!=='none'?{music:giftMusic}:{}),...(giftVoice?{voice:giftVoice}: {}),...(giftPhoto?{photo:giftPhoto}:{}),...(giftPhotos.length?{photos:giftPhotos.slice()}:{}),...(giftInk.length?{ink:giftInk.map(stroke=>stroke.slice())}:{}),...(giftLanguage!=='en'?{language:giftLanguage}:{}),...(giftReveal!=='simple'?{reveal:giftReveal}:{})}}:{}),
+    ...(recipientName||senderName||letter||giftMusic!=='none'||giftVoice||giftPhoto||giftInk.length||giftLanguage!=='en'||giftReveal!=='simple'||giftCardStyle!=='paper'||giftFrame!=='none'?{gift:{recipient:recipientName,sender:senderName,letter,...(giftMusic!=='none'?{music:giftMusic}:{}),...(giftVoice?{voice:giftVoice}: {}),...(giftPhoto?{photo:giftPhoto}:{}),...(giftPhotos.length?{photos:giftPhotos.slice()}:{}),...(giftInk.length?{ink:giftInk.map(stroke=>stroke.slice())}:{}),...(giftLanguage!=='en'?{language:giftLanguage}:{}),...(giftReveal!=='simple'?{reveal:giftReveal}:{}),...(giftCardStyle!=='paper'?{cardStyle:giftCardStyle}:{}),...(giftFrame!=='none'?{frame:giftFrame}:{})}}:{}),
     ...(stems.some(t=>t.mirror||t.locked||t.group)?{stemOptions:stems.map(t=>({mirror:!!t.mirror,locked:!!t.locked,group:t.group||0}))}:{}),
     stems: stems.map(({ kind, x, y, angle, view, scale, palette, stage }) => [kind, x, y, angle, view, scale, palette, stage]),
   };
@@ -189,8 +189,8 @@ function restoreState(previous) {
   document.getElementById('bow-offset').value=bowOffset;
   document.getElementById('background').value=background;
   message=previous.message??'';recipientName=previous.gift?.recipient??'';senderName=previous.gift?.sender??'';letter=previous.gift?.letter??'';
-  giftMusic=previous.gift?.music??'none';giftVoice=previous.gift?.voice??null;giftPhoto=previous.gift?.photo??null;giftPhotos=(previous.gift?.photos??[]).slice();giftInk=(previous.gift?.ink??[]).map(stroke=>stroke.slice());giftLanguage=previous.gift?.language??'en';giftReveal=previous.gift?.reveal??'simple';
-  for(const [id,v] of [['gift-message',message],['gift-recipient',recipientName],['gift-sender',senderName],['gift-letter',letter],['gift-music',giftMusic],['gift-language',giftLanguage],['gift-reveal-style',giftReveal]])document.getElementById(id).value=v;syncGiftAudio();syncGiftPersonal();
+  giftMusic=previous.gift?.music??'none';giftVoice=previous.gift?.voice??null;giftPhoto=previous.gift?.photo??null;giftPhotos=(previous.gift?.photos??[]).slice();giftInk=(previous.gift?.ink??[]).map(stroke=>stroke.slice());giftLanguage=previous.gift?.language??'en';giftReveal=previous.gift?.reveal??'simple';giftCardStyle=previous.gift?.cardStyle??'paper';giftFrame=previous.gift?.frame??'none';
+  for(const [id,v] of [['gift-message',message],['gift-recipient',recipientName],['gift-sender',senderName],['gift-letter',letter],['gift-music',giftMusic],['gift-language',giftLanguage],['gift-reveal-style',giftReveal],['gift-card-style',giftCardStyle],['gift-frame-style',giftFrame]])document.getElementById(id).value=v;syncGiftAudio();syncGiftPersonal();
   renderMessage();
   renderBackground();
   renderArrangement(previous.stems, previous.selectedIndex,previous.stemOptions);
@@ -413,6 +413,7 @@ function syncGiftPersonal(){
 }
 function renderMessage(){
  const card=document.getElementById('gift-message-card');
+ const paper=document.getElementById('gift-card-paper'),accent=document.getElementById('gift-card-accent'),frame=document.getElementById('gift-decoration-frame');const styles={paper:['#fff5dd','#a88c66','#725443'],rose:['#f6d7d9','#a45a65','#70424a'],forest:['#d7e2c7','#6b805f','#3f5c48'],night:['#323e4e','#d5bf83','#f3e0b4']};const [fill,stroke,ink]=styles[giftCardStyle];paper.setAttribute('fill',fill);paper.setAttribute('stroke',stroke);accent.setAttribute('stroke',stroke);document.getElementById('gift-message-text').setAttribute('fill',ink);frame.hidden=false;frame.setAttribute('display',giftFrame==='none'?'none':'');for(const child of frame.children)child.setAttribute('display',child.dataset.frame===giftFrame?'':'none');
  card.style.display=message?'':'none';
  const label=document.getElementById('gift-message-text');label.textContent=message;
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
@@ -899,7 +900,7 @@ try {
   photoFile.addEventListener('change',async()=>{const file=photoFile.files?.[0];if(!file)return;const request=++photoRequest;photoStatus.textContent='Preparing photo locally…';try{const photo=await compactPhoto(file);if(request!==photoRequest)return;remember();giftPhoto=photo;syncGiftPersonal();photoStatus.textContent='Cover photo attached; metadata removed by local conversion.';}catch(e){if(request===photoRequest)photoStatus.textContent=e.message;}finally{if(request===photoRequest)photoFile.value='';}});
   document.getElementById('photo-remove').addEventListener('click',()=>{photoRequest++;if(giftPhoto){remember();giftPhoto=giftPhotos.shift()??null;syncGiftPersonal();photoStatus.textContent='Cover photo removed.';}});
   const photoMore=document.getElementById('photo-more');document.getElementById('photo-add').addEventListener('click',()=>photoMore.click());photoMore.addEventListener('change',async()=>{const file=photoMore.files?.[0];if(!file)return;const request=++photoRequest;try{const photo=await compactPhoto(file);if(request!==photoRequest)return;if(!giftPhoto||giftPhotos.length>=2)throw Error('Maximum three photos.');remember();giftPhotos.push(photo);syncGiftPersonal();photoStatus.textContent='Additional photo attached.';}catch(e){if(request===photoRequest)photoStatus.textContent=e.message;}finally{photoMore.value='';}});document.getElementById('photo-remove-extra').addEventListener('click',()=>{photoRequest++;if(giftPhotos.length){remember();giftPhotos.pop();syncGiftPersonal();photoStatus.textContent='Last additional photo removed.';}});
-  for(const [id,assign] of [['gift-language',v=>giftLanguage=v],['gift-reveal-style',v=>giftReveal=v]])document.getElementById(id).addEventListener('change',event=>{remember();assign(event.target.value);});
+  for(const [id,assign] of [['gift-language',v=>giftLanguage=v],['gift-reveal-style',v=>giftReveal=v],['gift-card-style',v=>{giftCardStyle=v;renderMessage();}],['gift-frame-style',v=>{giftFrame=v;renderMessage();}]])document.getElementById(id).addEventListener('change',event=>{remember();assign(event.target.value);});
   function pointInk(event){const r=inkEditor.getBoundingClientRect();return [Math.max(0,Math.min(1000,Math.round((event.clientX-r.left)*1000/r.width))),Math.max(0,Math.min(400,Math.round((event.clientY-r.top)*400/r.height)))];}
   function usedInk(){return giftInk.reduce((n,stroke)=>n+stroke.length/2,0);}
   inkEditor.addEventListener('pointerdown',event=>{if(event.button!==0||activeInk||giftInk.length>=80||usedInk()>=INK_LIMIT)return;event.preventDefault();activeInk={id:event.pointerId,points:pointInk(event)};inkEditor.setPointerCapture(event.pointerId);drawInk(inkEditor,giftInk,activeInk.points);});
@@ -912,7 +913,7 @@ try {
   const voiceStatus=document.getElementById('voice-status'),recordButton=document.getElementById('voice-record'),stopButton=document.getElementById('voice-stop'),voiceFile=document.getElementById('voice-file');
   function cancelCapture(){captureController?.abort();captureController=null;stopCapture=null;}
   document.getElementById('gift-music').addEventListener('change',event=>{remember();giftMusic=event.target.value;stopChime();for(const k of ['music-preview','gift-play-music']){const b=document.getElementById(k);b.dataset.playing='0';b.textContent=chimeLabel(b);}syncGiftAudio();});
-  const chimeLabel=(button,playing=false)=>button.id==='gift-play-music'?(giftLanguages[giftLanguage][playing?'stop':'play']):(playing?'Stop chime':'Play chime');
+  const chimeLabel=(button,playing=false)=>button.id==='gift-play-music'?(giftLanguages[giftLanguage][playing?'stop':'play']):(playing?'Stop music':'Play music');
   for(const id of ['music-preview','gift-play-music']){const button=document.getElementById(id);button.addEventListener('click',async()=>{if(button.dataset.playing==='1'){stopChime();for(const k of ['music-preview','gift-play-music']){const b=document.getElementById(k);b.dataset.playing='0';b.textContent=chimeLabel(b);}return;}try{for(const k of ['music-preview','gift-play-music']){const b=document.getElementById(k);b.dataset.playing='0';b.textContent=chimeLabel(b);}button.dataset.playing='1';button.textContent=chimeLabel(button,true);await playChime(()=>{button.dataset.playing='0';button.textContent=chimeLabel(button);},giftMusic);}catch{button.dataset.playing='0';button.textContent=chimeLabel(button);voiceStatus.textContent='Audio playback unavailable.';}});}
   recordButton.disabled=!navigator.mediaDevices?.getUserMedia||!globalThis.MediaRecorder;
   recordButton.addEventListener('click',async()=>{if(captureController)return;const controller=new AbortController();captureController=controller;recordButton.disabled=true;voiceStatus.textContent='Waiting for microphone permission…';try{const voice=await recordVoice(stop=>{stopCapture=stop;stopButton.disabled=false;voiceStatus.textContent='Recording up to twelve seconds. Stop to keep it.';},controller.signal);if(controller.signal.aborted)return;remember();giftVoice=voice;syncGiftAudio();voiceStatus.textContent='Voice note attached. Anyone with the gift link can hear it.';}catch(e){voiceStatus.textContent=e.message;}finally{if(captureController===controller)captureController=null;stopCapture=null;recordButton.disabled=false;stopButton.disabled=true;}});
@@ -920,7 +921,7 @@ try {
   voiceFile.addEventListener('change',async()=>{const file=voiceFile.files?.[0];if(!file)return;try{const voice=await voiceFromBlob(file);remember();giftVoice=voice;syncGiftAudio();voiceStatus.textContent='Audio attached locally.';}catch(e){voiceStatus.textContent=e.message;}finally{voiceFile.value='';}});
   document.getElementById('voice-remove').addEventListener('click',()=>{if(giftVoice){remember();giftVoice=null;syncGiftAudio();voiceStatus.textContent='Voice note removed.';}});
   function stopGiftMedia(){cancelCapture();stopChime();for(const k of ['music-preview','gift-play-music']){const b=document.getElementById(k);b.dataset.playing='0';b.textContent=chimeLabel(b);}for(const id of ['voice-preview','gift-voice'])document.getElementById(id).pause();}
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGiftMedia();});window.addEventListener('pagehide',e=>{stopGiftMedia();if(!e.persisted&&voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopGiftMedia();});window.addEventListener('pagehide',e=>{stopGiftMedia();if(!e.persisted){if(voiceObjectUrl)URL.revokeObjectURL(voiceObjectUrl);if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);for(const url of extraPhotoUrls)URL.revokeObjectURL(url);}});
   document.getElementById('density-add').addEventListener('click',()=>{
     if(stems.length>=60)return;
     const base=selected||stems.findLast(stem=>catalog[stem.kind]?.category!=='Accessories');
@@ -1007,6 +1008,7 @@ try {
       if(data.gift?.ink!==undefined)validateInk(data.gift.ink);
       if(data.gift?.language!==undefined&&!Object.hasOwn(giftLanguages,data.gift.language))throw Error('Invalid gift language');
       if(data.gift?.reveal!==undefined&&!['simple','envelope','box','story'].includes(data.gift.reveal))throw Error('Invalid reveal style');
+      if(data.gift?.cardStyle!==undefined&&!['paper','rose','forest','night'].includes(data.gift.cardStyle))throw Error('Invalid card style');if(data.gift?.frame!==undefined&&!['none','gold','botanical','postcard'].includes(data.gift.frame))throw Error('Invalid frame style');
       if(data.stemOptions!==undefined&&(!Array.isArray(data.stemOptions)||data.stemOptions.length!==data.stems.length||!data.stemOptions.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.mirror==='boolean'&&typeof o.locked==='boolean'&&Number.isInteger(o.group)&&o.group>=0&&o.group<=60&&Object.keys(o).every(k=>['mirror','locked','group'].includes(k)))))throw Error('Invalid layer settings');
       return data;
   }

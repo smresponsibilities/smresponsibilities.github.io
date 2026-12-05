@@ -125,8 +125,8 @@ test('voice attachment rejects oversized or mismatched content and round-trips a
  const wav=Buffer.alloc(48);wav.write('RIFF',0);wav.write('WAVE',8);
  const voice=await voiceFromBlob(new Blob([wav],{type:'audio/wav'}));assert.deepEqual(Buffer.from(voiceBytes(voice)),wav);
  assert.throws(()=>voiceBytes({...voice,mime:'audio/webm'}),/container/);
- assert.throws(()=>voiceBytes({...voice,data:'A'.repeat(22000)}),/Invalid/);
- await assert.rejects(voiceFromBlob(new Blob([Buffer.alloc(16001)],{type:'audio/wav'})),/16 KB/);
+ assert.throws(()=>voiceBytes({...voice,data:'A'.repeat(32004)}),/Invalid/);
+ await assert.rejects(voiceFromBlob(new Blob([Buffer.alloc(24001)],{type:'audio/wav'})),/24 KB/);
 });
 
 import {photoBytes,validateInk,inkPath,giftLanguages} from '../public/bouquet/gift-personal.js';

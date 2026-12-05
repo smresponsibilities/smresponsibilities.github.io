@@ -1,5 +1,7 @@
 import {normalizeConfig,renderLivingScene} from './living-scene.js?v=47';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
+import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=1';
+import {giftLanguages} from './gift-personal.js?v=1';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;
 const $ = id => document.getElementById(id);
@@ -16,7 +18,7 @@ function mp4Type() {
 function updateButtons() {
   const ready = svg.querySelector('#blooms').childElementCount || document.querySelector('#kind button');
   for (const button of buttons) {
-    const unsupported = button.dataset.export === 'mp4' && !offlineSupported && !mp4Type();
+    const unsupported = button.dataset.export.endsWith('mp4') && !offlineSupported && !mp4Type();
     button.disabled = busy || !ready || unsupported;
     button.title = unsupported ? 'This browser cannot record MP4; try a current Safari or Chrome.' : '';
   }
@@ -77,7 +79,7 @@ function painter(canvas, source, transparent=false) {
       const image=await imageFrom(url);
       if(transparent)ctx.clearRect(0,0,canvas.width,canvas.height);
       else{ctx.fillStyle=source.clone.dataset.bgEnd||'#101c25';ctx.fillRect(0,0,canvas.width,canvas.height);}
-      ctx.drawImage(image,0,0,canvas.width,canvas.height);
+      ctx.drawImage(image,0,0,canvas.width,canvas.height);if(source.reveal)paintReveal(ctx,canvas,phase,source.reveal);
     }finally{URL.revokeObjectURL(url);}
   };
 }
@@ -222,7 +224,7 @@ async function exportBouquet(format){
   const name=$('wrap').value;
   try{
     status.textContent='Preparing bouquet…';
-    const source=await snapshot();let blob,mode='';
+    const source=await snapshot();let blob,mode='';const reveal=format.startsWith('reveal-');if(reveal){format=format.slice(7);const words=giftLanguages[$('gift-language').value]||giftLanguages.en;source.duration=REVEAL_SECONDS;source.reveal={recipient:$('gift-recipient').value,sender:$('gift-sender').value,message:$('gift-message').value,letter:$('gift-letter').value,title:words.to,fallback:words.title,from:words.from};}
     if(format==='png'||format==='png-transparent'){
       const canvas=makeCanvas(960,source.aspect);await painter(canvas,source,format==='png-transparent')(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
@@ -237,7 +239,7 @@ async function exportBouquet(format){
       if(!blob){blob=await encodeMp4(source);mode='real-time';}
     }
     else throw new Error('Unknown export format.');
-    const filename='bouquet-'+name+(source.aspect==='portrait'?'':'-'+source.aspect)+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
+    const filename='bouquet-'+(reveal?'reveal-':'')+name+(source.aspect==='portrait'?'':'-'+source.aspect)+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
     status.dataset.videoMode=mode;status.textContent=(format==='png-transparent'?'Transparent PNG':format.toUpperCase())+' ready'+(mode==='24fps'?' · 24 FPS':mode==='real-time'?' · real-time recording, variable frame rate':'')+'. Check your downloads.';
   }catch(error){status.textContent=error.message || 'Export failed. Try again.';console.error(error);}
   finally{busy=false;updateButtons();}

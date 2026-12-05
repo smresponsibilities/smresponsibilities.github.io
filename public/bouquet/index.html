@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=41">
+<link rel="stylesheet" href="./studio.css?v=42">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -250,10 +250,15 @@
         <g id="custom-bow" pointer-events="none" style="display:none"><use id="custom-bow-art" href="#twine-tie"/></g>
         <g id="blooms"></g>
         <g id="gift-message-card" style="display:none" pointer-events="none" transform="translate(312 402) rotate(-9)">
-          <path d="M-55 -25H51L64 -12V32H-55Z" fill="#493b2c" opacity=".24"/><path d="M-58 -28H48L61 -15V29H-58Z" fill="#fff5dd" stroke="#a88c66" stroke-width="1.3"/>
+          <path d="M-55 -25H51L64 -12V32H-55Z" fill="#493b2c" opacity=".24"/><path id="gift-card-paper" d="M-58 -28H48L61 -15V29H-58Z" fill="#fff5dd" stroke="#a88c66" stroke-width="1.3"/>
           <path d="M48 -28V-15H61" fill="none" stroke="#c9a980" stroke-width=".8"/>
-          <path d="M-54 -24H46L57 -13V25H-54Z" fill="url(#finish-paper-fibre)" opacity=".8"/><path d="M-49 20H50" stroke="#d7ba91" stroke-width=".8"/>
+          <path d="M-54 -24H46L57 -13V25H-54Z" fill="url(#finish-paper-fibre)" opacity=".8"/><path id="gift-card-accent" d="M-49 20H50" stroke="#d7ba91" stroke-width=".8"/>
           <text id="gift-message-text" x="0" y="5" text-anchor="middle" fill="#725443" font-family="serif" font-size="11" textLength="102" lengthAdjust="spacingAndGlyphs"></text>
+        </g>
+        <g id="gift-decoration-frame" display="none" pointer-events="none" fill="none">
+          <g data-frame="gold"><rect x="12" y="12" width="456" height="576" rx="8" stroke="#d6bb7c" stroke-width="1.7"/><rect x="17" y="17" width="446" height="566" rx="6" stroke="#ad925c" stroke-width=".65"/><path d="M12 36Q12 12 36 12M444 12Q468 12 468 36M12 564Q12 588 36 588M444 588Q468 588 468 564" stroke="#f0d79e" stroke-width="3"/></g>
+          <g data-frame="botanical"><rect x="16" y="16" width="448" height="568" rx="18" stroke="#a9bc93" stroke-width="1.4"/><path d="M16 76Q35 39 77 16M464 76Q445 39 403 16M16 524Q35 561 77 584M464 524Q445 561 403 584" stroke="#c5cfaa" stroke-width="2"/><path d="M30 48q-10-17 2-20q13 5-2 20M45 32q0-15 13-11q6 13-13 11M450 48q10-17-2-20q-13 5 2 20M435 32q0-15-13-11q-6 13 13 11M30 552q-10 17 2 20q13-5-2-20M45 568q0 15 13 11q6-13-13-11M450 552q10 17-2 20q-13-5 2-20M435 568q0 15-13 11q-6-13 13-11" fill="#c5cfaa"/></g>
+          <g data-frame="postcard"><rect x="10" y="10" width="460" height="580" rx="3" stroke="#fff4de" stroke-width="10"/><rect x="17" y="17" width="446" height="566" stroke="#bb9a76" stroke-width=".8" stroke-dasharray="8 4"/></g>
         </g>
       </svg>
       <div class="canvas-history" aria-label="Preview edit history"><button type="button" id="quick-undo" disabled aria-label="Undo last edit" title="Undo last edit">↶ Undo</button><button type="button" id="quick-redo" disabled aria-label="Redo last edit" title="Redo last edit">↷ Redo</button></div>
@@ -274,7 +279,7 @@
         <div class="export-buttons">
           <button type="button" data-export="png" disabled>Save PNG</button><button type="button" data-export="png-transparent" disabled>Transparent PNG</button>
           <button type="button" data-export="gif" disabled>Save GIF</button>
-          <button type="button" data-export="mp4" disabled>Save MP4</button>
+          <button type="button" data-export="mp4" disabled>Save MP4</button><button type="button" data-export="reveal-gif" disabled>Save 7-second reveal GIF</button><button type="button" data-export="reveal-mp4" disabled>Save 7-second reveal MP4</button><p class="hint">Reveal exports show an envelope, the actual bouquet and a short message; silent, without attached photos or voice. Choose square or story above.</p>
           <button type="button" data-export="svg" disabled>Save SVG</button>
         </div>
         <p class="hint">PNG: original 960 × 1200, square 960 × 960 or story 1080 × 1920; optional transparent background. MP4 uses fixed 24 FPS when supported; real-time fallback varies by device.</p>
@@ -365,7 +370,7 @@
       <div class="row"><button id="spread-in" type="button">Narrow bouquet</button><button id="spread-out" type="button">Widen bouquet</button></div>
       <div class="row"><button id="density-remove" type="button">Fewer stems</button><button id="density-add" type="button">More stems</button></div>
       <label for="gift-message">Gift message (optional)</label>
-      <input id="gift-message" type="text" maxlength="48" placeholder="For someone special…">
+      <input id="gift-message" type="text" maxlength="48" placeholder="For someone special…"><label for="gift-card-style">Card finish</label><select id="gift-card-style"><option value="paper">Ivory paper</option><option value="rose">Rose paper</option><option value="forest">Botanical paper</option><option value="night">Midnight card</option></select><label for="gift-frame-style">Decorative frame</label><select id="gift-frame-style"><option value="none">No frame</option><option value="gold">Fine gold</option><option value="botanical">Botanical corners</option><option value="postcard">Vintage postcard</option></select>
       <details><summary>Personal letter and names</summary><label for="gift-recipient">Recipient</label><input id="gift-recipient" maxlength="80" autocomplete="off"><label for="gift-sender">From</label><input id="gift-sender" maxlength="80" autocomplete="off"><label for="gift-letter">Letter (up to 1,000 characters)</label><textarea id="gift-letter" maxlength="1000" rows="5" placeholder="Write something personal…"></textarea><p class="hint">The letter appears on the gift reveal page, not in the short card printed on artwork.</p><label for="gift-language">Recipient interface language</label><select id="gift-language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="ja">日本語</option></select><label for="gift-reveal-style">Gift opening style</label><select id="gift-reveal-style"><option value="simple">Simple reveal</option><option value="envelope">Sealed envelope</option><option value="box">Ribbon gift box</option><option value="story">Three-chapter story</option></select><label for="photo-file">Optional personal photo</label><input id="photo-file" type="file" accept="image/jpeg,image/png,image/webp"><img id="photo-preview" alt="Attached photo preview" hidden><button id="photo-remove" type="button" disabled>Remove cover photo</button><input id="photo-more" type="file" accept="image/jpeg,image/png,image/webp" hidden><div class="row"><button id="photo-add" type="button" disabled>Add another photo (up to 3 total)</button><button id="photo-remove-extra" type="button" disabled>Remove last extra photo</button></div><div id="photo-album-preview" class="photo-album" hidden></div><p id="photo-status" class="hint" role="status">Converted locally to a small JPEG. Anyone with the gift link can see it.</p><label for="ink-editor">Handwrite or draw an optional note</label><svg id="ink-editor" viewBox="0 0 1000 400" role="img" aria-label="Draw a handwritten note"></svg><div class="row"><button id="ink-undo" type="button">Undo stroke</button><button id="ink-clear" type="button" disabled>Clear handwriting</button></div><p class="hint">Draw with touch or mouse; the typed letter is available as an accessible alternative.</p><label for="gift-music">Optional gift music</label><select id="gift-music"><option value="none">None</option><option value="chime">Original gentle chime</option><option value="garden">Garden bells</option><option value="lullaby">Quiet lullaby</option><option value="celebration">Celebration melody</option></select><button id="music-preview" type="button" disabled>Play chime</button><p class="hint">The recipient must choose to play audio. Music and voice are not included in image or video exports.</p><label for="voice-file">Voice note (up to 24 KB)</label><input id="voice-file" type="file" accept="audio/webm,audio/mp4,audio/ogg,audio/wav,audio/x-wav"><div class="row"><button id="voice-record" type="button">Record up to 12 seconds</button><button id="voice-stop" type="button" disabled>Stop</button><button id="voice-remove" type="button" disabled>Remove voice</button></div><audio id="voice-preview" controls preload="none" hidden aria-label="Voice preview"></audio><p id="voice-status" class="hint" role="status">Only record with permission. Audio is embedded in the gift link or JSON; anyone with it can listen. Large gifts may need JSON instead of QR.</p></details>
       <label for="seed">Arrangement seed</label>
       <input id="seed" type="text" value="bouquet" maxlength="80">
@@ -414,6 +419,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=65"></script>
-<script type="module" src="./export.js?v=51"></script>
+<script type="module" src="./studio.js?v=66"></script>
+<script type="module" src="./export.js?v=52"></script>
 </html>
