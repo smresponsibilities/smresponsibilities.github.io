@@ -57,7 +57,11 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
-  assert.equal(checked.length,87);
+  assert.equal(checked.length,111);
+  const beautyIds=Object.keys(catalog).filter(id=>catalog[id].category==='Makeup & beauty').sort();
+  assert.equal(beautyIds.length,24);
+  assert.deepEqual(checked.filter(item=>beautyIds.includes(item.id)).map(item=>item.id).sort(),beautyIds);
+  assert.equal(new Set(checked.map(item=>item.id)).size,111);
   assert.deepEqual(errors,[]);
   await page.selectOption('#arrangement','spring');
   await page.selectOption('#wrap','pixel-pink');
