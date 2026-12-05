@@ -775,28 +775,51 @@ try {
   await Promise.all(flowers.map(async ([kind, asset, palette]) => {
     art[kind] = await recolor(asset, palette);
   }));
+  // Compound sprays: shared curved branches, then short secondary pedicels.
+  // All artwork stays in the original local coordinate system and keeps its existing identity.
+  function compoundSpray(group, baseY, branches, flower){
+    for (const [root, tips] of branches) {
+      const [rx,ry]=root;
+      group.append(element('path',{d:`M0 ${baseY}Q${rx*.42} ${ry+13} ${rx} ${ry}`,fill:'none',stroke:'#71845c','stroke-width':1.05,'stroke-linecap':'round'}));
+      for (const [x,y] of tips) {
+        group.append(element('path',{d:`M${rx} ${ry}Q${(rx+x)*.5} ${y+8} ${x} ${y}`,fill:'none',stroke:'#84936c','stroke-width':.62,'stroke-linecap':'round'}));
+        for(const [dx,dy,scale] of [[-3.4,-.4,.83],[0,-3,1],[3.2,1,.73]]) {
+          group.append(element('path',{d:`M${x} ${y+3}Q${x+dx*.35} ${y+1} ${x+dx} ${y+dy}`,fill:'none',stroke:'#8c9a73','stroke-width':.42}));
+          const head=element('g',{transform:`translate(${x+dx} ${y+dy}) scale(${scale})`});
+          flower(head);
+          group.append(head);
+        }
+      }
+    }
+  }
   const breath = document.querySelector('#breath-art');
-  for (const [x, y] of [[-29, -13], [-22, -28], [-8, -16], [-3, -39], [11, -29], [21, -37], [22, -12], [35, -21]]) {
-    breath.append(element('path', { d: `M0 28Q${x * .31} 3 ${x} ${y}`, fill: 'none', stroke: '#819163', 'stroke-width': .8 }));
-    for (const [dx, dy, r] of [[-3, 2, 1.9], [0, -2, 2.5], [3, 1, 1.7], [1, 4, 1.6]]) {
-      breath.append(element('circle', { cx: x + dx, cy: y + dy, r, fill: dy < 0 ? '#fff8e5' : '#dedcc0' }));
-    }
+  breath.setAttribute('data-anatomy','gypsophila-compound-panicle');
+  compoundSpray(breath,28,[[[-13,8],[[-29,-13],[-22,-28],[-8,-16]]],[[1,-3],[[-3,-35],[11,-25]]],[[15,7],[[21,-34],[22,-12],[33,-20]]]],head=>{
+    for(let i=0;i<5;i++)head.append(element('ellipse',{cy:-.95,rx:.85,ry:1.25,transform:`rotate(${i*72+12})`,fill:i%2?'#fffbed':'#e9e4d1',stroke:'#c8c9ae','stroke-width':.15}));
+    head.append(element('circle',{r:.48,fill:'#a6a37a'}));
+  });
+  // Aster: two overlapping rings of narrow ray florets and a textured disc.
+  const floralDefs=svg.querySelector('defs');
+  const asterTone=element('linearGradient',{id:'aster-ray-tone',x1:'0',y1:'1',x2:'.45',y2:'0'});
+  for(const [offset,color] of [['0','#c6bb9b'],['.3','#e8e0cb'],['1','#fffdf4']])asterTone.append(element('stop',{offset,'stop-color':color}));
+  floralDefs.append(asterTone);
+  const aster = element('g', { id:'aster-art','data-anatomy':'aster-ray-disc-florets' });
+  for(const [count,scale,phase] of [[19,1,0],[16,.74,8]])for(let i=0;i<count;i++){
+    const localScale=scale*(.92+(i%5)*.035);
+    aster.append(element('path',{d:'M-1.25-4.6C-3.7-10.2-4.1-18.2-1.3-21.5Q1.1-23 2.8-20.2C4-15.1 2.6-9.3 1.1-4.6Z',transform:`rotate(${phase+i*360/count}) scale(${localScale})`,fill:'url(#aster-ray-tone)',stroke:'#c9bea4','stroke-width':.28}));
   }
-  // Aster heads use their own white ray florets and yellow disc.
-  const aster = element('g', { id: 'aster-art', fill: '#fff9e9', stroke: '#d8ceb0', 'stroke-width': .7 });
-  for (let angle = 0; angle < 360; angle += 24) {
-    aster.append(element('ellipse', { cy: -12, rx: 3, ry: 10, transform: `rotate(${angle})` }));
+  aster.append(element('circle',{r:7.2,fill:'#af833b',stroke:'#967037','stroke-width':.45}));
+  for(let i=0;i<43;i++){
+    const a=i*2.3999632297,r=6.1*Math.sqrt(i/43);
+    aster.append(element('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r,r:.56+(i%3)*.09,fill:['#efcb67','#d8aa4c','#977033'][i%3]}));
   }
-  aster.append(element('circle', { r: 7, fill: '#cead59' }));
-  svg.querySelector('defs').append(aster);
+  floralDefs.append(aster);
   const statice = document.querySelector('#statice-art');
-  for (const [x, y] of [[-30, -18], [-22, -31], [-4, -45], [14, -35], [25, -27], [36, -20], [4, -19]]) {
-    statice.append(element('path', { d: `M0 34Q${x * .35} -6 ${x} ${y}`, fill: 'none', stroke: '#849368', 'stroke-width': 1.1 }));
-    for (const [dx, dy] of [[-4, 1], [1, -3], [5, 2], [0, 5]]) {
-      statice.append(element('circle', { cx: x + dx, cy: y + dy, r: 2.7, fill: dx < 0 ? '#b193eb' : '#8564c5' }));
-      statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
-    }
-  }
+  statice.setAttribute('data-anatomy','limonium-branched-cymes');
+  compoundSpray(statice,34,[[[-12,7],[[-29,-18],[-22,-31]]],[[2,-1],[[-4,-41],[14,-35],[4,-19]]],[[17,8],[[25,-27],[33,-20]]]],head=>{
+    for(let i=0;i<5;i++)head.append(element('ellipse',{cy:-1.2,rx:1.15,ry:1.45,transform:`rotate(${i*72+18})`,fill:['#9a79c3','#c1a7df','#7853ab'][i%3],stroke:'#7956a5','stroke-width':.14}));
+    head.append(element('circle',{r:.68,fill:'#f3e3b9'}));
+  });
   function renderAssetPreview(tile,preview){
    const kind=tile.dataset.kind,type=tile.dataset.assetType;
    if(type==='creature'){preview.innerHTML=creatureArt(kind,'catalog-'+kind);const halo=preview.querySelector('[data-halo]');if(halo)halo.setAttribute('opacity','.55');}
