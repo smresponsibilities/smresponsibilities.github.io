@@ -3,6 +3,7 @@ rows.push(...[["Preview recipient gift","प्राप्तकर्ता �
 rows.push(["Clear filters","फ़िल्टर हटाएं","Borrar filtros","絞り込みを解除"]);
 rows.push(["Preview performance","पूर्वावलोकन प्रदर्शन","Rendimiento de vista previa","プレビュー性能"],["Automatic (recommended)","स्वचालित (अनुशंसित)","Automático (recomendado)","自動（推奨）"],["Smooth preview","सहज पूर्वावलोकन","Vista previa fluida","滑らかなプレビュー"],["Battery saver","बैटरी बचत","Ahorro de batería","省電力"],["Still preview","स्थिर पूर्वावलोकन","Vista previa estática","静止プレビュー"]);
 rows.push(["Arrangement variations","रचना के विकल्प","Variaciones del arreglo","アレンジのバリエーション"]);
+rows.push(["Choose design","डिज़ाइन चुनें","Elegir diseño","デザインを選ぶ"]);
 export const editorLanguages=['en','hi','es','ja'];
 const dict=new Map(rows.map(row=>[row[0],row.slice(1)]));
 export const translatedPhrases=dict.size;

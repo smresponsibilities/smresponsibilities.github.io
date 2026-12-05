@@ -649,3 +649,15 @@ html:not(.gift-view) .flower-tile>svg{width:78px;height:78px;max-width:100%}
  html:not(.gift-view) #preview #bouquet{flex:1 1 auto;min-height:150px;max-height:calc(100dvh - 268px);height:auto}
  html:not(.gift-view) #preview .canvas-editor{flex:0 0 auto}
 }
+
+/* Direct creation entry without requiring users to scroll through the preview. */
+#mobile-create{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) #preview .canvas-history{align-items:center}
+ html:not(.gift-view) #preview .canvas-history #mobile-create{display:block;background:#e5eadc;color:#263e30;border-color:#a6b49b;flex:1 1 100%;font-weight:700}
+ html:not(.gift-view) .studio:not(.canvas-focused) #preview #bouquet{max-height:30dvh}
+ html:not(.gift-view) .studio.canvas-focused #mobile-create{display:none}
+ html:not(.gift-view) .studio:not(.canvas-focused) .canvas-history button:not(#mobile-create){flex:1 1 auto;min-width:44px}
+}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:120px}
+@media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:126px}}

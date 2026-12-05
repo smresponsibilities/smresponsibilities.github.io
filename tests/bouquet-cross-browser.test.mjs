@@ -28,7 +28,7 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
   if(width>=1000&&height>=600)assert.ok(await page.locator('#preview').evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight+2),'desktop canvas fits viewport');
   await page.screenshot({path:out+'/ui-editor-'+width+'x'+height+'.png'});
  }
- await page.setViewportSize({width:390,height:844});await page.locator('#workspace-nav [data-jump="arrangement"]').click();
+ await page.setViewportSize({width:390,height:844});await page.evaluate(()=>scrollTo(0,0));assert.ok(await page.locator('#mobile-create').isVisible());assert.ok(await page.locator('#mobile-create').evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight));await page.locator('#mobile-create').click();
  assert.equal(await page.locator('#arrangement').evaluate(n=>document.activeElement===n),true);
  await page.setViewportSize({width:1200,height:900});await page.evaluate(()=>scrollTo(0,0));
  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),89);await page.locator('#catalog-search').fill('litchi');assert.equal(await page.locator('#kind button:visible').count(),1);await page.locator('#catalog-search').fill('');await page.selectOption('#catalog-category','All');

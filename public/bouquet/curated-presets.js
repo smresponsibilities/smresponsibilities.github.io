@@ -143,18 +143,18 @@ for(const id of ['reliefRomance','reliefWedding'])for(const stem of curatedPrese
 // The back-to-front painter order is intentional. No later clearance pass
 // may override these placements. Existing saved designs retain their stems.
 const giftProfiles={
- beautyRadiantRitual:{flowers:['reliefWhiteRose','reliefPeony','reliefGardenia'],poses:[[137,192,-14,.86],[245,151,4,.93],[341,201,16,.82],[128,292,-13,.81],[235,257,3,.85],[337,304,20,.82]],lean:-8},
+ beautyRadiantRitual:{flowers:['reliefWhiteRose','reliefCosmos','reliefMagnolia'],poses:[[137,192,-14,.86],[245,151,4,.93],[341,201,16,.82],[128,292,-13,.81],[235,257,3,.85],[337,304,20,.82]],lean:-8},
  beautyGlowEdit:{flowers:['reliefRose','reliefPeony','reliefWhiteRose'],poses:[[140,179,-17,.89],[240,144,3,.96],[339,190,16,.84],[126,284,-14,.86],[232,246,-5,.89],[344,298,20,.83]],lean:0},
  beautySoftSculpt:{flowers:['reliefGardenia','reliefWhiteRose','reliefMagnolia'],poses:[[132,190,-18,.88],[246,145,5,.97],[346,190,16,.86],[128,289,-14,.84],[235,252,-4,.88],[343,300,21,.81]],lean:5},
  beautyVanity:{flowers:['reliefGardenia','reliefWhiteRose','reliefPeony'],poses:[[135,198,-16,.91],[246,151,5,.9],[343,197,17,.82],[127,292,-14,.84],[233,254,-5,.86],[341,307,20,.82]],lean:8},
- beautySpa:{flowers:['reliefGardenia','reliefWhiteRose','reliefMagnolia'],poses:[[139,187,-14,.86],[238,145,2,.9],[339,190,15,.86],[119,287,-13,.83],[232,250,-4,.87],[348,297,19,.82]],lean:-7},
+ beautySpa:{flowers:['reliefGardenia','reliefLisianthus','reliefDaisy'],poses:[[139,187,-14,.86],[238,145,2,.9],[339,190,15,.86],[119,287,-13,.83],[232,250,-4,.87],[348,297,19,.82]],lean:-7},
  beautySelfCare:{flowers:['reliefRose','reliefPeony','reliefCamellia'],poses:[[132,191,-16,.88],[245,145,4,.87],[342,195,17,.85],[125,287,-15,.85],[232,250,-4,.88],[344,300,21,.86]],lean:7},
- beautyGlamKit:{flowers:['reliefDriedRose','reliefWhiteRose','reliefGardenia'],poses:[[135,189,-18,.86],[245,145,4,.94],[340,193,17,.87],[125,286,-14,.82],[233,250,-5,.86],[344,296,19,.87]],lean:-6},
+ beautyGlamKit:{flowers:['reliefDriedRose','reliefDahlia','reliefCarnation'],poses:[[135,189,-18,.86],[245,145,4,.94],[340,193,17,.87],[125,286,-14,.82],[233,250,-5,.86],[344,296,19,.87]],lean:-6},
  beautyRose:{flowers:['reliefRose','reliefPeony','reliefWhiteRose'],poses:[[116,165,-25,.98],[364,174,24,.94],[240,151,3,.96],[124,269,-17,.88],[351,275,20,.88],[235,253,-6,.96],[240,345,9,.78]],lean:0},
  beautyNoir:{flowers:['reliefDriedRose','reliefWhiteRose','reliefGardenia'],poses:[[122,193,-18,.92],[350,191,19,.91],[238,142,3,1.03],[231,248,-5,.92],[121,290,-16,.85],[351,290,17,.87],[240,347,6,.82]],lean:-5},
- beautyEyes:{flowers:['reliefMarigold','reliefRose','reliefWhiteRose'],poses:[[119,174,-21,.9],[358,174,21,.9],[240,151,2,1.0],[125,266,-15,.84],[352,264,18,.86],[234,251,-5,.9],[188,337,-12,.82],[290,334,12,.82]],lean:0},
+ beautyEyes:{flowers:['reliefMarigold','reliefAnemone','reliefWhiteRose'],poses:[[119,174,-21,.9],[358,174,21,.9],[240,151,2,1.0],[125,266,-15,.84],[352,264,18,.86],[234,251,-5,.9],[188,337,-12,.82],[290,334,12,.82]],lean:0},
  giftChocolateHeart:{flowers:['reliefRose','reliefPeony','reliefWhiteRose'],poses:[[135,237,-13,.91],[240,192,3,1.11],[345,239,14,.91],[173,327,-13,.91],[308,328,13,.91]],lean:0},
- giftSweetBouquet:{flowers:['reliefDriedRose','reliefWhiteRose','reliefRose'],poses:[[124,189,-16,.85],[241,144,3,1.03],[352,189,17,.85],[116,274,-14,.84],[192,248,-5,.85],[287,249,5,.85],[363,283,16,.84]],lean:-5},
+ giftSweetBouquet:{flowers:['reliefDriedRose','reliefRanunculus','reliefDaisy'],poses:[[124,189,-16,.85],[241,144,3,1.03],[352,189,17,.85],[116,274,-14,.84],[192,248,-5,.85],[287,249,5,.85],[363,283,16,.84]],lean:-5},
  giftJewels:{flowers:['reliefRose','reliefGardenia','reliefWhiteRose'],poses:[[137,191,-15,.88],[241,148,3,.92],[342,193,16,.92],[239,257,-5,.97],[129,295,-14,.9],[350,298,18,.9]],lean:4}
 };
 const isGiftProduct=id=>id.startsWith('makeup')||id.startsWith('gift');
@@ -213,12 +213,12 @@ for(const [id,profile] of Object.entries(giftProfiles)){
 }
 const basket=curatedPresets.beautyBasket,basketProducts=basket.layout.filter(row=>isGiftProduct(row[0]));
 const basketPoses={
- makeupSettingSpray:[153,312,-11,.85],makeupFoundation:[239,286,3,.92],makeupConcealer:[324,309,17,.83],
+ makeupSettingSpray:[153,312,-11,.85],makeupFoundation:[239,305,3,.97],makeupConcealer:[324,309,17,.83],
  makeupPowder:[145,365,-12,.81],makeupLoosePowder:[334,365,13,.84],makeupPowderBrush:[288,328,20,.77],
  makeupLipBalm:[191,390,-13,.73],makeupSponge:[288,391,13,.77]
 };
 basket.layout.splice(0,basket.layout.length,
- s('reliefFern',120,233,-26,1.03),s('reliefRuscus',359,237,29,1.04),s('reliefOlive',174,208,-17,.83),s('reliefBreath',304,212,17,.77),s('reliefGardenia',117,274,-20,.84),s('reliefWhiteRose',357,275,20,.86),s('reliefFern',118,325,-31,.9),s('reliefRuscus',359,326,31,.91),s('reliefGardenia',190,321,-13,1.05),s('reliefWhiteRose',290,318,14,1.02),s('reliefIvy',241,355,-4,.95),s('reliefBreath',168,349,-18,.74),
+ s('reliefFern',120,233,-26,1.03),s('reliefRuscus',359,237,29,1.04),s('reliefOlive',174,171,-17,1.02),s('reliefBreath',304,183,17,.87),s('reliefGardenia',117,274,-20,.84),s('reliefWhiteRose',357,275,20,.86),s('reliefFern',118,325,-31,.9),s('reliefRuscus',359,326,31,.91),s('reliefGardenia',190,321,-13,1.05),s('reliefWhiteRose',290,318,14,1.02),s('reliefIvy',241,355,-4,.95),s('reliefBreath',168,349,-18,.74),
  ...basketProducts.map(row=>s(row[0],...basketPoses[row[0]])),
- s('reliefWhiteRose',111,382,-17,.87),s('reliefGardenia',234,391,-4,.90),s('reliefPeony',369,383,17,.86),s('reliefIvy',154,401,-26,.74),s('reliefRuscus',328,403,23,.76));
+ s('reliefWhiteRose',111,382,-17,.87),s('reliefGardenia',226,380,-4,.92),s('reliefPeony',369,383,17,.86),s('reliefIvy',154,401,-26,.74),s('reliefRuscus',328,403,23,.76));
 basket.authoredDepth=true;basket.compositionFamily='basket';

@@ -1,16 +1,16 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=52';
-import {creatureArt} from './living-creatures.js?v=47';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=53';
+import {creatureArt} from './living-creatures.js?v=48';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=25';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=26';
 import {bowNames, bowMarkup} from './bow-art.js?v=5';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=5';
-import {curatedPresets} from './curated-presets.js?v=16';
+import {curatedPresets} from './curated-presets.js?v=17';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
-import {initEditorLocale} from './editor-locale.js?v=6';
+import {initEditorLocale} from './editor-locale.js?v=7';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -239,6 +239,7 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
     outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
   }
   if(giftProduct(kind))bloom.append(element('ellipse',{cx:3,cy:49,rx:Math.max(17,Math.min(39,size*.27)),ry:12,fill:'url(#gift-contact-shade)','data-gift-contact-shadow':'','pointer-events':'none'}));
+  if(curatedPresets[currentPreset]?.authoredDepth&&catalog[kind]?.category==='3D flowers')bloom.append(element('ellipse',{cx:4,cy:24,rx:Math.max(18,Math.min(36,size*.23)),ry:13,fill:'url(#gift-contact-shade)','data-flower-contact-shadow':'','pointer-events':'none'}));
   bloom.append(artwork, outline);
   svg.querySelector('#blooms').append(bloom);
   const stem = { id, kind, x, y, angle, view: lilyView, scale, palette, stage, mirror:!!options.mirror,locked:!!options.locked,group:options.group||0, artwork, inSatin, bloom, outline, branch, stalk, leaves };
@@ -266,18 +267,16 @@ function prepareSceneSupports(key){
  }
  art.setAttribute('data-scene-supports',ids.join(' '));return ids;
 }
+function sceneFaceKey(kind,key=kind){
+ ensureAsset(kind);
+ if(!defs.querySelector('#'+key+'-art')?.querySelector('[data-local-support]'))return key;
+ if(key===kind){let sceneKey=sceneSupportKeys.get(kind);if(!sceneKey){sceneKey='scene-'+kind;defs.insertAdjacentHTML('beforeend',assetMarkup(kind,{key:sceneKey}));sceneSupportKeys.set(kind,sceneKey);}key=sceneKey;}
+ prepareSceneSupports(key);return key;
+}
 function assignSceneArt(stem,key){
  stem.branch.querySelectorAll('[data-rear-local-support]').forEach(node=>node.remove());
- let ids=[];
- const original=defs.querySelector('#'+key+'-art');
- if(original?.querySelector('[data-local-support]')){
-  if(key===stem.kind){
-   let sceneKey=sceneSupportKeys.get(key);
-   if(!sceneKey){sceneKey='scene-'+key;defs.insertAdjacentHTML('beforeend',assetMarkup(stem.kind,{key:sceneKey}));sceneSupportKeys.set(key,sceneKey);}
-   key=sceneKey;
-  }
-  ids=prepareSceneSupports(key);
- }
+ key=sceneFaceKey(stem.kind,key);
+ const ids=prepareSceneSupports(key);
  stem.artwork.setAttribute('href','#'+key+'-art');
  const hidden=giftProduct(stem.kind);
  stem.branch.dataset.supportPolicy=hidden?'concealed-gift':'rear-botanical';
@@ -865,7 +864,7 @@ try {
    else art.append(element('path',{d:'M238 500Q58 435 45 269Q75 169 157 135Q241 88 325 135Q422 176 440 267Q432 414 238 500Z',fill:paperFill,stroke:'#a98b62','stroke-width':2}));
    const stemsPreview=element('g',{});for(const [kind,x,y] of preset.layout)if(!giftProduct(kind))stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);
    if(!basket)art.append(element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:paperFill,stroke:'#81674f','stroke-width':2}));
-   for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}
+   for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(giftProduct(kind)?element('use',{href:'#'+sceneFaceKey(kind)+'-art','pointer-events':'none'}):flowerArt(kind,v??'face'));art.append(g);}
    if(basket){art.append(element('use',{href:'#wicker-basket-face'}));art.append(element('path',{d:'M91 391Q240 429 389 391',fill:'none',stroke:'#d5ae75','stroke-width':8}));}
   }
   const inspirationObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const card=entry.target;renderInspirationArt(card.querySelector('svg'),curatedPresets[card.dataset.preset]);inspirationObserver.unobserve(card);}},{rootMargin:'160px'}):null;
@@ -1176,6 +1175,7 @@ try {
    const syncWorkspaceLanguage=()=>{const lang=document.getElementById('editor-language').value,words=navWords[lang]||navWords.en;workspaceNav.lang=lang;workspaceNav.querySelectorAll('button').forEach((b,i)=>b.textContent=words[i]);focusMode.textContent=words[focusMode.getAttribute('aria-pressed')==='true'?8:7];};
    function setWorkspaceSection(id){workspace.dataset.workspaceSection=id;for(const section of workspace.querySelectorAll('[data-workspace-section]'))section.classList.toggle('workspace-section-current',section.dataset.workspaceSection===id);for(const button of workspaceNav.querySelectorAll('button[data-jump]')){if(button.dataset.jump===id)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');}}
    setWorkspaceSection('arrangement');
+   document.getElementById('mobile-create').addEventListener('click',()=>workspaceNav.querySelector('[data-jump="arrangement"]').click());
    focusMode.addEventListener('click',()=>{const pinned=focusMode.getAttribute('aria-pressed')!=='true';focusMode.setAttribute('aria-pressed',String(pinned));workspace.classList.toggle('canvas-focused',pinned);syncWorkspaceLanguage();if(pinned){if(workspace.dataset.workspaceSection==='living-panel')livingPanel.open=true;workspace.querySelector('.controls').scrollTop=0;workspace.scrollIntoView({block:'start'});}});
    workspaceNav.addEventListener('click',event=>{const button=event.target.closest('button[data-jump]');if(!button)return;const target=document.getElementById(button.dataset.jump);if(!target)return;setWorkspaceSection(button.dataset.jump);if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest'});});
    document.getElementById('editor-language').addEventListener('change',syncWorkspaceLanguage);syncWorkspaceLanguage();
