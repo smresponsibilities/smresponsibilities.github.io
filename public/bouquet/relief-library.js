@@ -175,12 +175,37 @@ function flowerArt(id,key,c){
   const floretKind=kind==='bells'?'cup':kind==='lilySpray'?'lily':kind==='spike'?(id==='goldenrod'?'ray':'cup'):'ray';
   const petalCount=kind==='bells'?4:kind==='lilySpray'?6:kind==='spike'?5:kind==='cluster'?4:kind==='umbel'?5:Math.min(12,count);
   const symbol=K+'head';
-  art+='<defs><g id="'+symbol+'">'+bloom(c,K,floretKind,petalCount,len,w,lift,true)+'</g></defs>';
+  // Species-specific floret morphology without changing the existing rachis contract.
+  let headArt;
+  if(id==='breath'){
+   const tiny=p('M0 1C-4-1-6-5-3-7Q0-10 3-7C6-5 4-1 0 1Z',url(K+'f'),c[0],.22);
+   headArt=seq(5,j=>g(tiny,0,0,j*72,.65))+el(0,0,1.3,1.2,'#cbbf82',c[0],.2);
+  }else if(id==='jasmine'){
+   const star=p('M0 1C-3-2-4-8-1-13Q1-16 3-10Q5-5 0 1Z',url(K+'f'),c[0],.3);
+   headArt=seq(5,j=>g(star,0,0,j*72+9,.95))+el(0,0,2,2,'#e1cd8b',c[0],.25);
+  }else if(id==='waxflower'){
+   const cupped=p('M0 0C-5-2-9-7-5-11Q0-14 5-11C9-7 5-2 0 0Z',url(K+'f'),c[0],.4);
+   headArt=seq(5,j=>g(cupped,0,0,j*72,.95))+el(0,0,3.2,2.8,c[0])+seq(9,j=>el(2.7*Math.cos(j*TAU/9),2.4*Math.sin(j*TAU/9),.65,.65,'#efda91'));
+  }else if(id==='hydrangea'){
+   const tepal=p('M0 1C-8 0-14-8-10-14Q-4-19 0-14Q8-19 12-12C16-5 7 1 0 1Z',url(K+'f'),c[0],.32)+line('M0 0Q-3-7-1-12',c[2],.45,.7);
+   headArt=seq(4,j=>g(tepal,0,0,j*90+10,.9))+el(0,0,2,1.8,'#a4a47c',c[0],.2);
+  }else if(id==='lavender'){
+   headArt=p('M0 4Q-6 2-6-4Q-7-9-2-13Q1-16 4-12Q9-10 7-4Q6 2 0 4Z',url(K+'f'),c[0],.3)+p('M-4-6Q-5-12 0-11Q4-14 6-8Q4-3 0-5Q-4-3-4-6Z',c[2],c[0],.25)+p('M0 5L-4 1L-2-3L2 0L4-2L3 2Z','#6d8758','#526746',.2);
+  }else if(id==='freesia'){
+   headArt=p('M0 5C-3-3-7-9-13-14Q-19-22-10-26Q-5-29 0-24Q8-30 13-24Q20-19 14-13C8-8 4 0 0 5Z',url(K+'f'),c[0],.45)+p('M-12-17Q-15-24-8-24Q-2-26 1-19Q6-26 12-21Q17-15 8-11Q0-7-8-12Z',c[2],c[0],.32)+line('M0 0Q0-12-5-18M0-9L6-18','#edcf8b',.8,.9);
+  }else headArt=bloom(c,K,floretKind,petalCount,len,w,lift,true);
+  // Keep real continuous local-space shading for the new hydrangea/lavender heads.
+  if(['hydrangea','lavender'].includes(id)){
+   const shade=K+'-floret-face';
+   art+='<defs><linearGradient id="'+shade+'" gradientUnits="userSpaceOnUse" x1="-8" y1="2" x2="6" y2="-18"><stop stop-color="'+c[0]+'"/><stop offset=".55" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[2]+'"/></linearGradient></defs>';
+   headArt=headArt.replaceAll(url(K+'f'),url(shade));
+  }
+  art+='<defs><g id="'+symbol+'">'+headArt+'</g></defs>';
   const nodes=[];
   for(let i=0;i<countHeads;i++){
    let x,y,s,a;
    if(kind==='cluster'){const R=34*Math.sqrt((i+.5)/countHeads),t=i*2.39996;x=R*Math.cos(t);y=-15+R*Math.sin(t)*.73;s=.9+.13*Math.sin(i);a=i*23;}
-   else if(kind==='spike'||kind==='bells'){const t=i/(countHeads-1||1);x=(i%2?-1:1)*(10+7*Math.sin(t*Math.PI))*(1-.5*t);y=37-100*t;s=1-.40*t;a=kind==='bells'?145+(i%2?-27:27):(i%2?-40:40);}
+   else if(id==='freesia'){const t=i/(countHeads-1||1);x=12+19*Math.sin(t*Math.PI);y=36-96*t;s=1-.55*t;a=28-t*32;}else if(kind==='spike'||kind==='bells'){const t=i/(countHeads-1||1);x=(i%2?-1:1)*(10+7*Math.sin(t*Math.PI))*(1-.5*t);y=37-100*t;s=1-.40*t;a=kind==='bells'?145+(i%2?-27:27):(i%2?-40:40);}
    else if(kind==='umbel'){x=-41+82*i/(countHeads-1);y=-34-17*Math.sin(i*Math.PI/(countHeads-1));s=.65+.10*Math.sin(i);a=i*29;}
    else if(kind==='lilySpray'){x=[-33,30,0][i];y=[-8,-28,-52][i];s=[.72,.82,.88][i];a=[-22,19,0][i];}
    else{const t=i/(countHeads-1);x=(i%2?-1:1)*(17+22*Math.sin(t*Math.PI));y=27-84*t;s=.62+.20*Math.sin(i*2);a=i*31;}
@@ -191,7 +216,7 @@ function flowerArt(id,key,c){
   face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a},i)=>{
    const head='<use href="#'+symbol+'"/>';
    if(!['breath','queenAnne','forgetMeNot','statice','waxflower'].includes(id))return g(head,x,y,a,s);
-   const r=id==='queenAnne'?5.5:id==='breath'?7.2:6.4;
+   const r=id==='queenAnne'?5.5:id==='breath'?8.8:id==='waxflower'?10:6.4;
    let cluster='';for(let j=0;j<3;j++){const q=(j*TAU/3+i*.41),dx=r*Math.cos(q),dy=r*Math.sin(q)*.72;cluster+=wood('M0 0Q'+n(dx*.48)+' '+n(dy*.64)+' '+n(dx)+' '+n(dy),.55)+g(head,dx,dy,17*j,.72+(j%2)*.06);}
    return g(cluster+head,x,y,a,s);
   }).join('');
@@ -207,19 +232,20 @@ function foliage(id,key,c){
  const leaf=(len,w,i,form='point')=>surface(c,-Math.PI/2,len,w,0,5,4,form,i);
  const botanicalLeaf=(L,W,i,kind)=>{
   const N=n,point=(x,y)=>N(x)+' '+N(y),profile=kind==='silverEucalyptus'?'coin':kind==='eucalyptus'?'sickle':kind==='ivy'?'ivy':kind==='dustyMiller'?'lobed':kind==='fern'?'pinna':kind==='olive'?'lance':'blade';
-  const tip=profile==='sickle'?W*.65:0;
+  const tip=profile==='sickle'?W*1.9:0;
   let d;
   if(profile==='coin')d='M0 0C'+point(-W*.95,-L*.15)+' '+point(-W*1.18,-L*.55)+' '+point(-W*.56,-L*.82)+'Q'+point(0,-L*1.10)+' '+point(W*.63,-L*.82)+'C'+point(W*1.14,-L*.55)+' '+point(W*.93,-L*.15)+' 0 0Z';
   else if(profile==='ivy')d='M0 0Q'+point(-W*.6,-L*.09)+' '+point(-W,-L*.30)+'L'+point(-W*.52,-L*.44)+'L'+point(-W*.9,-L*.78)+'L'+point(-W*.30,-L*.68)+'L0 '+N(-L)+'L'+point(W*.31,-L*.66)+'L'+point(W*.87,-L*.77)+'L'+point(W*.51,-L*.42)+'L'+point(W,-L*.28)+'Q'+point(W*.46,-L*.06)+' 0 0Z';
   else if(profile==='lobed'||profile==='pinna'){
-   const points=[];for(let j=0;j<=12;j++){const t=j/12,w=W*Math.sin(Math.PI*t)**.72*(j%2?.46:1);points.push([-w,-L*t]);}
-   for(let j=11;j>=0;j--){const t=j/12,w=W*Math.sin(Math.PI*t)**.72*(j%2?.46:1);points.push([w,-L*t]);}
+   const steps=profile==='lobed'?18:12,points=[];for(let j=0;j<=steps;j++){const t=j/steps,w=W*Math.sin(Math.PI*t)**.72*(j%2?(profile==='lobed'?.3:.46):1)*(1+.08*Math.sin(j*2));points.push([-w,-L*t]);}
+   for(let j=steps-1;j>=0;j--){const t=j/steps,w=W*Math.sin(Math.PI*t)**.72*(j%2?(profile==='lobed'?.3:.46):1)*(1+.08*Math.sin(j*2+1));points.push([w,-L*t]);}
    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];d='M'+xy(mid(points.at(-1),points[0]))+points.map((a,j)=>'Q'+xy(a)+' '+xy(mid(a,points[(j+1)%points.length]))).join('')+'Z';
   }else d='M0 0C'+point(-W*.94,-L*.29)+' '+point(tip-W,-L*.65)+' '+point(tip,-L)+'C'+point(tip+W*.73,-L*.64)+' '+point(W*.91,-L*.27)+' 0 0Z';
   let veins='';for(let j=1;j<=5;j++){const t=j/7,ww=W*Math.sin(Math.PI*t)*(profile==='lobed'?.55:.75),x=tip*t*t,y=-L*t;veins+='M'+point(x,y)+'Q'+point(x-ww*.44,y-L*.07)+' '+point(x-ww,y-L*.15)+'M'+point(x,y)+'Q'+point(x+ww*.42,y-L*.07)+' '+point(x+ww,y-L*.15);}
   if(profile==='ivy')veins+='M0 0L'+point(-W*.64,-L*.28)+'M0 0L'+point(W*.64,-L*.28)+'M0 0L'+point(-W*.52,-L*.65)+'M0 0L'+point(W*.52,-L*.65);
   const mid='M0 0Q'+point(tip*.25,-L*.54)+' '+point(tip,-L);
-  return '<g data-leaf-profile="'+profile+'">'+p(d,url(K+'f'),c[0],.48)+p(d,url(K+'s'),'none',.1,.24)+line(mid,c[0],.80,.52)+line(mid,c[2],.34,.85)+line(veins,c[2],.32,.67)+line(d,c[2],.28,.48)+'</g>';
+  let detail='';if(profile==='lobed'){for(let j=1;j<17;j++){const t=j/18,x=W*Math.sin(t*Math.PI)*.22*Math.sin(j*4),y=-L*t;detail+=line('M'+point(x,y)+'l.65 -.9',c[2],.5,.8);}}else if(profile==='sickle'){for(let j=1;j<9;j++){const t=j/10,x=tip*t*t,y=-L*t;detail+=line('M'+point(x,y)+'q'+N(-W*.35)+' -2 '+N(-W*.6)+' -4',c[2],.5,.7);}}
+  return '<g data-leaf-profile="'+profile+'">'+p(d,url(K+'f'),c[0],.48)+p(d,url(K+'s'),'none',.1,.24)+line(mid,c[0],.80,.52)+line(mid,c[2],.34,.85)+line(veins,c[2],.32,.67)+line(d,c[2],.28,.48)+detail+'</g>';
  };
  if(id==='monstera'){
   const d='M0 32C-46 20 -62 -31 -29 -54Q-10 -62 0 -43Q10 -62 29 -54C62 -31 46 20 0 32Z M-15 -30Q-27 -34 -31 -21Q-25 -9 -15 -17Z M15 -30Q27 -34 31 -21Q25 -9 15 -17Z M-13 -6Q-31 -9 -31 4Q-20 14 -13 4Z M13 -6Q31 -9 31 4Q20 14 13 4Z';
