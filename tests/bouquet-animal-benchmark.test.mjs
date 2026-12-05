@@ -38,8 +38,10 @@ test('randomized unlabeled benchmark against actual external 2D SVG vectors at e
      const sw=maxX-minX+1,sh=maxY-minY+1,scale=Math.min(144/sw,144/sh),fig=document.createElement('figure'),canvas=document.createElement('canvas');canvas.width=canvas.height=160;const ctx=canvas.getContext('2d');ctx.drawImage(work,minX,minY,sw,sh,(160-sw*scale)/2,(160-sh*scale)/2,sw*scale,sh*scale);fig.append(canvas);const cap=document.createElement('figcaption');cap.textContent=entry.label;fig.append(cap);samples.append(fig);}
    }
   },rows);
-  await page.screenshot({path:out+'/review-160.png',fullPage:true});
-  await page.addStyleTag({content:'canvas{max-width:64px}figure{flex:0 0 70px}.samples{justify-content:center}section{min-height:115px}body{background:#273c32;color:#f6e8cf}section{border-color:#617566}'});await page.screenshot({path:out+'/review-64-forest.png',fullPage:true});
+  const large=await page.screenshot({path:out+'/review-160.png',fullPage:true});
+  const actual=await page.evaluate(()=>{document.body.style.background='#273c32';document.body.style.color='#f6e8cf';for(const canvas of document.querySelectorAll('canvas')){canvas.style.width='64px';canvas.style.height='64px';canvas.style.maxWidth='64px';}for(const f of document.querySelectorAll('figure'))f.style.flex='0 0 70px';for(const s of document.querySelectorAll('.samples'))s.style.justifyContent='center';for(const sec of document.querySelectorAll('section'))sec.style.borderColor='#617566';return {background:getComputedStyle(document.body).backgroundColor,width:document.querySelector('canvas').getBoundingClientRect().width};});
+  assert.equal(actual.background,'rgb(39, 60, 50)');assert.equal(actual.width,64);
+  const small=await page.screenshot({path:out+'/review-64-forest.png',fullPage:true});assert.notDeepEqual(small,large,'small forest screenshot equals large ivory screenshot');
  }finally{await browser.close();}
  await writeFile(out+'/key.json',JSON.stringify({mapping:key,scientificReferencesUnavailable:unavailable,limitations:'Source-hidden self-review, not independent; some flat references are analogous species or different pose. Scientific reference is optional and checksummed.'},null,2));
 });
