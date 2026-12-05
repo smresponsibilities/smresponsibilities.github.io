@@ -43,3 +43,23 @@ Retrieved public pages and two actual source blobs; some duplicate prior entries
 | Paperless Post preview help | https://paperlesspost.zendesk.com/hc/en-us/articles/4410084225179-How-do-I-preview-my-Card-or-Flyer-Can-I-send-myself-a-test | Public documentation updated Aug 20 2026 describes mobile/desktop preview, actual envelope animation. Preview real recipient renderer. |
 | DMplease | https://dmplease.com/experiences/build-your-bouquet | Public listing: hidden flower-specific message/photo/voice and paid preview-first creation; feature expansion deferred. |
 | The Little Bloom Atelier | https://github.com/nugrohofebri681-oss/The-Little-Bloom-Atelier | Public README: mobile expandable bottom sheet and preserved saved design format; future candidate not yet inspected at source level. |
+
+## Batch 3 — cosmetic products and typography
+
+Public storefront listings and documentation, not competitor interaction screenshots; no artwork or packaging branding copied. Some sources overlap earlier research and are not counted as new visual references.
+
+- https://blushedbow.com/products/dior-bouquet — Florist listing includes blush and lip glow oil; lip oil identity.
+- https://blushedbow.com/products/charlotte-tilbury-collection-01 — Blush/glow palette; two-pan face palette.
+- https://blushedbow.com/products/rosey-bouquet — Blush and lip luminizer pairing.
+- https://blushedbow.com/products/huda-beauty-04-sweet-radiance — Cosmetics and perfume in one gift.
+- https://beezle.store/products/soft-glam-bouquet-abt-020 — Perfume and lip products in actual bouquet.
+- https://www.fnp.com/gift/all-things-beauty-gift-bouquet — Actual beauty bouquet listing.
+- https://sephora.in/collection/makeup — Cosmetic category and packaging diversity.
+- https://www.makeupbymario.com/en-in/products/softsculpt-shaping-stick — Contour stick form and shade category.
+- https://www.rarebeauty.com/collections/beauty-products — Lip oil and sculpt products.
+- https://sephora.in/collection/all-things-glam — Jelly glow stick and brow tint gel.
+- https://design.google/library/choosing-web-fonts-beginners-guide — Select by text length, size and character coverage.
+- https://github.com/CatharsisFonts/Cormorant — Open Font License display font.
+- https://github.com/google/fonts/blob/main/ofl/sourceserif4/DESCRIPTION.en_us.html — Source Serif reading face.
+- https://web.dev/articles/font-best-practices — WOFF2, local hosting, font-display swap.
+- https://notofonts.github.io/noto-docs/website/use/ — Script-specific fallback guidance.

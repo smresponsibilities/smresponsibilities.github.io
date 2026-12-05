@@ -311,3 +311,5 @@ Run 97 exact head 2eeb1c0d passed all four jobs; inspected actual WebKit artifac
 Baseline actual WebKit artifact 15945831890 reviewed. See docs/bouquet-ui-ux-audit.md and docs/bouquet-competitor-matrix.md. First candidate reorders existing control markup, improves editor text and sealed layout; exact candidate CI pending. No asset replacement or privacy changes.
 
 Batch 2: actual WebKit artifact 15947857044 inspected; documented 320px first-viewport issue. Local recipient preview, viewport-height-aware mobile canvas, and language selector placement candidate implemented; see new UI audit for limitations. No merge or deploy.
+
+Batch 3: prior all-four gate green (47556397863). Added eight original cosmetics and two authored beauty layouts, compact licensed local stationery/reading fonts. See UI audit and competitor matrix. Exact-head verification pending; no merge/deployment.

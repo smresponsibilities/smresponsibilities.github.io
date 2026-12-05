@@ -472,3 +472,25 @@ html:not(.gift-view) #gift-preview-open{min-height:48px;background:var(--screen)
  #gift-preview-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}
  #gift-preview-stage iframe{height:60dvh}
 }
+
+/* Batch 3: dedicated editorial display and reading typefaces, locally hosted Latin WOFF2.
+   Script-specific system fallbacks avoid forcing Latin glyph shapes onto Hindi/Japanese. */
+@font-face{font-family:"Stationery Serif";src:url("./fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Letter Serif";src:url("./fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html:not(.gift-view){--panel:#202923;--screen:#17221d;--border:#637363;--accent:#f0e1c5;--gold:#f0d5a1;--dim:#d2dacd}
+html:not(.gift-view) header h1,.gift-preview-toolbar h3{font-family:"Stationery Serif",Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{color:#f0e3cb;font-size:.94rem;font-weight:650}
+html:not(.gift-view) .controls .hint{color:#d2dacd;font-size:.85rem}
+html:not(.gift-view) .controls summary{line-height:1.5;font-weight:650}
+html:not(.gift-view) .workspace-nav button{background:#2b3b30;border-color:#647461;color:#f5ead6}
+html:not(.gift-view) .controls .flower-tile{font-size:.81rem}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Stationery Serif",Georgia,serif;font-weight:500;font-size:clamp(2.15rem,6.5vw,3.6rem);letter-spacing:-.025em;line-height:1.1;max-width:22ch}
+.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.85rem,5.6vw,2.85rem);line-height:1.2}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Stationery Serif",Georgia,serif;font-weight:500;line-height:1.25}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{font-family:"Letter Serif",Georgia,serif;font-size:clamp(1.05rem,2vw,1.16rem);line-height:1.8;overflow-wrap:anywhere}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-note,#gift-view #gift-letter-chapter.gift-short-note #gift-note{font-family:"Letter Serif",Georgia,serif;line-height:1.55}
+.gift-view #recipient-subtitle:not([hidden]){font-size:1rem;line-height:1.6;max-width:30ch}
+.gift-view #gift-view #gift-reveal{font-size:.94rem;font-weight:650}
+html:lang(hi) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif Devanagari","Nirmala UI","Kohinoor Devanagari",serif!important;letter-spacing:normal}
+html:lang(ja) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:normal}
+@media(max-width:420px){.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(1.95rem,7.9vw,2.65rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.6rem,6.4vw,2.15rem)}html:not(.gift-view) header h1{font-size:clamp(2rem,7.5vw,2.6rem)}}
