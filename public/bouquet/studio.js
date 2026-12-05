@@ -763,17 +763,36 @@ setLivingConfig(welcomeLiving);
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
   const flowers = [
-    ['rose', 'rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' }],
     ['whiteRose', 'rose', ivoryPetals],
     ['carnation', 'carnation', { '#4d5143': '#f5c0ca', '#293632': '#d8809a', '#152327': '#a14e73', '#cbb489': '#ffd3d9', '#cdb68b': '#b96685' }],
     ['chrysanthemum', 'chrysanthemum', { '#44504a': '#fcf4d1', '#283431': '#e4cd89', '#121e20': '#a48248', '#bca578': '#fff4d6', '#ceb98c': '#b89d62', '#1b2927': '#b59852' }],
     ['gerbera', 'gerbera', { ...ivoryPetals, '#202c29': '#8f673f', '#d4ba82': '#d39f63' }],
-    ['pinkLily', 'lily', { '#4d5143': '#ffd2dc', '#293632': '#e588a9', '#152327': '#aa4e78', '#cbb489': '#ffe0e8', '#cdb68b': '#ad5277' }],
     ['sunflower', 'sunflower', { '#4d5143': '#ffe066', '#293632': '#eaaa37', '#152327': '#9a531c', '#cbb489': '#ffdc77', '#cdb68b': '#b87622', '#202c29': '#553324', '#ad9267': '#9f6734' }],
   ];
   await Promise.all(flowers.map(async ([kind, asset, palette]) => {
     art[kind] = await recolor(asset, palette);
   }));
+  // Standalone original red rose and pink lily. These remain independently editable
+  // legacy flower identities, and preserve the existing center attachment.
+  const originalDefs=svg.querySelector('defs');
+  const originalTone=(id,colors)=>'<linearGradient id="'+id+'" x1=".24" y1="1" x2=".65" y2="0">'+colors.map(([offset,color])=>'<stop offset="'+offset+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
+  const roseColors=[[0,'#612437'],[.38,'#a33749'],[.76,'#d65f68'],[1,'#efa097']];
+  const roseOuter='M0 5C-13 2-30-8-34-25Q-41-43-26-47Q-16-55-3-48Q10-57 26-47C44-39 41-18 25-7Q12 3 0 5Z';
+  const rosePetal='<path d="'+roseOuter+'" fill="url(#rose-original-face)" stroke="#863243" stroke-width=".65"/><path d="M-33-27Q-19-46-4-42Q14-50 32-33L26-47Q10-57-3-48Q-16-55-26-47Q-41-43-33-27Z" fill="url(#rose-original-rim)" opacity=".86"/><path d="M0 3Q-17-9-25-26M0 3Q9-13 24-33M-2 0Q-1-16 2-33" fill="none" stroke="#f0a0a0" stroke-opacity=".33" stroke-width=".72"/><path d="M-29-40Q-18-49-6-44Q10-51 25-43" fill="none" stroke="#f3a4a1" stroke-width=".85" opacity=".8"/>';
+  let rose='';
+  for(const [layer,count,radius,scale] of [[0,6,5,1.04],[1,7,4,.82],[2,6,3,.64],[3,5,2,.47],[4,4,1,.30]]){
+    for(let i=0;i<count;i++){
+      const angle=i*360/count+layer*47+Math.sin(i*2.7+layer)*7,rad=angle*Math.PI/180;
+      rose+='<g transform="translate('+(radius*Math.sin(rad)).toFixed(2)+' '+(-layer*2+radius*Math.cos(rad)*.48).toFixed(2)+') rotate('+angle.toFixed(2)+') scale('+scale+' '+(scale*(.89+.09*Math.sin(i+layer))).toFixed(3)+')">'+rosePetal+'</g>';
+    }
+  }
+  rose+='<path d="M-8-10C-11-19 4-24 9-15Q12-6 0-4Q-10-5-8-10Z" fill="#7d2b40" stroke="#cf6871" stroke-width=".9"/><path d="M-5-10Q-1-18 6-13Q7-8 0-8" fill="none" stroke="#eda0a1" stroke-width="1.15"/>';
+  const lilyPetal='<path d="M0 2C-8-6-22-21-26-42C-30-57-15-66-3-76Q7-70 17-65C31-54 30-36 18-20Q7-8 0 2Z" fill="url(#pink-lily-original)" stroke="#b2658b" stroke-width=".52"/><path d="M0 1Q-12-17-9-42Q-5-59-3-76Q4-54 10-34Q8-15 0 1Z" fill="#ffd6d6" opacity=".65"/><path d="M0-1Q-5-36-3-70M0-2Q13-36 16-60M0-3Q-18-30-17-52" fill="none" stroke="#a45a80" stroke-width=".65" opacity=".62"/>'+Array.from({length:19},(_,i)=>{const x=((i%5)-2)*2.65+Math.sin(i*2.4)*1.1,y=-9-Math.floor(i/5)*5.2;return '<ellipse cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" rx=".83" ry="1.2" fill="#ae557f" transform="rotate('+(i%2?17:-20)+' '+x.toFixed(2)+' '+y.toFixed(2)+')"/>';}).join('');
+  const lily=Array.from({length:6},(_,i)=>'<g transform="rotate('+(i*60+10+(i%2?3:-2))+') scale('+(i%2?.92:1)+' '+(i%2?.87:.98)+')">'+lilyPetal+'</g>').join('')+Array.from({length:6},(_,i)=>{const a=(i*60+12)*Math.PI/180,x=(21*Math.cos(a)).toFixed(2),y=(18*Math.sin(a)-5).toFixed(2);return '<path d="M0 1Q'+(Number(x)*.45).toFixed(2)+' -16 '+x+' '+y+'" stroke="#a9a45e" stroke-width="1.25" fill="none" stroke-linecap="round"/><ellipse cx="'+x+'" cy="'+y+'" rx="4.2" ry="1.75" fill="#a36243" transform="rotate('+(i*60+9)+' '+x+' '+y+')"/>';}).join('')+'<path d="M0 1Q5-12 2-26" fill="none" stroke="#c5bf7f" stroke-width="1.7"/><ellipse cx="2" cy="-26" rx="2.9" ry="2" fill="#a0af68"/>';
+  originalDefs.insertAdjacentHTML('beforeend',originalTone('rose-original-face',roseColors)+originalTone('rose-original-rim',[[0,'#74283b'],[.52,'#d66a74'],[1,'#edb0a5']])+originalTone('pink-lily-original',[[0,'#aa547f'],[.32,'#d77caa'],[.71,'#f6acc8'],[1,'#ffe1e3']])+'<g id="rose-art" data-anatomy="rose-curled-petals">'+rose+'</g><g id="pinkLily-art" data-anatomy="lilium-six-tepals">'+lily+'</g>');
+  const bud=document.querySelector('#bud-art');
+  bud.setAttribute('data-anatomy','lilium-closed-bud');
+  bud.innerHTML='<path d="M0 22C-15 11-16-8-8-23Q-4-32 1-37Q9-31 13-20C20-3 15 16 0 22Z" fill="url(#bud)" stroke="#75874f" stroke-width=".7"/><path d="M0 19Q-5-2 1-37Q9-30 11-18Q13 4 0 19Z" fill="#d8dfb1" stroke="#9baa71" stroke-width=".55"/><path d="M-12-13Q-11-1-4 12Q-6-7-1-30Q-7-25-12-13Z" fill="#c4d29b" opacity=".82"/><path d="M1-32Q4-8 1 17M-8-23Q-12-4-3 13M9-22Q15-4 6 13" fill="none" stroke="#91a06b" stroke-width=".6" stroke-linecap="round"/><path d="M0 23Q-11 18-12 8Q-6 13 0 18Q7 13 12 8Q11 18 0 23Z" fill="#80965b" stroke="#627745" stroke-width=".65"/>';
   // Compound sprays: shared curved branches, then short secondary pedicels.
   // All artwork stays in the original local coordinate system and keeps its existing identity.
   function compoundSpray(group, baseY, branches, flower){
