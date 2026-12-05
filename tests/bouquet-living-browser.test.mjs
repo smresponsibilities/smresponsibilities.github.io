@@ -17,7 +17,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===228&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===244&&document.querySelectorAll('#blooms > .bloom').length>0);
   await page.waitForFunction(()=>document.querySelectorAll('#quick-creature-kind option').length===27&&document.querySelector('[data-species="bunny"]'));
   assert.equal(await page.locator('[data-creature]').count(),4);
   const bunny=await page.locator('[data-species="bunny"]').boundingBox();assert.ok(bunny&&bunny.width>12&&bunny.height>12);

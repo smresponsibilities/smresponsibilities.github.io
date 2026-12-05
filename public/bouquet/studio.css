@@ -1,11 +1,6 @@
-@font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
-  font-display: swap;
-}
 :root {
   color-scheme: dark;
-  font-family: "Departure Mono", ui-monospace, monospace;
+  font-family: "Bouquet Sans", system-ui, sans-serif;
   color: #e6edf3;
   background: #0b0e12;
   --panel: #111a27;
@@ -397,9 +392,8 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 
 /* Recipient type system: reuse licensed first-party fonts already present on this site.
    Fonts are requested only when recipient styling is used. Native script fallback for Hindi/Japanese. */
-@font-face{font-family:"Bouquet Display";src:url("../linkedin-business-card-animation/instrument-serif.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
 @font-face{font-family:"Bouquet Sans";src:url("../linkedin-business-card-animation/manrope.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
-.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Bouquet Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Stationery Serif",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
 .gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.95rem,6.1vw,3.15rem);line-height:1.1}
 .gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-family:Georgia,serif;font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.35}
 .gift-view #recipient-stationery #recipient-masthead:not([hidden]){gap:5px;margin:0 0 9px}
@@ -410,7 +404,7 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 .gift-view #recipient-kicker{font:500 .67rem/1.5 "Bouquet Sans",system-ui,sans-serif;letter-spacing:.15em;margin:0 0 7px}
 .gift-view #recipient-subtitle:not([hidden]){font:400 .92rem/1.6 "Bouquet Sans",system-ui,sans-serif;max-width:29ch;margin:12px auto 0;letter-spacing:0}
 .gift-view #gift-reveal,.gift-view #gift-next,.gift-view #gift-skip,.gift-view #gift-play-music{font-family:"Bouquet Sans",system-ui,sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.005em}
-.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Bouquet Display",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Stationery Serif",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
 .gift-view #gift-meaning-title,.gift-view #recipient-colophon #gift-edit{font-family:"Bouquet Sans",system-ui,sans-serif}
 .gift-view.recipient-opened #recipient-stationery header{padding:10px 5px clamp(17px,3.6vw,29px)}
 .gift-view.recipient-opened #recipient-stationery::before{opacity:.22}
@@ -423,7 +417,7 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 
 /* UI audit batch 1: editor hierarchy and legibility. No artwork or export rules. */
 html:not(.gift-view){font-family:"Bouquet Sans",system-ui,sans-serif}
-html:not(.gift-view) header h1{font-family:"Bouquet Display",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:0;color:#f4e8cf}
+html:not(.gift-view) header h1{font-family:"Stationery Serif",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:0;color:#f4e8cf}
 html:not(.gift-view) header a{font-size:.78rem;letter-spacing:.025em}
 html:not(.gift-view) .controls{gap:12px;line-height:1.5}
 html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{font-weight:600;font-size:.9rem;letter-spacing:0}
@@ -454,7 +448,7 @@ html:not(.gift-view) #gift-preview-open{min-height:48px;background:var(--screen)
 #gift-preview-dialog[open]{display:grid;gap:10px;overscroll-behavior:contain}
 #gift-preview-dialog::backdrop{background:#07100cbb}
 .gift-preview-toolbar,.gift-preview-sizes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-.gift-preview-toolbar h3{font:400 1.6rem/1.15 "Bouquet Display",Georgia,serif;margin:0}
+.gift-preview-toolbar h3{font:400 1.6rem/1.15 "Stationery Serif",Georgia,serif;margin:0}
 .gift-preview-sizes{justify-content:flex-start}
 .gift-preview-sizes button[aria-pressed=true]{background:#e1d5af;color:#18231f}
 #gift-preview-stage{display:grid;justify-items:center;min-width:0}
@@ -572,3 +566,13 @@ html:not(.gift-view) .workspace-nav button[aria-current="true"]{box-shadow:inset
  html:not(.gift-view) .studio.canvas-focused .workspace-section .flower-grid{max-height:min(380px,40dvh)}
  html:not(.gift-view) .studio.canvas-focused .workspace-nav{box-shadow:0 5px 10px #14221b33}
 }
+
+/* Three-family editorial hierarchy. */
+html:not(.gift-view) header h1{font-size:clamp(2.5rem,5vw,3.65rem);font-weight:500}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{font-size:.92rem;font-weight:650;line-height:1.45}
+html:not(.gift-view) .controls .hint{font-size:.84rem;line-height:1.65}
+.gift-view #recipient-subtitle:not([hidden]){font-family:"Letter Serif",Georgia,serif;line-height:1.65}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2{font-family:"Stationery Serif",Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.25}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{max-width:52ch;font-size:clamp(1.06rem,2vw,1.17rem);line-height:1.85;letter-spacing:0}
+#gift-view #gift-from{font-family:"Letter Serif",Georgia,serif}
+@media(max-width:420px){html:not(.gift-view) header h1{font-size:clamp(2rem,7.5vw,2.6rem)}html:not(.gift-view) .controls .hint{font-size:.82rem}}

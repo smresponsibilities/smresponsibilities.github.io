@@ -65,3 +65,26 @@ Public storefront listings and documentation, not competitor interaction screens
 - https://notofonts.github.io/noto-docs/website/use/ — Script-specific fallback guidance.
 
 Batch 5 sources: https://baymard.com/research/ecommerce-product-lists (product list and filtering), https://baymard.com/research/mcommerce-usability (mobile list legibility), https://sephora.in/category/gift-set (bronzer, toner, sunscreen and fragrance), https://sephora.in/collection/gifting-guide (beauty gift formats), https://www.fnp.com/gift/all-things-beauty-gift-bouquet (mixed cosmetics and chocolates), https://luxlery.com/product/chocolate-jewellery-gift-bouquet/ (mixed keepsakes). Original SVG artwork; no copied brand graphics.
+
+### Botanical and art research (observations only, no copied images)
+- https://www.kew.org/read-and-watch/the-botanical-eye — scientific accuracy
+- https://www.kew.org/read-and-watch/what-is-botanic-art — leaf attachment and hidden organs
+- https://www.kew.org/read-and-watch/in-pictures-botanical-artists-at-kew — specimen detail
+- https://www.rhs.org.uk/education-learning/libraries-at-rhs/articles/from-petal-to-pigment — close observation
+- https://www.biodiversitylibrary.org/item/32201 — historical plates listing
+- https://plants.ces.ncsu.edu/plants/anemone-coronaria/common-name/anemones/ — dark center and 7–9 sepals
+- https://plants.ces.ncsu.edu/plants/lathyrus-odoratus/ — paired leaves and tendrils
+- https://www.rhs.org.uk/plants/41558/myosotis-sylvatica/details — clustered salver flowers
+- https://www.rhs.org.uk/plants/62627/chamelaucium-uncinatum/details — waxflower reference
+- https://plants.ces.ncsu.edu/plants/monstera-epipremnoides/ — related fenestrated species
+- https://plants.ces.ncsu.edu/plants/lagurus-ovatus/ — bunny tail
+- https://plants.ces.ncsu.edu/plants/cortaderia-selloana/ — feather plumes
+- https://yardandgarden.extension.iastate.edu/how-to/how-create-floral-arrangement — depth and focal area
+- https://education.teamflower.org/learn/2021/6/15/floral-design-tips-for-beginners — filler layering
+- https://delamediafx.com/blog/lighting-reflective-products-cgi — shaped reflection
+- https://schoberth.studio/en/beauty-product-cgi/ — material distinction
+- https://www.loyola.edu/about/brand/typography.html — display hierarchy
+- https://brand.duke.edu/typography/ — serif roles
+- https://web.dev/articles/font-best-practices — WOFF2
+- https://www.allaboutbirds.org/guide/European_Robin/id — robin reference
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/hedgehog — hedgehog reference
