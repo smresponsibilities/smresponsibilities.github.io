@@ -111,7 +111,7 @@ function flowerArt(id,key,c){
   stem+=g(surface(green,-Math.PI/2,37,7,0,3,3,shape,2),0,48,-38)+g(surface(green,-Math.PI/2,29,6,0,3,3,shape,4),0,40,46);
   face=bloom(c,K,kind,count,len,w,lift,false,id);
  }
- return art+stem+face;
+ return art+'<g data-local-support="">'+stem+'</g>'+face;
 }
 function foliage(id,key,c){
  const K='rel-'+key;let a=gradients(K,c),stems=wood('M0 76Q-5 29 3 -65',2.7),blades='';
@@ -160,7 +160,7 @@ function foliage(id,key,c){
  return a+stems+blades;
 }
 function accessory(id,key,c){
- const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+mount('M0 76Q-3 45 0 19',2.4),face='';
+ const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+'<g data-local-support="">'+mount('M0 76Q-3 45 0 19',2.4)+'</g>',face='';
  const paper=(d,dx=3,dy=4)=>g(p(d,c[0],c[0],.5),dx,dy)+p(d,fill,c[0],.7);
  if(id==='giftTag'||id==='messageCard'||id==='loveLetter'){
   const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':'M-43 -31H43V31H-43Z';

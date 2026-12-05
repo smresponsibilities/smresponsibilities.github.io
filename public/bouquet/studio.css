@@ -278,3 +278,5 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 @media(max-height:500px) and (max-width:760px){html:not(.gift-view) .studio.canvas-focused #preview{max-height:42dvh}html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:24dvh}}
 
 #gift-view:not(.revealed)[data-reveal="folio"] #gift-reveal-art{display:block}
+
+@media(max-width:760px){html:not(.gift-view) .studio.canvas-focused{grid-template-columns:minmax(0,1fr)}html:not(.gift-view) .studio.canvas-focused .controls{display:flex;flex-direction:column;isolation:isolate;position:relative}html:not(.gift-view) .studio.canvas-focused .controls>*{flex-shrink:0}html:not(.gift-view) .studio.canvas-focused .workspace-nav{z-index:30;min-height:54px;background:var(--panel)}html:not(.gift-view) .studio.canvas-focused .studio-toolbar{position:static;z-index:auto}}

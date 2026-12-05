@@ -48,7 +48,7 @@ function center(form){
 export function reliefFlowerArt(id,key){
  const d=designs[id],c=d.palette;
  let art='<g data-attachment="botanical" data-joint="0 76" data-relief-flower="'+id+'">';
- art+=p('M0 76Q-2 49 0 4','none','#405333',2.8)+p('M0 76Q-2 49 0 4','none','#8fa16a',.85)+p('M0 13Q-16 18 -22 5Q-10 9 0 4Q11 10 22 3Q13 19 0 13Z','#50663e','#354d34',.6);
+ art+='<g data-local-support="">'+p('M0 76Q-2 49 0 4','none','#405333',2.8)+p('M0 76Q-2 49 0 4','none','#8fa16a',.85)+'</g>'+p('M0 13Q-16 18 -22 5Q-10 9 0 4Q11 10 22 3Q13 19 0 13Z','#50663e','#354d34',.6);
  art+='<ellipse cx="0" cy="-8" rx="24" ry="23" fill="'+c[0]+'"/>';
  for(let r=0;r<d.rings.length;r++){
   const ring=d.rings[r],angles=Array.from({length:ring[0]},(_,i)=>TAU*i/ring[0]+r*.39+.035*Math.sin(i*5.9));

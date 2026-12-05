@@ -1,7 +1,7 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=47';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=48';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=20';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=21';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=3';
@@ -252,15 +252,46 @@ function removeVariant(stem){
   for(const id of ['floral-'+stem.variantKey,stem.variantKey+'-art'])document.getElementById(id)?.remove();
   stem.variantKey=null;
 }
+const sceneSupportKeys=new Map();
+const giftProduct=kind=>['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[kind]?.category);
+function prepareSceneSupports(key){
+ const art=defs.querySelector('#'+key+'-art');if(!art)return [];
+ if(art.hasAttribute('data-scene-supports'))return art.getAttribute('data-scene-supports').split(' ').filter(Boolean);
+ const ids=[];
+ for(const [i,mount] of [...art.querySelectorAll('[data-local-support]')].entries()){
+  const id=key+'-rear-mount-'+i,inner=element('g',{id});
+  while(mount.firstChild)inner.append(mount.firstChild);
+  mount.append(inner);mount.setAttribute('opacity','0');ids.push(id);
+ }
+ art.setAttribute('data-scene-supports',ids.join(' '));return ids;
+}
+function assignSceneArt(stem,key){
+ stem.branch.querySelectorAll('[data-rear-local-support]').forEach(node=>node.remove());
+ let ids=[];
+ const original=defs.querySelector('#'+key+'-art');
+ if(original?.querySelector('[data-local-support]')){
+  if(key===stem.kind){
+   let sceneKey=sceneSupportKeys.get(key);
+   if(!sceneKey){sceneKey='scene-'+key;defs.insertAdjacentHTML('beforeend',assetMarkup(stem.kind,{key:sceneKey}));sceneSupportKeys.set(key,sceneKey);}
+   key=sceneKey;
+  }
+  ids=prepareSceneSupports(key);
+ }
+ stem.artwork.setAttribute('href','#'+key+'-art');
+ const hidden=giftProduct(stem.kind);
+ stem.branch.dataset.supportPolicy=hidden?'concealed-gift':'rear-botanical';
+ if(hidden)stem.branch.setAttribute('opacity','0');else stem.branch.removeAttribute('opacity');
+ if(!hidden)for(const id of ids)stem.branch.append(element('use',{href:'#'+id,'data-rear-local-support':'','pointer-events':'none',transform:(stem.bloom.getAttribute('transform')||'')+(stem.mirror?' scale(-1 1)':'')}));
+}
 function applyVariant(stem){
   removeVariant(stem);
   if(!catalog[stem.kind])return;
   const colors=paletteOptions(stem.kind)[stem.palette];
-  if(!colors&&stem.stage==='open'){stem.artwork.setAttribute('href','#'+stem.kind+'-art');return;}
+  if(!colors&&stem.stage==='open'){assignSceneArt(stem,stem.kind);return;}
   const key='variant-'+stem.id;
   defs.insertAdjacentHTML('beforeend',assetMarkup(stem.kind,{key,colors,stage:stem.stage}));
   stem.variantKey=key;
-  stem.artwork.setAttribute('href','#'+key+'-art');
+  assignSceneArt(stem,key);
 }
 // Local attachment and outgoing direction for artwork that includes a stem.
 const stemJoints = {
@@ -282,6 +313,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   bloom.dataset.livingCategory=({'3D flowers':'Flowers','3D greenery':'Greenery','3D accessories':'Accessories','Makeup & beauty':'Accessories','Sweet & keepsake gifts':'Accessories'})[catalog[kind]?.category]??catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
   branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
+  for(const support of branch.querySelectorAll('[data-rear-local-support]'))support.setAttribute('transform',bloom.getAttribute('transform')+(mirror?' scale(-1 1)':''));
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
   let [localX, localY, localDx, localDy] = joint ?? [0, 0, 0, 1];
   if(mirror){localX=-localX;localDx=-localDx;}
@@ -392,6 +424,7 @@ function renderBow() {
 }
 
 function renderWrapFinish(){
+  const face=document.getElementById(currentWrap+'-face');document.getElementById('stem-occlusion-face').setAttribute('d',face?.getAttribute('d')||'');
   document.getElementById('wrap-tint-matrix').setAttribute('values',wrapHue);
   for(const w of wraps)for(const layer of ['front','back'])for(const node of document.getElementById(w+'-'+layer).children){
     if(node.id===w+'-default-bow')continue;
@@ -423,6 +456,7 @@ function renderMessage(){
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1,options=[]) {
+  if(arguments.length===0){const greenery=row=>['Greenery','3D greenery'].includes(catalog[row[0]]?.category)||['eucalyptus','foliageArc'].includes(row[0]);layout=[...layout.filter(greenery),...layout.filter(row=>!greenery(row))];}
   layerPicked.clear();
   if(arguments.length===0)livingConfig={...livingConfig,pin:-1};
   clearHover();

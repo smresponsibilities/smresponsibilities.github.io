@@ -146,6 +146,7 @@ function applyWind(root,c,phase){
   const [x,y,a,scale]=pose.base,[sx,sy,c1x,c1y,c2x,c2y,tx,ty]=pose.path;
   bloom.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(a)+') scale('+scale+')');
   bloom.dataset.livingPose=pose.base.join(' ');
+  for(const support of branch.querySelectorAll('[data-rear-local-support]'))support.setAttribute('transform',bloom.getAttribute('transform')+(bloom.dataset.mirror==='true'?' scale(-1 1)':''));
   stalk.setAttribute('d','M'+sx+' '+sy+'C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+tx+' '+ty);
   branch.querySelector('[data-stem-highlight]')?.setAttribute('d',stalk.getAttribute('d'));
   for(const leaf of branch.querySelectorAll('[data-living-leaf]')){

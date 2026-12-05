@@ -1,7 +1,7 @@
-import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=5';
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=6';
 import {lycheeArt} from './lychee-art.js?v=4';
-import {reliefFlowerArt} from './relief-flower-art.js';
-import {expandedReliefArt,legacyRelief} from './relief-library.js?v=5';
+import {reliefFlowerArt} from './relief-flower-art.js?v=2';
+import {expandedReliefArt,legacyRelief} from './relief-library.js?v=6';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
@@ -668,7 +668,7 @@ function mountedFlower(id,a,art,stage){
    g(greenLeaf(22,5),'translate(0 '+yy+') rotate(47)');
   support+=path('M-9 '+(yy-8)+'Q-4 '+(yy+5)+' 0 '+(yy+7)+'Q4 '+(yy+5)+' 9 '+(yy-8)+'L0 '+(yy-2)+'Z','#657c42','stroke="#455c35" stroke-width=".65"');
  }
- return '<g data-attachment="botanical" data-joint="0 76">'+support+'</g>'+art;
+ return '<g data-attachment="botanical" data-joint="0 76" data-local-support="">'+support+'</g>'+art;
 }
 // Palmate leaves and split tropical blades require different vein topology.
 function ivyBlade(c,fill){
@@ -834,7 +834,7 @@ function mountedAccessory(f,c,fill,art){
   mount=pick(0,37);
   face=art+path('M-23 33Q0 50 23 33L14 52H-14Z','#c595a8','stroke="#93657d" stroke-width=".75"')+line('M-13 45Q0 49 13 45','#f7d7e3',1.2);
  }else if(f==='heart'){mount=pick(0,40);}
- return '<g data-attachment="mounted" data-joint="0 76">'+mount+'</g>'+face;
+ return '<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+mount+'</g>'+face;
 }
 
 export function assetMarkup(id,options={}){
