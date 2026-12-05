@@ -3,3 +3,4 @@ Content-Signal: search=yes, ai-input=yes, ai-train=no, use=reference
 Allow: /
 
 Sitemap: https://shivammahajan.com/sitemap-index.xml
+Sitemap: https://shivammahajan.com/diypets/sitemap.xml

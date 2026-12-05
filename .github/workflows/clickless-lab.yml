@@ -1,0 +1,29 @@
+name: Clickless desktop lab checks
+on:
+  pull_request:
+    paths:
+      - 'public/clickless/**'
+      - 'tests/clickless-*.mjs'
+      - 'astro.config.mjs'
+      - 'src/pages/projects/**'
+      - '.github/workflows/clickless-lab.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: node --test tests/clickless-model.test.mjs
+      - name: Browser smoke test
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROMIUM_PATH"
+          node --test tests/clickless-lab.browser.mjs
+      - run: npm run build

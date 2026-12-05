@@ -23,6 +23,7 @@ const article = {
 <EditorialShell title={`${note.title} | Shivam Mahajan`} description={note.description}
   heading={note.name} eyebrow="Project case study" intro={note.intro} structuredData={article}>
   <a slot="actions" href={repository}>View repository</a>
+  {note.slug === "clickless" && <p><a href="/clickless/">Try the interactive desktop demo →</a></p>}
   <a slot="actions" href="/projects/">All projects</a>
   <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
 
