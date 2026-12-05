@@ -291,3 +291,7 @@ const beautyClearance={
 for(const [id,poses] of Object.entries(beautyClearance))for(const stem of curatedPresets[id].layout){const pose=poses[stem[0]];if(pose){stem[1]=pose[0];stem[2]=pose[1];stem[3]=pose[2];stem[5]=pose[3];}}
 // Preserve focal rose layering but reduce excessive repeated-face coverage in these two dense layouts.
 for(const id of ['reliefRomance','reliefWedding'])for(const stem of curatedPresets[id].layout){if(['reliefRose','reliefWhiteRose','reliefGardenia','reliefMagnolia'].includes(stem[0]))stem[5]=Math.round(stem[5]*.87*100)/100;}
+
+// Reduce exposed supports observed in actual run 89. Fill from behind, not over product faces.
+for(const id of ['beautyRose','beautyNoir','beautyEyes','beautySpa','beautySelfCare','beautyGlamKit'])curatedPresets[id].layout.unshift(s('reliefIvy',184,353,-24,.63),s('reliefRuscus',293,361,22,.65),s('reliefBreath',239,369,-3,.55));
+curatedPresets.beautyBasket.layout.unshift(s('reliefIvy',150,372,-24,.7),s('reliefRuscus',319,380,24,.7),s('reliefFern',230,390,-4,.68),s('reliefBreath',204,392,-8,.57),s('reliefBreath',279,387,11,.58));

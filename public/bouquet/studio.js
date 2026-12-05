@@ -1,11 +1,11 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=47';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=18';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=19';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=2';
-import {curatedPresets} from './curated-presets.js?v=7';
+import {curatedPresets} from './curated-presets.js?v=8';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
@@ -221,7 +221,7 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
   const stemHighlight=element('path',{fill:'none',stroke:isAccessory?'#d6ba86':kind==='lychee'?'#b38a56':'#b0bf78','stroke-width':.65,'stroke-opacity':.63,'stroke-linecap':'round','pointer-events':'none','data-stem-highlight':''});
   branch.append(stalk,stemHighlight,...leaves);
   // New accessories use a florist support continuous with their local mount.
-  if(isAccessory){stalk.setAttribute('stroke','#927b55');stalk.setAttribute('stroke-linecap','round');}
+  if(isAccessory){const beauty=catalog[kind]?.category==='Makeup & beauty';stalk.setAttribute('stroke',beauty?'#82775d':'#927b55');stalk.setAttribute('stroke-linecap','round');if(beauty)stemHighlight.setAttribute('stroke-opacity','.27');}
   if(kind==='lychee'){stalk.setAttribute('stroke','#795839');stalk.setAttribute('stroke-linecap','round');}
   svg.querySelector('#stems').append(branch);
   const bloom = element('g', { class: 'bloom', 'data-id': id });
@@ -303,7 +303,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
   branch.querySelector('[data-stem-highlight]')?.setAttribute('d',stalk.getAttribute('d'));
-  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Makeup & beauty' ? 2.3 : catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Makeup & beauty' ? 1.4 : catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -1060,6 +1060,12 @@ try {
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }
   if(!giftView){
+   const workspace=document.querySelector('.studio'),focusMode=document.getElementById('canvas-focus-mode'),workspaceNav=document.getElementById('workspace-nav');
+   const navWords={en:['Arrange','Assets','Wrap','Motion','Message','Save','Share','Pin preview','Unpin preview'],hi:['रचना','सामग्री','रैप','गति','संदेश','सहेजें','साझा करें','प्रीव्यू पिन करें','प्रीव्यू हटाएं'],es:['Arreglo','Elementos','Papel','Movimiento','Mensaje','Guardar','Compartir','Fijar vista','Soltar vista'],ja:['配置','素材','包装','動き','メッセージ','保存','共有','プレビュー固定','固定解除']};
+   const syncWorkspaceLanguage=()=>{const lang=document.getElementById('editor-language').value,words=navWords[lang]||navWords.en;workspaceNav.lang=lang;workspaceNav.querySelectorAll('button').forEach((b,i)=>b.textContent=words[i]);focusMode.textContent=words[focusMode.getAttribute('aria-pressed')==='true'?8:7];};
+   focusMode.addEventListener('click',()=>{const pinned=focusMode.getAttribute('aria-pressed')!=='true';focusMode.setAttribute('aria-pressed',String(pinned));workspace.classList.toggle('canvas-focused',pinned);syncWorkspaceLanguage();if(pinned)workspace.scrollIntoView({block:'start'});});
+   workspaceNav.addEventListener('click',event=>{const button=event.target.closest('button[data-jump]');if(!button)return;const target=document.getElementById(button.dataset.jump);if(!target)return;if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest'});});
+   document.getElementById('editor-language').addEventListener('change',syncWorkspaceLanguage);syncWorkspaceLanguage();
    initGuide({templates:curatedPresets,names:kinds,designState,applyTemplate:id=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});},applyMessage:(target,value)=>{const input=document.getElementById(target==='card'?'gift-message':'gift-letter');input.value=value;input.dispatchEvent(new Event('change'));input.focus({preventScroll:true});}});
    const savedKey='bouquet-studio:saved:v1',savedName=document.getElementById('saved-design-name'),savedChoice=document.getElementById('saved-design-choice'),savedLoad=document.getElementById('saved-design-load'),savedDelete=document.getElementById('saved-design-delete'),savedStatus=document.getElementById('saved-design-status');
    function readSaved(){const raw=localStorage.getItem(savedKey);if(!raw)return [];if(raw.length>1200000)throw Error('Saved designs too large');const entries=JSON.parse(raw);if(!Array.isArray(entries)||entries.length>12)throw Error('Invalid saved designs');return entries.map(x=>{if(!x||typeof x.name!=='string'||!x.name.trim()||x.name.length>60||typeof x.id!=='string'||x.id.length>80)throw Error('Invalid saved entry');return {id:x.id,name:x.name,design:validateDesign(x.design)};});}

@@ -259,3 +259,20 @@ html:not(.gift-view) #preview{display:flex;flex-direction:column}
 html:not(.gift-view) #preview .canvas-history{position:relative;inset:auto;order:-1;margin:6px 7px 0;flex-wrap:wrap}
 html:not(.gift-view) #preview .canvas-editor{position:relative;inset:auto;margin:0 7px 7px;box-shadow:none}
 html:not(.gift-view) #preview #bouquet{flex:none}
+
+/* Canvas-first workspace: optional pinned artwork and localized section navigation. */
+.workspace-nav{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 12px;border-bottom:1px solid var(--border)}
+.workspace-nav button{flex:1 0 auto;min-height:44px;padding:6px 11px;color:#efe1c6;background:#23392e}
+#canvas-focus-mode{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) #canvas-focus-mode{display:inline-flex;align-items:center;justify-content:center}
+ html:not(.gift-view) .workspace-nav{position:sticky;top:0;z-index:3;flex-wrap:nowrap;overflow-x:auto;background:var(--panel);scrollbar-width:thin;padding:8px 0}
+ html:not(.gift-view) .workspace-nav button{white-space:nowrap;flex:none}
+ html:not(.gift-view) .controls :is(select,input,button,details){scroll-margin-top:74px}
+ html:not(.gift-view) .studio.canvas-focused{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);grid-template-rows:auto minmax(150px,1fr);gap:8px;align-items:stretch;scroll-margin-top:4px}
+ html:not(.gift-view) .studio.canvas-focused #preview{position:relative;top:auto;max-height:52dvh;overflow:auto;min-height:0}
+ html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:30dvh;min-height:100px}
+ html:not(.gift-view) .studio.canvas-focused .controls{min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start}
+ html:not(.gift-view) .studio.canvas-focused .canvas-history{position:sticky;top:0;background:#18231f;z-index:6}
+}
+@media(max-height:500px) and (max-width:760px){html:not(.gift-view) .studio.canvas-focused #preview{max-height:42dvh}html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:24dvh}}
