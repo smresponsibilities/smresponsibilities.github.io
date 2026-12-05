@@ -85,9 +85,16 @@ function specimenFlower(id,K,c){
  };
  const ve=(d,w=.65,o=.6)=>line(d,hi,w,o);
  if(id==='iris'){
-  const standard=p('M0 2C-16-10-26-25-22-43Q-17-56-7-49Q5-65 16-49C27-33 17-11 0 2Z',fill,ink,.6)+ve('M0-3Q-13-24-10-44M0-4Q7-30 13-45',.8);
-  const fall=p('M0-4C-11-1-22 11-24 27Q-21 41-9 37Q-1 44 12 36Q25 34 23 21C20 8 8-1 0-4Z',shade,ink,.7)+p('M0-2Q-12 13-10 28Q0 36 11 27Q10 12 0-2Z',hi,'none',0,.55)+ve('M-18 22Q-9 4 0-1M17 23Q8 4 0-1',.7)+seq(9,i=>line('M'+n((i%3-1)*1.5)+' '+(3+i*1.7)+'l'+(i%2?2:-2)+' 3','#e7c36c',1.25));
-  return wrap('iris-standards-falls',stalk('M0 76Q-5 39 0 0')+blade(0,55,-27,53)+blade(0,59,33,47),g(standard,-14,-8,-31,.84)+g(standard,15,-8,28,.82)+g(standard,0,-7,1,.98)+g(fall,-7,0,48,.83)+g(fall,8,-1,-53,.81)+g(fall,0,3,0,1));
+  // Oblique side view: upright standards form an open cup; falls emerge from
+  // the same throat and bend under their own weight. Beard stays at the haft.
+  const pigment=(suffix,stops,x1,y1,x2,y2)=>'<linearGradient id="'+K+suffix+'" gradientUnits="userSpaceOnUse" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'">'+stops.map(([o,v])=>'<stop offset="'+o+'" stop-color="'+v+'"/>').join('')+'</linearGradient>';
+  const defs='<defs>'+pigment('iris-upright',[[0,'#393e86'],[.44,'#777bc3'],[.78,'#b3b9ed'],[1,'#7074b6']],0,5,-22,-57)+pigment('iris-falling',[[0,'#eee9f3'],[.18,'#a6a7dc'],[.5,'#5357a1'],[.83,'#6666b4'],[1,'#343578']],0,-6,4,53)+'</defs>';
+  const up='M0 4C-6-7-19-12-27-26Q-35-40-25-48Q-26-58-15-54Q-8-64-1-56Q9-64 19-53Q29-56 30-42C35-22 16-7 0 4Z';
+  const standard=p(up,url(K+'iris-upright'),'#555a99',.52)+p('M0 3Q-8-18-26-35Q-33-43-25-48Q-24-34-13-28Q-2-16 0 3Z','#bfc4ee','none',0,.62)+seq(11,i=>{const x=(i-5)*4;return line('M0 2Q'+n(x*.4)+' -17 '+n(x)+' '+(-34-Math.floor(16*Math.cos(i*.19))),'#d8d9fa',.48,.6);});
+  const down='M0 -5C-8-5-21 0-24 10C-29 20-18 30-22 41Q-19 53-7 49Q0 58 10 50Q24 52 25 39C28 23 17 8 0 -5Z';
+  const fall=p(down,url(K+'iris-falling'),'#393f87',.6)+p('M0-4C-12 0-19 10-14 17Q-8 23 1 22Q14 20 15 12Q11 3 0-4Z','#ece7f5','none',0,.88)+seq(13,i=>{const x=(i-6)*3.1;return line('M0 -3Q'+n(x*.9)+' 12 '+n(x*.85)+' '+n(27+14*Math.cos(i*.24)),'#6665af',.52,.8);})+p('M-17 43Q-5 47 3 43Q15 45 23 35L25 41Q17 52 10 50Q0 58-7 49Q-14 51-17 43Z','#a3a8e0','none',0,.78)+seq(24,i=>{const t=i/23,y=-2+t*15,x=Math.sin(i*2.4)*(1.6+2*Math.sin(t*Math.PI));return line('M'+n(x)+' '+n(y)+'l'+n(x*.6)+' -2.6',i%3?'#f8d666':'#f9edb4',.8,.98);});
+  const spathe=p('M0 14Q-12 3-8-3Q-3 3 0 5Q6-6 9-3Q9 8 0 14Z','#87916b','#5d704d',.6);
+  return wrap('iris-standards-falls',stalk('M0 76Q-5 39 0 7')+blade(0,55,-27,53)+blade(0,59,33,47),defs+g(standard,0,-4,-13,.94)+g(standard,0,-2,25,.89,.95)+g(standard,0,0,-3,.73,.84)+spathe+g(fall,0,0,72,.83,.72)+g(fall,0,0,-64,.76,.84)+g(fall,0,0,-7,.93,1.02)+p('M-8 1Q0-8 8 0L5 8Q0 2-5 8Z','#c7c3e9','#7d83b6',.45));
  }
  if(id==='hibiscus'){
   const pet=p('M0 8C-16-3-29-20-23-37Q-21-47-12-43Q-2-53 7-45Q19-49 26-36C32-18 16-3 0 8Z',fill,ink,.5)+p('M0 6Q-12-9-13-19Q0-9 12-20Q13-7 0 6Z',ink,'none',0,.38)+ve('M0 3Q-18-23-15-37M0 3Q3-25 0-39M0 3Q19-22 18-32',.8);
