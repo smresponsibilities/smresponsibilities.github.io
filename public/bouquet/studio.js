@@ -6,10 +6,11 @@ import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
 import {curatedPresets} from './curated-presets.js?v=4';
-import {initGuide} from './guide-ui.js?v=1';
+import {initGuide} from './guide-ui.js?v=2';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
+import {initEditorLocale} from './editor-locale.js?v=1';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -1072,7 +1073,7 @@ try {
    clear.addEventListener('click',()=>{clearTimeout(timer);dirty=false;try{localStorage.removeItem(key);localStorage.removeItem(setting);toggle.checked=false;restore.disabled=clear.disabled=true;status.textContent='Local draft cleared.';}catch{status.textContent='Could not clear local storage.';}});
    document.querySelector('.controls').addEventListener('input',event=>{if(event.target.matches('input[type=range]'))scheduleDraft();});
    document.querySelector('.controls').addEventListener('change',event=>{if(event.target.matches('input[type=range]'))scheduleDraft();});
-   document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});window.addEventListener('pagehide',saveDraft);
+   document.addEventListener('visibilitychange',()=>{if(document.hidden)saveDraft();});window.addEventListener('pagehide',saveDraft);initEditorLocale();
   }
 } catch (error) {
   controls.status.textContent = 'Could not load the flower artwork. Reload to try again.';
