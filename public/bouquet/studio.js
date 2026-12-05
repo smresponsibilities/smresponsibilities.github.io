@@ -1080,7 +1080,14 @@ try {
        document.getElementById('gift-full-letter').textContent=letter;document.getElementById('gift-from').textContent=senderName?words.from+senderName:'';
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
        const revealArt=document.getElementById('gift-reveal-art');let revealFrame=0;revealArt.innerHTML=packagingSvg(giftReveal,0);
-       panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;document.querySelector('.studio').after(panel);
+       panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;
+       const studio=document.querySelector('.studio'),header=document.querySelector('main > header'),presentation=document.createElement('div'),stationery=document.createElement('div');
+       presentation.id='recipient-presentation';stationery.id='recipient-stationery';
+       header.before(presentation);presentation.append(stationery,panel);stationery.append(header,studio);
+       document.getElementById('bouquet').setAttribute('aria-label',({en:'Your bouquet',hi:'आपका गुलदस्ता',es:'Tu ramo',ja:'あなたの花束'})[giftLanguage]);
+       const greetingTitle=header.querySelector('h1'),originalTitle=greetingTitle.textContent;
+       // Only the already-disclosed greeting can become the title, never a sealed personal letter.
+       // The selected SVG, its inline background, message tag and media nodes stay intact.
        // Keep the original nodes and IDs (including audio and the decoded photo objects).
        // A section remains hidden until at least one of its children is disclosed by the existing gate.
        const labels=recipientCopy.slice(6,9);
@@ -1089,11 +1096,20 @@ try {
        const refreshSections=()=>{for(const section of sections)section.hidden=![...section.children].some(child=>child.tagName!=='H2'&&!child.hidden);
         const letterSection=sections[0],hasLetter=!document.getElementById('gift-full-letter').hidden||!document.getElementById('gift-ink').hidden;
         letterSection.classList.toggle('gift-short-note',!hasLetter);
-        // The short greeting remains accessible even when also printed on the artwork.
-        document.documentElement.classList.toggle('recipient-opened',!preview.hidden);
+        const opened=!preview.hidden,showGreeting=opened&&!recipientName&&!note.hidden&&!!message;
+        greetingTitle.textContent=showGreeting?message:originalTitle;
+        greetingTitle.classList.toggle('recipient-message-title',showGreeting);
+        letterSection.classList.toggle('gift-title-echo',showGreeting);
+        if(showGreeting)note.setAttribute('aria-hidden','true');else note.removeAttribute('aria-hidden');
+        // Short note stays in the DOM for existing integration and accessibility when not echoed.
+        const senderVisible=!document.getElementById('gift-from').hidden;
+        letterSection.classList.toggle('gift-echo-only',showGreeting&&!hasLetter&&!senderVisible);
+        const rich=opened&&hasLetter&&panel.classList.contains('revealed')&&document.getElementById('gift-story-actions').hidden;
+        presentation.classList.toggle('recipient-spread',rich);
+        document.documentElement.classList.toggle('recipient-opened',opened);
        };
        refreshSections();
-       const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;
+       const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;const footer=document.createElement('footer');footer.id='recipient-colophon';presentation.after(footer);footer.append(edit);
        const completeReveal=()=>{cancelAnimationFrame(revealFrame);panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;meaningCard.hidden=!meaningRows.length;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-photo-album').hidden=!giftPhotos.length;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;document.getElementById('gift-story-actions').hidden=true;refreshSections();preview.focus({preventScroll:true});};
        const storyText={en:['Your flowers','A personal letter','Your keepsake','Next chapter','Show everything'],hi:['आपके फूल','एक निजी पत्र','आपकी यादगार','अगला भाग','सब दिखाएं'],es:['Tus flores','Una carta personal','Tu recuerdo','Siguiente capítulo','Mostrar todo'],ja:['あなたの花','手紙','思い出','次の章','すべて表示']}[giftLanguage];
        const chapter=document.getElementById('gift-chapter'),actions=document.getElementById('gift-story-actions'),next=document.getElementById('gift-next'),skip=document.getElementById('gift-skip');let stage=0;next.textContent=storyText[3];skip.textContent=storyText[4];

@@ -350,3 +350,47 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 #gift-view #gift-story-actions{position:relative;gap:8px}
 @media(max-width:420px){.gift-view header h1{font-size:clamp(1.65rem,6.5vw,2rem)}.gift-view main{padding-inline:14px}.gift-view #gift-view:not([hidden]){margin-top:14px}.gift-view #preview{box-shadow:0 2px 3px var(--gift-shadow),0 9px 22px var(--gift-shadow)}}
 @media(max-width:340px){#gift-view #gift-letter-chapter:not([hidden]){padding:21px 17px}#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:4px 8px 10px}.gift-view #gift-reveal-art{max-width:100%}}
+
+/* A composed print, not a web dashboard. Recipient-only; existing art and exported scene unchanged. */
+.gift-view body{background:radial-gradient(ellipse at 48% 8%,var(--gift-halo),transparent 74%),var(--gift-page)}
+.gift-view main{max-width:1120px;min-height:100dvh;padding:clamp(20px,4vw,48px) clamp(14px,4vw,42px) 28px}
+#recipient-presentation{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;width:100%;max-width:590px;margin-inline:auto;gap:16px;min-width:0}
+#recipient-stationery{min-width:0;box-sizing:border-box}
+.gift-view #recipient-stationery header{margin:0;padding:0;text-align:center;border:0;max-width:none}
+.gift-view #recipient-stationery .studio{max-width:none;margin:0;width:100%;min-width:0}
+.gift-view.recipient-opened #recipient-stationery{background:var(--gift-halo);padding:clamp(14px,3.1vw,27px);border:1px solid var(--gift-line);box-shadow:0 1px 1px var(--gift-shadow),0 14px 38px var(--gift-shadow);position:relative;border-radius:1px}
+.gift-view.recipient-opened #recipient-stationery::before{content:'';position:absolute;inset:5px;border:1px solid var(--gift-line);opacity:.35;pointer-events:none}
+.gift-view #recipient-masthead:not([hidden]){margin:0 0 10px;gap:7px}
+.gift-view #recipient-masthead svg{width:70px;height:15px}
+.gift-view #recipient-kicker{letter-spacing:.14em;font-size:.65rem}
+.gift-view #recipient-stationery h1{font:400 clamp(1.9rem,5vw,3.1rem)/1.13 Georgia,serif;letter-spacing:-.045em;max-width:18ch;margin:0 auto;text-wrap:balance;color:var(--gift-ink)}
+.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(1.65rem,4.8vw,2.65rem);overflow-wrap:anywhere}
+.gift-view.recipient-opened #recipient-stationery header{padding:8px 10px clamp(16px,3vw,25px)}
+.gift-view #recipient-stationery #preview{border:none;border-radius:0;box-shadow:none;overflow:hidden;position:relative;top:auto}
+.gift-view #recipient-stationery #bouquet{display:block;width:100%;height:auto;max-height:none;aspect-ratio:4/5}
+.gift-view #recipient-presentation #gift-view:not([hidden]){max-width:none;margin:0;padding:0;gap:12px;min-width:0}
+.gift-view:not(.recipient-opened) #recipient-presentation{max-width:460px;gap:10px;padding-top:clamp(18px,6vh,70px)}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{display:block}
+.gift-view:not(.recipient-opened) #gift-reveal-art{width:min(360px,100%);margin:0 auto;filter:drop-shadow(0 8px 10px var(--gift-shadow))}
+.gift-view #recipient-subtitle:not([hidden]){font:400 1rem/1.6 Georgia,serif;max-width:30ch}
+.gift-view #gift-reveal{min-width:160px}
+#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:0 10px;gap:3px}
+#gift-view #gift-letter-chapter.gift-short-note h2{display:none}
+#gift-view #gift-letter-chapter.gift-short-note #gift-note{font:400 1.25rem/1.5 Georgia,serif;letter-spacing:0}
+#gift-view #gift-letter-chapter.gift-title-echo #gift-note,#gift-view #gift-letter-chapter.gift-echo-only:not([hidden]){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important}
+#gift-view #gift-letter-chapter:not(.gift-short-note):not([hidden]){justify-items:start;text-align:left;padding:clamp(25px,5vw,44px);gap:18px;background:var(--gift-paper);box-shadow:0 3px 12px var(--gift-shadow);border:1px solid var(--gift-line);border-radius:1px}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2{font:400 1.25rem/1.35 Georgia,serif;text-transform:none;letter-spacing:-.015em;color:#596451}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2::after{margin:10px 0 0}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-note{font:400 clamp(1.4rem,3vw,1.9rem)/1.4 Georgia,serif;text-align:left;max-width:none}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{font:400 clamp(1.02rem,2vw,1.17rem)/1.9 Georgia,serif;width:100%;max-width:56ch}
+#gift-view #gift-letter-chapter.gift-title-echo #gift-full-letter{border-top:none;padding-top:0}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-from{justify-self:end}
+#gift-view #gift-meaning-card,#gift-view #gift-photo-chapter,#gift-view #gift-media-chapter{background:transparent;border:0;border-top:1px solid var(--gift-line);border-radius:0;box-shadow:none;padding:15px 8px}
+#gift-view #gift-photo-chapter h2,#gift-view #gift-media-chapter h2{font:400 1.25rem/1.4 Georgia,serif;letter-spacing:0;text-transform:none}
+#recipient-colophon{text-align:center;margin:16px auto 0;max-width:590px}
+#recipient-colophon #gift-edit:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font:400 .75rem/1.4 system-ui,sans-serif;letter-spacing:.025em;color:var(--gift-muted);text-decoration:none;padding:8px}
+#recipient-colophon #gift-edit:hover{text-decoration:underline;text-underline-offset:3px}
+#recipient-colophon #gift-edit:focus-visible{outline:2px solid var(--gift-ink);outline-offset:3px}
+#recipient-colophon #gift-edit[hidden]{display:none!important}
+@media(min-width:860px){#recipient-presentation.recipient-spread{max-width:1030px;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:clamp(20px,4vw,42px);align-items:start}#recipient-presentation.recipient-spread #gift-view:not([hidden]){padding-top:0}#recipient-presentation.recipient-spread #gift-letter-chapter:not([hidden]){min-height:340px;align-content:start}#recipient-presentation.recipient-spread #recipient-stationery h1{font-size:clamp(1.8rem,3.3vw,2.65rem)}}
+@media(max-width:420px){.gift-view main{padding:14px 12px 20px}.gift-view.recipient-opened #recipient-stationery{padding:13px}.gift-view.recipient-opened #recipient-stationery header{padding:5px 4px 14px}.gift-view #recipient-stationery h1{font-size:clamp(1.7rem,6.3vw,2rem)}#recipient-colophon{margin-top:8px}#recipient-presentation{gap:10px}}
