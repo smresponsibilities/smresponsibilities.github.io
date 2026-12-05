@@ -18,12 +18,12 @@ const aliases=Object.freeze({
   "duckling": "baby duck",
   "dormouse": "mouse",
   "monstera": "swiss cheese plant",
-  "lilyValley": "lily of the valley","makeupSponge":"beauty blender sponge","makeupEyeshadow":"eye shadow palette makeup","makeupMascara":"lash mascara spoolie","makeupCurler":"lash curler","makeupPowderBrush":"blush brush foundation brush","makeupEyeBrush":"eye shadow blending brush","makeupPerfume":"fragrance scent perfume","makeupLipGloss":"lip oil gloss","makeupSettingSpray":"fixing mist setting spray","makeupNailPolish":"nail varnish lacquer"
+  "lilyValley": "lily of the valley","makeupSponge":"beauty blender sponge","makeupEyeshadow":"eye shadow palette makeup","makeupMascara":"lash mascara spoolie","makeupCurler":"lash curler","makeupPowderBrush":"blush brush foundation brush","makeupEyeBrush":"eye shadow blending brush","makeupPerfume":"fragrance scent perfume","makeupLipGloss":"lip oil gloss","makeupSettingSpray":"fixing mist setting spray","makeupNailPolish":"nail varnish lacquer","giftFoilPraline":"gold wrapped chocolate bonbon truffle","giftWaferBar":"chocolate candy bar","giftMacarons":"macaron macaroon dessert","giftRingBox":"jewelry jewellery ring velvet box","giftNecklace":"jewelry jewellery pendant","giftEarrings":"jewelry jewellery pearl earrings","giftBracelet":"jewelry jewellery gemstone bangle","makeupHeadband":"skincare spa hair band","makeupMirror":"compact mirror pocket mirror","makeupPouch":"cosmetic bag makeup case"
 });
 export function matchesAsset(asset,category,query){
  const {kind,assetType,assetName}=asset,group=asset.category;
  const dimensional=assetType==='stem'&&(group.startsWith('3D ')||kind==='lychee');
- const original=assetType==='stem'&&!group.startsWith('3D ')&&group!=='Makeup & beauty';
+ const original=assetType==='stem'&&!group.startsWith('3D ')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(group);
  const living=assetType==='creature'||assetType==='ornament';
  const categoryMatch=category==='All'||(category==='2D assets'?original:category==='3D assets'?dimensional:category==='Living assets'?living:category==='Living creatures'?assetType==='creature':category==='3D greenery'?group===category||kind==='lychee':group===category);
  if(!categoryMatch)return false;

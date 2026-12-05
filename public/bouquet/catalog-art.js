@@ -1,4 +1,4 @@
-import {makeupItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=4';
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=5';
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js';
 import {expandedReliefArt,legacyRelief} from './relief-library.js?v=5';
@@ -99,6 +99,7 @@ for(const [source,name,category,colors,size] of originals){
 
 // Product collection is separate from the paired botanical inventories.
 for(const [id,[name,size]] of Object.entries(makeupItems))add(id,name,'makeup',['#743348','#c46d82','#f4bdbe'],size,'Makeup & beauty');
+for(const [id,[name,size]] of Object.entries(giftItems))add(id,name,'makeup',['#743348','#c46d82','#f4bdbe'],size,'Sweet & keepsake gifts');
 
 const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
 const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';

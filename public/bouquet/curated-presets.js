@@ -65,6 +65,12 @@ const occasions={
 for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
 const makeupLayout=(name,wrap,bow,background,items)=>({name,occasion:'beauty',wrap,bow,background,living:living('vintage',[]),layout:items.map(([id,x,y,a,z])=>s(id,x,y,a,z))});
 const beauty={
+ beautyVanity:makeupLayout('Beauty · Vanity keepsakes','linen','satin','cream',[
+ ['reliefFern',85,164,-29,.65],['reliefRuscus',397,163,28,.65],['makeupPouch',120,130,-10,.78],['makeupHeadband',240,124,0,.78],['makeupCCcream',367,144,11,.78],['makeupMirror',116,253,-8,.72],['makeupLipstick',237,253,0,.73],['makeupFaceOil',365,258,10,.74],['reliefWhiteRose',155,343,-10,.72],['reliefGardenia',318,343,13,.73],['reliefBreath',238,339,0,.57]]),
+ giftSweetBouquet:{...makeupLayout('Gifts · Chocolates and macarons','sun-kraft','gold','cream',[
+ ['reliefOlive',88,153,-25,.68],['reliefFern',394,157,28,.65],['giftWaferBar',116,132,-10,.75],['giftMacarons',239,132,0,.82],['giftWaferBar',366,143,11,.74],['giftFoilPraline',107,238,-9,.85],['giftFoilPraline',195,233,2,.82],['giftFoilPraline',287,238,-6,.85],['giftFoilPraline',374,246,9,.82],['reliefRose',151,328,-12,.76],['reliefWhiteRose',319,330,12,.76],['reliefBreath',239,336,0,.59]]),occasion:'celebration'},
+ giftJewels:{...makeupLayout('Gifts · Velvet keepsakes','linen','burgundy','gallery',[
+ ['reliefRuscus',83,165,-28,.65],['reliefOlive',397,163,27,.65],['giftNecklace',117,135,-8,.77],['giftEarrings',242,124,0,.78],['giftBracelet',368,148,8,.79],['giftRingBox',238,252,0,.82],['giftFoilPraline',107,255,-8,.79],['giftFoilPraline',374,258,8,.79],['reliefRose',147,337,-12,.76],['reliefGardenia',320,335,12,.76],['reliefBreath',235,339,0,.55]]),occasion:'love'},
 
  beautySpa:makeupLayout('Beauty · Botanical spa','ivory','satin','sage',[
  ['reliefFern',92,160,-30,.66],['reliefOlive',382,152,29,.66],['makeupSheetMask',130,121,-9,.77],['makeupMicellar',247,113,0,.74],['makeupFaceWash',357,137,10,.74],['makeupWipes',107,249,-8,.70],['makeupFaceOil',240,241,0,.75],['makeupHandCream',372,248,9,.72],['reliefGardenia',153,335,-12,.76],['reliefWhiteRose',321,335,12,.76],['reliefBreath',239,337,0,.56]]),

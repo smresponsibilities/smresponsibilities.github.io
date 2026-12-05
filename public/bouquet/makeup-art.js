@@ -17,7 +17,41 @@ export const makeupItems={
  makeupFaceWash:["Face wash tube",142],
  makeupClawClip:["Hair claw clip",122],
  makeupConcealerPalette:["Corrector palette",140],
- makeupKajal:["Kajal kohl stick",122]
+ makeupKajal:["Kajal kohl stick",122],
+ makeupMirror:["Folding pocket mirror",126],
+ makeupPouch:["Zipped cosmetic pouch",144],
+ makeupHeadband:["Plush spa headband",136],
+ makeupCCcream:["CC cream squeeze tube",128]
+};
+export const giftItems={
+ "giftFoilPraline": [
+  "Gold foil chocolate praline",
+  92
+ ],
+ "giftMacarons": [
+  "Three pastel macarons",
+  138
+ ],
+ "giftWaferBar": [
+  "Wrapped chocolate wafer bar",
+  138
+ ],
+ "giftNecklace": [
+  "Pendant necklace display card",
+  144
+ ],
+ "giftEarrings": [
+  "Pearl drop earrings display",
+  128
+ ],
+ "giftBracelet": [
+  "Gemstone bracelet display",
+  122
+ ],
+ "giftRingBox": [
+  "Velvet ring presentation box",
+  126
+ ]
 };
 const n=x=>Number(x.toFixed(2)),p=(d,f,s='none',w=.8)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>',r=(x,y,w,h,rx,f,s='none',sw=.8)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+sw+'"/>',e=(x,y,rx,ry,f,s='none',w=.8)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>',l=(d,c,w=.8)=>p(d,'none',c,w),g=(a,tr)=>'<g transform="'+tr+'">'+a+'</g>',seq=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
 const gradient=(id,stops,radial=false)=>'<'+(radial?'radialGradient':'linearGradient')+' id="'+id+'" '+(radial?'cx=".32" cy=".25" r=".9"':'x1="0" y1=".2" x2="1" y2=".3"')+'>'+stops.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join('')+'</'+(radial?'radialGradient':'linearGradient')+'>';
@@ -27,7 +61,7 @@ const colorable=new Set(['makeupLipstick','makeupLipGloss','makeupLiquidLipstick
 export const complexionPalettes={fair:['#a5785b','#dfbda0','#f8e0c8'],light:['#95674a','#d2a17e','#efceb0'],medium:['#76523e','#bc9476','#f1d5b7'],tan:['#5e3929','#996445','#d5a27a'],deep:['#3f241b','#754732','#bb8969']};
 export const makeupPaletteOptions=id=>['makeupFoundation','makeupConcealer'].includes(id)?complexionPalettes:colorable.has(id)?makeupPalettes:{};
 export function makeupArt(id,key,c=makeupPalettes.rose){
- if(!Object.hasOwn(makeupItems,id))throw Error('Unknown makeup item');
+ if(!Object.hasOwn(makeupItems,id)&&!Object.hasOwn(giftItems,id))throw Error('Unknown makeup item');
  const K='beauty-'+key,u=k=>'url(#'+K+'-'+k+')',metal=u('metal'),dark=u('black'),pig=u('pigment'),glass=u('glass'),mirror=u('mirror'),powder=u('powder'),edge='#62473c',light='#fff0d6';
  const defs='<defs>'+gradient(K+'-metal',[[0,'#76513e'],[.15,'#e8bd91'],[.31,'#fff0cc'],[.48,'#bd825f'],[.69,'#f5caa2'],[1,'#8f604a']])+gradient(K+'-black',[[0,'#211d22'],[.18,'#5b5158'],[.34,'#302b31'],[.76,'#211c23'],[1,'#4a3e47']])+gradient(K+'-pigment',[[0,c[0]],[.28,c[1]],[.49,c[2]],[.7,c[1]],[1,c[0]]])+gradient(K+'-glass',[[0,'#b39785'],[.13,'#fff2df'],[.24,'#e4cebb'],[.78,'#c3ac99'],[.9,'#fff8e7'],[1,'#a78b78']])+gradient(K+'-mirror',[[0,'#b6c2bb'],[.4,'#e8e9de'],[.52,'#fff9ef'],[.62,'#cdd4c8'],[1,'#899d95']])+gradient(K+'-powder',[[0,c[2]],[.45,c[1]],[1,c[0]]],true)+gradient(K+'-bristle',[[0,'#e3c7ab'],[.42,'#ae8d74'],[1,'#584139']],true)+'</defs>';
  const mount=(y,x=0)=>'<g data-attachment="mounted" data-joint="0 76">'+p('M-1.2 76Q-1.5 '+n((y+76)/2)+' '+n(x-1.2)+' '+y+'L'+n(x+1.2)+' '+y+'Q1.5 '+n((y+76)/2)+' 1.2 76Z','#a88a5c')+l('M0 76Q0 '+n((y+76)/2)+' '+n(x)+' '+y,'#eed5a0',.6)+'</g>';
@@ -82,7 +116,19 @@ export function makeupArt(id,key,c=makeupPalettes.rose){
  case 'makeupClawClip':art=mount(48)+p('M-55 -14Q-45 -42 -12 -42H12Q45 -42 55 -14L43 7Q20 -12 0 -8Q-20 -12 -43 7Z','#aa795d',edge)+p('M-50 -11Q-35 16 -8 21H8Q35 16 50 -11L42 13Q24 38 0 40Q-24 38 -42 13Z',pig,edge)+seq(7,i=>g(p('M-4 1Q-5 19 0 30Q5 19 4 1Z','#ad785b',edge,.65),'translate('+(-42+i*14)+' 9) rotate('+((i-3)*7)+')'))+r(-14,-19,28,16,5,metal,edge)+seq(6,i=>l('M'+(-10+i*4)+' -16v10','#7b5b42',.8))+l('M-44 -19Q-28 -35 -12 -35M12 -35Q28 -35 44 -19',light,1.4);break;
  case 'makeupConcealerPalette':art=mount(49)+r(-58,-48,116,97,7,dark,edge)+r(-52,-42,104,84,4,metal,edge)+seq(6,i=>{const shades=['#e2bb9c','#b88664','#8a583e','#d49a77','#9ba580','#dca1aa'],x=-34+(i%3)*34,y=-21+Math.floor(i/3)*42;return e(x,y,14,16,'#56433b',edge)+e(x,y,12,14,shades[i],edge,.4)+grains(x,y,10,12,25,'#e6c4a0');})+r(-13,45,26,4,1,metal,edge)+l('M-47 -36H47',light,.8);break;
  case 'makeupKajal':art=mount(61)+r(-14,5,28,57,4,dark,edge)+band(-14,6,28)+r(-10,-28,20,35,2,metal,edge)+p('M-8 -28Q-7 -43 0 -62Q7 -43 8 -28Z','#30292e',edge)+l('M-4 -39L-2 -52','#74646b',1)+g(r(-13,-32,26,64,4,'#5d4656',edge)+band(-13,24,26)+l('M-8 -26V20','#a58a99',1),'translate(31 24) rotate(-11)')+label(-9,29,18);break;
+
+ case 'makeupMirror':art=mount(49)+p('M-44 11V23Q-44 49 0 50Q44 49 44 23V11Z',metal,edge)+e(0,12,44,26,dark,edge)+e(0,12,38,20,mirror,edge)+p('M-33 9Q-5 -2 28 2L32 11Q0 6 -29 23Z','#fff9eb')+g(e(0,-23,43,29,metal,edge)+e(0,-23,36,23,mirror,edge)+p('M-30 -31L8 -42 29 -33 -9 -5 -33 -15Z','#fff9ee')+l('M-29 -9Q0 2 29 -9','#9baca3',1),'rotate(-7)')+r(-11,-1,22,5,1,metal,edge)+r(-8,42,16,5,1,dark);break;
+ case 'makeupPouch':art=mount(47)+p('M-61 -25Q-61 -43 -48 -44H48Q61 -43 61 -25L54 39Q51 49 38 49H-38Q-51 49 -54 39Z','#b77d87',edge)+p('M-57 -23H57L49 36Q46 44 35 44H-35Q-46 44 -49 36Z',pig,edge)+p('M-56 -37Q0 -30 56 -37L57 -22Q0 -17 -57 -22Z',metal,edge)+l('M-53 -29H53','#785b4c',1.2)+seq(24,i=>l('M'+(-48+i*4.1)+' -31v4','#f5d8af',.7))+r(41,-34,8,9,2,metal,edge)+l('M45 -26q10 8 3 17','#e8c292',2)+l('M-48 -17L-40 32Q0 42 40 32L48 -17',c[2],.85)+label(-19,3,38);break;
+ case 'makeupHeadband':{const d='M-58 15C-74 -9 -52 -41 -20 -45Q0 -50 20 -45C52 -41 74 -9 58 15L47 38Q33 52 20 35L29 16C38 -5 17 -16 0 -17C-17 -16 -38 -5 -29 16L-20 35Q-33 52 -47 38Z';art=mount(37,-32)+p(d,powder,c[0])+seq(38,i=>{const a=Math.PI*(i/37),x=n(47*Math.cos(a)),y=n(8-41*Math.sin(a));return l('M'+x+' '+y+'q2 -3 3 -1',c[2],.7)})+p('M0 -35Q-43 -59 -42 -36Q-40 -19 0 -27Q40 -19 42 -36Q43 -59 0 -35Z',pig,c[0])+p('M-8 -37Q0 -43 8 -37L8 -25Q0 -19 -8 -25Z',powder,c[0])+l('M-36 -36Q-15 -30 -9 -30M36 -36Q15 -30 9 -30',c[2],1.2);break;}
+ case 'makeupCCcream':art=mount(63)+p('M-31 -62H31L28 -49 18 35Q15 44 9 44H-9Q-15 44 -18 35L-28 -49Z','#e6c39d',edge)+p('M-29 -58H29V-51H-29Z','#ab805e')+p('M-24 -40H24L20 26H-20Z','#f1d9bc')+p('M-21 -35H21L19 -18H-19Z','#b78178')+e(0,4,12,12,'#d3a174','#b28765',.5)+label(-16,20,32)+band(-15,39,30)+r(-15,44,30,19,3,dark,edge)+l('M-12 49V59','#927773',1);break;
+ case 'giftFoilPraline':{const d='M-34 -5Q-41 -27 -18 -38Q4 -46 24 -30Q41 -23 38 2Q40 24 18 35Q-4 43 -26 29Q-39 19 -34 -5Z';art=mount(45)+p('M-39 15L-32 45Q0 55 32 45L39 15Z','#674234',edge)+seq(13,i=>l('M'+(-35+i*5.6)+' 19l'+n((6-i)*.35)+' 24','#b08355',1))+p(d,metal,'#9a7044')+'<clipPath id="'+K+'-foil"><path d="'+d+'"/></clipPath><g clip-path="url(#'+K+'-foil)">'+seq(38,i=>{const a=i*2.399963,q=Math.sqrt((i+.5)/38),x=n(Math.cos(a)*38*q),y=n(Math.sin(a)*39*q);return p('M'+x+' '+y+'l'+(i%7-3)+' -5 5 2 -2 4Z',i%3?'#d2a252':'#fff1b4','#ab8145',.25)})+'</g>'+l('M-27 -19Q-9 -37 16 -28','#ffe4a2',1.1)+e(0,-27,12,8,'#fff3d4','#b39056')+l('M-6 -27H6','#a17b47',.9);break;}
+ case 'giftMacarons':{const one=(tone,light,shadow)=>p('M-48 -4Q-47 -26 0 -26Q47 -26 48 -4L45 4H-45Z',tone,edge)+e(0,-5,45,20,light,shadow,.65)+p('M-46 0Q-44 9 -38 9Q-32 15 -25 9Q-17 15 -9 10Q0 15 9 10Q17 15 25 9Q32 15 38 9Q44 9 46 0V8H-46Z',shadow,edge,.4)+r(-44,8,88,9,4,'#fff1d4',edge,.5)+p('M-46 17H46Q46 35 0 35Q-46 35 -46 17Z',tone,edge)+l('M-35 20Q0 31 35 20',light,1.2)+grains(0,-9,35,11,42,shadow);art=mount(50)+g(one('#bc87a0','#e9bac7','#b06f85'),'translate(2 24) rotate(8) scale(.82)')+g(one('#caa274','#efd7a5','#af8655'),'translate(-11 -7) rotate(-10) scale(.82)')+g(one('#9eaf83','#d7dcb3','#84966c'),'translate(10 -34) rotate(12) scale(.82)');break;}
+ case 'giftWaferBar':art=mount(63)+p('M-33 -66H33L38 -54 33 53 27 65H-27L-33 53 -38 -54Z','#744350',edge)+p('M-33 -62H33L36 -53H-36ZM-33 54H33L27 63H-27Z',metal,edge)+p('M-29 -45H29V42H-29Z','#f0dbc3',edge,.65)+g(p('M-18 -21L11 -27 22 -15 -7 -8Z','#9d684e',edge)+p('M-18 -21V4L-7 17V-8Z','#684135',edge)+p('M-7 -8L22 -15V9L-7 17Z','#855540',edge)+l('M-5 -1L19 -8M-5 5L19 -2M-5 11L19 4','#d6ac7b',1.2),'translate(0 -5)')+label(-20,21,40)+seq(8,i=>l('M'+(-25+i*7)+' -61v6m0 112v5','#94704d',.6));break;
+ case 'giftNecklace':{const chain='M-40 -39Q-30 -3 0 20Q30 -3 40 -39';art=mount(64)+r(-49,-64,98,128,5,'#ede0c5',edge)+r(-44,-59,88,118,3,'#fcf2df','#c6ad83',.6)+e(-39,-40,3,2,'#8a7257')+e(39,-40,3,2,'#8a7257')+l(chain,'#997043',3.1)+l(chain,'#f5dca2',1.3)+e(0,23,3,4,metal,edge)+p('M0 26L13 36 0 49 -13 36Z',metal,edge)+p('M0 30L9 36 0 45 -9 36Z','#769b8c','#496e65',.8)+p('M0 30L0 45 9 36Z','#c3d7bc')+label(-16,-54,32);break;}
+ case 'giftEarrings':art=mount(53)+r(-45,-57,90,110,5,'#e7d5b9',edge)+r(-40,-52,80,100,3,'#faf0dc','#bca681',.65)+seq(2,i=>{const x=i?20:-20;return e(x,-24,2.4,2.4,'#95744b')+g(e(0,-7,7,7,metal,edge)+e(0,-7,4,4,'#dbe1c8')+l('M0 0Q-6 9 0 16Q6 9 0 0','#b28d56',1.7)+e(0,19,3,4,metal,edge)+p('M0 21C-10 31 -10 42 0 44Q10 42 10 33Q8 26 0 21Z','#e9dac2','#ac9e84',.7)+e(-3,30,3,6,'#fff8e3'),'translate('+x+' -17)')})+label(-15,33,30);break;
+ case 'giftBracelet':art=mount(46)+e(0,9,53,37,'#8b6d64',edge)+e(0,7,49,33,'#4c5550',edge)+e(0,-1,41,21,'#283d34')+seq(21,i=>{const a=i*Math.PI*2/21,x=n(42*Math.cos(a)),y=n(24*Math.sin(a));return e(x,y,7.5,7.5,i%3===0?metal:'#8bac9a',edge,.55)+e(x-2,y-2,2.4,2.3,i%3===0?'#fff0c6':'#d6e7c9')})+l('M-45 26Q0 52 45 26','#bb9d84',1.2);break;
+ case 'giftRingBox':art=mount(47)+p('M-48 7L-35 -9H35L48 7V37L36 48H-36L-48 37Z','#71394f',edge)+p('M-48 7L-35 23H35L48 7V37L35 48H-35L-48 37Z','#82475c',edge)+p('M-41 8L-31 -5H31L41 8 31 19H-31Z','#efdfc5',edge)+p('M-37 11Q0 0 37 11L30 18H-30Z','#c3b29a')+g(p('M-48 -6V-39Q-48 -48 -36 -48H36Q48 -48 48 -39V-6Z','#82475c',edge)+r(-41,-42,82,35,4,'#e6d6b9','#96795f')+l('M-38 -38Q0 -32 38 -38','#fbecd4',1),'translate(0 -9)')+e(0,2,12,15,'none','#9b7541',4)+e(0,2,12,15,'none','#f1d198',1.8)+p('M-8 -14L-4 -21H4L8 -14 0 -6Z','#b6cfc7','#6a978d',.65)+p('M-4 -21L0 -6 4 -21Z','#f3f8e6')+l('M-29 33H29','#b47c8b',1.1);break;
  case 'makeupLoosePowder':art=mount(46)+p('M-44 -4V26Q-44 46 0 46Q44 46 44 26V-4Z',glass,edge)+p('M-39 10V27Q-39 41 0 41Q39 41 39 27V10Z','#d6b18d')+e(0,8,43,18,metal,edge)+e(0,8,37,14,'#ead5b6',edge)+grains(0,8,30,10,60,'#b59474')+g(e(0,0,36,17,'#f5e1c2','#b78c72')+grains(0,0,32,13,60,'#fff6e4')+p('M-19 -6Q0 -13 19 -6V4Q0 -4 -19 4Z','#cb8797','#9e5f73')+l('M-17 -4Q0 -10 17 -4','#efb5bd',.9),'translate(5 -33) rotate(-10)')+label(-19,25,38);break;
  }
- return defs+'<g id="'+key+'-art" data-makeup-item="'+id+'">'+art+'</g>';
+ return defs+'<g id="'+key+'-art" '+(Object.hasOwn(giftItems,id)?'data-gift-item':'data-makeup-item')+'="'+id+'">'+art+'</g>';
 }
