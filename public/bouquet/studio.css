@@ -214,3 +214,5 @@ header h1{font-family:Georgia,serif;letter-spacing:-.025em}.canvas,.controls{bor
 @keyframes envelope-open{0%{transform:scaleY(1)}55%{transform:scaleY(.09)}100%{transform:scaleY(-.78);opacity:.65}}
 @keyframes box-open{0%{transform:none}100%{transform:translate(12px,-52px) rotate(13deg);opacity:.28}}
 @media(prefers-reduced-motion:reduce){#gift-view.opening .envelope-flap,#gift-view.opening .box-lid{animation:none}}
+
+.guide-results{display:grid;gap:9px;margin-block:8px}.guide-results>div,#reminder-list li{padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);overflow-wrap:anywhere}.guide-results p{margin:6px 0;color:var(--dim)}.guide-results button{min-height:44px;text-align:left}.guide-results .row,#reminder-list .row{display:flex;flex-wrap:wrap;gap:6px}#reminder-list{list-style:none;padding:0;display:grid;gap:8px}#reminder-list li{display:grid;gap:8px}#florist-text{width:100%;box-sizing:border-box;background:var(--screen);color:inherit;border:1px solid var(--border)}

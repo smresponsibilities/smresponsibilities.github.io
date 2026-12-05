@@ -6,8 +6,9 @@ import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=1';
 import {curatedPresets} from './curated-presets.js?v=4';
+import {initGuide} from './guide-ui.js?v=1';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
-import {baseAsset,matchesOccasion,meanings,bouquetMeanings} from './asset-library.js?v=2';
+import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime} from './gift-audio.js?v=1';
 import {giftLanguages,photoBytes,photoUrl,compactPhoto,validateInk,drawInk,INK_LIMIT} from './gift-personal.js?v=1';
 const svg = document.querySelector('#bouquet');
@@ -1014,7 +1015,7 @@ try {
        const words=giftLanguages[giftLanguage];document.documentElement.lang=giftLanguage;
        document.querySelector('header h1').textContent=recipientName?words.to+recipientName:words.title;document.getElementById('gift-reveal').textContent=words.open;document.getElementById('gift-edit').textContent=words.edit;
        document.getElementById('gift-play-music').textContent=words.play;document.getElementById('gift-view').dataset.reveal=giftReveal;
-       const meaningRows=bouquetMeanings(stems.map(t=>t.kind)),meaningCard=document.getElementById('gift-meaning-card'),meaningList=document.getElementById('gift-meaning-list');document.getElementById('gift-meaning-title').textContent=({en:'The meaning of these flowers',hi:'इन फूलों का अर्थ (English)',es:'El significado de estas flores (English)',ja:'花言葉 (English)'})[giftLanguage];meaningList.lang='en';for(const row of meaningRows){const li=document.createElement('li');li.textContent=row;meaningList.append(li);}
+       const meaningRows=localizedMeanings(stems.map(t=>t.kind),giftLanguage),meaningCard=document.getElementById('gift-meaning-card'),meaningList=document.getElementById('gift-meaning-list');document.getElementById('gift-meaning-title').textContent=({en:'The meaning of these flowers',hi:'इन फूलों का अर्थ',es:'El significado de estas flores',ja:'花言葉'})[giftLanguage];meaningList.lang=giftLanguage;for(const row of meaningRows){const li=document.createElement('li'),link=document.createElement('a');li.textContent=row.name+': '+row.meaning+' · ';link.href=row.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='↗';link.setAttribute('aria-label',row.name+' source');li.append(link);meaningList.append(li);}
        document.getElementById('gift-full-letter').textContent=letter;document.getElementById('gift-from').textContent=senderName?words.from+senderName:'';
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
        panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;document.querySelector('.studio').after(panel);
@@ -1025,6 +1026,7 @@ try {
     }catch{controls.status.textContent='Invalid bouquet link. Default arrangement kept.';}
   }
   if(!giftView){
+   initGuide({templates:curatedPresets,names:kinds,designState,applyTemplate:id=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});},applyMessage:(target,value)=>{const input=document.getElementById(target==='card'?'gift-message':'gift-letter');input.value=value;input.dispatchEvent(new Event('change'));input.focus({preventScroll:true});}});
    const savedKey='bouquet-studio:saved:v1',savedName=document.getElementById('saved-design-name'),savedChoice=document.getElementById('saved-design-choice'),savedLoad=document.getElementById('saved-design-load'),savedDelete=document.getElementById('saved-design-delete'),savedStatus=document.getElementById('saved-design-status');
    function readSaved(){const raw=localStorage.getItem(savedKey);if(!raw)return [];if(raw.length>1200000)throw Error('Saved designs too large');const entries=JSON.parse(raw);if(!Array.isArray(entries)||entries.length>12)throw Error('Invalid saved designs');return entries.map(x=>{if(!x||typeof x.name!=='string'||!x.name.trim()||x.name.length>60||typeof x.id!=='string'||x.id.length>80)throw Error('Invalid saved entry');return {id:x.id,name:x.name,design:validateDesign(x.design)};});}
    function syncSaved(entries,selected=''){savedChoice.replaceChildren(new Option('Choose a saved design',''));for(const x of entries)savedChoice.add(new Option(x.name,x.id));savedChoice.value=selected;savedLoad.disabled=savedDelete.disabled=!savedChoice.value;}

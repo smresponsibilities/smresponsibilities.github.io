@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=39">
+<link rel="stylesheet" href="./studio.css?v=40">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><h1>Bouquet Studio</h1></header>
@@ -314,7 +314,11 @@
         <div class="row"><button type="button" id="living-pause">Pause</button><button type="button" id="living-reset">Reset animation</button></div>
         <p class="hint">Reduced-motion preference stops automatic playback. Animated exports use the selected loop.</p>
       </details>
-      <details id="inspiration-panel"><summary>Curated inspiration gallery</summary><p class="hint">24 studio-authored starting designs. Filter by occasion. Thumbnails are static compositions; open one to see its full wrap and living scene. Your private gifts are never posted.</p><label for="inspiration-occasion">Template occasion</label><select id="inspiration-occasion"><option value="all">All occasions</option><option value="birthday">Birthday</option><option value="love">Love</option><option value="gratitude">Thank you</option><option value="graduation">Graduation</option><option value="celebration">Congratulations</option><option value="get-well">Get well</option><option value="sympathy">Sympathy</option><option value="mother">Mother’s Day</option><option value="baby">New baby</option><option value="anniversary">Anniversary</option><option value="wedding">Wedding</option><option value="everyday">Just because</option></select><p id="inspiration-count" class="hint" aria-live="polite"></p><div id="inspiration-grid"></div></details>
+      <details id="guide-panel"><summary>Find a bouquet for someone</summary><p class="hint">Match a studio template to the occasion, relationship, feeling and colors. Choose a result to replace the arrangement; undo is available.</p><label for="guide-occasion">Occasion</label><select id="guide-occasion"></select><label for="guide-relation">For whom?</label><select id="guide-relation"></select><label for="guide-mood">Feeling</label><select id="guide-mood"></select><label for="guide-color">Palette</label><select id="guide-color"></select><div id="guide-results" class="guide-results"></div><p id="guide-status" class="hint" role="status"></p></details>
+<details id="message-panel"><summary>Message inspiration</summary><label for="message-occasion">Occasion</label><select id="message-occasion"></select><div id="message-ideas" class="guide-results"></div><p class="hint">Choosing an idea replaces that card or letter only. You can edit it or undo.</p></details>
+<details id="reminder-panel"><summary>Occasion reminders</summary><p class="hint">Private, on this browser. Import the calendar file for alerts. No automatic messages or site notifications. Yearly February 29 events occur in leap years.</p><label for="reminder-name">Person or event</label><input id="reminder-name" maxlength="100"><label for="reminder-occasion">Occasion</label><select id="reminder-occasion"></select><label for="reminder-date">Date</label><input id="reminder-date" type="date" min="1900-01-01" max="9998-12-31"><label class="living-toggle"><input id="reminder-yearly" type="checkbox"> Repeat yearly</label><label for="reminder-lead">Calendar alert</label><select id="reminder-lead"><option value="0">On the day</option><option value="1">1 day before</option><option value="3">3 days before</option><option value="7">7 days before</option><option value="14">14 days before</option></select><button id="reminder-add" type="button">Save occasion</button><p id="reminder-status" role="status" class="hint"></p><ul id="reminder-list"></ul></details>
+<details id="florist-panel"><summary>Florist inspiration brief</summary><p class="hint">Export the illustrated ingredient list, colors and packaging. Not an order or a price estimate. Share a bouquet image separately.</p><button id="florist-brief" type="button">Download brief (.txt)</button><textarea id="florist-text" rows="5" readonly aria-label="Florist brief"></textarea></details>
+<details id="inspiration-panel"><summary>Curated inspiration gallery</summary><p class="hint">24 studio-authored starting designs. Filter by occasion. Thumbnails are static compositions; open one to see its full wrap and living scene. Your private gifts are never posted.</p><label for="inspiration-occasion">Template occasion</label><select id="inspiration-occasion"><option value="all">All occasions</option><option value="birthday">Birthday</option><option value="love">Love</option><option value="gratitude">Thank you</option><option value="graduation">Graduation</option><option value="celebration">Congratulations</option><option value="get-well">Get well</option><option value="sympathy">Sympathy</option><option value="mother">Mother’s Day</option><option value="baby">New baby</option><option value="anniversary">Anniversary</option><option value="wedding">Wedding</option><option value="everyday">Just because</option></select><p id="inspiration-count" class="hint" aria-live="polite"></p><div id="inspiration-grid"></div></details>
       <label for="arrangement">Arrangement</label>
       <select id="arrangement">
         <option value="mesh">White lilies &amp; baby’s breath · Mesh</option>
@@ -410,6 +414,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=63"></script>
+<script type="module" src="./studio.js?v=64"></script>
 <script type="module" src="./export.js?v=51"></script>
 </html>
