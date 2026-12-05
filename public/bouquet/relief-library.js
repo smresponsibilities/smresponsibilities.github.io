@@ -78,7 +78,11 @@ function specimenFlower(id,K,c){
  const ink=c[0],mid=c[1],hi=c[2],fill=url(K+'f'),shade=url(K+'s'),leaf=(d)=>p(d,'#718a54','#465f3d',.55);
  const blade=(x,y,a,l=38,w=5)=>g(surface(green,-Math.PI/2,l,w,0,5,3,'point',2),x,y,a);
  const stalk=(d,w=2.5)=>wood(d,w);
- const wrap=(tag,stem,face)=>gradients(K,c)+'<g data-anatomy="'+tag+'"><g data-local-support="">'+stem+'</g>'+face+'</g>';
+ const wrap=(tag,stem,face)=>{
+  const tones='<defs><linearGradient id="'+K+'specimen-face" gradientUnits="userSpaceOnUse" x1="-35" y1="22" x2="28" y2="-48"><stop stop-color="'+ink+'"/><stop offset=".48" stop-color="'+mid+'"/><stop offset="1" stop-color="'+hi+'"/></linearGradient></defs>';
+  // Every specimen face uses the same local light direction within its own coordinate space.
+  return gradients(K,c)+tones+'<g data-anatomy="'+tag+'"><g data-local-support="">'+stem+'</g>'+face.replaceAll(fill,url(K+'specimen-face'))+'</g>';
+ };
  const ve=(d,w=.65,o=.6)=>line(d,hi,w,o);
  if(id==='iris'){
   const standard=p('M0 2C-16-10-26-25-22-43Q-17-56-7-49Q5-65 16-49C27-33 17-11 0 2Z',fill,ink,.6)+ve('M0-3Q-13-24-10-44M0-4Q7-30 13-45',.8);
@@ -103,13 +107,14 @@ function specimenFlower(id,K,c){
  }
  if(id==='snowdrop'){
   const outer=p('M0 0C-10 8-13 24-8 36Q-4 43 0 43Q8 36 10 25C13 10 4 3 0 0Z',fill,ink,.55)+ve('M0 4Q-3 22 0 38',.65,.9);
-  return wrap('snowdrop-solitary-three-tepals',stalk('M0 76Q-15 18-6-32Q0-50 13-38Q20-31 18-20')+leaf('M0 76Q-23 24-32-11Q-14 4 0 76Z')+leaf('M0 70Q22 23 30 0Q29 38 0 70Z'),
+  return wrap('snowdrop-solitary-three-tepals','<g data-rachis="">'+stalk('M0 76Q-15 18 -6 -32Q0 -50 13 -38Q20 -31 18 -20')+'</g>'+leaf('M0 76Q-23 24-32-11Q-14 4 0 76Z')+leaf('M0 70Q22 23 30 0Q29 38 0 70Z'),
   g(p('M0-2Q-10 8-8 22Q0 29 8 22Q10 8 0-2Z',shade,ink,.55)+p('M-6 20L0 14L6 20L0 24Z','#7c9b62')+g(outer,-1,0,25,.76)+g(outer,1,0,-25,.76)+g(outer,0,1,0,.64,.92)+el(0,-1,4,5,'#7c965a','#4b653e'),18,-20,9));
  }
  if(id==='lilyValley'){
   const bell=p('M0-3C-12-3-13 9-13 16Q-14 21-18 24Q-13 27-8 24Q-3 30 0 25Q5 30 9 24Q14 28 18 24Q13 20 13 15C13 4 8-3 0-3Z',fill,ink,.5)+p('M-16 24Q0 18 16 24Q0 30-16 24Z',mid,ink,.45)+ve('M-8 1Q-12 13-10 20M4 0Q9 12 8 20',.7,.85);
-  let st=stalk('M0 76Q-18 17-9-48')+leaf('M0 76Q-50 37-48-14Q-19-3 0 76Z')+leaf('M0 74Q28 22 36-5Q47 39 0 74Z'),heads='';
-  for(let i=0;i<7;i++){const y=-43+i*12,x=13+i*2,fromX=-9-5*Math.sin(i*.46);st+=stalk('M'+n(fromX)+' '+(y+2)+'Q'+x+' '+(y-13)+' '+x+' '+y,.95);heads+=g(bell,x,y,-12+i*2,.44+i*.055);}
+  const nodes=Array.from({length:7},(_,i)=>[n(-9-5*Math.sin(i*.46)),-41+i*12]);
+  let st='<g data-rachis="">'+stalk('M0 76'+[...nodes].reverse().map(([x,y])=>'L'+x+' '+y).join(''))+'</g>'+leaf('M0 76Q-50 37-48-14Q-19-3 0 76Z')+leaf('M0 74Q28 22 36-5Q47 39 0 74Z'),heads='';
+  for(let i=0;i<7;i++){const [fromX,fromY]=nodes[i],y=fromY-2,x=13+i*2;st+='<g data-pedicel="">'+stalk('M'+fromX+' '+fromY+'Q'+x+' '+(y-13)+' '+x+' '+y,.95)+'</g>';heads+=g(bell,x,y,-12+i*2,.44+i*.055);}
   return wrap('convallaria-one-sided-bells',st,heads);
  }
  if(['statice','chamomile','cherryBlossom','forgetMeNot'].includes(id)){
@@ -118,13 +123,15 @@ function specimenFlower(id,K,c){
    isCherry?seq(5,i=>g(p('M0 0C-9-5-12-15-6-18Q-2-22 0-17Q3-22 8-17C12-12 8-3 0 0Z',fill,ink,.42)+ve('M0-1L0-12',.5),0,0,i*72))+seq(18,i=>{const a=i*2.4,r=3+i%4;return line('M0 0L'+n(r*Math.cos(a))+' '+n(r*Math.sin(a)),ink,.36)+el(r*Math.cos(a),r*Math.sin(a),.7,.7,'#e8c575');}):
    isForget?seq(5,i=>g(el(0,-4,3.8,4.2,fill,ink,.35),0,0,i*72))+el(0,0,2.2,2.2,'#e7c45e',ink,.25)+el(0,0,.8,.8,'#fff4bd'):
    seq(5,i=>g(p('M0 2Q-4-2-2-5Q0-7 2-5Q4-2 0 2Z',fill,ink,.3),0,0,i*72))+el(0,0,1.1,1.1,'#f6e7c3');
-  let st=stalk(isCherry?'M0 76Q-20 22 6-59':'M0 76Q-5 24 0-54'),heads='';
+  let st='',heads='';
   const nodes=isCherry?[[-5,26,-29,9],[-7,3,28,-13],[-3,-19,-35,-37],[1,-42,23,-53]]:
    isCham?[[0,43,-36,-5],[-2,19,31,-29],[-1,-4,-5,-50]]:
    isForget?[[0,36,-24,13],[-2,13,23,-9],[-1,-9,-22,-31],[0,-37,17,-52]]:
    [[0,40,-37,9],[-2,24,38,-8],[-2,1,-33,-32],[0,-17,26,-51]];
-  for(let i=0;i<nodes.length;i++){const [sx,sy,x,y]=nodes[i];st+=stalk('M'+sx+' '+sy+'Q'+n(x*.54)+' '+(y+15)+' '+x+' '+y,1.2);const cnt=isCham?2:isCherry?3:isForget?4:6;
-   for(let j=0;j<cnt;j++){const a=(j*2.4+i*.6),radius=isCham?9:isCherry?13:isForget?9:11,dx=n(Math.cos(a)*radius),dy=n(Math.sin(a)*radius*.72),ex=x+dx,ey=y+dy;st+=stalk('M'+x+' '+y+'Q'+n(x+dx*.48)+' '+n(y+dy*.4)+' '+ex+' '+ey,.6);heads+=g(blossom,ex,ey,j*28,(isCham?.82:isCherry?.68:isForget?.78:.72)*(1+.17*Math.sin(i*4+j*2)));}
+  const rachis='M0 76'+nodes.map(([x,y])=>'L'+x+' '+y).join('');st='<g data-rachis="">'+stalk(rachis)+'</g>';
+  const symbol=K+'head';heads='<defs><g id="'+symbol+'">'+blossom+'</g></defs>';
+  for(let i=0;i<nodes.length;i++){const [sx,sy,x,y]=nodes[i];st+='<g data-pedicel="">'+stalk('M'+sx+' '+sy+'Q'+n(x*.54)+' '+(y+15)+' '+x+' '+y,1.2)+'</g>';const cnt=isCham?2:isCherry?3:isForget?9:6;
+   for(let j=0;j<cnt;j++){const a=(j*2.4+i*.6),radius=(isCham?9:isCherry?13:isForget?10:11)*(isForget&&j>5?.48:1),dx=n(Math.cos(a)*radius),dy=n(Math.sin(a)*radius*.72),ex=n(x+dx),ey=n(y+dy);st+='<g data-floret-pedicel="">'+stalk('M'+x+' '+y+'Q'+n(x+dx*.48)+' '+n(y+dy*.4)+' '+ex+' '+ey,.6)+'</g>';heads+=g('<use href="#'+symbol+'"/>',ex,ey,j*28,(isCham?.82:isCherry?.68:isForget?.69:.72)*(1+.17*Math.sin(i*4+j*2)));}
    if(isCherry)heads+=g(el(0,0,3,5,mid,ink,.4),x+7,y-7,-24);
   }
   if(!isCherry)st+=blade(0,53,-40,32,isCham?2:4)+blade(0,61,42,27,isCham?2:4);
