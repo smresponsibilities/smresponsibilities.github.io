@@ -179,7 +179,7 @@ function flowerArt(id,key,c){
   let headArt;
   if(id==='breath'){
    const tiny=p('M0 1C-4-1-6-5-3-7Q0-10 3-7C6-5 4-1 0 1Z',url(K+'f'),c[0],.22);
-   headArt=seq(5,j=>g(tiny,0,0,j*72,.65))+el(0,0,1.3,1.2,'#cbbf82',c[0],.2);
+   headArt=seq(5,j=>g(tiny,0,0,j*72,.88))+el(0,0,1.5,1.4,'#a5a174',c[0],.28);
   }else if(id==='jasmine'){
    const star=p('M0 1C-3-2-4-8-1-13Q1-16 3-10Q5-5 0 1Z',url(K+'f'),c[0],.3);
    headArt=seq(5,j=>g(star,0,0,j*72+9,.95))+el(0,0,2,2,'#e1cd8b',c[0],.25);
@@ -216,7 +216,7 @@ function flowerArt(id,key,c){
   face=nodes.sort((a,b)=>a.y-b.y).map(({x,y,s,a},i)=>{
    const head='<use href="#'+symbol+'"/>';
    if(!['breath','queenAnne','forgetMeNot','statice','waxflower'].includes(id))return g(head,x,y,a,s);
-   const r=id==='queenAnne'?5.5:id==='breath'?8.8:id==='waxflower'?10:6.4;
+   const r=id==='queenAnne'?5.5:id==='breath'?6.8:id==='waxflower'?10:6.4;
    let cluster='';for(let j=0;j<3;j++){const q=(j*TAU/3+i*.41),dx=r*Math.cos(q),dy=r*Math.sin(q)*.72;cluster+=wood('M0 0Q'+n(dx*.48)+' '+n(dy*.64)+' '+n(dx)+' '+n(dy),.55)+g(head,dx,dy,17*j,.72+(j%2)*.06);}
    return g(cluster+head,x,y,a,s);
   }).join('');
@@ -275,14 +275,20 @@ function foliage(id,key,c){
  return a+stems+blades;
 }
 function accessory(id,key,c){
- const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+'<g data-local-support="">'+mount('M0 76Q-3 45 0 19',2.4)+'</g>',face='';
+ const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');
+ const support=id==='chocolate'?'M0 76Q0 53 0 12M0 66Q-18 45-29 9M0 66Q17 45 26 10':id==='hangingStars'?'M0 76Q-4 18 0-40':id==='charm'?'M0 76Q-6 20 0-34':id==='pearls'?'M0 76Q-3 48 0 30':id==='tissue'?'M0 76Q-3 48 0 36':'M0 76Q-3 45 0 19';
+ let art=gradients(K,c)+'<g data-local-support="">'+mount(support,2.4)+'</g>',face='';
  const paper=(d,dx=3,dy=4)=>g(p(d,c[0],c[0],.5),dx,dy)+p(d,fill,c[0],.7);
  if(id==='giftTag'||id==='messageCard'||id==='loveLetter'){
   const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':id==='messageCard'?'M-43-31H34L43-22V31H-43Z':'M-43 -31H43V31H-43Z';
   face=paper(d)+(id==='loveLetter'?p('M-43 -31L0 7 43 -31M-43 31L-11 -1M43 31L11 -1','none',c[0],1)+el(0,7,8,7,ball,c[0]):seq(4,i=>line('M-24 '+(-10+i*9)+'H'+(24-i*4),c[0],.8,.65)));
   if(id==='messageCard')face+=p('M34-31V-22H43Z',c[1],c[0],.45)+p('M-37-25H29V25H-37Z','none',c[0],.65)+line('M-32 18Q-25 11-19 17Q-12 23-5 17',c[0],.8)+el(29,18,3,3,c[1],c[0],.4);
-  if(id==='giftTag')face+=el(0,-33,4,3,c[0])+line('M0 -35Q-15 -57 0 -56Q14 -56 0 -35','#9b8251',1.6);
- }else if(id==='pearls'){face=line(Array.from({length:33},(_,i)=>{const t=i/32;return (i?'L':'M')+n(-50+100*t)+' '+n(-22+52*Math.sin(Math.PI*t));}).join(''),'#8a7655',1.1)+seq(17,i=>{const t=i/16,x=-50+100*t,y=-22+52*Math.sin(Math.PI*t);return el(x,y,4.7,4.7,ball,c[0],.45)+el(x-1.3,y-1.4,1.1,.8,c[2]);});}
+  if(id==='giftTag')face+=p('M-29-23L-15-37H17L30-23V31H-29Z','none',c[0],.55)+el(0,-33,4.2,3.5,c[0])+el(0,-33,2.5,2.1,'#66563e')+line('M0-34C-16-44-13-57 0-56C13-57 16-44 0-34','#9b8251',1.6)+line('M-1-35Q-8-46-4-52','#f4d9a1',.65)+line('M-23 23Q-17 18-12 23Q-6 28 1 22',c[0],.65,.8);
+  if(id==='loveLetter')face+=p('M-43 31L-13 2Q0 13 13 2L43 31Z',fill,c[0],.55)+p('M-43-31L0 11L43-31Z',url(K+'f'),c[0],.65)+line('M-40-28L0 8L40-28',c[2],.75,.85)+el(0,9,8.8,8,ball,c[0],.55)+el(0,9,5.8,5.1,'none',c[2],.6)+p('M-3 9Q-5 4 0 6Q5 4 3 9L0 12Z',c[2]);
+ }else if(id==='pearls'){
+  const curve=t=>[-47+94*t,-25+55*Math.sin(Math.PI*t)];
+  face=line(Array.from({length:49},(_,i)=>{const [x,y]=curve(i/48);return (i?'L':'M')+n(x)+' '+n(y);}).join(''),'#9a805b',1.2)+seq(21,i=>{const t=i/20,[x,y]=curve(t),r=3.1+1.35*Math.sin(Math.PI*t);return el(x,y,r,r*.94,ball,c[0],.36)+el(x-r*.28,y-r*.33,r*.28,r*.18,c[2])+el(x+r*.28,y+r*.3,r*.19,r*.12,c[1]);})+el(-47,-26,3,2,'none','#9a805b',1)+el(47,-26,3,2,'none','#9a805b',1);
+ }
  else if(id==='teddy'){
   const fur=(d)=>p(d,ball,c[0],.55);
   const body='M-20-2C-35 2-40 16-32 28Q-28 34-21 27Q-31 41-20 46Q-9 51 0 40Q11 51 21 46Q33 41 24 27Q34 35 39 23C43 11 30 1 20-2Z';
@@ -298,9 +304,21 @@ function accessory(id,key,c){
   const wings=p(fore,fill,c[0],.65)+p(hind,ball,c[0],.65)+p('M5-4Q25-35 43-40Q47-20 27-7Z',c[2],c[0],.38)+p('M6 4Q25 1 35 12Q38 26 22 28Z',c[2],c[0],.35)+line('M2 0Q23-19 44-39M17-14L24-34M25-10L44-20M3 3Q19 10 32 27M15 10L32 10',c[0],.65,.85)+seq(7,i=>el(45-i*3.3,-32+i*4.5,1.5,1.1,c[2]));
   face=g(wings,0,0,6)+g(wings,0,0,-6,-1,1)+el(0,1,2.6,17,'#574735')+el(0,-15,3,3,'#574735')+line('M-1-16Q-6-25-12-27M1-16Q6-25 12-27','#574735',.85);
  }
- else if(id==='heartPick'){face=paper('M0 38C-8 26 -44 2 -40 -17Q-36 -42 -14 -35Q0 -31 0 -20Q5 -38 24 -35Q46 -31 40 -9Q35 10 0 38Z')+line('M-30 -20Q-21 -35 -8 -23',c[2],1.8,.8);}
- else if(id==='waxSeal'){face=p('M-28 -2Q-34 -15 -23 -19Q-26 -31 -11 -27Q1 -34 12 -27Q27 -31 26 -17Q35 -8 28 3Q34 19 22 22Q21 33 7 29Q-5 35 -17 26Q-31 26 -28 11Z',c[0])+el(0,0,27,26,ball,c[0])+el(0,0,21,20,'none',c[2],1.1)+p('M-12 3Q-17 -15 -4 -14Q0 -14 0 -8Q9 -21 15 -10Q22 1 0 15Z',fill,c[0],.8);}
- else if(id==='charm'||id==='hangingStars'){const star=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?10:23;return [r*Math.cos(a),r*Math.sin(a)];});face=seq(id==='charm'?1:3,i=>{const x=id==='charm'?0:(i-1)*31,y=id==='charm'?0:i%2*11;return line('M0 -38Q'+x+' -38 '+x+' '+(y-25),'#a28a51',.75)+el(x,y-24,2.5,3,'none','#ad8846',.85)+g(p(poly(star),fill,c[0],.8)+p('M0 0L0 -23 6 -8Z',c[2])+p('M0 0L22 -7 10 4Z',c[0]),x,y,0,id==='charm'?1:.66);});}
+ else if(id==='heartPick'){
+  const d='M0 38C-12 26-43 3-41-16Q-39-37-21-38Q-5-39 0-22Q8-41 25-38Q44-35 42-15C40 5 13 29 0 38Z';
+  face=g(p(d,c[0],c[0],.6),2,3)+p(d,ball,c[0],.75)+p('M-33-15Q-30-32-18-32Q-10-32-6-23Q-17-25-24-13Z',c[2],'none',0,.55)+line('M-31-10Q-20 9 0 30Q21 9 32-9',c[2],.6,.65)+line('M0 38Q12 29 22 19',c[0],1.1);
+ }
+ else if(id==='waxSeal'){
+  const rim='M-29-4Q-36-15-24-20Q-24-32-11-28Q1-37 12-29Q29-34 27-18Q37-8 30 4Q36 21 23 23Q20 34 6 30Q-8 37-17 27Q-34 28-30 10Z';
+  face=g(p(rim,c[0]),1.8,2.5)+p(rim,ball,c[0],.55)+el(0,0,25,24,c[1],c[0],1)+el(0,0,22,21,ball,c[2],.75)+el(0,0,19.5,18.8,'none',c[0],.65)+p('M0 13C-8 7-19-4-12-11Q-6-16 0-8Q7-17 13-10C19-2 8 7 0 13Z',c[0],c[2],.7)+line('M-27-6Q-28-17-19-22M10-27Q21-26 25-17',c[2],1,.76)+seq(18,i=>{const t=i*TAU/18;return el(20*Math.cos(t),19*Math.sin(t),.7,.65,c[0]);});
+ }
+ else if(id==='charm'||id==='hangingStars'){
+  const star=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?10:23;return [r*Math.cos(a),r*Math.sin(a)];});
+  const metal=p(poly(star),fill,c[0],.8)+p('M0 0L0-23 6-8Z',c[2])+p('M0 0L22-7 10 4Z',c[0])+p('M0 0L-13 19-6 8Z',c[1])+el(0,0,3,2.8,ball,c[0],.35);
+  const xs=id==='charm'?[0]:[-31,0,31],scale=id==='charm'?1:.7;
+  face=seq(xs.length,i=>{const x=xs[i],y=id==='charm'?0:i%2*11,top=y-23*scale,ringY=top-2.4;
+   return line('M0 -40Q'+n(x*.65)+' -42 '+x+' '+n(ringY-2.2),'#a28a51',.9)+el(x,ringY,2.4,3,'none','#9f783b',.9)+g(metal,x,y,0,scale);});
+ }
  else if(id==='tissue'){face='<g data-anatomy="folded-tissue">'+seq(5,i=>{const x=-42+i*20;return p('M0 36Q'+n(x*.55)+' 0 '+x+' -43Q'+n(x+10)+' -35 '+n(x+21)+' -47L'+n(x+29)+' -19Q'+n(x*.43)+' 10 0 36Z',i%2?fill:c[1],c[0],.42,.91)+line('M0 36Q'+n(x*.6)+' 0 '+n(x+9)+' -34',c[2],1,.8);})+line('M-32 -29Q-17-23-8-12M9-19Q22-25 34-25',c[0],.55,.45)+'</g>';}
  else if(id==='laceOverlay'){face='<g data-anatomy="openwork-folded-lace">'+seq(6,i=>{const angle=-65+i*26;return g(p('M0 32Q-22-3-21-33Q-17-45-8-37Q0-49 8-37Q17-45 21-33Q22-3 0 32Z',c[1],c[0],.5,.23)+line('M0 32Q-22-3-21-33Q-17-45-8-37Q0-49 8-37Q17-45 21-33Q22-3 0 32Z',c[0],.8)+seq(5,j=>g(line('M0-6Q-7-5-5 0Q-8 5 0 7Q8 5 5 0Q7-5 0-6ZM-5 0L5 0M0-6V7',c[2],.85)+el(0,0,1,1,c[0]),(j%2?3:-3),-31+j*11,0,1-j*.09)),0,25,angle,.9);})+'</g>';}
  return art+face;
