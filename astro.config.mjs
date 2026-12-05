@@ -12,7 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      customPages: ['https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/'],
+      customPages: ['https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/', 'https://shivammahajan.com/clickless/warpd-alternative-for-windows/'],
       serialize(item) {
         if (hiringPaths.has(new URL(item.url).pathname)) {
           return { ...item, lastmod: hiringProfilesUpdated };
