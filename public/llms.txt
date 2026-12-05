@@ -38,7 +38,8 @@ For the complete concatenated markdown knowledge base, see [llms-full.txt](https
 - **SM'S DEX**: High-performance Pokédex developer portfolio built with Astro and Web Audio API chiptune synthesis.
 - **Flight Sun Tracker**: Solar elevation & passenger window seat shade calculator along great-circle routes in TypeScript and HTML5 Canvas.
 - **ClickHouse Ingestion Tool**: Bidirectional data pipeline connecting ClickHouse OLAP databases and CSV flat files.
-- **Clickless**: Mouseless keyboard navigation controller written in Rust utilizing 2D screen targeting grids.
+- **[Clickless](https://shivammahajan.com/clickless/)**: Rust keyboard pointer controller with interactive browser practice and native source-build instructions.
+- **[DIYPets](https://shivammahajan.com/diypets/)**: Free desktop pets, local mascot creator and coding-agent MCP integration.
 - **Chaincode**: Web3 coding platform validating code originality with Gemini AI (95%+ accuracy) and minting NFTs. 3rd of 200+ HackIndia teams.
 - **Vedic Hearth**: Artisanal Vedic brassware e-commerce store (vedichearth.com).
 - **BuyPeetal**: Curated 40-region global directory documenting traditional brass craft clusters and metallurgy histories (buypeetal.com).
