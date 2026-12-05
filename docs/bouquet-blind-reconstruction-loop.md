@@ -41,26 +41,26 @@ Each row is a stable typed identity, not the changing blind ID. Round 1/2 entrie
 | stem:statice | rework R1 | Sparse branching |
 | stem:giftChocolateStrawberry | rework R1 | Fruit and chocolate material |
 | stem:makeupGuaSha | rework R1 | Stone/metal material and mount |
-| stem:reliefIris | open | Disconnected petal anatomy |
-| stem:iris | open | Flat petal icon |
-| stem:reliefHibiscus | open | Identical petals |
-| stem:reliefTissue | open | Folded paper volume |
-| stem:giftWaferBar | open | Packaging depth |
-| stem:reliefStatice | open | Sparse rigid branch architecture |
-| stem:reliefTulip | open | Geometric bud |
-| stem:reliefSnowdrop | open | Insufficient head definition |
-| stem:reliefChamomile | open | Sparse blooms |
-| stem:astrantia | open | Flat disc, repetitive marks |
-| stem:reliefCherryBlossom | open | Sparse branches |
-| stem:reliefLaceOverlay | open | Flat wrapper |
-| stem:makeupWipes | open | Flat packet |
-| stem:reliefForgetMeNot | open | Rigid branching |
-| stem:reliefOrchid | open | Generic petal lobes |
-| stem:reliefLilyValley | open | Low definition bells |
-| stem:scabiosa | open | Repetitive circular head |
-| stem:reliefCosmos | open | Generic smooth petals |
-| creature:hummingbird | open | Angular silhouette |
-| stem:laceOverlay | open | Folded material depth |
+| stem:reliefIris | candidate R3 | Disconnected petal anatomy |
+| stem:iris | candidate R3 | Flat petal icon |
+| stem:reliefHibiscus | candidate R3 | Identical petals |
+| stem:reliefTissue | candidate R3 | Folded paper volume |
+| stem:giftWaferBar | candidate R3 | Packaging depth |
+| stem:reliefStatice | candidate R3 | Sparse rigid branch architecture |
+| stem:reliefTulip | candidate R3 | Geometric bud |
+| stem:reliefSnowdrop | candidate R3 | Insufficient head definition |
+| stem:reliefChamomile | candidate R3 | Sparse blooms |
+| stem:astrantia | candidate R3 | Flat disc, repetitive marks |
+| stem:reliefCherryBlossom | candidate R3 | Sparse branches |
+| stem:reliefLaceOverlay | candidate R3 | Flat wrapper |
+| stem:makeupWipes | candidate R3 | Flat packet |
+| stem:reliefForgetMeNot | candidate R3 | Rigid branching |
+| stem:reliefOrchid | candidate R3 | Generic petal lobes |
+| stem:reliefLilyValley | candidate R3 | Low definition bells |
+| stem:scabiosa | candidate R3 | Repetitive circular head |
+| stem:reliefCosmos | candidate R3 | Generic smooth petals |
+| creature:hummingbird | candidate R3 | Angular silhouette |
+| stem:laceOverlay | candidate R3 | Folded material depth |
 | stem:reliefHangingStars | open | Dominant support |
 | stem:reliefGardenia | open | Angular petals |
 | stem:reliefChocolate | open | Blocky chocolate |
@@ -96,3 +96,13 @@ After the above 53, independently review and revise the 136 adequates and 96 rel
 5. Select next weakest unaccepted asset. Inspect morphology/material references and exact source. Make an individual, substantive geometry revision, preserve IDs/pivots, and commit to the existing branch. Cohesive batches of a few individually identified assets are allowed to avoid wasting CI runs.
 6. Verify new head and repeat. If CI is still running, do not create pointless commits that cancel it. If artifacts are inaccessible, do not invent a review; report the blocker and preserve exact checkpoint.
 7. Stop only on evidence of complete acceptance across all 285 (or a real blocker). Do not manufacture 10/10; report subjective limitations and independent review gap. Never merge/deploy.
+
+## Round 3 — 30 distinct reconstruction candidates, not 30 accepted
+
+Rendered head: 60d66de36096441e80469b07aa22da11bb6729b9; run 47576262455; blind sheets 15956462665, key 15956610695. Named before/after comparisons against initial 2e94b050 are available in the chat. All 30 identities confirmed present in both snapshots. Current independent blind capture succeeded; woodland benchmark succeeded. Source-aware preliminary pair review: 3D iris, hibiscus, tulip, snowdrop, lily of valley, cherry blossom, astrantia, scabiosa and original iris substantially clearer; statice, chamomile, forget-me-not, tissue, orchid, cosmos, 3D lace, wipes, wafer and hummingbird still require material/anatomical refinement. Original lace initial candidate was rejected: mounting function stamped the new fan into an opaque panel. Corrected by b18ea6caee551bf487fe67538328ead66c004f53; fresh comparison required. No new 10/10 acceptance, and not a completed six-condition blind judgment.
+
+Chromium unit suite initially failed three geometry assertions at the rendered head: curved spray rachis, local-space dimensional gradients, and visible floret symbols. Source fixes 87ad05d9489a6bf38d842adb9c38f82f4cbe7846 use the actual same rachis nodes for pedicels, explicit connected floret symbols (36 forget-me-not, 24 statice), and applied continuous local gradients. Test correction 905701a74dc27c955c141b25f6b24cbcee3bc2a8 validates actual branch origins and endpoint-to-head equality instead of insisting on a straight old schematic or old floret count; checks solitary snowdrop stem end. Do not certify until fresh exact-head CI and screenshots pass. No merge/deploy.
+
+Round 3 references: RHS common snowdrop https://www.rhs.org.uk/plants/7568/galanthus-nivalis/details; RHS astrantia https://www.rhs.org.uk/plants/1870/astrantia-major/details; University of Wisconsin https://hort.extension.wisc.edu/articles/astrantia-astrantia-major/. 
+
+Next: verify final R3 head and new workflow, download its complete anonymous sheets, re-evaluate each of 30 at both sizes and all three backgrounds and review motion phases, fix actual regressions; then proceed to untouched weak identities. Avoid duplicate changes or cancelling active runs.
