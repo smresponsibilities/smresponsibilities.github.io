@@ -14,7 +14,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -25,13 +25,113 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
       - name: SVG catalog and export regressions
         run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs
+      - name: Checkout immediate pre-redraw animal source
+        uses: actions/checkout@v5
+        with:
+          ref: 7f9a90c14ef07a32ae93f20625aeb1d70ed263f3
+          path: .animal-before
+          sparse-checkout: public/bouquet
+      - name: Woodland geometry-only and colored before-after evidence
+        run: node --test tests/bouquet-animal-structure-browser.test.mjs
+      - name: Upload early woodland structure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-woodland-structure
+          path: artifacts/bouquet/woodland-structure/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Chromium editor and attachment regression
         run: node --test tests/bouquet-browser.test.mjs
       - name: Living scene browser and export review
         run: node --test tests/bouquet-living-browser.test.mjs
+      - name: Checkout exact post-130 baseline for comparison
+        uses: actions/checkout@v5
+        with:
+          ref: fdde591eebbe39d181d45be1f9ba709c3d740a2a
+          path: .audit-baseline
+          sparse-checkout: |
+            public/bouquet
+            public/floral
+            public/fonts
+      - name: Enlarged creature before-after comparison
+        run: node --test tests/bouquet-creature-art-browser.test.mjs
+      - name: Baseline editor evidence
+        env:
+          BOUQUET_AUDIT_ROOT: .audit-baseline/public
+          BOUQUET_AUDIT_BASELINE: '1'
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Candidate exhaustive static contact sheets and motion samples
+        env:
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Inspect actual MP4 timing
+        if: always()
+        run: |
+          if test -f artifacts/bouquet/living/living.mp4 && command -v ffprobe >/dev/null; then
+            ffprobe -v error -count_frames -show_streams -show_format -of json artifacts/bouquet/living/living.mp4 > artifacts/bouquet/living/mp4-probe.json
+            ffmpeg -v error -i artifacts/bouquet/living/living.mp4 -f null -
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/living/mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/living/measurements.json'));if(m.mp4.mode==='24fps'){const s=p.streams.find(s=>s.codec_type==='video');assert.equal(s.avg_frame_rate,'24/1');assert.equal(Number(s.nb_read_frames),Math.round(Number(s.duration)*24));console.log('Decoded fixed-rate MP4:',s.nb_read_frames,s.duration,s.avg_frame_rate);}else console.log('Real-time fallback, not certified fixed rate');"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bouquet-browser-review
           path: artifacts/bouquet/
           if-no-files-found: ignore
+          retention-days: 7
+
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Cross-browser gift and export smoke
+        env:
+          BOUQUET_ENGINE: ${{ matrix.engine }}
+        run: node --test tests/bouquet-cross-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-cross-browser-${{ matrix.engine }}
+          path: artifacts/bouquet/cross-browser/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  woodland-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Checkout exact previous illustration candidate
+        uses: actions/checkout@v5
+        with:
+          ref: 023c514d75b0ae145317e421ed01e7cbcd0ef3fd
+          path: .benchmark-prior
+          sparse-checkout: public/bouquet
+      - name: Source-hidden professional vector benchmark
+        run: node --test tests/bouquet-animal-benchmark.test.mjs tests/bouquet-woodland-motion-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-woodland-benchmark
+          path: artifacts/bouquet/woodland-benchmark/
+          if-no-files-found: ignore
+          retention-days: 7

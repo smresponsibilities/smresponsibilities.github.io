@@ -5,12 +5,13 @@ const l=(d,s=ink,w=.7)=>p(d,'none',s,w);
 const el=(x,y,rx,ry,f,s='none')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+s+'" stroke-width=".7"/>';
 const legs=d=>'<g data-insect-legs="">'+l(d,ink,1.2)+l(d,'#aa906b',.38)+'</g>';
 const wings=a=>'<g data-wing="left" transform="scale(-1 1)">'+a+'</g><g data-wing="right">'+a+'</g>';
-const glass=(d,v,tip='')=>'<g opacity=".75">'+p(d,'#d9e3d5','#778e85',.65)+l(v,'#82998b',.55)+l(v,'#eef1d9',.20)+tip+'</g>';
+const glass=(d,v,tip='')=>'<g opacity=".78">'+p(d,'#d9e3d5','#778e85',.53)+l(v,'#7f9c8e',.46)+l(v,'#eef1d9',.19)+gWing(d)+tip+'</g>';
+const gWing=d=>'<g opacity=".42">'+l(d,'#fff7dc',.32)+'</g>';
 const beeAntennae=l('M-3 -27Q-8 -35 -13 -32M3 -27Q8 -35 13 -32',ink,.8);
 function bumblebee(){
  const a=glass('M1 -7Q10 -24 25 -30Q39 -34 40 -21Q39 -7 20 0L1 4Z','M3 -5Q21 -11 37 -23M13 -9L20 -26M23 -14L31 -29M22 -13L35 -9')+glass('M2 0Q20 -5 28 2Q35 11 19 16L4 6Z','M3 1Q18 4 29 7M13 3L21 12');
  return wings(a)+legs('M-7 -4L-15 -5L-18 2M7 -4L15 -5L18 2M-10 4L-17 12L-16 19M10 4L17 12L16 19M-8 13L-14 24L-10 31M8 13L14 24L10 31')+
- p('M-10 -11Q-21 -2 -17 15Q-15 35 0 38Q15 35 17 15Q21 -2 10 -11Z','#554639')+
+ p('M-10 -11C-19 -7 -22 4 -17 15Q-17 23 -10 33L-5 36L0 38L5 36L10 33Q17 23 17 15C22 4 19 -7 10 -11Z','#554639')+
  p('M-15 4Q-20 14 -12 20Q0 24 12 20Q20 13 15 4Q0 9 -15 4Z','#ce9c49','none')+
  p('M-11 26Q0 30 11 26Q8 37 0 38Q-8 37 -11 26Z','#d4c6a2','none')+
  p('M-13 -9Q-14 -20 0 -21Q14 -20 13 -9L10 1Q0 5 -10 1Z','#b68842')+
@@ -81,7 +82,7 @@ function hummingbird(key='hummingbird'){
 }
 function snail(key='snail'){
  const id='shell-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
- const shell='M-17 5Q-31 -9 -24 -25Q-17 -39 1 -35Q22 -33 24 -14Q25 6 9 10Q-7 15 -17 5Z';
+ const shell='M-17 5C-30 -3 -30 -20 -22 -30C-13 -41 5 -40 17 -31C28 -21 29 -8 21 2C12 14 -5 15 -17 5Z';
  let rings='';for(let i=0;i<55;i++){const a=i*.115-2.8,r=22+1.2*Math.sin(i*.8),x=-1+Math.cos(a)*r,y=-12+Math.sin(a)*r;const x2=-1+Math.cos(a+.09)*(r-5),y2=-12+Math.sin(a+.09)*(r-5);rings+='M'+x.toFixed(2)+' '+y.toFixed(2)+'Q'+((x+x2)/2+1).toFixed(2)+' '+((y+y2)/2).toFixed(2)+' '+x2.toFixed(2)+' '+y2.toFixed(2);}
  const defs='<defs><radialGradient id="'+id+'" cx=".35" cy=".28" r=".75"><stop stop-color="#e4ca98"/><stop offset=".55" stop-color="#ae8055"/><stop offset="1" stop-color="#715440"/></radialGradient><clipPath id="'+id+'-clip"><path d="'+shell+'"/></clipPath></defs>';
  return defs+'<g data-snail-foot="">'+p('M-32 10Q-19 13 -9 7Q5 0 15 -1Q23 -2 27 -15Q33 -22 38 -14Q39 -6 34 2Q29 11 17 14L-28 15Q-35 14 -32 10Z','#ac9c70')+
@@ -105,5 +106,15 @@ export function gardenArt(kind,key=kind){
  if(w)for(let i=0;i<58;i++){const y=top+(bottom-top)*(i*17%59)/59,x=(i*31%59/59-.5)*w*1.5;hatch+='M'+x.toFixed(2)+' '+y.toFixed(2)+'q.6 .8 1.1 2.1';}
  const shade=kind==='snail'?p('M-24 -18Q-12 -38 6 -28Q-6 -29 -19 -13Z','url(#'+id+'-tone)','none'):kind==='hummingbird'?p('M-9 -17Q-19 3 -9 22Q-3 28 4 26Q-8 14 -9 -17Z','url(#'+id+'-tone)','none'):'';
  const accents={bumblebee:l('M-13 -13Q-18 -21 -15 -25M-10 -15L-12 -26M-6 -17L-7 -28M1 -17L1 -28M7 -16L9 -26M13 -13L17 -21M-16 10L-22 12M16 10L22 12M-12 23L-17 28M12 23L17 28','#bc9b61',.55),honeybee:l('M-10 -17L-14 -22M-7 -20L-10 -27M-3 -21L-4 -29M3 -21L4 -29M8 -20L10 -27M10 -17L14 -22','#d5b27d',.6),ladybird:l('M-17 -5Q-23 9 -15 21M17 -5Q23 9 15 21','#efbb9c',.8),beetle:l('M-12 -6Q-15 10 -8 24M12 -6Q15 10 8 24','#c7d1a0',.65),dragonfly:l('M-4 -13Q-9 -9 -5 -4M4 -13Q9 -9 5 -4','#c2d3a6',.7),damselfly:l('M-2 7L-1 50M2 7L1 50','#c1e1c5',.4)};
- return grad+art[kind](key)+shade+(accents[kind]||'')+'<g opacity=".38">'+l(hatch,kind==='ladybird'||kind==='beetle'?'#e5c4a0':'#efe0b8',.38)+'</g>';
+ // Material gradients are scoped per instance; membrane remains translucent and
+ // body color is varied in lightness rather than merely adding another line overlay.
+ let anatomy=art[kind](key),defs='',i=0;
+ const palette=new Map(),rgb=hex=>[1,3,5].map(j=>parseInt(hex.slice(j,j+2),16)),mix=(a,b,t)=>'#'+a.map((v,j)=>Math.round(v+(b[j]-v)*t).toString(16).padStart(2,'0')).join('');
+ anatomy=anatomy.replace(/fill="(#[0-9a-f]{6})"/gi,(all,color)=>{
+  if(!palette.has(color)){const v=rgb(color),lum=v[0]*.21+v[1]*.72+v[2]*.07,name=id+'-material-'+i++,membrane=['#d9e3d5'].includes(color);
+   const light=mix(v,[255,247,220],membrane?.45:lum<90?.20:.35),dark=mix(v,[36,26,24],membrane?.12:.29);
+   defs+='<radialGradient id="'+name+'" cx=".27" cy=".18" r=".95"><stop stop-color="'+light+'"/><stop offset=".55" stop-color="'+color+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient>';palette.set(color,name);}
+  return 'fill="url(#'+palette.get(color)+')"';
+ });
+ return grad+'<defs>'+defs+'</defs>'+anatomy+shade+(accents[kind]||'')+'<g opacity=".32">'+l(hatch,kind==='ladybird'||kind==='beetle'?'#e5c4a0':'#efe0b8',.38)+'</g>';
 }

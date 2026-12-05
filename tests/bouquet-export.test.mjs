@@ -47,12 +47,12 @@ test('GIF encodes a loop, timed frames and exact palette indices after dictionar
   assert.equal(bytes[p],59);assert.equal(p,bytes.length-1);
 });
 
-test('all seven wraps have unique front and back SVG layers around editable stems',()=>{
+test('all seven original wraps and two containers have unique front/back/face layers around editable stems',()=>{
   const html=readFileSync(new URL('../public/bouquet/index.html',import.meta.url),'utf8');
   const studio=readFileSync(new URL('../public/bouquet/studio.js',import.meta.url),'utf8');
   const wrapSelect=html.match(/<select id="wrap">([\s\S]*?)<\/select>/)[1];
   const options=[...wrapSelect.matchAll(/<option value="([^"]+)"/g)].map(match=>match[1]);
-  assert.deepEqual(options,['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen']);
+  assert.deepEqual(options,['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen','ceramic-vase','wicker-basket']);
   const wraps=studio.match(/const wraps = \[([^\]]+)\]/)[1].match(/'[^']+'/g).map(x=>x.slice(1,-1));
   assert.deepEqual(wraps,options);
   const stems=html.indexOf('id="stems"'),blooms=html.indexOf('id="blooms"');
@@ -92,4 +92,46 @@ test('adaptive palette preserves subtle dark background colors',()=>{
  const rgba=new Uint8Array(256*4);for(let i=0;i<256;i++){rgba.set([16+(i%32),28+(i%32),37+(i%32),255],i*4);}
  const palette=gifPalette(rgba);assert.equal(palette.length,256);
  for(let i=0;i<rgba.length;i+=4){const error=Math.min(...palette.map(p=>Math.max(...p.map((v,c)=>Math.abs(v-rgba[i+c])))));assert.ok(error<=3,'dark gradient error '+error);}
+});
+
+import {muxAvcMp4,frameTimestamp} from '../public/bouquet/mp4-mux.js';
+test('constant rate AVC mux writes fixed duration and rejects reordered or missing samples',async()=>{
+ const description=Uint8Array.of(1,66,0,31,255,225,0);
+ const samples=Array.from({length:48},(_,i)=>({timestamp:frameTimestamp(i),key:i===0||i===24,data:Uint8Array.of(0,0,0,1,0x65)}));
+ const input={width:720,height:900,samples,description};
+ const bytes=new Uint8Array(await muxAvcMp4(input).arrayBuffer()),view=new DataView(bytes.buffer),text=new TextDecoder('latin1').decode(bytes);
+ assert.equal(text.slice(4,8),'ftyp');
+ const stts=text.indexOf('stts');assert.ok(stts>0);assert.equal(view.getUint32(stts+8),1);assert.equal(view.getUint32(stts+12),48);assert.equal(view.getUint32(stts+16),1000);
+ const stco=text.indexOf('stco');assert.equal(view.getUint32(stco+12),text.indexOf('mdat')+4);
+ assert.throws(()=>muxAvcMp4({...input,samples:[samples[0],samples[2]]}),/reordered/);
+ assert.throws(()=>muxAvcMp4({...input,samples:samples.slice(1)}),/reordered/);
+ assert.throws(()=>muxAvcMp4({...input,description:Uint8Array.of(1)}),/Invalid/);
+ assert.equal(frameTimestamp(48),2000000);
+});
+
+import {compactDesign,expandDesign,qrSvg} from '../public/bouquet/gift-qr.js';
+import {voiceBytes,voiceFromBlob} from '../public/bouquet/gift-audio.js';
+test('compact gift state round-trips Unicode, rejects malformed/oversized data and emits a bounded QR',async()=>{
+ const data={v:1,message:'For you 🌼',stems:[['lychee',240,220,0,null,1,'original','open']]};
+ const encoded=await compactDesign(data);assert.match(encoded,/^[A-Za-z0-9_-]+$/);assert.deepEqual(await expandDesign(encoded),data);
+ await assert.rejects(expandDesign('!invalid'),/Invalid/);
+ await assert.rejects(compactDesign({message:'x'.repeat(100001)}),/large/);
+ const huge=new Uint8Array(await new Response(new Blob(['x'.repeat(100001)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+ const token=Buffer.from(huge).toString('base64url');await assert.rejects(expandDesign(token),/large/);
+ const markup=qrSvg('https://example.org/#bouquet-z='+encoded);assert.match(markup,/<svg/);assert.match(markup,/shape-rendering="crispEdges"/);
+ assert.throws(()=>qrSvg('https://example.org/'+ 'x'.repeat(3000)),/too detailed/);
+});
+test('voice attachment rejects oversized or mismatched content and round-trips a bounded WAV',async()=>{
+ const wav=Buffer.alloc(48);wav.write('RIFF',0);wav.write('WAVE',8);
+ const voice=await voiceFromBlob(new Blob([wav],{type:'audio/wav'}));assert.deepEqual(Buffer.from(voiceBytes(voice)),wav);
+ assert.throws(()=>voiceBytes({...voice,mime:'audio/webm'}),/container/);
+ assert.throws(()=>voiceBytes({...voice,data:'A'.repeat(22000)}),/Invalid/);
+ await assert.rejects(voiceFromBlob(new Blob([Buffer.alloc(16001)],{type:'audio/wav'})),/16 KB/);
+});
+
+import {photoBytes,validateInk,inkPath,giftLanguages} from '../public/bouquet/gift-personal.js';
+test('personal photo and vector ink schema are bounded and reject unsafe formats',()=>{
+ const bytes=Buffer.alloc(16);bytes[0]=255;bytes[1]=216;bytes[2]=255;bytes[14]=255;bytes[15]=217;const photo={mime:'image/jpeg',data:bytes.toString('base64')};assert.deepEqual(Buffer.from(photoBytes(photo)),bytes);
+ assert.throws(()=>photoBytes({...photo,mime:'image/svg+xml'}),/Invalid/);assert.throws(()=>photoBytes({...photo,data:'A'.repeat(16004)}),/Invalid/);
+ assert.deepEqual(validateInk([[0,0,1000,400]]),[[0,0,1000,400]]);assert.equal(inkPath([1,2,3,4]),'M1 2L3 4');assert.throws(()=>validateInk([[1001,0]]),/Invalid/);assert.throws(()=>validateInk([Array(1202).fill(0)]),/detailed/);assert.equal(Object.keys(giftLanguages).length,4);
 });
