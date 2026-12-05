@@ -63,20 +63,20 @@ function beetle(){
 function hummingbird(key='hummingbird'){
  const id='bird-'+String(key).replace(/[^a-zA-Z0-9_-]/g,'');
  const defs='<defs><linearGradient id="'+id+'-back" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9c88a"/><stop offset=".45" stop-color="#63866a"/><stop offset="1" stop-color="#354c43"/></linearGradient><radialGradient id="'+id+'-bib"><stop stop-color="#d38a85"/><stop offset=".6" stop-color="#a35059"/><stop offset="1" stop-color="#563d49"/></radialGradient></defs>';
- const wing=p('M3 -6C16 -23 39 -39 61 -46Q65 -47 61 -41C51 -19 35 -4 14 6L4 5Z','#667664','#384e42',.75)+
+ const wing=p('M3 -6C15 -22 37 -38 59 -46Q66 -48 62 -41C52 -23 40 -9 25 -1Q14 7 4 5Z','#667664','#384e42',.75)+
  Array.from({length:10},(_,i)=>p('M'+(7+i*2)+' '+(-5-i*.8)+'Q'+(25+i*2)+' '+(-13-i*1.7)+' '+(59-i*2.8)+' '+(-43+i*2.8)+'Q'+(51-i*2.5)+' '+(-27+i*2.2)+' '+(16+i*.7)+' '+(3-i*.3)+'Z',i%2?'#9ca98b':'#748c78','#536b5b',.45)).join('')+
  l('M8 -4Q29 -17 59 -42M13 -1Q33 -12 52 -30','#c4c7a1',.6);
  let feathers='';for(let i=0;i<120;i++){const x=-15+i*17%31,y=-27+i*23%48;feathers+='M'+x+' '+y+'q1.3 1 2.6 2.1';}
- const body='M-9 -29C-19 -23 -23 -9 -18 6C-14 22 -1 33 8 25C19 15 22 1 17 -11C13 -20 10 -23 6 -29Z';
+ const body='M-9 -29C-19 -23 -23 -9 -18 6C-13 20 -1 29 8 25C19 16 21 1 16 -12C12 -22 10 -25 6 -29Z';
  return defs+'<defs><clipPath id="'+id+'-body"><path d="'+body+'"/></clipPath></defs>'+
  '<g data-wing="left" transform="scale(-.75 .9)">'+wing+'</g>'+
- p('M-4 21Q-1 34 6 47L13 43L17 48L19 25Z','#465d50','#384b42',.7)+l('M5 25L10 44M10 24L16 44','#b6b89b',.7)+
+ p('M-4 21C-2 32 3 42 8 47Q12 49 13 43Q17 49 19 46L19 25Z','#465d50','#384b42',.7)+l('M5 25L10 44M10 24L16 44','#b6b89b',.7)+
  p(body,'url(#'+id+'-back)','#4e6150',.75)+p('M-12 -17C-20 -8 -19 9 -11 21Q-3 32 5 23Q-4 13 -2 1Q-5 -9 -12 -17Z','#e1d9bb','none')+
  '<g clip-path="url(#'+id+'-body)" opacity=".55">'+l(feathers,'#d5d7ab',.48)+'</g>'+
  '<g data-wing="right">'+wing+'</g>'+
- p('M-12 -29C-13 -42 -2 -49 9 -43C18 -37 15 -24 6 -20L-4 -21Z','url(#'+id+'-back)','#435747',.65)+
- p('M-11 -36L-16 -68Q-17 -70 -17 -67L-16 -34Z','#413e35','#3a3b31',.6)+
- p('M-12 -30Q-1 -27 8 -23L4 -12Q-9 -7 -15 -21Z','url(#'+id+'-bib)','#704950',.5)+
+ p('M-12 -29C-16 -41 -5 -49 7 -45C18 -40 16 -29 9 -23Q2 -20 -5 -22Z','url(#'+id+'-back)','#435747',.65)+
+ p('M-12 -36L-25 -65Q-26 -69 -26 -65L-16 -33Z','#413e35','#3a3b31',.6)+
+ p('M-12 -30Q-1 -28 8 -23Q7 -15 1 -11Q-8 -9 -13 -16Q-16 -22 -12 -30Z','url(#'+id+'-bib)','#704950',.5)+
  Array.from({length:25},(_,i)=>{const x=-13+i*7%19,y=-28+i*11%15;return el(x,y,.8,.65,i%3?'#d89990':'#784a55');}).join('')+
  el(-5,-36,3.8,3.5,'#4e5544')+el(-5,-36,2.7,2.8,'#222822')+el(-5.8,-37,.8,.75,'#f4e9d0')+l('M-8 -33Q-4 -31 1 -33','#c3c6a2',.5)+l('M-9 20L-15 25L-18 23M-15 25L-13 27','#786650',.85);
 }
