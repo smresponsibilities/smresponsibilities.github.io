@@ -63,7 +63,18 @@ const occasions={
  springVase:occasionStudy('Just because · Spring porcelain','everyday','ceramic-vase','none','cream',1,['reliefFern','reliefRuscus','reliefBreath','reliefCherryBlossom','reliefPeony','reliefAnemone','reliefCosmos','reliefPeony','reliefDaisy','reliefGardenia'])
 };
 for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
-export const curatedPresets=Object.freeze({...originalPresets,...occasions});
+const makeupLayout=(name,wrap,bow,background,items)=>({name,occasion:'beauty',wrap,bow,background,living:living('vintage',[]),layout:items.map(([id,x,y,a,z])=>s(id,x,y,a,z))});
+const beauty={
+ beautyRose:makeupLayout('Beauty · Rose gold vanity','pixel-pink','satin','rose',[
+ ['reliefFern',101,151,-35,.75],['reliefRuscus',371,155,28,.8],['makeupPowderBrush',136,119,-19,1.05],['makeupEyeBrush',332,120,19,.9],['makeupEyeshadow',236,156,0,1.05],['makeupLipstick',95,251,-17,.85],['makeupLipGloss',371,251,14,.9],['makeupBlush',218,263,-8,1.03],['reliefRose',137,319,-14,.9],['reliefPeony',317,318,14,.95],['makeupSponge',249,339,8,.72],['reliefBreath',177,228,-7,.65],['reliefBreath',301,225,10,.65]]),
+ beautyNoir:makeupLayout('Beauty · Midnight atelier','linen','gold','gallery',[
+ ['reliefRuscus',106,144,-30,.75],['reliefOlive',375,143,26,.75],['makeupMascara',126,151,-14,.94],['makeupEyeliner',345,145,20,.95],['makeupPerfume',236,143,0,1.04],['makeupEyeshadow',234,245,-5,.96],['makeupLiquidLipstick',98,257,-16,.84],['makeupNailPolish',375,266,12,.85],['makeupHighlighter',235,328,7,.87],['reliefWhiteRose',136,333,-15,.88],['reliefDriedRose',326,330,12,.9],['reliefBreath',292,207,14,.65]]),
+ beautyBasket:makeupLayout('Beauty · Everyday essentials basket','wicker-basket','twine','sage',[
+ ['reliefFern',104,168,-30,.8],['reliefIvy',374,179,27,.85],['makeupSettingSpray',137,149,-11,.85],['makeupFoundation',239,137,0,.92],['makeupConcealer',342,151,15,.85],['makeupPowder',133,252,-10,.92],['makeupLoosePowder',337,253,11,.91],['makeupPowderBrush',233,254,7,.82],['makeupLipBalm',168,335,-10,.72],['makeupSponge',281,332,12,.72],['reliefDaisy',95,330,-20,.78],['reliefCosmos',379,326,18,.75]]),
+ beautyEyes:makeupLayout('Beauty · Eye & lip celebration','ivory','burgundy','cream',[
+ ['reliefFern',104,149,-30,.8],['reliefRuscus',367,156,27,.8],['makeupBrowPencil',136,136,-13,.88],['makeupLipLiner',334,135,16,.88],['makeupEyeshadow',237,155,0,.98],['makeupLashes',111,245,-14,.8],['makeupCurler',354,240,14,.88],['makeupLiquidBlush',237,260,3,.88],['makeupLipstick',178,325,-10,.82],['makeupLipGloss',294,325,12,.82],['reliefMarigold',93,328,-19,.78],['reliefRose',374,328,16,.82]])
+};
+export const curatedPresets=Object.freeze({...originalPresets,...occasions,...beauty});
 
 // Supporting stems add depth without replacing or relocating any of the original layout.
 const support={

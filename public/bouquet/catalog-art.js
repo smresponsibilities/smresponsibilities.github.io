@@ -1,3 +1,4 @@
+import {makeupItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=1';
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js';
 import {expandedReliefArt,legacyRelief} from './relief-library.js?v=5';
@@ -95,6 +96,9 @@ for(const [source,name,category,colors,size] of originals){
  const id='relief'+source[0].toUpperCase()+source.slice(1),group=category==='Flowers'?'3D flowers':category==='Greenery'?'3D greenery':'3D accessories';
  add(id,'3D '+name,'relief',colors,Math.max(95,size),group);catalog[id].source=source;reliefFor[source]=id;
 }
+
+// Product collection is separate from the paired botanical inventories.
+for(const [id,[name,size]] of Object.entries(makeupItems))add(id,name,'makeup',['#743348','#c46d82','#f4bdbe'],size,'Makeup & beauty');
 
 const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
 const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
@@ -835,6 +839,7 @@ function mountedAccessory(f,c,fill,art){
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
+ if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
@@ -873,7 +878,7 @@ export const jointFor=id=>catalog[id]?[0,ATTACH_Y,0,1]:null;
 export const stageable=id=>['cup','ruffle','rosette','camellia','lotus','dahlia'].includes(catalog[id]?.family);
 const pink=['#9c345f','#e67ba3','#ffd5e2'], white=['#b3ae8b','#e9e6cc','#fffdf4'], yellow=['#ac741f','#edbe53','#fff0a8'], lavender=['#59428c','#9e8acb','#e5d5fb'], red=['#7f263d','#c64e60','#f9a7ab'], peach=['#a35f43','#e9a47e','#ffe0be'], blue=['#3c659b','#8cb5df','#e3efff'];
 export function paletteOptions(id){
- const a=catalog[id];if(!a||a.category!=='Flowers')return {};
+ const a=catalog[id];if(a?.family==='makeup')return makeupPaletteOptions(id);if(!a||a.category!=='Flowers')return {};
  const families={
   cup:{ivory:white,crimson:red,sunny:yellow,lavender},ruffle:{ivory:white,blush:pink,peach,crimson:red},rosette:{ivory:white,blush:pink,sunny:yellow,peach},
   cluster:{ivory:white,blush:pink,lavender,blue},ray:{blush:pink,sunny:yellow},anemone:{ivory:white,crimson:red,lavender},dahlia:{ivory:white,crimson:red,peach,sunny:yellow},

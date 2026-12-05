@@ -27,16 +27,16 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===218&&document.querySelectorAll('#blooms>.bloom').length>0);
+  await page.waitForFunction(expectedInventory=>document.querySelectorAll('#kind button').length===expectedInventory&&document.querySelectorAll('#blooms>.bloom').length>0,baseline?218:242);
   const inventory=await page.locator('#kind button').evaluateAll(nodes=>nodes.map(n=>({...n.dataset})));
   // Original saved IDs are scoped by asset type. Raw keys pearls and charm intentionally overlap.
   const identities=inventory.map(a=>a.assetType+':'+a.kind);
   await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
-  assert.equal(new Set(identities).size,218);
+  assert.equal(new Set(identities).size,baseline?218:242);
   const duplicates=inventory.filter((a,i)=>inventory.findIndex(b=>b.kind===a.kind)!==i).map(a=>a.kind).sort();
   assert.deepEqual(duplicates,['charm','pearls']);
   if(!baseline)assert.deepEqual(inventory.map(a=>a.assetId),identities);
-  const original=inventory.filter(a=>a.assetType==='stem'&&!a.category.startsWith('3D '));
+  const original=inventory.filter(a=>a.assetType==='stem'&&!a.category.startsWith('3D ')&&a.category!=='Makeup & beauty');
   const dimensional=inventory.filter(a=>a.assetType==='stem'&&(a.category.startsWith('3D ')||a.kind==='lychee'));
   const creatures=inventory.filter(a=>a.assetType==='creature'),ornaments=inventory.filter(a=>a.assetType==='ornament');
   assert.equal(original.length,89);assert.equal(dimensional.length,89);
@@ -53,7 +53,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('.flower-picker').screenshot({path:out+'/mobile-gallery.png'});
   await page.setViewportSize({width:1200,height:1000});
   if(baseline){assert.deepEqual(errors,[]);return;}
-  for(const [group,count] of [['2D assets',89],['3D assets',89],['Living assets',41],['All',218]]){
+  for(const [group,count] of [['2D assets',89],['3D assets',89],['Living assets',41],['Makeup & beauty',24],['All',242]]){
    await page.selectOption('#catalog-category',group);assert.equal(await page.locator('#kind button:visible').count(),count);
   }
   await page.locator('#catalog-search').fill('litchi');
@@ -63,7 +63,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   assert.equal(await page.locator('#kind button:visible').count(),0);
   assert.match(await page.locator('#catalog-count').textContent(),/no matches/i);
   await page.locator('#catalog-search').fill('');
-  // All 218 typed identities stay discoverable, including colliding raw keys.
+  // All 242 typed identities stay discoverable, including colliding raw keys.
   for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
   // Material and motion evidence: actual editor, all existing wrap and bow options.
   const beforeWrap=await page.locator('#wrap').inputValue(),beforeBow=await page.locator('#bow').inputValue();
@@ -124,7 +124,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await library.selectOption('#export-aspect','story');dl=library.waitForEvent('download');await library.locator('[data-export="svg"]').click();file=await dl;await file.saveAs(out+'/story.svg');assert.match(await readFile(out+'/story.svg','utf8'),/width="450" height="800"/);await library.close();
   const media=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await media.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await media.locator('#kind button').first().waitFor();
-  await media.locator('#inspiration-panel').evaluate(n=>n.open=true);await media.waitForFunction(()=>document.querySelectorAll('#inspiration-grid button').length===24);assert.equal(await media.locator('#inspiration-grid button').count(),24);await media.selectOption('#inspiration-occasion','birthday');assert.equal(await media.locator('#inspiration-grid button').count(),3);await media.selectOption('#inspiration-occasion','all');await media.locator('#inspiration-grid button[data-preset="lycheeHarvest"]').click();assert.equal(await media.locator('#blooms use[href="#lychee-art"]').count(),26);
+  await media.locator('#inspiration-panel').evaluate(n=>n.open=true);await media.waitForFunction(()=>document.querySelectorAll('#inspiration-grid button').length===28);assert.equal(await media.locator('#inspiration-grid button').count(),28);await media.selectOption('#inspiration-occasion','birthday');assert.equal(await media.locator('#inspiration-grid button').count(),3);await media.selectOption('#inspiration-occasion','all');await media.locator('#inspiration-grid button[data-preset="lycheeHarvest"]').click();assert.equal(await media.locator('#blooms use[href="#lychee-art"]').count(),26);
   await media.locator('#saved-designs-panel').evaluate(n=>n.open=true);await media.locator('#saved-design-name').fill('Harvest keepsake');await media.locator('#saved-design-add').click();await media.selectOption('#arrangement','loveLetter');await media.locator('#saved-design-load').click();assert.equal(await media.locator('#blooms use[href="#lychee-art"]').count(),26);await media.locator('#saved-design-delete').click();assert.equal(await media.locator('#saved-design-choice option').count(),1);await media.selectOption('#arrangement','loveLetter');
   await media.locator('#gift-recipient').evaluate(n=>n.closest('details').open=true);await media.selectOption('#gift-music','chime');
   // Synthetic silent WAV fixture, no actual microphone or personal data.
@@ -142,7 +142,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await personal.goto(url);await personal.locator('#gift-reveal').waitFor();assert.equal(await personal.locator('html').getAttribute('lang'),'hi');assert.equal(await personal.locator('#gift-reveal-art').isVisible(),true);await personal.screenshot({path:out+'/gift-envelope-before.png'});await personal.locator('#gift-reveal').click();assert.equal(await personal.locator('#gift-photo').isVisible(),true);assert.equal(await personal.locator('#gift-ink path').count(),1);assert.equal(await personal.locator('#gift-reveal-art').isVisible(),false);await personal.screenshot({path:out+'/gift-personal-opened.png'});await personal.close();
   // Each cell uses the actual catalog generator, or the original live tile for legacy SVGs.
   // A shared lychee is intentionally included once in each collection, not duplicated in inventory.
-  for(const [collection,assets] of [['original',original],['dimensional',dimensional]]){
+  for(const [collection,assets] of [['original',original],['dimensional',dimensional],['makeup',inventory.filter(a=>a.category==='Makeup & beauty')]]){
    for(const [bg,color] of [['ivory','#f8efde'],['forest','#173729'],['transparent','transparent']]){
     for(const [size,px] of [['thumbnail',72],['enlarged',190]]){
      for(let offset=0;offset<assets.length;offset+=15){

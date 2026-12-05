@@ -234,3 +234,33 @@ Hosted API unit results on 93e4acb: all 57 unit tests passed, including actual i
 
 ## Editor locale and message library expansion
 Added independent four-language editor selector with 241 mapped core control phrases, persisted preference, mutation-aware dynamic control translation (user-written values excluded). Added 108 independently authored Hindi/Spanish/Japanese suggestions alongside 36 English, 144 message variants total, safe card length with grapheme handling. Recipient language remains independent. Detailed technical hints, status/error strings, template titles and some asset names still English; UI discloses fallback. New tests cover locale switching, every occasion and localized card limits. Not a claim of fully translated product.
+
+## Makeup & beauty collection — original dimensional SVG studies
+24 additional distinct product assets, 12 customizable in five pigment palettes, four authored mixed floral/cosmetic arrangements. Separate product category; previous 218 identities including 89 original and 89 dimensional shared lychee retained. New totals: 201 static, 27 creatures, 14 ornaments = 242; curated templates 28. Florist picks at canonical 0,76, accessory motion semantics, no invented plant leaves. All artwork authored in code; unbranded, no raster or copied product photography. Direct generator gate 24/24 scoped refs, finite deterministic output, local attachment. Tests expanded for exact preserved botanical inventory, cosmetic search, palette edits, four actual template screenshots and all-asset contact sheets. Research register (packaging geometry and bouquet placement):
+- https://lucilu.com.co/ramos-maquillaje/ramo-de-maquillaje-color-negro/ — black wrap, tall brushes, front compacts and sunflower.
+- https://gulegul.com/blog/makeup-bouquets-lahore.html — mixed flowers with palettes, gloss, foundation and kraft.
+- https://theartbar.in/products/makeup-bouquet — lipsticks, eyeliner, sponges and mini perfume.
+- https://beezle.store/products/soft-glam-bouquet-abt-020 — pastel bouquet and cosmetics.
+- https://packinspo.com/packaging/makeup — compact, bullet and tube construction.
+- https://kaiya-cosmetics.com/blogs/cosmetic-packaging-insights/how-cosmetic-packaging-design-creates-a-coherent-makeup-collection — product-specific geometry, shared materials.
+- https://www.vesspak.com/blog/cosmetic-makeup-packaging-wholesale/ — pan counts, lipstick cups and closures.
+- https://jccosmopack.com/packaging-comparison/ — powder vs bottle vs lip tube.
+- https://www.cosmpack.com/glossary — hinged compacts and wand cap assembly.
+- https://www.yashicosmetic.com/product/page/1/ — flocked doe-foot and pencil packaging.
+- https://www.sherocosmetics.com/en/service/Packaging — metal/plastic finishes.
+- https://www.stcustm.com/product-news/makeup-packaging-guide/ — bullet and wiper mechanisms.
+- https://sakuralabelsph.com/applications/makeup/ — label hierarchy (no brand replication).
+- https://sephora.in/collection/makeup — variety and product classes.
+- https://sephora.in/category/eyeshadow-palette — palettes.
+- https://sephora.in/collection/mac-cosmetics-makeup — lipstick/compact references.
+- https://www.rarebeauty.com/pages/made-accessible — bottle cap and applicator.
+- https://realtechniques.com/products/everyday-essentials-kit-with-1-miracle-complexion-sponge — brush diversity.
+- https://realtechniques.com/products/miracle-complexion-sponge — angled foam silhouette.
+- https://realtechniques.com/collections/makeup-sponges — flat edge and precision tip.
+- https://realtechniques.com/collections/all-products — powder puff.
+- https://www.charlottetilbury.com/us/product/ultimate-pillow-talk-kit — eyes, cheeks and lips gift assortment.
+- https://www.charlottetilbury.com/us/product/beauty-light-wand-pillow-talk-light — liquid applicator.
+- https://www.nykaa.com/e-l-f-cosmetics-pls-25/c/73274 — eyelash curler, brow pencil and mist.
+- https://www.nykaa.com/luxe/brands/mac/c/3899 — pressed compact and lipstick.
+- https://www.ajio.com/s/hudabeauty-161650 — loose powder, setting spray and concealer.
+Actual rendered visual acceptance and full CI pending. No main changes or deployment.

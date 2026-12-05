@@ -1,12 +1,12 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=47';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=15';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=16';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
-import {matchesAsset} from './gallery-search.js?v=1';
-import {curatedPresets} from './curated-presets.js?v=4';
-import {initGuide} from './guide-ui.js?v=2';
+import {matchesAsset} from './gallery-search.js?v=2';
+import {curatedPresets} from './curated-presets.js?v=5';
+import {initGuide} from './guide-ui.js?v=3';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
@@ -214,7 +214,7 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
   const branch = element('g', {});
   const stalk = element('path', { fill: 'none', stroke: '#65784a', 'stroke-width': 3 });
   const inSatin = currentWrap === 'satin';
-  const isAccessory = catalog[kind]?.category === 'Accessories' || catalog[kind]?.category === '3D accessories';
+  const isAccessory = ['Accessories','3D accessories','Makeup & beauty'].includes(catalog[kind]?.category);
   const leafCount = isAccessory || catalog[kind]?.category === 'Greenery' || jointFor(kind) ? 0 : { breath: 0, statice: 0, freesia: 0, eucalyptus: 0, foliageArc: 0, lilySpray: 2, lily: 3, pinkLily: 3, bud: 2 }[kind] ?? 1;
   const leaves = Array.from({ length: leafCount }, () => element('use', { href: '#blade' }));
   const stemHighlight=element('path',{fill:'none',stroke:isAccessory?'#d6ba86':kind==='lychee'?'#b38a56':'#b0bf78','stroke-width':.65,'stroke-opacity':.63,'stroke-linecap':'round','pointer-events':'none','data-stem-highlight':''});
@@ -278,7 +278,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   bloom.dataset.locked=String(!!locked);bloom.dataset.mirror=String(!!mirror);
   bloom.dataset.livingAnchor=[x,y,angle,scale].join(' ');
   bloom.dataset.livingPose=bloom.dataset.livingAnchor;
-  bloom.dataset.livingCategory=({'3D flowers':'Flowers','3D greenery':'Greenery','3D accessories':'Accessories'})[catalog[kind]?.category]??catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
+  bloom.dataset.livingCategory=({'3D flowers':'Flowers','3D greenery':'Greenery','3D accessories':'Accessories','Makeup & beauty':'Accessories'})[catalog[kind]?.category]??catalog[kind]?.category??(['breath','eucalyptus','foliageArc'].includes(kind)?'Greenery':'Flowers');
   branch.dataset.livingStem=id;
   bloom.setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${scale})`);
   const joint = stemJoints[kind === 'lily' && view === 'side' ? 'lilySide' : kind] ?? jointFor(kind);
@@ -302,7 +302,7 @@ function position({ id, kind, view, x, y, angle, scale, inSatin, bloom, branch, 
   stalk.dataset.livingPath=[startX,startY,bendX,bendY,tuckX,tuckY,tieX,tieY].join(' ');
   stalk.setAttribute('d', `M${startX} ${startY}C${bendX} ${bendY} ${tuckX} ${tuckY} ${tieX} ${tieY}`);
   branch.querySelector('[data-stem-highlight]')?.setAttribute('d',stalk.getAttribute('d'));
-  stalk.setAttribute('stroke-width', catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
+  stalk.setAttribute('stroke-width', catalog[kind]?.category === 'Makeup & beauty' ? 2.3 : catalog[kind]?.category === '3D accessories' ? 2.3 : catalog[kind]?.category === 'Accessories' ? 2.3 : kind==='lychee' ? 1.35 : catalog[kind] ? 2.6 : kind === 'lilySpray' || kind === 'foliageArc' ? 2.8 : 2.1);
   leaves.forEach((leaf, index) => {
     const side = (index % 2 ? -1 : 1) * (spread < 0 ? -1 : 1);
     const progress = .13 + (Math.sin(radians * 2 + y * .039) + 1) * .046 + index * (.074 + Math.abs(spread) * .00026);
@@ -766,7 +766,7 @@ try {
     // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
-    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':catalog[kind]?.category==='Makeup & beauty'?'-80 -80 160 160':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
