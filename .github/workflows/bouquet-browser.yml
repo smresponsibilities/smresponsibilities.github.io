@@ -24,6 +24,14 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
+      - name: Install system FFmpeg and FFprobe for independent export decoding
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - name: SVG catalog and export regressions
         run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs tests/bouquet-guide.test.mjs tests/bouquet-private.test.mjs tests/bouquet-hosted.test.mjs
       - name: Checkout immediate pre-redraw animal source
