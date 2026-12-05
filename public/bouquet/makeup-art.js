@@ -7,7 +7,9 @@ const n=x=>Number(x.toFixed(2)),p=(d,f,s='none',w=.8)=>'<path d="'+d+'" fill="'+
 const gradient=(id,stops,radial=false)=>'<'+(radial?'radialGradient':'linearGradient')+' id="'+id+'" '+(radial?'cx=".32" cy=".25" r=".9"':'x1="0" y1=".2" x2="1" y2=".3"')+'>'+stops.map(([o,c])=>'<stop offset="'+o+'" stop-color="'+c+'"/>').join('')+'</'+(radial?'radialGradient':'linearGradient')+'>';
 export const makeupPalettes={rose:['#743348','#c46d82','#f4bdbe'],berry:['#442039','#914163','#e8a7be'],coral:['#994b37','#e38c72','#ffcfb3'],nude:['#76523e','#bc9476','#f1d5b7'],plum:['#43314e','#9272a8','#dac3ec']};
 const colorable=new Set(['makeupLipstick','makeupLipGloss','makeupLiquidLipstick','makeupLipLiner','makeupEyeshadow','makeupBlush','makeupFoundation','makeupConcealer','makeupLiquidBlush','makeupNailPolish','makeupSponge','makeupLipBalm']);
-export const makeupPaletteOptions=id=>colorable.has(id)?makeupPalettes:{};
+// Foundation and concealer use complexion shades, rather than lipstick hues.
+export const complexionPalettes={fair:['#a5785b','#dfbda0','#f8e0c8'],light:['#95674a','#d2a17e','#efceb0'],medium:['#76523e','#bc9476','#f1d5b7'],tan:['#5e3929','#996445','#d5a27a'],deep:['#3f241b','#754732','#bb8969']};
+export const makeupPaletteOptions=id=>['makeupFoundation','makeupConcealer'].includes(id)?complexionPalettes:colorable.has(id)?makeupPalettes:{};
 export function makeupArt(id,key,c=makeupPalettes.rose){
  if(!Object.hasOwn(makeupItems,id))throw Error('Unknown makeup item');
  const K='beauty-'+key,u=k=>'url(#'+K+'-'+k+')',metal=u('metal'),dark=u('black'),pig=u('pigment'),glass=u('glass'),mirror=u('mirror'),powder=u('powder'),edge='#62473c',light='#fff0d6';
@@ -24,7 +26,7 @@ export function makeupArt(id,key,c=makeupPalettes.rose){
  const brush=small=>{const w=small?11:24,b=small?8:15,top=small?-57:-65;return mount(64)+p('M-5 63Q-8 55 -7 19L-6 -9H6L7 19Q8 55 5 63Q0 68 -5 63Z',pig,edge)+p('M-'+(small?6:9)+' 4L-'+b+' -18H'+b+'L'+(small?6:9)+' 4Z',metal,edge)+band(small?-6:-9,-2,small?12:18)+p('M-'+b+' -18C-'+w+' -27 -'+w+' -49 -'+n(w*.55)+' '+n(top+5)+'Q0 '+n(top-5)+' '+n(w*.55)+' '+n(top+5)+'C'+w+' -49 '+w+' -27 '+b+' -18Z',u('bristle'),edge,.6)+seq(small?22:48,i=>{const x=-w*.55+i*w*1.1/(small?21:47);return l('M'+n(x*.65)+' -18Q'+n(x*1.3)+' -37 '+n(x)+' '+n(top+5+Math.abs(x)/(w*.55)*8),i%3?'#b8967d':'#f0d9bf',.48);})+l('M-3 9V59',c[2],.8);};
  let art='';
  switch(id){
- case 'makeupLipstick':art=mount(56)+r(-19,10,38,48,5,dark,edge)+band(-19,10,38)+r(-15,-21,30,33,3,metal,edge)+e(0,-21,15,4,'#8d5b49',edge)+p('M-11 -21V-48Q-10 -56 1 -58Q12 -58 12 -48V-21Q0 -15 -11 -21Z',pig,c[0])+e(.5,-49,12,6,c[1],c[0],.55)+l('M-7 -42V-25',c[2],1.4)+band(-18,47,36)+label(-11,25,22);break;
+ case 'makeupLipstick':art=mount(56)+r(-19,10,38,48,5,dark,edge)+band(-19,10,38)+r(-15,-21,30,33,3,metal,edge)+e(0,-21,15,4,'#8d5b49',edge)+p('M-11 -21V-43Q-11 -49 -7 -51L6 -61Q12 -64 12 -57V-21Q0 -15 -11 -21Z',pig,c[0])+p('M-11 -43Q-10 -49 -7 -51L6 -61Q12 -64 12 -57Q8 -47 -3 -41Q-8 -39 -11 -43Z',c[1],c[0],.55)+l('M-7 -39V-25',c[2],1.4)+l('M-8 -45Q0 -52 7 -58',c[2],.8)+band(-18,47,36)+label(-11,25,22);break;
  case 'makeupLipGloss':art=mount(56)+tube(-18,-10,36,68)+cap(-18,-55,36,45)+band(-18,-13,36)+label(-12,16,24)+e(0,42,7,2,c[2]);break;
  case 'makeupLiquidLipstick':art=mount(57,-14)+tube(-30,-9,27,66)+band(-29,-13,25)+r(-25,-20,17,10,2,metal,edge)+g(cap(-12,-57,24,32)+band(-12,-27,24)+l('M0 -24V32','#bcb0a5',3)+flock(0,36),'translate(24 0) rotate(9)');break;
  case 'makeupMascara':art=mount(62,-15)+r(-31,-16,26,78,6,dark,edge)+band(-30,-13,24)+label(-26,12,16)+r(-26,-22,16,10,2,metal,edge)+g(cap(-12,24,24,37)+band(-12,24,24)+l('M0 23V-31','#4d3d40',2.8)+spool(0,-58,28),'translate(21 0) rotate(-7)');break;
@@ -35,7 +37,7 @@ export function makeupArt(id,key,c=makeupPalettes.rose){
  case 'makeupBlush':art=compact(powder,'blush');break;
  case 'makeupPowder':art=compact('#d9b68e','powder');break;
  case 'makeupHighlighter':art=compact('#e7cda0','highlighter');break;
- case 'makeupFoundation':art=mount(57)+tube(-27,-24,54,82,c[1])+p('M-25 -22Q-22 -30 -14 -32H14Q22 -30 25 -22Z',glass,edge)+band(-17,-36,34)+r(-13,-51,26,16,3,dark,edge)+p('M-11 -51V-58Q-11 -62 -5 -62H21V-54H6V-51Z',metal,edge)+label(-19,3,38)+l('M-21 21V48',light,1.8);break;
+ case 'makeupFoundation':art=mount(57)+tube(-27,-24,54,82,pig)+p('M-25 -22Q-22 -30 -14 -32H14Q22 -30 25 -22Z',glass,edge)+band(-17,-36,34)+r(-13,-51,26,16,3,dark,edge)+p('M-11 -51V-58Q-11 -62 -5 -62H21V-54H6V-51Z',metal,edge)+label(-19,3,38)+l('M-21 21V48',light,1.8);break;
  case 'makeupConcealer':art=mount(58,-12)+tube(-28,-15,24,74)+band(-28,-19,24)+g(cap(-11,-56,22,31)+l('M0 -25V30','#b8a591',2.6)+flock(0,33),'translate(23 0) rotate(8)');break;
  case 'makeupLiquidBlush':art=mount(55)+p('M-28 -9Q-28 -24 -16 -27H16Q28 -24 28 -9V42Q27 55 0 57Q-27 55 -28 42Z',glass,edge)+p('M-24 -7Q-24 -20 -13 -21H13Q24 -20 24 -7V40Q24 51 0 53Q-24 51 -24 40Z',pig)+r(-17,-36,34,16,4,metal,edge)+e(0,-43,19,14,metal,edge)+l('M-19 -4V38',light,1.5)+label(-17,10,34);break;
  case 'makeupSettingSpray':art=mount(62)+r(-21,-19,42,81,10,glass,edge)+r(-17,-15,34,72,7,'#d9d8bf')+p('M-21 -19Q-20 -31 -13 -33H13Q20 -31 21 -19Z',glass,edge)+band(-15,-36,30)+r(-12,-54,24,19,3,dark,edge)+e(9,-47,2,2,'#d8bda1')+p('M-17 -35V-64Q0 -70 17 -64V-35Z','none','#ead7c0',1.2)+l('M-14 -61V-39','#fff5e3',1.2)+label(-14,7,28)+l('M-15 27V52',light,1.3);break;

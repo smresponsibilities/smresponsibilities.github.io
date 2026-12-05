@@ -264,3 +264,5 @@ Added independent four-language editor selector with 241 mapped core control phr
 - https://www.nykaa.com/luxe/brands/mac/c/3899 — pressed compact and lipstick.
 - https://www.ajio.com/s/hudabeauty-161650 — loose powder, setting spray and concealer.
 Actual rendered visual acceptance and full CI pending. No main changes or deployment.
+
+Makeup follow-up: slanted exposed lipstick bullet with authored top-face geometry, five natural complexion shades on foundation/concealer (fair/light/medium/tan/deep), actual gradient-filled foundation and localized new category/occasion controls. Direct generator checks repeat for all supported pigments; full browser verification remains required.
