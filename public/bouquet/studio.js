@@ -8,6 +8,8 @@ import {matchesAsset} from './gallery-search.js?v=1';
 import {curatedPresets} from './curated-presets.js?v=4';
 import {initGuide} from './guide-ui.js?v=1';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
+import {fetchHostedGift} from './hosted-client.js?v=1';
+import {initHosted} from './hosted-ui.js?v=1';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -1017,10 +1019,14 @@ try {
    editor.hidden=true;panel.hidden=false;field.focus();
    return new Promise(resolve=>{form.addEventListener('submit',async event=>{event.preventDefault();if(button.disabled)return;button.disabled=true;status.textContent='Unlocking locally…';try{const data=validateDesign(await openProtectedGift(payload,field.value));field.value='';panel.hidden=true;editor.hidden=false;resolve(data);}catch(e){status.textContent=e.message;field.value='';field.focus();}finally{button.disabled=false;}});});
   }
-  if(location.hash.startsWith('#bouquet=')||location.hash.startsWith('#bouquet-z=')||location.hash.startsWith('#bouquet-lock=')){
+  async function retrieveHosted(key){
+   const gate=document.getElementById('hosted-gate'),editor=document.querySelector('.studio'),status=document.getElementById('hosted-gate-status');editor.hidden=true;gate.hidden=false;status.textContent='Loading hosted gift…';document.getElementById('hosted-gate-retry').onclick=()=>location.reload();
+   try{const result=await fetchHostedGift(key);gate.hidden=true;editor.hidden=false;if(result.payload?.type==='protected')return await unlockGift(result.payload.data);if(result.payload?.type==='design')return validateDesign(result.payload.design);throw Error('Invalid hosted gift.');}catch(e){editor.hidden=true;gate.hidden=false;status.textContent=e.status===425&&Number.isFinite(e.details?.opens)?'This gift opens on '+new Date(e.details.opens).toLocaleString()+'. Check again then.':e.message;giftView=true;throw e;}
+  }
+  if(location.hash.startsWith('#bouquet=')||location.hash.startsWith('#bouquet-z=')||location.hash.startsWith('#bouquet-lock=')||location.hash.startsWith('#bouquet-hosted=')){
     try{
       if(location.hash.length>30000)throw Error('Link too large');
-      const data=location.hash.startsWith('#bouquet-lock=')?await unlockGift(location.hash.slice(14)):validateDesign(location.hash.startsWith('#bouquet-z=')?await expandDesign(location.hash.slice(11)):JSON.parse(decodeURIComponent(location.hash.slice(9))));
+      const data=location.hash.startsWith('#bouquet-hosted=')?await retrieveHosted(location.hash.slice(16)):location.hash.startsWith('#bouquet-lock=')?await unlockGift(location.hash.slice(14)):validateDesign(location.hash.startsWith('#bouquet-z=')?await expandDesign(location.hash.slice(11)):JSON.parse(decodeURIComponent(location.hash.slice(9))));
       restoreState({...data,selectedIndex:-1});controls.status.textContent='Shared bouquet loaded.';
       if(new URL(location.href).searchParams.get('view')==='gift'){
        giftView=true;chooseQuick('');document.documentElement.classList.add('gift-view');
@@ -1054,6 +1060,7 @@ try {
    document.getElementById('saved-design-add').addEventListener('click',()=>{try{const name=savedName.value.trim();if(!name||name.length>60)throw Error('Enter a design name.');const entries=readSaved();if(entries.length>=12)throw Error('Delete a saved copy first; limit is 12.');const design=validateDesign(designState()),id=globalThis.crypto?.randomUUID?.()||String(Date.now())+'-'+entries.length;entries.unshift({id,name,design});writeSaved(entries);syncSaved(entries,id);savedStatus.textContent='Saved on this browser.';savedName.value='';}catch(e){savedStatus.textContent=e.message||'Could not save.';}});
    savedLoad.addEventListener('click',()=>{try{const entry=readSaved().find(x=>x.id===savedChoice.value);if(!entry)return;remember();restoreState({...entry.design,selectedIndex:-1});savedStatus.textContent='Saved design restored. Undo to return.';}catch(e){savedStatus.textContent=e.message||'Could not restore.';}});
    savedDelete.addEventListener('click',()=>{try{const entries=readSaved().filter(x=>x.id!==savedChoice.value);writeSaved(entries);syncSaved(entries);savedStatus.textContent='Saved copy deleted.';}catch(e){savedStatus.textContent=e.message||'Could not delete.';}});
+   initHosted({designState,validateDesign,readSaved,writeSaved,syncSaved,applyDesign:design=>{remember();restoreState({...design,selectedIndex:-1});},prepareLink:value=>{const url=new URL(value);if(url.origin!==location.origin||url.pathname!==location.pathname||url.searchParams.get('view')!=='gift'||!/^#bouquet-hosted=[A-Za-z0-9_-]{24}$/.test(url.hash))throw Error('Invalid hosted URL.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;}});
    const key='bouquet-studio:draft:v1',setting='bouquet-studio:draft-enabled',toggle=document.getElementById('draft-auto'),restore=document.getElementById('draft-restore'),clear=document.getElementById('draft-clear'),status=document.getElementById('draft-status');
    let timer=0,dirty=false;
    function readDraft(){const raw=localStorage.getItem(key);if(!raw)return null;if(raw.length>100000)throw Error('Saved draft too large');return validateDesign(JSON.parse(raw));}
