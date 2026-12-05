@@ -22,12 +22,12 @@ function material(d,key,colors,flow='down',density=.20){
  const blend=(a,b,t)=>'#'+[1,3,5].map(j=>Math.round(parseInt(a.slice(j,j+2),16)*(1-t)+parseInt(b.slice(j,j+2),16)*t).toString(16).padStart(2,'0')).join('');
  const base=blend(mid,hi,.34),lit=blend(mid,hi,.72),shadow=blend(mid,lo,.43);
  const skin=flow==='skin',feather=flow==='feather',tail=flow==='tail';
- const count=Math.min(180,Math.max(16,Math.ceil(width*height*density*.32)));
+ const count=Math.min(180,Math.max(16,Math.ceil(width*height*density*.38)));
  let light='',dark='';
  for(let i=0;i<count;i++){
   const u=hash(i,1),v=hash(i,2),x=x0+width*u,y=y0+height*v;
   // Marks cluster around the edge and follow growth, not a noisy uniform surface.
-  if(u>.21&&u<.79&&v>.20&&v<.76&&i%4!==0)continue;
+  if(u>.21&&u<.79&&v>.20&&v<.76&&i%3!==0)continue;
   const angle=(tail?.48+u*1.9-v*.62:flow==='face'?.35+u*.85+v*.65:feather?.46+v*.75:skin?.24:1.1+u*.65-v*.25)+(hash(i,3)-.5)*.3;
   const len=(skin?1.3:tail?5.0:feather?3.5:2.7)*(.55+hash(i,4)*.75),dx=Math.cos(angle)*len,dy=Math.sin(angle)*len;
   const stroke='M'+n(x)+' '+n(y)+'q'+n(dx*.46-dy*.14)+' '+n(dy*.46+dx*.14)+' '+n(dx)+' '+n(dy);
@@ -36,8 +36,8 @@ function material(d,key,colors,flow='down',density=.20){
  // One broad value plane, not a separate specular ball for every limb.
  // Shadows follow a bent diagonal field and are clipped to the original contour.
  const shade='M'+n(x0+width*.62)+' '+n(y0-height*.1)+'Q'+n(x0+width*.84)+' '+n(y0+height*.42)+' '+n(x0+width*.54)+' '+n(y0+height*.71)+'Q'+n(x0+width*.29)+' '+n(y0+height*.97)+' '+n(x0-width*.1)+' '+n(y1+height*.07)+'L'+n(x1+width*.15)+' '+n(y1+height*.1)+'L'+n(x1+width*.15)+' '+n(y0-height*.1)+'Z';
- return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><radialGradient id="'+id+'-g" cx=".12" cy=".08" r="1.28"><stop stop-color="'+lit+'"/><stop offset=".6" stop-color="'+base+'"/><stop offset="1" stop-color="'+base+'"/></radialGradient></defs>'+
- p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(p(shade,shadow),.37)+g(l(light,hi,.43),.55)+g(l(dark,lo,.38),.30)+'</g>';
+ return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><radialGradient id="'+id+'-g" cx=".12" cy=".08" r="1.28"><stop stop-color="'+lit+'"/><stop offset=".38" stop-color="'+base+'"/><stop offset=".78" stop-color="'+blend(base,shadow,.46)+'"/><stop offset="1" stop-color="'+shadow+'"/></radialGradient></defs>'+
+ p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(p(shade,shadow),.11)+g(l(light,hi,.38),.67)+g(l(dark,lo,.33),.43)+'</g>';
 }
 const m=material;
 // Almond eyelids, warm iris rim, directional catchlight. Avoid button-like eyes.

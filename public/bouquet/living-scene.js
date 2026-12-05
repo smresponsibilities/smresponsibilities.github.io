@@ -1,6 +1,6 @@
 import {insectMotion,woodlandMotion,woodlandPartTransforms} from './living-motion.js?v=32';
 import {ornamentArt,ornamentNames} from './living-ornaments.js?v=33';
-import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=46';
+import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=47';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const valid=(n,f,a,b)=>typeof n==='number'&&Number.isFinite(n)?clamp(n,a,b):f;

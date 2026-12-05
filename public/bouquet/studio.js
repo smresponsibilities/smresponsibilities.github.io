@@ -1,11 +1,11 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=51';
-import {creatureArt} from './living-creatures.js?v=46';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=52';
+import {creatureArt} from './living-creatures.js?v=47';
 import {ornamentArt} from './living-ornaments.js?v=33';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=25';
-import {bowNames, bowMarkup} from './bow-art.js?v=4';
+import {bowNames, bowMarkup} from './bow-art.js?v=5';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=5';
-import {curatedPresets} from './curated-presets.js?v=15';
+import {curatedPresets} from './curated-presets.js?v=16';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
@@ -238,6 +238,7 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
     bloom.append(element('circle', { r: radius, fill: 'transparent' }));
     outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
   }
+  if(giftProduct(kind))bloom.append(element('ellipse',{cx:3,cy:49,rx:Math.max(17,Math.min(39,size*.27)),ry:12,fill:'url(#gift-contact-shade)','data-gift-contact-shadow':'','pointer-events':'none'}));
   bloom.append(artwork, outline);
   svg.querySelector('#blooms').append(bloom);
   const stem = { id, kind, x, y, angle, view: lilyView, scale, palette, stage, mirror:!!options.mirror,locked:!!options.locked,group:options.group||0, artwork, inSatin, bloom, outline, branch, stalk, leaves };

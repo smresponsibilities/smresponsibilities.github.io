@@ -158,27 +158,67 @@ const giftProfiles={
  giftJewels:{flowers:['reliefRose','reliefGardenia','reliefWhiteRose'],poses:[[137,191,-15,.88],[241,148,3,.92],[342,193,16,.92],[239,257,-5,.97],[129,295,-14,.9],[350,298,18,.9]],lean:4}
 };
 const isGiftProduct=id=>id.startsWith('makeup')||id.startsWith('gift');
+// Different floral-design families; each has a distinct outline and front bed.
+// Coordinates are authored in the 480x600 stage, not random variations.
+const giftFamilies={
+ beautyRadiantRitual:'fan',beautyGlowEdit:'crescent',beautySoftSculpt:'column',beautyVanity:'asymmetric',
+ beautySpa:'column',beautySelfCare:'round',beautyGlamKit:'diagonal',beautyRose:'fan',
+ beautyNoir:'column',beautyEyes:'asymmetric',giftChocolateHeart:'heart',giftSweetBouquet:'fan',giftJewels:'crescent'
+};
+function floralBed(family,a,b,c,d){
+ const f='reliefFern',r='reliefRuscus',o='reliefOlive',i='reliefIvy',q='reliefBreath';
+ const make=rows=>rows.map(row=>s(...row));
+ const beds={
+ fan:[
+ [[f,83,168,-53,.98],[r,396,168,53,.98],[o,132,113,-35,.88],[f,344,115,35,.88],[a,169,145,-22,.98],[b,240,105,0,.98],[c,311,145,22,.98],[c,89,224,-30,.91],[a,389,224,30,.91],[b,181,220,-12,.94],[a,299,220,13,.94],[q,240,201,0,.78]],
+ [[i,106,289,-33,.85],[r,374,288,33,.85],[a,146,323,-18,1.03],[b,224,355,-4,.98],[c,332,323,18,1.03],[q,291,361,14,.76],[i,240,389,0,.8]]],
+ crescent:[
+ [[f,96,115,-31,1.06],[o,137,83,-25,.88],[r,102,189,-35,1.0],[a,140,135,-20,.92],[b,100,224,-30,1.04],[c,144,279,-14,1.03],[a,191,313,-8,1.06],[b,272,320,8,.95],[r,355,300,40,.88],[q,386,240,40,.68],[c,181,207,-13,.83],[q,288,220,10,.65]],
+ [[a,112,282,-26,.97],[c,157,339,-17,1.08],[b,229,373,0,1.02],[a,310,350,17,.91],[i,366,315,37,.78],[q,190,381,-10,.74]]],
+ column:[
+ [[f,192,99,-14,1.04],[r,280,98,14,1.03],[a,239,103,0,.92],[b,166,164,-13,1.0],[c,310,164,14,1.0],[f,139,217,-23,.92],[o,343,219,22,.9],[a,172,244,-9,.99],[b,304,240,9,.99],[c,239,295,0,.96],[q,237,171,0,.76]],
+ [[i,145,312,-23,.75],[r,333,313,23,.75],[a,171,334,-14,1.02],[b,240,364,0,1.08],[c,309,334,14,1.02],[q,238,395,2,.72]]],
+ asymmetric:[
+ [[f,105,168,-43,.97],[r,359,118,34,1.1],[o,391,165,44,.87],[a,318,114,16,.99],[c,247,151,7,.96],[b,367,202,25,1.06],[a,291,213,15,1.05],[c,186,200,-17,.87],[b,110,250,-30,.92],[a,168,286,-18,1.02],[q,254,269,8,.72]],
+ [[i,107,312,-35,.88],[a,148,345,-18,1.04],[b,216,369,-8,1.05],[c,292,349,13,.99],[a,360,316,30,.85],[q,250,393,5,.74]]],
+ diagonal:[
+ [[f,90,130,-42,1.07],[o,139,94,-27,.85],[a,135,144,-22,1.01],[b,197,183,-10,1.02],[c,262,228,8,1.06],[a,331,275,22,1.05],[r,397,313,43,.97],[b,105,221,-31,.91],[c,165,268,-17,.99],[a,304,176,20,.80],[q,235,284,8,.74]],
+ [[i,107,309,-31,.79],[b,152,325,-22,.97],[a,211,347,-8,1.03],[c,284,371,11,1.05],[b,355,361,27,.93],[q,385,327,31,.65]]],
+ round:[
+ [[f,103,196,-34,.88],[r,377,196,34,.88],[o,166,141,-25,.84],[f,314,141,25,.84],[a,173,151,-14,1.04],[b,307,151,14,1.04],[c,240,124,0,.94],[c,111,234,-22,1.04],[b,369,234,22,1.04],[a,186,230,-10,1.02],[c,294,230,10,1.02],[q,240,211,0,.76]],
+ [[i,103,308,-31,.8],[r,377,308,31,.8],[a,140,333,-18,1.06],[b,213,351,-7,1.08],[c,285,351,7,1.08],[a,340,333,18,1.06],[q,240,390,0,.72]]],
+ heart:[
+ [[f,116,172,-38,.88],[r,364,172,38,.88],[a,152,125,-15,1.05],[b,328,125,15,1.05],[c,100,201,-25,.99],[a,380,201,25,.99],[b,199,172,-12,.94],[b,281,172,12,.94],[c,144,278,-16,1.03],[a,336,278,16,1.03],[q,240,230,0,.76]],
+ [[i,117,305,-30,.81],[a,157,333,-17,1.06],[b,205,365,-6,1.07],[c,275,365,6,1.07],[a,323,333,17,1.06],[q,240,395,0,.69]]]
+ };
+ const [rear,fore]=beds[family];return [make(rear),make(fore)];
+}
+function giftPose(family,pose){
+ let [x,y,a,z]=pose;
+ if(family==='column'){x=240+(x-240)*.80;y=245+(y-245)*1.03;z*=.95;}
+ if(family==='fan'){x=240+(x-240)*1.04;y-=Math.abs(x-240)*.13;}
+ if(family==='crescent'){y+=Math.max(0,x-240)*.18;a+=x<240?-5:4;}
+ if(family==='asymmetric'){y-=Math.max(0,x-240)*.23;a+=5;}
+ if(family==='diagonal'){y+=Math.max(-24,Math.min(24,(x-240)*.20));a+=4;}
+ if(family==='heart'){y+=Math.abs(x-240)*.08;}
+ return [Math.round(Math.max(110,Math.min(365,x))),Math.round(Math.max(140,Math.min(350,y))),a,Math.round(z*100)/100];
+}
 for(const [id,profile] of Object.entries(giftProfiles)){
  const preset=curatedPresets[id],products=preset.layout.filter(row=>isGiftProduct(row[0]));
  if(products.length!==profile.poses.length)throw Error('Gift composition roster mismatch: '+id);
  const [a,b,c]=profile.flowers,d=profile.lean;
- const rear=[s('reliefFern',101,182,-37,.91),s('reliefRuscus',377,183,37,.91),s('reliefOlive',157,130,-24,.85),s('reliefFern',326,138,24,.85),
- s(a,178+d,126,-12,.93),s(b,290+d,130,13,.95),s(c,104,220,-23,.97),s(b,374,219,19,.94),
- s(c,183+d,222,-12,1.05),s(a,294+d,217,13,1.05),s(b,176,297,-17,.95),s(c,307,296,16,.95),s('reliefBreath',240,194,-4,.77)];
- const faces=products.map((row,i)=>s(row[0],...profile.poses[i]));
- // Broad flowers at the lower edge form a continuous front bed, not tiny
- // scattered accents. Products remain distinct above these overlaps.
- const fore=[s('reliefIvy',100,307,-31,.86),s('reliefRuscus',373,311,31,.87),s(a,138,331,-13,1.08),s(b,224+d,358,-5,1.05),s(c,337,338,14,1.07),s(a,293+d,368,12,.89),s('reliefBreath',174,371,-17,.73),s('reliefIvy',245,395,4,.83),s('reliefBreath',350,369,20,.68)];
- preset.layout.splice(0,preset.layout.length,...rear,...faces,...fore);preset.authoredDepth=true;
+ const family=giftFamilies[id], [rear,fore]=floralBed(family,a,b,c,d);
+ const faces=products.map((row,i)=>s(row[0],...giftPose(family,profile.poses[i])));
+ preset.layout.splice(0,preset.layout.length,...rear,...faces,...fore);preset.authoredDepth=true;preset.compositionFamily=family;
 }
 const basket=curatedPresets.beautyBasket,basketProducts=basket.layout.filter(row=>isGiftProduct(row[0]));
 const basketPoses={
  makeupSettingSpray:[153,312,-11,.85],makeupFoundation:[239,286,3,.92],makeupConcealer:[324,309,17,.83],
- makeupPowder:[145,365,-12,.81],makeupLoosePowder:[334,365,13,.84],makeupPowderBrush:[231,327,-5,.85],
+ makeupPowder:[145,365,-12,.81],makeupLoosePowder:[334,365,13,.84],makeupPowderBrush:[288,328,20,.77],
  makeupLipBalm:[191,390,-13,.73],makeupSponge:[288,391,13,.77]
 };
 basket.layout.splice(0,basket.layout.length,
- s('reliefFern',118,325,-31,.9),s('reliefRuscus',359,326,31,.91),s('reliefGardenia',190,321,-13,1.05),s('reliefWhiteRose',290,318,14,1.02),s('reliefIvy',241,355,-4,.95),s('reliefBreath',168,349,-18,.74),
+ s('reliefFern',120,233,-26,1.03),s('reliefRuscus',359,237,29,1.04),s('reliefOlive',174,208,-17,.83),s('reliefBreath',304,212,17,.77),s('reliefGardenia',117,274,-20,.84),s('reliefWhiteRose',357,275,20,.86),s('reliefFern',118,325,-31,.9),s('reliefRuscus',359,326,31,.91),s('reliefGardenia',190,321,-13,1.05),s('reliefWhiteRose',290,318,14,1.02),s('reliefIvy',241,355,-4,.95),s('reliefBreath',168,349,-18,.74),
  ...basketProducts.map(row=>s(row[0],...basketPoses[row[0]])),
  s('reliefWhiteRose',111,382,-17,.87),s('reliefGardenia',234,391,-4,.90),s('reliefPeony',369,383,17,.86),s('reliefIvy',154,401,-26,.74),s('reliefRuscus',328,403,23,.76));
-basket.authoredDepth=true;
+basket.authoredDepth=true;basket.compositionFamily='basket';
