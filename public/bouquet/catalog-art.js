@@ -931,10 +931,91 @@ function mountedAccessory(f,c,fill,art){
  return '<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+mount+'</g>'+face;
 }
 
+const round8Artwork=(()=>{
+// Round 8 candidate SVG artwork. Deterministic, local attachment at (0,76).
+const q=n=>+n.toFixed(2), mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+const path=(d,f,s='none',w=.55)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const ell=(x,y,rx,ry,f)=>`<ellipse cx="${q(x)}" cy="${q(y)}" rx="${q(rx)}" ry="${q(ry)}" fill="${f}"/>`;
+const g=(s,t)=>`<g transform="${t}">${s}</g>`;
+const line=(d,c,w=1)=>path(d,'none',c,w);
+const rnd=(i,s)=>((Math.sin(i*127.1+s*311.7)*43758.5453)%1+1)%1;
+const stem=d=>line(d,'#465e39',2.8)+line(d,'#91a76b',1.2);
+const leaf=(x,y,a,l,w)=>g(path(`M0 0Q${-w} ${-l*.42} 0 ${-l}Q${w} ${-l*.44} 0 0Z`,'#667f4a','#526a3c')+line(`M0 0Q1 ${-l*.5} 0 ${-l+2}`,'#a6b67c',.65),`translate(${x} ${y}) rotate(${a})`);
+const gradient=(id,stops,attrs='x1="0" y1="1" x2=".68" y2="0"')=>`<linearGradient id="${id}" ${attrs}>${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const radial=(id,stops)=>`<radialGradient id="${id}" cx=".32" cy=".25" r=".82">${stops.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</radialGradient>`;
+const palettes={calla:['#99a175','#e7e6bd','#fffceb'],craspedia:['#a47b24','#dfb737','#ffeb88'],delphinium:['#3c5392','#738acf','#c9ddff'],stock:['#735a91','#bca4d3','#f1e5f9'],anthurium:['#9d293c','#dd5869','#ffa4a4'],cosmos:['#b82e68','#e883b1','#ffd6e8'],strawflower:['#bb6b32','#edaa61','#ffe2a0'],queenAnne:['#a3a97a','#e9e8c7','#fffbed']};
+function originalR8(id,c,key){
+ const uid='r8-'+key, ink=mix(c[0],'#493b2e',.19), pale=mix(c[2],'#fff9e9',.3);let defs='',out='',support='';
+ const ref=s=>`url(#${uid}-${s})`;
+ if(id==='calla'){
+  defs+=gradient(uid+'-inside',[[0,c[0]],[.35,c[1]],[.85,pale],[1,c[2]]]);
+  defs+=gradient(uid+'-front',[[0,c[0]],[.3,c[1]],[.68,pale],[1,'#fffdf5']], 'x1=".86" y1="1" x2=".15" y2=".1"');
+  defs+=gradient(uid+'-turn',[[0,c[0]],[.55,c[1]],[1,pale]],'x1="0" y1=".85" x2="1" y2="0"');
+  defs+=gradient(uid+'-spadix',[[0,'#94733a'],[.45,'#dfba56'],[1,'#f5d98a']]);
+  support=stem('M0 76Q-3 57 -7 38')+leaf(0,70,-34,43,12)+leaf(-1,63,39,37,9);
+  out+=path('M-7 40C-23 24-50-1-48-27C-46-44-23-46-9-43C10-41 23-48 40-61C48-42 50-18 33-2C13 17-4 17-7 40Z',ref('inside'),ink,.65);
+  const spadix='M-14 13C-17 1-8-16-5-33C-3-41 6-43 9-36C12-28 6-9 5 10Z';defs+=`<clipPath id="${uid}-spadix-clip"><path d="${spadix}"/></clipPath>`;out+=path(spadix,ref('spadix'),'#ac8e48',.45)+`<g clip-path="${ref('spadix-clip')}">`;
+  for(let i=0;i<86;i++){let t=rnd(i,9),v=rnd(i,13),x=-9+5*t+v*8,y=-34+t*42;out+=ell(x,y,.45,.53,i%3?'#e9ca72':'#b4974f');}out+='</g>';
+  out+=path('M-48-27C-42-10-14-5 5-8C22-11 37-26 40-61C51-38 51-19 31-1C15 14-5 23-7 40C-23 24-45 5-48-27Z',ref('front'),ink,.6);
+  out+=path('M-7 40C-10 19-4 7 12-4Q38-20 40-61Q53-26 31-1Q9 15-7 40Z',ref('turn'),'none');
+  out+=line('M-46-25C-35-8-10-3 5-8C21-13 36-29 40-59',pale,1.25)+line('M-7 38Q-10 18 2 7',mix(c[0],c[1],.4),.6);
+ }else if(id==='craspedia'){
+  defs+=radial(uid+'-ball',[[0,pale],[.4,c[1]],[.78,c[0]],[1,mix(c[0],'#5b451f',.35)]]);
+  support=stem('M0 76Q2 45 0 27')+leaf(1,69,-24,29,3.5)+leaf(1,56,33,23,2.8);out=ell(0,-9,37,36,ref('ball'));
+  // Equal-area distribution on a sphere; projected points become compressed near the rim.
+  const cells=[];for(let i=0;i<510;i++){const z=1-2*(i+.5)/510, a=i*2.3999632,rr=Math.sqrt(1-z*z),x=rr*Math.cos(a),y=rr*Math.sin(a);if(z<0)continue;cells.push({x,y,z,i});}
+  cells.sort((a,b)=>a.z-b.z);
+  for(const {x,y,z,i} of cells){const u=x*35.5+(rnd(i,5)-.5)*1.3,v=-9+y*34.6+(rnd(i,7)-.5)*1.3,r=1.6+rnd(i,2)*.72, light=Math.max(0,.27+.65*z-.28*x-.32*y),tone=mix(c[0],pale,Math.min(.97,light));let fl='';for(let j=0;j<5;j++){const a=j*1.256+i*.74;fl+=ell(Math.cos(a)*r*.66,Math.sin(a)*r*.66,r*.59,r*.52,tone);}fl+=ell(0,0,r*.43,r*.42,mix(tone,c[0],.42));out+=g(fl,`translate(${q(u)} ${q(v)}) rotate(${q(Math.atan2(y,x)*180/Math.PI)}) scale(${q(.45+.55*z)} 1)`);}
+ }else if(id==='delphinium'||id==='stock'){
+  const isDel=id==='delphinium';defs+=gradient(uid+'-petal',[[0,c[0]],[.43,c[1]],[.82,c[2]],[1,mix(c[2],c[1],.2)]]);
+  support=stem('M0 76Q-1 68 0 60')+leaf(-.4,69,-50,34,isDel?6:8)+leaf(0,62,48,28,isDel?6:8);
+  const budId='spike-floret-'+key;defs+=`<g id="${budId}">`+path('M0 4Q-7 1-6-8Q0-17 5-10Q8-2 0 4Z',ref('petal'),ink,.5)+'</g>';let rachis='M0 60';
+  const florets=[];let supports='';
+  const n=isDel?24:27;for(let i=0;i<n;i++){const t=i/(n-1),a=i*2.39996,side=Math.cos(a),depth=Math.sin(a),x=side*(isDel?23:14)*(1-(isDel?.71:.30)*t)+2*t,y=44-(isDel?110:104)*t+(rnd(i,11)-.5)*6,sz=(1-(isDel?.57:.29)*t)*(isDel?.78:.66);const nx=q(2*t),ny=q(y+5);rachis+=`L${nx} ${ny}`;supports+=line(`M${nx} ${ny}Q${q((nx+x)*.52)} ${q(y+6)} ${q(x)} ${q(y)}`,'#5d7848',1.4);florets.push({x,y,sz,depth,i,t});}
+  out+=stem(rachis)+supports;florets.sort((a,b)=>a.depth-b.depth);
+  for(const {x,y,sz,depth,i,t} of florets){let b='';if(t>.88){b=`<use href="#${budId}"/>`;}else if(isDel){if(depth<-.1)b+=path('M-7 3Q-16-3-19-12Q-14-18-10-10L2 0Z',ref('petal'),ink,.65);for(let j=0;j<5;j++){let a=j*72+8+(rnd(i,j+2)-.5)*14;b+=g(path('M0 3C-7 0-12-10-9-16Q-3-21 5-18C14-16 9-4 0 3Z',ref('petal'),ink,.42)+line('M0 0Q-1-8 1-15',c[2],.55),`rotate(${q(a)}) scale(${q(.8+rnd(i,j+8)*.27)} 1)`);}b+=path('M-6 2Q-11-8-3-8L0-3Q5-10 9-5Q12 2 2 7Z',pale,ink,.42)+ell(0,2,2.1,1.7,'#d3ba73');}else{for(let j=0;j<4;j++){b+=g(path('M0 2C-7 1-15-5-14-11Q-12-16-8-13Q-5-19 0-14Q4-19 8-13Q14-16 15-10Q16-5 9-1Q4 3 0 2Z',ref('petal'),ink,.45),`rotate(${q(j*90+11+(rnd(i,j+1)-.5)*15)})`);}for(let j=0;j<4;j++)b+=g(path('M0 2Q-10-2-8-9Q-3-14 0-11Q4-15 9-9Q10-3 0 2Z',ref('petal'),ink,.35),`rotate(${j*90+42}) scale(.6 .68)`);b+=ell(0,0,1.6,1.4,'#dbc185');}out+=g(b,`translate(${q(x)} ${q(y)}) rotate(${q(12*Math.cos(i*2.4))}) scale(${q(sz*(.63+.37*Math.abs(depth)))} ${q(sz)})`);}
+ }else if(id==='anthurium'){
+  defs+=radial(uid+'-red',[[0,mix(c[1],c[2],.35)],[.38,c[1]],[.87,mix(c[0],c[1],.34)],[1,c[0]]]);
+  defs+=gradient(uid+'-lobe',[[0,c[0]],[.36,c[1]],[.78,mix(c[1],c[2],.64)],[1,c[1]]],'x1=".95" y1=".9" x2=".12" y2=".03"');
+  defs+=gradient(uid+'-spike',[[0,'#947d3f'],[.27,'#cfae55'],[.72,'#edda96'],[1,'#faf0c6']]);
+  support=stem('M0 76Q3 57 0 24')+leaf(0,68,-48,32,14)+leaf(0,60,51,29,13);
+  const shape='M-5 43C-15 32-52 13-56-13C-60-33-46-48-28-47C-14-47-4-37 0-24C5-38 18-49 32-44C53-40 58-20 50-1C40 20 13 34-5 43Z';
+  out+=path(shape,ref('red'),ink,.65)+`<g opacity=".22">`+path('M-5 43C-15 32-52 13-56-13C-60-33-46-48-28-47C-14-47-4-37 0-24Q-12-5-5 43Z',ref('lobe'))+'</g>';
+  out+=line('M-5 41Q-10 5 0-24',mix(c[0],c[1],.5),.8);
+  for(const side of [-1,1])for(let i=0;i<8;i++){const y=-19+i*6.9,x=side*(45-i*3.9);out+=line(`M${q(-2+(side===1?2:-2))} ${q(y+7)}Q${q(x*.58)} ${q(y-1)} ${q(x)} ${q(y-13+Math.sin(i)*3)}`,mix(c[1],c[2],.25),.55);}
+  out+=path('M-2 16C1 1 7-15 13-31C15-35 20-35 21-30C20-12 12 8 6 18Q1 22-2 16Z',ref('spike'),'#a48a45',.6);
+  for(let i=0;i<80;i++){const t=i/80,x=2+t*16+(rnd(i,41)-.5)*5,y=15-t*45;out+=ell(x,y,.53,.58,i%3?'#ead18a':'#b49b58');}
+  out+=line('M-49-20Q-50-37-34-40Q-23-43-14-36',mix(c[2],'#fff3df',.25),1.3);
+ }else if(id==='cosmos'){
+  defs+=gradient(uid+'-ray',[[0,c[0]],[.26,c[1]],[.78,c[2]],[1,mix(c[1],c[2],.55)]]);
+  support=stem('M0 76Q-3 51 0 4');
+  for(const side of [-1,1]){const y=side===1?58:65;support+=line(`M0 ${y}Q${side*12} ${y-3} ${side*31} ${y-24}`,'#526a3a',1.1);for(let j=0;j<5;j++){const t=(j+1)/6,x=side*31*t,yy=y-24*t;support+=line(`M${q(x)} ${q(yy)}l${side*8} 3M${q(x)} ${q(yy)}l${side*2} -10`,'#6a824c',.85);}}
+  for(let i=0;i<8;i++){const a=i*45+(rnd(i,1)-.5)*11;let b=path('M0 4C-9 0-24-19-26-37Q-26-46-21-48Q-16-46-12-51Q-7-47-2-52Q3-48 7-51Q13-45 18-48Q26-45 25-36C23-18 11 0 0 4Z',ref('ray'),ink,.45);for(let j=0;j<7;j++){const x=(j-3)*6;b+=line(`M${q(x*.13)} 0Q${q(x*.7)} -22 ${x} -44`,mix(c[0],c[1],.8),.3);}b+=line('M-21-43Q-14-45-12-47M5-47Q11-45 18-44',pale,.7);out+=g(b,`rotate(${q(a)}) scale(${q(.88+rnd(i,4)*.21)} ${q(.89+rnd(i,5)*.16)})`);}
+  out+=ell(0,0,10,9,'#9f793a');for(let i=0;i<75;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/75);out+=ell(Math.cos(a)*r*9.2,Math.sin(a)*r*8.3,1,1.05,i%3?'#e8bd53':'#ae8b40');}
+ }else if(id==='strawflower'){
+  defs+=gradient(uid+'-bract',[[0,c[0]],[.36,c[1]],[.8,c[2]],[1,mix(c[2],c[1],.23)]]);
+  support=stem('M0 76L0 4')+leaf(0,65,-53,30,5)+leaf(0,58,51,25,4);
+  const rings=[[19,42,11],[17,34,10],[14,27,9],[12,20,7],[11,14,6]];
+  for(let k=0;k<rings.length;k++){const [n,r,w]=rings[k];for(let i=0;i<n;i++){const a=i*360/n+k*17+(rnd(i,k+1)-.5)*8;const r2=r*(.94+rnd(i,k+3)*.12);let b=path(`M0 3C${-w} -7 ${-w} ${q(-r2*.64)} -2 ${q(-r2*.92)}Q1 ${q(-r2*1.09)} 5 ${q(-r2*.91)}C${w} ${q(-r2*.64)} ${w} -8 0 3Z`,ref('bract'),ink,.37)+path(`M0 3Q${q(-w*.6)} ${q(-r2*.5)} -2 ${q(-r2*.92)}Q2 ${q(-r2*.48)} 0 3Z`,mix(c[0],c[1],.42))+line(`M0 1Q3 ${q(-r2*.6)} 5 ${q(-r2*.91)}`,pale,.65);for(let z=-3;z<=3;z++){const x=z*w*.16;b+=line(`M${q(x*.22)} -2Q${q(x)} ${q(-r2*.45)} ${q(x*.5+2)} ${q(-r2*.81)}`,mix(c[0],c[1],.72),.23);}out+=g(b,`rotate(${q(a)}) translate(0 ${q(-k*.4)})`);}}
+  out+=ell(0,0,9,8,'#9e6f30');for(let i=0;i<92;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/92);out+=ell(Math.cos(a)*r*8.5,Math.sin(a)*r*7.5,.76,.9,i%4?'#e7b44f':'#ac7530');}
+ }else if(id==='queenAnne'){
+  support=stem('M0 76Q-2 32 0 11');
+  for(let j=0;j<4;j++){const side=j%2?1:-1,y=66-j*7,l=25-j*2;support+=line(`M0 ${y}Q${side*12} ${y-7} ${side*l} ${y-22}`,'#5c7542',1.15);for(let k=1;k<=4;k++){const t=k/5,x=side*l*t,yy=y-22*t;for(let n=0;n<3;n++)support+=line(`M${q(x)} ${q(yy)}l${side*(3+n*1.8)} ${-1+n*2}M${q(x)} ${q(yy)}l${side*(1+n*1.6)} ${-5-n*1.3}`,'#728b51',.75);}}
+  let floret='';for(let k=0;k<5;k++){const a=k*1.256;floret+=ell(Math.cos(a)*1.2,Math.sin(a)*1.2,1.65,1.24,k%3?c[2]:c[1]);}floret+=ell(0,0,.58,.58,'#a8a26e');const flowerId=uid+'-umbel-floret';defs+=`<g id="${flowerId}">${floret}</g>`;let branches='',heads='';const umbels=[];for(let i=0;i<23;i++){const a=i*2.39996,r=Math.sqrt((i+.5)/23);umbels.push({x:Math.cos(a)*r*61,y:-40+Math.sin(a)*r*12,i});}umbels.sort((a,b)=>a.y-b.y);
+  for(const {x,y,i} of umbels){branches+=line(`M0 11Q${q(x*.62)} ${q(y+31)} ${q(x)} ${q(y)}`,'#71884c',1.1);for(let j=0;j<11;j++){const a=j*2.39996,r=Math.sqrt((j+.5)/11),xx=x+Math.cos(a)*r*11,yy=y+Math.sin(a)*r*6;branches+=line(`M${q(x)} ${q(y)}Q${q(xx)} ${q(y-8)} ${q(xx)} ${q(yy-4)}`,'#9ba66d',.48);heads+=g(`<use href="#${flowerId}"/>`,`translate(${q(xx)} ${q(yy-4)}) rotate(${q(j*57.3)})`);}}
+  out+=branches+heads;
+ }else return null;
+ return `<defs>${defs}</defs><g id="${key}-art" data-r8-profile="${id}"><g data-attachment="botanical" data-joint="0 76" data-local-support="">${support}</g>${out}</g>`;
+}
+
+return originalR8;
+})();
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
  if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
+ if(options.stage!=='bud'&&options.stage!=='half'&&['calla','craspedia','delphinium','stock','anthurium','cosmos','strawflower','queenAnne'].includes(id))return round8Artwork(id,c,key);
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
