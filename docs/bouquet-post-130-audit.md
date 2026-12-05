@@ -319,3 +319,5 @@ Batch 4: audited actual WebKit renders at 227a951a; three green jobs, Chromium s
 Batch 5: 8 new products, 2 authored designs, strict geometry diagnostics and catalog filter reset. Prior WebKit/Firefox containment gate failed; candidate correction pending exact-head browser confirmation.
 
 Batch 6: mobile preview scheduling and lazy gallery optimizations, local quality selector, conditional history toolbar, compact stationery. Export geometry and design format unchanged. Actual phone performance and exact-head CI pending.
+
+Batch 6 follow-up: optional pinned contextual mobile editor and staggered makeup layouts. Pending exact-head browser verification and real handset performance.
