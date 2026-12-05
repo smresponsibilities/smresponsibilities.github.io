@@ -394,3 +394,28 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 #recipient-colophon #gift-edit[hidden]{display:none!important}
 @media(min-width:860px){#recipient-presentation.recipient-spread #gift-chapter{order:7}#recipient-presentation.recipient-spread{max-width:1030px;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:clamp(20px,4vw,42px);align-items:start}#recipient-presentation.recipient-spread #gift-view:not([hidden]){padding-top:0}#recipient-presentation.recipient-spread #gift-letter-chapter:not([hidden]){min-height:340px;align-content:start}#recipient-presentation.recipient-spread #recipient-stationery h1{font-size:clamp(1.8rem,3.3vw,2.65rem)}}
 @media(max-width:420px){.gift-view main{padding:14px 12px 20px}.gift-view.recipient-opened #recipient-stationery{padding:13px}.gift-view.recipient-opened #recipient-stationery header{padding:5px 4px 14px}.gift-view #recipient-stationery h1{font-size:clamp(1.7rem,6.3vw,2rem)}#recipient-colophon{margin-top:8px}#recipient-presentation{gap:10px}}
+
+/* Recipient type system: reuse licensed first-party fonts already present on this site.
+   Fonts are requested only when recipient styling is used. Native script fallback for Hindi/Japanese. */
+@font-face{font-family:"Bouquet Display";src:url("../linkedin-business-card-animation/instrument-serif.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
+@font-face{font-family:"Bouquet Sans";src:url("../linkedin-business-card-animation/manrope.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Bouquet Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
+.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.95rem,6.1vw,3.15rem);line-height:1.1}
+.gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-family:Georgia,serif;font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.35}
+.gift-view #recipient-stationery #recipient-masthead:not([hidden]){gap:5px;margin:0 0 9px}
+.gift-view #recipient-stationery #recipient-sprig{width:49px;height:43px;color:var(--gift-ornament)}
+/* Once opened, the actual bouquet is the illustration. No competing ornamental glyph above it. */
+.gift-view.recipient-opened #recipient-sprig{display:none}
+.gift-view.recipient-opened #recipient-masthead:not([hidden]){margin:0;min-height:0}
+.gift-view #recipient-kicker{font:500 .67rem/1.5 "Bouquet Sans",system-ui,sans-serif;letter-spacing:.15em;margin:0 0 7px}
+.gift-view #recipient-subtitle:not([hidden]){font:400 .92rem/1.6 "Bouquet Sans",system-ui,sans-serif;max-width:29ch;margin:12px auto 0;letter-spacing:0}
+.gift-view #gift-reveal,.gift-view #gift-next,.gift-view #gift-skip,.gift-view #gift-play-music{font-family:"Bouquet Sans",system-ui,sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.005em}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Bouquet Display",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
+.gift-view #gift-meaning-title,.gift-view #recipient-colophon #gift-edit{font-family:"Bouquet Sans",system-ui,sans-serif}
+.gift-view.recipient-opened #recipient-stationery header{padding:10px 5px clamp(17px,3.6vw,29px)}
+.gift-view.recipient-opened #recipient-stationery::before{opacity:.22}
+.gift-view:not(.recipient-opened) #recipient-presentation{padding-top:clamp(36px,7vh,90px);gap:20px}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{width:min(310px,100%);filter:drop-shadow(0 5px 9px var(--gift-shadow))}
+.gift-view:not(.recipient-opened) #recipient-presentation #gift-view:not([hidden]){gap:16px}
+.gift-view #gift-view #gift-reveal{border-radius:99px;min-height:48px;padding:11px 25px;box-shadow:0 3px 9px var(--gift-shadow)}
+@media(max-width:420px){.gift-view.recipient-opened #recipient-stationery header{padding:9px 5px 16px}.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(2.25rem,9.2vw,3rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.65rem,6.8vw,2.25rem)}.gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-size:clamp(1.55rem,6vw,2rem)}}

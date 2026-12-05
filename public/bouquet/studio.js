@@ -1080,6 +1080,8 @@ try {
        document.getElementById('gift-full-letter').textContent=letter;document.getElementById('gift-from').textContent=senderName?words.from+senderName:'';
        const panel=document.getElementById('gift-view'),preview=document.getElementById('preview'),note=document.getElementById('gift-note'),edit=document.getElementById('gift-edit'),reveal=document.getElementById('gift-reveal');
        const revealArt=document.getElementById('gift-reveal-art');let revealFrame=0;revealArt.innerHTML=packagingSvg(giftReveal,0);
+       // Static simple reveal has no moving flap: crop unused artboard space without altering geometry.
+       if(giftReveal==='simple'){const seal=revealArt.querySelector('svg');seal.setAttribute('viewBox','26 111 308 169');seal.setAttribute('width','308');seal.setAttribute('height','169');}
        panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;
        const studio=document.querySelector('.studio'),header=document.querySelector('main > header'),presentation=document.createElement('div'),stationery=document.createElement('div');
        presentation.id='recipient-presentation';stationery.id='recipient-stationery';
@@ -1098,6 +1100,7 @@ try {
         letterSection.classList.toggle('gift-short-note',!hasLetter);
         const opened=!preview.hidden,showGreeting=opened&&!recipientName&&!note.hidden&&!!message;
         greetingTitle.textContent=showGreeting?message:originalTitle;
+        greetingTitle.dataset.longTitle=String(Array.from(greetingTitle.textContent).length>26);
         greetingTitle.classList.toggle('recipient-message-title',showGreeting);
         letterSection.classList.toggle('gift-title-echo',showGreeting);
         if(showGreeting)note.setAttribute('aria-hidden','true');else note.removeAttribute('aria-hidden');
