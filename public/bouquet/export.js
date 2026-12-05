@@ -1,6 +1,6 @@
 import {normalizeConfig,renderLivingScene} from './living-scene.js?v=47';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
-import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=1';
+import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=2';
 import {giftLanguages} from './gift-personal.js?v=1';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;
@@ -66,6 +66,7 @@ function setOutputView(clone,aspect,width,height,transparent=false){
  const w=aspect==='square'?600:480,h=aspect==='story'?480*16/9:600,x=(480-w)/2,y=(600-h)/2;clone.setAttribute('viewBox',[x,y,w,h].join(' '));
  clone.querySelector('#export-padding')?.remove();if(!transparent&&aspect!=='portrait'){const rect=document.createElementNS(clone.namespaceURI,'rect');for(const [k,v] of Object.entries({id:'export-padding',x,y,width:w,height:h,fill:clone.dataset.bgEnd||'#101c25'}))rect.setAttribute(k,v);clone.insertBefore(rect,clone.querySelector('#living-background'));}
 }
+function makeVideoCanvas(source){if(!source.hd)return makeCanvas(720,source.aspect);const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=source.aspect==='story'?1920:source.aspect==='square'?1080:1350;return canvas;}
 function painter(canvas, source, transparent=false) {
   setOutputView(source.clone,source.aspect,canvas.width,canvas.height,transparent);
   const ctx = canvas.getContext('2d', {alpha:transparent, willReadFrequently:true});
@@ -138,7 +139,7 @@ async function encodeGif(source){
   return gif.finish();
 }
 async function encodeOfflineMp4(source){
- const canvas=makeCanvas(720,source.aspect),draw=painter(canvas,source),frames=Math.max(1,Math.round(source.duration*24));
+ const canvas=makeVideoCanvas(source),draw=painter(canvas,source),frames=Math.max(1,Math.round(source.duration*24));
  const samples=[];let description=null,failure=null,total=0;
  const encoder=new VideoEncoder({output(chunk,meta){
   try{
@@ -149,7 +150,7 @@ async function encodeOfflineMp4(source){
   }catch(e){failure=e;}
  },error(e){failure=e;}});
  try{
-  const config={...avcConfig,width:canvas.width,height:canvas.height};if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('This output shape is unavailable for offline AVC');encoder.configure(config);
+  const config={...avcConfig,...(source.hd?{codec:'avc1.420028',bitrate:6000000}:{}),width:canvas.width,height:canvas.height};if(!(await VideoEncoder.isConfigSupported(config)).supported)throw Error('This output shape is unavailable for offline AVC');encoder.configure(config);
   for(let i=0;i<frames;i++){
    if(failure)throw failure;
    if(document.hidden)throw Error('Keep this tab visible while encoding MP4.');
@@ -166,12 +167,12 @@ async function encodeOfflineMp4(source){
 async function encodeMp4(source) {
   const type=mp4Type();
   if(!type)throw new Error('MP4 recording is unavailable in this browser.');
-  const canvas=makeCanvas(720,source.aspect),draw=painter(canvas,source);
+  const canvas=makeVideoCanvas(source),draw=painter(canvas,source);
   await draw(0);
   const stream=canvas.captureStream(24);
   let recorder;
   try {
-    recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:3500000});
+    recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:source.hd?6000000:3500000});
     const chunks=[];
     const result=new Promise((resolve,reject)=>{
       recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
@@ -224,7 +225,7 @@ async function exportBouquet(format){
   const name=$('wrap').value;
   try{
     status.textContent='Preparing bouquet…';
-    const source=await snapshot();let blob,mode='';const reveal=format.startsWith('reveal-');if(reveal){format=format.slice(7);const words=giftLanguages[$('gift-language').value]||giftLanguages.en;source.duration=REVEAL_SECONDS;source.reveal={recipient:$('gift-recipient').value,sender:$('gift-sender').value,message:$('gift-message').value,letter:$('gift-letter').value,title:words.to,fallback:words.title,from:words.from};}
+    const source=await snapshot();let blob,mode='';const reveal=format.startsWith('reveal-');if(reveal){format=format.slice(7);const words=giftLanguages[$('gift-language').value]||giftLanguages.en;source.duration=REVEAL_SECONDS;source.hd=format==='mp4'&&$('reveal-resolution').value==='hd';const photoSources=$('reveal-photos').checked?[$('photo-preview'),...$('photo-album-preview').querySelectorAll('img')].filter(img=>img?.getAttribute('src')?.startsWith('blob:')).map(img=>img.src):[];const photos=await Promise.all(photoSources.slice(0,3).map(imageFrom));source.reveal={photos,recipient:$('gift-recipient').value,sender:$('gift-sender').value,message:$('gift-message').value,letter:$('gift-letter').value,title:words.to,fallback:words.title,from:words.from};}
     if(format==='png'||format==='png-transparent'){
       const canvas=makeCanvas(960,source.aspect);await painter(canvas,source,format==='png-transparent')(source.phase);
       blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('PNG encoding failed.')),'image/png'));
@@ -239,7 +240,7 @@ async function exportBouquet(format){
       if(!blob){blob=await encodeMp4(source);mode='real-time';}
     }
     else throw new Error('Unknown export format.');
-    const filename='bouquet-'+(reveal?'reveal-':'')+name+(source.aspect==='portrait'?'':'-'+source.aspect)+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
+    const filename='bouquet-'+(reveal?'reveal-':'')+name+(source.aspect==='portrait'?'':'-'+source.aspect)+(source.hd?'-hd':'')+(format==='png-transparent'?'-transparent.png':'.'+format);prepareAsset(blob,filename);download(blob,filename);
     status.dataset.videoMode=mode;status.textContent=(format==='png-transparent'?'Transparent PNG':format.toUpperCase())+' ready'+(mode==='24fps'?' · 24 FPS':mode==='real-time'?' · real-time recording, variable frame rate':'')+'. Check your downloads.';
   }catch(error){status.textContent=error.message || 'Export failed. Try again.';console.error(error);}
   finally{busy=false;updateButtons();}

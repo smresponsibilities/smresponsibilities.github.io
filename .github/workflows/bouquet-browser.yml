@@ -79,6 +79,16 @@ jobs:
             ffmpeg -v error -i artifacts/bouquet/living/living.mp4 -f null -
             node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/living/mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/living/measurements.json'));if(m.mp4.mode==='24fps'){const s=p.streams.find(s=>s.codec_type==='video');assert.equal(s.avg_frame_rate,'24/1');assert.equal(Number(s.nb_read_frames),Math.round(Number(s.duration)*24));console.log('Decoded fixed-rate MP4:',s.nb_read_frames,s.duration,s.avg_frame_rate);}else console.log('Real-time fallback, not certified fixed rate');"
           fi
+      - name: Decode cinematic reveal MP4 and verify opt-in photos
+        if: always()
+        run: |
+          if test -f artifacts/bouquet/competitor/reveal.mp4; then
+            ffprobe -v error -count_frames -show_streams -show_format -of json artifacts/bouquet/competitor/reveal.mp4 > artifacts/bouquet/competitor/reveal-mp4-probe.json
+            ffmpeg -v error -i artifacts/bouquet/competitor/reveal.mp4 -f null -
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/competitor/reveal-mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/competitor/result.json'));const v=p.streams.find(s=>s.codec_type==='video');assert.equal(v.width,1080);assert.equal(v.height,1080);if(m.revealMp4.mode==='24fps'){assert.equal(v.avg_frame_rate,'24/1');assert.equal(Number(v.nb_read_frames),168);assert.equal(Number(v.duration),7);}else assert.ok(Number(v.duration)>0);console.log('Decoded reveal video',v.nb_read_frames,v.duration,v.avg_frame_rate);"
+            ffmpeg -v error -ss 6 -i artifacts/bouquet/competitor/reveal.mp4 -frames:v 1 -vf crop=2:2:540:620 -f rawvideo -pix_fmt rgb24 artifacts/bouquet/competitor/reveal-photo.rgb
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=fs.readFileSync('artifacts/bouquet/competitor/reveal-photo.rgb');assert.equal(p.length,12);assert.ok(p[0]>170&&p[1]<100&&p[2]>130,'actual opted-in synthetic photo missing');"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
