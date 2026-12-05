@@ -10,6 +10,19 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
  assert.ok(launcher);await mkdir(out,{recursive:true});const server=createServer(async(req,res)=>{try{const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/,'');const file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside');const bytes=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  try{browser=await launcher.launch({headless:true});const page=await browser.newPage({viewport:{width:1200,height:900},reducedMotion:'reduce',acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));const url='http://127.0.0.1:'+server.address().port+'/bouquet/';await page.goto(url);await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===269&&document.querySelectorAll('#blooms>.bloom').length>0);
+ await page.evaluate(async()=>{await document.fonts.load('400 16px "Bouquet Sans"','Arrangement');await document.fonts.ready;});
+ assert.match(await page.locator('.controls').evaluate(n=>getComputedStyle(n).fontFamily),/Bouquet Sans/);
+ assert.equal(await page.locator('#arrangement option').count(),54);
+ assert.equal(await page.locator('#background option').count(),7);
+ assert.equal(await page.evaluate(()=>{const q=id=>document.getElementById(id);return ['arrangement','catalog-category','wrap','gift-message','share-url'].every((id,i,a)=>i===0||Boolean(q(a[i-1]).compareDocumentPosition(q(id))&Node.DOCUMENT_POSITION_FOLLOWING));}),true);
+ for(const [width,height] of [[320,640],[360,800],[390,844],[430,932],[768,1024],[1200,900],[1440,1000],[844,390]]){
+  await page.setViewportSize({width,height});await page.evaluate(()=>scrollTo(0,0));
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'editor reflow '+width+'x'+height);
+  await page.screenshot({path:out+'/ui-editor-'+width+'x'+height+'.png'});
+ }
+ await page.setViewportSize({width:390,height:844});await page.locator('#workspace-nav [data-jump="arrangement"]').click();
+ assert.equal(await page.locator('#arrangement').evaluate(n=>document.activeElement===n),true);
+ await page.setViewportSize({width:1200,height:900});await page.evaluate(()=>scrollTo(0,0));
  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),89);await page.locator('#catalog-search').fill('litchi');assert.equal(await page.locator('#kind button:visible').count(),1);await page.locator('#catalog-search').fill('');await page.selectOption('#catalog-category','All');
  await page.selectOption('#arrangement','lycheeHarvest');assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),26);await page.screenshot({path:out+'/desktop.png'});await page.setViewportSize({width:390,height:844});await page.screenshot({path:out+'/mobile.png'});
  await page.locator('#gift-message').fill('Across browsers');await page.locator('#gift-message').dispatchEvent('change');await page.locator('#share-gift').click();const gift=await page.locator('#share-url').inputValue();assert.ok(gift.includes('#bouquet='));
