@@ -1,12 +1,12 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=47';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=17';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=18';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=2';
-import {curatedPresets} from './curated-presets.js?v=6';
-import {initGuide} from './guide-ui.js?v=3';
+import {curatedPresets} from './curated-presets.js?v=7';
+import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';

@@ -65,6 +65,13 @@ const occasions={
 for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
 const makeupLayout=(name,wrap,bow,background,items)=>({name,occasion:'beauty',wrap,bow,background,living:living('vintage',[]),layout:items.map(([id,x,y,a,z])=>s(id,x,y,a,z))});
 const beauty={
+
+ beautySpa:makeupLayout('Beauty · Botanical spa','ivory','satin','sage',[
+ ['reliefFern',92,160,-30,.66],['reliefOlive',382,152,29,.66],['makeupSheetMask',130,121,-9,.77],['makeupMicellar',247,113,0,.74],['makeupFaceWash',357,137,10,.74],['makeupWipes',107,249,-8,.70],['makeupFaceOil',240,241,0,.75],['makeupHandCream',372,248,9,.72],['reliefGardenia',153,335,-12,.76],['reliefWhiteRose',321,335,12,.76],['reliefBreath',239,337,0,.56]]),
+ beautySelfCare:makeupLayout('Beauty · Pink self-care','pixel-pink','pink','rose',[
+ ['reliefFern',91,147,-35,.63],['reliefRuscus',385,165,31,.65],['makeupBodyMist',125,136,-11,.76],['makeupPressNails',246,119,0,.77],['makeupHandCream',361,138,12,.73],['makeupBodyCream',122,260,-8,.73],['makeupLipMask',244,245,0,.75],['makeupScrunchie',365,255,13,.74],['reliefRose',150,340,-15,.73],['reliefPeony',320,340,12,.74],['reliefBreath',240,342,0,.56]]),
+ beautyGlamKit:makeupLayout('Beauty · Glam essentials','linen','gold','gallery',[
+ ['reliefRuscus',86,167,-29,.65],['reliefOlive',394,164,29,.65],['makeupPrimer',112,137,-12,.77],['makeupConcealerPalette',236,127,0,.79],['makeupClawClip',369,139,12,.78],['makeupKajal',116,259,-11,.74],['makeupLipTint',246,251,3,.78],['makeupPowderBrush',373,258,13,.70],['reliefDriedRose',149,340,-12,.76],['reliefWhiteRose',319,340,12,.76],['reliefBreath',239,344,0,.55]]),
  beautyRose:makeupLayout('Beauty · Rose gold vanity','pixel-pink','satin','rose',[
  ['reliefFern',101,151,-35,.75],['reliefRuscus',371,155,28,.8],['makeupPowderBrush',136,119,-19,1.05],['makeupEyeBrush',332,120,19,.9],['makeupEyeshadow',236,156,0,1.05],['makeupLipstick',95,251,-17,.85],['makeupLipGloss',371,251,14,.9],['makeupBlush',218,263,-8,1.03],['reliefRose',137,319,-14,.9],['reliefPeony',317,318,14,.95],['makeupSponge',249,339,8,.72],['reliefBreath',177,228,-7,.65],['reliefBreath',301,225,10,.65]]),
  beautyNoir:makeupLayout('Beauty · Midnight atelier','linen','gold','gallery',[

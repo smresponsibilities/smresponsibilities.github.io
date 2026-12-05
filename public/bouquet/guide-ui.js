@@ -1,4 +1,4 @@
-import {occasions,relations,moods,colors,recommendTemplates,messageIdeas,validateReminder,nextOccurrence,reminderIcs,floristBrief} from './gift-guide.js?v=2';
+import {occasions,relations,moods,colors,recommendTemplates,messageIdeas,validateReminder,nextOccurrence,reminderIcs,floristBrief} from './gift-guide.js?v=3';
 export function initGuide({templates,applyTemplate,applyMessage,designState,names}){
  const $=id=>document.getElementById(id),setOptions=(id,values)=>$(id).replaceChildren(...Object.entries(values).map(([k,v])=>new Option(v,k)));
  const button=(text,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);return b;};

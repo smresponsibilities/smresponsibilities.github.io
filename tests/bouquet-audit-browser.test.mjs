@@ -27,12 +27,12 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(expectedInventory=>document.querySelectorAll('#kind button').length===expectedInventory&&document.querySelectorAll('#blooms>.bloom').length>0,baseline?218:242);
+  await page.waitForFunction(expectedInventory=>document.querySelectorAll('#kind button').length===expectedInventory&&document.querySelectorAll('#blooms>.bloom').length>0,baseline?218:258);
   const inventory=await page.locator('#kind button').evaluateAll(nodes=>nodes.map(n=>({...n.dataset})));
   // Original saved IDs are scoped by asset type. Raw keys pearls and charm intentionally overlap.
   const identities=inventory.map(a=>a.assetType+':'+a.kind);
   await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
-  assert.equal(new Set(identities).size,baseline?218:242);
+  assert.equal(new Set(identities).size,baseline?218:258);
   const duplicates=inventory.filter((a,i)=>inventory.findIndex(b=>b.kind===a.kind)!==i).map(a=>a.kind).sort();
   assert.deepEqual(duplicates,['charm','pearls']);
   if(!baseline)assert.deepEqual(inventory.map(a=>a.assetId),identities);
@@ -53,7 +53,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('.flower-picker').screenshot({path:out+'/mobile-gallery.png'});
   await page.setViewportSize({width:1200,height:1000});
   if(baseline){assert.deepEqual(errors,[]);return;}
-  for(const [group,count] of [['2D assets',89],['3D assets',89],['Living assets',41],['Makeup & beauty',24],['All',242]]){
+  for(const [group,count] of [['2D assets',89],['3D assets',89],['Living assets',41],['Makeup & beauty',40],['All',258]]){
    await page.selectOption('#catalog-category',group);assert.equal(await page.locator('#kind button:visible').count(),count);
   }
   await page.locator('#catalog-search').fill('litchi');
@@ -63,7 +63,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   assert.equal(await page.locator('#kind button:visible').count(),0);
   assert.match(await page.locator('#catalog-count').textContent(),/no matches/i);
   await page.locator('#catalog-search').fill('');
-  // All 242 typed identities stay discoverable, including colliding raw keys.
+  // All 258 typed identities stay discoverable, including colliding raw keys.
   for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
   // Material and motion evidence: actual editor, all existing wrap and bow options.
   const beforeWrap=await page.locator('#wrap').inputValue(),beforeBow=await page.locator('#bow').inputValue();
