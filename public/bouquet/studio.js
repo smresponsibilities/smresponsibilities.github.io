@@ -15,7 +15,7 @@ import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
 import {giftLanguages,photoBytes,photoUrl,compactPhoto,validateInk,drawInk,INK_LIMIT} from './gift-personal.js?v=1';
-import {OPEN_SECONDS,packagingSvg} from './reveal-art.js?v=2';
+import {OPEN_SECONDS,packagingSvg} from './reveal-art.js?v=3';
 const svg = document.querySelector('#bouquet');
 let giftView=false,scheduleDraft=()=>{};
 const controls = Object.fromEntries(
@@ -1011,7 +1011,7 @@ try {
       if(data.gift?.photos!==undefined){if(!data.gift.photo||!Array.isArray(data.gift.photos)||data.gift.photos.length>2)throw Error('Invalid photo album');for(const photo of data.gift.photos)photoBytes(photo);}
       if(data.gift?.ink!==undefined)validateInk(data.gift.ink);
       if(data.gift?.language!==undefined&&!Object.hasOwn(giftLanguages,data.gift.language))throw Error('Invalid gift language');
-      if(data.gift?.reveal!==undefined&&!['simple','envelope','box','story'].includes(data.gift.reveal))throw Error('Invalid reveal style');
+      if(data.gift?.reveal!==undefined&&!['simple','envelope','box','story','folio'].includes(data.gift.reveal))throw Error('Invalid reveal style');
       if(data.gift?.cardStyle!==undefined&&!['paper','rose','forest','night'].includes(data.gift.cardStyle))throw Error('Invalid card style');if(data.gift?.frame!==undefined&&!['none','gold','botanical','postcard'].includes(data.gift.frame))throw Error('Invalid frame style');
       if(data.stemOptions!==undefined&&(!Array.isArray(data.stemOptions)||data.stemOptions.length!==data.stems.length||!data.stemOptions.every(o=>o&&typeof o==='object'&&!Array.isArray(o)&&typeof o.mirror==='boolean'&&typeof o.locked==='boolean'&&Number.isInteger(o.group)&&o.group>=0&&o.group<=60&&Object.keys(o).every(k=>['mirror','locked','group'].includes(k)))))throw Error('Invalid layer settings');
       return data;

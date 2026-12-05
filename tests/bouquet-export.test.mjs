@@ -144,7 +144,7 @@ test('shared envelope and rigid box geometry has deterministic ordered opening p
  assert.equal(packagingPhase(.4).hinge,0);
  assert.equal(packagingPhase(.9).seal,1);
  assert.equal(packagingPhase(1.2).card,0);
- for(const style of ['envelope','box']){
+ for(const style of ['envelope','box','folio']){
   let previous='';
   for(const t of [0,.45,1.1,1.7,2.4,2.6]){
    const svg=packagingSvg(style,t);

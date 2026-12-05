@@ -97,6 +97,10 @@ jobs:
             ffmpeg -v error -ss 6 -i artifacts/bouquet/competitor/reveal.mp4 -frames:v 1 -vf crop=2:2:540:620 -f rawvideo -pix_fmt rgb24 artifacts/bouquet/competitor/reveal-photo.rgb
             node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=fs.readFileSync('artifacts/bouquet/competitor/reveal-photo.rgb');assert.equal(p.length,12);assert.ok(p[0]>170&&p[1]<100&&p[2]>130,'actual opted-in synthetic photo missing');"
           fi
+      - name: Decode portrait and story cinematic media
+        if: success()
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';const root='artifacts/bouquet/competitor/';const m=JSON.parse(fs.readFileSync(root+'result.json'));assert.equal(m.aspectExports.length,2);for(const row of m.aspectExports){const a=row.aspect;const g=root+'reveal-'+a+'.gif';const gif=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',g],{encoding:'utf8'})).streams[0];assert.equal(gif.width,a==='portrait'?480:450);assert.equal(gif.height,a==='portrait'?600:800);assert.ok(Number(gif.nb_read_frames)>=80);execFileSync('ffmpeg',['-v','error','-i',g,'-f','null','-']);if(row.mp4){const v=root+'reveal-'+a+'.mp4';const p=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',v],{encoding:'utf8'})).streams[0];assert.equal(p.width,720);assert.equal(p.height,a==='portrait'?900:1280);if(row.mode==='24fps'){assert.equal(p.avg_frame_rate,'24/1');assert.equal(Number(p.nb_read_frames),168);assert.equal(Number(p.duration),7);}execFileSync('ffmpeg',['-v','error','-i',v,'-f','null','-']);}console.log('Decoded',a,row.style);}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -276,3 +276,5 @@ html:not(.gift-view) #preview #bouquet{flex:none}
  html:not(.gift-view) .studio.canvas-focused .canvas-history{position:sticky;top:0;background:#18231f;z-index:6}
 }
 @media(max-height:500px) and (max-width:760px){html:not(.gift-view) .studio.canvas-focused #preview{max-height:42dvh}html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:24dvh}}
+
+#gift-view:not(.revealed)[data-reveal="folio"] #gift-reveal-art{display:block}

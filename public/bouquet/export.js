@@ -1,6 +1,6 @@
 import {normalizeConfig,renderLivingScene} from './living-scene.js?v=47';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
-import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=4';
+import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=5';
 import {giftLanguages} from './gift-personal.js?v=1';
 // Client-side bouquet exports. No uploads or remote encoding services.
 const WIDTH = 480, HEIGHT = 600;
