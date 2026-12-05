@@ -29,13 +29,13 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
    await page.keyboard.press(cols[col]);await page.keyboard.press(rows[row]);await page.keyboard.press('Space');
    assert.equal(await page.locator('[data-check="'+task+'"]').evaluate(el=>el.classList.contains('done')),true);
   }
-  assert.equal(await page.locator('#count').textContent(),'3/3');
+  assert.equal(await page.locator('#count').textContent(),'3/3');assert.match(await page.locator('#best').textContent(),/Keyboard best: [0-9.]+s/);assert.equal(await page.locator('#misses').textContent(),'0');
   await page.locator('#grid').click();await page.keyboard.press('Tab');assert.equal(await page.locator('.cell').count(),0);
   await page.locator('#reset').click();assert.equal(await page.locator('#count').textContent(),'0/3');
   assert.deepEqual(errors,[]);
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   await mobile.goto(url);await mobile.locator('#grid').tap();assert.equal(await mobile.locator('.cell').count(),300);
-  await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);
+  await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);assert.equal(await mobile.locator('#center-click').isEnabled(),true);await mobile.locator('#center-click').tap();assert.equal(await mobile.locator('.cell').count(),0);
   await mobile.locator('#exit').tap();assert.equal(await mobile.locator('.cell').count(),0);
   assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
