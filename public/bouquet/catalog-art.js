@@ -868,11 +868,11 @@ function mountedAccessory(f,c,fill,art){
   mount=pick(0,18)+woodStem('M0 76Q-13 44 -30 4',1.7)+woodStem('M0 76Q13 44 30 4',1.7);
   face=art+path('M-39 21Q0 35 39 21L22 45 0 40 -22 45Z','#d5b37e','stroke="#8d6d4b" stroke-width=".8"')+line('M-19 32Q0 39 19 32','#f6deb0',1.1);
  }else if(f==='lace'){
-  mount=pick(0,15);
-  // Lace on a folded textile panel, not a detached circular ornament.
-  face=path('M-54 -21Q-26 -32 0 -19Q29 -31 54 -21L31 38Q0 46 -31 38Z','#e9dbc3','stroke="#ab9579" stroke-width=".8"')+
-   seq(7,i=>g(art,'translate('+(-42+i*14)+' '+(-8+(i%2)*15)+') scale(.22)'))+
-   line('M-47 -15Q0 1 47 -15M-31 37Q0 45 31 37','#bba588',1.3);
+  // The actual fan is the textile face; do not stamp tiny replicas into an opaque paper panel.
+  mount=pick(0,32);
+  face=g(art,'translate(0 -5) scale(1.05)')+
+   path('M-9 27Q0 31 9 27L6 37Q0 41-6 37Z',c[1],'stroke="'+c[0]+'" stroke-width=".7"')+
+   line('M-5 33Q0 36 5 33',c[2],1.1,.92);
  }else if(f==='charm'||f==='stars'){
   const xs=f==='stars'?[-34,0,34]:[0];
   mount=pick(0,-51)+wireStem('M-40 -51Q0 -57 40 -51',1.7);
