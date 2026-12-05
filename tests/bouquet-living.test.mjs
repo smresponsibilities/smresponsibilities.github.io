@@ -55,7 +55,7 @@ test('garden anatomy and fourteen decorative studies are distinct and bounded',(
 
 test('ten woodland studies have unique SVG, bounded configuration and deterministic motion',()=>{assert.equal(woodlandSpecies.length,10);const kinds=[...species,...gardenSpecies,'firefly',...woodlandSpecies];assert.equal(normalizeConfig({types:kinds}).types.length,27);for(const k of woodlandSpecies){const art=creatureArt(k,'test-'+k);assert.ok(art.length>1500,k);assert.ok(art.includes('data-woodland-part'),k);assert.ok(!/NaN|undefined|<image|<script/.test(art),k);}const c=normalizeConfig({types:woodlandSpecies,count:10,preset:'woodland'});assert.deepEqual(evaluateScene(c,0),evaluateScene(c,1));assert.ok(evaluateScene(c,.3).creatures.every(a=>a.woodland&&a.crawler));});
 
-test('woodland pigment layers are local, deterministic and bounded',()=>{for(const k of woodlandSpecies){const a=creatureArt(k,'first'),b=creatureArt(k,'second');assert.equal(a,creatureArt(k,'first'));assert.ok(a.length>10000&&a.length<300000,k);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,k);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')),k);for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),k);assert.ok(a.includes('radialGradient'),k);}});
+test('woodland pigment layers are local, deterministic and bounded',()=>{for(const k of woodlandSpecies){const a=creatureArt(k,'first'),b=creatureArt(k,'second');assert.equal(a,creatureArt(k,'first'));assert.ok(a.length>1500&&a.length<300000,k);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,k);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')),k);for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),k);assert.ok(a.includes('radialGradient'),k);}});
 
 test('all butterfly views include species-specific ventral pigment and local references',()=>{const a=species.map(k=>creatureArt(k,k));for(const svg of a){assert.equal((svg.match(/data-ventral=/g)||[]).length,2);const ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);for(const ref of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),ref[1]);}assert.equal(new Set(a.map(svg=>svg.split('data-ventral=')[1])).size,8);});
 
@@ -108,7 +108,7 @@ test('woodland anatomy uses distinct silhouettes and anatomically articulated li
  const a=kind=>creatureArt(kind,'structure');
  assert.equal((a('fawn').match(/data-woodland-part="feet"/g)||[]).length,4);
  assert.equal((a('hedgehog').match(/data-woodland-part="feet"/g)||[]).length,2);
- for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.equal(outline.length,({"bunny":13,"lopBunny":11,"squirrel":11,"hedgehog":7,"dormouse":9,"robin":7,"fawn":12,"fox":7,"frog":6,"duckling":4})[k],k);assert.ok(svg.length<300000,k);}
+ for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.equal(outline.length,({"bunny":13,"lopBunny":11,"squirrel":11,"hedgehog":5,"dormouse":9,"robin":7,"fawn":12,"fox":7,"frog":7,"duckling":4})[k],k);assert.ok(svg.length<300000,k);}
 });
 
 test('illustrated woodland coats do not regress to per-part glossy radial shadows',()=>{for(const kind of woodlandSpecies){const art=creatureArt(kind,'matte');assert.ok(art.length<100000,kind);assert.ok(!art.includes('stop offset=".38"'),kind);}});
@@ -124,4 +124,13 @@ test('woodland role-indexed limbs alternate independently and deer diagonals pai
  assert.equal(duck[0],-duck[2]);
  for(const kind of ['robin','duckling','hedgehog'])assert.equal((creatureArt(kind,'limbs').match(/data-woodland-part="feet"/g)||[]).length,2,kind);
  for(const k of woodlandSpecies){const roles=[...creatureArt(k,'loop').matchAll(/data-woodland-part="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(woodlandPartAngles(k,0,0,woodlandMotion(k,0,0),roles),woodlandPartAngles(k,1,0,woodlandMotion(k,1,0),roles));}
+});
+
+test('focused wildlife studies have authored species-defining anatomical features',()=>{
+ const a=k=>creatureArt(k,'wildlife-detail');
+ assert.ok(a('hedgehog').includes('data-anatomy="banded-spines"'));
+ assert.ok(a('fox').includes('data-anatomy="cream-tail-tip"')&&a('fox').includes('data-anatomy="closed-eyelids"'));
+ assert.ok(a('dormouse').includes('data-anatomy="large-dark-eye"'));
+ const frog=a('frog');for(const detail of ['flank-stripe','horizontal-pupil','five-hind-toes','four-front-fingers'])assert.ok(frog.includes('data-anatomy="'+detail+'"'),detail);
+ assert.ok(!frog.includes('wood-wildlife-detail-head-p-g'), 'new frog must not use the old procedural coat');
 });

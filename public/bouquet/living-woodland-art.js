@@ -125,33 +125,74 @@ function squirrel(k){
  coat('M-8 -6Q1 -1 -4 8L-16 13L-27 10Q-33 8 -33 3Q-31 -1 -26 1L-16 3Z',k+'neararm','red')+
  l('M-35 -12l4 4m-2 -5l5 4M-32 3l5 3m-4 -6l5 3','#744830',.75));
 }
+function studySurface(d,key,colors,detail='',outline='none'){
+ const id=key+'-study', [light,mid,shade]=colors;
+ return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><radialGradient id="'+id+'-g" cx=".24" cy=".15" r="1.12"><stop stop-color="'+light+'"/><stop offset=".56" stop-color="'+mid+'"/><stop offset="1" stop-color="'+shade+'"/></radialGradient></defs>'+
+ p(d,'url(#'+id+'-g)',outline,.58)+'<g clip-path="url(#'+id+')">'+detail+'</g>';
+}
+const studyEye=(x,y,r=3)=>e(x,y,r*1.06,r*1.14,'#392923')+e(x-.25,y-.1,r*.81,r*.91,'#211a18')+e(x-r*.28,y-r*.34,r*.26,r*.26,'#fff5df');
+const fineFur=(d,light='#e8c59c',dark='#8b6243')=>g(l(d,light,.60),.75)+g(l(d,dark,.22),.45);
 function hedgehog(k){
- // Low, forward-facing wedge-shaped mammal rather than a spherical shell.
- const pts=[];for(let i=0;i<=55;i++){const a=Math.PI+i*Math.PI/55,r=1+(i%2?.12:0),x=10+46*Math.cos(a)*r+(i%2?2:0),y=10+37*Math.sin(a)*r;pts.push([n(x),n(y)]);}
- const outline='M-36 10'+pts.map(([x,y])=>'L'+x+' '+y).join('')+'L62 14L58 16L61 20L53 23L55 27Q36 40 12 36L-25 28Z';
- let quills=['','',''];for(let i=0;i<260;i++){const x=-31+88*hash(i,5),y=-31+69*hash(i,6),a=-.90+(x-12)*.018+(y-4)*.017,len=5+hash(i,7)*7,dx=Math.cos(a)*len,dy=Math.sin(a)*len;quills[i%3]+='M'+n(x)+' '+n(y)+'q'+n(dx*.36-dy*.16)+' '+n(dy*.36+dx*.16)+' '+n(dx)+' '+n(dy);}
- return part('feet','-17 29',coat('M-27 25Q-18 24 -13 32L-15 38L-7 39Q-8 43 -24 42Q-31 39 -27 25Z',k+'footf','gray')+toe(-24,38))+
- part('feet','35 28',coat('M28 24Q39 24 42 34L47 38Q43 43 31 42Q25 36 28 24Z',k+'footb','gray')+toe(38,37))+
- coat(outline,k+'mantle','black','tail',.13)+'<defs><clipPath id="'+k+'quillclip"><path d="'+outline+'"/></clipPath></defs><g clip-path="url(#'+k+'quillclip)">'+l(quills[0],'#392c25',1.4)+l(quills[1],'#b89a73',1.1)+l(quills[2],'#e4c8a0',.65)+'</g>'+
- coat('M-36 -5Q-24 -10 -16 6L-18 20L-28 32Q-41 29 -49 22L-64 16Q-68 12 -61 9L-50 7L-43 0Z',k+'face','gray','face')+
- coat('M-30 -5Q-35 -17 -43 -9Q-47 -1 -37 4Z',k+'ear','rabbit','face')+e(-39,-4,3.2,4.1,'#9c7269')+
- coat('M-61 11Q-48 7 -43 16Q-42 24 -49 24L-65 16Z',k+'muzzle','cream','face')+eye(-45,8,2.9)+part('nose','-64 13',nose(-64,13))+whiskers(-60,15);
+ // Low foraging profile: dorsal mantle tapers into the forehead, small ear
+ // visible at its boundary; the face is a continuation of the underbody.
+ const base='M-77 16Q-75 11 -65 9L-57 4Q-47 -7 -35 -9Q-17 -21 8 -18Q37 -21 51 -3Q66 13 57 26Q48 37 24 36L0 32Q-18 36 -34 29Q-48 26 -59 21L-74 20Z';
+ const mantle='M-44 -5Q-38 -13 -30 -17L-32 -22L-23 -20L-22 -26L-13 -24L-9 -31L-1 -28L5 -34L12 -30L19 -35L24 -30L33 -32L37 -26L44 -27L48 -20L54 -19L56 -12L62 -10L62 -3L68 0L64 7L69 11L64 16L66 23L59 25L58 30Q41 37 20 31Q-4 36 -24 26L-34 19Q-37 7 -44 -5Z';
+ // Seeded, non-grid banded spines. Each visible shaft grows backwards
+ // from its base, with length/pitch varying with the position on the curved back.
+ let shafts='',lightTips='',darkRoots='';
+ for(let i=0;i<330;i++){
+  const u=hash(i,19),v=hash(i,20),x=-40+107*u,y=-34+68*v;
+  const ang=-.53+.87*v+.22*Math.sin(u*3.1)+(hash(i,21)-.5)*.62;
+  const length=7.5+hash(i,22)*8.3,dx=Math.cos(ang)*length,dy=Math.sin(ang)*length;
+  const nx=-Math.sin(ang)*(0.62+hash(i,23)*.6),ny=Math.cos(ang)*(0.62+hash(i,23)*.6);
+  const q=(a,b)=>n(a)+' '+n(b);
+  shafts+='M'+q(x-nx,y-ny)+'Q'+q(x+dx*.43-nx*.55,y+dy*.43-ny*.55)+' '+q(x+dx,y+dy)+'Q'+q(x+dx*.48+nx*.58,y+dy*.48+ny*.58)+' '+q(x+nx,y+ny)+'Z';
+  lightTips+='M'+q(x+dx*.70-nx*.32,y+dy*.70-ny*.32)+'L'+q(x+dx,y+dy)+'L'+q(x+dx*.60+nx*.36,y+dy*.60+ny*.36)+'Z';
+  darkRoots+='M'+q(x,y)+'L'+q(x+dx*.45,y+dy*.45);
+ }
+ const quills='<g data-anatomy="banded-spines">'+p(shafts,'#9e8565','#49372a',.32)+p(lightTips,'#e7d5aa')+g(l(darkRoots,'#392b23',.7),.86)+'</g>';
+ return part('feet','-28 26',studySurface('M-32 22Q-25 19 -22 27L-24 35L-16 38Q-16 42 -26 42L-36 40Q-39 37 -34 34Z',k+'fore',['#bba28b','#987c65','#66503f'],l('M-33 37l1.2 3m4 -3l1.1 3m3 -3l1 3','#5a4638',.65)))+
+ part('feet','37 27',studySurface('M32 24Q42 22 45 30L43 36L51 39Q52 42 43 42L32 41Q28 36 32 24Z',k+'hind',['#ae9479','#91775e','#604b3b'],l('M39 37l1 4m4 -4l1 3m3 -3l1 3','#574638',.6)))+
+ studySurface(base,k+'body',['#e0c8a0','#bfa481','#927452'],
+ p('M-75 17Q-50 14 -34 23Q-16 28 2 25Q27 31 48 22L55 26Q37 36 12 32Q-12 35 -31 27L-55 21Z','#e5cda9')+
+ fineFur('M-61 12q8 -4 14 -3M-51 14q6 -5 14 -5M-47 19q9 -2 17 1M-30 25q9 1 15 3M-17 27q12 2 20 2M13 29q13 1 21 -2'))+
+ studySurface(mantle,k+'mantle',['#9e8b70','#6b5542','#45382b'],quills,'#69533f')+
+ // Soft forehead merges into the pointed, dark muzzle; no attached circular cheek.
+ p('M-70 13Q-62 9 -56 10Q-50 4 -42 4Q-38 8 -42 15Q-48 21 -59 20L-75 19Z','#957253')+
+ p('M-66 16Q-59 14 -55 16Q-50 18 -47 21L-59 21L-73 19Z','#d4b893')+
+ studySurface('M-39 -4Q-45 -12 -51 -6Q-54 1 -47 5Q-41 4 -39 -4Z',k+'ear',['#ac9279','#94755b','#735741'],p('M-45 -5Q-50 -8 -50 -3Q-49 0 -45 1Z','#775c50'))+
+ studyEye(-53,7,2.85)+l('M-57 4Q-53 1 -49 5','#67503e',.8)+
+ part('nose','-76 16',p('M-79 14Q-76 11 -73 14Q-70 17 -74 19Q-78 20 -79 14Z','#382b25')+e(-76.9,13.8,1.1,.65,'#b9a392'))+
+ l('M-68 19Q-60 22 -55 20','#7c5940',.55)+g(l('M-73 17q-8 -2 -13 -1M-72 18q-8 1 -12 4M-72 20q-5 3 -8 7','#6a5747',.48),.9);
 }
 function dormouse(k){
- const fur='gold',line='#8c633c';
- return part('tail','30 19',coat('M28 17C42 12 52 4 61 -7Q72 -20 67 -33Q63 -44 52 -43Q44 -42 39 -34Q46 -37 53 -35Q61 -31 58 -21Q53 -7 42 0L29 10Z',k+'tail',fur,'tail',.24)+mark('M33 15Q56 4 64 -17Q69 -34 55 -39M37 11Q55 -1 60 -15',line,.85,.65))+
- coat('M-31 -9Q-19 -23 6 -22Q28 -22 42 -6Q53 7 44 24Q35 37 13 35L-8 30Q-26 32 -35 18Q-42 3 -31 -9Z',k+'body',fur,'down',.17)+
- p('M-35 11Q-20 14 -9 21Q13 34 39 23Q33 38 14 37L-12 31Q-27 33 -35 20Z','#f6e5c5')+
- coat('M22 8Q39 9 40 22L34 32L42 34Q50 37 44 41L20 42Q14 39 21 33L20 23Z',k+'hind',fur)+mark('M24 9Q12 20 22 30M35 35l3 5m2 -5l3 4',line,.7,.8)+
- coat('M-13 23Q-5 25 -8 33L-3 38Q-2 42 -12 42L-24 41Q-27 37 -21 34Z',k+'farfore','gray')+
- part('paw','-24 14',coat('M-31 8Q-21 7 -19 18L-26 30L-23 34L-12 37Q-10 41 -22 42L-35 41Q-41 38 -36 32L-33 20Z',k+'paw',fur)+mark('M-32 36l2 5m4 -5l2 4m3 -4l2 4',line,.65,.85))+
- part('head','-29 -5',
- coat('M-39 -19Q-43 -31 -34 -35Q-24 -35 -22 -23Z',k+'earfar','gray')+
- coat('M-48 -24Q-36 -35 -23 -29Q-12 -24 -12 -9Q-12 5 -25 13Q-36 20 -49 12L-65 4Q-72 0 -66 -7L-58 -12Z',k+'head',fur,'face',.17)+
- coat('M-24 -26Q-26 -40 -13 -41Q-1 -40 -5 -28Q-9 -19 -24 -26Z',k+'earnear',fur)+coat('M-20 -29Q-20 -36 -13 -37Q-7 -35 -10 -29Z',k+'earinner','pink')+
- p('M-60 -8Q-52 -19 -39 -21Q-29 -20 -27 -10Q-35 -4 -45 -4L-56 1L-65 -4Z','#a57542')+
- p('M-66 0Q-56 -7 -48 -1Q-41 4 -44 12Q-54 14 -63 6L-69 3Z','#f5e7ce')+
- eye(-44,-17,4.4)+mark('M-50 -21Q-44 -25 -37 -20',line,.95,.9)+nose(-68,0)+whiskers(-63,4)+mark('M-61 8Q-56 10 -50 8',line,.6,.7));
+ // Climbing-adapted hazel dormouse: shorter rounded skull, large black eye,
+ // golden back, cream belly and a long furry tail with tapered terminal brush.
+ const tail='M23 15C42 14 54 3 67 -3Q81 -10 87 3Q94 19 80 31Q69 41 55 38Q67 35 73 27Q86 13 79 5Q76 1 66 7Q45 22 28 22Z';
+ const body='M-37 -5Q-29 -21 -10 -27Q14 -36 34 -21Q51 -9 45 12Q42 26 29 33Q15 40 -4 32L-17 30Q-34 26 -39 14Z';
+ return part('tail','28 16',studySurface(tail,k+'tail',['#c69a5d','#b3854a','#88613e'],
+ p('M26 15Q45 11 65 -3Q82 -11 88 3Q89 10 85 16Q85 1 77 1Q69 0 60 7Q45 20 27 21Z','#d8ae71')+
+ fineFur('M34 17Q49 12 64 2M49 15Q65 5 74 1M73 3Q85 1 85 13M84 15Q80 30 67 35','#e8c590','#88603a')))+
+ studySurface('M17 21Q29 17 34 27L29 34L36 37L39 40Q38 43 30 42L18 40Q14 36 17 21Z',k+'farhind',['#b98950','#996a3d','#7d5533'],p('M29 34L37 36Q42 39 38 42L30 41Z','#cb9c84')+l('M34 37l1.5 4m3 -4l1.2 3','#8e6756',.55))+
+ studySurface(body,k+'body',['#dfbd7f','#c99755','#9d693b'],
+ p('M-34 6Q-21 7 -9 19Q7 31 29 27L38 19Q32 36 10 36Q-5 34 -21 27Q-34 20 -34 6Z','#f7e8cb')+
+ fineFur('M-25 -14q12 -10 25 -10M-10 -24q15 -4 27 0M12 -21q15 4 22 13M24 -11q12 7 16 17M-15 -10q9 -5 21 -3M-3 -2q9 -5 19 0M11 9q11 -1 20 4M18 20q10 2 13 -2','#efd3a2','#a37442'))+
+ studySurface('M17 2Q35 -2 42 15Q46 26 34 32L28 35L43 38Q47 40 40 42L21 42Q15 38 18 30Q12 16 17 2Z',k+'nearhind',['#d7ae6a','#c49250','#aa753f'],
+ p('M28 34Q38 35 43 38Q47 41 39 42L25 41Z','#d6aa91')+l('M22 11Q18 19 23 27M34 37l1 4m3 -4l1 4m3 -4l1 3','#8c603b',.65))+
+ studySurface('M-18 14Q-7 15 -12 27L-17 35L-7 38Q-4 42 -13 42L-27 41Q-30 38 -25 33L-23 20Z',k+'farfore',['#ba8d59','#a2774b','#805d42'],p('M-26 35Q-15 33 -7 38Q-4 42 -13 42L-26 41Z','#d0a38b'))+
+ part('paw','-28 11',studySurface('M-33 6Q-24 5 -21 14L-25 26L-30 31L-18 34Q-12 36 -15 40Q-21 43 -31 41L-44 40Q-48 36 -43 33L-38 25Z',k+'nearfore',['#d8ad70','#c49357','#a57646'],
+ p('M-40 32Q-29 32 -18 34Q-12 37 -15 40Q-22 43 -31 41L-43 40Q-46 37 -40 32Z','#ddaf96')+
+ l('M-39 35l2 5m3 -5l2 5m3 -4l2 4m3 -4l2 3','#966d56',.60)))+
+ part('head','-30 -6',
+ studySurface('M-43 -21Q-45 -34 -35 -36Q-25 -35 -24 -23Z',k+'farear',['#b68e60','#a5784d','#795438'],p('M-37 -31Q-30 -34 -28 -25L-34 -25Z','#b48878'))+
+ studySurface('M-54 -23Q-44 -34 -28 -30Q-13 -28 -13 -12Q-12 3 -25 12Q-38 21 -53 12L-69 3Q-73 -2 -68 -8L-60 -12Z',k+'head',['#dfb976','#c99858','#a57643'],
+ p('M-69 -2Q-63 -10 -53 -4Q-43 0 -43 10Q-53 14 -64 6L-71 3Z','#f4e6ca')+
+ fineFur('M-54 -21q7 -6 14 -5M-48 -12q8 -6 15 -5M-35 -24q8 -3 14 2M-37 3q9 1 16 -3M-30 9q6 -2 9 -5','#efd5a6','#a57240'))+
+ studySurface('M-26 -25Q-30 -36 -21 -41Q-10 -45 -5 -35Q-1 -23 -12 -20Q-20 -19 -26 -25Z',k+'nearear',['#cda069','#b6844c','#9c6b43'],
+ p('M-22 -27Q-25 -34 -18 -38Q-10 -40 -8 -33Q-5 -26 -12 -24Q-17 -23 -22 -27Z','#c69c86')+l('M-22 -29Q-23 -36 -17 -37','#8e6b56',.8))+
+ '<g data-anatomy="large-dark-eye">'+studyEye(-46,-17,4.9)+'</g>'+
+ l('M-51 -20Q-46 -25 -40 -21','#875c39',.8)+p('M-72 -4Q-69 -7 -66 -4Q-65 -1 -68 1Q-72 1 -72 -4Z','#775347')+
+ l('M-69 1Q-65 7 -58 5','#886043',.55)+g(l('M-64 -1Q-75 -9 -88 -9M-63 1Q-76 -3 -89 0M-63 3Q-76 5 -85 10M-61 5Q-70 11 -74 16','#8b765e',.48),.95));
 }
 function robin(k){
  let flight='',coverts='';
@@ -202,47 +243,80 @@ function fawn(k){
  eye(-43,-70,3.65)+mark('M-49 -73Q-43 -78 -37 -73','#714b33',.85,.9));
 }
 function fox(k){
- // Sleeping side-profile with tucked forepaws. Negative space separates the
- // ears; the cream-tipped brush follows the continuous lower silhouette.
- return coat('M-36 8Q-40 -10 -20 -23Q-3 -38 24 -34Q49 -31 61 -13Q72 7 56 25Q39 41 11 37Q-10 36 -28 27Z',k+'body','red','tail',.18)+
- p('M19 -29Q45 -25 54 -11Q60 2 51 13Q42 23 24 21Q13 17 13 5Q11 -13 19 -29Z','#bc723d')+
- mark('M22 -26Q48 -20 53 -3M16 6Q16 18 26 22','#9b542e',.8,.65)+
- coat('M-30 -3Q-13 -7 -9 7Q-9 20 -25 27L-37 23Z',k+'chest','white','tail',.16)+
- coat('M-19 16Q-9 12 -3 22L-9 30L-28 31Q-35 27 -29 24Z',k+'forepaw','darkRed')+
- p('M-32 23Q-22 22 -12 25Q-8 28 -15 31L-30 31Q-35 28 -32 23Z','#5c3a2e')+l('M-27 27l1 3m4 -4l1 3','#a4775c',.65)+
- part('head','-27 -8',
- part('ear','-35 -22',coat('M-42 -19Q-52 -40 -43 -50Q-31 -47 -25 -22Z',k+'earf','darkRed')+p('M-45 -35Q-47 -46 -43 -46L-35 -38L-32 -26Z','#c28f79')+p('M-43 -50Q-49 -44 -47 -39L-40 -43Z','#6e4230'))+
- part('ear','-15 -24',coat('M-22 -23Q-16 -42 -5 -48Q1 -42 -1 -23Z',k+'earn','red')+p('M-17 -27Q-12 -39 -6 -43L-6 -27Z','#cda18c')+p('M-5 -48Q0 -45 -1 -38L-7 -41Z','#75462e'))+
- coat('M-46 -24Q-36 -34 -23 -30Q-9 -28 -4 -16Q-3 -7 -17 1L-31 7L-47 15Q-54 20 -58 14L-50 5Q-55 -5 -49 -15Z',k+'head','red','face',.17)+
- p('M-50 -8Q-41 -14 -32 -8L-23 -1L-34 6L-47 15Q-54 20 -58 14L-50 5Z','#f8e6c9')+
- p('M-38 -23Q-31 -29 -23 -25L-16 -19Q-28 -23 -38 -23Z','#da9860')+
- mark('M-42 -15Q-35 -10 -27 -16','#573b2e',1.3,1)+mark('M-43 -17Q-35 -19 -30 -17','#a45e37',.7,.78)+
- nose(-56,15)+whiskers(-51,12))+
- part('tail','47 12',coat('M47 -6Q67 -1 68 16Q68 32 47 39Q25 49 -2 45Q-24 42 -44 32Q-58 24 -64 15Q-66 9 -58 10Q-42 12 -29 21Q-10 30 9 29Q33 27 47 -6Z',k+'brush','red','tail',.22)+
- p('M-64 15Q-66 9 -58 10Q-42 12 -29 21L-35 22L-29 27L-37 28L-32 33L-40 33L-36 37Q-53 28 -64 15Z','#f8e7cb')+
- p('M-32 34Q-5 46 17 40Q42 36 53 22Q42 41 19 45Q-9 49 -32 34Z','#b46d36')+
- mark('M-18 33Q11 44 38 31M6 31Q31 30 47 10','#e9b579',.9,.76));
+ // Sleeping fox curled into a compact comma: head lowered diagonally into
+ // the wrapped brush. The back forms a single arch and the tail tip supports
+ // the muzzle, rather than the old head and tail colliding at the outer edge.
+ const body='M-62 5Q-72 -17 -52 -37Q-33 -56 -7 -53Q20 -54 37 -39Q55 -24 58 -3Q63 20 43 34Q21 45 -7 39Q-40 38 -62 5Z';
+ const brush='M-52 -5Q-69 1 -65 19Q-57 40 -29 46Q5 55 37 44Q55 37 66 20Q73 8 65 6Q58 3 50 12Q34 27 16 30Q-2 34 -20 26Q-36 18 -40 2Z';
+ return studySurface(body,k+'body',['#d99551','#c47238','#98512d'],
+ p('M-60 -12Q-49 -37 -23 -45Q-4 -52 13 -46Q-13 -45 -28 -29Q-39 -13 -37 2Q-46 2 -55 -3Z','#e3a25e')+
+ p('M-20 -30Q0 -40 20 -30Q40 -21 42 0Q42 17 30 22Q18 27 4 19Q-8 12 -11 -1Z','#b36032')+
+ fineFur('M-55 -14Q-48 -32 -30 -39M-51 -4Q-45 -20 -31 -27M-40 -6Q-34 -20 -22 -25M-22 -35Q-6 -43 9 -40M7 -34Q24 -32 34 -18M13 -23Q27 -20 31 -9M21 -12Q31 -6 30 6M12 7Q23 16 35 10','#f0bb79','#99502d'))+
+ studySurface('M-10 10Q1 3 13 9Q20 15 15 23L2 29L-17 26Q-22 21 -10 10Z',k+'chest',['#f5e7ce','#eed9b9','#d4b18a'],
+ fineFur('M-12 18q8 -5 16 -4M-9 23q10 -5 18 -4','#fff4df','#b88b63'))+
+ studySurface('M12 20Q22 17 28 22Q32 28 25 31L9 32Q-1 29 4 24Z',k+'paws',['#76503b','#55392d','#382c25'],l('M13 27l1 4m4 -4l1 4m3 -5l1 3','#a47b5f',.65))+
+ part('tail','-51 1',studySurface(brush,k+'brush',['#d98f4d','#c06b34','#94502d'],
+ p('M-60 5Q-60 27 -32 38Q0 50 32 38Q47 33 55 20Q39 33 20 36Q-5 42 -27 31Q-43 24 -47 10Z','#da9855')+
+ p('M-59 25Q-39 43 -8 47Q24 50 44 36Q18 45 -7 41Q-39 36 -54 20Z','#a85c32')+
+ '<g data-anatomy="cream-tail-tip">'+p('M39 23Q51 16 58 8Q63 2 67 7Q75 13 65 25Q57 36 40 43L43 37L36 39L39 33L32 36L35 29L30 30Z','#f6e6cc')+'</g>'+
+ fineFur('M-56 7Q-56 23 -39 31M-48 18Q-41 31 -24 35M-36 23Q-27 34 -10 37M-20 29Q-3 39 12 37M0 34Q17 40 31 32M24 32Q42 28 51 17M44 29Q58 20 64 12','#f5c58b','#8f492d')))+
+ // Forehead and tapered muzzle now overlap the white brush tip; eyes shut
+ // in a gentle curve and ears have asymmetrical perspective.
+ part('head','28 -10',
+ part('ear','9 -27',studySurface('M4 -24Q-3 -41 1 -52Q6 -54 15 -43L24 -28Z',k+'farear',['#c1824c','#9a5e36','#64402f'],
+ p('M1 -52Q-1 -46 1 -40L9 -44Z','#493329')+p('M5 -43Q13 -40 18 -29L9 -31Z','#c89781')))+
+ part('ear','34 -29',studySurface('M26 -28Q32 -46 46 -54Q51 -49 47 -36L40 -23Z',k+'nearear',['#e0a060','#be713d','#8b4c2b'],
+ p('M46 -54Q52 -51 48 -42L41 -45Z','#4d342a')+p('M34 -30Q39 -43 45 -48L43 -33L39 -27Z','#cfa28e')+l('M35 -33Q40 -43 44 -46','#8e5e45',.9)))+
+ studySurface('M3 -28Q16 -40 31 -34Q45 -30 49 -15Q52 -5 45 3L37 11L29 24Q25 29 20 25L20 17L10 10Q0 3 -1 -9Q-2 -21 3 -28Z',k+'head',['#e4a361','#cf803f','#a55b30'],
+ p('M3 -15Q11 -20 20 -12Q24 -7 23 1L17 9L22 18L29 24Q25 29 20 25L13 15L5 10Q0 5 0 -7Z','#f7e6ca')+
+ p('M44 -12Q33 -12 29 -2L26 8L21 17L29 24L37 11L45 3Q50 -6 44 -12Z','#f6e4c7')+
+ p('M9 -27Q18 -33 29 -28Q37 -25 40 -18Q28 -25 20 -21Z','#e7a969')+
+ fineFur('M8 -26q6 -5 12 -4M13 -16q4 -5 9 -6M29 -24q7 2 11 8M33 -7q5 -4 9 -3M16 1q4 5 5 8','#f4c58c','#aa6035'))+
+ '<g data-anatomy="closed-eyelids">'+l('M8 -12Q14 -7 21 -11M31 -11Q36 -7 42 -12','#57382b',1.35)+l('M8 -14q6 -2 10 0M32 -14q5 -1 9 0','#995830',.6)+'</g>'+
+ p('M20 23Q23 20 29 23Q30 27 25 29Q20 28 20 23Z','#382c26')+
+ e(23,23,1.35,.7,'#b49b80')+l('M25 29Q28 31 31 29','#79513a',.62)+
+ g(l('M17 18q-7 2 -12 5M18 20q-7 5 -10 9M32 18q7 1 11 5','#866a52',.45),.78));
 }
 function frog(k){
- const pad=(x,y)=>e(x,y,2.25,1.55,'#abc77c','#3c6642',.48);
- const fingers=(x,y,ends)=>ends.map(([a,b])=>l('M'+x+' '+y+'Q'+n((a+x)*.5)+' '+n((b+y)*.5-1.6)+' '+a+' '+b,'#557c45',1.9)+pad(a,b)).join('');
- return coat('M19 -12Q35 -24 49 -13Q60 -3 45 15L37 23L49 26Q56 24 60 28L50 34L32 32Z',k+'farhind','green','skin',.14)+
- coat('M-36 -12Q-21 -27 -3 -25Q23 -32 38 -17Q53 -3 40 13Q29 31 5 30Q-18 31 -32 17Q-45 6 -36 -12Z',k+'body','green','skin',.17)+
- coat('M-35 7Q-17 15 2 17Q21 19 32 24Q15 35 -8 31Q-28 28 -35 7Z',k+'belly','belly','skin',.12)+
- p('M-30 -17Q-6 -27 17 -22Q30 -19 35 -11Q15 -22 -4 -17Q-19 -12 -29 -10Z','#b5cd80')+
- mark('M-17 -13Q-3 -18 10 -16M2 -8Q15 -10 25 -3','#4d773f',.75,.65)+
- part('head','-24 -6',
- p('M-17 -24Q-16 -37 -7 -35Q1 -33 0 -25Z','#75974e','#426d3e',.65)+e(-7,-31,4.6,3.6,'#c2a25e')+e(-7,-31,3.9,1.45,'#292d20')+
- coat('M-59 -11Q-61 -19 -49 -24Q-47 -38 -35 -39Q-25 -38 -21 -28Q-8 -31 5 -24L15 -15Q12 -6 -5 1L-30 8Q-51 8 -59 -11Z',k+'head','green','skin',.17)+
- p('M-58 -10Q-44 -6 -28 -5Q-9 -5 11 -14L6 -6Q-11 3 -31 4Q-50 2 -58 -10Z','#486b3c')+
- p('M-56 -7Q-42 3 -26 5L-34 9Q-49 7 -56 -7Z','#d9dda3')+
- e(-35,-30,8,7.6,'#91af5b','#40643a',.7)+e(-35,-30,6.2,5.6,'#c5a054','#8c713e',.5)+e(-35,-30,5.5,1.9,'#222b1d')+e(-37,-32,1.5,.85,'#fff0c6')+
- e(-54,-16,1.2,.75,'#405d38')+mark('M-17 -21Q-11 -25 -7 -19Q-6 -12 -12 -11','#5a7d43',.82,.8))+
- p('M-12 10Q-2 12 -6 21L-14 27L-22 30L-25 26L-18 21Z','#6a914d','#41683d',.65)+fingers(-21,28,[[-26,22],[-32,28],[-28,34]])+
- part('feet','22 3',coat('M11 -10Q25 -23 40 -14Q53 -7 44 7Q38 17 26 21L19 19L28 27L42 26Q48 29 41 35L22 36Q13 32 9 25L5 15Z',k+'thigh','green','skin',.19)+
- mark('M14 -7Q29 -16 39 -7Q47 4 31 15','#406b3b',1.15,.9)+mark('M21 20Q25 29 38 30','#aac574',.85,.8)+
- fingers(35,32,[[46,22],[54,28],[51,36],[41,42]]))+
- part('paw','-28 3',coat('M-34 -3Q-24 -5 -20 4L-23 15L-35 28L-42 31L-47 27L-36 14Z',k+'fore','green','skin',.18)+mark('M-29 1Q-26 9 -33 18','#b0c97d',.85,.7)+fingers(-43,29,[[-55,22],[-60,30],[-56,38],[-46,42]]));
+ // European tree frog: smooth dorsum, short rounded snout, lateral stripe,
+ // long folded hind limb and adhesive discs. Hands/feet are continuous
+ // silhouettes with anatomically different digit counts, not bead chains.
+ const skin=['#a5c26a','#80a34d','#527d3e'],underside=['#f7efce','#dedbb0','#b3b78a'];
+ const toeFan=(x,y,ends,color,edge)=>ends.map(([a,b,w])=>{
+  const dx=a-x,dy=b-y,L=Math.hypot(dx,dy),nx=-dy/L*w,ny=dx/L*w,q=(i,j)=>n(i)+' '+n(j);
+  return p('M'+q(x+nx,y+ny)+'Q'+q(x+dx*.52+nx*.5,y+dy*.52+ny*.5)+' '+q(a+nx*.58,b+ny*.58)+'Q'+q(a+nx*1.4+dx/L*1.5,b+ny*1.4+dy/L*1.5)+' '+q(a+dx/L*2.4,b+dy/L*2.4)+'Q'+q(a-nx*1.5,b-ny*1.5)+' '+q(a-nx*.55,b-ny*.55)+'Q'+q(x+dx*.42-nx*.5,y+dy*.42-ny*.5)+' '+q(x-nx,y-ny)+'Z',color,edge,.46)+e(a,b,w*.98,w*.72,'#b9cc8b');}).join('');
+ return studySurface('M28 -16Q48 -18 53 -4Q58 10 43 20L30 24L44 28Q48 32 40 35L22 34Q13 29 18 20Z',k+'farhind',['#789747','#648744','#47633b'],
+ p('M43 0Q50 9 38 16L26 24L34 30L24 31Q16 28 21 20Z','#a7b86f'))+
+ toeFan(39,31,[[47,25,1.0],[53,30,1],[51,35,1],[45,38,1],[38,38,.9]],'#789747','#47633b')+
+ studySurface('M-43 -21Q-32 -35 -7 -34Q12 -34 28 -24Q49 -12 49 5Q47 25 28 31Q6 37 -17 28Q-39 19 -45 2Z',k+'body',skin,
+ p('M-36 -20Q-15 -31 8 -28Q27 -25 36 -14Q16 -23 -5 -20Q-25 -16 -38 -10Z','#a9c975')+
+ p('M-39 3Q-21 10 -4 13Q17 20 39 15Q35 29 20 31Q1 35 -19 25Q-34 17 -39 3Z','#deddb0')+
+ '<g data-anatomy="flank-stripe">'+p('M-42 -5Q-25 4 -7 8Q14 15 28 8Q37 4 36 -5Q45 2 40 13Q34 21 17 19Q-9 19 -28 12L-42 3Z','#514d36')+l('M-41 -6Q-23 2 -5 6Q15 12 28 6Q35 3 35 -4','#e3e4a8',1.25)+'</g>'+
+ l('M-7 -27Q7 -30 20 -24M23 -23Q34 -17 39 -10','#d4e4a0',.9))+
+ // Far arm supports the trunk, palm stays clear of the nearer hand.
+ studySurface('M-20 0Q-11 1 -12 10L-17 23L-26 26L-30 22L-22 16Z',k+'farfore',['#8eac58','#74934a','#52713e'],
+ p('M-22 14L-28 22L-24 25L-17 22Z','#dad9a8'))+
+ toeFan(-26,24,[[-33,19,1],[-37,24,1.1],[-33,30,1.1],[-25,31,.9]],'#b5be80','#607947')+
+ part('head','-29 -12',
+ studySurface('M-65 -19Q-66 -25 -56 -28Q-52 -40 -41 -41Q-31 -41 -26 -32Q-14 -34 -4 -23Q2 -15 -2 -6Q-9 5 -28 10Q-49 12 -61 -4Z',k+'head',skin,
+ p('M-64 -15Q-46 -9 -27 -3Q-13 1 -5 -6Q-10 7 -29 10Q-50 11 -61 -4Z','#e4e2b8')+
+ p('M-64 -22Q-51 -25 -41 -25Q-27 -20 -18 -14L-8 -10L-5 -5Q-17 0 -30 -9Q-47 -17 -64 -17Z','#514d36')+
+ l('M-64 -23Q-48 -27 -40 -26Q-27 -22 -17 -15L-9 -11','#dce2a3',1.25)+
+ p('M-63 -11Q-44 -5 -27 -1Q-17 2 -8 -4','#e9e6bd')+
+ l('M-64 -13Q-48 -7 -30 -4Q-18 -2 -10 -6','#597143',.8)+
+ l('M-56 -30Q-47 -37 -38 -34M-29 -30Q-17 -30 -10 -23','#cce29a',1.05))+
+ e(-41,-29,8.0,7.2,'#90b15b','#50723d',.65)+e(-41,-29,6.3,5.7,'#b89b57','#6b6039',.65)+
+ '<g data-anatomy="horizontal-pupil">'+e(-41,-29,5.45,2.05,'#24281c')+e(-43,-31,1.55,1.0,'#fff1cc')+'</g>'+
+ e(-23,-16,3.3,3.6,'#6b7542','#586a3d',.5)+e(-61,-22,1.05,.7,'#465b36'))+
+ part('feet','29 0',studySurface('M20 -13Q36 -22 47 -10Q60 1 48 16Q41 24 27 24L18 20Q17 12 20 5Z',k+'thigh',skin,
+ p('M24 -9Q36 -17 44 -7Q51 4 41 12Q35 15 28 15Q35 5 24 -9Z','#9fbb65')+
+ l('M24 -10Q37 -19 46 -8Q54 5 41 15','#50763c',.9))+
+ studySurface('M28 18Q34 14 42 19L49 24Q49 28 42 31L26 34L9 35Q4 32 10 29L23 26Z',k+'shank',['#a6bf69','#81a14e','#597e41'],
+ p('M28 23Q37 21 41 26L27 31L12 33Z','#d5dba1')+l('M25 24Q34 20 42 24','#648641',.75))+
+ '<g data-anatomy="five-hind-toes">'+toeFan(12,33,[[1,24,1.05],[-3,30,1.1],[0,36,1.15],[6,40,1.1],[15,41,.95]],'#a8bc72','#607d44')+'</g>')+
+ part('paw','-29 2',studySurface('M-35 -3Q-25 -6 -22 3L-26 16L-38 27L-44 29Q-50 27 -46 22L-36 12Z',k+'fore',skin,
+ p('M-31 10Q-35 16 -44 23L-43 27Q-37 27 -28 16Z','#d2dca1')+l('M-32 2Q-27 8 -34 16','#b0ca78',.85))+
+ '<g data-anatomy="four-front-fingers">'+toeFan(-44,27,[[-55,20,1.1],[-62,27,1.15],[-59,34,1.2],[-50,39,1.1]],'#a9bf78','#5c7941')+'</g>');
 }
 function duck(k){
  return part('feet','-6 23',p('M-12 22L-9 34L-20 39Q-22 42 -16 42L-4 41L2 37L0 23Z','#c58948','#8e5f34',.65)+mark('M-9 35L-16 40M-9 35L-4 40','#925c31',.65))+

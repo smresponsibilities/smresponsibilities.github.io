@@ -168,3 +168,37 @@ CI 47458479525 all four jobs green; actual 160 and 64 px artifact 15906066526 ex
 
 ## Seventh candidate: continuous anatomy instead of assembled toy forms
 Previous 7b9c88f all four CI jobs passed (47500254432); inspected actual artifact 15924581255. Main remaining problem: clearly separated neck/haunch/breast shapes, low differentiation from toy cutouts. Five complete new hand-authored vector functions: dormouse with a tapered extended tail and four visible paw forms, robin with gray fringe and uninterrupted orange face/breast and true overlapping curved flight-feather fan, fawn with continuous neck/torso and different offset leg geometry, frog with a longer low crouch and separated digits, duckling with swept chest/neck and overlapping feather tips. Reference RSPB https://www.rspb.org.uk/birds-and-wildlife/robin and Cornell https://www.allaboutbirds.org/guide/European_Robin/id for plumage distribution; SJC wildlife illustration https://www.sjcillustration.com/sjcillustration.com/gallery-terrestrial-wildlife-botanical-natural-history-illustrations for illustrative contour language. No external production art or raster. Existing ten species and role counts preserved; local results [{"k":"bunny","bytes":37772,"contours":13,"newContours":0,"roles":true,"valid":true},{"k":"lopBunny","bytes":30276,"contours":11,"newContours":0,"roles":true,"valid":true},{"k":"squirrel","bytes":31970,"contours":11,"newContours":0,"roles":true,"valid":true},{"k":"hedgehog","bytes":25584,"contours":7,"newContours":0,"roles":true,"valid":true},{"k":"dormouse","bytes":27458,"contours":9,"newContours":9,"roles":true,"valid":true},{"k":"robin","bytes":31590,"contours":7,"newContours":7,"roles":true,"valid":true},{"k":"fawn","bytes":34303,"contours":12,"newContours":12,"roles":true,"valid":true},{"k":"fox","bytes":23751,"contours":7,"newContours":0,"roles":true,"valid":true},{"k":"frog","bytes":25685,"contours":6,"newContours":6,"roles":true,"valid":true},{"k":"duckling","bytes":21234,"contours":4,"newContours":4,"roles":true,"valid":true}]. Fresh randomized benchmark against 7b9c88f and actual 120 frame motion contact sheet. Actual visual verdict must follow artifact, not path count. Prior fifth candidate rejected hedgehog quills and restored exact previous art. Latest CI pending.
+
+## Focused research and four new wildlife studies
+User specifically rejected hedgehog, fox, mouse and frog. Prior 023c514 all four CI jobs green (47501229532). New approach: four complete vector functions with hand-authored tonal planes, local contours and deliberate species-specific detail; the old automatic pigment routine is not used for these four. Hedgehog elongated underbody/forehead, tiny ear, dark snout, short feet, 330 irregular swept two-tone spines (not a regular grid). Fox compact curled body, wrapped white-tipped brush, lowered head and closed eyelids in actual contact region. Hazel dormouse elongated furry tail, larger dark eye, round ear cups, four thin pink paws, less angular muzzle. European tree frog smooth skin, actual continuous dark flank stripe and horizontal pupil, articulated thigh/shank and distinct four front fingers and five hind toes. All prior rig roles preserved; rest of species byte-identical at same key. Generator evidence [{"k":"bunny","bytes":37772,"contours":13,"newContours":0,"roles":true,"valid":true},{"k":"lopBunny","bytes":30276,"contours":11,"newContours":0,"roles":true,"valid":true},{"k":"squirrel","bytes":31970,"contours":11,"newContours":0,"roles":true,"valid":true},{"k":"hedgehog","bytes":39663,"contours":5,"newContours":5,"roles":true,"valid":true},{"k":"dormouse","bytes":10075,"contours":9,"newContours":9,"roles":true,"valid":true},{"k":"robin","bytes":31590,"contours":7,"newContours":0,"roles":true,"valid":true},{"k":"fawn","bytes":34303,"contours":12,"newContours":0,"roles":true,"valid":true},{"k":"fox","bytes":9358,"contours":7,"newContours":7,"roles":true,"valid":true},{"k":"frog","bytes":13298,"contours":7,"newContours":7,"roles":true,"valid":true},{"k":"duckling","bytes":21234,"contours":4,"newContours":0,"roles":true,"valid":true}]. No reference copied into production. Updated overly prescriptive byte-size minimum to existing 1500-byte validity threshold; retained upper bounds, scoped refs, exact contour counts and added explicit species markers. Fresh masked benchmark vs immediate previous commit. Actual render acceptance pending.
+### Research ledger (focused)
+Hedgehog:
+- https://www.nhm.ac.uk/discover/hedgehog-erinaceus-europaeus.html — cream tips, dark face features.
+- https://www.c82.net/naturalists-library/illustrations/22-5 — oblong convex silhouette and conical muzzle.
+- https://animaldiversity.org/accounts/Erinaceus_europaeus/ — short feet and low ground clearance.
+- https://lafeber.com/vet/basic-information-sheet-european-hedgehog/ — banded spines and furred underside.
+- https://lizzieharper.co.uk/image/hedgehog-erinaceus-europaeus/ — continuous side profile.
+- https://kotobank.jp/word/なみはりねずみ-3184166 — illustration of mantle taper/feet (visual reference only).
+- https://www.rawpixel.com/image/467839/european-hedgehog-erinaceus-europaeus-illustrated-charles-dessalines-d-orbigny-1806-1876-digitally — irregular spine layering.
+Fox:
+- https://www.wildlifetrusts.org/wildlife-explorer/mammals/red-fox — white tail tip and dark feet.
+- https://www.esf.edu/aec/adks/mammals/red_fox.php — narrow muzzle, long bushy tail.
+- https://mammal.org.uk/british-mammals/red-fox — ear size and fur distribution.
+- https://extension.rutgers.edu/fs1325 — characteristic markings.
+- https://mdc.mo.gov/discover-nature/field-guide/red-fox — sleeping posture context.
+- https://orwellpressartpublishing.com/artist.php?id=151&name=Ditz — curled pose and tail overlap in Ditz's Cat-napping, visual reference only.
+Dormouse:
+- https://animaldiversity.org/accounts/Muscardinus_avellanarius/ — G. Harris illustration and climbing-adapted paws.
+- https://mammal.org.uk/british-mammals/hazel-dormouse — eye/ear size and sideways paws.
+- https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/hazel-dormouse — feathery tail and golden fur.
+- https://www.mammalweb.org/en/learn-dropdown/learn-about-animals/93-hazel-dormouse — long toes.
+- https://lizzieharper.co.uk/image/hazel-dormouse-muscardinus-avellanarius/ — profile and fine anatomical markings.
+- https://www.nottsdormousegroup.co.uk/about-dormice/ — labelled illustration.
+Frog:
+- https://reptiles-and-amphibians.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=98999 — horizontal pupil, lateral stripe and smooth dorsal skin.
+- https://naturblick.museumfuernaturkunde.berlin/species/portrait/19?lang=en — adhesive discs.
+- https://illustratorcentrum.se/maria_nilsson_fidler/artbild-lovgroda-hyla-arborea/ — professional species illustration, limb folding.
+- https://www.nature.guide/card.aspx?id=584&lang=en — dark flank stripe and tympanum.
+- https://birding.cz/en/articles/european-tree-frog-our-only-tree-dwelling-frog — stripe course and round pads.
+- https://najdizvire.cz/en/reptiles-amphibians — smooth back and hooked flank line.
+No claim all references are vector artwork or that an independent expert reviewed the result.

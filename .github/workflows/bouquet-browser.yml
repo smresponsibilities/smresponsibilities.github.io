@@ -123,7 +123,7 @@ jobs:
       - name: Checkout exact previous illustration candidate
         uses: actions/checkout@v5
         with:
-          ref: 7b9c88f092599143885b02e127b8963e35503df9
+          ref: 023c514d75b0ae145317e421ed01e7cbcd0ef3fd
           path: .benchmark-prior
           sparse-checkout: public/bouquet
       - name: Source-hidden professional vector benchmark
