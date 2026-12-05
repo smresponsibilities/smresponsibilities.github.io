@@ -1,4 +1,4 @@
-import {normalizeConfig,renderLivingScene} from './living-scene.js?v=50';
+import {normalizeConfig,renderLivingScene} from './living-scene.js?v=51';
 import {muxAvcMp4,frameTimestamp} from './mp4-mux.js?v=1';
 import {REVEAL_SECONDS,paintReveal} from './reveal-export.js?v=5';
 import {giftLanguages} from './gift-personal.js?v=1';

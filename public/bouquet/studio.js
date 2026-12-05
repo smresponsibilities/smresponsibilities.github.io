@@ -1,5 +1,5 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=50';
-import {creatureArt} from './living-creatures.js?v=45';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=51';
+import {creatureArt} from './living-creatures.js?v=46';
 import {ornamentArt} from './living-ornaments.js?v=33';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=25';
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
@@ -856,7 +856,17 @@ try {
   // Public curated inspiration: no user upload, no private data, use the actual authored composition.
   const gallery=document.getElementById('inspiration-grid'),galleryPanel=document.getElementById('inspiration-panel');
   const templateOccasion=document.getElementById('inspiration-occasion');
-  function renderInspirationArt(art,preset){const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}}
+  function renderInspirationArt(art,preset){
+   const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233',white:'#fff',night:'#172238'};
+   art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));
+   const basket=preset.wrap==='wicker-basket',paperFill=preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60';
+   if(basket){art.append(element('path',{d:'M108 396C105 248 172 224 240 224C309 224 375 248 372 396',fill:'none',stroke:'#a78557','stroke-width':18}));art.append(element('ellipse',{cx:240,cy:391,rx:149,ry:36,fill:'#5f492e',stroke:'#b68b55','stroke-width':4}));}
+   else art.append(element('path',{d:'M238 500Q58 435 45 269Q75 169 157 135Q241 88 325 135Q422 176 440 267Q432 414 238 500Z',fill:paperFill,stroke:'#a98b62','stroke-width':2}));
+   const stemsPreview=element('g',{});for(const [kind,x,y] of preset.layout)if(!giftProduct(kind))stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);
+   if(!basket)art.append(element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:paperFill,stroke:'#81674f','stroke-width':2}));
+   for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}
+   if(basket){art.append(element('use',{href:'#wicker-basket-face'}));art.append(element('path',{d:'M91 391Q240 429 389 391',fill:'none',stroke:'#d5ae75','stroke-width':8}));}
+  }
   const inspirationObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const card=entry.target;renderInspirationArt(card.querySelector('svg'),curatedPresets[card.dataset.preset]);inspirationObserver.unobserve(card);}},{rootMargin:'160px'}):null;
   function populateInspiration(){inspirationObserver?.disconnect();gallery.replaceChildren();let visible=0;
   for(const [id,preset] of Object.entries(curatedPresets)){if(templateOccasion.value!=='all'&&templateOccasion.value!==preset.occasion)continue;visible++;const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);if(inspirationObserver)inspirationObserver.observe(card);else renderInspirationArt(art,preset);}
