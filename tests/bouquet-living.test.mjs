@@ -108,7 +108,7 @@ test('woodland anatomy uses distinct silhouettes and anatomically articulated li
  const a=kind=>creatureArt(kind,'structure');
  assert.equal((a('fawn').match(/data-woodland-part="feet"/g)||[]).length,4);
  assert.equal((a('hedgehog').match(/data-woodland-part="feet"/g)||[]).length,2);
- for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.equal(outline.length,({"bunny":13,"lopBunny":11,"squirrel":11,"hedgehog":7,"dormouse":10,"robin":7,"fawn":14,"fox":7,"frog":6,"duckling":4})[k],k);assert.ok(svg.length<300000,k);}
+ for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.equal(outline.length,({"bunny":13,"lopBunny":11,"squirrel":11,"hedgehog":7,"dormouse":10,"robin":7,"fawn":15,"fox":7,"frog":6,"duckling":4})[k],k);assert.ok(svg.length<300000,k);}
 });
 
 test('illustrated woodland coats do not regress to per-part glossy radial shadows',()=>{for(const kind of woodlandSpecies){const art=creatureArt(kind,'matte');assert.ok(art.length<100000,kind);assert.ok(!art.includes('stop offset=".38"'),kind);}});
