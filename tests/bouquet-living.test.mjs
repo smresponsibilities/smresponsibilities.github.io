@@ -144,3 +144,21 @@ test('forward-facing foot seams and digits have actual forward SVG geometry',()=
   for(const [sx,sy,tx,ty] of axes)assert.ok(tx<sx,kind+' reversed digit '+[sx,sy,tx,ty]);
  }
 });
+
+import {woodlandFootPose,woodlandPartTransforms} from '../public/bouquet/living-motion.js';
+test('walking support toes hold world coordinates through each stance and hip transforms remain bounded',()=>{
+ const origins={hedgehog:[[-28,26],[37,27]],fawn:[[-19,-17],[34,-20],[-31,-23],[37,-24]],duckling:[[-6,23],[16,24]]};
+ for(const [kind,points] of Object.entries(origins))for(const scale of [.35,.7,1.3])for(const [i,origin] of points.entries()){
+  let prev=null,stance=0,swing=0;
+  for(let j=0;j<=960;j++){
+   const p=woodlandMotion(kind,j/960,0),q=woodlandFootPose(kind,i,p,origin,scale);
+   assert.ok(q&&q.scale>=.78&&q.scale<=1.22&&Math.abs(q.angle)<=25,kind);
+   const x=p.x+q.worldTarget[0]*scale;
+   if(prev&&!prev.swing&&!q.swing)assert.ok(Math.abs(x-prev.x)<1e-7,kind+' stance target slipped');
+   if(q.swing)swing++;else stance++;
+   prev={x,swing:q.swing};
+  }
+  assert.ok(stance>0&&swing>0);
+  assert.equal(woodlandFootPose(kind,i,woodlandMotion(kind,0,0,'resting'),origin,scale),null);
+ }
+});

@@ -1,6 +1,6 @@
-import {insectMotion,woodlandMotion,woodlandPartAngles} from './living-motion.js?v=31';
+import {insectMotion,woodlandMotion,woodlandPartTransforms} from './living-motion.js?v=32';
 import {ornamentArt,ornamentNames} from './living-ornaments.js?v=33';
-import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=43';
+import {creatureArt,creatureDefs,creatureNames,species,gardenSpecies,woodlandSpecies} from './living-creatures.js?v=44';
 const NS='http://www.w3.org/2000/svg',TAU=2*Math.PI;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const valid=(n,f,a,b)=>typeof n==='number'&&Number.isFinite(n)?clamp(n,a,b):f;
@@ -225,7 +225,7 @@ export function renderLivingScene(root,t,input){
   if(g.parentNode!==parent){const after=Array.from(parent.children).find(n=>Number(n.dataset.creature)>Number(g.dataset.creature));parent.insertBefore(g,after||null);}
   g.dataset.motionStage=a.wood?a.wood.stage:a.motion.stage;
   g.setAttribute('transform','translate('+fmt(x)+' '+fmt(y)+') rotate('+fmt(angle)+') scale('+fmt(a.scale)+')'+(a.wood?' translate(0 42) scale('+fmt(a.wood.facingScale)+' '+fmt(a.wood.stretch)+') translate(0 -42)':''));
-  if(a.woodland){const parts=Array.from(g.querySelectorAll('[data-woodland-part]'));const angles=woodlandPartAngles(a.kind,s.phase,a.id,a.wood,parts.map(p=>p.dataset.woodlandPart));parts.forEach((part,i)=>part.setAttribute('transform','rotate('+fmt(angles[i])+' '+part.dataset.origin+')'));}
+  if(a.woodland){const parts=Array.from(g.querySelectorAll('[data-woodland-part]'));const transforms=woodlandPartTransforms(a.kind,s.phase,a.id,a.wood,parts.map(p=>({role:p.dataset.woodlandPart,origin:p.dataset.origin})),a.scale);parts.forEach((part,i)=>part.setAttribute('transform',transforms[i].transform));}
   const left=g.querySelector('[data-wing="left"]'),right=g.querySelector('[data-wing="right"]');
   const lepid=species.includes(a.kind),fold=lepid?rest*(1-a.open):0;
   const near=.46*fold,far=.14*fold;

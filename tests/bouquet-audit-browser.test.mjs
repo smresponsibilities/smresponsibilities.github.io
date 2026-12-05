@@ -71,7 +71,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.selectOption('#wrap',beforeWrap);
   for(const id of ['doubleLoop','organza','velvet','longTail','pomPom','twoTone','lace','frenchKnot','rosette','gingham','pearl','curled']){await page.selectOption('#bow',id);await page.locator('#bouquet').screenshot({path:out+'/finish-bow-'+id+'.png'});}
   await page.selectOption('#bow','longTail');
-  const ribbon=await page.evaluate(async()=>{const svg=document.querySelector('#bouquet'),{renderLivingScene}=await import('/bouquet/living-scene.js?v=46'),base=JSON.parse(svg.dataset.livingConfig),cfg={...base,enabled:true,flowerMotion:true,wind:.85},sample=(phase)=>{renderLivingScene(svg,phase,cfg);const tails=[...svg.querySelectorAll('#bow-art-longTail [data-ribbon-tail-side]')].map(n=>n.getAttribute('transform'));const paths=[...svg.querySelectorAll('#stems > g')].map(n=>n.querySelector('[data-living-path]').getAttribute('d')===n.querySelector('[data-stem-highlight]').getAttribute('d'));return {tails,paths};};const zero=sample(0),mid=sample(.27),end=sample(1);renderLivingScene(svg,0,base);return {zero,mid,end};});
+  const ribbon=await page.evaluate(async()=>{const svg=document.querySelector('#bouquet'),{renderLivingScene}=await import('/bouquet/living-scene.js?v=47'),base=JSON.parse(svg.dataset.livingConfig),cfg={...base,enabled:true,flowerMotion:true,wind:.85},sample=(phase)=>{renderLivingScene(svg,phase,cfg);const tails=[...svg.querySelectorAll('#bow-art-longTail [data-ribbon-tail-side]')].map(n=>n.getAttribute('transform'));const paths=[...svg.querySelectorAll('#stems > g')].map(n=>n.querySelector('[data-living-path]').getAttribute('d')===n.querySelector('[data-stem-highlight]').getAttribute('d'));return {tails,paths};};const zero=sample(0),mid=sample(.27),end=sample(1);renderLivingScene(svg,0,base);return {zero,mid,end};});
   assert.equal(ribbon.zero.tails.length,2);assert.deepEqual(ribbon.zero,ribbon.end);assert.notDeepEqual(ribbon.zero.tails,ribbon.mid.tails);assert.ok(ribbon.mid.paths.every(Boolean));await page.selectOption('#bow',beforeBow);
   // Direct duplication preserves source settings and undo; recipient link is a separate presentation.
   const countBefore=await page.locator('#blooms>.bloom').count();
@@ -204,12 +204,14 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
    await page.waitForFunction(n=>document.querySelectorAll('#blooms>.bloom').length===n,count);
    const measured=await page.evaluate(async()=>{
     const {renderLivingScene,normalizeConfig}=await import('/bouquet/living-scene.js');
-    const root=document.querySelector('#bouquet'),config=normalizeConfig(JSON.parse(root.dataset.livingConfig)),times=[];
-    for(let i=0;i<24;i++){
-     await new Promise(requestAnimationFrame);
-     const t=performance.now();renderLivingScene(root,i/24,config);times.push(performance.now()-t);
+    const root=document.querySelector('#bouquet'),config=normalizeConfig(JSON.parse(root.dataset.livingConfig)),times=[],frameIntervals=[],heapSamples=[];let previous=null;
+    for(let i=0;i<120;i++){
+     const frame=await new Promise(requestAnimationFrame);if(previous!==null)frameIntervals.push(frame-previous);previous=frame;
+     const t=performance.now();renderLivingScene(root,i/120,config);times.push(performance.now()-t);
+     if(i%30===0)heapSamples.push(performance.memory?.usedJSHeapSize??null);
     }
-    return {nodes:root.querySelectorAll('*').length,defsNodes:root.querySelector('defs').querySelectorAll('*').length,updateMs:times,meanMs:times.reduce((a,b)=>a+b,0)/times.length,heapBytes:performance.memory?.usedJSHeapSize??null};
+    const percentile=(xs,p)=>[...xs].sort((a,b)=>a-b)[Math.floor((xs.length-1)*p)];
+    return {nodes:root.querySelectorAll('*').length,defsNodes:root.querySelector('defs').querySelectorAll('*').length,updateMs:times,meanMs:times.reduce((a,b)=>a+b,0)/times.length,p95UpdateMs:percentile(times,.95),frameIntervals,p95FrameIntervalMs:percentile(frameIntervals,.95),framesOver33Ms:frameIntervals.filter(x=>x>33.4).length,heapSamples,heapBytes:performance.memory?.usedJSHeapSize??null};
    });
    perf.push({count,...measured});
    await page.locator('#preview').screenshot({path:out+'/workload-'+count+'.png'});
