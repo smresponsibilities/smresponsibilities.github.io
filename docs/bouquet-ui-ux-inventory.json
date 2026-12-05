@@ -2796,6 +2796,16 @@
       "purpose": "Dynamically mounted real recipient preview",
       "status": "batch 2 implemented; CI pending",
       "evidence": "source only"
+    },
+    {
+      "key": "catalog-reset",
+      "domId": "catalog-reset",
+      "selector": "#catalog-reset",
+      "tag": "button",
+      "source": "public/bouquet/index.html",
+      "purpose": "Clear combined asset filters and restore focus to search",
+      "status": "implemented; cross-browser verification pending",
+      "evidence": "source and authored regression"
     }
   ],
   "journeys": [

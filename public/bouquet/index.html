@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=59">
+<link rel="stylesheet" href="./studio.css?v=60">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><div id="recipient-masthead" hidden><svg id="recipient-sprig" viewBox="0 0 76 66" width="76" height="66" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 59C31 49 36 33 39 15M29 50C39 44 49 37 54 24M33 39C24 29 21 23 20 15" stroke-width="1"/><path d="M33 43C16 43 10 33 8 26C20 27 30 30 33 43ZM37 31C47 31 54 23 55 14C46 16 39 20 37 31ZM42 42C55 45 64 39 68 31C58 31 49 34 42 42ZM27 32C12 29 9 17 12 12C21 17 26 23 27 32ZM31 51C45 54 50 50 55 45C45 43 36 45 31 51Z" stroke-width=".83"/><path d="M10 28Q21 36 31 41M39 29Q48 22 53 16M45 41Q57 37 65 33M13 15Q20 23 25 29M34 50Q44 48 52 46" stroke-width=".48"/><path d="M39 16C33 15 31 10 35 7Q38 4 40 8Q45 1 48 8Q52 13 44 17Q43 21 39 16Z" stroke-width=".8"/><path d="M54 24Q58 17 63 16M56 21Q58 13 63 12M61 17Q67 17 69 12" stroke-width=".7"/><circle cx="63" cy="11.5" r="2" stroke-width=".65"/><circle cx="69" cy="11.5" r="1.6" stroke-width=".65"/><path d="M20 16Q16 8 20 4Q26 7 20 16Z" stroke-width=".75"/></g></svg><p id="recipient-kicker"></p></div><h1>Bouquet Studio</h1><p id="recipient-subtitle" hidden></p></header>
@@ -295,7 +295,7 @@
         <div class="row"><label for="library-mode">Library</label><select id="library-mode"><option value="all">All assets</option><option value="favorites">Favorites</option><option value="recent">Recently used</option></select></div><label for="library-occasion">Occasion inspiration</label><select id="library-occasion"><option value="all">Any occasion</option><option value="romance">Romance</option><option value="gratitude">Gratitude</option><option value="wedding">Wedding</option><option value="celebration">Celebration</option><option value="sympathy">Remembrance</option><option value="nature">Botanical</option></select>
         <label for="catalog-search">Find an asset</label>
         <input id="catalog-search" type="search" placeholder="Search flowers, makeup, gifts, animals…" autocomplete="off">
-        <p id="catalog-count" class="hint" aria-live="polite"></p><div id="kind" class="flower-grid"></div><label for="asset-choice">Asset details (select without adding)</label><select id="asset-choice"><option value="">Choose an asset</option></select><p id="asset-meaning" class="hint"></p><div class="row"><button id="asset-favorite" type="button" disabled>Add favorite</button><button id="asset-download" type="button" disabled>Download asset SVG</button></div>
+        <div class="catalog-results-bar"><p id="catalog-count" class="hint" role="status" aria-live="polite"></p><button type="button" id="catalog-reset" disabled>Clear filters</button></div><div id="kind" class="flower-grid"></div><label for="asset-choice">Asset details (select without adding)</label><select id="asset-choice"><option value="">Choose an asset</option></select><p id="asset-meaning" class="hint"></p><div class="row"><button id="asset-favorite" type="button" disabled>Add favorite</button><button id="asset-download" type="button" disabled>Download asset SVG</button></div>
       </fieldset>
       <fieldset class="creature-quick-panel" aria-label="Add animals and insects"><legend>Animals &amp; butterflies</legend><p class="hint">Add individual creatures directly to your bouquet.</p><div class="row"><button type="button" id="quick-woodland">Woodland animals</button><button type="button" id="quick-butterflies">Butterfly garden</button></div><label for="quick-creature-kind">Choose a creature</label><div class="row"><select id="quick-creature-kind"><option value="">Loading creatures…</option></select><button type="button" id="quick-add-creature">Add</button></div><p id="quick-creature-status" class="hint" role="status" aria-live="polite"></p><button id="browse-dynamic-assets" type="button">Browse all illustrated animals</button><button id="quick-creature-settings" type="button">Motion &amp; animal settings</button></fieldset>
       <p id="status" role="status"></p>
@@ -435,6 +435,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=86"></script>
+<script type="module" src="./studio.js?v=87"></script>
 <script type="module" src="./export.js?v=56"></script>
 </html>

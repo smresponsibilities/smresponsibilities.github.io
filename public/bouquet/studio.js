@@ -10,7 +10,7 @@ import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
-import {initEditorLocale} from './editor-locale.js?v=3';
+import {initEditorLocale} from './editor-locale.js?v=4';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -854,11 +854,13 @@ try {
   controls.kind.addEventListener('click',event=>{const tile=event.target.closest('button[data-asset-id]');if(!tile)return;const id=tile.dataset.assetId;assetChoice.value=id;recent=[id,...recent.filter(k=>k!==id)].slice(0,24);persistKeys('bouquet:recent',recent);syncAssetChoice();if(libraryMode.value==='recent')filterCatalog();});
   favoriteButton.addEventListener('click',()=>{const id=assetChoice.value;if(!byId.has(id))return;favorites=favorites.includes(id)?favorites.filter(k=>k!==id):[...favorites,id];persistKeys('bouquet:favorites',favorites);syncAssetChoice();filterCatalog();});
   document.getElementById('asset-download').addEventListener('click',()=>{const tile=byId.get(assetChoice.value);if(!tile)return;const standalone=element('svg',{viewBox:tile.querySelector('svg').getAttribute('viewBox'),width:512,height:512});const preview=element('g',{});renderAssetPreview(tile,preview);standalone.append(defs.cloneNode(true),preview);const a=document.createElement('a'),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(standalone)],{type:'image/svg+xml'}));a.href=url;a.download='bouquet-'+tile.dataset.assetType+'-'+tile.dataset.kind+'.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
+  const catalogReset=document.getElementById('catalog-reset'),catalogCategory=document.getElementById('catalog-category'),catalogSearch=document.getElementById('catalog-search');
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query)||!matchesOccasion(button.dataset,occasion.value)||(libraryMode.value==='favorites'&&!favorites.includes(button.dataset.assetId))||(libraryMode.value==='recent'&&!recent.includes(button.dataset.assetId));if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible?visible+' assets':'0 assets — no matches. Try another search or category.';
+    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query)||!matchesOccasion(button.dataset,occasion.value)||(libraryMode.value==='favorites'&&!favorites.includes(button.dataset.assetId))||(libraryMode.value==='recent'&&!recent.includes(button.dataset.assetId));if(!button.hidden)visible++;}controls.kind.scrollTop=0;const filtered=category!=='All'||query!==''||occasion.value!=='all'||libraryMode.value!=='all';catalogReset.disabled=!filtered;document.getElementById('catalog-count').textContent=visible?visible+' of '+tiles.length+' assets':'0 of '+tiles.length+' assets — no matches.';
   };
+  catalogReset.addEventListener('click',()=>{catalogCategory.value='All';catalogSearch.value='';occasion.value='all';libraryMode.value='all';filterCatalog();catalogSearch.focus({preventScroll:true});});
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
   document.getElementById('catalog-search').addEventListener('input',filterCatalog);libraryMode.addEventListener('change',filterCatalog);occasion.addEventListener('change',filterCatalog);filterCatalog();
   for(const action of ['group','ungroup','left','right','up','down','mirror'])document.getElementById('layer-'+action).addEventListener('click',()=>editLayers(action));

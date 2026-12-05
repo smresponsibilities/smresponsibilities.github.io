@@ -534,3 +534,10 @@ html:not(.gift-view) .controls .flower-tile:not([hidden]){appearance:none;-webki
 html:not(.gift-view) .flower-tile>svg{display:block;width:56px;height:56px;max-width:100%;margin:0;align-self:start}
 html:not(.gift-view) .flower-tile>span{display:block;width:100%;min-width:0;height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35;margin:0;padding:0;align-self:start}
 @media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){grid-template-rows:58px max-content;min-height:122px}html:not(.gift-view) .flower-tile>svg{width:58px;height:58px}}
+
+/* Explicit reset keeps combined search/category/library filters discoverable. */
+html:not(.gift-view) .catalog-results-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:8px 0 4px}
+html:not(.gift-view) .catalog-results-bar #catalog-count{min-width:0;flex:1;line-height:1.45}
+html:not(.gift-view) .catalog-results-bar #catalog-reset{flex:0 0 auto;max-width:55%;min-height:44px;padding-inline:9px;font-size:.78rem;white-space:normal;overflow-wrap:anywhere;border-radius:7px}
+html:not(.gift-view) #catalog-reset:disabled{opacity:.5}
+html:not(.gift-view) #catalog-reset:not(:disabled){color:#f4e6c5;border-color:#bba984}

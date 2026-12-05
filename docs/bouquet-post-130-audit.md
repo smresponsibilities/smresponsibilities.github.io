@@ -315,3 +315,5 @@ Batch 2: actual WebKit artifact 15947857044 inspected; documented 320px first-vi
 Batch 3: prior all-four gate green (47556397863). Added eight original cosmetics and two authored beauty layouts, compact licensed local stationery/reading fonts. See UI audit and competitor matrix. Exact-head verification pending; no merge/deployment.
 
 Batch 4: audited actual WebKit renders at 227a951a; three green jobs, Chromium stale stem count corrected. Targeted tile, navigation, duplicate controls, preview copy and new beauty arrangement improvements. Pending exact-head CI.
+
+Batch 5: 8 new products, 2 authored designs, strict geometry diagnostics and catalog filter reset. Prior WebKit/Firefox containment gate failed; candidate correction pending exact-head browser confirmation.
