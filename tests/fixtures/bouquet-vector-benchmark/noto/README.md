@@ -1,0 +1,1 @@
+Unmodified test-only Noto Emoji 2D SVG files from https://github.com/googlefonts/noto-emoji/tree/99701e07d3d1fe1bdbcdb14964547f0fd592966f/2D/svg . Copyright Google, Apache-2.0, upstream artwork license copied here. Analogous species/poses are thumbnail-readability benchmarks, not scientific matches. Never loaded by production.
