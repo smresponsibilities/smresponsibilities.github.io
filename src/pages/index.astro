@@ -361,9 +361,9 @@ const projects = [
         <p>Pick a generation to explore the interactive portfolio.</p>
       </div>
       <nav class="profile-links portfolio-start" aria-label="Hiring and project links">
-        <a href="/resume/">View résumé</a>
-        <a href="/projects/">See work samples</a>
-        <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>
+        <a href="/resume/">Resume</a>
+        <a href="/projects/">Projects</a>
+        <a href="mailto:shivammahajan.mail@gmail.com">Email me</a>
       </nav>
       <div class="device-native">
         <div id="generations" aria-label="Device generation"></div>
@@ -1744,18 +1744,20 @@ const projects = [
       text-shadow: 0 1px 3px #030711;
     }
     .portfolio-start {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 6px;
-      margin: 12px 12px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 12px 8px;
     }
     .portfolio-start a {
+      flex: 0 0 auto;
+      min-height: 44px;
       justify-content: center;
-      padding: 5px 3px;
-      font-size: 13px;
-      line-height: 1.25;
+      padding: 4px 10px;
+      font-size: 12px;
+      line-height: 1.2;
       text-align: center;
-      white-space: normal;
+      white-space: nowrap;
     }
     .world-backdrop::after,
     .world-backdrop[data-time=night]::after {
