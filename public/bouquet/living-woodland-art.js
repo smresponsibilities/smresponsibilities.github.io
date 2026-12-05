@@ -51,6 +51,11 @@ const pawLines=(x,y)=>g(l('M'+x+' '+y+'q-1 2 0 3m3 -3q-1 2 0 3m3 -3q-1 2 0 3','#
 // proximal anatomy. Shapes are not traced from reference photographs.
 const coat=(d,k,c,flow='down',density=.20)=>m(d,k,c,flow,density);
 const mark=(d,c,w=.7,o=.7)=>g(l(d,c,w),o);
+// A local compression region constrains the fur marks, without introducing a separately shaded thigh.
+const compressedFur=(d,k,shadow,marks,w,o)=>{
+ const id=k+'-compression';
+ return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath></defs><g data-anatomy="compressed-fur" clip-path="url(#'+id+')">'+g(p(d,shadow),.24)+mark(marks,shadow,w,o)+'</g>';
+};
 const toe=(x,y,c='#80604b')=>mark('M'+x+' '+y+'q2 1 1 4m4 -4q2 1 1 3',c,.55,.8);
 // Seated three-quarter rabbit; two visible front feet, paired muzzle planes
 // and asymmetric ears distinguish this from the old lateral pose.
@@ -66,8 +71,7 @@ function rabbit(k,lop=false){
  coat(body,k+'trunk',color)+
  coat('M-44 -13Q-31 -14 -26 -3Q-22 11 -18 21L-22 31Q-35 27 -40 16Q-45 3 -44 -13Z',k+'throat',under)+
  // The haunch is part of the trunk silhouette; shade only the compressed fur above the folded foot.
- g(p('M8 11Q8 23 22 29Q35 32 45 22Q39 34 25 35Q13 34 8 26Q3 20 8 11Z','#a57955'),.24)+
- mark('M8 12Q6 21 13 27M15 29q7 4 15 3','#765438',.54,.32)+
+ compressedFur('M8 11Q8 23 22 29Q35 32 45 22Q39 34 25 35Q13 34 8 26Q3 20 8 11Z',k+'hindfur','#a57955','M8 12Q6 21 13 27M15 29q7 4 15 3',.54,.32)+
  part('hindFeet','28 25',coat('M28 24Q38 24 40 33Q37 40 26 41L-3 42Q-12 41 -9 36Q-7 32 8 31L21 28Z',k+'hind',color)+toe(-7,36))+
  part('frontFeet','-29 12',coat('M-34 7Q-25 6 -24 15L-28 30Q-29 35 -22 36Q-18 40 -25 42L-39 42Q-44 40 -40 36L-36 28Z',k+'fore',color)+toe(-40,36))+
  part('head','-27 -16',
@@ -87,7 +91,7 @@ function lopRabbit(k){
  coat('M-34 13Q-20 9 -17 24L-20 34L-9 36Q-8 41 -21 42L-33 41Q-38 37 -34 13Z',k+'farfoot','rabbit')+
  coat('M-43 -12Q-30 -31 -12 -25Q3 -35 28 -24Q48 -13 49 9Q53 29 32 37Q12 43 -12 37L-29 32Q-43 24 -45 9Z',k+'body',fur,'down',.14)+
  p('M-39 -6Q-32 5 -26 19L-28 29Q-40 22 -43 9Z','#efe1c7')+
- g(p('M7 12Q8 25 20 31Q33 35 43 24Q35 37 20 36Q9 34 6 24Q3 17 7 12Z',shadow),.24)+mark('M7 13Q5 24 13 29M16 31q7 4 15 2',shadow,.58,.42)+
+ compressedFur('M7 12Q8 25 20 31Q33 35 43 24Q35 37 20 36Q9 34 6 24Q3 17 7 12Z',k+'hindfur',shadow,'M7 13Q5 24 13 29M16 31q7 4 15 2',.58,.42)+
  part('hindFeet','28 27',coat('M29 27Q39 29 39 35Q35 42 22 42L-4 42Q-10 40 -7 36Q0 32 15 33Z',k+'hind',fur)+toe(-5,37))+
  part('frontFeet','-32 15',coat('M-38 8Q-27 6 -26 16L-30 30Q-30 36 -23 37Q-21 42 -31 42L-44 41Q-46 37 -41 34L-40 22Z',k+'fore',fur)+toe(-41,36))+
  part('head','-30 -13',
