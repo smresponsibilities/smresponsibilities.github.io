@@ -1011,11 +1011,37 @@ function originalR8(id,c,key){
 return originalR8;
 })();
 
+function round11Artwork(id,c,key){
+ const q=v=>+v.toFixed(2),r=(i,s)=>((Math.sin(i*127.1+s*311.7)*43758.5453)%1+1)%1,m=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ const p=(d,f,s='none',w=.45)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`,e=(x,y,rx,ry,f,s='none',w=.35)=>`<ellipse cx="${q(x)}" cy="${q(y)}" rx="${q(rx)}" ry="${q(ry)}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`,g=(s,t)=>`<g transform="${t}">${s}</g>`,l=(d,s,w=.6,o=.6)=>`<g opacity="${o}">${p(d,'none',s,w)}</g>`;
+ const uid='r11-'+key,ink=m(c[0],'#4a342a',.25),light=m(c[2],'#fff7e6',.28);let defs='',art='',support='';
+ const grad=(name,stops,attrs='cx=".44" cy=".79" r=".89"',type='radial')=>{const k=uid+'-'+name;defs+=`<${type}Gradient id="${k}" ${attrs}>${stops.map(([t,f])=>`<stop offset="${t}" stop-color="${f}"/>`).join('')}</${type}Gradient>`;return `url(#${k})`;};
+ const stem=(d,w=2.8)=>l(d,'#445d36',w,1)+l(d,'#91a565',w*.39,1);
+ const leaf=(len,w)=>{let a=p(`M0 0C${-w*1.35} ${-len*.27} ${-w*1.24} ${-len*.62} 0 ${-len}C${w*1.25} ${-len*.64} ${w*1.23} ${-len*.25} 0 0Z`,'#66834c','#405d39',.55)+p(`M0 0Q${-w*.3} ${-len*.55} 0 ${-len}Q${w*.8} ${-len*.38} 0 0Z`,'#7e995a')+l(`M0 0Q${-w*.17} ${-len*.5} 0 ${-len}`,'#c5ce94',.68,.85);for(let i=1;i<=6;i++){const t=i/7,y=-len*t,x=w*Math.sin(t*Math.PI)*.76;a+=l(`M${q(-w*.13*Math.sin(t*Math.PI))} ${q(y)}Q${q(-x*.5)} ${q(y-len*.08)} ${q(-x)} ${q(y-len*.11)}M0 ${q(y)}Q${q(x*.6)} ${q(y-len*.07)} ${q(x)} ${q(y-len*.11)}`,'#b3c28c',.42,.7);}return a;};
+ if(id==='lilyValley'){
+  const white=m(c[2],'#fff9ed',.38),nodes=[[-8,60],[-10,37],[-9,16],[-4,-7],[5,-27],[17,-44],[30,-56]],bell=grad('bell',[[0,white],[.42,m(c[2],white,.45)],[.79,c[1]],[1,m(c[0],c[1],.35)]],'cx=".32" cy=".36" r=".77"');
+  support=stem('M0 76Q-4 68 -8 60')+stem('M-8 60Q-11 48 -10 37Q-11 25 -9 16Q-8 4 -4 -7Q-1 -18 5 -27Q11 -38 17 -44Q23 -51 30 -56',2.6)+g(leaf(88,15),'translate(-8 60) rotate(-24)')+g(leaf(64,10),'translate(-8 60) rotate(23)');
+  for(let i=1;i<nodes.length;i++){const [x,y]=nodes[i],xx=x+12+(i%2)*4,yy=y+3,sc=1.05-i*.105;support+=stem(`M${x} ${y}Q${x+12} ${y-12} ${xx} ${yy}`,1.15);art+=g(p('M0-1C-6-1-7 4-10 10Q-16 19-12 23Q-9 20-6 24Q-3 21 0 25Q4 20 7 24Q10 20 13 22C16 17 10 8 6 3Q4-1 0-1Z',bell,m(c[0],'#7e8667',.25),.45)+e(0,20,8,3,m(c[0],c[1],.24))+p('M-10 20Q-6 23-3 20Q0 24 4 20Q8 23 11 19L10 23Q5 21 2 25Q-3 22-6 24Z',white)+l('M-5 3Q-10 10-9 17M3 3Q8 11 9 17',white,.75,.85),`translate(${xx} ${yy}) rotate(${i%2?11:-8}) scale(${q(sc)})`);}
+  art=`<g data-anatomy="convallaria-pendant-raceme">${art}</g>`;
+ }else if(id==='hibiscus'){
+  const shapes=['M0 7C-14 3-32-8-37-27Q-43-39-34-44Q-38-54-22-50Q-15-59-4-52Q9-58 20-49Q34-53 36-39Q46-29 30-13Q19 1 0 7Z','M0 7C-16 2-38-11-38-28Q-44-37-35-44Q-30-57-17-51Q-6-60 4-51Q15-55 22-48Q40-49 39-34Q44-19 25-7Q12 3 0 7Z'];
+  for(let i=0;i<5;i++){const d=shapes[i%2],f=grad('petal-'+i,[[0,m(c[0],'#772a3b',.38)],[.25,c[0]],[.49,c[1]],[.85,m(c[1],light,.57)],[1,light]],'cx=".51" cy=".98" r=".98"'),clip=uid+'-clip-'+i;defs+=`<clipPath id="${clip}"><path d="${d}"/></clipPath>`;let veins='';for(let j=0;j<17;j++){const t=(j-8)/8;veins+=`M${q(t*2)} 4Q${q(t*22)} -15 ${q(t*30)} ${q(-43+Math.abs(t)*6)}`;}let a=p(d,f,ink,.5)+`<g clip-path="url(#${clip})">`+l(veins,c[0],.42,.28)+l('M-32-36Q-23-50-12-47Q1-54 13-48Q27-47 34-35',light,.75,.65)+'</g>';art+=g(a,`rotate(${i*72+[4,-2,7,-5,1][i]}) scale(${q(.95+r(i,5)*.15)} ${q(.91+r(i,8)*.16)})`);}
+  art+=e(0,1,11,10,m(c[0],'#742638',.45));art+=l('M0 2Q7-18 31-43','#93533b',4.8,1)+l('M0 2Q7-18 31-43','#f0c97e',2.7,1);for(let i=0;i<19;i++){const t=(i+.5)/19,x=11*t+20*t*t,y=2-45*t,side=i%2?1:-1,dx=side*(2+r(i,3)*4),dy=-2-r(i,4)*3;art+=l(`M${q(x)} ${q(y)}q${q(dx*.6)} ${q(dy*.45)} ${q(dx)} ${q(dy)}`,'#c18c3d',.7,.95)+e(x+dx,y+dy,1.55,1.18,i%3?'#efc159':'#ffdf8a','#b9803d',.25);}for(let i=0;i<5;i++){const a=i*1.256,x=31+Math.cos(a)*4,y=-43+Math.sin(a)*4;art+=l(`M31 -43L${q(x)} ${q(y)}`,'#ba4b56',1.1,1)+e(x,y,1.95,1.6,'#c85868','#a4394e',.3);}
+  support=stem('M0 76Q0 51 0 22')+g(leaf(31,11),'translate(0 67) rotate(-57)')+g(leaf(27,9),'translate(0 59) rotate(56)');
+ }else if(id==='zinnia'){
+  const count=[17,15,12];for(let k=0;k<3;k++)for(let i=0;i<count[k];i++){const a=i*360/count[k]+k*19+(r(i,k+5)-.5)*10,sz=.96-k*.16,d='M0 5C-8 2-19-6-21-20Q-25-37-15-43Q-8-46-3-42Q4-48 10-43Q20-44 23-33C30-18 17 1 0 5Z',f=grad('ray-'+k+'-'+i,[[0,m(c[0],ink,.2)],[.23,c[0]],[.5,m(c[1],c[0],.12)],[.82,m(c[1],light,.46+r(i,k+2)*.22)],[1,light]],'x1=".34" y1="1" x2=".67" y2="0"','linear');art+=g(p(d,f,ink,.38)+l('M0 2Q-12-13-13-36M1 2Q3-18 4-39M2 1Q16-15 17-34',c[0],.45,.37)+l('M-17-35Q-11-43-4-40Q6-45 16-37',light,.65,.64),`translate(${q(Math.sin(a*Math.PI/180)*5*(1-k*.24))} ${q(-Math.cos(a*Math.PI/180)*5*(1-k*.24))}) rotate(${q(a)}) scale(${q(sz*(.86+r(i,k+7)*.19))} ${q(sz*(.87+r(i,k+8)*.19))})`);}
+  const rad=11,core=grad('disc',[[0,'#d5b760'],[.52,'#c69c45'],[1,'#8b6531']],'cx=".36" cy=".28" r=".81"');art+=e(0,0,rad,rad*.93,core);for(let i=0;i<50;i++){const t=i*2.39996,rr=Math.sqrt((i+.5)/50),x=Math.cos(t)*rr*(rad-1),y=Math.sin(t)*rr*(rad-1)*.93;art+=e(x,y,1.03,1.35,i%3?'#edd080':'#a47a35','#957339',.2);if(i%3===0)art+=e(x-.2,y-.4,.3,.34,'#fff0aa');}for(let i=0;i<16;i++){const a=i*360/16;art+=g(p('M-1.4 2Q-3-1-2-3L0-5L2-3Q3-1 1.4 2Z','#e4b84e','#a27a3b',.32)+e(0,-2,.48,.55,'#f7e8a0'),`rotate(${a}) translate(0 -10)`);}
+  support=stem('M0 76Q0 49 0 24')+g(leaf(33,9),'translate(0 65) rotate(-54)')+g(leaf(29,8),'translate(0 58) rotate(51)');
+ }else throw Error('Unsupported Round 11 flower '+id);
+ return `<defs>${defs}</defs><g id="${key}-art" data-r11-profile="${id}"><g data-attachment="botanical" data-joint="0 76" data-local-support="">${support}</g>${art}</g>`;
+}
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
  if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  if(options.stage!=='bud'&&options.stage!=='half'&&['calla','craspedia','delphinium','stock','anthurium','cosmos','strawflower','queenAnne'].includes(id))return round8Artwork(id,c,key);
+ if(options.stage!=='bud'&&options.stage!=='half'&&['lilyValley','hibiscus','zinnia'].includes(id))return round11Artwork(id,c,key);
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
