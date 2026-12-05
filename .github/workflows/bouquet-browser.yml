@@ -5,6 +5,7 @@ on:
       - 'public/bouquet/**'
       - 'public/floral/**'
       - 'tests/bouquet-*.mjs'
+      - 'services/bouquet-hosted/**'
       - '.github/workflows/bouquet-browser.yml'
 permissions:
   contents: read
@@ -24,7 +25,7 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
       - name: SVG catalog and export regressions
-        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs tests/bouquet-guide.test.mjs tests/bouquet-private.test.mjs
+        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs tests/bouquet-guide.test.mjs tests/bouquet-private.test.mjs tests/bouquet-hosted.test.mjs
       - name: Checkout immediate pre-redraw animal source
         uses: actions/checkout@v5
         with:

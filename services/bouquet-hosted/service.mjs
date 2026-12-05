@@ -1,0 +1,83 @@
+import {createServer} from 'node:http';
+import {DatabaseSync} from 'node:sqlite';
+import {randomBytes,createHash,timingSafeEqual} from 'node:crypto';
+import {normalizeConfig} from '../../public/bouquet/living-scene.js';
+const DAY=86400000,MAX_BODY=1250000,id=()=>randomBytes(18).toString('base64url'),secret=()=>randomBytes(32).toString('base64url'),hash=s=>createHash('sha256').update(s).digest('hex');
+const safeEqual=(a,b)=>typeof a==='string'&&typeof b==='string'&&timingSafeEqual(Buffer.from(hash(a),'hex'),Buffer.from(hash(b),'hex'));
+const plain=x=>x&&typeof x==='object'&&!Array.isArray(x);
+const num=(x,min,max)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max;
+const tokenPattern=/^[A-Za-z0-9_-]{24,80}$/;
+class HttpError extends Error{constructor(status,message){super(message);this.status=status;}}
+const bad=(message,status=400)=>{throw new HttpError(status,message);};
+const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max&&!/[\u0000-\u001f\u007f]/.test(v);
+function boundedDesign(d){if(!plain(d)||d.v!==1||!Array.isArray(d.stems)||d.stems.length>60||Buffer.byteLength(JSON.stringify(d))>100000)bad('Invalid design.');return d;}
+const wraps=['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen','ceramic-vase','wicker-basket'];
+const backgrounds=['forest','cream','rose','night','white','sage','gallery'];
+const label=/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/;
+// Only authored composition fields enter the public queue. No recipient name,
+// letter, card message, personal photo, voice, handwriting, or extra properties.
+export function publicDesign(d){boundedDesign(d);if(!label.test(d.preset)||!wraps.includes(d.wrap)||!label.test(d.bow)||!backgrounds.includes(d.background)||!num(d.bowScale,.55,1.25)||!num(d.bowOffset,-20,12))bad('Invalid composition.');
+ const stems=d.stems.map(s=>{if(!Array.isArray(s)||s.length!==8||typeof s[0]!=='string'||!label.test(s[0])||!num(s[1],36,444)||!num(s[2],56,430)||!num(s[3],-360,360)||![null,'face','angle','side'].includes(s[4])||!num(s[5],.25,1.5)||typeof s[6]!=='string'||!label.test(s[6])||!['open','bud','half'].includes(s[7]))bad('Invalid public stem.');return s.slice();});
+ const result={v:1,preset:d.preset,wrap:d.wrap,bow:d.bow,background:d.background,bowScale:d.bowScale,bowOffset:d.bowOffset,message:'',stems,living:normalizeConfig(d.living)};
+ for(const [k,min,max] of [['wrapHue',-180,180],['bowHue',-180,180],['bowTails',.4,1.25]])if(num(d[k],min,max))result[k]=d[k];
+ if(typeof d.lining==='string'&&label.test(d.lining))result.lining=d.lining;
+ if(Array.isArray(d.stemOptions)&&d.stemOptions.length===stems.length)result.stemOptions=d.stemOptions.map(o=>({mirror:o?.mirror===true,locked:o?.locked===true,group:Number.isInteger(o?.group)&&num(o.group,0,60)?o.group:0}));
+ return result;
+}
+function vaultEntries(entries){if(!Array.isArray(entries)||entries.length>12)bad('Up to 12 saved designs.');const seen=new Set();return entries.map(e=>{if(!plain(e)||!text(e.name,60)||!text(e.id,80)||seen.has(e.id))bad('Invalid saved design.');seen.add(e.id);return {id:e.id,name:e.name,design:boundedDesign(e.design)};});}
+function payload(p){if(!plain(p))bad('Invalid gift.');if(p.type==='design')return {type:'design',design:boundedDesign(p.design)};if(p.type==='protected'&&typeof p.data==='string'&&p.data.length>=60&&p.data.length<=29980&&/^[A-Za-z0-9_-]+$/.test(p.data))return {type:'protected',data:p.data};bad('Invalid gift payload.');}
+const sendJson=(res,status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'"});res.end(JSON.stringify(data));};
+async function readJson(req){if(!/^application\/json(?:;|$)/i.test(req.headers['content-type']||''))bad('JSON required.',415);const declared=Number(req.headers['content-length']||0);if(declared>MAX_BODY)bad('Request too large.',413);let size=0,parts=[];for await(const b of req){size+=b.length;if(size>MAX_BODY)bad('Request too large.',413);parts.push(b);}let value;try{value=JSON.parse(Buffer.concat(parts).toString('utf8'));}catch{bad('Invalid JSON.');}if(!plain(value))bad('JSON object required.');return value;}
+export function createHostedService({dbPath,origin,appUrl,joinCode,adminToken,sendEmail=null,now=()=>Date.now(),maxWorkspaces=500}){
+ if(typeof joinCode!=='string'||joinCode.length<16||typeof adminToken!=='string'||adminToken.length<32)throw Error('Configure strong join and moderation secrets.');
+ const allowed=new URL(origin);if(allowed.origin!==origin||!['https:','http:'].includes(allowed.protocol)||allowed.protocol==='http:'&&!['127.0.0.1','localhost'].includes(allowed.hostname))throw Error('Use an HTTPS frontend origin (loopback permitted for tests).');
+ const app=new URL(appUrl);if(app.origin!==origin||app.search||app.hash)throw Error('appUrl must be a clean URL on the allowed frontend.');
+ const db=new DatabaseSync(dbPath);db.exec('PRAGMA foreign_keys=ON; PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000;');
+ db.exec("CREATE TABLE IF NOT EXISTS workspaces(id TEXT PRIMARY KEY,token_hash TEXT UNIQUE NOT NULL,version INTEGER NOT NULL DEFAULT 0,vault TEXT NOT NULL DEFAULT '[]',created INTEGER NOT NULL); CREATE TABLE IF NOT EXISTS gifts(id TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,payload TEXT NOT NULL,created INTEGER NOT NULL,opens INTEGER NOT NULL,expires INTEGER NOT NULL,revoked INTEGER NOT NULL DEFAULT 0); CREATE TABLE IF NOT EXISTS gallery(id TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,title TEXT NOT NULL,design TEXT NOT NULL,created INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('pending','approved','rejected'))); CREATE TABLE IF NOT EXISTS deliveries(id TEXT PRIMARY KEY,owner TEXT NOT NULL REFERENCES workspaces(id) ON DELETE CASCADE,gift TEXT NOT NULL REFERENCES gifts(id) ON DELETE CASCADE,email TEXT,send_at INTEGER NOT NULL,created INTEGER NOT NULL,status TEXT NOT NULL CHECK(status IN ('queued','sending','sent','uncertain','canceled')),completed INTEGER); CREATE INDEX IF NOT EXISTS delivery_due ON deliveries(status,send_at);");
+ // A process crash during external delivery is ambiguous. Never auto-resend.
+ db.prepare("UPDATE deliveries SET status='uncertain',email=NULL,completed=? WHERE status='sending'").run(now());
+ const rate=new Map();function throttle(req,bucket,limit,windowMs){const key=(req.socket.remoteAddress||'unknown')+':'+bucket,t=now();if(rate.size>10000)for(const [k,v] of rate)if(v.until<=t)rate.delete(k);if(rate.size>10000&&!rate.has(key))bad('Busy. Try later.',429);let v=rate.get(key);if(!v||v.until<=t){v={count:0,until:t+windowMs};rate.set(key,v);}if(++v.count>limit)bad('Rate limit. Try later.',429);}
+ const bearer=req=>{const m=/^Bearer ([A-Za-z0-9_-]{24,128})$/.exec(req.headers.authorization||'');if(!m)bad('Workspace credential required.',401);return m[1];};
+ const owner=req=>{const token=bearer(req),row=db.prepare('SELECT id,version,vault FROM workspaces WHERE token_hash=?').get(hash(token));if(!row)bad('Workspace credential invalid.',401);return row;};
+ const admin=req=>{if(!safeEqual(bearer(req),adminToken))bad('Moderator credential invalid.',403);};
+ const ownedGift=(key,workspace)=>{const g=db.prepare('SELECT * FROM gifts WHERE id=? AND owner=?').get(key,workspace);if(!g)bad('Gift not found.',404);return g;};
+ const publicUrl=key=>{const u=new URL(app.href);u.searchParams.set('view','gift');u.hash='bouquet-hosted='+key;return u.href;};
+ const count=(sql,...params)=>Number(db.prepare(sql).get(...params).n);
+ const giftSummary=g=>({id:g.id,created:g.created,opens:g.opens,expires:g.expires,revoked:!!g.revoked,url:publicUrl(g.id)});
+ const server=createServer(async(req,res)=>{try{
+  if(req.headers.origin&&req.headers.origin!==origin)bad('Origin not permitted.',403);
+  if(req.headers.origin===origin){res.setHeader('Access-Control-Allow-Origin',origin);res.setHeader('Vary','Origin');}
+  if(req.method==='OPTIONS'){res.writeHead(204,{'Access-Control-Allow-Methods':'GET, POST, PUT, DELETE, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type','Access-Control-Max-Age':'600','Cache-Control':'no-store'});return res.end();}
+  throttle(req,'general',240,60000);const path=new URL(req.url,'http://local').pathname,method=req.method,t=now(),json=(status,x)=>sendJson(res,status,x);
+  if(method==='GET'&&path==='/v1/status')return json(200,{version:1,email:!!sendEmail,registration:true});
+  if(method==='POST'&&path==='/v1/workspaces'){throttle(req,'join',10,DAY);const body=await readJson(req);if(!safeEqual(body.joinCode,joinCode))bad('Invalid invitation.',403);if(count('SELECT count(*) n FROM workspaces')>=maxWorkspaces)bad('Workspace capacity reached.',429);const key=id(),token=secret();db.prepare('INSERT INTO workspaces(id,token_hash,created) VALUES(?,?,?)').run(key,hash(token),t);return json(201,{token,version:0});}
+  if(method==='DELETE'&&path==='/v1/workspace'){const o=owner(req);db.prepare('DELETE FROM workspaces WHERE id=?').run(o.id);return json(200,{deleted:true});}
+  if(path==='/v1/vault'&&['GET','PUT'].includes(method)){const o=owner(req);if(method==='GET')return json(200,{version:o.version,entries:JSON.parse(o.vault)});const body=await readJson(req);if(!Number.isInteger(body.version)||body.version!==o.version)bad('Vault changed on another device; load before saving.',409);const entries=vaultEntries(body.entries),raw=JSON.stringify(entries);if(Buffer.byteLength(raw)>1200000)bad('Vault too large.',413);const change=db.prepare('UPDATE workspaces SET vault=?,version=version+1 WHERE id=? AND version=?').run(raw,o.id,body.version);if(!change.changes)bad('Vault changed; reload.',409);return json(200,{version:body.version+1});}
+  if(path==='/v1/gifts'&&method==='POST'){const o=owner(req),body=await readJson(req),p=payload(body.payload),opens=body.opens??t,expires=body.expires;if(!Number.isSafeInteger(opens)||!Number.isSafeInteger(expires)||opens<t-60000||expires<=Math.max(t,opens)||expires>t+366*DAY)bad('Invalid opening or expiration date.');if(count('SELECT count(*) n FROM gifts WHERE owner=?',o.id)>=100)bad('Gift limit reached. Delete old gifts.',429);const key=id();db.prepare('INSERT INTO gifts(id,owner,payload,created,opens,expires) VALUES(?,?,?,?,?,?)').run(key,o.id,JSON.stringify(p),t,opens,expires);return json(201,{id:key,url:publicUrl(key),opens,expires});}
+  if(method==='GET'&&path==='/v1/gifts'){const o=owner(req);return json(200,{gifts:db.prepare('SELECT * FROM gifts WHERE owner=? ORDER BY created DESC LIMIT 100').all(o.id).map(giftSummary)});}
+  let match=/^\/v1\/gifts\/([A-Za-z0-9_-]{24})$/.exec(path);
+  if(match&&method==='GET'){const g=db.prepare('SELECT * FROM gifts WHERE id=?').get(match[1]);if(!g||g.revoked||g.expires<=t)bad('Gift unavailable or expired.',404);if(g.opens>t)return json(425,{error:'This gift has not opened yet.',opens:g.opens});return json(200,{payload:JSON.parse(g.payload),expires:g.expires});}
+  if(match&&method==='DELETE'){const o=owner(req);ownedGift(match[1],o.id);db.prepare("UPDATE deliveries SET status='canceled',email=NULL,completed=? WHERE gift=? AND status='queued'").run(t,match[1]);db.prepare('DELETE FROM gifts WHERE id=? AND owner=?').run(match[1],o.id);return json(200,{deleted:true});}
+  if(path==='/v1/gallery'&&method==='GET'){const q=new URL(req.url,'http://local').searchParams,page=Number(q.get('page')||0);if(!Number.isInteger(page)||page<0||page>1000)bad('Invalid page.');const rows=db.prepare("SELECT id,title,design,created FROM gallery WHERE status='approved' ORDER BY created DESC,id LIMIT 24 OFFSET ?").all(page*24);return json(200,{entries:rows.map(x=>({...x,design:JSON.parse(x.design)})),more:rows.length===24});}
+  if(path==='/v1/gallery'&&method==='POST'){const o=owner(req),body=await readJson(req);if(body.consent!==true||!text(body.title,80))bad('Explicit public-sharing consent and title required.');if(count('SELECT count(*) n FROM gallery WHERE owner=?',o.id)>=20)bad('Gallery submission limit reached.',429);const key=id(),design=publicDesign(body.design);db.prepare("INSERT INTO gallery(id,owner,title,design,created,status) VALUES(?,?,?,?,?,'pending')").run(key,o.id,body.title.trim(),JSON.stringify(design),t);return json(201,{id:key,status:'pending'});}
+  if(path==='/v1/gallery/mine'&&method==='GET'){const o=owner(req);return json(200,{entries:db.prepare('SELECT id,title,status,created FROM gallery WHERE owner=? ORDER BY created DESC').all(o.id)});}
+  match=/^\/v1\/gallery\/([A-Za-z0-9_-]{24})$/.exec(path);if(match&&method==='DELETE'){const o=owner(req),v=db.prepare('DELETE FROM gallery WHERE id=? AND owner=?').run(match[1],o.id);if(!v.changes)bad('Submission not found.',404);return json(200,{deleted:true});}
+  if(path==='/v1/moderation'&&method==='GET'){admin(req);return json(200,{entries:db.prepare("SELECT id,title,design,created FROM gallery WHERE status='pending' ORDER BY created LIMIT 100").all().map(x=>({...x,design:JSON.parse(x.design)}))});}
+  match=/^\/v1\/moderation\/([A-Za-z0-9_-]{24})$/.exec(path);if(match&&method==='PUT'){admin(req);const body=await readJson(req);if(!['approved','rejected'].includes(body.status))bad('Invalid moderation result.');const v=db.prepare('UPDATE gallery SET status=? WHERE id=?').run(body.status,match[1]);if(!v.changes)bad('Submission not found.',404);return json(200,{status:body.status});}
+  if(path==='/v1/deliveries'&&method==='POST'){if(!sendEmail)bad('Email delivery is disabled.',503);const o=owner(req),body=await readJson(req);if(body.consent!==true||typeof body.email!=='string'||body.email.length>254||!/^[A-Za-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+$/.test(body.email))bad('A single consenting recipient email is required.');const g=ownedGift(body.gift,o.id);if(g.revoked||!Number.isSafeInteger(body.sendAt)||body.sendAt<t-60000||body.sendAt>=g.expires||body.sendAt>t+366*DAY)bad('Invalid delivery time.');if(count('SELECT count(*) n FROM deliveries WHERE owner=? AND created>=?',o.id,t-DAY)>=5||count("SELECT count(*) n FROM deliveries WHERE owner=? AND status='queued'",o.id)>=20)bad('Delivery quota reached.',429);const key=id();db.prepare("INSERT INTO deliveries(id,owner,gift,email,send_at,created,status) VALUES(?,?,?,?,?,?,'queued')").run(key,o.id,g.id,body.email,body.sendAt,t);return json(201,{id:key,status:'queued'});}
+  if(path==='/v1/deliveries'&&method==='GET'){const o=owner(req);return json(200,{entries:db.prepare('SELECT id,gift,send_at,status,completed FROM deliveries WHERE owner=? ORDER BY created DESC LIMIT 100').all(o.id)});}
+  match=/^\/v1\/deliveries\/([A-Za-z0-9_-]{24})$/.exec(path);if(match&&method==='DELETE'){const o=owner(req),v=db.prepare("UPDATE deliveries SET status='canceled',email=NULL,completed=? WHERE id=? AND owner=? AND status='queued'").run(t,match[1],o.id);if(!v.changes)bad('Only queued deliveries can be canceled.',409);return json(200,{canceled:true});}
+  bad('Not found.',404);
+ }catch(e){if(!res.headersSent)sendJson(res,e instanceof HttpError?e.status:500,{error:e instanceof HttpError?e.message:'Service unavailable.'});else res.end();}});
+ server.requestTimeout=20000;server.headersTimeout=10000;server.maxHeadersCount=50;
+ let running=false;
+ async function runDue(){if(running)return;running=true;try{
+  const t=now();db.prepare("UPDATE deliveries SET status='canceled',email=NULL,completed=? WHERE status='queued' AND gift IN (SELECT id FROM gifts WHERE revoked=1 OR expires<=?)").run(t,t);db.prepare('DELETE FROM gifts WHERE expires<=? AND id NOT IN (SELECT gift FROM deliveries WHERE status IN (\'sending\',\'queued\'))').run(t);
+  if(!sendEmail)return;const rows=db.prepare("SELECT d.*,g.expires,g.revoked FROM deliveries d JOIN gifts g ON d.gift=g.id WHERE d.status='queued' AND d.send_at<=? ORDER BY d.send_at LIMIT 10").all(t);
+  for(const row of rows){const current=db.prepare('SELECT revoked,expires FROM gifts WHERE id=?').get(row.gift);if(!current||current.revoked||current.expires<=now())continue;if(!db.prepare("UPDATE deliveries SET status='sending' WHERE id=? AND status='queued'").run(row.id).changes)continue;
+   try{await sendEmail({to:row.email,url:publicUrl(row.gift),idempotencyKey:'bouquet-'+row.id});db.prepare("UPDATE deliveries SET status='sent',email=NULL,completed=? WHERE id=?").run(now(),row.id);}
+   catch{db.prepare("UPDATE deliveries SET status='uncertain',email=NULL,completed=? WHERE id=?").run(now(),row.id);}
+  }
+ }finally{running=false;}}
+ return {server,runDue,close:async()=>{if(server.listening)await new Promise(resolve=>server.close(resolve));db.close();}};
+}
