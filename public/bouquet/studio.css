@@ -321,3 +321,32 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 #gift-view button:focus-visible,#gift-view a:focus-visible,#gift-view summary:focus-visible{outline:2px solid var(--gift-ink);outline-offset:4px}
 @media(max-width:420px){.gift-view #bouquet{max-height:68vh}.gift-view #recipient-masthead:not([hidden]){gap:6px;margin-bottom:10px}.gift-view #gift-view:not([hidden]){margin-top:18px}.gift-view header h1{font-size:clamp(1.75rem,6.5vw,2.15rem)}}
 @media(prefers-reduced-motion:reduce){.gift-view #preview:not([hidden]){animation:none}}
+
+/* Recipient refinement from actual WebKit #94 captures: artwork first, light paper framing,
+   compact greetings, no repeated oversized UI panels. No changes to bouquet geometry. */
+.gift-view body{background:radial-gradient(ellipse at 50% 2%,var(--gift-halo),transparent 65%),repeating-linear-gradient(112deg,transparent 0 5px,#7d694503 5px 6px),var(--gift-page)}
+.gift-view main{max-width:780px;padding:clamp(23px,4.4vw,46px) clamp(14px,4.5vw,38px) 42px;min-height:100dvh;box-sizing:border-box}
+.gift-view header{margin-bottom:clamp(16px,3.2vw,26px)}
+.gift-view #recipient-masthead:not([hidden]){gap:5px;margin-bottom:8px}
+.gift-view #recipient-masthead svg{width:90px;height:19px}
+.gift-view #recipient-kicker{font-size:.66rem;letter-spacing:.12em}
+.gift-view header h1{font-size:clamp(1.85rem,5vw,2.8rem);line-height:1.18;letter-spacing:-.035em}
+.gift-view #recipient-subtitle:not([hidden]){max-width:31ch;margin:10px auto 0;font:400 .98rem/1.65 Georgia,serif}
+.gift-view:not(.recipient-opened) #gift-view:not([hidden]){margin:clamp(20px,5vh,48px) auto 0;gap:18px}
+.gift-view:not(.recipient-opened) #gift-reveal-art{filter:drop-shadow(0 12px 14px var(--gift-shadow))}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"]{padding:clamp(20px,5vw,42px) 12px}
+.gift-view #preview{border:1px solid var(--gift-line);border-radius:3px;box-shadow:0 2px 2px var(--gift-shadow),0 16px 35px var(--gift-shadow)}
+.gift-view #gift-view:not([hidden]){gap:15px;margin-top:18px}
+#gift-view #gift-letter-chapter:not([hidden]){border-radius:3px;padding:clamp(24px,6vw,40px);box-shadow:inset 0 0 0 5px var(--gift-paper),inset 0 0 0 6px var(--gift-line),0 5px 17px var(--gift-shadow)}
+#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:4px 12px 10px;gap:8px;background:transparent;box-shadow:none;border:0;color:var(--gift-ink)}
+#gift-view #gift-letter-chapter.gift-short-note h2{font:500 .65rem/1.4 system-ui,sans-serif;letter-spacing:.1em;color:var(--gift-muted)}
+#gift-view #gift-letter-chapter.gift-short-note h2::after{width:22px;margin:7px auto 0;background:var(--gift-line)}
+#gift-view #gift-letter-chapter.gift-short-note #gift-note{font:400 clamp(1.25rem,4.5vw,1.65rem)/1.45 Georgia,serif;color:var(--gift-ink);max-width:34ch}
+#gift-view #gift-letter-chapter.gift-short-note #gift-from{color:var(--gift-muted);font-size:.98rem}
+#gift-view #gift-edit:not([hidden]){margin-top:4px;padding:10px 12px 4px;font-size:.8rem}
+#gift-view .gift-chapter-card h2{letter-spacing:.1em}
+#gift-view #gift-meaning-card{overflow-wrap:anywhere}
+#gift-view #gift-meaning-list li+li{margin-top:7px}
+#gift-view #gift-story-actions{position:relative;gap:8px}
+@media(max-width:420px){.gift-view header h1{font-size:clamp(1.65rem,6.5vw,2rem)}.gift-view main{padding-inline:14px}.gift-view #gift-view:not([hidden]){margin-top:14px}.gift-view #preview{box-shadow:0 2px 3px var(--gift-shadow),0 9px 22px var(--gift-shadow)}}
+@media(max-width:340px){#gift-view #gift-letter-chapter:not([hidden]){padding:21px 17px}#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:4px 8px 10px}.gift-view #gift-reveal-art{max-width:100%}}
