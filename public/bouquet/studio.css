@@ -494,3 +494,35 @@ html:not(.gift-view) .controls .flower-tile{font-size:.81rem}
 html:lang(hi) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif Devanagari","Nirmala UI","Kohinoor Devanagari",serif!important;letter-spacing:normal}
 html:lang(ja) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:normal}
 @media(max-width:420px){.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(1.95rem,7.9vw,2.65rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.6rem,6.4vw,2.15rem)}html:not(.gift-view) header h1{font-size:clamp(2rem,7.5vw,2.6rem)}}
+
+/* Visual nitpick pass, based on WebKit artifact 15950547531. */
+html:not(.gift-view) .flower-grid{grid-auto-rows:minmax(114px,auto);align-items:stretch;align-content:start;gap:8px;padding:4px}
+html:not(.gift-view) .controls .flower-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:114px;height:auto;padding:9px 5px;background:#19271f;line-height:1.35;white-space:normal;overflow-wrap:break-word}
+html:not(.gift-view) .flower-tile svg{flex:0 0 56px;width:56px;height:56px;max-width:100%}
+html:not(.gift-view) .flower-tile>span{display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center}
+html:not(.gift-view) .flower-tile:hover:not(:disabled),html:not(.gift-view) .flower-tile:focus-visible{background:#314437;border-color:#e2d3b3}
+html:not(.gift-view) .controls select,html:not(.gift-view) .controls input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),html:not(.gift-view) .controls textarea{border-radius:7px}
+html:not(.gift-view) .workspace-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html:not(.gift-view) .workspace-nav button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:6px 5px}
+html:not(.gift-view) .workspace-nav button[data-jump="share-url"]{background:#e8d6af;color:#24352a;font-weight:700;border-color:#e8d6af}
+html:not(.gift-view) .controls label[for="arrangement"]{font-size:1.04rem}
+html:not(.gift-view) .controls #arrangement{min-height:48px;border-color:#ad9d7b}
+html:not(.gift-view) .controls details{border-color:#4b5c4d}
+html:not(.gift-view) .controls #inspiration-panel>summary{color:#f0dfba}
+html:not(.gift-view) .controls #gift-preview-open{background:#30463a}
+html:not(.gift-view) .gift-preview-toolbar h3{font-size:1.65rem}
+@media(min-width:761px){html:not(.gift-view) .studio-toolbar{display:none}}
+@media(max-width:760px){
+ html:not(.gift-view) .workspace-nav{overflow:visible;position:static;padding:6px 0 10px}
+ html:not(.gift-view) .workspace-nav button{font-size:.78rem;min-height:44px}
+ html:not(.gift-view) .studio.canvas-focused .workspace-nav{position:sticky;top:0;min-height:0}
+ html:not(.gift-view) .studio.canvas-focused .studio-toolbar{display:none}
+ html:not(.gift-view) .studio:not(.canvas-focused) #bouquet{max-height:34dvh}
+ html:not(.gift-view) .studio-toolbar .preview-link{margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
+ html:not(.gift-view) .controls .flower-tile{min-height:122px}
+ html:not(.gift-view) .flower-grid{grid-auto-rows:minmax(122px,auto)}
+ html:not(.gift-view) .flower-tile svg{flex-basis:58px;width:58px;height:58px}
+}
+@media(min-width:860px){
+ .gift-view.recipient-opened #recipient-presentation:not(.recipient-spread){max-width:min(650px,calc((100dvh - 185px)*.8 + 54px))}
+}

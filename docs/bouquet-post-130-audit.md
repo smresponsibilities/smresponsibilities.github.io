@@ -313,3 +313,5 @@ Baseline actual WebKit artifact 15945831890 reviewed. See docs/bouquet-ui-ux-aud
 Batch 2: actual WebKit artifact 15947857044 inspected; documented 320px first-viewport issue. Local recipient preview, viewport-height-aware mobile canvas, and language selector placement candidate implemented; see new UI audit for limitations. No merge or deploy.
 
 Batch 3: prior all-four gate green (47556397863). Added eight original cosmetics and two authored beauty layouts, compact licensed local stationery/reading fonts. See UI audit and competitor matrix. Exact-head verification pending; no merge/deployment.
+
+Batch 4: audited actual WebKit renders at 227a951a; three green jobs, Chromium stale stem count corrected. Targeted tile, navigation, duplicate controls, preview copy and new beauty arrangement improvements. Pending exact-head CI.

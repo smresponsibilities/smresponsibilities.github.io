@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===228&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===236&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
