@@ -153,6 +153,9 @@ test('walking support toes hold world coordinates through each stance and hip tr
   for(let j=0;j<=960;j++){
    const p=woodlandMotion(kind,j/960,0),q=woodlandFootPose(kind,i,p,origin,scale);
    assert.ok(q&&q.scale>=.78&&q.scale<=1.22&&Math.abs(q.angle)<=25,kind);
+   const a=q.angle*Math.PI/180,dx=q.contact[0]-origin[0],dy=q.contact[1]-origin[1],fx=origin[0]+q.scale*(dx*Math.cos(a)-dy*Math.sin(a)),fy=origin[1]+q.scale*(dx*Math.sin(a)+dy*Math.cos(a)),v=42+(fy-42)*p.stretch,z=p.tilt*Math.PI/180;
+   const error=Math.hypot(fx*Math.cos(z)-v*Math.sin(z)-q.worldTarget[0],fx*Math.sin(z)+v*Math.cos(z)-q.worldTarget[1]);
+   if(!q.limited)assert.ok(error<1e-7,kind+' solved contact mismatch');else assert.ok(Number.isFinite(error),kind);
    const x=p.x+q.worldTarget[0]*scale;
    if(prev&&!prev.swing&&!q.swing)assert.ok(Math.abs(x-prev.x)<1e-7,kind+' stance target slipped');
    if(q.swing)swing++;else stance++;
