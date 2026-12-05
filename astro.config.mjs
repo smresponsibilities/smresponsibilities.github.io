@@ -12,7 +12,7 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      customPages: ['https://shivammahajan.com/linkedin-business-card-animation/'],
+      customPages: ['https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/'],
       serialize(item) {
         if (hiringPaths.has(new URL(item.url).pathname)) {
           return { ...item, lastmod: hiringProfilesUpdated };
