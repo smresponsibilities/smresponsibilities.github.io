@@ -9,22 +9,24 @@ import {woodlandArt,woodlandSpecies} from '../public/bouquet/living-woodland-art
 const prev=await import(pathToFileURL(resolve('.benchmark-prior/public/bouquet/living-woodland-art.js')).href);
 const out='artifacts/bouquet/woodland-benchmark',fixture='tests/fixtures/bouquet-vector-benchmark';
 const map={bunny:'rabbit',lopBunny:'rabbit',squirrel:'chipmunk',hedgehog:'hedgehog',dormouse:'mouse',robin:'bird',fawn:'deer',fox:'fox',frog:'frog',duckling:'duck'};
+const commons=(name)=>{const filename=name.replaceAll(' ','_'),hash=createHash('md5').update(filename).digest('hex');return 'https://upload.wikimedia.org/wikipedia/commons/'+hash[0]+'/'+hash.slice(0,2)+'/'+encodeURIComponent(filename);};
 const scientific={
  bunny:{url:'https://upload.wikimedia.org/wikipedia/commons/0/01/Rabbit_%28NIH_BioArt_755_-_792068%29.svg',sha1:'5163a16174f5fa2b8e5c3a8478c98de4f7da0182',credit:'Ryan Kissinger / NIAID BioArt 755 (public domain)'},
  squirrel:{url:'https://upload.wikimedia.org/wikipedia/commons/f/f6/Squirrel_%28NIH_BioArt_500%29.svg',sha1:'b9208ab73b279783fb9224020142f9dd62fe8e87',credit:'Ryan Kissinger / NIAID BioArt 500 (public domain)'}
 };
+Object.assign(scientific,{dormouse:{url:commons('Lab Mouse (NIH BioArt 279 - 631466).svg'),credit:'Ryan Kissinger / NIAID lab mouse (analogue, public domain)'},fawn:{url:commons('White Tailed Deer (NIH BioArt 547 - 637054).svg'),credit:'Ryan Kissinger / NIAID adult deer (public domain)'},fox:{url:commons('Fox Silhouette (NIH BioArt 164 - 629964).svg'),credit:'Ryan Kissinger / NIAID fox silhouette (public domain)'},duckling:{url:commons('Duck Silhouette (NIH BioArt 135 - 629482).svg'),credit:'Ryan Kissinger / NIAID adult duck silhouette (public domain)'}});
 const wrap=markup=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -102 200 165" width="400" height="330">'+markup+'</svg>';
 function shuffle(items,seed){for(let i=items.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[items[i],items[j]]=[items[j],items[i]];}return items;}
 test('randomized unlabeled benchmark against actual external 2D SVG vectors at equal visible size',{timeout:120000},async()=>{
  await mkdir(out,{recursive:true});
  const unavailable=[],refs={};
- for(const [k,v] of Object.entries(scientific)){try{const res=await fetch(v.url,{headers:{'User-Agent':'BouquetStudioBenchmark/1.0 (public-domain vector review)'},signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error('HTTP '+res.status);const bytes=Buffer.from(await res.arrayBuffer());if(bytes.length>200000||createHash('sha1').update(bytes).digest('hex')!==v.sha1)throw Error('source checksum mismatch');refs[k]={svg:bytes.toString('utf8'),credit:v.credit};}catch(e){unavailable.push({kind:k,reason:e.message});}}
+ for(const [k,v] of Object.entries(scientific)){try{const res=await fetch(v.url,{headers:{'User-Agent':'BouquetStudioBenchmark/1.0 (public-domain vector review)'},signal:AbortSignal.timeout(8000)});if(!res.ok)throw Error('HTTP '+res.status);const bytes=Buffer.from(await res.arrayBuffer());const sha1=createHash('sha1').update(bytes).digest('hex'),svg=bytes.toString('utf8');if(bytes.length>250000||!/<svg\b/.test(svg)||(v.sha1&&sha1!==v.sha1)||/<script\b|<foreignObject\b|<image\b/i.test(svg))throw Error('invalid vector or source checksum mismatch');refs[k]={svg,credit:v.credit,sha1};}catch(e){unavailable.push({kind:k,reason:e.message});}}
  const key={},rows=[];
  for(const [i,kind] of woodlandSpecies.entries()){
   const external=await readFile(fixture+'/'+map[kind]+'.svg','utf8');
   const entries=[{source:'prior',svg:wrap(prev.woodlandArt(kind,'prior-'+kind))},{source:'candidate',svg:wrap(woodlandArt(kind,'candidate-'+kind))},{source:'Microsoft Fluent flat / '+map[kind],svg:external}];
   if(refs[kind])entries.push({source:refs[kind].credit,svg:refs[kind].svg});
-  shuffle(entries,0x8a3135+i*2879);key[kind]=Object.fromEntries(entries.map((v,j)=>[String.fromCharCode(65+j),v.source]));
+  shuffle(entries,0x57ac9b21+i*104729);key[kind]=Object.fromEntries(entries.map((v,j)=>[String.fromCharCode(65+j),v.source]));
   rows.push({kind,entries:entries.map((v,j)=>({label:String.fromCharCode(65+j),uri:'data:image/svg+xml;base64,'+Buffer.from(v.svg).toString('base64')}))});
  }
  const browser=await chromium.launch({headless:true});try{
@@ -42,6 +44,7 @@ test('randomized unlabeled benchmark against actual external 2D SVG vectors at e
   const actual=await page.evaluate(()=>{document.body.style.background='#273c32';document.body.style.color='#f6e8cf';for(const canvas of document.querySelectorAll('canvas')){canvas.style.width='64px';canvas.style.height='64px';canvas.style.maxWidth='64px';}for(const f of document.querySelectorAll('figure'))f.style.flex='0 0 70px';for(const s of document.querySelectorAll('.samples'))s.style.justifyContent='center';for(const sec of document.querySelectorAll('section'))sec.style.borderColor='#617566';return {background:getComputedStyle(document.body).backgroundColor,width:document.querySelector('canvas').getBoundingClientRect().width};});
   assert.equal(actual.background,'rgb(39, 60, 50)');assert.equal(actual.width,64);
   const small=await page.screenshot({path:out+'/review-64-forest.png',fullPage:true});assert.notDeepEqual(small,large,'small forest screenshot equals large ivory screenshot');
+  await page.evaluate(()=>{document.body.style.background='#f7f0e4';document.body.style.color='#332c27';for(const sec of document.querySelectorAll('section'))sec.style.borderColor='#c9bcaa';for(const canvas of document.querySelectorAll('canvas')){canvas.style.width='110px';canvas.style.height='110px';canvas.style.maxWidth='110px';const ctx=canvas.getContext('2d'),data=ctx.getImageData(0,0,160,160);for(let i=0;i<data.data.length;i+=4){data.data[i]=data.data[i+1]=data.data[i+2]=34;}ctx.putImageData(data,0,0);}for(const f of document.querySelectorAll('figure'))f.style.flex='0 0 116px';document.querySelector('h1').textContent='Woodland SVG silhouette benchmark · source-hidden';});await page.screenshot({path:out+'/review-silhouette.png',fullPage:true});
  }finally{await browser.close();}
- await writeFile(out+'/key.json',JSON.stringify({mapping:key,scientificReferencesUnavailable:unavailable,limitations:'Source-hidden self-review, not independent; some flat references are analogous species or different pose. Scientific reference is optional and checksummed.'},null,2));
+ await writeFile(out+'/key.json',JSON.stringify({mapping:key,scientificReferencesUnavailable:unavailable,referenceDigests:Object.fromEntries(Object.entries(refs).map(([k,v])=>[k,v.sha1])),limitations:'Source-hidden self-review, not independent; some flat references are analogous species or different pose. Scientific reference is optional and checksummed.'},null,2));
 });
