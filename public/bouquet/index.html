@@ -15,7 +15,7 @@
 <meta name="twitter:description" content="Arrange engraved white lilies, buds, and florist-inspired stems in mesh or plum satin. Add, rotate, and reposition each flower.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <title>SVG Lily Bouquet Studio | SM'S DEX</title>
-<link rel="stylesheet" href="./studio.css?v=64">
+<link rel="stylesheet" href="./studio.css?v=65">
 <div id="falling-petals" aria-hidden="true"></div>
 <main>
   <header><a href="/">← SM’S DEX</a><div id="recipient-masthead" hidden><svg id="recipient-sprig" viewBox="0 0 76 66" width="76" height="66" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 59C31 49 36 33 39 15M29 50C39 44 49 37 54 24M33 39C24 29 21 23 20 15" stroke-width="1"/><path d="M33 43C16 43 10 33 8 26C20 27 30 30 33 43ZM37 31C47 31 54 23 55 14C46 16 39 20 37 31ZM42 42C55 45 64 39 68 31C58 31 49 34 42 42ZM27 32C12 29 9 17 12 12C21 17 26 23 27 32ZM31 51C45 54 50 50 55 45C45 43 36 45 31 51Z" stroke-width=".83"/><path d="M10 28Q21 36 31 41M39 29Q48 22 53 16M45 41Q57 37 65 33M13 15Q20 23 25 29M34 50Q44 48 52 46" stroke-width=".48"/><path d="M39 16C33 15 31 10 35 7Q38 4 40 8Q45 1 48 8Q52 13 44 17Q43 21 39 16Z" stroke-width=".8"/><path d="M54 24Q58 17 63 16M56 21Q58 13 63 12M61 17Q67 17 69 12" stroke-width=".7"/><circle cx="63" cy="11.5" r="2" stroke-width=".65"/><circle cx="69" cy="11.5" r="1.6" stroke-width=".65"/><path d="M20 16Q16 8 20 4Q26 7 20 16Z" stroke-width=".75"/></g></svg><p id="recipient-kicker"></p></div><h1>Bouquet Studio</h1><p id="recipient-subtitle" hidden></p></header>
@@ -286,9 +286,11 @@
       </select>
       <details id="guide-panel"><summary>Find a bouquet for someone</summary><p class="hint">Match a studio template to the occasion, relationship, feeling and colors. Choose a result to replace the arrangement; undo is available.</p><label for="guide-occasion">Occasion</label><select id="guide-occasion"></select><label for="guide-relation">For whom?</label><select id="guide-relation"></select><label for="guide-mood">Feeling</label><select id="guide-mood"></select><label for="guide-color">Palette</label><select id="guide-color"></select><div id="guide-results" class="guide-results"></div><p id="guide-status" class="hint" role="status"></p></details>
 <details id="inspiration-panel"><summary>Curated inspiration gallery</summary><p class="hint">38 studio-authored starting designs. Filter by occasion. Thumbnails are static compositions; open one to see its full wrap and living scene. Your private gifts are never posted.</p><label for="inspiration-occasion">Template occasion</label><select id="inspiration-occasion"><option value="all">All occasions</option><option value="birthday">Birthday</option><option value="love">Love</option><option value="gratitude">Thank you</option><option value="graduation">Graduation</option><option value="celebration">Congratulations</option><option value="get-well">Get well</option><option value="sympathy">Sympathy</option><option value="mother">Mother’s Day</option><option value="baby">New baby</option><option value="anniversary">Anniversary</option><option value="wedding">Wedding</option><option value="everyday">Just because</option><option value="beauty">Makeup gifts</option></select><p id="inspiration-count" class="hint" aria-live="polite"></p><div id="inspiration-grid"></div></details>
-      <label for="seed">Arrangement seed</label>
-      <input id="seed" type="text" value="bouquet" maxlength="80">
-      <button id="shuffle" type="button">Generate variation</button>
+      <details id="variation-options"><summary>Arrangement variations</summary>
+        <label for="seed">Arrangement seed</label>
+        <input id="seed" type="text" value="bouquet" maxlength="80">
+        <button id="shuffle" type="button">Generate variation</button>
+      </details>
       </div>
       <div class="workspace-section" data-workspace-section="catalog-category">
       <fieldset class="flower-picker">
@@ -450,6 +452,6 @@
     </section>
   </div>
 </main>
-<script type="module" src="./studio.js?v=93"></script>
+<script type="module" src="./studio.js?v=94"></script>
 <script type="module" src="./export.js?v=58"></script>
 </html>

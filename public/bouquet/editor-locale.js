@@ -2,6 +2,7 @@ const rows=[["Makeup & beauty","मेकअप और सौंदर्य","M
 rows.push(...[["Preview recipient gift","प्राप्तकर्ता का उपहार देखें","Previsualizar regalo","受け取るギフトをプレビュー"],["Recipient preview","प्राप्तकर्ता का पूर्वावलोकन","Vista del destinatario","受け取りプレビュー"],["Close preview","पूर्वावलोकन बंद करें","Cerrar vista previa","プレビューを閉じる"],["Phone","फ़ोन","Móvil","スマートフォン"],["Desktop","कंप्यूटर","Ordenador","デスクトップ"],["Replay opening","फिर से खोलकर देखें","Repetir apertura","開封を再生"]]);
 rows.push(["Clear filters","फ़िल्टर हटाएं","Borrar filtros","絞り込みを解除"]);
 rows.push(["Preview performance","पूर्वावलोकन प्रदर्शन","Rendimiento de vista previa","プレビュー性能"],["Automatic (recommended)","स्वचालित (अनुशंसित)","Automático (recomendado)","自動（推奨）"],["Smooth preview","सहज पूर्वावलोकन","Vista previa fluida","滑らかなプレビュー"],["Battery saver","बैटरी बचत","Ahorro de batería","省電力"],["Still preview","स्थिर पूर्वावलोकन","Vista previa estática","静止プレビュー"]);
+rows.push(["Arrangement variations","रचना के विकल्प","Variaciones del arreglo","アレンジのバリエーション"]);
 export const editorLanguages=['en','hi','es','ja'];
 const dict=new Map(rows.map(row=>[row[0],row.slice(1)]));
 export const translatedPhrases=dict.size;

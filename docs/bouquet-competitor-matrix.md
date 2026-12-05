@@ -88,3 +88,17 @@ Batch 5 sources: https://baymard.com/research/ecommerce-product-lists (product l
 - https://web.dev/articles/font-best-practices — WOFF2
 - https://www.allaboutbirds.org/guide/European_Robin/id — robin reference
 - https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/animals/mammals/hedgehog — hedgehog reference
+
+### Batch 9 research and acceptance criteria
+- https://www.w3.org/TR/wcag/ — text contrast and target size.
+- https://www.w3.org/WAI/WCAG22/Understanding/reflow — 320 CSS px reflow.
+- https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color-scheme — native control scheme.
+- https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/option — OS-dependent native option styling.
+- https://www.nngroup.com/articles/progressive-disclosure/ — defer advanced controls.
+- https://www.nngroup.com/articles/customization/ — surface frequent customization first.
+- https://baymard.com/research/ecommerce-product-lists — thumbnail information and list usability.
+- https://yardandgarden.extension.iastate.edu/how-to/how-create-floral-arrangement — focal points, fan, linear, asymmetrical arrangements, depth.
+- https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/painting/advanced-channel-painting/ambient-occlusion-painting — localized contact shading.
+- https://helpx.adobe.com/dimension/desktop/objects/materials.html — cavity shading.
+- https://web.dev/articles/rendering-performance/ — avoid unnecessary paint work.
+- https://web.dev/articles/animations-overview — animation cost on memory-limited devices.

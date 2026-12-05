@@ -14,6 +14,7 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
  assert.match(await page.locator('.controls').evaluate(n=>getComputedStyle(n).fontFamily),/Bouquet Sans/);
  assert.equal(await page.locator('html').evaluate(n=>getComputedStyle(n).colorScheme),'light');
  const contrast=await page.locator('.controls').evaluate(n=>{const rgb=c=>c.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number),lum=c=>rgb(c).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0),ratio=(fg,bg)=>{const a=lum(fg),b=lum(bg);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};const label=n.querySelector('label[for="arrangement"]'),share=n.querySelector('[data-jump="share-url"]');return [ratio(getComputedStyle(label).color,getComputedStyle(n).backgroundColor),ratio(getComputedStyle(share).color,getComputedStyle(share).backgroundColor)];});assert.ok(contrast.every(v=>v>=4.5),JSON.stringify(contrast));
+ assert.equal(await page.locator('#variation-options').evaluate(n=>n.open),false);await page.locator('#variation-options summary').click();assert.equal(await page.locator('#seed').isVisible(),true);await page.locator('#variation-options summary').click();
  assert.equal(await page.locator('#arrangement option').count(),58);
  assert.equal(await page.locator('#background option').count(),7);
  assert.equal(await page.evaluate(()=>{const q=id=>document.getElementById(id);return ['arrangement','catalog-category','wrap','gift-message','share-url'].every((id,i,a)=>i===0||Boolean(q(a[i-1]).compareDocumentPosition(q(id))&Node.DOCUMENT_POSITION_FOLLOWING));}),true);
@@ -22,6 +23,9 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'editor reflow '+width+'x'+height);
   if(width<=430){assert.equal(await page.locator('#workspace-nav').evaluate(n=>n.getBoundingClientRect().top<innerHeight),true,'section navigation begins in first viewport '+width);assert.ok(await page.locator('#bouquet').evaluate(n=>n.getBoundingClientRect().height>=100));}
   if(width<=760){assert.equal(await page.locator('#workspace-nav').evaluate(n=>[...n.querySelectorAll('button')].every(b=>{const r=b.getBoundingClientRect(),p=n.getBoundingClientRect();return r.left>=p.left-1&&r.right<=p.right+1&&r.width>=44&&r.height>=44;})),true,'all section buttons contained '+width);}
+  const quick=await page.locator('#quick-target').evaluate(n=>{const c=getComputedStyle(n),lum=s=>s.match(/\d+(?:\.\d+)?/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0),a=lum(c.color),b=lum(c.backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});assert.ok(quick>=4.5,'quick select contrast '+width);
+  if(width<=760)assert.equal(await page.locator('#workspace-nav').evaluate(n=>[...n.querySelectorAll('button')].every(b=>getComputedStyle(b).overflowWrap==='normal'&&b.scrollWidth<=b.clientWidth+1)),true,'whole-word navigation '+width);
+  if(width>=1000&&height>=600)assert.ok(await page.locator('#preview').evaluate(n=>n.getBoundingClientRect().bottom<=innerHeight+2),'desktop canvas fits viewport');
   await page.screenshot({path:out+'/ui-editor-'+width+'x'+height+'.png'});
  }
  await page.setViewportSize({width:390,height:844});await page.locator('#workspace-nav [data-jump="arrangement"]').click();
