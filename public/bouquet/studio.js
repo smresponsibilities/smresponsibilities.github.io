@@ -768,7 +768,6 @@ try {
     ['carnation', 'carnation', { '#4d5143': '#f5c0ca', '#293632': '#d8809a', '#152327': '#a14e73', '#cbb489': '#ffd3d9', '#cdb68b': '#b96685' }],
     ['chrysanthemum', 'chrysanthemum', { '#44504a': '#fcf4d1', '#283431': '#e4cd89', '#121e20': '#a48248', '#bca578': '#fff4d6', '#ceb98c': '#b89d62', '#1b2927': '#b59852' }],
     ['gerbera', 'gerbera', { ...ivoryPetals, '#202c29': '#8f673f', '#d4ba82': '#d39f63' }],
-    ['iris', 'iris', { '#4d5143': '#b5aaf6', '#293632': '#7778c5', '#152327': '#49478c', '#cbb489': '#ded1ff', '#cdb68b': '#8a79bc' }],
     ['pinkLily', 'lily', { '#4d5143': '#ffd2dc', '#293632': '#e588a9', '#152327': '#aa4e78', '#cbb489': '#ffe0e8', '#cdb68b': '#ad5277' }],
     ['sunflower', 'sunflower', { '#4d5143': '#ffe066', '#293632': '#eaaa37', '#152327': '#9a531c', '#cbb489': '#ffdc77', '#cdb68b': '#b87622', '#202c29': '#553324', '#ad9267': '#9f6734' }],
   ];
@@ -792,6 +791,14 @@ try {
       }
     }
   }
+  // Original iris retains its 119-unit legacy footprint and center attachment.
+  // Three upright standards, three falling sepals and a distinct yellow beard.
+  const irisDefs=svg.querySelector('defs');
+  irisDefs.insertAdjacentHTML('beforeend',`<linearGradient id="iris-original-standard" x1=".1" y1="1" x2=".6" y2="0"><stop stop-color="#4f4b96"/><stop offset=".52" stop-color="#8d83ce"/><stop offset="1" stop-color="#dbd0f8"/></linearGradient>
+    <radialGradient id="iris-original-fall" cx=".42" cy=".12" r=".95"><stop stop-color="#e4d8fb"/><stop offset=".4" stop-color="#9f89d4"/><stop offset="1" stop-color="#52458e"/></radialGradient>
+    <g id="iris-original-standard-shape"><path d="M0 2C-15-10-26-24-22-40Q-22-50-15-47Q-11-58-3-51Q6-62 13-51Q24-54 27-42C29-24 15-10 0 2Z" fill="url(#iris-original-standard)" stroke="#695b9e" stroke-width=".65"/><path d="M0-2Q-10-20-12-45M1-3Q7-25 16-45M-3-4Q-2-31 0-49" fill="none" stroke="#d7cdf5" stroke-width=".75" opacity=".65"/></g>
+    <g id="iris-original-fall-shape"><path d="M0-6C-7-2-23 11-27 23Q-31 37-20 40Q-13 50-5 43Q5 49 12 42Q26 44 29 30C30 13 8-2 0-6Z" fill="url(#iris-original-fall)" stroke="#665198" stroke-width=".7"/><path d="M0-3C-6 6-13 18-10 29Q0 39 11 28Q11 13 0-3Z" fill="#e7ddf5" opacity=".66"/><path d="M-21 31Q-10 17 0 0M19 32Q10 13 0 0M-11 37Q-7 20 0 0M9 37Q6 20 0 0" stroke="#7f69ae" stroke-width=".9" opacity=".76" fill="none"/><path d="M0 0Q-1 8 0 19" fill="none" stroke="#e4b95b" stroke-width="3" stroke-linecap="round"/><path d="M0 2l-3 4m3-1l3 3m-3 1l-3 3m3 0l3 4m-3 0l-2 3" fill="none" stroke="#f7df91" stroke-width="1.4" stroke-linecap="round"/></g>
+    <g id="iris-art" data-anatomy="iris-three-standards-three-falls"><use href="#iris-original-standard-shape" transform="translate(-14 -3) rotate(-34) scale(.78)"/><use href="#iris-original-standard-shape" transform="translate(14 -3) rotate(33) scale(.82)"/><use href="#iris-original-standard-shape" transform="translate(0 -6) scale(.94)"/><use href="#iris-original-fall-shape" transform="translate(-7 0) rotate(59) scale(.84)"/><use href="#iris-original-fall-shape" transform="translate(7 0) rotate(-59) scale(.85)"/><use href="#iris-original-fall-shape" transform="translate(0 3) scale(.96)"/></g>`);
   const breath = document.querySelector('#breath-art');
   breath.setAttribute('data-anatomy','gypsophila-compound-panicle');
   compoundSpray(breath,28,[[[-13,8],[[-29,-13],[-22,-28],[-8,-16]]],[[1,-3],[[-3,-35],[11,-25]]],[[15,7],[[21,-34],[22,-12],[33,-20]]]],head=>{
