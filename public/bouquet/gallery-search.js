@@ -1,6 +1,7 @@
 // Pure gallery filtering; shared lychee is one identity in both static collections.
 function normalizeSearch(value){return String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
 const aliases=Object.freeze({
+ makeupLipButter:'lip butter balm squeeze tube',makeupBronzer:'bronzer contour powder compact',makeupSunscreen:'sunscreen sun cream spf',makeupToner:'facial toner essence milky skincare',makeupAtomizer:'travel perfume atomiser fragrance',makeupGuaSha:'gua sha facial roller rose quartz',giftChocolateStrawberry:'chocolate dipped covered strawberry strawberries fruit',giftTruffleBox:'heart truffle chocolate box praline',
   makeupLipOil:'tinted lip oil lip treatment',makeupContourDuo:'dual ended contour sculpt bronzer brush',makeupCreamBlush:'cream blush stick cheek rouge',makeupBrowPomade:'brow pomade eyebrow pot angled brush',makeupGlowDuo:'blush highlighter duo face palette glow',makeupCushion:'cushion foundation compact makeup puff',makeupJellyTint:'jelly cheek tint gel stick',makeupBrowGel:'brow setting gel eyebrow styling',
   "breath": "babys breath baby breath gypsophila",
   "bunny": "rabbit hare",

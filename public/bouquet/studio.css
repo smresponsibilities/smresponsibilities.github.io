@@ -526,3 +526,11 @@ html:not(.gift-view) .gift-preview-toolbar h3{font-size:1.65rem}
 @media(min-width:860px){
  .gift-view.recipient-opened #recipient-presentation:not(.recipient-spread){max-width:min(650px,calc((100dvh - 185px)*.8 + 54px))}
 }
+
+/* Use intrinsic grid sizing rather than native button flex layout. Only the
+   direct product tile children participate; labels can grow to any line count. */
+html:not(.gift-view) .flower-grid{grid-auto-rows:max-content;align-items:stretch}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px max-content;align-content:start;align-items:start;justify-items:center;min-height:114px;height:auto;max-height:none;min-width:0;width:100%;padding:9px 5px;gap:6px;overflow:visible}
+html:not(.gift-view) .flower-tile>svg{display:block;width:56px;height:56px;max-width:100%;margin:0;align-self:start}
+html:not(.gift-view) .flower-tile>span{display:block;width:100%;min-width:0;height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35;margin:0;padding:0;align-self:start}
+@media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){grid-template-rows:58px max-content;min-height:122px}html:not(.gift-view) .flower-tile>svg{width:58px;height:58px}}

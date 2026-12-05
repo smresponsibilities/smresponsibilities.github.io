@@ -63,3 +63,5 @@ Public storefront listings and documentation, not competitor interaction screens
 - https://github.com/google/fonts/blob/main/ofl/sourceserif4/DESCRIPTION.en_us.html — Source Serif reading face.
 - https://web.dev/articles/font-best-practices — WOFF2, local hosting, font-display swap.
 - https://notofonts.github.io/noto-docs/website/use/ — Script-specific fallback guidance.
+
+Batch 5 sources: https://baymard.com/research/ecommerce-product-lists (product list and filtering), https://baymard.com/research/mcommerce-usability (mobile list legibility), https://sephora.in/category/gift-set (bronzer, toner, sunscreen and fragrance), https://sephora.in/collection/gifting-guide (beauty gift formats), https://www.fnp.com/gift/all-things-beauty-gift-bouquet (mixed cosmetics and chocolates), https://luxlery.com/product/chocolate-jewellery-gift-bouquet/ (mixed keepsakes). Original SVG artwork; no copied brand graphics.

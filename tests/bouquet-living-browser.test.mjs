@@ -36,7 +36,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.locator('#catalog-category').selectOption('Butterflies & moths');assert.equal(await page.locator('#kind button:visible').count(),8);
   await page.locator('#kind').screenshot({path:out+'/butterfly-assets.png'});
   await page.locator('#catalog-category').selectOption('Botanical ornaments');assert.equal(await page.locator('#kind button:visible').count(),14);
-  await page.locator('#catalog-category').selectOption('All');assert.equal(await page.locator('#kind button:visible').count(),277);
+  await page.locator('#catalog-category').selectOption('All');assert.equal(await page.locator('#kind button:visible').count(),285);
   await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:hidden}'});
   const checks=await page.evaluate(async()=>{
    const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
