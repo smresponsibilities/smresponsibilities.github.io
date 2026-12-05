@@ -302,6 +302,32 @@ import {reliefAxis} from '../public/bouquet/relief-library.js';
 test('dimensional spray pedicels have a continuous rachis and curved leaf bases follow the same quadratic',()=>{
  for(const id of ['reliefCherryBlossom','reliefForgetMeNot','reliefJasmine','reliefWaxflower','reliefBreath','reliefStatice','reliefSnowdrop','reliefLilySpray','reliefLavender','reliefHydrangea','reliefQueenAnne']){
   const a=assetMarkup(id),tip=id==='reliefHydrangea'?15:id==='reliefQueenAnne'?27:id==='reliefLilySpray'?-28:-65;
+  if(id==='reliefSnowdrop'){
+   // A solitary nodding snowdrop must not be forced into the old multi-head rack.
+   const stem=a.match(/<g data-rachis=""><path d="([^"]+)"/)?.[1];
+   assert.equal(stem,'M0 76Q-15 18 -6 -32Q0 -50 13 -38Q20 -31 18 -20');
+   assert.ok(a.includes('translate(18 -20) rotate(9)'),id+' flower at stem end');
+   assert.ok(a.includes('data-anatomy="snowdrop-solitary-three-tepals"'));
+   continue;
+  }
+  if(['reliefCherryBlossom','reliefForgetMeNot','reliefStatice'].includes(id)){
+   const stem=a.match(/<g data-rachis=""><path d="([^"]+)"/)?.[1];
+   assert.ok(stem?.startsWith('M0 76L'),id+' continuous rachis');
+   const nodes=new Set([...stem.matchAll(/L(-?[\d.]+) (-?[\d.]+)/g)].map(m=>m[1]+' '+m[2]));
+   const branches=[...a.matchAll(/<g data-pedicel=""><path d="M(-?[\d.]+) (-?[\d.]+)Q(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)"/g)];
+   assert.equal(branches.length,4,id+' primary pedicels');
+   const ends=new Set(branches.map(m=>m[5]+' '+m[6]));
+   for(const b of branches)assert.ok(nodes.has(b[1]+' '+b[2]),id+' disconnected primary');
+   const florets=[...a.matchAll(/<g data-floret-pedicel=""><path d="M(-?[\d.]+) (-?[\d.]+)Q(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)"/g)];
+   const count={reliefCherryBlossom:12,reliefForgetMeNot:36,reliefStatice:24}[id];
+   assert.equal(florets.length,count,id+' secondary pedicels');
+   for(const b of florets)assert.ok(ends.has(b[1]+' '+b[2]),id+' disconnected secondary');
+   const heads=[...a.matchAll(/<g transform="translate\((-?[\d.]+) (-?[\d.]+)\) rotate\([^"]+"><use href="#[^"]+head"/g)];
+   assert.equal(heads.length,count,id+' visible heads');
+   const headPoints=heads.map(m=>m[1]+' '+m[2]).sort();
+   assert.deepEqual(headPoints,florets.map(m=>m[5]+' '+m[6]).sort(),id+' detached floret');
+   continue;
+  }
   assert.ok(a.includes('M0 76Q0 '+(76+tip)/2+' 0 '+tip),id+' rachis');
   const branches=[...a.matchAll(/<path d="M0 (-?[\d.]+)Q(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)" fill="none" stroke="#3b4830" stroke-width="1.35"/g)];
   assert.ok(branches.length>0,id+' pedicels');
@@ -329,7 +355,7 @@ test('botanical foliage profiles are species-specific and continuous shaded flow
  for(const id of ['reliefOrchid','reliefTulip','reliefHydrangea','reliefLavender','reliefLily']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('gradientUnits="userSpaceOnUse"'),id);assert.ok(a.length<350000,id);}
 });
 
-test('tiny dimensional filler flower heads contain multiple connected florets',()=>{for(const id of ['reliefBreath','reliefQueenAnne','reliefForgetMeNot','reliefStatice','reliefWaxflower']){const a=assetMarkup(id);clean(a);assert.equal((a.match(/<use href="#[^"]+head"/g)||[]).length,({reliefBreath:36,reliefQueenAnne:64,reliefForgetMeNot:36,reliefStatice:20,reliefWaxflower:36})[id],id);assert.ok(a.length<350000,id);}});
+test('tiny dimensional filler flower heads contain multiple connected florets',()=>{for(const id of ['reliefBreath','reliefQueenAnne','reliefForgetMeNot','reliefStatice','reliefWaxflower']){const a=assetMarkup(id);clean(a);assert.equal((a.match(/<use href="#[^"]+head"/g)||[]).length,({reliefBreath:36,reliefQueenAnne:64,reliefForgetMeNot:36,reliefStatice:24,reliefWaxflower:36})[id],id);assert.ok(a.length<350000,id);}});
 
 import {makeupItems,giftItems,makeupPaletteOptions} from '../public/bouquet/makeup-art.js';
 test('58 distinct mounted beauty products, 18 color-customizable products and 11 beauty templates',()=>{const ids=Object.keys(makeupItems);assert.equal(ids.length,58);assert.equal(Object.values(catalog).filter(a=>a.category==='Makeup & beauty').length,58);assert.equal(ids.filter(k=>Object.keys(makeupPaletteOptions(k)).length).length,18);const shapes=new Set();for(const id of ids){const x=assetMarkup(id,{key:'beauty-test'});clean(x);assert.ok(x.includes('data-makeup-item="'+id+'"'));assert.ok(x.includes('data-attachment="mounted" data-joint="0 76"'));assert.equal(x,assetMarkup(id,{key:'beauty-test'}));assert.doesNotMatch(x,/<image|<script/);shapes.add(x.replace(/#[a-f0-9]{3,8}\b/gi,'#COLOR').replaceAll(id,'PRODUCT'));}assert.equal(shapes.size,58);assert.equal((assetMarkup('makeupEyeshadow').match(/data-makeup-pan=/g)||[]).length,9);const designs=Object.values(curatedPresets).filter(p=>p.occasion==='beauty');assert.equal(designs.length,11);assert.deepEqual(new Set(designs.flatMap(p=>p.layout.map(s=>s[0]).filter(id=>ids.includes(id)))),new Set(ids));});
