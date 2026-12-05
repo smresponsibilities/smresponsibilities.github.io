@@ -365,13 +365,13 @@ function foliage(f,c,fill,id=''){
 function butterflyProfile(c){
  const ink=mix(c[0],'#50363b',.35),light=mix(c[2],'#fff2de',.24),mid=mix(c[1],c[0],.15);
  let a='';for(let i=0;i<2;i++){
-  const upper='M0 1C-10 -10 -14 -30 -32 -46C-48 -59 -62 -51 -57 -32C-54 -17 -37 -5 -21 0Q-8 6 0 1Z';
-  const lower='M0 2C-15 -4 -35 2 -42 14Q-48 26 -35 34C-22 43 -8 23 0 2Z';
+  const upper='M0 1C-8-13-16-30-33-46C-45-57-60-57-59-43Q-63-35-55-30Q-60-21-49-16Q-48-8-35-6Q-18 3 0 1Z';
+  const lower='M0 2C-15-4-35 2-42 14Q-48 23-41 28Q-44 34-35 35Q-32 42-23 37L-20 44Q-18 34-12 26Q-3 14 0 2Z';
   let wing=path(lower,mid,'stroke="'+ink+'" stroke-width=".7"')+path('M0 2Q-23 5 -38 17Q-43 30 -33 34Q-17 37 0 2Z',c[0],'opacity=".36"')+path(upper,c[1],'stroke="'+ink+'" stroke-width=".8"')+path('M0 1Q-21 -9 -34 -29Q-47 -48 -55 -37C-50 -12 -18 4 0 1Z',light,'opacity=".66"');
   wing+=path('M-32 -46C-48 -59 -62 -51 -57 -32Q-55 -21 -45 -14Q-52 -31 -48 -41Q-43 -47 -32 -46Z',ink,'opacity=".65"');
   wing+=line('M0 1Q-23 -6 -52 -38M0 1Q-15 -19 -31 -44M-18 -13Q-32 -16 -46 -28M-27 -23Q-27 -34 -34 -43M0 2Q-23 10 -39 21M0 2Q-12 21 -27 34M-16 11Q-23 12 -33 16M-18 19Q-25 22 -32 29',ink,.67,.78);
   for(let j=0;j<6;j++){const x=-50+j*3,y=-35-j*.7;wing+=ellipse(x,y,1.3,.8,light,'transform="rotate(30 '+x+' '+y+')"');}
-  wing+=ellipse(-31,22,5,6,ink,'opacity=".64"')+ellipse(-31,22,3,3.7,c[2])+circle(-30.5,21.4,1.6,ink);
+  wing+=ellipse(-31,22,5,6,ink,'opacity=".64"')+ellipse(-31,22,3,3.7,c[2])+circle(-30.5,21.4,1.6,ink)+seq(22,j=>{const r=.3+j%3*.12,x=-18-j*.9,y=-7-j*.96;return line('M'+q(x)+' '+q(y)+'l-1.4 -1.1',j%2?light:ink,r,.5);})+line('M-42 14Q-30 16-20 28M-29 7Q-28 15-23 24',light,.5,.7);
   a+=g(wing,i?'rotate(9) scale(-.91 1.04)':'rotate(-5)');
  }
  return a+ellipse(0,1,2.8,17,ink)+ellipse(0,-13,3.6,5,ink)+line('M0 -15Q-6 -29 -13 -32M0 -15Q5 -28 12 -30',ink,1.05)+circle(-13,-32,1.15,ink)+circle(12,-30,1.15,ink)+line('M-1 -9L-1 13',light,.7,.68);
