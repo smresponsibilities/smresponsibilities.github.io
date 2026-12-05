@@ -46,6 +46,8 @@ jobs:
         run: node --test tests/bouquet-browser.test.mjs
       - name: Competitor workflows and protected gift browser regression
         run: node --test tests/bouquet-competitor-browser.test.mjs
+      - name: Hosted service browser journey with local fake transport
+        run: node --test tests/bouquet-hosted-browser.test.mjs
       - name: Living scene browser and export review
         run: node --test tests/bouquet-living-browser.test.mjs
       - name: Checkout exact post-130 baseline for comparison

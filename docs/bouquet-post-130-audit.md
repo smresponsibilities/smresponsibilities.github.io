@@ -229,3 +229,5 @@ Added separately deployable Node 22+ SQLite service outside public/ with invite-
 
 ## Hosted frontend integration
 Added explicit optional hosted panel and hosted recipient route using only configured API origin; no arbitrary remote origins from links. Workspace create/connect/disconnect/delete, opt-in vault push/pull with version conflict, hosted short gift links with opening time/expiry/encrypted payload, owner revoke, moderated gallery submit/browse/remove, optional consent-based scheduled email and cancel. Default HOSTED_API_BASE empty, no service call or deployment. Operator runbook included. Real provider delivery, TLS deployment, abuse/load and privacy review remain gated.
+
+Hosted API unit results on 93e4acb: all 57 unit tests passed, including actual in-memory SQLite ownership, version conflicts, time gates, moderation, fake email and deletion. Local competitor journey passed. Added separate Chromium hosted integration journey (local injected service config, two browser contexts for vault, moderator API, encrypted future gift, fake email and revocation); no deployment. Latest test pending.
