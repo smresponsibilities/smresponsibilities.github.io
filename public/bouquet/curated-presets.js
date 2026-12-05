@@ -8,7 +8,7 @@ const fruitPositions=[
  [128,271,-25,.8],[179,266,-13,.94],[228,267,-4,.96],[278,273,12,.95],[325,289,26,.85],
  [158,310,-21,.82],[209,315,-9,.92],[259,319,7,.94],[303,333,23,.76],[231,360,3,.79]
 ];
-export const curatedPresets=Object.freeze({
+const originalPresets={
  lycheeHarvest:{name:'3D · Lychee harvest',wrap:'kraft',bow:'twine',background:'cream',living:living('vintage',[]),layout:[
   s('reliefFern',91,208,-34,.66),s('reliefFern',383,205,34,.66),s('reliefBreath',145,135,-24,.69),s('reliefBreath',332,126,24,.71),s('reliefBreath',100,272,-35,.57),s('reliefBreath',380,283,32,.57),s('reliefRuscus',236,111,0,.63),
   ...fruitPositions.map(([x,y,a,z])=>s('lychee',x,y,a,z)),
@@ -32,7 +32,38 @@ export const curatedPresets=Object.freeze({
  mixedBotanical:{name:'Mixed · Botanical painting',wrap:'mesh',bow:'gold',background:'forest',living:living('vintage',['luna'],0),layout:[
   s('fern',93,174,-35,.8),s('reliefMonstera',383,196,34,.82),s('lilySpray',170,142,-18,.68),s('reliefCherryBlossom',311,129,21,.77),s('reliefPeony',230,168,-4,1),s('orchid',128,235,-22,.94),s('reliefAnemone',342,235,17,.94),s('whiteRose',185,290,-12,.96),s('reliefRose',285,290,12,.95),s('breath',237,339,0,.67),s('reliefGiftTag',338,346,17,.57)
  ]}
-});
+};
+
+// Occasion collection: authored species combinations and four composition
+// profiles, not random flower scattering. Reuse existing SVG asset identities.
+const profiles=[
+ [[110,150,-32,.65],[360,162,31,.66],[176,118,-14,.68],[307,122,13,.69],[236,145,-3,.95],[142,222,-19,1.04],[333,218,20,1.02],[234,245,2,1.18],[181,305,-12,.99],[291,319,12,1]],
+ [[130,137,-25,.72],[365,206,31,.7],[201,100,-8,.76],[320,145,18,.72],[233,159,-5,.93],[151,234,-16,.97],[330,236,17,.95],[224,251,0,1.16],[170,322,-15,.9],[291,318,15,1.02]],
+ [[96,205,-38,.7],[384,198,36,.72],[146,156,-23,.7],[330,160,24,.74],[222,177,-3,1.03],[126,249,-24,.95],[348,242,22,.98],[238,253,5,1.15],[177,313,-15,.91],[299,315,14,.98]],
+ [[122,164,-30,.68],[348,155,28,.68],[179,121,-14,.71],[298,113,12,.72],[244,137,4,.91],[137,222,-20,.96],[330,211,19,.99],[235,235,-4,1.12],[192,309,-10,.95],[306,290,15,.95]]
+];
+const occasionStudy=(name,occasion,wrap,bow,background,shape,kinds)=>({name,occasion,wrap,bow,background,living:living('vintage',[]),layout:profiles[shape].map(([x,y,a,z],i)=>s(kinds[i],x,y,a,z))});
+const occasions={
+ birthdayGold:occasionStudy('Birthday · Golden morning','birthday','sun-kraft','gold','cream',0,['reliefFern','reliefRuscus','reliefBreath','reliefWheat','reliefSunflower','reliefMarigold','reliefDaisy','reliefSunflower','reliefCosmos','reliefMarigold']),
+ birthdayPink:occasionStudy('Birthday · Pink confetti','birthday','pixel-pink','pink','rose',2,['reliefFern','reliefRuscus','reliefBreath','reliefForgetMeNot','reliefPeony','reliefCosmos','reliefRose','reliefPeony','reliefDaisy','reliefRose']),
+ birthdayBasket:occasionStudy('Birthday · Garden basket','birthday','wicker-basket','twine','sage',2,['reliefIvy','reliefFern','reliefBreath','reliefRuscus','reliefDaisy','reliefCosmos','reliefMarigold','reliefDaisy','reliefRose','reliefCosmos']),
+ loveLetter:occasionStudy('Love · Rose letter','love','linen','burgundy','rose',0,['reliefRuscus','reliefSilverEucalyptus','reliefBreath','reliefBreath','reliefRose','reliefPeony','reliefRose','reliefRose','reliefPeony','reliefGiftTag']),
+ loveVase:occasionStudy('Love · Porcelain roses','love','ceramic-vase','satin','gallery',1,['reliefRuscus','reliefOlive','reliefBreath','reliefBreath','reliefWhiteRose','reliefRose','reliefRose','reliefPeony','reliefWhiteRose','reliefRose']),
+ gratitudeIvory:occasionStudy('Thank you · Quiet gratitude','gratitude','ivory','satin','sage',3,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefQueenAnne','reliefGardenia','reliefWhiteRose','reliefDaisy','reliefMagnolia','reliefWhiteRose','reliefChamomile']),
+ gratitudeWarm:occasionStudy('Thank you · Autumn warmth','gratitude','kraft','twine','cream',1,['reliefWheat','reliefOlive','reliefSeedPods','reliefBunnyTail','reliefStrawflower','reliefMarigold','reliefDriedRose','reliefDriedRose','reliefStrawflower','reliefGiftTag']),
+ graduationBlue:occasionStudy('Graduation · A bright chapter','graduation','ivory','gold','forest',1,['reliefFern','reliefRuscus','reliefForgetMeNot','reliefLavender','reliefSunflower','reliefDaisy','reliefSunflower','reliefMarigold','reliefCosmos','reliefDaisy']),
+ congratulations:occasionStudy('Congratulations · Celebration','celebration','sun-kraft','gold','cream',2,['reliefFern','reliefRuscus','reliefWheat','reliefBreath','reliefMarigold','reliefCosmos','reliefSunflower','reliefDaisy','reliefMarigold','reliefSunflower']),
+ getWell:occasionStudy('Get well · A softer day','get-well','ivory','pink','sage',3,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefChamomile','reliefDaisy','reliefWhiteRose','reliefCosmos','reliefDaisy','reliefChamomile','reliefCosmos']),
+ sympathyWhite:occasionStudy('Sympathy · In remembrance','sympathy','linen','satin','sage',1,['reliefSilverEucalyptus','reliefOlive','reliefQueenAnne','reliefBreath','reliefCalla','reliefWhiteRose','reliefGardenia','reliefWhiteRose','reliefMagnolia','reliefGardenia']),
+ sympathyVase:occasionStudy('Sympathy · Still garden','sympathy','ceramic-vase','none','cream',3,['reliefOlive','reliefRuscus','reliefBreath','reliefQueenAnne','reliefCalla','reliefGardenia','reliefWhiteRose','reliefMagnolia','reliefWhiteRose','reliefGardenia']),
+ mothersDay:occasionStudy('Mother’s Day · Tender garden','mother','wicker-basket','pink','rose',2,['reliefIvy','reliefFern','reliefBreath','reliefForgetMeNot','reliefPeony','reliefRose','reliefDaisy','reliefPeony','reliefRose','reliefCosmos']),
+ newBaby:occasionStudy('New baby · First light','baby','ivory','satin','cream',0,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefChamomile','reliefWhiteRose','reliefGardenia','reliefPeony','reliefMagnolia','reliefDaisy','reliefWhiteRose']),
+ anniversary:occasionStudy('Anniversary · Always together','anniversary','linen','burgundy','gallery',2,['reliefRuscus','reliefOlive','reliefBreath','reliefDriedLavender','reliefRose','reliefDriedRose','reliefRose','reliefPeony','reliefRose','reliefPearls']),
+ justBecause:occasionStudy('Just because · Blue meadow','everyday','mesh','twine','sage',3,['reliefFern','reliefIvy','reliefLavender','reliefForgetMeNot','reliefDaisy','reliefAnemone','reliefCosmos','reliefDaisy','reliefForgetMeNot','reliefChamomile']),
+ springVase:occasionStudy('Just because · Spring porcelain','everyday','ceramic-vase','none','cream',1,['reliefFern','reliefRuscus','reliefBreath','reliefCherryBlossom','reliefPeony','reliefAnemone','reliefCosmos','reliefPeony','reliefDaisy','reliefGardenia'])
+};
+for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
+export const curatedPresets=Object.freeze({...originalPresets,...occasions});
 
 // Supporting stems add depth without replacing or relocating any of the original layout.
 const support={
