@@ -10,7 +10,7 @@ const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
 const designs={
  reliefRose:{palette:['#541426','#c54b65','#f5c0ac'],rings:[[7,8,43,22,0,10,-4],[7,6,35,19,5,16,-2],[6,4,26,14,10,22,0],[5,2,17,9,16,25,2],[4,0,9,5,22,21,1]],form:'rose'},
- reliefDahlia:{palette:['#54233f','#b8649a','#f5d0df'],rings:[[14,9,42,12,0,9,-3],[12,7,34,10,4,13,-1],[10,5,25,8.1,9,18,0],[8,3,17,5.7,14,18,1],[5,0,9,3.7,19,12,0]],form:'dahlia'},
+ reliefDahlia:{palette:['#54233f','#b8649a','#f5d0df'],rings:[[13,9,42,12,0,9,-3],[11,7,34,10,4,13,-1],[9,5,25,8.1,9,18,0],[7,3,17,5.7,14,18,1],[5,0,9,3.7,19,12,0]],form:'dahlia'},
  reliefAnemone:{palette:['#65273b','#df657a','#ffe3d1'],rings:[[8,6,46,22,0,6,-1],[5,5,37,19,3,9,0]],form:'anemone'}
 };
 function petal(key,form,c,ring,a,index){
@@ -23,7 +23,7 @@ function petal(key,form,c,ring,a,index){
   const z=z0+lift*Math.sin(t*Math.PI/2)+curl*t**5+fold+1.3*Math.sin(t*TAU+index)*v*wave+(form==='rose'?4.3*t**6*(1-v*v):form==='anemone'?2.6*Math.sin(t*18+index)*Math.abs(v)**3*wave:0);
   return [rad*cs-side*sn,rad*sn+side*cs,z];
  }
- const at=(t,v)=>project(surface(t,v)),steps=form==='dahlia'?9:12,across=form==='dahlia'?6:7;
+ const at=(t,v)=>project(surface(t,v)),steps=form==='dahlia'?7:12,across=form==='dahlia'?5:7;
  const edge=[...Array.from({length:steps+1},(_,i)=>at(i/steps,-1)),...Array.from({length:steps+1},(_,i)=>at(1-i/steps,1))];
  const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
  const outline='M'+xy(mid(edge.at(-1),edge[0]))+edge.map((v,i)=>'Q'+xy(v)+' '+xy(mid(v,edge[(i+1)%edge.length]))).join('')+'Z',buckets=new Map();
