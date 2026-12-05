@@ -67,6 +67,39 @@ const flowerProfiles={
  lily:['lily',6,44,11,12],bud:['bud',3,26,11,19],breath:['spray',5,6,3,3],whiteRose:['full',9,36,16,16],carnation:['full',13,35,13,15],chrysanthemum:['full',15,38,6,9],gerbera:['ray',21,37,6,5],iris:['iris',6,38,13,16],sunflower:['ray',22,40,8,5],lilySpray:['lilySpray',6,34,9,10],pinkLily:['lily',6,43,12,12],lisianthus:['full',7,35,13,15],statice:['branch',5,8,4,5],freesia:['spike',7,15,7,10],aster:['ray',20,29,4,4]
 };
 function bloom(c,key,kind,count,len,w,lift,small=false,speciesId=''){
+ if(speciesId==='craspedia'){
+  const id=key+'-globe',shape='M0-31C18-31 29-19 30-3C32 14 18 28 0 28C-19 28-32 13-30-4C-29-20-17-31 0-31Z';
+  const defs='<defs><radialGradient id="'+id+'" cx=".31" cy=".22" r=".79"><stop stop-color="'+c[2]+'"/><stop offset=".52" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+c[0]+'"/></radialGradient><clipPath id="'+id+'-clip"><path d="'+shape+'"/></clipPath></defs>';
+  let texture='';for(let i=0;i<265;i++){const t=i*2.399963,R=29*Math.sqrt((i+.5)/265),x=R*Math.cos(t),y=-1+R*Math.sin(t),r=1.45+.6*Math.sqrt(Math.max(0,1-(R/30)**2)),tone=.55+.24*(-x-y)/60+.14*Math.sin(i*2.7);
+   texture+=g(seq(4,j=>g(el(0,-r*.52,r*.44,r*.66,tint(c,tone+.08),c[0],.17),0,0,j*90))+el(0,0,.55,.55,tint(c,tone-.16)),x,y,i*19);
+  }
+  return defs+p(shape,url(id),c[0],.5)+'<g clip-path="url(#'+id+'-clip)">'+texture+'</g>'+line('M-18-24Q-28-10-25 3',c[2],.65,.45);
+ }
+ if(speciesId==='protea'){
+  const bract=p('M0 9C-11 4-18-9-15-24Q-12-42 0-55Q13-42 15-24C18-9 11 4 0 9Z',url(key+'f'),c[0],.6)+p('M0 8Q-10-8-9-26Q-5-44 0-55Q-1-24 0 8Z',c[2],'none',0,.55)+line('M0 5Q0-23 0-50',c[0],.48,.65)+seq(5,i=>line('M0 '+(-5-i*7)+'q-5 -2 -8 -8',c[2],.48,.7));
+  let face=p('M-42-4Q-48 20 0 34Q48 20 42-4Q20-20 0-13Q-20-20-42-4Z',c[0],c[0],.6);
+  face+=seq(9,i=>g(bract,-30+i*7.5,9-13*Math.sin(i*Math.PI/8),-71+i*17,.77+.12*Math.sin(i),.84));
+  const core='M-27 2C-30-22-17-39 0-39C18-39 30-21 27 2Q24 19 0 20Q-23 19-27 2Z';
+  face+=p(core,'#dec6b1',c[0],.55);
+  face+=seq(132,i=>{const a=i*2.399963,R=Math.sqrt((i+.5)/132),x=25*R*Math.cos(a),y=-8+25*R*Math.sin(a),h=4+4*(1-R);return line('M'+n(x)+' '+n(y+h/2)+'q'+n(x*.10)+' '+n(-h*.55)+' '+n(x*.06)+' '+n(-h),'#916e6b',.58,.78)+el(x+x*.06,y-h/2,1.35,.8,i%3?'#f2e5ce':'#bd8d93');});
+  face+=seq(7,i=>g(bract,-33+i*11,18+5*Math.sin(i*Math.PI/6),-70+i*22,.65,.73));
+  return face;
+ }
+ if(speciesId==='lotus'){
+  const pet=p('M0 7C-13 3-23-15-19-31Q-13-47 0-54Q13-48 20-31C25-14 13 4 0 7Z',url(key+'f'),c[0],.45)+p('M0 5Q-11-15-7-32Q-3-45 0-54Q1-26 7-12Z',c[2],'none',0,.56)+line('M0 3Q-4-21 0-48M0 3Q8-20 10-35',c[2],.62,.8);
+  let face=seq(9,i=>g(pet,0,2,i*40+13,.92+.1*Math.sin(i*2),.97))+seq(7,i=>g(pet,0,-3,i*360/7+23,.67,.74));
+  face+=seq(43,i=>{const a=i*2.39996,R=11+6*(i%5)/4,x=R*Math.cos(a),y=-5+.72*R*Math.sin(a);return line('M'+n(x*.85)+' '+n(y+5)+'L'+n(x)+' '+n(y-2),'#ba8f45',.8)+el(x,y-2,1.4,.85,'#f0cd72','#aa803c',.2);});
+  face+=p('M-10-10Q0-15 10-10L7 4Q0 10-7 4Z','#a8b66b','#77894d',.55)+el(0,-10,10,5.2,'#d5d58e','#8a9c56',.5)+seq(7,i=>{const a=i*TAU/7;return el(6*Math.cos(a),-10+2.8*Math.sin(a),1.1,.8,'#7f914f');});
+  return face;
+ }
+ if(speciesId==='daisy'){
+  const ray=p('M0 4C-4-8-7-21-5-35Q-4-40 0-40Q4-40 5-35C7-21 4-8 0 4Z',url(key+'f'),c[0],.3)+line('M0 1L0-35',c[2],.55,.8);
+  return seq(23,i=>g(ray,0,0,i*360/23+3*Math.sin(i*2),.87+.12*Math.sin(i*4)))+seq(17,i=>g(ray,0,0,i*360/17+7,.69))+el(0,0,11,9.7,'#bb934a','#947441',.5)+seq(65,i=>{const a=i*2.39996,R=10*Math.sqrt((i+.5)/65);return el(R*Math.cos(a),R*.85*Math.sin(a),.94,.78,i%3?'#eac866':'#ae8540','#ad8540',.16);});
+ }
+ if(speciesId==='zinnia'){
+  const ray=p('M0 5C-9-1-14-15-11-29Q-10-37-4-34Q0-39 5-34Q13-37 13-28C15-14 8-1 0 5Z',url(key+'f'),c[0],.4)+line('M0 1Q-5-15-5-32M0 1Q5-16 6-31',c[2],.55,.65);
+  return seq(13,i=>g(ray,0,1,i*360/13,.96+.07*Math.sin(i)))+seq(11,i=>g(ray,0,-1,i*360/11+12,.75))+seq(8,i=>g(ray,0,-2,i*45+8,.52))+el(0,-3,9,7.7,c[0])+seq(11,i=>{const a=i*TAU/11,x=7*Math.cos(a),y=-3+5.7*Math.sin(a);return g(seq(5,j=>g(el(0,-1.9, .9,1.6,'#efd169','#b48640',.2),0,0,j*72))+el(0,0,1,1,'#a46f37'),x,y,i*13);});
+ }
  if(kind==='sphere')return disk(key,23,c,100);
  if(kind==='calla')return p('M0 19C-23 10-39-13-31-34Q-24-47-5-41Q19-58 39-46Q26-32 27-16C27 4 10 15 0 19Z',url(key+'f'),c[0],.6)+p('M0 18Q-20-8-16-26Q-9-40 19-45Q8-29 14-17Q22 1 0 18Z',c[2],c[0],.4)+p('M-3 10Q-8-14-2-35Q3-39 5-34Q7-12 3 9Z','#d5af58','#977940',.5)+seq(20,i=>el(-.4+Math.sin(i*2.2)*2,-31+i*1.8,1.1,.65,i%2?'#f3d995':'#b88d44'))+p('M0 19Q-22 8-29-17Q-16-4 0-1Q12-5 19-15Q16 8 0 19Z',url(key+'f'),c[0],.5)+line('M0 17Q-17 8-25-9',c[2],.85,.8);
  if(kind==='anthurium')return p('M0 33C-9 14-42 2-43-24C-44-45-17-53 0-31C15-51 42-46 44-24C47-2 17 19 0 33Z',url(key+'f'),c[0],.7)+p('M0 33Q-17 0 0-31Q-22-49-34-30Q-40-12-20 7Z',c[0],'none',0,.28)+seq(7,i=>{const y=-28+i*8;return line('M0 '+n(y+10)+'Q-12 '+n(y)+' -'+n(33-i*3)+' '+n(y-3)+'M0 '+n(y+10)+'Q15 '+n(y)+' '+n(35-i*3)+' '+n(y-5),c[2],.55,.6);})+line('M0 32Q-4 4 0-29',c[2],1.2,.7)+p('M-1 7Q5-7 13-32Q18-35 18-30Q11-5 4 9Z','#d3a950','#9d7943',.5)+seq(23,i=>{const t=i/22;return el(2+14*t+Math.sin(i*2.2)*1.2,5-36*t,1.1,.7,i%2?'#f8db92':'#b68b46');});
@@ -87,6 +120,7 @@ function bloom(c,key,kind,count,len,w,lift,small=false,speciesId=''){
  }
  // Distinct overlapping tiers rather than one rosette for every double flower.
  const tierProfiles={
+  ranunculus:[[9,37,15,5,9,4,'rose-roll',.13],[10,31,14,4,13,5,'rose-roll',.49],[9,25,12,3,17,6,'camellia-rounded',.31],[8,18,9,2,20,6,'rose-roll',.8],[6,11,6,1,24,5,'rose-roll',.45],[4,6,3,0,26,4,'cup',.9]],
   camellia:[[6,39,20,4,12,5,'camellia-rounded',.17],[6,31,16,3,16,6,'camellia-rounded',.65],[5,21,11,1,19,6,'camellia-rounded',.2],[3,11,6,0,19,4,'cup',.9]],
   carnation:[[13,36,12,5,12,7,'carnation-edge',.15],[11,30,12,3,15,8,'carnation-edge',.65],[9,22,10,1,18,7,'carnation-edge',.4],[6,13,7,0,20,6,'carnation-edge',.9]],
   chrysanthemum:[[18,40,5.3,8,7,5,'chrysanthemum-quill',.15],[16,33,5,6,12,6,'chrysanthemum-quill',.4],[13,24,4.4,3,17,7,'chrysanthemum-quill',.1],[9,14,3.5,0,20,7,'chrysanthemum-quill',.7]],
@@ -99,7 +133,7 @@ function bloom(c,key,kind,count,len,w,lift,small=false,speciesId=''){
   whiteRose:[[6,40,19,3,16,10,'rose-roll',.25],[6,31,15,2,20,12,'rose-roll',.85],[5,23,11,1,24,11,'rose-roll',.35],[4,12,7,0,26,8,'rose-roll',1.05]]
  };
  if(tierProfiles[speciesId]){
-  const tiers=tierProfiles[speciesId],names=['outer','middle','inner','center'];
+  const tiers=tierProfiles[speciesId],names=['outer','middle','inner','center','core','bud'];
   let face=el(0,-3,tiers[0][1]*.55,tiers[0][1]*.46,c[0]);
   for(let i=0;i<tiers.length;i++)face+=petals(c,...tiers[i],key+'-'+names[i]);
   if(speciesId==='camellia')face+=seq(16,i=>{const a=i*2.39996,r=2+3*(i%5)/4;return el(r*Math.cos(a),-8+r*Math.sin(a),.9,.8,'#e9c66b','#ae8744',.2);});
