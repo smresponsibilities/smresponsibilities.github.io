@@ -252,16 +252,29 @@ function accessory(id,key,c){
  const K='rel-'+key,fill=url(K+'f'),ball=url(K+'s');let art=gradients(K,c)+'<g data-local-support="">'+mount('M0 76Q-3 45 0 19',2.4)+'</g>',face='';
  const paper=(d,dx=3,dy=4)=>g(p(d,c[0],c[0],.5),dx,dy)+p(d,fill,c[0],.7);
  if(id==='giftTag'||id==='messageCard'||id==='loveLetter'){
-  const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':'M-43 -31H43V31H-43Z';
+  const d=id==='giftTag'?'M-35 -25L-18 -43H21L36 -25V37H-35Z':id==='messageCard'?'M-43-31H34L43-22V31H-43Z':'M-43 -31H43V31H-43Z';
   face=paper(d)+(id==='loveLetter'?p('M-43 -31L0 7 43 -31M-43 31L-11 -1M43 31L11 -1','none',c[0],1)+el(0,7,8,7,ball,c[0]):seq(4,i=>line('M-24 '+(-10+i*9)+'H'+(24-i*4),c[0],.8,.65)));
+  if(id==='messageCard')face+=p('M34-31V-22H43Z',c[1],c[0],.45)+p('M-37-25H29V25H-37Z','none',c[0],.65)+line('M-32 18Q-25 11-19 17Q-12 23-5 17',c[0],.8)+el(29,18,3,3,c[1],c[0],.4);
   if(id==='giftTag')face+=el(0,-33,4,3,c[0])+line('M0 -35Q-15 -57 0 -56Q14 -56 0 -35','#9b8251',1.6);
  }else if(id==='pearls'){face=line(Array.from({length:33},(_,i)=>{const t=i/32;return (i?'L':'M')+n(-50+100*t)+' '+n(-22+52*Math.sin(Math.PI*t));}).join(''),'#8a7655',1.1)+seq(17,i=>{const t=i/16,x=-50+100*t,y=-22+52*Math.sin(Math.PI*t);return el(x,y,4.7,4.7,ball,c[0],.45)+el(x-1.3,y-1.4,1.1,.8,c[2]);});}
- else if(id==='teddy'){face=el(-22,-24,11,11,ball,c[0])+el(22,-24,11,11,ball,c[0])+el(0,15,25,30,ball,c[0])+el(-24,17,11,20,ball,c[0])+el(24,17,11,20,ball,c[0])+el(-16,39,13,11,ball,c[0])+el(16,39,13,11,ball,c[0])+el(0,-13,26,24,ball,c[0])+el(0,-5,13,9,c[2],c[0])+el(-9,-17,2.6,3,'#332822')+el(9,-17,2.6,3,'#332822')+el(0,-9,4,2.8,'#55372a')+line('M0 -6V-1Q-5 2 -7 -2M0 -1Q5 2 7 -2','#674537',.9)+line('M0 9Q-2 24 0 40M-17 35Q-9 40 -7 45M17 35Q9 40 7 45',c[0],.7,.65)+seq(11,i=>line('M-2 '+(10+i*2.4)+'l4 .8',c[2],.45,.7))+seq(32,i=>{const a=i*2.39996,r=19*Math.sqrt((i+.5)/32),x=r*Math.cos(a),y=-13+r*.85*Math.sin(a);return line('M'+n(x)+' '+n(y)+'q1.2 1 1.4 2.3',c[2],.45,.62);});}
- else if(id==='chocolate'){face=seq(3,i=>g(p('M-17 -15L11 -15 18 -6 18 15 -9 21 -18 11Z',c[0],c[0],.6)+p('M-17 -15H11L18 -6 -9 1Z',fill,c[0],.5)+p('M-9 1L18 -6V15L-9 21Z',mix(c[0],c[1],.3))+line('M-13 -11L9 -11M-7 -8L8 -12L13 -8L-2 -3Z','#e5b984',.7,.5)+line('M-4 3L13 -2L13 12L-4 16Z',c[1],.55,.7),-28+i*28,(i%2)*14-9,-12+i*12));}
- else if(id==='butterfly'){face=seq(2,i=>g(surface(c,-Math.PI/2,39,19,0,9,8,'round',i)+g(surface(c,Math.PI/2,25,16,0,6,7,'round',i+3),0,2),0,0,i?50:-50,i?-1:1,1))+el(0,0,2.8,17,'#594332')+line('M-1 -14Q-7 -24 -9 -24M1 -14Q7 -24 9 -24','#594332',.9);}
+ else if(id==='teddy'){
+  const fur=(d)=>p(d,ball,c[0],.55);
+  const body='M-20-2C-35 2-40 16-32 28Q-28 34-21 27Q-31 41-20 46Q-9 51 0 40Q11 51 21 46Q33 41 24 27Q34 35 39 23C43 11 30 1 20-2Z';
+  const head='M-23-27Q-27-36-34-33Q-43-30-38-19Q-36-12-26-13C-35 8-17 16 0 14Q26 17 30-4Q32-12 25-18Q38-16 40-27Q38-38 28-34Q23-32 22-27Q0-39-23-27Z';
+  face=fur(body)+el(-17,40,10,6,c[1],c[0],.45)+el(17,40,10,6,c[1],c[0],.45)+fur(head)+el(-31,-26,5.8,6.2,c[1],c[0],.4)+el(32,-26,5.8,6.1,c[1],c[0],.4)+el(0,3,13,9,c[2],c[0],.35)+el(-9,-11,2.5,2.9,'#342924')+el(9,-11,2.5,2.9,'#342924')+el(-9.6,-12,.75,.8,'#f7e5c5')+el(8.4,-12,.75,.8,'#f7e5c5')+p('M-5-1Q0-5 5-1Q4 4 0 5Q-4 4-5-1Z','#664233')+line('M0 5V7Q-4 11-7 8M0 7Q5 11 7 8',c[0],.8)+seq(30,i=>{const t=i*2.39996,R=17*Math.sqrt((i+.5)/30);return line('M'+n(R*Math.cos(t))+' '+n(-14+R*.72*Math.sin(t))+'q1 0 1.8 2',c[2],.55,.65);})+seq(32,i=>{const t=i*2.39996,R=15*Math.sqrt((i+.5)/32);return line('M'+n(R*Math.cos(t))+' '+n(25+R*.8*Math.sin(t))+'q1.3 0 2 1.8',c[2],.5,.6);});
+ }
+ else if(id==='chocolate'){
+  const praline=p('M-19-9Q-16-21 0-22Q17-22 20-10L20 10Q14 21 0 21Q-15 21-20 10Z',c[0],c[0],.7)+p('M-19-9Q-15-21 0-22Q17-22 20-10Q15 0 0 1Q-15 0-19-9Z',fill,c[0],.55)+p('M-17 1Q0 11 17 1V9Q0 17-17 9Z',c[1],'none',0,.45)+seq(5,i=>line('M-14 '+(-13+i*3)+'Q0 '+(-19+i*3)+' 13 '+(-11+i*3),'#e0aa82',.95,.76));
+  face=g(praline,-29,9,-18,.9)+g(praline,26,10,16,.91)+g(praline,0,-15,3,1.02);
+ }
+ else if(id==='butterfly'){
+  const fore='M0 0C6-23 23-49 47-45Q54-38 49-25Q44-8 18 3Z',hind='M2 1Q29-10 40 9Q51 26 29 33Q10 34 2 1Z';
+  const wings=p(fore,fill,c[0],.65)+p(hind,ball,c[0],.65)+p('M5-4Q25-35 43-40Q47-20 27-7Z',c[2],c[0],.38)+p('M6 4Q25 1 35 12Q38 26 22 28Z',c[2],c[0],.35)+line('M2 0Q23-19 44-39M17-14L24-34M25-10L44-20M3 3Q19 10 32 27M15 10L32 10',c[0],.65,.85)+seq(7,i=>el(45-i*3.3,-32+i*4.5,1.5,1.1,c[2]));
+  face=g(wings,0,0,6)+g(wings,0,0,-6,-1,1)+el(0,1,2.6,17,'#574735')+el(0,-15,3,3,'#574735')+line('M-1-16Q-6-25-12-27M1-16Q6-25 12-27','#574735',.85);
+ }
  else if(id==='heartPick'){face=paper('M0 38C-8 26 -44 2 -40 -17Q-36 -42 -14 -35Q0 -31 0 -20Q5 -38 24 -35Q46 -31 40 -9Q35 10 0 38Z')+line('M-30 -20Q-21 -35 -8 -23',c[2],1.8,.8);}
  else if(id==='waxSeal'){face=p('M-28 -2Q-34 -15 -23 -19Q-26 -31 -11 -27Q1 -34 12 -27Q27 -31 26 -17Q35 -8 28 3Q34 19 22 22Q21 33 7 29Q-5 35 -17 26Q-31 26 -28 11Z',c[0])+el(0,0,27,26,ball,c[0])+el(0,0,21,20,'none',c[2],1.1)+p('M-12 3Q-17 -15 -4 -14Q0 -14 0 -8Q9 -21 15 -10Q22 1 0 15Z',fill,c[0],.8);}
- else if(id==='charm'||id==='hangingStars'){const star=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?10:23;return [r*Math.cos(a),r*Math.sin(a)];});face=seq(id==='charm'?1:3,i=>{const x=id==='charm'?0:(i-1)*31,y=id==='charm'?0:i%2*11;return line('M0 -45Q'+x+' -48 '+x+' '+(y-23),'#a28a51',1)+g(p(poly(star),fill,c[0],.8)+p('M0 0L0 -23 6 -8Z',c[2])+p('M0 0L22 -7 10 4Z',c[0]),x,y,0,id==='charm'?1:.66);});}
+ else if(id==='charm'||id==='hangingStars'){const star=Array.from({length:10},(_,i)=>{const a=i*Math.PI/5-Math.PI/2,r=i%2?10:23;return [r*Math.cos(a),r*Math.sin(a)];});face=seq(id==='charm'?1:3,i=>{const x=id==='charm'?0:(i-1)*31,y=id==='charm'?0:i%2*11;return line('M0 -38Q'+x+' -38 '+x+' '+(y-25),'#a28a51',.75)+el(x,y-24,2.5,3,'none','#ad8846',.85)+g(p(poly(star),fill,c[0],.8)+p('M0 0L0 -23 6 -8Z',c[2])+p('M0 0L22 -7 10 4Z',c[0]),x,y,0,id==='charm'?1:.66);});}
  else if(id==='tissue'){face='<g data-anatomy="folded-tissue">'+seq(5,i=>{const x=-42+i*20;return p('M0 36Q'+n(x*.55)+' 0 '+x+' -43Q'+n(x+10)+' -35 '+n(x+21)+' -47L'+n(x+29)+' -19Q'+n(x*.43)+' 10 0 36Z',i%2?fill:c[1],c[0],.42,.91)+line('M0 36Q'+n(x*.6)+' 0 '+n(x+9)+' -34',c[2],1,.8);})+line('M-32 -29Q-17-23-8-12M9-19Q22-25 34-25',c[0],.55,.45)+'</g>';}
  else if(id==='laceOverlay'){face='<g data-anatomy="openwork-folded-lace">'+seq(6,i=>{const angle=-65+i*26;return g(p('M0 32Q-22-3-21-33Q-17-45-8-37Q0-49 8-37Q17-45 21-33Q22-3 0 32Z',c[1],c[0],.5,.23)+line('M0 32Q-22-3-21-33Q-17-45-8-37Q0-49 8-37Q17-45 21-33Q22-3 0 32Z',c[0],.8)+seq(5,j=>g(line('M0-6Q-7-5-5 0Q-8 5 0 7Q8 5 5 0Q7-5 0-6ZM-5 0L5 0M0-6V7',c[2],.85)+el(0,0,1,1,c[0]),(j%2?3:-3),-31+j*11,0,1-j*.09)),0,25,angle,.9);})+'</g>';}
  return art+face;
