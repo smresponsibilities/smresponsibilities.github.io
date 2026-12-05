@@ -1,4 +1,4 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=48';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=49';
 import {creatureArt} from './living-creatures.js?v=32';
 import {ornamentArt} from './living-ornaments.js?v=33';
 import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=23';
@@ -10,7 +10,7 @@ import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
-import {initEditorLocale} from './editor-locale.js?v=4';
+import {initEditorLocale} from './editor-locale.js?v=5';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -610,23 +610,39 @@ for(const [kind,name] of Object.entries(creatureNames)){
 }
 const ornamentTypes=document.getElementById('living-ornaments-select');
 for(const [kind,name] of Object.entries(ornamentNames)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;label.append(check,document.createTextNode(' '+name));ornamentTypes.append(label);}
-let lastTick=null,animationFrame=0;
-function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);syncQuick();}
+// Preview scheduling is independent of serialized design and export sampling.
+const previewSurface=document.getElementById('preview'),previewQuality=document.getElementById('preview-quality');
+const compactPreview=matchMedia('(max-width: 760px), (pointer: coarse)');
+let lastTick=null,animationFrame=0,previewVisible=true;
+function previewInterval(){const quality=giftView?'auto':previewQuality.value;return quality==='smooth'?16:quality==='balanced'||quality==='auto'&&compactPreview.matches?32:16;}
+function previewCanAnimate(){return !document.hidden&&!previewSurface.hidden&&previewVisible&&!document.getElementById('gift-preview-dialog').open&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches&&(giftView||previewQuality.value!=='still');}
+function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);if(!giftView)syncQuick();}
 function tickLiving(now){
  animationFrame=0;
- if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
+ if(!previewCanAnimate()){syncAmbientMotion();return;}
  if(lastTick===null)lastTick=now;
- const delta=now-lastTick;
- if(delta>=16){livingPhase=(livingPhase+Math.min(delta,50)*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
+ const delta=now-lastTick,interval=previewInterval();
+ if(delta>=interval-.8){livingPhase=(livingPhase+Math.min(delta,100)*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;
+  // The animated scene updates independently of editor controls and locale observers.
+  renderLivingScene(svg,livingPhase,livingConfig);
+ }
  animationFrame=requestAnimationFrame(tickLiving);
 }
 function syncAmbientMotion(){
  if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;lastTick=null;
- if(!document.hidden&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches)animationFrame=requestAnimationFrame(tickLiving);
- document.documentElement.classList.toggle('ambient-paused',document.hidden||livingPaused||motionPreference.matches||!livingConfig.enabled);
- livingPause.textContent=livingPaused?'Resume':'Pause';
- livingPause.disabled=motionPreference.matches||!livingConfig.enabled;
+ const running=previewCanAnimate();
+ if(running)animationFrame=requestAnimationFrame(tickLiving);
+ previewSurface.dataset.previewRunning=String(running);previewSurface.dataset.previewInterval=String(previewInterval());
+ document.documentElement.classList.toggle('ambient-paused',!running);
+ const label=livingPaused?'Resume':'Pause';if(livingPause.textContent!==label)livingPause.textContent=label;
+ livingPause.disabled=motionPreference.matches||!livingConfig.enabled||(!giftView&&previewQuality.value==='still');
 }
+if(typeof IntersectionObserver==='function'){
+ const previewObserver=new IntersectionObserver(entries=>{const visible=entries[0].isIntersecting&&entries[0].intersectionRatio>0;if(visible===previewVisible)return;previewVisible=visible;document.documentElement.classList.toggle('preview-offscreen',!visible);syncAmbientMotion();},{threshold:0});
+ previewObserver.observe(svg);
+}
+compactPreview.addEventListener('change',syncAmbientMotion);
+previewQuality.addEventListener('change',syncAmbientMotion);
 function setLivingConfig(config){
  livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
  for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
@@ -788,7 +804,7 @@ try {
       const tile=entry.target, preview=tile.querySelector('svg');
       renderAssetPreview(tile,preview);tileObserver.unobserve(tile);
     }
-  },{root:controls.kind,rootMargin:'100px'}):null;
+  },{rootMargin:'100px'}):null;
   for (const [kind, name] of Object.entries(kinds)) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -802,7 +818,7 @@ try {
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
     const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[kind]?.category)?'-80 -80 160 160':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
-    if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
+    if(!tileObserver)preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
     button.append(preview, label);
@@ -821,7 +837,7 @@ try {
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
-    if(tileObserver && catalog[kind])tileObserver.observe(button);
+    if(tileObserver)tileObserver.observe(button);
   }
   const dynamicGroups=[['Woodland animals',woodlandSpecies,'creature'],['Butterflies & moths',species,'creature'],['Garden creatures',['firefly',...gardenSpecies],'creature'],['Botanical ornaments',Object.keys(ornamentNames),'ornament']];
   for(const [category,keys,type] of dynamicGroups)for(const kind of keys){
@@ -836,8 +852,10 @@ try {
   // Public curated inspiration: no user upload, no private data, use the actual authored composition.
   const gallery=document.getElementById('inspiration-grid'),galleryPanel=document.getElementById('inspiration-panel');
   const templateOccasion=document.getElementById('inspiration-occasion');
-  function populateInspiration(){gallery.replaceChildren();let visible=0;
-  for(const [id,preset] of Object.entries(curatedPresets)){if(templateOccasion.value!=='all'&&templateOccasion.value!==preset.occasion)continue;visible++;const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);}
+  function renderInspirationArt(art,preset){const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}}
+  const inspirationObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const card=entry.target;renderInspirationArt(card.querySelector('svg'),curatedPresets[card.dataset.preset]);inspirationObserver.unobserve(card);}},{rootMargin:'160px'}):null;
+  function populateInspiration(){inspirationObserver?.disconnect();gallery.replaceChildren();let visible=0;
+  for(const [id,preset] of Object.entries(curatedPresets)){if(templateOccasion.value!=='all'&&templateOccasion.value!==preset.occasion)continue;visible++;const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);if(inspirationObserver)inspirationObserver.observe(card);else renderInspirationArt(art,preset);}
   document.getElementById('inspiration-count').textContent=visible+' designs';}
   templateOccasion.addEventListener('change',populateInspiration);
   galleryPanel.addEventListener('toggle',()=>{if(galleryPanel.open&&!gallery.childElementCount)populateInspiration();});
@@ -989,8 +1007,8 @@ try {
   previewDesktop.addEventListener('click',()=>setPreviewSize('desktop'));
   previewRestart.addEventListener('click',()=>{if(previewUrl)mountGiftPreview(previewUrl);});
   document.getElementById('gift-preview-close').addEventListener('click',()=>previewDialog.close());
-  previewDialog.addEventListener('close',()=>{previewGeneration++;previewUrl='';previewStage.replaceChildren();previewStatus.textContent='';previewRestart.disabled=true;previewOpen.focus({preventScroll:true});});
-  previewOpen.addEventListener('click',async()=>{if(previewDialog.open)return;const generation=++previewGeneration;previewRestart.disabled=true;setPreviewSize('phone');previewDialog.showModal();previewStatus.textContent='Preparing preview…';try{const url=await buildShareUrl('gift');if(generation!==previewGeneration||!previewDialog.open)return;previewUrl=url;mountGiftPreview(url);previewStatus.textContent='';previewRestart.disabled=false;}catch(error){if(generation===previewGeneration&&previewDialog.open)previewStatus.textContent=error.message||'Could not prepare preview.';}});
+  previewDialog.addEventListener('close',()=>{syncAmbientMotion();previewGeneration++;previewUrl='';previewStage.replaceChildren();previewStatus.textContent='';previewRestart.disabled=true;previewOpen.focus({preventScroll:true});});
+  previewOpen.addEventListener('click',async()=>{if(previewDialog.open)return;const generation=++previewGeneration;previewRestart.disabled=true;setPreviewSize('phone');previewDialog.showModal();syncAmbientMotion();previewStatus.textContent='Preparing preview…';try{const url=await buildShareUrl('gift');if(generation!==previewGeneration||!previewDialog.open)return;previewUrl=url;mountGiftPreview(url);previewStatus.textContent='';previewRestart.disabled=false;}catch(error){if(generation===previewGeneration&&previewDialog.open)previewStatus.textContent=error.message||'Could not prepare preview.';}});
 
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     try{const url=await generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
@@ -1097,7 +1115,7 @@ try {
        const revealArt=document.getElementById('gift-reveal-art');let revealFrame=0;revealArt.innerHTML=packagingSvg(giftReveal,0);
        // Static simple reveal has no moving flap: crop unused artboard space without altering geometry.
        if(giftReveal==='simple'){const seal=revealArt.querySelector('svg');seal.setAttribute('viewBox','26 111 308 169');seal.setAttribute('width','308');seal.setAttribute('height','169');}
-       panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;
+       panel.hidden=false;preview.hidden=true;syncAmbientMotion();note.textContent=message;edit.hidden=true;
        const studio=document.querySelector('.studio'),header=document.querySelector('main > header'),presentation=document.createElement('div'),stationery=document.createElement('div');
        presentation.id='recipient-presentation';stationery.id='recipient-stationery';
        header.before(presentation);presentation.append(stationery,panel);stationery.append(header,studio);
@@ -1128,10 +1146,10 @@ try {
        };
        refreshSections();
        const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;const footer=document.createElement('footer');footer.id='recipient-colophon';presentation.after(footer);footer.append(edit);
-       const completeReveal=()=>{cancelAnimationFrame(revealFrame);panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;meaningCard.hidden=!meaningRows.length;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-photo-album').hidden=!giftPhotos.length;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;document.getElementById('gift-story-actions').hidden=true;refreshSections();preview.focus({preventScroll:true});};
+       const completeReveal=()=>{cancelAnimationFrame(revealFrame);panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;meaningCard.hidden=!meaningRows.length;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-photo-album').hidden=!giftPhotos.length;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;document.getElementById('gift-story-actions').hidden=true;refreshSections();syncAmbientMotion();preview.focus({preventScroll:true});};
        const storyText={en:['Your flowers','A personal letter','Your keepsake','Next chapter','Show everything'],hi:['आपके फूल','एक निजी पत्र','आपकी यादगार','अगला भाग','सब दिखाएं'],es:['Tus flores','Una carta personal','Tu recuerdo','Siguiente capítulo','Mostrar todo'],ja:['あなたの花','手紙','思い出','次の章','すべて表示']}[giftLanguage];
        const chapter=document.getElementById('gift-chapter'),actions=document.getElementById('gift-story-actions'),next=document.getElementById('gift-next'),skip=document.getElementById('gift-skip');let stage=0;next.textContent=storyText[3];skip.textContent=storyText[4];
-       function advanceStory(){stage++;panel.classList.add('revealed');reveal.hidden=true;preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;chapter.hidden=false;chapter.textContent=stage+' / 3 · '+storyText[stage-1];note.hidden=!message;actions.hidden=false;if(stage>=2){document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;}if(stage>=3){completeReveal();chapter.textContent='3 / 3 · '+storyText[2];}else{refreshSections();next.focus({preventScroll:true});}}
+       function advanceStory(){stage++;panel.classList.add('revealed');reveal.hidden=true;preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;chapter.hidden=false;chapter.textContent=stage+' / 3 · '+storyText[stage-1];note.hidden=!message;actions.hidden=false;if(stage>=2){document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;}if(stage>=3){completeReveal();chapter.textContent='3 / 3 · '+storyText[2];}else{refreshSections();syncAmbientMotion();next.focus({preventScroll:true});}}
        next.addEventListener('click',advanceStory);skip.addEventListener('click',()=>{stage=2;advanceStory();});
        reveal.addEventListener('click',()=>{if(panel.classList.contains('revealed'))return;if(panel.classList.contains('opening')){completeReveal();return;}if(giftReveal==='story'){advanceStory();return;}if(giftReveal==='simple'||motionPreference.matches){completeReveal();return;}panel.classList.add('opening');panel.setAttribute('aria-busy','true');reveal.textContent=recipientCopy[9];const start=performance.now();let last=-Infinity;const tick=now=>{const seconds=(now-start)/1000;if(seconds>=OPEN_SECONDS||motionPreference.matches){completeReveal();return;}if(now-last>=32){revealArt.innerHTML=packagingSvg(giftReveal,seconds);last=now;}revealFrame=requestAnimationFrame(tick);};revealFrame=requestAnimationFrame(tick);});
       }

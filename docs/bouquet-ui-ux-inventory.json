@@ -2806,6 +2806,16 @@
       "purpose": "Clear combined asset filters and restore focus to search",
       "status": "implemented; cross-browser verification pending",
       "evidence": "source and authored regression"
+    },
+    {
+      "key": "preview-quality",
+      "domId": "preview-quality",
+      "selector": "#preview-quality",
+      "tag": "select",
+      "source": "public/bouquet/index.html",
+      "purpose": "Local-only preview frame scheduling and still mode",
+      "status": "implemented; verification pending",
+      "evidence": "source and cross-browser behavior test"
     }
   ],
   "journeys": [

@@ -211,11 +211,10 @@ export function renderLivingScene(root,t,input){
  root.querySelector('#living-atmosphere-gradient stop').setAttribute('stop-color',presets[c.preset].light);
  layers.bg.querySelector('[data-light]').setAttribute('opacity',c.enabled?c.glow*(c.preset==='vintage'?.12:.40):0);
  applyWind(root,c,s.phase);applyRibbonWind(root,c,s.phase);
- const anchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Flowers');
+ const allAnchors=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')),anchors=allAnchors.filter(n=>n.dataset.livingCategory==='Flowers'),leaves=allAnchors.filter(n=>n.dataset.livingCategory==='Greenery');
  for(const g of Array.from(root.querySelectorAll('[data-creature]')).sort((a,b)=>Number(a.dataset.creature)-Number(b.dataset.creature))){
   const a=s.creatures[Number(g.dataset.creature)];if(!a)continue;
-  const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail'&&!a.woodland,target=pinned?root.querySelectorAll('#blooms > [data-living-anchor]')[c.pin]:null;
-  const leaves=Array.from(root.querySelectorAll('#blooms > [data-living-anchor]')).filter(n=>n.dataset.livingCategory==='Greenery');
+  const pinned=Number(g.dataset.creature)===0&&c.pin>=0&&a.kind!=='snail'&&!a.woodland,target=pinned?allAnchors[c.pin]:null;
   const perch=['dragonfly','damselfly','morpho','luna','rosyMaple','ladybird','beetle','firefly'].includes(a.kind)&&leaves.length?leaves:anchors;
   const anchor=a.kind==='snail'||a.woodland?null:target?.dataset.livingCategory==='Flowers'?target:perch[a.anchor%perch.length];
   const pose=anchor?(anchor.dataset.livingPose||anchor.dataset.livingAnchor).split(' ').map(Number):null;

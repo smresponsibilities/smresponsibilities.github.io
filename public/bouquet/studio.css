@@ -541,3 +541,22 @@ html:not(.gift-view) .catalog-results-bar #catalog-count{min-width:0;flex:1;line
 html:not(.gift-view) .catalog-results-bar #catalog-reset{flex:0 0 auto;max-width:55%;min-height:44px;padding-inline:9px;font-size:.78rem;white-space:normal;overflow-wrap:anywhere;border-radius:7px}
 html:not(.gift-view) #catalog-reset:disabled{opacity:.5}
 html:not(.gift-view) #catalog-reset:not(:disabled){color:#f4e6c5;border-color:#bba984}
+
+/* Mobile UI: expose one history toolbar at a time, keep the jump link. */
+@media(max-width:760px){
+ html:not(.gift-view):not(.preview-offscreen) .studio-toolbar :is(#undo,#redo){display:none}
+ html:not(.gift-view) .studio-toolbar{gap:8px;justify-content:flex-end}
+ html:not(.gift-view) .studio-toolbar .preview-link{font-weight:600}
+ html:not(.gift-view) .canvas-editor{background:#26392e;border-color:#70806e}
+ html:not(.gift-view) .controls{border-color:#546756;border-radius:14px}
+ html:not(.gift-view) .controls details>summary{color:#e9dfc8}
+}
+html:not(.gift-view) .inspiration-card{background:#19271f;min-width:0;border-radius:8px}
+html:not(.gift-view) .inspiration-card svg{aspect-ratio:4/5;background:#344539}
+html:not(.gift-view) .controls fieldset:not(.flower-picker){border:1px solid #536554;border-radius:10px;padding:12px}
+html:not(.gift-view) .controls fieldset legend{padding-inline:6px}
+html:not(.gift-view) .workspace-nav button:focus-visible{outline-offset:1px}
+.gift-view:not(.recipient-opened) #recipient-presentation{min-height:min(660px,calc(100dvh - 64px));gap:12px;align-content:center}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{width:min(370px,100%)}
+.gift-view:not(.recipient-opened) #recipient-presentation #gift-view:not([hidden]){gap:12px}
+@media(max-width:420px){.gift-view:not(.recipient-opened) #recipient-presentation{min-height:min(560px,calc(100dvh - 44px))}}
