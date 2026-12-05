@@ -126,24 +126,16 @@ function squirrel(k){
  l('M-35 -12l4 4m-2 -5l5 4M-32 3l5 3m-4 -6l5 3','#744830',.75));
 }
 function hedgehog(k){
- // Quills are overlapping tapered shafts with pointed tips, not uniform hatch.
- // Low searching posture, integrated snout and separately visible near feet.
- const pts=[];for(let i=0;i<=41;i++){const a=Math.PI+i*Math.PI/41,r=1+(i%2?.14:0),x=8+48*Math.cos(a)*r+(i%2?3:0),y=10+37*Math.sin(a)*r;pts.push([n(x),n(y)]);}
- const outline='M-40 10'+pts.map(([x,y])=>'L'+x+' '+y).join('')+'L61 14L57 18L61 21L52 24L54 29Q34 39 10 36L-27 28Z';
- let spines='';for(let row=0;row<7;row++){
-  for(let col=0;col<13;col++){
-   const x=-37+col*7+(row%2)*3.1+(hash(col+row*13,1)-.5)*3,y=-25+row*9+(hash(col+row*13,2)-.5)*4;
-   const angle=-1.22+(x+20)*.017+(y+13)*.012,len=9+hash(col+row*13,3)*5,dx=Math.cos(angle)*len,dy=Math.sin(angle)*len,nx=-Math.sin(angle)*1.65,ny=Math.cos(angle)*1.65;
-   const base='M'+n(x-nx)+' '+n(y-ny)+'Q'+n(x+dx*.42-nx*.55)+' '+n(y+dy*.42-ny*.55)+' '+n(x+dx)+' '+n(y+dy)+'Q'+n(x+dx*.52+nx*.6)+' '+n(y+dy*.52+ny*.6)+' '+n(x+nx)+' '+n(y+ny)+'Z';
-   spines+=p(base,['#5b4736','#a08665','#776048'][(row+col)%3])+p('M'+n(x+dx*.60-nx*.4)+' '+n(y+dy*.60-ny*.4)+'L'+n(x+dx)+' '+n(y+dy)+'L'+n(x+dx*.52+nx*.4)+' '+n(y+dy*.52+ny*.4)+'Z','#e0c399')+g(l('M'+n(x)+' '+n(y)+'L'+n(x+dx*.7)+' '+n(y+dy*.7),'#3f3127',.56),.65);
-  }
- }
- return part('feet','-17 29',coat('M-29 25Q-20 24 -15 31L-17 37L-8 39Q-9 43 -23 42L-31 40Z',k+'footf','gray')+pawLines(-27,37))+
- part('feet','35 28',coat('M28 23Q40 24 41 33L48 38Q47 42 32 42Q26 37 28 23Z',k+'footb','gray')+pawLines(35,37))+
- coat(outline,k+'mantle','black','tail',.10)+'<defs><clipPath id="'+k+'quillclip"><path d="'+outline+'"/></clipPath></defs><g clip-path="url(#'+k+'quillclip)">'+spines+'</g>'+
- coat('M-37 -5Q-26 -11 -20 3Q-15 15 -22 26L-31 32Q-42 29 -50 23L-65 16Q-70 12 -62 9L-52 7L-44 0Z',k+'face','gray','face',.18)+
- coat('M-32 -5Q-34 -17 -42 -13Q-49 -7 -42 2L-37 4Z',k+'ear','rabbit','face')+p('M-40 -10Q-45 -10 -43 -5Q-40 -2 -38 -3Z','#b58b7c')+
- coat('M-64 10Q-54 7 -46 14Q-41 22 -50 24L-66 16Z',k+'muzzle','cream','face',.12)+eye(-46,7,3.1)+part('nose','-65 13',nose(-65,13))+whiskers(-60,15);
+ // Low, forward-facing wedge-shaped mammal rather than a spherical shell.
+ const pts=[];for(let i=0;i<=55;i++){const a=Math.PI+i*Math.PI/55,r=1+(i%2?.12:0),x=10+46*Math.cos(a)*r+(i%2?2:0),y=10+37*Math.sin(a)*r;pts.push([n(x),n(y)]);}
+ const outline='M-36 10'+pts.map(([x,y])=>'L'+x+' '+y).join('')+'L62 14L58 16L61 20L53 23L55 27Q36 40 12 36L-25 28Z';
+ let quills=['','',''];for(let i=0;i<260;i++){const x=-31+88*hash(i,5),y=-31+69*hash(i,6),a=-.90+(x-12)*.018+(y-4)*.017,len=5+hash(i,7)*7,dx=Math.cos(a)*len,dy=Math.sin(a)*len;quills[i%3]+='M'+n(x)+' '+n(y)+'q'+n(dx*.36-dy*.16)+' '+n(dy*.36+dx*.16)+' '+n(dx)+' '+n(dy);}
+ return part('feet','-17 29',coat('M-27 25Q-18 24 -13 32L-15 38L-7 39Q-8 43 -24 42Q-31 39 -27 25Z',k+'footf','gray')+toe(-24,38))+
+ part('feet','35 28',coat('M28 24Q39 24 42 34L47 38Q43 43 31 42Q25 36 28 24Z',k+'footb','gray')+toe(38,37))+
+ coat(outline,k+'mantle','black','tail',.13)+'<defs><clipPath id="'+k+'quillclip"><path d="'+outline+'"/></clipPath></defs><g clip-path="url(#'+k+'quillclip)">'+l(quills[0],'#392c25',1.4)+l(quills[1],'#b89a73',1.1)+l(quills[2],'#e4c8a0',.65)+'</g>'+
+ coat('M-36 -5Q-24 -10 -16 6L-18 20L-28 32Q-41 29 -49 22L-64 16Q-68 12 -61 9L-50 7L-43 0Z',k+'face','gray','face')+
+ coat('M-30 -5Q-35 -17 -43 -9Q-47 -1 -37 4Z',k+'ear','rabbit','face')+e(-39,-4,3.2,4.1,'#9c7269')+
+ coat('M-61 11Q-48 7 -43 16Q-42 24 -49 24L-65 16Z',k+'muzzle','cream','face')+eye(-45,8,2.9)+part('nose','-64 13',nose(-64,13))+whiskers(-60,15);
 }
 function dormouse(k){
  // A small quadruped with a long tapered furry tail; no squirrel-like upright posture.
@@ -162,7 +154,7 @@ function robin(k){
  // and individual toes. The folded wing is a layered flight-feather fan.
  let feathers='';for(let i=0;i<8;i++){const x=5+i*2.5,y=-8+i*2.2;feathers+=p('M'+n(x)+' '+n(y)+'Q'+n(x+16)+' '+n(y+5)+' '+n(x+36-i*.8)+' '+n(y+20-i*.5)+'Q'+n(x+15)+' '+n(y+17)+' '+n(x-2)+' '+n(y+5)+'Z',i%2?'#76674e':'#8a7859','#564a37',.38)+mark('M'+n(x+2)+' '+n(y+3)+'Q'+n(x+15)+' '+n(y+7)+' '+n(x+30-i*.7)+' '+n(y+16-i*.5),'#c2ac83',.55);}
  return part('tail','29 7',coat('M25 3L69 9Q77 13 70 18L65 20L67 24L59 27L28 17Z',k+'tail','olive','feather')+mark('M32 9L64 14M33 13L60 21','#c1ad83',.65))+
- part('feet','2 24',l('M-7 23L-4 33L-12 39L-22 40M-12 39L-6 42M-12 39L-13 43M10 23L12 33L7 39L-2 41M7 39L15 41M7 39L8 43','#8a674b',1.45)+mark('M-6 29L-3 30M10 29L13 30','#e3be8e',.65))+
+ part('feet','-7 23',l('M-7 23L-4 33L-12 39L-22 40M-12 39L-6 42M-12 39L-13 43','#8a674b',1.45)+mark('M-6 29L-3 30','#e3be8e',.65))+part('feet','10 23',l('M10 23L12 33L7 39L-2 41M7 39L15 41M7 39L8 43','#8a674b',1.45)+mark('M10 29L13 30','#e3be8e',.65))+
  coat('M-43 -16Q-35 -32 -18 -32Q-4 -33 12 -23Q27 -17 39 -3L50 9Q35 23 14 31Q-5 38 -23 31Q-40 25 -46 10Q-50 -2 -43 -16Z',k+'body','olive','feather')+
  coat('M-45 8Q-34 17 -20 21Q-4 27 17 26L29 23Q9 37 -13 33Q-34 30 -45 8Z',k+'belly','cream','feather')+
  coat('M-44 -23Q-33 -33 -23 -20Q-14 -10 -12 -1Q-6 11 -15 19L-12 22L-22 25Q-36 21 -42 11Q-49 -4 -44 -23Z',k+'bib','rust','feather')+
@@ -233,7 +225,7 @@ function frog(k){
 function duck(k){
  // Young duck's low elongated body, small tail tufts, short upright neck,
  // broad flattened bill and webbed feet. No detached cap shape.
- return part('feet','-2 24',p('M-10 23L-7 34L-18 39Q-22 43 -11 42L1 40L4 35L1 24Z','#c78b49','#815633',.65)+p('M12 24L13 34L4 39Q1 43 11 42L25 39L22 35L21 24Z','#d69b52','#815633',.65)+mark('M-7 35L-12 40M-7 35L-1 40M14 35L10 40M14 35L21 38','#996535',.6))+
+ return part('feet','-4 24',p('M-10 23L-7 34L-18 39Q-22 43 -11 42L1 40L4 35L1 24Z','#c78b49','#815633',.65)+mark('M-7 35L-12 40M-7 35L-1 40','#996535',.6))+part('feet','16 24',p('M12 24L13 34L4 39Q1 43 11 42L25 39L22 35L21 24Z','#d69b52','#815633',.65)+mark('M14 35L10 40M14 35L21 38','#996535',.6))+
  coat('M-37 -16Q-27 -27 -16 -17Q2 -20 22 -12L36 -15L44 -21L42 -13L51 -16L47 -7Q53 9 39 23Q23 37 0 35Q-24 37 -38 20Q-47 7 -37 -16Z',k+'body','duck','feather',.24)+
  coat('M-40 -4Q-28 4 -18 16Q-6 29 16 32Q2 39 -19 32Q-38 27 -43 9Z',k+'belly','cream','feather')+
  part('wing','11 -3',coat('M-9 -10Q7 -22 28 -12Q39 -6 41 4L36 10L40 12L31 15L33 18L22 21L14 19Q-3 15 -9 4Z',k+'wing','duck','feather')+mark('M2 -4Q17 -8 29 3M2 1Q17 -2 31 8M6 7Q19 5 29 13','#ae8549',.7,.65))+

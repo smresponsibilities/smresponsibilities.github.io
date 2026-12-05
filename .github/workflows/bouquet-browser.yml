@@ -123,11 +123,11 @@ jobs:
       - name: Checkout exact previous illustration candidate
         uses: actions/checkout@v5
         with:
-          ref: 1bf5ed5cf6d6030b0c92657840945fded973e745
+          ref: aca74500ff3f78776ce28bde7d14d666b250230a
           path: .benchmark-prior
           sparse-checkout: public/bouquet
       - name: Source-hidden professional vector benchmark
-        run: node --test tests/bouquet-animal-benchmark.test.mjs
+        run: node --test tests/bouquet-animal-benchmark.test.mjs tests/bouquet-woodland-motion-browser.test.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

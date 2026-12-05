@@ -52,7 +52,14 @@ export function partPose(kind,name,phase,slot,pose,index=0){
  if(name==='head')a=kind==='fox'?1.1*slow:kind==='squirrel'?-3*nibble:kind==='robin'?9*band(pose.u,.12,.19,.29,.37):kind==='duckling'?4*pose.walk:kind==='dormouse'?3*sniff:2*slow;
  if(name==='tail')a=kind==='fox'?1.5*slow:kind==='squirrel'?6*slow+3*pose.air:4*slow;
  if(name==='paw')a=kind==='squirrel'?5*nibble:kind==='frog'?(-9*pose.air+16*pose.land+8*band(pose.flight,.55,.72,.93,1)):kind==='dormouse'?2*nibble:4*pose.walk;
- if(name==='feet'||name==='frontFeet'||name==='hindFeet'){a=kind==='frog'?18*pose.air-7*pose.crouch:kind==='robin'?10*pose.air:kind==='bunny'||kind==='lopBunny'?(name==='frontFeet'?-12*pose.air+9*pose.land:16*pose.air-7*pose.crouch):(index%2?-1:1)*7*pose.walk;}
+ if(name==='feet'||name==='frontFeet'||name==='hindFeet'){a=kind==='frog'?18*pose.air-7*pose.crouch:kind==='robin'?10*pose.air:kind==='bunny'||kind==='lopBunny'?(name==='frontFeet'?-12*pose.air+9*pose.land:16*pose.air-7*pose.crouch):(kind==='fawn'?([1,-1,-1,1][index%4]):(index%2?-1:1))*7*pose.walk;}
  if(name==='wing')a=kind==='robin'?8*pose.air:2*slow;
  return a;
+}
+
+// Pure shared role-index calculation. Inserting a head, tail or decorative
+// part no longer changes the gait phase of unrelated feet.
+export function woodlandPartAngles(kind,phase,slot,pose,roles){
+ const counts=new Map();
+ return roles.map(role=>{const index=counts.get(role)||0;counts.set(role,index+1);return partPose(kind,role,phase,slot,pose,index);});
 }

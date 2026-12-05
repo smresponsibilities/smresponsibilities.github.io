@@ -112,3 +112,16 @@ test('woodland anatomy uses distinct silhouettes and anatomically articulated li
 });
 
 test('illustrated woodland coats do not regress to per-part glossy radial shadows',()=>{for(const kind of woodlandSpecies){const art=creatureArt(kind,'matte');assert.ok(art.length<100000,kind);assert.ok(!art.includes('stop offset=".38"'),kind);}});
+
+import {woodlandPartAngles} from '../public/bouquet/living-motion.js';
+test('woodland role-indexed limbs alternate independently and deer diagonals pair',()=>{
+ const p={...woodlandMotion('fawn',.3,0),walk:.8};
+ const mixed=['feet','tail','feet','head','ear','feet','feet'];
+ const feet=woodlandPartAngles('fawn',.3,0,p,mixed).filter((_,i)=>mixed[i]==='feet');
+ assert.deepEqual(feet,woodlandPartAngles('fawn',.3,0,p,['feet','feet','feet','feet']));
+ assert.equal(feet[0],feet[3]);assert.equal(feet[1],feet[2]);assert.equal(feet[0],-feet[1]);
+ const duck=woodlandPartAngles('duckling',.3,0,p,['feet','head','feet']);
+ assert.equal(duck[0],-duck[2]);
+ for(const kind of ['robin','duckling','hedgehog'])assert.equal((creatureArt(kind,'limbs').match(/data-woodland-part="feet"/g)||[]).length,2,kind);
+ for(const k of woodlandSpecies){const roles=[...creatureArt(k,'loop').matchAll(/data-woodland-part="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(woodlandPartAngles(k,0,0,woodlandMotion(k,0,0),roles),woodlandPartAngles(k,1,0,woodlandMotion(k,1,0),roles));}
+});

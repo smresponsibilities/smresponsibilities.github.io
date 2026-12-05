@@ -27,7 +27,7 @@ test('randomized unlabeled benchmark against actual external 2D SVG vectors at e
   const noto=await readFile(fixture+'/noto/'+map[kind]+'.svg','utf8');
   const entries=[{source:'prior',svg:wrap(prev.woodlandArt(kind,'prior-'+kind))},{source:'candidate',svg:wrap(woodlandArt(kind,'candidate-'+kind))},{source:'Microsoft Fluent flat / '+map[kind],svg:external},{source:'Google Noto 2D / '+map[kind],svg:noto}];
   if(refs[kind])entries.push({source:refs[kind].credit,svg:refs[kind].svg});
-  shuffle(entries,0x1f42ce93+i*87383);key[kind]=Object.fromEntries(entries.map((v,j)=>[String.fromCharCode(65+j),v.source]));
+  shuffle(entries,0x49e2bc17+i*98611);key[kind]=Object.fromEntries(entries.map((v,j)=>[String.fromCharCode(65+j),v.source]));
   rows.push({kind,entries:entries.map((v,j)=>({label:String.fromCharCode(65+j),uri:'data:image/svg+xml;base64,'+Buffer.from(v.svg).toString('base64')}))});
  }
  const browser=await chromium.launch({headless:true});try{
