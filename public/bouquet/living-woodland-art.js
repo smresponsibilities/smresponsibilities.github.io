@@ -20,7 +20,7 @@ function material(d,key,colors,flow='down',density=.20){
  const nums=(d.match(/-?(?:\d*\.?\d+)/g)||[]).map(Number),xs=nums.filter((_,i)=>i%2===0),ys=nums.filter((_,i)=>i%2);
  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),width=Math.max(1,x1-x0),height=Math.max(1,y1-y0);
  const blend=(a,b,t)=>'#'+[1,3,5].map(j=>Math.round(parseInt(a.slice(j,j+2),16)*(1-t)+parseInt(b.slice(j,j+2),16)*t).toString(16).padStart(2,'0')).join('');
- const base=blend(mid,hi,.31),lit=blend(mid,hi,.62),shadow=blend(mid,lo,.43);
+ const base=blend(mid,hi,.34),lit=blend(mid,hi,.72),shadow=blend(mid,lo,.43);
  const skin=flow==='skin',feather=flow==='feather',tail=flow==='tail';
  const count=Math.min(180,Math.max(16,Math.ceil(width*height*density*.32)));
  let light='',dark='';
@@ -29,7 +29,7 @@ function material(d,key,colors,flow='down',density=.20){
   // Marks cluster around the edge and follow growth, not a noisy uniform surface.
   if(u>.21&&u<.79&&v>.20&&v<.76&&i%4!==0)continue;
   const angle=(tail?.48+u*1.9-v*.62:flow==='face'?.35+u*.85+v*.65:feather?.46+v*.75:skin?.24:1.1+u*.65-v*.25)+(hash(i,3)-.5)*.3;
-  const len=(skin?1.3:tail?5.8:feather?3.9:3.2)*(.6+hash(i,4)*.65),dx=Math.cos(angle)*len,dy=Math.sin(angle)*len;
+  const len=(skin?1.3:tail?5.0:feather?3.5:2.7)*(.55+hash(i,4)*.75),dx=Math.cos(angle)*len,dy=Math.sin(angle)*len;
   const stroke='M'+n(x)+' '+n(y)+'q'+n(dx*.46-dy*.14)+' '+n(dy*.46+dx*.14)+' '+n(dx)+' '+n(dy);
   if(u+v*.3<.60)light+=stroke;else dark+=stroke;
  }
@@ -37,7 +37,7 @@ function material(d,key,colors,flow='down',density=.20){
  // Shadows follow a bent diagonal field and are clipped to the original contour.
  const shade='M'+n(x0+width*.62)+' '+n(y0-height*.1)+'Q'+n(x0+width*.84)+' '+n(y0+height*.42)+' '+n(x0+width*.54)+' '+n(y0+height*.71)+'Q'+n(x0+width*.29)+' '+n(y0+height*.97)+' '+n(x0-width*.1)+' '+n(y1+height*.07)+'L'+n(x1+width*.15)+' '+n(y1+height*.1)+'L'+n(x1+width*.15)+' '+n(y0-height*.1)+'Z';
  return '<defs><clipPath id="'+id+'"><path d="'+d+'"/></clipPath><radialGradient id="'+id+'-g" cx=".12" cy=".08" r="1.28"><stop stop-color="'+lit+'"/><stop offset=".6" stop-color="'+base+'"/><stop offset="1" stop-color="'+base+'"/></radialGradient></defs>'+
- p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(p(shade,shadow),.37)+g(l(light,hi,.55),.64)+g(l(dark,lo,.46),.30)+'</g>';
+ p(d,'url(#'+id+'-g)')+'<g clip-path="url(#'+id+')">'+g(p(shade,shadow),.37)+g(l(light,hi,.43),.55)+g(l(dark,lo,.38),.30)+'</g>';
 }
 const m=material;
 // Almond eyelids, warm iris rim, directional catchlight. Avoid button-like eyes.
@@ -102,7 +102,7 @@ function squirrel(k){
  const tail='M15 33C31 28 43 15 43 -2C42 -20 25 -24 18 -39Q10 -51 16 -63L20 -61Q22 -73 31 -77L33 -74Q45 -85 58 -76L59 -72Q72 -73 78 -58L75 -55Q83 -44 78 -29L75 -32Q80 -17 68 -4L66 -7Q64 10 48 23L45 21Q33 36 22 39Z';
  const plumes=['M21 31Q53 14 57 -9Q58 -26 44 -39Q32 -49 36 -63','M25 32Q65 14 68 -14Q68 -36 54 -47','M31 29Q71 6 72 -22','M20 25Q44 5 43 -12Q40 -25 27 -34','M23 -51Q20 -65 33 -73','M39 -70Q53 -81 65 -62','M48 -59Q63 -61 71 -43'];
  return part('tail','20 30',coat(tail,k+'brush','red','tail',.33)+
- '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',1.1),.48)+g(l('M24 29Q48 10 50 -6Q51 -22 38 -33M48 -66Q60 -71 70 -55M57 -30Q70 -11 57 8','#f5c28c',1.2),.66)+'</g>')+
+ '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',.68),.30)+g(l('M24 29Q48 10 50 -6Q51 -22 38 -33M48 -66Q60 -71 70 -55M57 -30Q70 -11 57 8','#f5c28c',.75),.48)+'</g>')+
  coat('M-27 -26Q-10 -33 5 -23Q16 -16 22 -3Q34 10 29 24Q24 40 4 40Q-16 43 -25 31Q-35 18 -32 1Z',k+'trunk','red','down',.18)+
  p('M-29 -19Q-18 -17 -11 -4Q-5 9 -9 22L-5 33Q-19 41 -28 29Q-34 16 -33 1Z','#f4dfbb')+
  coat('M8 -1Q24 -7 29 12Q32 25 18 32L5 31Q-1 23 1 11Z',k+'thigh','red','tail',.16)+
@@ -147,14 +147,14 @@ function hedgehog(k){
  for(let i=0;i<330;i++){
   const u=hash(i,19),v=hash(i,20),x=-40+107*u,y=-34+68*v;
   const ang=-.53+.87*v+.22*Math.sin(u*3.1)+(hash(i,21)-.5)*.62;
-  const length=7.5+hash(i,22)*8.3,dx=Math.cos(ang)*length,dy=Math.sin(ang)*length;
+  const length=6.2+hash(i,22)*8.8,dx=Math.cos(ang)*length,dy=Math.sin(ang)*length;
   const nx=-Math.sin(ang)*(0.62+hash(i,23)*.6),ny=Math.cos(ang)*(0.62+hash(i,23)*.6);
   const q=(a,b)=>n(a)+' '+n(b);
   shafts+='M'+q(x-nx,y-ny)+'Q'+q(x+dx*.43-nx*.55,y+dy*.43-ny*.55)+' '+q(x+dx,y+dy)+'Q'+q(x+dx*.48+nx*.58,y+dy*.48+ny*.58)+' '+q(x+nx,y+ny)+'Z';
   lightTips+='M'+q(x+dx*.70-nx*.32,y+dy*.70-ny*.32)+'L'+q(x+dx,y+dy)+'L'+q(x+dx*.60+nx*.36,y+dy*.60+ny*.36)+'Z';
   darkRoots+='M'+q(x,y)+'L'+q(x+dx*.45,y+dy*.45);
  }
- const quills='<g data-anatomy="banded-spines">'+p(shafts,'#9e8565','#49372a',.32)+p(lightTips,'#e7d5aa')+g(l(darkRoots,'#392b23',.7),.86)+'</g>';
+ const quills='<g data-anatomy="banded-spines">'+p(shafts,'#9e8565','#49372a',.24)+p(lightTips,'#e7d5aa')+g(l(darkRoots,'#392b23',.7),.86)+'</g>';
  return part('feet','-28 26',studySurface('M-32 22Q-25 19 -22 27L-24 34Q-22 39 -27 41L-38 42Q-44 41 -44 38Q-43 35 -35 34L-34 29Z',k+'fore',['#bba28b','#987c65','#66503f'],forwardClaws(-37,36,'#5a4638')))+
  part('feet','37 27',studySurface('M32 24Q42 22 45 30L43 37Q43 41 38 42L25 42Q19 40 22 36L32 33Z',k+'hind',['#ae9479','#91775e','#604b3b'],forwardClaws(29,36,'#574638')))+
  studySurface(base,k+'body',['#e0c8a0','#bfa481','#927452'],
