@@ -361,9 +361,9 @@ const projects = [
         <p>Pick a generation to explore the interactive portfolio.</p>
       </div>
       <nav class="profile-links portfolio-start" aria-label="Hiring and project links">
-        <a href="/resume/">View résumé</a>
-        <a href="/projects/">See work samples</a>
-        <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>
+        <a href="/resume/">Resume</a>
+        <a href="/projects/">Projects</a>
+        <a href="mailto:shivammahajan.mail@gmail.com">Email me</a>
       </nav>
       <div class="device-native">
         <div id="generations" aria-label="Device generation"></div>
@@ -1672,5 +1672,118 @@ const projects = [
     font-size: 13px;
     font-style: normal;
     color: var(--dim, #959ba8);
+  }
+
+  /* Mobile fold: keep the existing theme and actions, but leave room for the device. */
+  @media (max-width: 760px) {
+    .portfolio-header {
+      gap: 4px;
+      padding: 8px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+    }
+    .portfolio-header .brand {
+      font-size: 22px;
+      min-height: 44px;
+    }
+    .portfolio-header p {
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 60ch;
+    }
+    .header-actions {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr) minmax(0, .85fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .header-actions .resume-button {
+      display: none; /* The same résumé link remains directly below the hero. */
+    }
+    .header-actions .tooltip-switch {
+      grid-column: auto;
+      gap: 4px;
+      padding-inline: 0;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+    .header-actions .tooltip-switch-track {
+      flex: 0 0 38px;
+    }
+    .header-actions .add-button,
+    .header-actions .menu-toggle {
+      min-height: var(--tap);
+      height: auto;
+      padding: 6px 4px;
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .header-actions .menu-toggle {
+      gap: 4px;
+    }
+    .device-section {
+      padding-top: 18px;
+    }
+    .device-section .section-heading {
+      padding-inline: 12px;
+      margin-bottom: 0;
+    }
+    .device-section .eyebrow {
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    #device-heading {
+      font-size: clamp(23px, 6.5vw, 32px);
+      line-height: 1.2;
+      margin-top: 4px;
+      text-shadow: 0 2px 4px #030711;
+    }
+    .device-section .section-heading p {
+      font-size: 14px;
+      line-height: 1.4;
+      margin-top: 8px;
+      text-shadow: 0 1px 3px #030711;
+    }
+    .portfolio-start {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 12px 8px;
+    }
+    .portfolio-start a {
+      min-width: 0;
+      min-height: 44px;
+      justify-content: center;
+      padding: 4px 2px;
+      font-size: 12px;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .world-backdrop::after,
+    .world-backdrop[data-time=night]::after {
+      background: #03071159;
+    }
+  }
+  /* Nine 44px-wide tabs cannot fit on a narrow phone. Use two rows and a
+     per-button selected state instead of the single-row sliding thumb. */
+  @media (max-width: 480px) {
+    .device-native #generations {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
+      margin: 6px auto 12px;
+      overflow: visible;
+    }
+    .device-native #generations :global(.segmented-thumb) {
+      display: none;
+    }
+    .device-native #generations :global(button[data-gen]) {
+      font-size: 12px !important;
+    }
+    .device-native #generations :global(button[aria-checked="true"]),
+    .device-native #generations :global(button[aria-checked="true"]:hover) {
+      color: var(--time-deep, #08101a) !important;
+      background: var(--ink, #e8eddf) !important;
+      box-shadow: inset 0 0 0 1px var(--time-accent, #ffd75e) !important;
+    }
   }
 </style>
