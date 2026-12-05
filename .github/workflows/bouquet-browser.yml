@@ -108,3 +108,30 @@ jobs:
           path: artifacts/bouquet/cross-browser/
           if-no-files-found: ignore
           retention-days: 7
+
+  woodland-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Checkout exact previous illustration candidate
+        uses: actions/checkout@v5
+        with:
+          ref: 45f26b48cb570fcae872dae338fd498adce573a0
+          path: .benchmark-prior
+          sparse-checkout: public/bouquet
+      - name: Source-hidden professional vector benchmark
+        run: node --test tests/bouquet-animal-benchmark.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-woodland-benchmark
+          path: artifacts/bouquet/woodland-benchmark/
+          if-no-files-found: ignore
+          retention-days: 7
