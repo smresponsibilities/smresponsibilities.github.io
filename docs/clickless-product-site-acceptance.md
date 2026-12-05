@@ -1,0 +1,5 @@
+# Clickless product-site acceptance
+
+Existing PR #133 is the integration point. No native release is fabricated. The homepage retains the real 10×30 grid and browser-only semantics. The first-run guide calculates the current target label from actual geometry; completion links to source installation. Grid elements are reused when geometry/mode/prefix are unchanged and timing updates stop on completion/reset. Installation and Mouseless comparison pages have distinct intents, canonical URLs, breadcrumbs and sitemap entries. Sources: https://mouseless.click/docs/getting_started.html, https://mouseless.click/docs/using_mouseless.html, https://mouseless.click/faq, https://support.microsoft.com/en-us/accessibility/windows/use-mouse-keys-to-move-the-mouse-pointer (checked 2026-12-06).
+
+Remaining gates: browser and Astro CI; native release acceptance, genuine native screenshots, wide social card, production GSC/Core Web Vitals, privacy-reviewed analytics, touch-specific training and multi-browser tests. Do not claim a download, performance advantage, testimonials, traffic, or ranking before evidence. Keep the existing grid behavior and keyboard escape semantics.
