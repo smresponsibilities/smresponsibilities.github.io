@@ -390,7 +390,12 @@ function accessory(f,c,fill){
  if(f==='pearls')return seq(21,i=>{const x=-63+i*6.3,y=-20+49*Math.sin(i*Math.PI/20);return circle(x,y,4.8,fill,'stroke="'+c[0]+'" stroke-width=".55"')+circle(x-1.5,y-1.7,1.35,c[2]);});
  if(f==='heart')return line('M0 16V52','#a18858',2)+path(heart,fill,'stroke="'+c[0]+'" stroke-width="1.1"')+line('M-26 -12Q-25 -26 -12 -25',c[2],2,.8);
  if(f==='seal')return path('M0 -37Q18 -41 28 -25Q43 -18 35 2Q42 23 19 30Q8 44 -10 35Q-31 40 -37 17Q-48 4 -35 -15Q-33 -38 0 -37Z',fill,'stroke="'+c[0]+'" stroke-width="1.3"')+circle(0,0,26,'none','stroke="'+c[2]+'" stroke-opacity=".6" stroke-width="2"')+g(path(heart,'none','stroke="'+c[2]+'" stroke-width="2"'),'scale(.55)');
- if(f==='teddy')return ellipse(0,20,27,32,fill)+ellipse(-24,-31,13,13,fill)+ellipse(24,-31,13,13,fill)+ellipse(0,-11,32,28,fill,'stroke="'+c[0]+'" stroke-width="1"')+ellipse(0,0,15,11,c[2])+circle(-11,-13,3,'#49352b')+circle(11,-13,3,'#49352b')+ellipse(0,-4,5,3,'#49352b')+line('M0 -1V4Q-5 8 -9 4M0 4Q5 8 9 4','#49352b',1)+ellipse(-25,20,11,19,fill)+ellipse(25,20,11,19,fill)+ellipse(-15,44,13,10,c[1])+ellipse(15,44,13,10,c[1])+ellipse(-24,-31,7,7,c[1],'stroke="'+c[0]+'" stroke-width=".6"')+ellipse(24,-31,7,7,c[1],'stroke="'+c[0]+'" stroke-width=".6"')+line('M0 12Q-3 28 0 42M-15 44q0 4 4 4M15 44q0 4 -4 4',c[0],.8,.5)+path('M0 12Q-27 0 -23 15Q-21 23 0 15Q21 23 23 15Q27 0 0 12Z','#a65367','stroke="#713b4c" stroke-width=".7"')+ellipse(0,14,4,5,'#c9858d')+seq(23,i=>{const a=i*2.399,r=14+rnd(i)*10;return line('M'+Math.cos(a)*r+' '+(-10+Math.sin(a)*r)+'l2 -2',c[0],.65,.36);});
+ if(f==='teddy'){
+  const body=path('M-19-2Q-34 0-39 17Q-42 31-28 35L-22 29Q-30 42-19 49Q-8 53 0 43Q10 53 22 49Q35 43 24 29Q34 37 40 25Q43 8 20-2Z',fill,'stroke="'+c[0]+'" stroke-width=".85"');
+  const head=path('M-22-28Q-27-40-35-36Q-48-31-39-19Q-35-13-29-15Q-35 5-18 12Q0 20 20 12Q36 4 29-15Q39-12 42-24Q44-36 32-37Q24-37 22-28Q0-41-22-28Z',fill,'stroke="'+c[0]+'" stroke-width=".85"');
+  return body+ellipse(-17,43,10,6,c[1])+ellipse(18,43,10,6,c[1])+head+ellipse(-33,-27,6,6,c[1])+ellipse(34,-27,6,6,c[1])+ellipse(0,2,14,10,c[2])+circle(-10,-12,3,'#3e3028')+circle(10,-12,3,'#3e3028')+circle(-11,-13,.95,'#f1dfc8')+circle(9,-13,.95,'#f1dfc8')+path('M-5-1Q0-5 5-1Q4 4 0 5Q-4 4-5-1Z','#533b2c')+line('M0 5V7Q-4 11-8 7M0 7Q4 11 8 7','#674735',.95)+path('M0 14Q-20 4-20 17Q-20 26 0 20Q20 26 20 17Q20 4 0 14Z','#a65367','stroke="#713b4c" stroke-width=".7"')+ellipse(0,17,4,4,'#cc8594')+seq(65,i=>{const a=i*2.39996,r=17*Math.sqrt((i%33+.5)/33),x=q(r*Math.cos(a)),y=q((i<33?-13:31)+r*.68*Math.sin(a));return line('M'+x+' '+y+'q1 0 1.8 1.9',i%3?c[2]:c[0],.55,.52);});
+ }
+
  if(f==='lace'){
   const lace=path('M0 37C-15 5-32-8-39-35Q-31-49-21-39Q-9-54 0-40Q9-54 21-39Q31-49 39-35C32-8 15 5 0 37Z',c[1],'opacity=".17" stroke="'+c[0]+'" stroke-width=".8"')+
    line('M0 37C-15 5-32-8-39-35Q-31-49-21-39Q-9-54 0-40Q9-54 21-39Q31-49 39-35C32-8 15 5 0 37Z',c[0],1.1,.9)+
@@ -399,9 +404,15 @@ function accessory(f,c,fill){
   return '<g data-anatomy="folded-openwork-lace">'+g(lace,'rotate(-27) scale(.86)')+g(lace,'rotate(22) scale(.94)')+'</g>';
  }
 
- if(f==='charm'||f==='stars')return seq(f==='stars'?3:1,i=>{const x=f==='stars'?i*34-34:0,y=f==='stars'?i%2*16:0;return line('M'+x+' -50V'+(y-21),c[0],1.5)+g(path(star(f==='stars'?19:31),fill,'stroke="'+c[0]+'" stroke-width="1"')+path(star(f==='stars'?12:21),'none','stroke="'+c[2]+'" stroke-width=".9"'),'translate('+x+' '+y+')');});
- if(f==='chocolate')return seq(3,i=>g('<rect x="-17" y="-25" width="34" height="50" rx="6" fill="'+fill+'" stroke="'+c[0]+'" stroke-width="1.2"/>'+seq(3,j=>line('M-13 '+(-14+j*12)+'H13',c[2],1,.6))+line('M0 -21V21',c[0],1,.6),'translate('+((i-1)*30)+' '+(i%2*-9)+') rotate('+((i-1)*12)+')'));
- return path('M-58 -34Q-25 -51 0 -27Q28 -52 58 -34L35 45Q0 58 -35 45Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+seq(12,i=>g(path(heart,c[0],'opacity=".25"'),'translate('+(-41+i%4*26)+' '+(-24+Math.floor(i/4)*26)+') scale(.18)'));
+ if(f==='charm')return circle(0,-29,4,'none','stroke="'+c[0]+'" stroke-width="1.6"')+path(star(30),fill,'stroke="'+c[0]+'" stroke-width="1.1"')+path(star(23),'none','stroke="'+c[2]+'" stroke-width=".85"')+path('M0-30L7-9L0 0L-7-9Z',c[2],'opacity=".7"')+path('M28-9L12 7L0 0L7-9Z',c[0],'opacity=".55"')+circle(0,0,4,c[1],'stroke="'+c[0]+'" stroke-width=".65"');
+ if(f==='stars')return seq(3,i=>{const x=i*34-34,y=i%2*16;return line('M'+x+' -50V'+(y-21),c[0],1.5)+g(path(star(19),fill,'stroke="'+c[0]+'" stroke-width="1"')+path(star(12),'none','stroke="'+c[2]+'" stroke-width=".9"'),'translate('+x+' '+y+')');});
+ if(f==='chocolate'){
+  const piece=path('M-16-23Q-21-20-21-14V18Q-19 26-11 27H13Q20 26 20 19V-15Q19-23 12-23Z',fill,'stroke="'+c[0]+'" stroke-width=".8"')+path('M-15-20H12Q16-20 16-14V17Q16 23 11 23H-13Q-17 23-17 17V-14Q-17-20-15-20Z',c[0],'opacity=".28"')+seq(6,i=>{const x=i%2*14-14,y=-17+Math.floor(i/2)*13;return path('M'+x+' '+y+'h12v10h-12Z',fill,'stroke="'+c[0]+'" stroke-width=".5"')+line('M'+(x+1)+' '+(y+9)+'V'+(y+1)+'h10',c[2],.55,.8);});
+  return g(piece,'translate(-29 8) rotate(-16) scale(.85)')+g(piece,'translate(28 9) rotate(14) scale(.85)')+g(piece,'translate(0 -10) rotate(-3)');
+ }
+ const tissue=seq(5,i=>{const x=-50+i*24;return path('M0 41C'+q(x*.56)+' 17 '+q(x*.85)+' -12 '+x+' -40Q'+(x+12)+' -34 '+(x+22)+' -46L'+(x+27)+' -22Q'+q(x*.36)+' 11 0 41Z',i%2?fill:c[1],'stroke="'+c[0]+'" stroke-width=".6" opacity=".92"')+line('M0 41Q'+q(x*.63)+' 2 '+(x+10)+' -34',c[2],1.1,.8);});
+ return tissue+seq(12,i=>g(path(heart,c[0],'opacity=".28"'),'translate('+(-32+i%4*20)+' '+(-25+Math.floor(i/4)*15)+') scale(.11)'));
+
 }
 // Structural details for forms that cannot be represented by radial petal rings.
 function tulipArt(c,fill,stage){
@@ -875,8 +886,8 @@ function mountedAccessory(f,c,fill,art){
    line('M-5 33Q0 36 5 33',c[2],1.1,.92);
  }else if(f==='charm'||f==='stars'){
   const xs=f==='stars'?[-34,0,34]:[0];
-  mount=pick(0,-51)+wireStem('M-40 -51Q0 -57 40 -51',1.7);
-  face=art+xs.map(x=>circle(x,-50,2.6,'none','stroke="#92703b" stroke-width="1.2"')).join('');
+  mount=f==='charm'?wire(0,-33):pick(0,-51)+wireStem('M-40 -51Q0 -57 40 -51',1.7);
+  face=f==='charm'?art:art+xs.map(x=>circle(x,-50,2.6,'none','stroke="#92703b" stroke-width="1.2"')).join('');
  }else if(f==='tissue'){
   mount=pick(0,37);
   face=art+path('M-23 33Q0 50 23 33L14 52H-14Z','#c595a8','stroke="#93657d" stroke-width=".75"')+line('M-13 45Q0 49 13 45','#f7d7e3',1.2);
