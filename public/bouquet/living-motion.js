@@ -41,7 +41,7 @@ export function woodlandMotion(kind,phase,slot,behavior='mixed',speed=1){
  const breath=(.5+.5*Math.sin(q*(kind==='fox'?2:3)))*.009;
  // Keep a readable profile throughout the loop. Do not collapse a flat illustration to zero width.
  const facingScale=1;
- return {x:base[0]+dx,y:base[1]-(hop?.[0]??0)*air,stretch:1+air*.055-crouch*.055-land*.035+breath,tilt:hop?-3*crouch+2*air-2*land:walk?1.4*gait:0,air,crouch,land,walk:gait,step,flight,facingScale,stage:air>.02?'hop':crouch>.02?'crouch':land>.02?'land':moving&&walk&&Math.abs(gait)>.01?'walk':'idle',u};
+ return {x:base[0]+dx,y:base[1]-(hop?.[0]??0)*air,walking:moving&&walk,stretch:1+air*.055-crouch*.055-land*.035+breath,tilt:hop?-3*crouch+2*air-2*land:walk?1.4*gait:0,air,crouch,land,walk:gait,step,flight,facingScale,stage:air>.02?'hop':crouch>.02?'crouch':land>.02?'land':moving&&walk&&Math.abs(gait)>.01?'walk':'idle',u};
 }
 export function partPose(kind,name,phase,slot,pose,index=0){
  const q=TAU*pose.u,slow=Math.sin(q*2),quick=Math.sin(q*5),sniff=band(pose.u,.11,.16,.29,.34);
@@ -52,7 +52,53 @@ export function partPose(kind,name,phase,slot,pose,index=0){
  if(name==='head')a=kind==='fox'?1.1*slow:kind==='squirrel'?-3*nibble:kind==='robin'?9*band(pose.u,.12,.19,.29,.37):kind==='duckling'?4*pose.walk:kind==='dormouse'?3*sniff:2*slow;
  if(name==='tail')a=kind==='fox'?1.5*slow:kind==='squirrel'?6*slow+3*pose.air:4*slow;
  if(name==='paw')a=kind==='squirrel'?5*nibble:kind==='frog'?(-9*pose.air+16*pose.land+8*band(pose.flight,.55,.72,.93,1)):kind==='dormouse'?2*nibble:4*pose.walk;
- if(name==='feet'||name==='frontFeet'||name==='hindFeet'){a=kind==='frog'?18*pose.air-7*pose.crouch:kind==='robin'?10*pose.air:kind==='bunny'||kind==='lopBunny'?(name==='frontFeet'?-12*pose.air+9*pose.land:16*pose.air-7*pose.crouch):(index%2?-1:1)*7*pose.walk;}
+ if(name==='feet'||name==='frontFeet'||name==='hindFeet'){a=kind==='frog'?18*pose.air-7*pose.crouch:kind==='robin'?10*pose.air:kind==='bunny'||kind==='lopBunny'?(name==='frontFeet'?-12*pose.air+9*pose.land:16*pose.air-7*pose.crouch):(kind==='fawn'?([1,-1,-1,1][index%4]):(index%2?-1:1))*7*pose.walk;}
  if(name==='wing')a=kind==='robin'?8*pose.air:2*slow;
  return a;
+}
+
+// Pure shared role-index calculation. Inserting a head, tail or decorative
+// part no longer changes the gait phase of unrelated feet.
+export function woodlandPartAngles(kind,phase,slot,pose,roles){
+ const counts=new Map();
+ return roles.map(role=>{const index=counts.get(role)||0;counts.set(role,index+1);return partPose(kind,role,phase,slot,pose,index);});
+}
+
+const footContacts=Object.freeze({
+ hedgehog:[[-38,42],[25,42]],
+ fawn:[[-13,41.6],[43,40.6],[-40,41.6],[21,41.6]],
+ duckling:[[-18,42],[6,42]]
+});
+const walkReach={hedgehog:5,fawn:10,duckling:8};
+function walkOffset(kind,u){u=wrap(u);const travel=interval(wrap(u*2),.12,.88);return (u<.5?-travel:travel-1)*walkReach[kind];}
+// Two alternate support phases per half-loop, with an explicit swing arc.
+// Each stance targets the same world-space toe coordinate for its entire
+// duration. The similarity transform pins the hip and reaches the toe
+// without independently translating or detaching the entire leg.
+export function woodlandFootPose(kind,index,pose,origin,scale){
+ const contact=footContacts[kind]?.[index];if(!contact||!pose.walking||!Number.isFinite(scale)||scale<=0)return null;
+ const [hx,hy]=origin,[fx,fy]=contact,offset=kind==='fawn'?[0,.5,.5,0][index]:index*.5;
+ const cycle=pose.u*4+offset,cycleStart=Math.floor(cycle),u=cycle-cycleStart,duty=.62;
+ const anchor=j=>walkOffset(kind,(j+duty/2-offset)/4);
+ const swing=u>=duty,t=swing?ease((u-duty)/(1-duty)):0;
+ const delta=anchor(cycleStart)*(1-t)+anchor(cycleStart+1)*t-walkOffset(kind,pose.u);
+ const lift=swing?Math.sin(Math.PI*t)*({hedgehog:2.4,fawn:4.2,duckling:3.6}[kind]):0;
+ // Invert outer root rotation and squash/stretch around y=42.
+ const theta=pose.tilt*Math.PI/180,co=Math.cos(theta),si=Math.sin(theta);
+ const wx=fx+delta/scale,wy=42-lift;
+ const tx=co*wx+si*wy,ty=(co*wy-si*wx-42)/pose.stretch+42;
+ const ax=fx-hx,ay=fy-hy,bx=tx-hx,by=ty-hy;
+ const ratio=Math.hypot(bx,by)/Math.max(.001,Math.hypot(ax,ay));
+ const rotation=(Math.atan2(by,bx)-Math.atan2(ay,ax))*180/Math.PI;
+ const boundedRatio=clamp(ratio,.78,1.22),boundedAngle=clamp(rotation,-25,25);
+ return {origin,contact,angle:boundedAngle,scale:boundedRatio,swing,limited:Math.abs(ratio-boundedRatio)>1e-9||Math.abs(rotation-boundedAngle)>1e-9,worldTarget:[wx,wy]};
+}
+// Common renderer for editor/export and the browser evidence harness.
+export function woodlandPartTransforms(kind,phase,slot,pose,parts,scale=1){
+ const angles=woodlandPartAngles(kind,phase,slot,pose,parts.map(p=>p.role));let foot=0;
+ return parts.map((p,i)=>{
+  const origin=p.origin.split(/\s+/).map(Number),contact=p.role==='feet'?woodlandFootPose(kind,foot++,pose,origin,scale):null;
+  const [x,y]=origin;
+  return {transform:contact?'translate('+x+' '+y+') rotate('+contact.angle+') scale('+contact.scale+') translate('+(-x)+' '+(-y)+')':'rotate('+angles[i]+' '+p.origin+')',contact};
+ });
 }

@@ -182,3 +182,240 @@ li + li { margin-top: .45em; }
 
 .dynamic-tile svg{width:56px;height:56px}.dynamic-tile{min-height:96px}
 #catalog-count{margin:0}
+
+/* Recipient-only mode is presentation, not access control: editable URL remains available. */
+.gift-view .studio{display:block;max-width:620px;margin:auto}
+.gift-view #preview{position:relative;top:auto}
+.gift-view #bouquet{pointer-events:none;max-height:75vh}
+.gift-view [hidden]{display:none!important}
+#gift-view:not([hidden]){display:grid;justify-items:center;gap:12px;text-align:center;margin:16px auto;max-width:620px}
+#gift-view #gift-reveal{padding:12px 24px;background:#493c35;border-color:#d9be8b;color:#fff1d6}
+#gift-note{white-space:pre-wrap;overflow-wrap:anywhere;color:#f6e6ca;font:1.15rem Georgia,serif;margin:0}
+
+.gift-view main{max-width:760px;padding-top:28px}.gift-view header{text-align:center;border:0;margin-bottom:16px}.gift-view header a{display:none}.gift-view header h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(2rem,7vw,3.2rem);color:#f7e6c5;letter-spacing:-.025em}.gift-view #preview{border-color:#82745b;border-radius:12px;overflow:hidden}.gift-view #gift-edit{font:1rem Georgia,serif;color:#e6d6b6}.gift-view #gift-reveal{font:1.2rem Georgia,serif;border-radius:99px;min-height:48px}.gift-view #gift-note{font-size:1.25rem;line-height:1.5;padding:8px 12px}
+
+#layer-list{list-style:none;padding:0;margin:8px 0;max-height:300px;overflow:auto}#layer-list li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:6px;margin-bottom:4px}#layer-list button{min-height:44px;text-align:left}#layer-list input{width:20px;height:20px}#gift-full-letter,#gift-from{white-space:pre-wrap;overflow-wrap:anywhere;max-width:42rem;padding:0 16px;color:#f4e5ca;font:1.1rem/1.65 Georgia,serif}#gift-from{font-style:italic}#gift-letter{width:100%;box-sizing:border-box;resize:vertical;background:var(--panel);color:inherit;border:1px solid var(--border);padding:8px;font:inherit}#layer-panel .row button{min-height:44px}
+
+#gift-qr{background:white;max-width:360px;margin:8px auto;padding:8px;border-radius:8px}#gift-qr svg{display:block;width:100%;height:auto}#asset-choice,#library-mode,#library-occasion,#export-aspect{min-width:0;width:100%}#asset-meaning:empty{display:none}
+
+#inspiration-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin-top:8px}.inspiration-card{display:flex;flex-direction:column;align-items:center;gap:5px;padding:5px;min-height:44px;text-align:center}.inspiration-card svg{width:100%;max-height:160px;border-radius:4px}.inspiration-card span{font-size:.82rem}#voice-preview,#gift-voice{width:100%;max-width:340px}#voice-file{min-width:0;width:100%;font:inherit}
+
+#gift-reveal-art{display:none;width:min(220px,75vw)}#gift-reveal-art svg{display:none;width:100%;height:auto}#gift-view:not(.revealed)[data-reveal="envelope"] #gift-reveal-art,#gift-view:not(.revealed)[data-reveal="box"] #gift-reveal-art{display:block}#gift-view[data-reveal="envelope"] .envelope-art,#gift-view[data-reveal="box"] .box-art{display:block}#ink-editor,#gift-ink{width:100%;max-width:500px;border-radius:8px;background:#fff5dd;border:1px solid #bfa47c;box-sizing:border-box;aspect-ratio:5/2}#ink-editor{touch-action:none;cursor:crosshair}#photo-preview,#gift-photo{max-width:min(320px,100%);max-height:320px;object-fit:contain;border:1px solid #bba984;border-radius:8px}#photo-file{width:100%;min-width:0}
+
+/* Botanical studio refinement: warmer contrast and more legible assets without hiding controls. */
+:root{--panel:#18231f;--screen:#101a17;--border:#4c5d50;--accent:#e1d5af;--gold:#efd49b;--dim:#c4cfc1}
+body{background:radial-gradient(ellipse at 47% 0%,#263a32,#101712 70%)}
+header h1{font-family:Georgia,serif;letter-spacing:-.025em}.canvas,.controls{border-radius:10px}.flower-tile{border-radius:7px;min-height:92px}.flower-tile svg{width:56px;height:56px}.flower-tile:hover:not(:disabled),.flower-tile:focus-visible{background:#283d32;box-shadow:inset 0 0 14px #e1d5af1c}.mesh-threads{opacity:.30;stroke-width:.65}.controls summary{min-height:44px;display:flex;align-items:center;gap:8px}.controls summary::before{content:'＋';font-size:.8rem}.controls details[open]>summary::before{content:'−'}.controls select,.controls input,.controls button{scroll-margin:12px}.gift-view #preview:not([hidden]){animation:gift-bloom-in .52s ease-out both}@keyframes gift-bloom-in{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){.flower-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-height:380px}.flower-tile{min-height:102px;font-size:.77rem}.flower-tile svg{width:62px;height:62px}.controls{padding:12px;gap:10px}.canvas-editor{margin:0 7px 7px}.canvas-history{display:flex;gap:5px}.quick-action-row{gap:5px}.studio-toolbar{flex-wrap:wrap}.controls fieldset{min-width:0}.controls summary{padding-block:4px}}
+@media(prefers-reduced-motion:reduce){.gift-view #preview:not([hidden]){animation:none}}
+
+#gift-reveal-art .envelope-flap{transform-box:fill-box;transform-origin:50% 0%}#gift-reveal-art .box-lid{transform-box:fill-box;transform-origin:50% 65%}
+#gift-view.opening .envelope-flap{animation:envelope-open .55s ease-in-out both}#gift-view.opening .box-lid{animation:box-open .55s ease-in-out both}
+@keyframes envelope-open{0%{transform:scaleY(1)}55%{transform:scaleY(.09)}100%{transform:scaleY(-.78);opacity:.65}}
+@keyframes box-open{0%{transform:none}100%{transform:translate(12px,-52px) rotate(13deg);opacity:.28}}
+@media(prefers-reduced-motion:reduce){#gift-view.opening .envelope-flap,#gift-view.opening .box-lid{animation:none}}
+
+.guide-results{display:grid;gap:9px;margin-block:8px}.guide-results>div,#reminder-list li{padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--panel);overflow-wrap:anywhere}.guide-results p{margin:6px 0;color:var(--dim)}.guide-results button{min-height:44px;text-align:left}.guide-results .row,#reminder-list .row{display:flex;flex-wrap:wrap;gap:6px}#reminder-list{list-style:none;padding:0;display:grid;gap:8px}#reminder-list li{display:grid;gap:8px}#florist-text{width:100%;box-sizing:border-box;background:var(--screen);color:inherit;border:1px solid var(--border)}
+
+#protected-view:not([hidden]){max-width:420px;padding:24px;margin:32px auto;background:var(--panel);border:1px solid var(--border);border-radius:12px}#protected-form{display:grid;gap:10px}#protected-form button{min-height:44px}.photo-album:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;width:100%;max-width:500px}.photo-album img{width:100%;max-height:240px;object-fit:contain;border-radius:8px;border:1px solid var(--border)}#gift-view[data-reveal="story"]:not(.revealed) #gift-reveal-art,#gift-view[data-reveal="story"] .envelope-art{display:block}#gift-chapter{font:1rem Georgia,serif;color:#e9d3aa}#gift-story-actions button{min-height:44px}#gift-meaning-card{max-width:480px;text-align:left;color:#f2e8d0}#gift-meaning-list a{color:inherit}
+
+.studio[hidden],#protected-view[hidden],#gift-story-actions[hidden],.photo-album[hidden]{display:none!important}
+
+#hosted-gate:not([hidden]){max-width:480px;margin:32px auto;padding:24px;border:1px solid var(--border);background:var(--panel);border-radius:12px;display:grid;gap:12px}#hosted-gate[hidden],#hosted-controls[hidden],#hosted-authenticated[hidden],#hosted-recovery-box[hidden],#hosted-email-box[hidden]{display:none!important}#hosted-controls input,#hosted-controls select{width:100%;min-width:0;box-sizing:border-box}#hosted-controls input[type=checkbox]{width:auto}#hosted-controls ul{list-style:none;padding:0;display:grid;gap:7px}#hosted-controls li{padding:8px;border:1px solid var(--border);border-radius:7px;overflow-wrap:anywhere}#hosted-controls h3{font:1.1rem Georgia,serif;margin-top:18px}#hosted-controls .row{flex-wrap:wrap}#hosted-controls button{min-height:44px}
+
+/* Shared SVG stationery; deterministic opening geometry, not CSS scaling. */
+#gift-reveal-art{width:min(420px,92vw)}#gift-reveal-art .packaging-art{display:block;width:100%;height:auto}#gift-view.opening .packaging-art *{animation:none!important}#gift-view #gift-reveal{border-radius:3px;background:#f0dfbb;color:#293c32;border:1px solid #c7a779;letter-spacing:.025em}#gift-view #gift-reveal:focus-visible{outline:2px solid #fff2d4;outline-offset:5px}
+
+/* Recipient editorial layout: full artwork, separate paper note, album and optional media. */
+.gift-view body{background:radial-gradient(ellipse at 50% 0%,#34483b 0%,#1d2e25 48%,#131f1a 100%);color:#f7e9cf}
+.gift-view main{max-width:800px;padding:clamp(22px,5vw,52px) clamp(14px,4vw,42px) 64px;box-sizing:border-box}
+.gift-view header{margin:0 auto clamp(18px,5vw,32px);padding:4px 0 14px;max-width:620px}
+.gift-view header h1{font:400 clamp(1.8rem,5.8vw,3rem)/1.18 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0}
+.gift-view .studio{max-width:620px}.gift-view #preview{border:1px solid #c4ab7a;border-radius:4px;box-shadow:0 16px 44px #07120c77;background:#18261f}
+.gift-view #bouquet{display:block;margin:auto;max-height:75vh;width:100%}
+#gift-view:not([hidden]){width:100%;box-sizing:border-box;margin:clamp(18px,4vw,30px) auto;gap:20px;max-width:620px}
+#gift-view .gift-chapter-card:not([hidden]){box-sizing:border-box;display:grid;justify-items:center;width:100%;gap:16px;padding:clamp(22px,5vw,40px);border-radius:3px;overflow-wrap:anywhere}
+#gift-view .gift-chapter-card h2{margin:0;font:400 clamp(1.2rem,4vw,1.6rem)/1.25 Georgia,serif;letter-spacing:.025em}
+#gift-letter-chapter{background:linear-gradient(135deg,#fff5dd,#e6d3ad);color:#32453a;border:1px solid #bfa577;box-shadow:inset 0 0 0 5px #f2e3c7,inset 0 0 0 6px #c7ae83,0 8px 25px #08120c35}
+#gift-letter-chapter h2{color:#6c7456}#gift-letter-chapter #gift-note{color:#33483b;font:400 clamp(1.22rem,4.5vw,1.7rem)/1.5 Georgia,serif;padding:0;margin:0;max-width:34ch}
+#gift-letter-chapter #gift-full-letter{color:#34463b;max-width:56ch;padding:0;margin:0;text-align:left;font:400 1.1rem/1.8 Georgia,serif;width:100%}
+#gift-letter-chapter #gift-from{color:#59634e;margin:0;font:italic 1.05rem/1.6 Georgia,serif;padding:0}
+#gift-letter-chapter #gift-ink{width:100%;background:#fff8e8;border-radius:2px}
+#gift-photo-chapter,#gift-media-chapter{background:#24372c;border:1px solid #65745b;color:#f5e8ce}
+#gift-photo-chapter #gift-photo{width:100%;height:auto;max-width:100%;max-height:460px;object-fit:contain;background:#17281f;box-sizing:border-box;border:5px solid #efe3ca;border-radius:2px}
+#gift-photo-chapter .photo-album:not([hidden]){width:100%;max-width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:12px}
+#gift-photo-chapter .photo-album img{width:100%;height:auto;max-height:280px;object-fit:contain;box-sizing:border-box;border:4px solid #efe3ca;background:#17281f;border-radius:2px}
+#gift-view #gift-meaning-card{box-sizing:border-box;width:100%;max-width:none;padding:16px 20px;border:1px solid #65745b;background:#21342a;border-radius:3px}
+#gift-view #gift-meaning-card summary{min-height:44px;display:list-item;align-content:center;line-height:1.5}#gift-view #gift-meaning-list{padding-left:20px;line-height:1.7}
+#gift-view #gift-chapter{order:-1;font:400 .9rem/1.5 Georgia,serif;letter-spacing:.05em;margin:0;color:#e9d3aa}
+#gift-view #gift-edit{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;text-underline-offset:4px}
+#gift-view #gift-story-actions{order:8;flex-wrap:wrap;justify-content:center}
+#gift-view #gift-edit{order:9}
+#gift-view button:focus-visible,#gift-view a:focus-visible,#gift-view summary:focus-visible{outline:2px solid #f7e8ca;outline-offset:4px}
+@media(max-width:420px){.gift-view #bouquet{max-height:68vh}#gift-view .gift-chapter-card:not([hidden]){gap:12px}#gift-view #gift-meaning-card{padding:10px 14px}}
+
+/* Editing chrome must not cover the artwork, at any viewport. Keep original controls and IDs. */
+html:not(.gift-view) #preview{display:flex;flex-direction:column}
+html:not(.gift-view) #preview .canvas-history{position:relative;inset:auto;order:-1;margin:6px 7px 0;flex-wrap:wrap}
+html:not(.gift-view) #preview .canvas-editor{position:relative;inset:auto;margin:0 7px 7px;box-shadow:none}
+html:not(.gift-view) #preview #bouquet{flex:none}
+
+/* Canvas-first workspace: optional pinned artwork and localized section navigation. */
+.workspace-nav{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 12px;border-bottom:1px solid var(--border)}
+.workspace-nav button{flex:1 0 auto;min-height:44px;padding:6px 11px;color:#efe1c6;background:#23392e}
+#canvas-focus-mode{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) #canvas-focus-mode{display:inline-flex;align-items:center;justify-content:center}
+ html:not(.gift-view) .workspace-nav{position:sticky;top:0;z-index:3;flex-wrap:nowrap;overflow-x:auto;background:var(--panel);scrollbar-width:thin;padding:8px 0}
+ html:not(.gift-view) .workspace-nav button{white-space:nowrap;flex:none}
+ html:not(.gift-view) .controls :is(select,input,button,details){scroll-margin-top:74px}
+ html:not(.gift-view) .studio.canvas-focused{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);grid-template-rows:auto minmax(150px,1fr);gap:8px;align-items:stretch;scroll-margin-top:4px}
+ html:not(.gift-view) .studio.canvas-focused #preview{position:relative;top:auto;max-height:52dvh;overflow:auto;min-height:0}
+ html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:30dvh;min-height:100px}
+ html:not(.gift-view) .studio.canvas-focused .controls{min-height:0;overflow:auto;overscroll-behavior:contain;align-content:start}
+ html:not(.gift-view) .studio.canvas-focused .canvas-history{position:sticky;top:0;background:#18231f;z-index:6}
+}
+@media(max-height:500px) and (max-width:760px){html:not(.gift-view) .studio.canvas-focused #preview{max-height:42dvh}html:not(.gift-view) .studio.canvas-focused #bouquet{max-height:24dvh}}
+
+#gift-view:not(.revealed)[data-reveal="folio"] #gift-reveal-art{display:block}
+
+@media(max-width:760px){html:not(.gift-view) .studio.canvas-focused{grid-template-columns:minmax(0,1fr)}html:not(.gift-view) .studio.canvas-focused .controls{display:flex;flex-direction:column;isolation:isolate;position:relative}html:not(.gift-view) .studio.canvas-focused .controls>*{flex-shrink:0}html:not(.gift-view) .studio.canvas-focused .workspace-nav{z-index:30;min-height:54px;background:var(--panel)}html:not(.gift-view) .studio.canvas-focused .studio-toolbar{position:static;z-index:auto}}
+
+/* Recipient-only editorial themes. The sender's selected artwork is never recolored. */
+.gift-view{--gift-page:#f6efe3;--gift-halo:#fffaf0;--gift-ink:#34433a;--gift-muted:#667160;--gift-line:#b9a583;--gift-paper:#fffaf0;--gift-paper-edge:#efe4d0;--gift-action:#33483a;--gift-action-ink:#fff6e3;--gift-shadow:#62503924;--gift-ornament:#998260}
+.gift-view[data-recipient-theme="rose"]{--gift-page:#f1e2e5;--gift-halo:#fff3f1;--gift-ink:#593b47;--gift-muted:#825b69;--gift-line:#b9919c;--gift-paper:#fff7f2;--gift-paper-edge:#eed9d6;--gift-action:#744653;--gift-shadow:#74465326;--gift-ornament:#a77883}
+.gift-view[data-recipient-theme="sage"]{--gift-page:#dce4d7;--gift-halo:#f2f4e7;--gift-ink:#293e34;--gift-muted:#53664f;--gift-line:#929d7b;--gift-paper:#faf7e9;--gift-paper-edge:#e9e8d4;--gift-action:#405b45;--gift-shadow:#34483b24;--gift-ornament:#788661}
+.gift-view[data-recipient-theme="white"]{--gift-page:#eeede8;--gift-halo:#ffffff;--gift-ink:#303d37;--gift-muted:#626961;--gift-line:#b5b1a2;--gift-paper:#fffdf7;--gift-paper-edge:#efede5;--gift-action:#39493e;--gift-shadow:#47443a20}
+.gift-view[data-recipient-theme="forest"],.gift-view[data-recipient-theme="gallery"],.gift-view[data-recipient-theme="night"]{--gift-page:#14251e;--gift-halo:#385043;--gift-ink:#f7ead4;--gift-muted:#d0c5ac;--gift-line:#9c8a68;--gift-paper:#fff5e1;--gift-paper-edge:#e9d9b9;--gift-action:#e8d4ad;--gift-action-ink:#293c31;--gift-shadow:#07120c55;--gift-ornament:#c9ad7e}
+.gift-view[data-recipient-theme="night"]{--gift-page:#151d2c;--gift-halo:#38445e;--gift-action:#ebdbb9;--gift-ornament:#d5bc86;--gift-shadow:#090d1955}
+.gift-view[data-recipient-theme="gallery"]{--gift-page:#28221e;--gift-halo:#65574a;--gift-ornament:#d4b894;--gift-shadow:#130e0c66}
+.gift-view body{min-height:100dvh;color:var(--gift-ink);background:radial-gradient(ellipse at 50% 5%,var(--gift-halo) 0,transparent 62%),var(--gift-page)}
+.gift-view main{max-width:760px;padding:clamp(24px,5vw,56px) clamp(16px,5vw,44px) 56px}
+.gift-view header{margin:0 auto clamp(20px,4vw,34px);padding:0;max-width:600px}
+.gift-view #recipient-masthead:not([hidden]){display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 12px;color:var(--gift-ornament)}
+#recipient-kicker{font:500 .68rem/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.18em;margin:0;color:var(--gift-muted)}
+.gift-view header h1{font:400 clamp(1.85rem,6.2vw,3.35rem)/1.14 Georgia,serif;letter-spacing:-.035em;color:var(--gift-ink);text-wrap:balance}
+#recipient-subtitle:not([hidden]){font:400 .94rem/1.6 system-ui,sans-serif;color:var(--gift-muted);margin:12px 0 0}
+.gift-view #preview{box-sizing:border-box;border:1px solid var(--gift-line);border-radius:7px;box-shadow:0 14px 40px var(--gift-shadow);overflow:hidden}
+.gift-view #bouquet{max-height:72vh}
+.gift-view #gift-view:not([hidden]){max-width:620px;gap:18px;margin:22px auto 0}
+#gift-view #gift-reveal,#gift-view #gift-next{background:var(--gift-action);color:var(--gift-action-ink);border:1px solid var(--gift-line);border-radius:4px;min-height:48px;padding:12px 24px;font:500 .93rem/1.3 system-ui,sans-serif;letter-spacing:.01em}
+#gift-view #gift-skip,#gift-view #gift-play-music{background:transparent;color:var(--gift-ink);border:1px solid var(--gift-line);border-radius:4px;min-height:44px;font:500 .88rem/1.4 system-ui,sans-serif}
+#gift-view .gift-chapter-card:not([hidden]){gap:18px;padding:clamp(26px,6vw,46px);border-radius:6px}
+#gift-view .gift-chapter-card h2{font:600 .72rem/1.5 system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+#gift-view #gift-letter-chapter{position:relative;background:radial-gradient(ellipse at 50% 0%,var(--gift-paper),var(--gift-paper-edge));color:#374339;border:1px solid var(--gift-line);box-shadow:inset 0 0 0 5px var(--gift-paper),inset 0 0 0 6px var(--gift-line),0 8px 24px var(--gift-shadow)}
+#gift-letter-chapter h2{color:#656b58}
+#gift-letter-chapter h2::after{content:'';display:block;width:30px;height:1px;background:#a78e68;margin:12px auto 0}
+#gift-letter-chapter #gift-note{font:400 clamp(1.45rem,5.6vw,2.1rem)/1.4 Georgia,serif;letter-spacing:-.018em;max-width:26ch;color:#354438;text-wrap:pretty}
+#gift-letter-chapter #gift-full-letter{font:400 clamp(1rem,3.8vw,1.15rem)/1.85 Georgia,serif;max-width:50ch;color:#354438;text-wrap:pretty}
+#gift-letter-chapter #gift-note:not([hidden])+#gift-full-letter:not([hidden]){border-top:1px solid #b9a584;padding-top:20px}
+#gift-letter-chapter #gift-from{font:italic 1.05rem/1.5 Georgia,serif;color:#5e6453}
+#gift-view #gift-photo-chapter,#gift-view #gift-media-chapter,#gift-view #gift-meaning-card{color:var(--gift-ink);background:var(--gift-halo);border:1px solid var(--gift-line);border-radius:6px}
+#gift-photo-chapter #gift-photo,#gift-photo-chapter .photo-album img{background:var(--gift-paper-edge);border-color:var(--gift-paper)}
+#gift-media-chapter audio{max-width:100%;width:100%}
+#gift-view #gift-meaning-card summary{font:500 .95rem/1.5 system-ui,sans-serif}
+#gift-view #gift-meaning-card .hint,#gift-view #gift-chapter{color:var(--gift-muted)}
+#gift-view #gift-edit:not([hidden]){display:inline-flex;min-height:44px;border-top:1px solid var(--gift-line);padding:18px 12px 4px;margin-top:8px;text-decoration:none;font:500 .86rem/1.5 system-ui,sans-serif;color:var(--gift-muted)}
+#gift-view #gift-edit:hover{text-decoration:underline}
+#gift-view [hidden],.gift-view #recipient-masthead[hidden],.gift-view #recipient-subtitle[hidden]{display:none!important}
+#gift-view button:focus-visible,#gift-view a:focus-visible,#gift-view summary:focus-visible{outline:2px solid var(--gift-ink);outline-offset:4px}
+@media(max-width:420px){.gift-view #bouquet{max-height:68vh}.gift-view #recipient-masthead:not([hidden]){gap:6px;margin-bottom:10px}.gift-view #gift-view:not([hidden]){margin-top:18px}.gift-view header h1{font-size:clamp(1.75rem,6.5vw,2.15rem)}}
+@media(prefers-reduced-motion:reduce){.gift-view #preview:not([hidden]){animation:none}}
+
+/* Recipient refinement from actual WebKit #94 captures: artwork first, light paper framing,
+   compact greetings, no repeated oversized UI panels. No changes to bouquet geometry. */
+.gift-view body{background:radial-gradient(ellipse at 50% 2%,var(--gift-halo),transparent 65%),repeating-linear-gradient(112deg,transparent 0 5px,#7d694503 5px 6px),var(--gift-page)}
+.gift-view main{max-width:780px;padding:clamp(23px,4.4vw,46px) clamp(14px,4.5vw,38px) 42px;min-height:100dvh;box-sizing:border-box}
+.gift-view header{margin-bottom:clamp(16px,3.2vw,26px)}
+.gift-view #recipient-masthead:not([hidden]){gap:5px;margin-bottom:8px}
+.gift-view #recipient-masthead svg{width:90px;height:19px}
+.gift-view #recipient-kicker{font-size:.66rem;letter-spacing:.12em}
+.gift-view header h1{font-size:clamp(1.85rem,5vw,2.8rem);line-height:1.18;letter-spacing:-.035em}
+.gift-view #recipient-subtitle:not([hidden]){max-width:31ch;margin:10px auto 0;font:400 .98rem/1.65 Georgia,serif}
+.gift-view:not(.recipient-opened) #gift-view:not([hidden]){margin:clamp(20px,5vh,48px) auto 0;gap:18px}
+.gift-view:not(.recipient-opened) #gift-reveal-art{filter:drop-shadow(0 12px 14px var(--gift-shadow))}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"]{padding:clamp(20px,5vw,42px) 12px}
+.gift-view #preview{border:1px solid var(--gift-line);border-radius:3px;box-shadow:0 2px 2px var(--gift-shadow),0 16px 35px var(--gift-shadow)}
+.gift-view #gift-view:not([hidden]){gap:15px;margin-top:18px}
+#gift-view #gift-letter-chapter:not([hidden]){border-radius:3px;padding:clamp(24px,6vw,40px);box-shadow:inset 0 0 0 5px var(--gift-paper),inset 0 0 0 6px var(--gift-line),0 5px 17px var(--gift-shadow)}
+#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:4px 12px 10px;gap:8px;background:transparent;box-shadow:none;border:0;color:var(--gift-ink)}
+#gift-view #gift-letter-chapter.gift-short-note h2{font:500 .65rem/1.4 system-ui,sans-serif;letter-spacing:.1em;color:var(--gift-muted)}
+#gift-view #gift-letter-chapter.gift-short-note h2::after{width:22px;margin:7px auto 0;background:var(--gift-line)}
+#gift-view #gift-letter-chapter.gift-short-note #gift-note{font:400 clamp(1.25rem,4.5vw,1.65rem)/1.45 Georgia,serif;color:var(--gift-ink);max-width:34ch}
+#gift-view #gift-letter-chapter.gift-short-note #gift-from{color:var(--gift-muted);font-size:.98rem}
+#gift-view #gift-edit:not([hidden]){margin-top:4px;padding:10px 12px 4px;font-size:.8rem}
+#gift-view .gift-chapter-card h2{letter-spacing:.1em}
+#gift-view #gift-meaning-card{overflow-wrap:anywhere}
+#gift-view #gift-meaning-list li+li{margin-top:7px}
+#gift-view #gift-story-actions{position:relative;gap:8px}
+@media(max-width:420px){.gift-view header h1{font-size:clamp(1.65rem,6.5vw,2rem)}.gift-view main{padding-inline:14px}.gift-view #gift-view:not([hidden]){margin-top:14px}.gift-view #preview{box-shadow:0 2px 3px var(--gift-shadow),0 9px 22px var(--gift-shadow)}}
+@media(max-width:340px){#gift-view #gift-letter-chapter:not([hidden]){padding:21px 17px}#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:4px 8px 10px}.gift-view #gift-reveal-art{max-width:100%}}
+
+/* A composed print, not a web dashboard. Recipient-only; existing art and exported scene unchanged. */
+.gift-view body{background:radial-gradient(ellipse at 48% 8%,var(--gift-halo),transparent 74%),var(--gift-page)}
+.gift-view main{max-width:1120px;min-height:100dvh;padding:clamp(20px,4vw,48px) clamp(14px,4vw,42px) 28px}
+#recipient-presentation{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;width:100%;max-width:590px;margin-inline:auto;gap:16px;min-width:0}
+#recipient-stationery{min-width:0;box-sizing:border-box}
+.gift-view #recipient-stationery header{margin:0;padding:0;text-align:center;border:0;max-width:none}
+.gift-view #recipient-stationery .studio{max-width:none;margin:0;width:100%;min-width:0}
+.gift-view.recipient-opened #recipient-stationery{background:var(--gift-halo);padding:clamp(14px,3.1vw,27px);border:1px solid var(--gift-line);box-shadow:0 1px 1px var(--gift-shadow),0 14px 38px var(--gift-shadow);position:relative;border-radius:1px}
+.gift-view.recipient-opened #recipient-stationery::before{content:'';position:absolute;inset:5px;border:1px solid var(--gift-line);opacity:.35;pointer-events:none}
+.gift-view #recipient-masthead:not([hidden]){margin:0 0 10px;gap:7px}
+.gift-view #recipient-masthead svg{width:70px;height:15px}
+.gift-view #recipient-kicker{letter-spacing:.14em;font-size:.65rem}
+.gift-view #recipient-stationery h1{font:400 clamp(1.9rem,5vw,3.1rem)/1.13 Georgia,serif;letter-spacing:-.045em;max-width:18ch;margin:0 auto;text-wrap:balance;color:var(--gift-ink)}
+.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(1.65rem,4.8vw,2.65rem);overflow-wrap:anywhere}
+.gift-view.recipient-opened #recipient-stationery header{padding:8px 10px clamp(16px,3vw,25px)}
+.gift-view #recipient-stationery #preview{border:none;border-radius:0;box-shadow:none;overflow:hidden;position:relative;top:auto}
+.gift-view #recipient-stationery #bouquet{display:block;width:100%;height:auto;max-height:none;aspect-ratio:4/5}
+.gift-view #recipient-presentation #gift-view:not([hidden]){max-width:none;margin:0;padding:0;gap:12px;min-width:0}
+.gift-view:not(.recipient-opened) #recipient-presentation{max-width:460px;gap:10px;padding-top:clamp(18px,6vh,70px)}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{display:block}
+.gift-view:not(.recipient-opened) #gift-reveal-art{width:min(360px,100%);margin:0 auto;filter:drop-shadow(0 8px 10px var(--gift-shadow))}
+.gift-view #recipient-subtitle:not([hidden]){font:400 1rem/1.6 Georgia,serif;max-width:30ch}
+.gift-view #gift-reveal{min-width:160px}
+#gift-view #gift-letter-chapter.gift-short-note:not([hidden]){padding:0 10px;gap:3px}
+#gift-view #gift-letter-chapter.gift-short-note h2{display:none}
+#gift-view #gift-letter-chapter.gift-short-note #gift-note{font:400 1.25rem/1.5 Georgia,serif;letter-spacing:0}
+#gift-view #gift-letter-chapter.gift-title-echo #gift-note,#gift-view #gift-letter-chapter.gift-echo-only:not([hidden]){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;padding:0!important;margin:0!important;border:0!important}
+#gift-view #gift-letter-chapter:not(.gift-short-note):not([hidden]){justify-items:start;text-align:left;padding:clamp(25px,5vw,44px);gap:18px;background:var(--gift-paper);box-shadow:0 3px 12px var(--gift-shadow);border:1px solid var(--gift-line);border-radius:1px}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2{font:400 1.25rem/1.35 Georgia,serif;text-transform:none;letter-spacing:-.015em;color:#596451}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2::after{margin:10px 0 0}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-note{font:400 clamp(1.4rem,3vw,1.9rem)/1.4 Georgia,serif;text-align:left;max-width:none}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{font:400 clamp(1.02rem,2vw,1.17rem)/1.9 Georgia,serif;width:100%;max-width:56ch}
+#gift-view #gift-letter-chapter.gift-title-echo #gift-full-letter{border-top:none;padding-top:0}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-from{justify-self:end}
+#gift-view #gift-meaning-card,#gift-view #gift-photo-chapter,#gift-view #gift-media-chapter{background:transparent;border:0;border-top:1px solid var(--gift-line);border-radius:0;box-shadow:none;padding:15px 8px}
+#gift-view #gift-photo-chapter h2,#gift-view #gift-media-chapter h2{font:400 1.25rem/1.4 Georgia,serif;letter-spacing:0;text-transform:none}
+#recipient-colophon{text-align:center;margin:16px auto 0;max-width:590px}
+#recipient-colophon #gift-edit:not([hidden]){display:inline-flex;align-items:center;min-height:44px;font:400 .75rem/1.4 system-ui,sans-serif;letter-spacing:.025em;color:var(--gift-muted);text-decoration:none;padding:8px}
+#recipient-colophon #gift-edit:hover{text-decoration:underline;text-underline-offset:3px}
+#recipient-colophon #gift-edit:focus-visible{outline:2px solid var(--gift-ink);outline-offset:3px}
+#recipient-colophon #gift-edit[hidden]{display:none!important}
+@media(min-width:860px){#recipient-presentation.recipient-spread #gift-chapter{order:7}#recipient-presentation.recipient-spread{max-width:1030px;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:clamp(20px,4vw,42px);align-items:start}#recipient-presentation.recipient-spread #gift-view:not([hidden]){padding-top:0}#recipient-presentation.recipient-spread #gift-letter-chapter:not([hidden]){min-height:340px;align-content:start}#recipient-presentation.recipient-spread #recipient-stationery h1{font-size:clamp(1.8rem,3.3vw,2.65rem)}}
+@media(max-width:420px){.gift-view main{padding:14px 12px 20px}.gift-view.recipient-opened #recipient-stationery{padding:13px}.gift-view.recipient-opened #recipient-stationery header{padding:5px 4px 14px}.gift-view #recipient-stationery h1{font-size:clamp(1.7rem,6.3vw,2rem)}#recipient-colophon{margin-top:8px}#recipient-presentation{gap:10px}}
+
+/* Recipient type system: reuse licensed first-party fonts already present on this site.
+   Fonts are requested only when recipient styling is used. Native script fallback for Hindi/Japanese. */
+@font-face{font-family:"Bouquet Display";src:url("../linkedin-business-card-animation/instrument-serif.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
+@font-face{font-family:"Bouquet Sans";src:url("../linkedin-business-card-animation/manrope.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Bouquet Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
+.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.95rem,6.1vw,3.15rem);line-height:1.1}
+.gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-family:Georgia,serif;font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.35}
+.gift-view #recipient-stationery #recipient-masthead:not([hidden]){gap:5px;margin:0 0 9px}
+.gift-view #recipient-stationery #recipient-sprig{width:49px;height:43px;color:var(--gift-ornament)}
+/* Once opened, the actual bouquet is the illustration. No competing ornamental glyph above it. */
+.gift-view.recipient-opened #recipient-sprig{display:none}
+.gift-view.recipient-opened #recipient-masthead:not([hidden]){margin:0;min-height:0}
+.gift-view #recipient-kicker{font:500 .67rem/1.5 "Bouquet Sans",system-ui,sans-serif;letter-spacing:.15em;margin:0 0 7px}
+.gift-view #recipient-subtitle:not([hidden]){font:400 .92rem/1.6 "Bouquet Sans",system-ui,sans-serif;max-width:29ch;margin:12px auto 0;letter-spacing:0}
+.gift-view #gift-reveal,.gift-view #gift-next,.gift-view #gift-skip,.gift-view #gift-play-music{font-family:"Bouquet Sans",system-ui,sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.005em}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Bouquet Display",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
+.gift-view #gift-meaning-title,.gift-view #recipient-colophon #gift-edit{font-family:"Bouquet Sans",system-ui,sans-serif}
+.gift-view.recipient-opened #recipient-stationery header{padding:10px 5px clamp(17px,3.6vw,29px)}
+.gift-view.recipient-opened #recipient-stationery::before{opacity:.22}
+.gift-view:not(.recipient-opened) #recipient-presentation{padding-top:clamp(36px,7vh,90px);gap:20px}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{width:min(310px,100%);filter:drop-shadow(0 5px 9px var(--gift-shadow))}
+.gift-view:not(.recipient-opened) #recipient-presentation #gift-view:not([hidden]){gap:16px}
+.gift-view #gift-view #gift-reveal{border-radius:99px;min-height:48px;padding:11px 25px;box-shadow:0 3px 9px var(--gift-shadow)}
+@media(max-width:420px){.gift-view.recipient-opened #recipient-stationery header{padding:9px 5px 16px}.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(2.25rem,9.2vw,3rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.65rem,6.8vw,2.25rem)}.gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-size:clamp(1.55rem,6vw,2rem)}}

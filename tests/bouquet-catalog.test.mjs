@@ -12,8 +12,8 @@ const clean=markup=>{
  assert.equal(ids.length,new Set(ids).size);
  for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
 };
-test('all 159 catalog assets and supported palette and growth variants produce self-contained vector artwork',()=>{
- assert.equal(Object.keys(catalog).length,159);
+test('all 183 catalog assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,210);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,14);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
@@ -91,7 +91,7 @@ test('every new asset has visible geometry at its shared editor joint, including
  for(const [id,a] of Object.entries(catalog)){
   for(const options of [{},...Object.values(paletteOptions(id)).map(colors=>({key:'variant-'+id,colors})),...(stageable(id)?['bud','half'].map(stage=>({stage})):[])]){
    const markup=assetMarkup(id,options);
-   assert.ok(markup.includes('data-attachment="'+(a.category==='Accessories'?'mounted':'botanical')+'"'),id);
+   assert.ok(markup.includes('data-attachment="'+(['Accessories','Makeup & beauty','Sweet & keepsake gifts'].includes(a.category)?'mounted':'botanical')+'"'),id);
    assert.ok(/<path d="M0 76(?:Q|L)/.test(markup),id+' actual support path');
    assert.deepEqual(jointFor(id),[0,76,0,1]);
    clean(markup);
@@ -142,9 +142,198 @@ test('lychee crown has only red rind and the support ends inside the fruit',()=>
 test('three relief flowers are distinct projected petal studies and lychee has a thin bark support',()=>{const entries=Object.entries(catalog).filter(([id,a])=>a.category==='3D flowers'&&!a.source);assert.equal(entries.length,3);for(const [id] of entries){const a=assetMarkup(id);clean(a);assert.ok(a.includes('data-relief-flower="'+id+'"'));assert.ok(a.length>100000&&a.length<350000);assert.equal(a,assetMarkup(id));}assert.ok(assetMarkup('lychee').includes('data-bark="jagged" transform="scale(.58 1)"'));});
 
 test('every original static asset has a separate dimensional counterpart or approved lychee relief',()=>{
- const sources=[...Object.keys(catalog).filter(id=>!catalog[id].category.startsWith('3D')), ...original];
+ const sources=[...Object.keys(catalog).filter(id=>!catalog[id].category.startsWith('3D')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[id].category)), ...original];
  assert.equal(sources.length,89);assert.equal(Object.keys(reliefFor).length,89);
  for(const id of sources){const target=reliefFor[id];assert.ok(target&&catalog[target],id);if(id!=='lychee')assert.notEqual(target,id);const a=assetMarkup(target);clean(a);assert.ok(a.includes('data-joint="0 76"'),id);if(catalog[target].source)assert.ok(a.includes('data-relief-source="'+id+'"'),id);assert.ok(a.length<350000,id);}
  for(const [group,count] of [['3D flowers',60],['3D greenery',15],['3D accessories',13]])assert.equal(Object.values(catalog).filter(a=>a.category===group).length,count);
  assert.equal(new Set(Object.values(reliefFor)).size,89);
 });
+
+import {matchesAsset} from '../public/bouquet/gallery-search.js';
+test('gallery supports shared lychee identity, top-level groups and common aliases',()=>{
+ for(const [a,c,q,expected] of [
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "2D assets",
+    "litchi",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "3D assets",
+    "fruit",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "3D greenery",
+    "",
+    true
+  ],
+  [
+    {
+      "kind": "lychee",
+      "assetType": "stem",
+      "assetName": "Lychee",
+      "category": "Greenery"
+    },
+    "Living assets",
+    "",
+    false
+  ],
+  [
+    {
+      "kind": "lopBunny",
+      "assetType": "creature",
+      "assetName": "Lop bunny",
+      "category": "Woodland animals"
+    },
+    "Living assets",
+    "rabbit",
+    true
+  ],
+  [
+    {
+      "kind": "lopBunny",
+      "assetType": "creature",
+      "assetName": "Lop bunny",
+      "category": "Woodland animals"
+    },
+    "2D assets",
+    "rabbit",
+    false
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "3D assets",
+    "rose 3d",
+    true
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "2D assets",
+    "rose",
+    false
+  ],
+  [
+    {
+      "kind": "reliefRose",
+      "assetType": "stem",
+      "assetName": "3D rose",
+      "category": "3D flowers"
+    },
+    "All",
+    "nonexistent",
+    false
+  ],
+  [
+    {
+      "kind": "breath",
+      "assetType": "stem",
+      "assetName": "Baby’s breath",
+      "category": "Flowers"
+    },
+    "All",
+    "baby's breath",
+    true
+  ],
+  [
+    {
+      "kind": "breath",
+      "assetType": "stem",
+      "assetName": "Baby’s breath",
+      "category": "Flowers"
+    },
+    "All",
+    "gypsophila",
+    true
+  ],
+  [
+    {
+      "kind": "key",
+      "assetType": "ornament",
+      "assetName": "Antique key",
+      "category": "Botanical ornaments"
+    },
+    "Living assets",
+    "key",
+    true
+  ],
+  [
+    {
+      "kind": "key",
+      "assetType": "ornament",
+      "assetName": "Antique key",
+      "category": "Botanical ornaments"
+    },
+    "Living creatures",
+    "key",
+    false
+  ]
+])assert.equal(matchesAsset(a,c,q),expected,[a.kind,c,q].join('/'));
+});
+
+import {reliefAxis} from '../public/bouquet/relief-library.js';
+test('dimensional spray pedicels have a continuous rachis and curved leaf bases follow the same quadratic',()=>{
+ for(const id of ['reliefCherryBlossom','reliefForgetMeNot','reliefJasmine','reliefWaxflower','reliefBreath','reliefStatice','reliefSnowdrop','reliefLilySpray','reliefLavender','reliefHydrangea','reliefQueenAnne']){
+  const a=assetMarkup(id),tip=id==='reliefHydrangea'?15:id==='reliefQueenAnne'?27:id==='reliefLilySpray'?-28:-65;
+  assert.ok(a.includes('M0 76Q0 '+(76+tip)/2+' 0 '+tip),id+' rachis');
+  const branches=[...a.matchAll(/<path d="M0 (-?[\d.]+)Q(-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+)" fill="none" stroke="#3b4830" stroke-width="1.35"/g)];
+  assert.ok(branches.length>0,id+' pedicels');
+  for(const b of branches)assert.ok(Number(b[1])>=tip&&Number(b[1])<=76,id+' disconnected pedicel');
+ }
+ for(const [id,curved,count] of [['reliefTrailingVine',true,7],['reliefIvy',true,7],['reliefFoliageArc',true,8],['reliefFern',false,10],['reliefOlive',false,7]]){
+  const a=assetMarkup(id);for(let i=0;i<count;i++){
+   const [x,y]=reliefAxis(.20+.77*i/(count-1),curved),round=v=>Math.round(v*100)/100;
+   assert.ok(a.includes('M'+round(x)+' '+round(y)+'l'),id+' petiole '+i);
+  }
+ }
+ assert.ok(assetMarkup('reliefGiftTag').includes('stroke="#69543e"'));
+});
+
+test('faceted full dimensional flowers use unique local continuous shading gradients',()=>{
+ for(const id of ['reliefPeony','reliefRanunculus','reliefGardenia','reliefCamellia','reliefMagnolia','reliefLisianthus','reliefCarnation']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('-outer-0-long'));assert.ok(a.includes('-outer-0-side'));assert.ok(a.includes('gradientUnits="userSpaceOnUse"'));assert.equal(a,assetMarkup(id));}
+ assert.notEqual(assetMarkup('reliefGardenia').replace(/#[0-9a-f]{6}/gi,'#color'),assetMarkup('reliefCamellia').replace(/#[0-9a-f]{6}/gi,'#color'));
+});
+
+import {curatedPresets} from '../public/bouquet/curated-presets.js';
+test('34 curated botanical, beauty and keepsake compositions use known assets and bounded authored layouts',()=>{assert.equal(Object.keys(curatedPresets).length,34);for(const [id,p] of Object.entries(curatedPresets)){assert.ok(p.layout.length>=10&&p.layout.length<=60,id);for(const [kind,x,y,angle,view,scale] of p.layout){assert.ok(Object.hasOwn(catalog,kind)||original.includes(kind),kind);assert.ok(x>=36&&x<=444&&y>=56&&y<=430&&Number.isFinite(angle)&&scale>=.25&&scale<=1.5);assert.equal(view,null);}}assert.equal(curatedPresets.lycheeHarvest.layout.filter(s=>s[0]==='lychee').length,26);assert.equal(new Set(curatedPresets.lycheeHarvest.layout.filter(s=>s[0]==='lychee').map(s=>s.slice(1,3).join(','))).size,26);});
+
+test('botanical foliage profiles are species-specific and continuous shaded flowers retain local identifiers',()=>{
+ for(const [id,profile] of [['reliefFern','pinna'],['reliefSilverEucalyptus','coin'],['reliefEucalyptus','sickle'],['reliefDustyMiller','lobed'],['reliefIvy','ivy'],['reliefOlive','lance']]){const a=assetMarkup(id);clean(a);assert.ok(a.includes('data-leaf-profile="'+profile+'"'),id);}
+ for(const id of ['reliefOrchid','reliefTulip','reliefHydrangea','reliefLavender','reliefLily']){const a=assetMarkup(id);clean(a);assert.ok(a.includes('gradientUnits="userSpaceOnUse"'),id);assert.ok(a.length<350000,id);}
+});
+
+test('tiny dimensional filler flower heads contain multiple connected florets',()=>{for(const id of ['reliefBreath','reliefQueenAnne','reliefForgetMeNot','reliefStatice','reliefWaxflower']){const a=assetMarkup(id);clean(a);assert.equal((a.match(/<use href="#[^"]+head"/g)||[]).length,({reliefBreath:36,reliefQueenAnne:64,reliefForgetMeNot:36,reliefStatice:20,reliefWaxflower:36})[id],id);assert.ok(a.length<350000,id);}});
+
+import {makeupItems,giftItems,makeupPaletteOptions} from '../public/bouquet/makeup-art.js';
+test('44 distinct mounted beauty products, 13 color-customizable products and 8 beauty templates',()=>{const ids=Object.keys(makeupItems);assert.equal(ids.length,44);assert.equal(Object.values(catalog).filter(a=>a.category==='Makeup & beauty').length,44);assert.equal(ids.filter(k=>Object.keys(makeupPaletteOptions(k)).length).length,13);const shapes=new Set();for(const id of ids){const x=assetMarkup(id,{key:'beauty-test'});clean(x);assert.ok(x.includes('data-makeup-item="'+id+'"'));assert.ok(x.includes('data-attachment="mounted" data-joint="0 76"'));assert.equal(x,assetMarkup(id,{key:'beauty-test'}));assert.doesNotMatch(x,/<image|<script/);shapes.add(x.replace(/#[a-f0-9]{3,8}\b/gi,'#COLOR').replaceAll(id,'PRODUCT'));}assert.equal(shapes.size,44);assert.equal((assetMarkup('makeupEyeshadow').match(/data-makeup-pan=/g)||[]).length,9);const designs=Object.values(curatedPresets).filter(p=>p.occasion==='beauty');assert.equal(designs.length,8);assert.deepEqual(new Set(designs.flatMap(p=>p.layout.map(s=>s[0]).filter(id=>ids.includes(id)))),new Set(ids));});
+
+test('complexion products expose five natural skin-tone shades rather than lip pigments',()=>{for(const id of ['makeupFoundation','makeupConcealer'])assert.deepEqual(Object.keys(paletteOptions(id)),['fair','light','medium','tan','deep']);assert.deepEqual(Object.keys(paletteOptions('makeupLipstick')),['rose','berry','coral','nude','plum']);});
+
+test('seven distinct sweet and keepsake products have real mounts and authored arrangements',()=>{const ids=Object.keys(giftItems);assert.equal(ids.length,7);assert.equal(Object.values(catalog).filter(a=>a.category==='Sweet & keepsake gifts').length,7);const shapes=new Set();for(const id of ids){const x=assetMarkup(id,{key:'gift-test'});clean(x);assert.ok(x.includes('data-gift-item="'+id+'"'));assert.ok(x.includes('data-joint="0 76"'));assert.ok(x.includes('d="M0 76'));shapes.add(x.replaceAll(id,'GIFT').replace(/#[a-f0-9]{3,8}\b/gi,'#COLOR'));}assert.equal(shapes.size,7);assert.deepEqual(new Set([curatedPresets.giftSweetBouquet,curatedPresets.giftJewels].flatMap(p=>p.layout.map(s=>s[0]).filter(id=>ids.includes(id)))),new Set(ids));});

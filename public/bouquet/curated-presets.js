@@ -1,0 +1,303 @@
+// Individually placed focal stems and supporting foliage. Back to front; no random scattering.
+const s=(kind,x,y,angle=0,scale=.8)=>[kind,x,y,angle,null,scale];
+const living=(preset,types,particles=0)=>({preset,types,count:types.length,particles,enabled:types.length>0,flowerMotion:false,seed:43,glow:.35});
+const fruitPositions=[
+ [174,132,-13,.82],[220,119,3,.85],[266,126,14,.84],[310,145,20,.82],
+ [132,172,-26,.79],[176,173,-10,.92],[224,166,0,.92],[273,173,10,.91],[320,185,24,.88],[358,205,29,.73],
+ [112,222,-25,.76],[156,220,-14,.9],[204,215,-8,.95],[254,219,4,.95],[303,230,15,.93],[347,247,27,.82],
+ [128,271,-25,.8],[179,266,-13,.94],[228,267,-4,.96],[278,273,12,.95],[325,289,26,.85],
+ [158,310,-21,.82],[209,315,-9,.92],[259,319,7,.94],[303,333,23,.76],[231,360,3,.79]
+];
+const originalPresets={
+ lycheeHarvest:{name:'3D · Lychee harvest',wrap:'kraft',bow:'twine',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefFern',91,208,-34,.66),s('reliefFern',383,205,34,.66),s('reliefBreath',145,135,-24,.69),s('reliefBreath',332,126,24,.71),s('reliefBreath',100,272,-35,.57),s('reliefBreath',380,283,32,.57),s('reliefRuscus',236,111,0,.63),
+  ...fruitPositions.map(([x,y,a,z])=>s('lychee',x,y,a,z)),
+  s('breath',139,312,-25,.52),s('breath',330,327,24,.48),s('breath',274,362,10,.5)
+ ]},
+ reliefRomance:{name:'3D · Velvet rose',wrap:'linen',bow:'burgundy',background:'rose',living:living('romantic',['monarch']),layout:[
+  s('reliefSilverEucalyptus',91,185,-32,.73),s('reliefRuscus',385,192,35,.74),s('reliefBreath',151,130,-15,.7),s('reliefBreath',329,124,20,.72),s('reliefRose',190,145,-12,1.02),s('reliefRose',294,155,14,1.02),s('reliefRose',115,238,-24,.9),s('reliefRose',357,241,22,.91),s('reliefRose',238,228,-4,1.18),s('reliefRose',175,321,-12,1.01),s('reliefRose',303,321,13,1.04),s('reliefBreath',238,355,2,.5)
+ ]},
+ reliefWoodland:{name:'3D · Woodland story',wrap:'kraft',bow:'twine',background:'forest',living:living('woodland',['bunny','squirrel','robin','monarch'],3),layout:[
+  s('reliefFern',85,174,-37,.85),s('reliefFern',384,179,35,.85),s('reliefWheat',151,130,-15,.68),s('reliefSeedPods',319,123,18,.71),s('reliefDriedLavender',244,116,3,.7),s('reliefDaisy',138,214,-16,.91),s('reliefDaisy',340,215,17,.91),s('reliefMarigold',235,205,4,.9),s('reliefBerry',105,291,-26,.72),s('reliefBerry',370,293,25,.72),s('reliefDriedRose',185,294,-12,.9),s('reliefDriedRose',293,300,12,.9),s('reliefChamomile',239,345,2,.7)
+ ]},
+ reliefWedding:{name:'3D · Ivory wedding',wrap:'ivory',bow:'satin',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefSilverEucalyptus',91,185,-33,.8),s('reliefSilverEucalyptus',388,190,33,.8),s('reliefQueenAnne',161,112,-15,.65),s('reliefQueenAnne',319,114,15,.65),s('reliefCalla',240,112,3,.8),s('reliefGardenia',138,206,-15,.95),s('reliefMagnolia',340,213,16,.95),s('reliefWhiteRose',238,218,0,1.14),s('reliefWhiteRose',180,305,-10,1.02),s('reliefGardenia',302,310,12,1.02),s('reliefPearls',240,346,0,.75),s('breath',107,300,-21,.56),s('breath',370,300,21,.56)
+ ]},
+ reliefVintage:{name:'3D · Vintage herbarium',wrap:'linen',bow:'twine',background:'cream',living:living('vintage',[]),layout:[
+  s('reliefPampas',108,148,-28,.83),s('reliefWheat',370,138,29,.83),s('reliefDriedLavender',179,114,-15,.75),s('reliefDriedLavender',286,112,14,.75),s('reliefDriedRose',237,166,0,1.03),s('reliefDriedRose',145,244,-18,.91),s('reliefDriedRose',334,246,18,.91),s('reliefStrawflower',237,268,3,1),s('reliefBunnyTail',100,287,-30,.69),s('reliefBunnyTail',377,286,30,.69),s('reliefSeedPods',191,330,-15,.73),s('reliefSeedPods',288,331,15,.73)
+ ]},
+ reliefButterflies:{name:'3D · Butterfly garden',wrap:'pixel-pink',bow:'pink',background:'rose',living:living('romantic',['paintedLady','morpho'],1),layout:[
+  s('reliefFern',93,190,-34,.72),s('reliefRuscus',380,183,31,.74),s('reliefLavender',156,133,-17,.72),s('reliefLavender',321,134,18,.72),s('reliefCosmos',238,142,3,.9),s('reliefCosmos',133,226,-21,.91),s('reliefAnemone',341,232,20,.9),s('reliefDaisy',236,244,0,.95),s('reliefCosmos',185,316,-12,.85),s('reliefDaisy',298,321,13,.86),s('reliefForgetMeNot',111,310,-27,.59),s('reliefForgetMeNot',369,314,28,.59)
+ ]},
+ mixedBotanical:{name:'Mixed · Botanical painting',wrap:'mesh',bow:'gold',background:'forest',living:living('vintage',['luna'],0),layout:[
+  s('fern',93,174,-35,.8),s('reliefMonstera',383,196,34,.82),s('lilySpray',170,142,-18,.68),s('reliefCherryBlossom',311,129,21,.77),s('reliefPeony',230,168,-4,1),s('orchid',128,235,-22,.94),s('reliefAnemone',342,235,17,.94),s('whiteRose',185,290,-12,.96),s('reliefRose',285,290,12,.95),s('breath',237,339,0,.67),s('reliefGiftTag',338,346,17,.57)
+ ]}
+};
+
+// Occasion collection: authored species combinations and four composition
+// profiles, not random flower scattering. Reuse existing SVG asset identities.
+const profiles=[
+ [[110,150,-32,.65],[360,162,31,.66],[176,118,-14,.68],[307,122,13,.69],[236,145,-3,.95],[142,222,-19,1.04],[333,218,20,1.02],[234,245,2,1.18],[181,305,-12,.99],[291,319,12,1]],
+ [[130,137,-25,.72],[365,206,31,.7],[201,100,-8,.76],[320,145,18,.72],[233,159,-5,.93],[151,234,-16,.97],[330,236,17,.95],[224,251,0,1.16],[170,322,-15,.9],[291,318,15,1.02]],
+ [[96,205,-38,.7],[384,198,36,.72],[146,156,-23,.7],[330,160,24,.74],[222,177,-3,1.03],[126,249,-24,.95],[348,242,22,.98],[238,253,5,1.15],[177,313,-15,.91],[299,315,14,.98]],
+ [[122,164,-30,.68],[348,155,28,.68],[179,121,-14,.71],[298,113,12,.72],[244,137,4,.91],[137,222,-20,.96],[330,211,19,.99],[235,235,-4,1.12],[192,309,-10,.95],[306,290,15,.95]]
+];
+const occasionStudy=(name,occasion,wrap,bow,background,shape,kinds)=>({name,occasion,wrap,bow,background,living:living('vintage',[]),layout:profiles[shape].map(([x,y,a,z],i)=>s(kinds[i],x,y,a,z))});
+const occasions={
+ birthdayGold:occasionStudy('Birthday · Golden morning','birthday','sun-kraft','gold','cream',0,['reliefFern','reliefRuscus','reliefBreath','reliefWheat','reliefSunflower','reliefMarigold','reliefDaisy','reliefSunflower','reliefCosmos','reliefMarigold']),
+ birthdayPink:occasionStudy('Birthday · Pink confetti','birthday','pixel-pink','pink','rose',2,['reliefFern','reliefRuscus','reliefBreath','reliefForgetMeNot','reliefPeony','reliefCosmos','reliefRose','reliefPeony','reliefDaisy','reliefRose']),
+ birthdayBasket:occasionStudy('Birthday · Garden basket','birthday','wicker-basket','twine','sage',2,['reliefIvy','reliefFern','reliefBreath','reliefRuscus','reliefDaisy','reliefCosmos','reliefMarigold','reliefDaisy','reliefRose','reliefCosmos']),
+ loveLetter:occasionStudy('Love · Rose letter','love','linen','burgundy','rose',0,['reliefRuscus','reliefSilverEucalyptus','reliefBreath','reliefBreath','reliefRose','reliefPeony','reliefRose','reliefRose','reliefPeony','reliefGiftTag']),
+ loveVase:occasionStudy('Love · Porcelain roses','love','ceramic-vase','satin','gallery',1,['reliefRuscus','reliefOlive','reliefBreath','reliefBreath','reliefWhiteRose','reliefRose','reliefRose','reliefPeony','reliefWhiteRose','reliefRose']),
+ gratitudeIvory:occasionStudy('Thank you · Quiet gratitude','gratitude','ivory','satin','sage',3,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefQueenAnne','reliefGardenia','reliefWhiteRose','reliefDaisy','reliefMagnolia','reliefWhiteRose','reliefChamomile']),
+ gratitudeWarm:occasionStudy('Thank you · Autumn warmth','gratitude','kraft','twine','cream',1,['reliefWheat','reliefOlive','reliefSeedPods','reliefBunnyTail','reliefStrawflower','reliefMarigold','reliefDriedRose','reliefDriedRose','reliefStrawflower','reliefGiftTag']),
+ graduationBlue:occasionStudy('Graduation · A bright chapter','graduation','ivory','gold','forest',1,['reliefFern','reliefRuscus','reliefForgetMeNot','reliefLavender','reliefSunflower','reliefDaisy','reliefSunflower','reliefMarigold','reliefCosmos','reliefDaisy']),
+ congratulations:occasionStudy('Congratulations · Celebration','celebration','sun-kraft','gold','cream',2,['reliefFern','reliefRuscus','reliefWheat','reliefBreath','reliefMarigold','reliefCosmos','reliefSunflower','reliefDaisy','reliefMarigold','reliefSunflower']),
+ getWell:occasionStudy('Get well · A softer day','get-well','ivory','pink','sage',3,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefChamomile','reliefDaisy','reliefWhiteRose','reliefCosmos','reliefDaisy','reliefChamomile','reliefCosmos']),
+ sympathyWhite:occasionStudy('Sympathy · In remembrance','sympathy','linen','satin','sage',1,['reliefSilverEucalyptus','reliefOlive','reliefQueenAnne','reliefBreath','reliefCalla','reliefWhiteRose','reliefGardenia','reliefWhiteRose','reliefMagnolia','reliefGardenia']),
+ sympathyVase:occasionStudy('Sympathy · Still garden','sympathy','ceramic-vase','none','cream',3,['reliefOlive','reliefRuscus','reliefBreath','reliefQueenAnne','reliefCalla','reliefGardenia','reliefWhiteRose','reliefMagnolia','reliefWhiteRose','reliefGardenia']),
+ mothersDay:occasionStudy('Mother’s Day · Tender garden','mother','wicker-basket','pink','rose',2,['reliefIvy','reliefFern','reliefBreath','reliefForgetMeNot','reliefPeony','reliefRose','reliefDaisy','reliefPeony','reliefRose','reliefCosmos']),
+ newBaby:occasionStudy('New baby · First light','baby','ivory','satin','cream',0,['reliefSilverEucalyptus','reliefRuscus','reliefBreath','reliefChamomile','reliefWhiteRose','reliefGardenia','reliefPeony','reliefMagnolia','reliefDaisy','reliefWhiteRose']),
+ anniversary:occasionStudy('Anniversary · Always together','anniversary','linen','burgundy','gallery',2,['reliefRuscus','reliefOlive','reliefBreath','reliefDriedLavender','reliefRose','reliefDriedRose','reliefRose','reliefPeony','reliefRose','reliefPearls']),
+ justBecause:occasionStudy('Just because · Blue meadow','everyday','mesh','twine','sage',3,['reliefFern','reliefIvy','reliefLavender','reliefForgetMeNot','reliefDaisy','reliefAnemone','reliefCosmos','reliefDaisy','reliefForgetMeNot','reliefChamomile']),
+ springVase:occasionStudy('Just because · Spring porcelain','everyday','ceramic-vase','none','cream',1,['reliefFern','reliefRuscus','reliefBreath','reliefCherryBlossom','reliefPeony','reliefAnemone','reliefCosmos','reliefPeony','reliefDaisy','reliefGardenia'])
+};
+for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
+const makeupLayout=(name,wrap,bow,background,items)=>({name,occasion:'beauty',wrap,bow,background,living:living('vintage',[]),layout:items.map(([id,x,y,a,z])=>s(id,x,y,a,z))});
+const beauty={
+ beautyVanity:makeupLayout('Beauty · Vanity keepsakes','linen','satin','cream',[
+ ['reliefFern',85,164,-29,.65],['reliefRuscus',397,163,28,.65],['makeupPouch',120,130,-10,.78],['makeupHeadband',240,124,0,.78],['makeupCCcream',367,144,11,.78],['makeupMirror',116,253,-8,.72],['makeupLipstick',237,253,0,.73],['makeupFaceOil',365,258,10,.74],['reliefWhiteRose',155,343,-10,.72],['reliefGardenia',318,343,13,.73],['reliefBreath',238,339,0,.57]]),
+ giftSweetBouquet:{...makeupLayout('Gifts · Chocolates and macarons','sun-kraft','gold','cream',[
+ ['reliefOlive',88,153,-25,.68],['reliefFern',394,157,28,.65],['giftWaferBar',116,132,-10,.75],['giftMacarons',239,132,0,.82],['giftWaferBar',366,143,11,.74],['giftFoilPraline',107,238,-9,.85],['giftFoilPraline',195,233,2,.82],['giftFoilPraline',287,238,-6,.85],['giftFoilPraline',374,246,9,.82],['reliefRose',151,328,-12,.76],['reliefWhiteRose',319,330,12,.76],['reliefBreath',239,336,0,.59]]),occasion:'celebration'},
+ giftJewels:{...makeupLayout('Gifts · Velvet keepsakes','linen','burgundy','gallery',[
+ ['reliefRuscus',83,165,-28,.65],['reliefOlive',397,163,27,.65],['giftNecklace',117,135,-8,.77],['giftEarrings',242,124,0,.78],['giftBracelet',368,148,8,.79],['giftRingBox',238,252,0,.82],['giftFoilPraline',107,255,-8,.79],['giftFoilPraline',374,258,8,.79],['reliefRose',147,337,-12,.76],['reliefGardenia',320,335,12,.76],['reliefBreath',235,339,0,.55]]),occasion:'love'},
+
+ beautySpa:makeupLayout('Beauty · Botanical spa','ivory','satin','sage',[
+ ['reliefFern',92,160,-30,.66],['reliefOlive',382,152,29,.66],['makeupSheetMask',130,121,-9,.77],['makeupMicellar',247,113,0,.74],['makeupFaceWash',357,137,10,.74],['makeupWipes',107,249,-8,.70],['makeupFaceOil',240,241,0,.75],['makeupHandCream',372,248,9,.72],['reliefGardenia',153,335,-12,.76],['reliefWhiteRose',321,335,12,.76],['reliefBreath',239,337,0,.56]]),
+ beautySelfCare:makeupLayout('Beauty · Pink self-care','pixel-pink','pink','rose',[
+ ['reliefFern',91,147,-35,.63],['reliefRuscus',385,165,31,.65],['makeupBodyMist',125,136,-11,.76],['makeupPressNails',246,119,0,.77],['makeupHandCream',361,138,12,.73],['makeupBodyCream',122,260,-8,.73],['makeupLipMask',244,245,0,.75],['makeupScrunchie',365,255,13,.74],['reliefRose',150,340,-15,.73],['reliefPeony',320,340,12,.74],['reliefBreath',240,342,0,.56]]),
+ beautyGlamKit:makeupLayout('Beauty · Glam essentials','linen','gold','gallery',[
+ ['reliefRuscus',86,167,-29,.65],['reliefOlive',394,164,29,.65],['makeupPrimer',112,137,-12,.77],['makeupConcealerPalette',236,127,0,.79],['makeupClawClip',369,139,12,.78],['makeupKajal',116,259,-11,.74],['makeupLipTint',246,251,3,.78],['makeupPowderBrush',373,258,13,.70],['reliefDriedRose',149,340,-12,.76],['reliefWhiteRose',319,340,12,.76],['reliefBreath',239,344,0,.55]]),
+ beautyRose:makeupLayout('Beauty · Rose gold vanity','pixel-pink','satin','rose',[
+ ['reliefFern',101,151,-35,.75],['reliefRuscus',371,155,28,.8],['makeupPowderBrush',136,119,-19,1.05],['makeupEyeBrush',332,120,19,.9],['makeupEyeshadow',236,156,0,1.05],['makeupLipstick',95,251,-17,.85],['makeupLipGloss',371,251,14,.9],['makeupBlush',218,263,-8,1.03],['reliefRose',137,319,-14,.9],['reliefPeony',317,318,14,.95],['makeupSponge',249,339,8,.72],['reliefBreath',177,228,-7,.65],['reliefBreath',301,225,10,.65]]),
+ beautyNoir:makeupLayout('Beauty · Midnight atelier','linen','gold','gallery',[
+ ['reliefRuscus',106,144,-30,.75],['reliefOlive',375,143,26,.75],['makeupMascara',126,151,-14,.94],['makeupEyeliner',345,145,20,.95],['makeupPerfume',236,143,0,1.04],['makeupEyeshadow',234,245,-5,.96],['makeupLiquidLipstick',98,257,-16,.84],['makeupNailPolish',375,266,12,.85],['makeupHighlighter',235,328,7,.87],['reliefWhiteRose',136,333,-15,.88],['reliefDriedRose',326,330,12,.9],['reliefBreath',292,207,14,.65]]),
+ beautyBasket:makeupLayout('Beauty · Everyday essentials basket','wicker-basket','twine','sage',[
+ ['reliefFern',104,168,-30,.8],['reliefIvy',374,179,27,.85],['makeupSettingSpray',137,149,-11,.85],['makeupFoundation',239,137,0,.92],['makeupConcealer',342,151,15,.85],['makeupPowder',133,252,-10,.92],['makeupLoosePowder',337,253,11,.91],['makeupPowderBrush',233,254,7,.82],['makeupLipBalm',168,335,-10,.72],['makeupSponge',281,332,12,.72],['reliefDaisy',95,330,-20,.78],['reliefCosmos',379,326,18,.75]]),
+ beautyEyes:makeupLayout('Beauty · Eye & lip celebration','ivory','burgundy','cream',[
+ ['reliefFern',104,149,-30,.8],['reliefRuscus',367,156,27,.8],['makeupBrowPencil',136,136,-13,.88],['makeupLipLiner',334,135,16,.88],['makeupEyeshadow',237,155,0,.98],['makeupLashes',111,245,-14,.8],['makeupCurler',354,240,14,.88],['makeupLiquidBlush',237,260,3,.88],['makeupLipstick',178,325,-10,.82],['makeupLipGloss',294,325,12,.82],['reliefMarigold',93,328,-19,.78],['reliefRose',374,328,16,.82]])
+};
+export const curatedPresets=Object.freeze({...originalPresets,...occasions,...beauty});
+
+// Supporting stems add depth without replacing or relocating any of the original layout.
+const support={
+ lycheeHarvest:[s('reliefSilverEucalyptus',123,192,-38,.55),s('reliefRuscus',346,241,32,.54)],
+ reliefRomance:[s('reliefFern',114,145,-42,.68),s('reliefRuscus',352,163,31,.67),s('reliefBreath',248,124,8,.58),s('reliefRose',265,285,6,.88)],
+ reliefWoodland:[s('reliefIvy',101,267,-45,.64),s('reliefRuscus',313,165,22,.65),s('reliefBreath',200,190,-13,.61),s('reliefChamomile',276,275,10,.66)],
+ reliefWedding:[s('reliefRuscus',125,169,-30,.72),s('reliefFern',354,160,33,.64),s('reliefSilverEucalyptus',234,157,8,.72),s('reliefBreath',273,270,9,.58),s('reliefWhiteRose',269,259,5,.86)],
+ reliefVintage:[s('reliefOlive',118,186,-32,.66),s('reliefSeedPods',347,181,27,.65),s('reliefDriedLavender',248,193,13,.66),s('reliefStrawflower',198,254,-12,.76)],
+ reliefButterflies:[s('reliefIvy',104,160,-32,.64),s('reliefFern',350,151,35,.68),s('reliefForgetMeNot',207,190,-16,.64),s('reliefCosmos',273,276,14,.75)],
+ mixedBotanical:[s('reliefRuscus',127,178,-30,.66),s('reliefOlive',350,147,28,.62),s('reliefBreath',246,127,-4,.63),s('reliefAnemone',239,282,10,.81)]
+};
+for(const [id,stems] of Object.entries(support))curatedPresets[id].layout.unshift(...stems);
+
+// Close the focal groups and break the row-like spacing seen in the first browser
+// review. Existing saved JSON stores its own coordinates and is not reflowed.
+const focal={
+ reliefRomance:{reliefRose:[[257,278,-7,.95],[181,144,-14,1.04],[270,155,9,1.10],[133,225,-19,1.02],[337,219,18,1.08],[230,225,-5,1.27],[171,297,-17,1.12],[294,310,14,1.10]]},
+ reliefWoodland:{reliefDaisy:[[148,209,-18,1.04],[322,228,17,1.04]],reliefMarigold:[[230,216,5,1.14]],reliefDriedRose:[[180,267,-14,1.14],[279,286,12,1.12]],reliefChamomile:[[280,258,13,.74],[234,327,2,.78]]},
+ reliefWedding:{reliefGardenia:[[147,205,-15,1.10],[300,288,10,1.15]],reliefMagnolia:[[331,188,18,1.08]],reliefWhiteRose:[[269,253,8,.94],[229,211,-6,1.27],[172,285,-13,1.15]]},
+ reliefVintage:{reliefDriedRose:[[229,169,-4,1.17],[155,235,-17,1.03],[322,251,17,1.08]],reliefStrawflower:[[194,255,-12,.85],[241,258,3,1.13]]},
+ reliefButterflies:{reliefCosmos:[[267,265,12,.91],[218,145,-3,1.05],[141,222,-22,1.07],[192,296,-13,.98]],reliefAnemone:[[334,217,21,1.11]],reliefDaisy:[[237,228,3,1.10],[292,306,13,1.02]]},
+ mixedBotanical:{reliefPeony:[[224,177,-7,1.17]],orchid:[[143,224,-19,1.07]],reliefAnemone:[[248,266,9,.90],[331,223,20,1.10]],whiteRose:[[178,285,-14,1.05]],reliefRose:[[289,300,12,1.09]]}
+};
+for(const [id,byKind] of Object.entries(focal)){
+ const count={};for(const stem of curatedPresets[id].layout){const kind=stem[0],i=count[kind]??0;count[kind]=i+1;const pose=byKind[kind]?.[i];if(pose){stem[1]=pose[0];stem[2]=pose[1];stem[3]=pose[2];stem[5]=pose[3];}}
+}
+// Muted green provides contrast for ivory flowers; the previous ivory backdrop
+// remains selectable and old gift links retain it.
+curatedPresets.reliefWedding.background='sage';
+const foregroundFill={
+ reliefRomance:[s('reliefBreath',118,272,-28,.55),s('reliefBreath',346,281,29,.58),s('reliefSilverEucalyptus',211,323,-14,.57)],
+ reliefWoodland:[s('reliefDaisy',200,190,-7,.72),s('reliefBerry',302,316,22,.65),s('reliefBreath',154,309,-18,.65)],
+ reliefWedding:[s('reliefWhiteRose',203,250,-9,.94),s('reliefGardenia',281,230,11,.91),s('reliefBreath',120,273,-22,.59),s('reliefBreath',344,274,21,.59)],
+ reliefVintage:[s('reliefDriedRose',272,214,12,.86),s('reliefBunnyTail',192,310,-16,.58),s('reliefWheat',313,310,20,.58)],
+ reliefButterflies:[s('reliefCosmos',272,181,12,.82),s('reliefForgetMeNot',218,284,-13,.60),s('reliefDaisy',151,269,-21,.76)],
+ mixedBotanical:[s('reliefPeony',274,209,12,.86),s('reliefBreath',119,279,-21,.59),s('reliefBreath',351,289,22,.58)]
+};
+for(const [id,stems] of Object.entries(foregroundFill))curatedPresets[id].layout.push(...stems);
+
+// Occlusion review of run 86: separate recognizable cosmetic faces, not the supporting picks.
+const beautyClearance={
+ "beautyRose": {
+  "makeupPowderBrush": [
+   111,
+   129,
+   -20,
+   0.84
+  ],
+  "makeupEyeBrush": [
+   369,
+   132,
+   21,
+   0.79
+  ],
+  "makeupEyeshadow": [
+   238,
+   137,
+   0,
+   0.83
+  ],
+  "makeupBlush": [
+   235,
+   260,
+   0,
+   0.78
+  ],
+  "makeupSponge": [
+   278,
+   365,
+   10,
+   0.61
+  ],
+  "makeupLipstick": [
+   83,
+   248,
+   -13,
+   0.76
+  ],
+  "makeupLipGloss": [
+   397,
+   247,
+   12,
+   0.76
+  ]
+ },
+ "beautyNoir": {
+  "makeupPerfume": [
+   236,
+   111,
+   0,
+   0.83
+  ],
+  "makeupEyeshadow": [
+   236,
+   231,
+   0,
+   0.79
+  ],
+  "makeupHighlighter": [
+   242,
+   349,
+   0,
+   0.72
+  ],
+  "makeupMascara": [
+   107,
+   154,
+   -17,
+   0.85
+  ],
+  "makeupEyeliner": [
+   369,
+   154,
+   18,
+   0.84
+  ]
+ },
+ "beautyBasket": {
+  "makeupSettingSpray": [
+   125,
+   143,
+   -11,
+   0.78
+  ],
+  "makeupFoundation": [
+   239,
+   121,
+   0,
+   0.81
+  ],
+  "makeupConcealer": [
+   360,
+   140,
+   13,
+   0.73
+  ],
+  "makeupPowder": [
+   112,
+   245,
+   -9,
+   0.77
+  ],
+  "makeupLoosePowder": [
+   370,
+   245,
+   9,
+   0.76
+  ],
+  "makeupPowderBrush": [
+   236,
+   238,
+   5,
+   0.73
+  ],
+  "makeupLipBalm": [
+   163,
+   343,
+   -10,
+   0.68
+  ],
+  "makeupSponge": [
+   294,
+   344,
+   9,
+   0.61
+  ]
+ },
+ "beautyEyes": {
+  "makeupEyeshadow": [
+   237,
+   136,
+   0,
+   0.84
+  ],
+  "makeupLiquidBlush": [
+   237,
+   260,
+   3,
+   0.79
+  ],
+  "makeupLashes": [
+   101,
+   230,
+   -12,
+   0.72
+  ],
+  "makeupCurler": [
+   371,
+   231,
+   12,
+   0.77
+  ],
+  "makeupLipstick": [
+   168,
+   349,
+   -10,
+   0.73
+  ],
+  "makeupLipGloss": [
+   301,
+   349,
+   12,
+   0.73
+  ]
+ }
+};
+for(const [id,poses] of Object.entries(beautyClearance))for(const stem of curatedPresets[id].layout){const pose=poses[stem[0]];if(pose){stem[1]=pose[0];stem[2]=pose[1];stem[3]=pose[2];stem[5]=pose[3];}}
+// Preserve focal rose layering but reduce excessive repeated-face coverage in these two dense layouts.
+for(const id of ['reliefRomance','reliefWedding'])for(const stem of curatedPresets[id].layout){if(['reliefRose','reliefWhiteRose','reliefGardenia','reliefMagnolia'].includes(stem[0]))stem[5]=Math.round(stem[5]*.87*100)/100;}
+
+// Reduce exposed supports observed in actual run 89. Fill from behind, not over product faces.
+for(const id of ['beautyRose','beautyNoir','beautyEyes','beautySpa','beautySelfCare','beautyGlamKit'])curatedPresets[id].layout.unshift(s('reliefIvy',184,353,-24,.63),s('reliefRuscus',293,361,22,.65),s('reliefBreath',239,369,-3,.55));
+curatedPresets.beautyBasket.layout.unshift(s('reliefIvy',150,372,-24,.7),s('reliefRuscus',319,380,24,.7),s('reliefFern',230,390,-4,.68),s('reliefBreath',204,392,-8,.57),s('reliefBreath',279,387,11,.58));

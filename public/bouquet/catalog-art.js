@@ -1,6 +1,7 @@
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=6';
 import {lycheeArt} from './lychee-art.js?v=4';
-import {reliefFlowerArt} from './relief-flower-art.js';
-import {expandedReliefArt,legacyRelief} from './relief-library.js?v=1';
+import {reliefFlowerArt} from './relief-flower-art.js?v=2';
+import {expandedReliefArt,legacyRelief} from './relief-library.js?v=6';
 // Original deterministic vector artwork. All dimensions are local to an editable stem.
 // The catalog deliberately uses different botanical silhouettes, not one generic flower icon.
 export const catalog = {};
@@ -95,6 +96,10 @@ for(const [source,name,category,colors,size] of originals){
  const id='relief'+source[0].toUpperCase()+source.slice(1),group=category==='Flowers'?'3D flowers':category==='Greenery'?'3D greenery':'3D accessories';
  add(id,'3D '+name,'relief',colors,Math.max(95,size),group);catalog[id].source=source;reliefFor[source]=id;
 }
+
+// Product collection is separate from the paired botanical inventories.
+for(const [id,[name,size]] of Object.entries(makeupItems))add(id,name,'makeup',['#743348','#c46d82','#f4bdbe'],size,'Makeup & beauty');
+for(const [id,[name,size]] of Object.entries(giftItems))add(id,name,'makeup',['#743348','#c46d82','#f4bdbe'],size,'Sweet & keepsake gifts');
 
 const path=(d,fill,extra='')=>'<path d="'+d+'" fill="'+fill+'" '+extra+'/>';
 const ellipse=(x,y,rx,ry,fill,extra='')=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+fill+'" '+extra+'/>';
@@ -663,7 +668,7 @@ function mountedFlower(id,a,art,stage){
    g(greenLeaf(22,5),'translate(0 '+yy+') rotate(47)');
   support+=path('M-9 '+(yy-8)+'Q-4 '+(yy+5)+' 0 '+(yy+7)+'Q4 '+(yy+5)+' 9 '+(yy-8)+'L0 '+(yy-2)+'Z','#657c42','stroke="#455c35" stroke-width=".65"');
  }
- return '<g data-attachment="botanical" data-joint="0 76">'+support+'</g>'+art;
+ return '<g data-attachment="botanical" data-joint="0 76" data-local-support="">'+support+'</g>'+art;
 }
 // Palmate leaves and split tropical blades require different vein topology.
 function ivyBlade(c,fill){
@@ -829,12 +834,13 @@ function mountedAccessory(f,c,fill,art){
   mount=pick(0,37);
   face=art+path('M-23 33Q0 50 23 33L14 52H-14Z','#c595a8','stroke="#93657d" stroke-width=".75"')+line('M-13 45Q0 49 13 45','#f7d7e3',1.2);
  }else if(f==='heart'){mount=pick(0,40);}
- return '<g data-attachment="mounted" data-joint="0 76">'+mount+'</g>'+face;
+ return '<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+mount+'</g>'+face;
 }
 
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
+ if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
@@ -873,7 +879,7 @@ export const jointFor=id=>catalog[id]?[0,ATTACH_Y,0,1]:null;
 export const stageable=id=>['cup','ruffle','rosette','camellia','lotus','dahlia'].includes(catalog[id]?.family);
 const pink=['#9c345f','#e67ba3','#ffd5e2'], white=['#b3ae8b','#e9e6cc','#fffdf4'], yellow=['#ac741f','#edbe53','#fff0a8'], lavender=['#59428c','#9e8acb','#e5d5fb'], red=['#7f263d','#c64e60','#f9a7ab'], peach=['#a35f43','#e9a47e','#ffe0be'], blue=['#3c659b','#8cb5df','#e3efff'];
 export function paletteOptions(id){
- const a=catalog[id];if(!a||a.category!=='Flowers')return {};
+ const a=catalog[id];if(a?.family==='makeup')return makeupPaletteOptions(id);if(!a||a.category!=='Flowers')return {};
  const families={
   cup:{ivory:white,crimson:red,sunny:yellow,lavender},ruffle:{ivory:white,blush:pink,peach,crimson:red},rosette:{ivory:white,blush:pink,sunny:yellow,peach},
   cluster:{ivory:white,blush:pink,lavender,blue},ray:{blush:pink,sunny:yellow},anemone:{ivory:white,crimson:red,lavender},dahlia:{ivory:white,crimson:red,peach,sunny:yellow},

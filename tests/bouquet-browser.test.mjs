@@ -8,7 +8,7 @@ import {catalog} from '../public/bouquet/catalog-art.js';
 
 test('all new artwork stays attached in the real browser editor through transforms and wrap changes', {timeout:180000}, async()=>{
  const root=resolve('public');
- const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
+ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'};
  const server=createServer(async(req,res)=>{
   try{
    const url=new URL(req.url,'http://localhost');
@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===177&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===228&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -57,8 +57,21 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
-  assert.equal(checked.length,87);
+  assert.equal(checked.length,138);
+  const beautyIds=Object.keys(catalog).filter(id=>catalog[id].category==='Makeup & beauty').sort();
+  assert.equal(beautyIds.length,44);
+  assert.deepEqual(checked.filter(item=>beautyIds.includes(item.id)).map(item=>item.id).sort(),beautyIds);
+  const gifts=Object.keys(catalog).filter(id=>catalog[id].category==='Sweet & keepsake gifts').sort();assert.equal(gifts.length,7);assert.deepEqual(checked.filter(item=>gifts.includes(item.id)).map(item=>item.id).sort(),gifts);
+  assert.equal(new Set(checked.map(item=>item.id)).size,138);
   assert.deepEqual(errors,[]);
+  // Real DOM separation: original assets retain physical attachments, but scene faces do not paint them.
+  await page.selectOption('#arrangement','beautyRose');
+  const conceal=await page.evaluate(()=>{const svg=document.querySelector('#bouquet'),branches=[...svg.querySelectorAll('#stems>[data-support-policy="concealed-gift"]')];return {count:branches.length,hidden:branches.every(n=>n.getAttribute('opacity')==='0'),faces:branches.every(n=>{const bloom=svg.querySelector('#blooms>[data-id="'+n.dataset.livingStem+'"]'),ref=bloom.querySelector('use').getAttribute('href').slice(1),art=document.getElementById(ref),mounts=[...art.querySelectorAll('[data-local-support]')];return mounts.length>0&&mounts.every(m=>m.getAttribute('opacity')==='0');}),original:[...document.getElementById('makeupLipstick-art').querySelectorAll('[data-local-support]')].every(n=>!n.hasAttribute('opacity'))};});
+  assert.ok(conceal.count>0);assert.equal(conceal.hidden,true);assert.equal(conceal.faces,true);assert.equal(conceal.original,true);
+  for(const wrap of ['mesh','satin','kraft','ivory','sun-kraft','pixel-pink','linen','ceramic-vase','wicker-basket']){await page.selectOption('#wrap',wrap);assert.equal(await page.evaluate(w=>document.querySelector('#stem-occlusion-face').getAttribute('d')===document.getElementById(w+'-face').getAttribute('d'),wrap),true);}
+  await page.selectOption('#arrangement','reliefRomance');
+  const rear=await page.evaluate(()=>{const svg=document.querySelector('#bouquet'),mounts=[...svg.querySelectorAll('#stems [data-rear-local-support]')];return {count:mounts.length,aligned:mounts.every(n=>{const branch=n.parentElement,bloom=svg.querySelector('#blooms>[data-id="'+branch.dataset.livingStem+'"]');return n.getAttribute('transform')===bloom.getAttribute('transform')+(bloom.dataset.mirror==='true'?' scale(-1 1)':'');}),mask:svg.querySelector('#stems').getAttribute('mask')};});
+  assert.ok(rear.count>0);assert.equal(rear.aligned,true);assert.equal(rear.mask,'url(#stem-front-occlusion)');
   await page.selectOption('#arrangement','spring');
   await page.selectOption('#wrap','pixel-pink');
   await mkdir('artifacts/bouquet',{recursive:true});

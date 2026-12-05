@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core';
 test('living scene: actual Chromium renders, deterministic layers, animated export and reduced motion',{timeout:360000},async()=>{
  const root=resolve('public'),out='artifacts/bouquet/living';
  const server=createServer(async(req,res)=>{
-  try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside root');res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]??'application/octet-stream'});res.end(await readFile(file));}catch{res.statusCode=404;res.end();}
+  try{const url=new URL(req.url,'http://localhost'),rel=decodeURIComponent(url.pathname).replace(/^\/+/,''),file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside root');res.writeHead(200,{'Content-Type':{'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml'}[extname(file)]??'application/octet-stream'});res.end(await readFile(file));}catch{res.statusCode=404;res.end();}
  });
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  let browser;
@@ -17,7 +17,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===177&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===228&&document.querySelectorAll('#blooms > .bloom').length>0);
   await page.waitForFunction(()=>document.querySelectorAll('#quick-creature-kind option').length===27&&document.querySelector('[data-species="bunny"]'));
   assert.equal(await page.locator('[data-creature]').count(),4);
   const bunny=await page.locator('[data-species="bunny"]').boundingBox();assert.ok(bunny&&bunny.width>12&&bunny.height>12);
@@ -36,7 +36,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.locator('#catalog-category').selectOption('Butterflies & moths');assert.equal(await page.locator('#kind button:visible').count(),8);
   await page.locator('#kind').screenshot({path:out+'/butterfly-assets.png'});
   await page.locator('#catalog-category').selectOption('Botanical ornaments');assert.equal(await page.locator('#kind button:visible').count(),14);
-  await page.locator('#catalog-category').selectOption('All');assert.equal(await page.locator('#kind button:visible').count(),218);
+  await page.locator('#catalog-category').selectOption('All');assert.equal(await page.locator('#kind button:visible').count(),269);
   await page.addStyleTag({content:'.canvas-history,.canvas-editor{visibility:hidden}'});
   const checks=await page.evaluate(async()=>{
    const {renderLivingScene,normalizeConfig,presets,species,gardenSpecies,woodlandSpecies,ornamentNames}=await import('/bouquet/living-scene.js');
@@ -143,8 +143,11 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   assert.equal(gif.frames,50);assert.ok(gif.diff>50);assert.equal(gif.duration,80000);
   download=page.waitForEvent('download',{timeout:30000});await page.click('[data-export="png"]');file=await download;await file.saveAs(out+'/living.png');
   const png=await readFile(out+'/living.png');assert.equal(png.subarray(1,4).toString(),'PNG');
+  download=page.waitForEvent('download',{timeout:30000});await page.click('[data-export="png-transparent"]');file=await download;await file.saveAs(out+'/living-transparent.png');
+  const transparent=await readFile(out+'/living-transparent.png');assert.equal(transparent[25],6,'PNG RGBA');
+  const alpha=await page.evaluate(async data=>{const im=new Image();im.src='data:image/png;base64,'+data;await im.decode();const c=document.createElement('canvas');c.width=im.width;c.height=im.height;const ctx=c.getContext('2d');ctx.drawImage(im,0,0);return [ctx.getImageData(0,0,1,1).data[3],ctx.getImageData(0,0,c.width,c.height).data.some((v,i)=>i%4===3&&v>0)];},transparent.toString('base64'));assert.deepEqual(alpha,[0,true]);
   let mp4={supported:await page.locator('[data-export="mp4"]').isEnabled()};
-  if(mp4.supported){download=page.waitForEvent('download',{timeout:45000});await page.click('[data-export="mp4"]');file=await download;await file.saveAs(out+'/living.mp4');const video=await readFile(out+'/living.mp4');assert.equal(video.subarray(4,8).toString(),'ftyp');mp4.bytes=video.length;}
+  if(mp4.supported){download=page.waitForEvent('download',{timeout:45000});await page.click('[data-export="mp4"]');file=await download;await file.saveAs(out+'/living.mp4');const video=await readFile(out+'/living.mp4');assert.equal(video.subarray(4,8).toString(),'ftyp');mp4.bytes=video.length;mp4.mode=await page.locator('#export-status').getAttribute('data-video-mode');assert.ok(['24fps','real-time'].includes(mp4.mode));}
   assert.deepEqual(errors,[]);
   await writeFile(out+'/measurements.json',JSON.stringify({timing,checks:{nodes:checks.maxNodes,maxJointError:Math.max(...checks.jointErrors)},gif:{...gif,bytes:bytes.length,ms:gifMs},pngBytes:png.length,mp4},null,2));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
