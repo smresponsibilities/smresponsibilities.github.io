@@ -10,7 +10,7 @@ const baseline=process.env.BOUQUET_AUDIT_BASELINE==='1';
 const root=resolve(process.env.BOUQUET_AUDIT_ROOT||'public');
 const out='artifacts/bouquet/post-130/'+(baseline?'baseline':'candidate');
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2'};
-test('post-130 evidence: runtime inventory, browser contact sheets and scene workloads',{timeout:420000},async()=>{
+test('post-130 evidence: runtime inventory, browser contact sheets and scene workloads',{timeout:540000},async()=>{
  await mkdir(out,{recursive:true});
  const server=createServer(async(req,res)=>{
   try{
@@ -91,6 +91,37 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();await page.locator('#quick-undo').click();
   const presets=['lycheeHarvest','reliefRomance','reliefWoodland','reliefWedding','reliefVintage','reliefButterflies','mixedBotanical'];
   for(const preset of presets){await page.selectOption('#arrangement',preset);assert.ok(await page.locator('#blooms>.bloom').count()>=10);await page.locator('#preview').screenshot({path:out+'/composition-'+preset+'.png'});if(preset==='lycheeHarvest')assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),26);await page.locator('#quick-undo').click();}
+  // Exhaustive arrangement coverage: actual mounted artwork, excluding invisible hit targets,
+  // with pairwise bounding-box candidates for visual review (not a ban on botanical layering).
+  const allPresets=await page.locator('#arrangement option').evaluateAll(nodes=>nodes.filter(n=>!n.disabled&&n.value).map(n=>({id:n.value,name:n.textContent})));
+  assert.equal(new Set(allPresets.map(p=>p.id)).size,allPresets.length);
+  assert.ok(allPresets.length>=40,'all original, extra and curated arrangements must be captured');
+  const overlapReport=[];
+  for(const viewport of [{width:1200,height:1000},{width:390,height:844}]){
+   await page.setViewportSize(viewport);
+   for(const preset of allPresets){
+    await page.selectOption('#arrangement',preset.id);
+    const result=await page.evaluate(()=>{
+     const art=document.querySelector('#bouquet'),r=art.getBoundingClientRect(),m=art.getScreenCTM();
+     const rect=e=>{const b=e.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height};};
+     const intersect=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
+     const frame=rect(art),history=rect(document.querySelector('.canvas-history')),editor=rect(document.querySelector('.canvas-editor'));
+     const faces=[...art.querySelectorAll('#blooms>.bloom')].map((g,i)=>{
+      const child=g.querySelector('use,image');if(!child)return null;const b=rect(child);const href=child.getAttribute('href')||'';return {index:i,asset:href.startsWith('#')?href.slice(1):'raster',x:b.x,y:b.y,w:b.w,h:b.h};
+     }).filter(Boolean);
+     const pairs=[];for(let i=0;i<faces.length;i++)for(let j=i+1;j<faces.length;j++){const a=faces[i],b=faces[j],area=intersect(a,b),ratio=area/Math.max(1,Math.min(a.w*a.h,b.w*b.h));if(ratio>=.35)pairs.push({back:a.index,front:b.index,backAsset:a.asset,frontAsset:b.asset,smallerBoundsOverlap:Math.round(ratio*1000)/1000});}
+     return {faces:faces.length,pairs,chrome:{historyOverlap:intersect(frame,history),editorOverlap:intersect(frame,editor)},horizontalOverflow:document.documentElement.scrollWidth>innerWidth,artworkBounds:faces.map(a=>({index:a.index,asset:a.asset,outsideFrame:Math.round((1-intersect(a,frame)/Math.max(1,a.w*a.h))*1000)/1000})).filter(a=>a.outsideFrame>.01)};
+    });
+    assert.ok(result.faces>0,preset.id+' empty');
+    assert.ok(result.chrome.historyOverlap<1,preset.id+' history covers artwork');
+    assert.ok(result.chrome.editorOverlap<1,preset.id+' editor covers artwork');
+    overlapReport.push({preset:preset.id,viewport:viewport.width,...result});
+    await page.locator('#bouquet').screenshot({path:out+'/overlap-'+viewport.width+'-'+preset.id+'.png',animations:'disabled'});
+    await page.locator('#quick-undo').click();
+   }
+  }
+  await page.setViewportSize({width:1200,height:1000});
+  await writeFile(out+'/overlap-report.json',JSON.stringify({method:'Transformed artwork bounds; candidate intersections only, not pixel occlusion or visual acceptance',presetCount:allPresets.length,records:overlapReport},null,2));
   const draft=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await draft.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await draft.locator('#kind button').first().waitFor();
   assert.equal(await draft.locator('#draft-auto').isChecked(),false);

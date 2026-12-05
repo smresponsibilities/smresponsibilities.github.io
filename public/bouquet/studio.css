@@ -253,3 +253,9 @@ header h1{font-family:Georgia,serif;letter-spacing:-.025em}.canvas,.controls{bor
 #gift-view #gift-edit{order:9}
 #gift-view button:focus-visible,#gift-view a:focus-visible,#gift-view summary:focus-visible{outline:2px solid #f7e8ca;outline-offset:4px}
 @media(max-width:420px){.gift-view #bouquet{max-height:68vh}#gift-view .gift-chapter-card:not([hidden]){gap:12px}#gift-view #gift-meaning-card{padding:10px 14px}}
+
+/* Editing chrome must not cover the artwork, at any viewport. Keep original controls and IDs. */
+html:not(.gift-view) #preview{display:flex;flex-direction:column}
+html:not(.gift-view) #preview .canvas-history{position:relative;inset:auto;order:-1;margin:6px 7px 0;flex-wrap:wrap}
+html:not(.gift-view) #preview .canvas-editor{position:relative;inset:auto;margin:0 7px 7px;box-shadow:none}
+html:not(.gift-view) #preview #bouquet{flex:none}

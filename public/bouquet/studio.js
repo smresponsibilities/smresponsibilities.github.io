@@ -5,7 +5,7 @@ import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catal
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=2';
-import {curatedPresets} from './curated-presets.js?v=5';
+import {curatedPresets} from './curated-presets.js?v=6';
 import {initGuide} from './guide-ui.js?v=3';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';

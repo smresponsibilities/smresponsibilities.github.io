@@ -113,3 +113,174 @@ const foregroundFill={
  mixedBotanical:[s('reliefPeony',274,209,12,.86),s('reliefBreath',119,279,-21,.59),s('reliefBreath',351,289,22,.58)]
 };
 for(const [id,stems] of Object.entries(foregroundFill))curatedPresets[id].layout.push(...stems);
+
+// Occlusion review of run 86: separate recognizable cosmetic faces, not the supporting picks.
+const beautyClearance={
+ "beautyRose": {
+  "makeupPowderBrush": [
+   111,
+   129,
+   -20,
+   0.84
+  ],
+  "makeupEyeBrush": [
+   369,
+   132,
+   21,
+   0.79
+  ],
+  "makeupEyeshadow": [
+   238,
+   137,
+   0,
+   0.83
+  ],
+  "makeupBlush": [
+   235,
+   260,
+   0,
+   0.78
+  ],
+  "makeupSponge": [
+   278,
+   365,
+   10,
+   0.61
+  ],
+  "makeupLipstick": [
+   83,
+   248,
+   -13,
+   0.76
+  ],
+  "makeupLipGloss": [
+   397,
+   247,
+   12,
+   0.76
+  ]
+ },
+ "beautyNoir": {
+  "makeupPerfume": [
+   236,
+   111,
+   0,
+   0.83
+  ],
+  "makeupEyeshadow": [
+   236,
+   231,
+   0,
+   0.79
+  ],
+  "makeupHighlighter": [
+   242,
+   349,
+   0,
+   0.72
+  ],
+  "makeupMascara": [
+   107,
+   154,
+   -17,
+   0.85
+  ],
+  "makeupEyeliner": [
+   369,
+   154,
+   18,
+   0.84
+  ]
+ },
+ "beautyBasket": {
+  "makeupSettingSpray": [
+   125,
+   143,
+   -11,
+   0.78
+  ],
+  "makeupFoundation": [
+   239,
+   121,
+   0,
+   0.81
+  ],
+  "makeupConcealer": [
+   360,
+   140,
+   13,
+   0.73
+  ],
+  "makeupPowder": [
+   112,
+   245,
+   -9,
+   0.77
+  ],
+  "makeupLoosePowder": [
+   370,
+   245,
+   9,
+   0.76
+  ],
+  "makeupPowderBrush": [
+   236,
+   238,
+   5,
+   0.73
+  ],
+  "makeupLipBalm": [
+   163,
+   343,
+   -10,
+   0.68
+  ],
+  "makeupSponge": [
+   294,
+   344,
+   9,
+   0.61
+  ]
+ },
+ "beautyEyes": {
+  "makeupEyeshadow": [
+   237,
+   136,
+   0,
+   0.84
+  ],
+  "makeupLiquidBlush": [
+   237,
+   260,
+   3,
+   0.79
+  ],
+  "makeupLashes": [
+   101,
+   230,
+   -12,
+   0.72
+  ],
+  "makeupCurler": [
+   371,
+   231,
+   12,
+   0.77
+  ],
+  "makeupLipstick": [
+   168,
+   349,
+   -10,
+   0.73
+  ],
+  "makeupLipGloss": [
+   301,
+   349,
+   12,
+   0.73
+  ]
+ }
+};
+for(const [id,poses] of Object.entries(beautyClearance))for(const stem of curatedPresets[id].layout){const pose=poses[stem[0]];if(pose){stem[1]=pose[0];stem[2]=pose[1];stem[3]=pose[2];stem[5]=pose[3];}}
+// Preserve focal rose layering but reduce excessive repeated-face coverage in these two dense layouts.
+for(const id of ['reliefRomance','reliefWedding'])for(const stem of curatedPresets[id].layout){if(['reliefRose','reliefWhiteRose','reliefGardenia','reliefMagnolia'].includes(stem[0]))stem[5]=Math.round(stem[5]*.87*100)/100;}
