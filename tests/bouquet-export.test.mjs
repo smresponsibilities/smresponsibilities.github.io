@@ -138,4 +138,29 @@ test('personal photo and vector ink schema are bounded and reject unsafe formats
 
 import {OPEN_SECONDS,packagingPhase,packagingSvg} from '../public/bouquet/reveal-art.js';
 import {revealPhase} from '../public/bouquet/reveal-export.js';
-test('shared envelope and rigid box geometry has deterministic ordered opening phases',()=>{assert.deepEqual(packagingPhase(0),{seal:0,hinge:0,card:0,ribbon:0,lid:0});assert.deepEqual(packagingPhase(OPEN_SECONDS),{seal:1,hinge:1,card:1,ribbon:1,lid:1});assert.equal(packagingPhase(.4).hinge,0);assert.equal(packagingPhase(.9).seal,1);assert.equal(packagingPhase(1.2).card,0);for(const style of ['envelope','box']){let previous='';for(const t of [0,.45,1.1,1.7,2.4,2.6]){const svg=packagingSvg(style,t);assert.equal(svg,packagingSvg(style,t));assert.match(svg,new RegExp('data-packaging="'+style+'"'));assert.ok(!/NaN|Infinity|<script|https?:\\/\\/(?!www.w3.org)/.test(svg));const ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);for(const m of svg.matchAll(/url\\(#([^)]+)\\)/g))assert.ok(ids.includes(m[1]),m[1]);assert.notEqual(svg,previous);previous=svg;}}assert.equal(revealPhase(0).intro,1);assert.equal(revealPhase(3.5/7).intro,0);assert.equal(revealPhase(3.5/7).letter,0);assert.equal(revealPhase(1).letter,1);});
+test('shared envelope and rigid box geometry has deterministic ordered opening phases',()=>{
+ assert.deepEqual(packagingPhase(0),{seal:0,hinge:0,card:0,ribbon:0,lid:0});
+ assert.deepEqual(packagingPhase(OPEN_SECONDS),{seal:1,hinge:1,card:1,ribbon:1,lid:1});
+ assert.equal(packagingPhase(.4).hinge,0);
+ assert.equal(packagingPhase(.9).seal,1);
+ assert.equal(packagingPhase(1.2).card,0);
+ for(const style of ['envelope','box']){
+  let previous='';
+  for(const t of [0,.45,1.1,1.7,2.4,2.6]){
+   const svg=packagingSvg(style,t);
+   assert.equal(svg,packagingSvg(style,t));
+   assert.ok(svg.includes('data-packaging="'+style+'"'));
+   assert.ok(!/NaN|Infinity|<script/.test(svg));
+   assert.ok(!svg.replace('http://www.w3.org/2000/svg','').includes('http://'));
+   assert.ok(!svg.includes('https://'));
+   const ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(ids.length,new Set(ids).size);
+   for(const m of svg.matchAll(/url[(]#([^)]+)[)]/g))assert.ok(ids.includes(m[1]),m[1]);
+   assert.notEqual(svg,previous);previous=svg;
+  }
+ }
+ assert.equal(revealPhase(0).intro,1);
+ assert.equal(revealPhase(3.5/7).intro,0);
+ assert.equal(revealPhase(3.5/7).letter,0);
+ assert.equal(revealPhase(1).letter,1);
+});
