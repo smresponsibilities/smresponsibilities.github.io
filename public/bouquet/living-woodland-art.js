@@ -65,8 +65,9 @@ function rabbit(k,lop=false){
  coat('M-23 9Q-16 9 -13 21L-17 34L-9 36Q-6 42 -22 42L-35 41Q-37 37 -30 33L-28 21Z',k+'farleg',far)+
  coat(body,k+'trunk',color)+
  coat('M-44 -13Q-31 -14 -26 -3Q-22 11 -18 21L-22 31Q-35 27 -40 16Q-45 3 -44 -13Z',k+'throat',under)+
- coat('M15 -19C32 -20 51 -4 49 15Q46 29 33 34Q18 36 9 28Q1 19 5 6Q8 -8 15 -19Z',k+'thigh',color,'tail')+
- mark('M13 -11Q3 1 8 19Q12 28 21 30','#765438',.42,.19)+
+ // The haunch is part of the trunk silhouette; shade only the compressed fur above the folded foot.
+ g(p('M8 11Q8 23 22 29Q35 32 45 22Q39 34 25 35Q13 34 8 26Q3 20 8 11Z','#a57955'),.24)+
+ mark('M8 12Q6 21 13 27M15 29q7 4 15 3','#765438',.54,.32)+
  part('hindFeet','28 25',coat('M28 24Q38 24 40 33Q37 40 26 41L-3 42Q-12 41 -9 36Q-7 32 8 31L21 28Z',k+'hind',color)+toe(-7,36))+
  part('frontFeet','-29 12',coat('M-34 7Q-25 6 -24 15L-28 30Q-29 35 -22 36Q-18 40 -25 42L-39 42Q-44 40 -40 36L-36 28Z',k+'fore',color)+toe(-40,36))+
  part('head','-27 -16',
@@ -86,7 +87,7 @@ function lopRabbit(k){
  coat('M-34 13Q-20 9 -17 24L-20 34L-9 36Q-8 41 -21 42L-33 41Q-38 37 -34 13Z',k+'farfoot','rabbit')+
  coat('M-43 -12Q-30 -31 -12 -25Q3 -35 28 -24Q48 -13 49 9Q53 29 32 37Q12 43 -12 37L-29 32Q-43 24 -45 9Z',k+'body',fur,'down',.14)+
  p('M-39 -6Q-32 5 -26 19L-28 29Q-40 22 -43 9Z','#efe1c7')+
- coat('M17 -17Q35 -15 42 0Q50 18 37 30Q23 38 9 30Q3 22 6 8Q8 -5 17 -17Z',k+'haunch',fur,'tail',.12)+mark('M16 -15Q2 -2 7 19Q10 26 18 30',shadow,.85,.60)+
+ g(p('M7 12Q8 25 20 31Q33 35 43 24Q35 37 20 36Q9 34 6 24Q3 17 7 12Z',shadow),.24)+mark('M7 13Q5 24 13 29M16 31q7 4 15 2',shadow,.58,.42)+
  part('hindFeet','28 27',coat('M29 27Q39 29 39 35Q35 42 22 42L-4 42Q-10 40 -7 36Q0 32 15 33Z',k+'hind',fur)+toe(-5,37))+
  part('frontFeet','-32 15',coat('M-38 8Q-27 6 -26 16L-30 30Q-30 36 -23 37Q-21 42 -31 42L-44 41Q-46 37 -41 34L-40 22Z',k+'fore',fur)+toe(-41,36))+
  part('head','-30 -13',
@@ -99,10 +100,10 @@ function lopRabbit(k){
  p('M-29 -36Q-18 -40 -16 -29Q-17 -17 -24 -5L-31 5Q-36 8 -35 0L-29 -14Z','#cda995')+mark('M-29 -37Q-19 -34 -23 -20L-32 2','#a17f69',1,.65)+mark('M-34 -32Q-31 -22 -37 -8','#fff1d8',.8,.68)));
 }
 function squirrel(k){
- const tail='M15 33C32 28 44 15 43 -2C42 -19 24 -25 17 -39C10 -51 13 -63 22 -70Q26 -77 34 -77Q43 -83 53 -79Q68 -78 75 -64Q83 -52 80 -39Q82 -23 72 -11Q67 5 54 18Q41 33 22 39Z';
- const plumes=['M21 31Q53 14 57 -9Q58 -26 44 -39Q32 -49 36 -63','M25 32Q65 14 68 -14Q68 -36 54 -47','M31 29Q71 6 72 -22','M20 25Q44 5 43 -12Q40 -25 27 -34','M23 -51Q20 -65 33 -73','M39 -70Q53 -81 65 -62','M48 -59Q63 -61 71 -43'];
+ const tail='M15 33C32 28 44 15 43 -2Q42 -13 36 -19L33 -19L34 -23Q22 -29 17 -39L14 -39L16 -44Q10 -54 17 -64L16 -68L22 -70Q26 -77 34 -77L36 -81L41 -79Q48 -83 53 -79L58 -81L60 -77Q70 -75 75 -64L79 -63L78 -58Q83 -52 80 -39L83 -36L79 -32Q80 -21 72 -11L73 -7L68 -7Q65 5 54 18Q41 33 22 39Z';
+ const plumes=Array.from({length:36},(_,i)=>{const t=hash(i,71),u=hash(i,72),x=23+46*t,y=-70+100*u;const dx=4+6*hash(i,73),dy=-3-5*hash(i,74);return 'M'+n(x)+' '+n(y)+'q'+n(dx*.64)+' '+n(dy*.18)+' '+n(dx)+' '+n(dy);});
  return part('tail','20 30',coat(tail,k+'brush','red','tail',.33)+
- '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',.48),.17)+g(l('M24 29Q48 10 50 -6Q51 -22 38 -33M48 -66Q60 -71 70 -55M57 -30Q70 -11 57 8','#f5c28c',.75),.48)+'</g>')+
+ '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',.48),.17)+g(l(plumes.filter((_,i)=>i%3===0).join(''),'#f5c28c',.66),.48)+'</g>')+
  coat('M-27 -26Q-10 -33 5 -23Q16 -16 22 -3Q34 10 29 24Q24 40 4 40Q-16 43 -25 31Q-35 18 -32 1Z',k+'trunk','red','down',.18)+
  p('M-29 -19Q-18 -17 -11 -4Q-5 9 -9 22L-5 33Q-19 41 -28 29Q-34 16 -33 1Z','#f4dfbb')+
  coat('M8 -1Q24 -7 29 12Q32 25 18 32L5 31Q-1 23 1 11Z',k+'thigh','red','tail',.16)+
