@@ -321,3 +321,5 @@ Batch 5: 8 new products, 2 authored designs, strict geometry diagnostics and cat
 Batch 6: mobile preview scheduling and lazy gallery optimizations, local quality selector, conditional history toolbar, compact stationery. Export geometry and design format unchanged. Actual phone performance and exact-head CI pending.
 
 Batch 6 follow-up: optional pinned contextual mobile editor and staggered makeup layouts. Pending exact-head browser verification and real handset performance.
+
+Batch 8: fixed conflicting gift preset overrides, re-authored fourteen gift arrangements and rebuilt basket container depth and mask. No catalog expansion; exact-head verification pending.

@@ -5,7 +5,7 @@ import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catal
 import {bowNames, bowMarkup} from './bow-art.js?v=4';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=5';
-import {curatedPresets} from './curated-presets.js?v=14';
+import {curatedPresets} from './curated-presets.js?v=15';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
@@ -413,18 +413,22 @@ function renderBow() {
   const tails=art?document.getElementById(art)?.querySelector('[data-bow-tails]'):null;
   document.getElementById('bow-tails').disabled=!tails;
   if(tails){tails.dataset.tailLength=String(bowTails);tails.setAttribute('transform','scale(1 '+bowTails+')');}
-  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
+  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:currentWrap==='wicker-basket'?451:492;
   const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
   for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
   custom.style.display = art ? '' : 'none';
   if (art) {
     document.getElementById('custom-bow-art').setAttribute('href', '#' + art);
-    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)'));
+    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : currentWrap==='wicker-basket'?'translate(0 -41)':'translate(0 0)'));
   }
 }
 
 function renderWrapFinish(){
   const face=document.getElementById(currentWrap+'-face');document.getElementById('stem-occlusion-face').setAttribute('d',face?.getAttribute('d')||'');
+  // The basket's physical front wall must cover the lower parts of its contents.
+  // Mask at the scene-group level (canvas coordinates), not per rotated product.
+  const bloomLayer=svg.querySelector('#blooms');
+  if(currentWrap==='wicker-basket')bloomLayer.setAttribute('mask','url(#stem-front-occlusion)');else bloomLayer.removeAttribute('mask');
   document.getElementById('wrap-tint-matrix').setAttribute('values',wrapHue);
   for(const w of wraps)for(const layer of ['front','back'])for(const node of document.getElementById(w+'-'+layer).children){
     if(node.id===w+'-default-bow')continue;
@@ -456,7 +460,7 @@ function renderMessage(){
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1,options=[]) {
-  if(arguments.length===0){const greenery=row=>['Greenery','3D greenery'].includes(catalog[row[0]]?.category)||['eucalyptus','foliageArc'].includes(row[0]);layout=[...layout.filter(greenery),...layout.filter(row=>!greenery(row))];}
+  if(arguments.length===0&&!curatedPresets[currentPreset]?.authoredDepth){const greenery=row=>['Greenery','3D greenery'].includes(catalog[row[0]]?.category)||['eucalyptus','foliageArc'].includes(row[0]);layout=[...layout.filter(greenery),...layout.filter(row=>!greenery(row))];}
   layerPicked.clear();
   if(arguments.length===0)livingConfig={...livingConfig,pin:-1};
   clearHover();
