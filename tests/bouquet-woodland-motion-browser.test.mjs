@@ -26,13 +26,21 @@ test('render 120 woodland animation samples at common scale, validate actual SVG
    parts.forEach((part,i)=>part.setAttribute('transform','rotate('+frame.angles[i]+' '+part.dataset.origin+')'));
    const boxes=parts.map(part=>{const b=part.getBBox();return [b.x,b.y,b.width,b.height];});
    if(boxes.some(b=>!b.every(Number.isFinite)||b[2]<=0||b[3]<=0))throw Error('empty rig '+row.kind);
-   report.push({kind:row.kind,phase:frame.phase,stage:p.stage,angles:frame.angles,roles:frame.roles,boxes});
+   const footAxes=[...art.querySelectorAll('[data-foot-axis="forward"]')].map(path=>{
+    const inv=art.getCTM().inverse(),matrix=inv.multiply(path.getCTM()),start=path.getPointAtLength(0).matrixTransform(matrix),end=path.getPointAtLength(path.getTotalLength()).matrixTransform(matrix);
+    return end.x-start.x;
+   });
+   if(footAxes.some(dx=>!Number.isFinite(dx)||dx>=0))throw Error('reversed foot after rig transform: '+row.kind+' phase '+frame.phase+' '+footAxes.join(','));
+   report.push({kind:row.kind,phase:frame.phase,stage:p.stage,angles:frame.angles,roles:frame.roles,boxes,footAxes});
   }
  }
  return report;},rows);
  assert.equal(measurements.length,120);
+ const axisCounts={hedgehog:6,dormouse:12,frog:18,fawn:4,duckling:6};for(const v of measurements)assert.equal(v.footAxes.length,axisCounts[v.kind]||0,v.kind);
  for(const kind of woodlandSpecies){const v=measurements.filter(x=>x.kind===kind);assert.ok(new Set(v.map(x=>JSON.stringify(x.angles))).size>1,kind+' static rig');}
  await page.screenshot({path:out+'/motion-phases.png',fullPage:true});
+ await page.evaluate(()=>{const focus=new Set(['hedgehog','dormouse','frog','fox','fawn','duckling']);for(const section of document.querySelectorAll('section')){if(!focus.has(section.querySelector('h2').textContent)){section.remove();continue;}for(const [i,figure] of [...section.querySelectorAll('figure')].entries())if(![0,3,6,9].includes(i))figure.remove();section.style.gridTemplateColumns='120px repeat(4,minmax(0,1fr))';for(const svg of section.querySelectorAll('svg'))svg.style.height='240px';}document.querySelector('h1').textContent='Corrected limb silhouettes · four phases per animal';});
+ await page.screenshot({path:out+'/foot-direction-enlarged.png',fullPage:true});
  await writeFile(out+'/motion-measurements.json',JSON.stringify(measurements,null,2));
  }finally{await browser.close();}
 });

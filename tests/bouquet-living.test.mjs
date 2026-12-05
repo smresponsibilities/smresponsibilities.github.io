@@ -134,3 +134,13 @@ test('focused wildlife studies have authored species-defining anatomical feature
  const frog=a('frog');for(const detail of ['flank-stripe','horizontal-pupil','five-hind-toes','four-front-fingers'])assert.ok(frog.includes('data-anatomy="'+detail+'"'),detail);
  assert.ok(!frog.includes('wood-wildlife-detail-head-p-g'), 'new frog must not use the old procedural coat');
 });
+
+test('forward-facing foot seams and digits have actual forward SVG geometry',()=>{
+ const counts={hedgehog:6,dormouse:12,frog:18,fawn:4,duckling:6};
+ for(const [kind,count] of Object.entries(counts)){
+  const svg=creatureArt(kind,'feet-direction');
+  const axes=[...svg.matchAll(/data-foot-axis="forward" d="M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)"/g)].map(m=>m.slice(1).map(Number));
+  assert.equal(axes.length,count,kind);
+  for(const [sx,sy,tx,ty] of axes)assert.ok(tx<sx,kind+' reversed digit '+[sx,sy,tx,ty]);
+ }
+});
