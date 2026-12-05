@@ -225,3 +225,31 @@ header h1{font-family:Georgia,serif;letter-spacing:-.025em}.canvas,.controls{bor
 
 /* Shared SVG stationery; deterministic opening geometry, not CSS scaling. */
 #gift-reveal-art{width:min(420px,92vw)}#gift-reveal-art .packaging-art{display:block;width:100%;height:auto}#gift-view.opening .packaging-art *{animation:none!important}#gift-view #gift-reveal{border-radius:3px;background:#f0dfbb;color:#293c32;border:1px solid #c7a779;letter-spacing:.025em}#gift-view #gift-reveal:focus-visible{outline:2px solid #fff2d4;outline-offset:5px}
+
+/* Recipient editorial layout: full artwork, separate paper note, album and optional media. */
+.gift-view body{background:radial-gradient(ellipse at 50% 0%,#34483b 0%,#1d2e25 48%,#131f1a 100%);color:#f7e9cf}
+.gift-view main{max-width:800px;padding:clamp(22px,5vw,52px) clamp(14px,4vw,42px) 64px;box-sizing:border-box}
+.gift-view header{margin:0 auto clamp(18px,5vw,32px);padding:4px 0 14px;max-width:620px}
+.gift-view header h1{font:400 clamp(1.8rem,5.8vw,3rem)/1.18 Georgia,serif;letter-spacing:-.03em;overflow-wrap:anywhere;margin:0}
+.gift-view .studio{max-width:620px}.gift-view #preview{border:1px solid #c4ab7a;border-radius:4px;box-shadow:0 16px 44px #07120c77;background:#18261f}
+.gift-view #bouquet{display:block;margin:auto;max-height:75vh;width:100%}
+#gift-view:not([hidden]){width:100%;box-sizing:border-box;margin:clamp(18px,4vw,30px) auto;gap:20px;max-width:620px}
+#gift-view .gift-chapter-card:not([hidden]){box-sizing:border-box;display:grid;justify-items:center;width:100%;gap:16px;padding:clamp(22px,5vw,40px);border-radius:3px;overflow-wrap:anywhere}
+#gift-view .gift-chapter-card h2{margin:0;font:400 clamp(1.2rem,4vw,1.6rem)/1.25 Georgia,serif;letter-spacing:.025em}
+#gift-letter-chapter{background:linear-gradient(135deg,#fff5dd,#e6d3ad);color:#32453a;border:1px solid #bfa577;box-shadow:inset 0 0 0 5px #f2e3c7,inset 0 0 0 6px #c7ae83,0 8px 25px #08120c35}
+#gift-letter-chapter h2{color:#6c7456}#gift-letter-chapter #gift-note{color:#33483b;font:400 clamp(1.22rem,4.5vw,1.7rem)/1.5 Georgia,serif;padding:0;margin:0;max-width:34ch}
+#gift-letter-chapter #gift-full-letter{color:#34463b;max-width:56ch;padding:0;margin:0;text-align:left;font:400 1.1rem/1.8 Georgia,serif;width:100%}
+#gift-letter-chapter #gift-from{color:#59634e;margin:0;font:italic 1.05rem/1.6 Georgia,serif;padding:0}
+#gift-letter-chapter #gift-ink{width:100%;background:#fff8e8;border-radius:2px}
+#gift-photo-chapter,#gift-media-chapter{background:#24372c;border:1px solid #65745b;color:#f5e8ce}
+#gift-photo-chapter #gift-photo{width:100%;height:auto;max-width:100%;max-height:460px;object-fit:contain;background:#17281f;box-sizing:border-box;border:5px solid #efe3ca;border-radius:2px}
+#gift-photo-chapter .photo-album:not([hidden]){width:100%;max-width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:12px}
+#gift-photo-chapter .photo-album img{width:100%;height:auto;max-height:280px;object-fit:contain;box-sizing:border-box;border:4px solid #efe3ca;background:#17281f;border-radius:2px}
+#gift-view #gift-meaning-card{box-sizing:border-box;width:100%;max-width:none;padding:16px 20px;border:1px solid #65745b;background:#21342a;border-radius:3px}
+#gift-view #gift-meaning-card summary{min-height:44px;display:list-item;align-content:center;line-height:1.5}#gift-view #gift-meaning-list{padding-left:20px;line-height:1.7}
+#gift-view #gift-chapter{order:-1;font:400 .9rem/1.5 Georgia,serif;letter-spacing:.05em;margin:0;color:#e9d3aa}
+#gift-view #gift-edit{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;text-underline-offset:4px}
+#gift-view #gift-story-actions{order:8;flex-wrap:wrap;justify-content:center}
+#gift-view #gift-edit{order:9}
+#gift-view button:focus-visible,#gift-view a:focus-visible,#gift-view summary:focus-visible{outline:2px solid #f7e8ca;outline-offset:4px}
+@media(max-width:420px){.gift-view #bouquet{max-height:68vh}#gift-view .gift-chapter-card:not([hidden]){gap:12px}#gift-view #gift-meaning-card{padding:10px 14px}}

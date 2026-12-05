@@ -1,4 +1,4 @@
-import {OPEN_SECONDS,packagingSvg} from './reveal-art.js?v=1';
+import {OPEN_SECONDS,packagingSvg} from './reveal-art.js?v=2';
 export const REVEAL_SECONDS=7;
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);};
 export function revealPhase(phase){const t=Math.max(0,Math.min(1,Number.isFinite(phase)?phase:0))*REVEAL_SECONDS;return {t,intro:1-smooth((t-2.45)/.45),scene:smooth((t-2.45)/.45),letter:smooth((t-4.55)/.65)};}
