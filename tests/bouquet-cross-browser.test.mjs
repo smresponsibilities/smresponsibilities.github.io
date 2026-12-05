@@ -9,10 +9,10 @@ const root=resolve('public'),out='artifacts/bouquet/cross-browser/'+engine,mime=
 test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},async()=>{
  assert.ok(launcher);await mkdir(out,{recursive:true});const server=createServer(async(req,res)=>{try{const rel=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/,'');const file=resolve(root,rel.endsWith('/')?rel+'index.html':rel);if(!file.startsWith(root+sep))throw Error('outside');const bytes=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file)]||'application/octet-stream'});res.end(bytes);}catch{res.writeHead(404);res.end();}});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
- try{browser=await launcher.launch({headless:true});const page=await browser.newPage({viewport:{width:1200,height:900},reducedMotion:'reduce',acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));const url='http://127.0.0.1:'+server.address().port+'/bouquet/';await page.goto(url);await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===269&&document.querySelectorAll('#blooms>.bloom').length>0);
+ try{browser=await launcher.launch({headless:true});const page=await browser.newPage({viewport:{width:1200,height:900},reducedMotion:'reduce',acceptDownloads:true});const errors=[];page.on('pageerror',e=>errors.push(String(e)));const url='http://127.0.0.1:'+server.address().port+'/bouquet/';await page.goto(url);await page.waitForFunction(()=>document.querySelectorAll('#kind button').length===277&&document.querySelectorAll('#blooms>.bloom').length>0);
  await page.evaluate(async()=>{await document.fonts.load('400 16px "Bouquet Sans"','Arrangement');await document.fonts.ready;});
  assert.match(await page.locator('.controls').evaluate(n=>getComputedStyle(n).fontFamily),/Bouquet Sans/);
- assert.equal(await page.locator('#arrangement option').count(),54);
+ assert.equal(await page.locator('#arrangement option').count(),56);
  assert.equal(await page.locator('#background option').count(),7);
  assert.equal(await page.evaluate(()=>{const q=id=>document.getElementById(id);return ['arrangement','catalog-category','wrap','gift-message','share-url'].every((id,i,a)=>i===0||Boolean(q(a[i-1]).compareDocumentPosition(q(id))&Node.DOCUMENT_POSITION_FOLLOWING));}),true);
  for(const [width,height] of [[320,640],[360,800],[390,844],[430,932],[768,1024],[1200,900],[1440,1000],[844,390]]){
@@ -25,6 +25,8 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
  assert.equal(await page.locator('#arrangement').evaluate(n=>document.activeElement===n),true);
  await page.setViewportSize({width:1200,height:900});await page.evaluate(()=>scrollTo(0,0));
  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),89);await page.locator('#catalog-search').fill('litchi');assert.equal(await page.locator('#kind button:visible').count(),1);await page.locator('#catalog-search').fill('');await page.selectOption('#catalog-category','All');
+ await page.selectOption('#catalog-category','Makeup & beauty');assert.equal(await page.locator('#kind button:visible').count(),52);await page.locator('#catalog-search').fill('cushion foundation');assert.equal(await page.locator('#kind button:visible').count(),1);await page.locator('#catalog-search').fill('');await page.locator('#kind').screenshot({path:out+'/beauty-catalog.png'});await page.selectOption('#catalog-category','All');
+ for(const preset of ['beautyGlowEdit','beautySoftSculpt']){await page.selectOption('#arrangement',preset);await page.locator('#bouquet').screenshot({path:out+'/'+preset+'.png'});}
  await page.selectOption('#arrangement','lycheeHarvest');assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),26);await page.screenshot({path:out+'/desktop.png'});await page.setViewportSize({width:390,height:844});await page.screenshot({path:out+'/mobile.png'});
  await page.locator('#gift-message').fill('Preview before sharing');await page.locator('#gift-message').dispatchEvent('change');
  const priorShare=await page.locator('#share-url').inputValue();await page.locator('#gift-preview-open').click();
@@ -42,6 +44,6 @@ test(engine+' mobile and desktop gifting and export smoke',{timeout:300000},asyn
  const mp4Button=page.locator('[data-export="mp4"]');let video='unsupported';
  if(await mp4Button.isEnabled()){const videoDownload=page.waitForEvent('download',{timeout:100000});await mp4Button.click();const file=await videoDownload;await file.saveAs(out+'/square.mp4');const bytes=await readFile(out+'/square.mp4');assert.equal(bytes.subarray(4,8).toString(),'ftyp');video=await page.locator('#export-status').getAttribute('data-video-mode');assert.ok(['24fps','real-time'].includes(video),video);}
  else assert.equal(await page.locator('#mp4-note').isVisible(),true,'unsupported MP4 must be clearly disclosed');
- assert.deepEqual(errors,[]);await writeFile(out+'/result.json',JSON.stringify({engine,version:browser.version(),inventory:269,gift:true,squarePng:true,squareGif:true,video},null,2));
+ assert.deepEqual(errors,[]);await writeFile(out+'/result.json',JSON.stringify({engine,version:browser.version(),inventory:277,gift:true,squarePng:true,squareGif:true,video},null,2));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 });

@@ -65,6 +65,10 @@ const occasions={
 for(const [id,occasion] of Object.entries({lycheeHarvest:'everyday',reliefRomance:'love',reliefWoodland:'everyday',reliefWedding:'wedding',reliefVintage:'everyday',reliefButterflies:'everyday',mixedBotanical:'everyday'}))originalPresets[id].occasion=occasion;
 const makeupLayout=(name,wrap,bow,background,items)=>({name,occasion:'beauty',wrap,bow,background,living:living('vintage',[]),layout:items.map(([id,x,y,a,z])=>s(id,x,y,a,z))});
 const beauty={
+ beautyGlowEdit:makeupLayout('Beauty · Rose glow edit','ivory','satin','rose',[
+ ['reliefFern',85,165,-30,.65],['reliefRuscus',395,170,28,.65],['makeupLipOil',120,140,-10,.78],['makeupGlowDuo',244,132,0,.82],['makeupCreamBlush',365,148,12,.77],['makeupJellyTint',130,256,-8,.77],['makeupPerfume',241,246,0,.78],['makeupLipLiner',367,251,10,.73],['reliefRose',155,335,-12,.72],['reliefPeony',320,338,12,.73],['reliefBreath',238,353,0,.55],['reliefIvy',186,372,-17,.57]]),
+ beautySoftSculpt:makeupLayout('Beauty · Soft sculpt atelier','linen','gold','cream',[
+ ['reliefOlive',87,157,-26,.64],['reliefFern',392,163,28,.65],['makeupContourDuo',119,132,-10,.78],['makeupCushion',241,134,0,.81],['makeupBrowGel',362,138,11,.76],['makeupBrowPomade',118,256,-8,.75],['makeupFoundation',240,252,0,.78],['makeupEyeBrush',367,258,12,.73],['reliefWhiteRose',152,335,-10,.74],['reliefGardenia',320,335,11,.73],['reliefBreath',239,350,0,.58],['reliefRuscus',290,374,18,.55]]),
  beautyVanity:makeupLayout('Beauty · Vanity keepsakes','linen','satin','cream',[
  ['reliefFern',85,164,-29,.65],['reliefRuscus',397,163,28,.65],['makeupPouch',120,130,-10,.78],['makeupHeadband',240,124,0,.78],['makeupCCcream',367,144,11,.78],['makeupMirror',116,253,-8,.72],['makeupLipstick',237,253,0,.73],['makeupFaceOil',365,258,10,.74],['reliefWhiteRose',155,343,-10,.72],['reliefGardenia',318,343,13,.73],['reliefBreath',238,339,0,.57]]),
  giftSweetBouquet:{...makeupLayout('Gifts · Chocolates and macarons','sun-kraft','gold','cream',[
