@@ -1,3 +1,4 @@
+import {reconstructedArt} from './reconstructed-gift-art.js?v=1';
 // Hand-authored, unbranded dimensional cosmetic illustrations.
 // Local product geometry connects to the florist pick at (0,76).
 export const makeupItems={
@@ -84,96 +85,9 @@ const colorable=new Set(['makeupLipstick','makeupLipGloss','makeupLiquidLipstick
 // Foundation and concealer use complexion shades, rather than lipstick hues.
 export const complexionPalettes={fair:['#a5785b','#dfbda0','#f8e0c8'],light:['#95674a','#d2a17e','#efceb0'],medium:['#76523e','#bc9476','#f1d5b7'],tan:['#5e3929','#996445','#d5a27a'],deep:['#3f241b','#754732','#bb8969']};
 export const makeupPaletteOptions=id=>['makeupFoundation','makeupConcealer'].includes(id)?complexionPalettes:colorable.has(id)?makeupPalettes:{};
-function edibleArt(id,key){
- const K='food-'+key,u=k=>'url(#'+K+'-'+k+')',defs=[],rnd=(i,j)=>((Math.sin(i*127.1+j*311.7)*43758.5453)%1+1)%1;
- const fill=(k,stops,rad=false)=>{defs.push(gradient(K+'-'+k,stops,rad));return u(k);};
- const clip=(k,d,a)=>{defs.push('<clipPath id="'+K+'-'+k+'"><path d="'+d+'"/></clipPath>');return '<g clip-path="'+u(k)+'">'+a+'</g>';};
- const mount=y=>'<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+p('M-1.2 76Q-1.8 56 -1.2 '+y+'L1.2 '+y+'Q1.8 56 1.2 76Z','#a88a5c')+l('M0 76Q0 56 0 '+y,'#eed5a0',.6)+'</g>';
- const texture=(count,x,y,w,h,colors,seed=1)=>{const paths=colors.map(()=> '');for(let i=0;i<count;i++){const xx=n(x+rnd(i,seed)*w),yy=n(y+rnd(i,seed+1)*h),z=n(.3+rnd(i,seed+2)*1.15),a=n(z*.7);paths[i%colors.length]+='M'+xx+' '+yy+'q'+z+' '+(-a)+' '+n(z*1.6)+' 0q'+(-a)+' '+z+' '+n(-z*1.6)+' 0Z';}return paths.map((d,i)=>p(d,colors[i],'none',0)).join('');};
- let art='';
- if(id==='giftRasmalai'){
- const bowl=fill('bowl',[[0,'#99734d'],[.2,'#e5c89b'],[.46,'#fdf1d3'],[.78,'#caa36e'],[1,'#8a6541']]),milk=fill('rabri',[[0,'#fff6d1'],[.5,'#f8dfa7'],[1,'#cba25e']],true),cake=fill('chhena',[[0,'#fff9dc'],[.45,'#f5e1af'],[1,'#c7a16b']],true);
- art=mount(46)+p('M-55 4Q-49 41 0 47Q49 41 55 4Z',bowl,'#98754c',.8)+e(0,5,55,28,'#c49d69','#826440')+e(0,4,51,24,milk,'#e3bb79',.7);
- for(const [x,y,angle] of [[-23,-7,-12],[22,-8,10],[0,12,-5]]){
- const d='M-23 -5Q-25 -17 -4 -20Q20 -22 24 -7Q28 6 19 12Q0 22 -19 12Q-26 6 -23 -5Z';
- let a=p(d,cake,'#d1ad70',.65)+clip('curd-'+x,d,texture(180,-24,-20,49,40,['#fff5d7','#d5b681','#ead29c'],x+40))+l('M-19 3Q0 14 19 3','#e4c590',.7);
- a+=seq(5,i=>g(p('M-4 0Q0 -3 5 -2L3 1 -3 2Z',i%2?'#8b9b58':'#527344','#a8aa66',.3),'translate('+(-13+i*6)+' '+(-7+(i%3)*3)+') rotate('+(i*37-60)+')'))+l('M-8 -2Q-2 -9 3 -4M7 3q5 -7 8 -6','#b85d29',.65);
- art+=g(a,'translate('+x+' '+y+') rotate('+angle+') scale(.84)');
- }
- art+=l('M-52 12Q-35 33 0 34Q35 33 52 12','#fff0c6',1)+l('M-38 32Q0 49 38 32','#f5ddac',.8);
- }else if(id==='giftWatermelonSlushie'){
- const ice=fill('ice',[[0,'#ffc7bc'],[.28,'#f58288'],[.66,'#dc4f66'],[1,'#b22e4b']],true),cup=fill('cup',[[0,'#b6c8be'],[.13,'#f8f4d9'],[.28,'#e7b1a9'],[.78,'#c16671'],[.91,'#f8e7cc'],[1,'#9a8a7f']]),d='M-34 -24Q0 -15 34 -24L23 49Q0 58 -23 49Z',liquid='M-30 -22Q0 -15 30 -22L20 46Q0 52 -20 46Z';
- art=mount(54)+p(d,cup,'#988577',.7)+p(liquid,ice,'#bd5962',.4)+clip('drink',liquid,texture(520,-32,-24,64,77,['#ffcbba','#ef8796','#ffaca4','#bd415c']))+e(0,-24,34,12,'#ff9999','#b96668',.6);
- const dome='M-32 -24Q-32 -46 -17 -52Q-9 -62 4 -58Q18 -60 27 -42Q34 -36 32 -24Q0 -13 -32 -24Z';
- art+=p(dome,ice,'#d96a78',.6)+clip('dome',dome,texture(260,-34,-60,68,45,['#ffc3b2','#f28b96','#ffe2cc','#d95971'],6))+p('M9 -42L19 -74H25L14 -40Z','#f3e7d1','#ae7773',.6)+l('M20 -72l4 2M18 -65l4 2M16 -58l4 2M14 -51l4 2','#cb6268',1.8)+p('M-35 -24Q0 -15 35 -24V-19Q0 -9 -35 -19Z','#f5edda','#c6b2a2',.65)+l('M-30 -15L-21 43M28 -15L20 43','#fff8ea',1.4);
- art+=g(p('M-19 0H19Q12 24 0 24Q-12 24 -19 0Z','#517c49','#315538',.6)+p('M-15 1H15Q10 19 0 19Q-10 19 -15 1Z','#e8e9b0')+p('M-13 1H13Q8 16 0 16Q-8 16 -13 1Z','#e65f73')+seq(4,i=>e(-7+i*4.8,5+(i%2)*4,.65,1.4,'#543537')),'translate(-28 -34) rotate(-35) scale(.84)');
- }else if(id==='giftCheese'){
- const top=fill('top',[[0,'#ffefae'],[.5,'#f7d16e'],[1,'#e1a746']]),front=fill('front',[[0,'#ffd873'],[.42,'#efb84b'],[1,'#cb8c33']]),hole=fill('hole',[[0,'#b57c2c'],[.43,'#e3a64a'],[1,'#fbe293']],true);
- art=mount(32)+p('M-52 -9L21 -47L53 -9L49 30L-50 42Z',front,'#a87531',.8)+p('M-52 -9L21 -47L53 -9L-50 3Z',top,'#c28f3c',.65)+p('M-52 -9L-50 42L-35 39L-37 2Z','#f2cc6a','#c38f38',.55);
- for(const [x,y,rx,ry] of [[-27,13,7,6],[3,17,9,7],[30,7,6,5],[-7,32,5,4],[38,23,4,3],[-11,-13,8,3],[17,-26,6,3],[29,-12,5,2]])art+=e(x,y,rx,ry,hole,'#c58c39',.45)+l('M'+n(x-rx*.75)+' '+n(y+ry*.3)+'Q'+x+' '+n(y+ry*1.2)+' '+n(x+rx*.7)+' '+n(y+ry*.2),'#ffe6a1',.75);
- art+=l('M-48 4L49 -8M-47 40L46 29','#ffe8a0',.7);
- }else if(id==='giftChilli'){
- const red=fill('red',[[0,'#f29878'],[.22,'#d94d3c'],[.52,'#bc292d'],[1,'#7c202a']]),green=fill('calyx',[[0,'#adc17b'],[.45,'#658b48'],[1,'#345b3b']]),d='M-11 -42C11 -53 29 -31 23 -3C20 22 -4 45 -35 55C-23 42 -14 33 -10 17C-5 0 -17 -11 -19 -24Q-22 -37 -11 -42Z';
- art=mount(35)+p(d,red,'#8f2d30',.85)+p('M-11 -39Q5 -45 13 -25Q17 -8 8 13Q-1 28 -24 44Q-8 26 -4 10Q4 -8 -4 -26Q-7 -33 -11 -39Z','#f27d5b','none',.4).replace('fill="#f27d5b"','fill="#f27d5b" opacity=".48"')+l('M-7 -36Q8 -36 12 -19Q15 -7 8 9','#ffc09b',1.3)+p('M-17 -37Q-11 -52 -3 -46L8 -41L14 -31L2 -36L-4 -29L-9 -38L-17 -32Z',green,'#42663b',.6)+p('M-7 -44Q-11 -59 2 -67L7 -62Q-3 -56 -2 -43Z',green,'#42663b',.7)+l('M-5 -46Q-7 -57 3 -64','#c9d38e',.75);
- }else if(id==='giftPizza'){
- const crust=fill('crust',[[0,'#f4cc8b'],[.42,'#d99b55'],[1,'#a96832']]),cheese=fill('melt',[[0,'#fff0b2'],[.4,'#f5d16e'],[1,'#d99a44']],true),d='M-47 -37Q0 -66 47 -37L0 52Z',rim='M-51 -39Q0 -72 51 -39L46 -28Q0 -57 -46 -28Z';
- art=mount(49)+p('M-51 -39Q0 -72 51 -39L5 56L0 59L-51 -32Z',crust,'#9a6339',.85)+p(d,'#b74632','#984630',.6)+p('M-41 -35Q-3 -55 40 -35Q31 -15 19 3L0 47L-22 5Q-28 -12 -41 -35Z',cheese,'#e5a74d',.45)+p(rim,crust,'#b4783f',.7)+clip('crust-detail',rim,texture(260,-53,-60,106,36,['#f7d69c','#c58844','#9b6031']))+clip('cheese-detail',d,texture(150,-43,-40,86,90,['#c98337','#fce4a0','#edb652'],7));
- for(const [x,y,t] of [[-24,-28,-20],[12,-29,45],[23,-13,70],[-14,-4,-20],[4,15,35]])art+=g(p('M-7 -2Q-4 -5 0 -1Q4 3 8 0L8 4Q0 7 -7 2Z','#648048','#405a37',.5)+l('M-4 -1Q1 3 5 2','#adc87c',.7),'translate('+x+' '+y+') rotate('+t+')');
- for(const [x,y] of [[-12,-32],[20,-23],[-19,-15],[9,-7],[0,28]])art+=e(x,y,4.3,3.1,'#574538','#302f2b',.5)+e(x,y,2,1.45,'#e5bb67')+l('M'+(x-3)+' '+(y-1)+'q2 -2 4 -1','#947958',.5);
- for(const [x,y] of [[-28,-19],[2,-30],[10,-15],[-8,10],[2,35]])art+=g(p('M-4 2Q-7 -2 -1 -5Q5 -5 5 0L2 1V5H-1V1Z','#e7d1a5','#9f7953',.45),'translate('+x+' '+y+') rotate(22)');
- art+=l('M-39 -39Q0 -59 40 -39','#fbe0a5',1);
- }else if(id==='giftVeggieFingers'){
- const fried=fill('crumb',[[0,'#f2c47e'],[.22,'#dca251'],[.55,'#c68a42'],[1,'#9e5d2d']]),paper=fill('paper',[[0,'#f0e0bd'],[.45,'#fff3d7'],[1,'#cdb68d']]);
- art=mount(57)+p('M-48 -13L-39 57Q0 67 39 57L48 -13Z',paper,'#a98c60',.75)+e(0,-13,48,12,'#a98d65','#89724f',.7);
- for(const [i,[x,y,ang,len]] of [[-29,12,-17,63],[-15,2,-7,67],[3,-5,5,72],[20,7,13,64],[32,14,23,59]].entries()){
- const d='M-10 4Q-13 -3 -10 -13L-10 -'+(len-13)+'Q-9 -'+len+' 0 -'+len+'Q11 -'+len+' 11 -'+(len-10)+'L12 -8Q13 4 5 7Z';
- art+=g('<g data-veggie-finger="">'+p(d,fried,'#9f642f',.65)+clip('finger-'+i,d,texture(190,-13,-len,26,len+9,['#f5d18b','#bd792f','#e6af62','#9d602d','#f0be77'],i+9))+l('M-7 -'+(len-9)+'Q-10 -25 -7 -5','#f4c880',.9)+'</g>','translate('+x+' '+y+') rotate('+ang+') scale(.83)');
- }
- art+=p('M-48 -13Q0 11 48 -13L39 57Q0 67 -39 57Z',paper,'#ac8b5e',.8)+p('M-44 5Q0 24 44 5L41 18Q0 39 -41 18Z','#a44936','#914230',.45)+l('M-38 23L-33 51M38 23L33 51','#e2cda6',.65)+p('M-12 37Q0 23 12 37Q0 51 -12 37Z','#628250')+l('M-7 39L7 31','#f1e4b8',.8);
- }
- else if(id==='giftHeels'){
- const satin=fill('satin',[[0,'#884751'],[.22,'#c67682'],[.42,'#f2b4bc'],[.63,'#e49aa5'],[1,'#a45b6b']]),lining=fill('lining',[[0,'#9b7062'],[.42,'#f5d8ba'],[1,'#d2a38c']]),bow=fill('bow',[[0,'#9d5264'],[.4,'#f7c4ca'],[.68,'#df899c'],[1,'#a85168']]);
- const shoe=()=>{let a=p('M-46 24Q-32 9 -8 3Q9 -1 17 -27Q23 -45 31 -52Q47 -50 49 -32L43 10L41 43H35L36 5Q25 0 17 17Q5 36 -21 38Q-40 37 -46 24Z',satin,'#854e59',.85)+p('M-44 25Q-13 36 6 24Q20 10 29 3Q35 1 36 5L35 43H41L43 10Q44 1 47 -10Q37 -4 28 -6Q18 12 8 22Q-12 37 -44 25Z','#a35e6b','#80505a',.55)+p('M-31 15Q-12 4 3 -4Q16 -22 23 -40Q28 -51 33 -48Q44 -44 42 -34Q37 -18 25 -8Q14 13 -4 19Q-20 24 -31 15Z',lining,'#aa7b71',.65)+l('M-27 14Q-5 5 7 -6Q22 -27 29 -43','#fbe0ca',1.2)+l('M-42 24Q-14 33 4 22M42 -29Q40 -8 32 -4','#f9cad0',1.25)+p('M-45 26Q-20 41 9 27Q-10 43 -39 34Z','#a47a55','#765145',.5)+p('M35 42H41V45H35Z','#805243');
- a+=g(p('M0 0Q-22 -22 -26 -9Q-29 4 -3 3Q-24 9 -19 15Q-12 21 0 3Q10 20 20 13Q25 5 3 2Q26 4 26 -10Q22 -22 0 0Z',bow,'#a75f70',.65)+l('M-22 -9Q-12 -5 -4 0M22 -10Q12 -6 4 0M-18 13Q-9 9 -3 3M17 11Q9 7 3 3','#ffced2',.7)+e(0,1,5,5,'#b99055','#896a43',.55)+e(-.5,.4,3.3,3.3,'#fff0db','#d1ab85',.4)+seq(9,i=>{const t=i*Math.PI*2/9;return e(n(4.1*Math.cos(t)),n(1+4.1*Math.sin(t)),.65,.65,'#fff3da');}),'translate(-25 15) rotate(-9) scale(.67)');return a;};
- art=mount(42)+g(shoe(),'translate(-17 -8) rotate(-10) scale(.88)')+g(shoe(),'translate(13 12) rotate(2) scale(.96)');
- }
- else throw Error('Unknown edible asset '+id);
- return '<defs>'+defs.join('')+'</defs><g id="'+key+'-art" data-gift-item="'+id+'" '+(id==='giftHeels'?'data-fashion-item':'data-edible-item')+'="'+id+'">'+art+'</g>';
-}
-const edibleIds=new Set(["giftHeels","giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers"]);
-function garmentArt(id,key){
- const K='garment-'+key,denim=id==='giftJeans',defs=[],grad=(name,stops)=>{defs.push(gradient(K+'-'+name,stops));return 'url(#'+K+'-'+name+')';};
- const left=grad('left',denim?[[0,'#263e56'],[.19,'#456985'],[.43,'#7899ae'],[.70,'#557c99'],[1,'#2d4e69']]:[[0,'#49413c'],[.22,'#827269'],[.45,'#b2a093'],[.64,'#a28c7b'],[1,'#5e5049']]);
- const right=grad('right',denim?[[0,'#294b67'],[.27,'#789bb2'],[.56,'#567b98'],[.83,'#3c607e'],[1,'#29455c']]:[[0,'#5c5049'],[.25,'#c0aea0'],[.48,'#a99989'],[.78,'#8a7467'],[1,'#56483f']]);
- const waist=grad('waist',denim?[[0,'#233c52'],[.42,'#577b95'],[.7,'#42637f'],[1,'#294359']]:[[0,'#52433b'],[.4,'#aa9789'],[.78,'#8b7567'],[1,'#56473f']]);
- const outline=denim?'#2d4355':'#59483f',seam=denim?'#d3ad77':'#cbb8a5',shadow=denim?'#2c4c66':'#736154',light=denim?'#a1bdce':'#d4c2b1';
- const ld=denim?'M-37 -55Q-45 -31 -40 -9L-34 23 -32 60Q-20 64 -7 60L-5 24 0 -9 0 -56Z':'M-39 -55Q-43 -34 -42 -12L-40 60Q-23 63 -8 60L-4 13 0 -10V-56Z';
- const rd=denim?'M0 -56H37Q45 -31 40 -9L34 23 32 60Q20 64 7 60L5 24 0 -9Z':'M0 -56H39Q43 -34 42 -12L40 60Q23 63 8 60L4 13 0 -10Z';
- // A shallow mounting crossbar stays behind both leg hems rather than through the open crotch.
- let a='<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+l('M0 76Q0 69 -19 58','#9c8058',1.8)+l('M0 76Q0 69 19 58','#9c8058',1.8)+l('M0 76Q0 69 0 67','#e7c997',.65)+'</g>';
- a+=p(ld,left,outline,.85)+p(rd,right,outline,.85);
- const tex=(d,name,side)=>{defs.push('<clipPath id="'+K+'-'+name+'"><path d="'+d+'"/></clipPath>');let a='';for(let i=0;i<(denim?90:45);i++){const x=-44+i*.98; a+='M'+n(x)+' -55l'+(denim?13:3)+' 118';}return '<g clip-path="url(#'+K+'-'+name+')" opacity="'+(denim?.20:.12)+'">'+l(a,light,denim?.37:.34)+'</g>';};
- a+=tex(ld,'lclip',-1)+tex(rd,'rclip',1);
- a+=p('M-37 -62Q0 -66 37 -62L39 -48Q0 -51 -39 -48Z',waist,outline,.8)+l('M-35 -59Q0 -62 35 -59M-38 -49Q0 -52 38 -49',seam,.62);
- for(const x of [-29,-12,13,30])a+=r(x-1.7,-63,3.4,15,1,waist,outline,.35)+l('M'+n(x-.7)+' -61v11',seam,.45);
- a+=e(0,-55,2.5,2.5,denim?'#b48a50':'#6e5141',outline,.45)+e(-.6,-55.6,.6,.6,'#ebd6b6')+l('M1 -49V-26Q1 -20 -5 -19',outline,.75)+l('M4 -48V-27Q4 -19 -3 -17',seam,.5)+l('M0 -18Q-2 -13 0 -9',shadow,.6);
- if(denim){
-  a+=p('M-34 -46Q-27 -30 -13 -30L-12 -47Z',waist,outline,.55)+p('M34 -46Q27 -30 13 -30L12 -47Z',waist,outline,.55)+l('M-32 -45Q-25 -33 -14 -32M32 -45Q25 -33 14 -32',seam,.65)+r(18,-47,11,10,1.2,waist,outline,.45)+l('M19 -38H28',seam,.5);
-  for(const [x,y] of [[-33,-46],[-13,-32],[33,-46],[13,-32],[19,-38],[28,-38]])a+=e(x,y,1.4,1.4,'#b88a54',outline,.3)+e(x-.4,y-.4,.4,.4,'#f4dbac');
-  a+=l('M-38 -24Q-37 4 -32 24L-30 58M38 -24Q37 4 32 24L30 58M-6 -14Q-10 26 -9 57M6 -14Q10 26 9 57',seam,.55)+l('M-34 -20Q-21 -14 -10 -19M-32 -15Q-19 -9 -9 -14M34 -20Q21 -14 10 -19M32 -15Q19 -9 9 -14',light,.8);
-  a+=p('M-30 8Q-22 4 -13 12L-15 37Q-23 40 -29 33Z',light,'none',0).replace('fill="'+light+'"','fill="'+light+'" opacity=".25"')+p('M14 9Q24 4 30 13L28 36Q21 40 14 33Z',light,'none',0).replace('fill="'+light+'"','fill="'+light+'" opacity=".25"');
-  a+=l('M-32 55Q-20 59 -7 55M7 55Q20 59 32 55M-32 58Q-20 62 -7 58M7 58Q20 62 32 58',seam,.7);
- }else{
-  a+=l('M-34 -45L-23 -25M34 -45L23 -25',outline,1.6)+l('M-32 -45L-21 -26M32 -45L21 -26',light,.7);
-  a+=p('M-18 -48L-13 -48L-17 -17L-22 -6Z',shadow,'none',0)+p('M18 -48L13 -48L17 -17L22 -6Z',shadow,'none',0)+l('M-18 -47Q-17 -30 -22 -8M18 -47Q17 -30 22 -8',light,.75);
-  a+=p('M-22 -6Q-24 20 -24 60L-21 60Q-19 21 -22 -6Z',light,'none',0)+p('M22 -6Q24 20 24 60L21 60Q19 21 22 -6Z',light,'none',0)+l('M-25 -4L-25 58M25 -4L25 58',shadow,.48)+l('M-39 -10L-37 57M39 -10L37 57',shadow,.65);
-  a+=l('M-40 55Q-24 58 -8 55M8 55Q24 58 40 55',shadow,.75)+l('M-39 58Q-24 60 -8 58M8 58Q24 60 39 58',light,.55);
- }
- return '<defs>'+defs.join('')+'</defs><g id="'+key+'-art" data-gift-item="'+id+'" data-fashion-item="'+id+'">'+a+'</g>';
-}
+const reconstructedIds=new Set(["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"]);
 export function makeupArt(id,key,c=makeupPalettes.rose){
- if(id==='giftJeans'||id==='giftTrousers')return garmentArt(id,key);
- if(edibleIds.has(id))return edibleArt(id,key);
+ if(reconstructedIds.has(id))return reconstructedArt(id,key);
  if(!Object.hasOwn(makeupItems,id)&&!Object.hasOwn(giftItems,id))throw Error('Unknown makeup item');
  const K='beauty-'+key,u=k=>'url(#'+K+'-'+k+')',metal=u('metal'),dark=u('black'),pig=u('pigment'),glass=u('glass'),mirror=u('mirror'),powder=u('powder'),edge='#62473c',light='#fff0d6';
  const defs='<defs>'+gradient(K+'-metal',[[0,'#604536'],[.10,'#ab805c'],[.24,'#efd4a7'],[.30,'#fff3d9'],[.35,'#e6ba90'],[.49,'#98684e'],[.67,'#d8b28b'],[.74,'#f9dfb6'],[1,'#76503e']])+gradient(K+'-black',[[0,'#211d22'],[.18,'#5b5158'],[.34,'#302b31'],[.76,'#211c23'],[1,'#4a3e47']])+gradient(K+'-pigment',[[0,c[0]],[.28,c[1]],[.49,c[2]],[.7,c[1]],[1,c[0]]])+gradient(K+'-glass',[[0,'#938475'],[.08,'#cdb7a0'],[.15,'#fff3dc'],[.21,'#e6d5be'],[.39,'#f2e6d3'],[.70,'#c4b29c'],[.86,'#fff9e9'],[.92,'#ddd0bd'],[1,'#8f8071']])+gradient(K+'-mirror',[[0,'#b6c2bb'],[.4,'#e8e9de'],[.52,'#fff9ef'],[.62,'#cdd4c8'],[1,'#899d95']])+gradient(K+'-powder',[[0,c[2]],[.45,c[1]],[1,c[0]]],true)+gradient(K+'-bristle',[[0,'#e3c7ab'],[.42,'#ae8d74'],[1,'#584139']],true)+gradient(K+'-pearl',[[0,'#fffaf0'],[.35,'#eadfca'],[.69,'#c9b7a2'],[1,'#9b8b7c']],true)+gradient(K+'-gem',[[0,'#e0ecce'],[.38,'#9ab9a0'],[.76,'#577f72'],[1,'#35564e']],true)+'</defs>';
