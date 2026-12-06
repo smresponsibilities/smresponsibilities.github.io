@@ -1,4 +1,4 @@
-import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=10';
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=11';
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js?v=2';
 import {expandedReliefArt,legacyRelief} from './relief-library.js?v=6';
