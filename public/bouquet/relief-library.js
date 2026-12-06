@@ -342,7 +342,33 @@ function flowerArt(id,key,c){
  }
  return art+'<g data-local-support="">'+stem+'</g>'+face;
 }
+function refinedGreen(id,K,c){
+ const n=x=>Math.round(x*100)/100,xy=(x,y)=>n(x)+' '+n(y),mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join(''),r=(i,s)=>((Math.sin(i*127.1+s*311.7)*43758.5453)%1+1)%1;
+ const p=(d,f='none',s='none',w=.5,o=1)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`,l=(d,s,w,o=1)=>p(d,'none',s,w,o),g=(a,x,y,angle=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${s})">${a}</g>`,url=id=>`url(#${K}-${id})`;
+ const grad=(id,stops,attrs)=>`<linearGradient id="${K}-${id}" ${attrs}>${stops.map(([v,f])=>`<stop offset="${v}" stop-color="${f}"/>`).join('')}</linearGradient>`;
+ const stem=(d,w=2.5)=>l(d,id==='monstera'?'#405b37':'#968460',w)+l(d,id==='monstera'?'#91a760':'#e1d3a7',w*.43,.9);
+ let defs='',support='',body='';
+ if(id==='monstera'){
+  const d='M0 32C-17 30-31 23-40 12Q-43 7-39 5Q-20 10-12 7Q-35 1-49-8Q-54-17-47-20Q-25-9-15-12Q-37-23-48-34Q-49-43-39-47Q-24-30-11-28Q-29-43-26-52Q-20-62-8-57Q-2-53 0-44Q12-63 26-53Q33-48 27-40Q17-31 11-27Q26-32 39-45Q50-45 49-35Q39-22 16-13Q30-13 50-23Q55-18 50-8Q36 2 14 7Q29 9 43 4Q48 9 40 17Q25 30 0 32Z M-8-22C-13-29-22-32-24-25Q-23-19-14-16Q-8-15-8-22Z M8-5Q13-13 22-12Q28-10 24-4Q15 2 10 1Q7-1 8-5Z M-9 13Q-14 7-22 9Q-26 14-20 17Q-13 19-9 13Z';
+  defs+=grad('leaf',[[0,c[2]],[.38,c[1]],[.65,mix(c[1],c[0],.35)],[1,c[0]]],'x1=".12" y1="0" x2=".9" y2="1"')+`<clipPath id="${K}-blade"><path d="${d}" clip-rule="evenodd"/></clipPath>`;
+  support=stem('M0 76Q-5 49 0 32',3.1);
+  body=`<path d="${d}" fill="${url('leaf')}" fill-rule="evenodd" stroke="${c[0]}" stroke-width=".8"/>`;
+  let veins='M0 32Q-3-7 0-44',fine='';for(const [x,y,ex,ey] of [[-1,19,-36,15],[-2,5,-46,-12],[-2,-12,-40,-36],[-1,-26,-18,-53],[-1,19,38,14],[-2,5,45,-15],[-2,-12,43,-36],[-1,-26,20,-51]]){veins+=`M${xy(x,y)}Q${xy(ex*.52,(y+ey)/2+3)} ${xy(ex,ey)}`;for(let j=1;j<5;j++){const t=j/5,a=x+(ex-x)*t,b=y+(ey-y)*t;fine+=`M${xy(a,b)}q${xy(ex*.10,-3)} ${xy(ex*.13,-7)}`;}}
+  body+=`<g clip-path="url(#${K}-blade)">`+l(veins,c[0],1.5,.42)+l(veins,c[2],.65,.85)+l(fine,c[2],.37,.48)+l(d,c[2],.35,.62)+'</g>';
+ }else if(id==='bunnyTail'||id==='pampas'){
+  const bunny=id==='bunnyTail';defs+=grad('head',[[0,c[0]],[.3,c[1]],[.65,c[2]],[1,mix(c[1],c[2],.55)]],'x1=".12" y1=".8" x2=".78" y2=".1"');
+  const heads=bunny?[[-26,-24,-13,.88],[0,-44,4,1],[24,-16,16,.83]]:[[-26,-12,-15,.82],[0,-8,3,1],[23,3,18,.72]];
+  for(let i=0;i<heads.length;i++){const [x,y,a,s]=heads[i];support+=stem(`M0 76Q${xy(x*.28,34)} ${xy(x,y)}`,bunny?1.8:2.3);let h='',dark='',mid='',light='';
+   if(bunny){h=p('M0 1C-10-1-15-13-13-24Q-11-41 0-44Q10-43 13-26C17-12 10-1 0 1Z',url('head'),c[0],.45);for(let j=0;j<230;j++){const t=r(j,9),v=r(j,13)*2-1,w=13*Math.sin(Math.PI*t)**.62,xx=w*v,yy=-44*t,dx=3*v+(r(j,4)-.5)*3,dy=3+r(j,2)*6;const d=`M${xy(xx*.81,yy+3)}Q${xy(xx,yy)} ${xy(xx+dx,yy-dy)}`;if(j%4===0)dark+=d;else if(j%3===0)mid+=d;else light+=d;}}
+   else{h=p('M0 1C-7-7-16-20-16-37Q-16-57-3-78Q6-65 12-48Q20-27 11-10Q5-2 0 1Z',url('head'),'none',.1,.73);for(let j=0;j<370;j++){const t=r(j,19),side=j%2?1:-1,w=18*Math.sin(Math.PI*t)**.76,xx=side*w*(.2+.8*r(j,8)),yy=-78*t,dx=side*(3+r(j,2)*8)*(1-t*.45),dy=5+r(j,3)*10;const d=`M${xy(xx*.22,yy+5)}Q${xy(xx*.65,yy+1)} ${xy(xx+dx,yy-dy)}`;if(j%5===0)dark+=d;else if(j%3===0)mid+=d;else light+=d;}}
+   h+=l(dark,c[0],bunny?.43:.37,.51)+l(mid,c[1],.48,.78)+l(light,c[2],.52,.87);body+=g(h,x,y,a,s);
+  }
+  support+=p('M0 76Q-21 60-37 43Q-14 53 0 76Z',mix(c[0],'#889264',.48))+p('M0 76Q16 60 28 35Q21 61 0 76Z',mix(c[0],'#889264',.54));
+ }else throw Error('Unknown refined greenery '+id);
+ return `<defs>${defs}</defs><g data-greenery-profile="${id}">${support}${body}</g>`;
+}
 function foliage(id,key,c){
+ if(['monstera','bunnyTail','pampas'].includes(id))return refinedGreen(id,'rel-'+key,c);
  const K='rel-'+key;let a=gradients(K,c),stems=wood('M0 76Q-5 29 3 -65',2.7),blades='';
  const leaf=(len,w,i,form='point')=>surface(c,-Math.PI/2,len,w,0,5,4,form,i);
  const botanicalLeaf=(L,W,i,kind)=>{
