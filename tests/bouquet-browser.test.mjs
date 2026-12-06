@@ -57,6 +57,8 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
+  // 164 previous mountable entries + three new watermelon forms.
+  assert.equal(new Set(checked.map(item=>item.id)).size,167);
   assert.equal(checked.length,167);
   for(const id of ['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'])assert.ok(checked.some(item=>item.id===id),id+' included in transform and attachment coverage');
   for(const id of ["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"])assert.ok(checked.some(item=>item.id===id),id+' included in attachment coverage');
