@@ -22,3 +22,8 @@ Exact staging head eed1da5853edb174473248c73d1fa69bd19d3ec7 was read through the
 
 ## Remaining validation
 Isolated JS checks are not native browser checks. The existing browser workflow now produces a named review package from actual production assetMarkup, with 13 SVG files, 78 PNG captures, six sheets and HTML gallery. Native browser results, visual acceptance, actual exported bouquet evidence, complete 50+ reference ledger and alternate-candidate design loops remain outstanding. No independent visual reviewer has approved the artwork. Do not merge or deploy based on the isolated harness alone.
+
+## Round 2 — user visual approval (December 6, 2026)
+The user explicitly approved all 13 shown designs. The three slice forms remain byte-for-byte identical to their first approved SVGs. The other ten are now the exact reviewed round-2 artwork, including corrected jeans bounds. The committed approved-gift-art.js blob is 978369c44b6373c4c9b2fe406b172323212fd494, matching the locally prepared source. Rejected round-1 renderer branches have been removed; the three original slice paths are unchanged. The 298-identity inventory and saved IDs are unchanged.
+
+The approved vector changes were inspected in 138 standalone Chromium renders (13 current + 10 previous across 2 sizes and 3 backgrounds). All 13 current forms passed standalone bounds and mount contact. The prior Chromium job failed on a stale 164 versus 167 attachment count and raw jeans bounds; the new count is explicitly 167 and the corrected approved jeans no longer extends beyond the viewport. A SHA-256 regression now locks all 13 exact review SVGs. Full production editor/export CI is still required; user visual approval does not substitute for it. No merge or deployment requested.
