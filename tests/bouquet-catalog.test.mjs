@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -375,3 +376,31 @@ test('gift silhouette families have distinct authored botanical geometry',()=>{c
  test('nine edible and fashion gifts are individually searchable, deterministic and mounted with isolated vector definitions',()=>{const gifts=["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"];for(const id of gifts){const a=assetMarkup(id,{key:'gift-new-a'}),b=assetMarkup(id,{key:'gift-new-b'});clean(a);clean(b);assert.equal(a,assetMarkup(id,{key:'gift-new-a'}));assert.ok(a.includes((['giftHeels','giftJeans','giftTrousers'].includes(id)?'data-fashion-item':'data-edible-item')+'="'+id+'"'));assert.ok(a.includes('data-local-support=""'));assert.ok(a.includes('d="M0 76Q'));assert.ok(a.length<100000);assert.deepEqual(jointFor(id),[0,76,0,1]);for(const ref of a.matchAll(/\bid="([^"]+)"/g))assert.ok(!b.includes('id="'+ref[1]+'"'));const item={kind:id,assetType:'stem',assetName:catalog[id].name,category:catalog[id].category};assert.ok(matchesAsset(item,'Sweet & keepsake gifts',catalog[id].name));assert.ok(!matchesAsset(item,'3D assets',''));}assert.equal((assetMarkup('giftVeggieFingers').match(/data-veggie-finger=/g)||[]).length,5);});
 
 test('whole watermelon and both additional cut forms are distinct self-contained mounted assets',()=>{const ids=['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'];const shapes=new Set();for(const id of ids){const a=assetMarkup(id,{key:'melon-one'}),b=assetMarkup(id,{key:'melon-two'});clean(a);clean(b);assert.equal(a,assetMarkup(id,{key:'melon-one'}));assert.equal(reliefFor[id],id);assert.deepEqual(jointFor(id),[0,76,0,1]);assert.ok(a.includes('data-local-support=""'));assert.ok(a.includes('data-watermelon-fruit="'+(id==='watermelonWhole'?'whole':'slice')+'"'));assert.equal((a.match(/data-watermelon-seed=/g)||[]).length,id==='watermelonWhole'?0:14);for(const m of a.matchAll(/\bid="([^"]+)"/g))assert.ok(!b.includes('id="'+m[1]+'"'));for(const category of ['All','Greenery','2D assets','3D assets','3D greenery'])assert.ok(matchesAsset({kind:id,assetType:'stem',assetName:catalog[id].name,category:'Greenery'},category,'tarbooz'));shapes.add(a);}assert.equal(shapes.size,4);});
+
+// Hashes from the user-approved visual review files, not freshly generated expectations.
+test('all thirteen user-approved SVG artworks remain byte-identical to the reviewed source',()=>{
+ const hashes={
+  "giftCheese": "cb864dbc35a778b204fef6af1800313c8df1a5d36d38e09a48a62ed8ce5c3c0c",
+  "giftChilli": "1daaff0e6ce57ab195f504ea192e83021bcc817131388eda0c66a9445c73c661",
+  "giftHeels": "28f281edc03e45903d741b3997e0ddeba12f18d62147b018127a2744ba997144",
+  "giftJeans": "5fd6ecb044341c9b6ad9f9c729f6a9c9a675ec54666622a0e342729fee8e2c6f",
+  "giftPizza": "a1c207867509b42c034ace081f009f2e4a7e21fb1ad2cfa0a1e63d9dc01458ba",
+  "giftRasmalai": "bc353c39eedaa0f2a2e16bda886f11ad6cffb74eb9dbe6a44bdc5dfc9927fdb4",
+  "giftTrousers": "e84c4904b8e3cff2a5bdf16ef8e8382756b795c73d767473a170510173620fc5",
+  "giftVeggieFingers": "124e732c826746a97bb04d85419bee6e8f67b521e1fe52023bc9064f14da9231",
+  "giftWatermelonSlushie": "6820e938948048d8b4fc5de92a6a1ea9408ac3150851d468d1b81c993426c254",
+  "watermelon": "2a7dc4e4f9d2211a40de6edf97896a628a3d00343832c1b8620d64317dd7df7c",
+  "watermelonHalf": "57d3ed7aaefcf10b93c8ff2256ab2c7bed631cc38b39829ae885d5a5db1a5fe7",
+  "watermelonQuarter": "e0c3d75124215894e1d580df5501689f359bf5dce49c882c6f68a7ac206c767e",
+  "watermelonWhole": "dd0c4c3691ebc252b4dc7659fe5aa330be6baaa50bc4ffcf4ec63c4ff371cb9c"
+};
+ const lockedSlices=new Set(['watermelon','watermelonHalf','watermelonQuarter']);
+ for(const [id,expected] of Object.entries(hashes)){
+  const key=lockedSlices.has(id)?'review-'+id:id;
+  const a=assetMarkup(id,{key});clean(a);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160" width="512" height="512">'+a+'</svg>';
+  assert.equal(createHash('sha256').update(svg).digest('hex'),expected,id+' approved artwork changed');
+  const second=assetMarkup(id,{key:'approved-instance-'+id});clean(second);
+  for(const m of a.matchAll(/\bid="([^"]+)"/g))assert.ok(!second.includes('id="'+m[1]+'"'),id+' repeated instance definition collision');
+ }
+});
