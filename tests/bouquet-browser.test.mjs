@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile, mkdir} from 'node:fs/promises';
+import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {resolve, extname, sep} from 'node:path';
 import {chromium} from 'playwright-core';
-import {catalog} from '../public/bouquet/catalog-art.js';
+import {catalog,assetMarkup} from '../public/bouquet/catalog-art.js';
 
 test('all new artwork stays attached in the real browser editor through transforms and wrap changes', {timeout:180000}, async()=>{
  const root=resolve('public');
@@ -109,4 +109,36 @@ test('all new artwork stays attached in the real browser editor through transfor
   assert.equal(png.subarray(1,4).toString(),'PNG');
   assert.deepEqual(errors,[]);
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
+});
+
+test('named reconstruction review package is rendered by native Chromium from production SVG markup',{timeout:180000},async()=>{
+ const ids=['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole','giftRasmalai','giftWatermelonSlushie','giftCheese','giftChilli','giftPizza','giftVeggieFingers','giftHeels','giftJeans','giftTrousers'];
+ const out='artifacts/bouquet/r138-review';
+ await mkdir(out,{recursive:true});
+ const artwork=ids.map(id=>({id,label:catalog[id].name,markup:assetMarkup(id,{key:'review-'+id})}));
+ const wrap=(a,size)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160" width="'+size+'" height="'+size+'">'+a.markup+'</svg>';
+ for(const a of artwork)await writeFile(out+'/'+a.id+'.svg',wrap(a,512));
+ const cards=(size)=>artwork.map(a=>'<article data-review-id="'+a.id+'">'+wrap(a,size)+'<div>'+a.label+'</div></article>').join('');
+ const style='<style>html,body{margin:0;background:transparent}body{font:16px Georgia,serif;color:#43372c}main{display:grid;grid-template-columns:repeat(4,max-content);gap:12px;padding:16px;width:max-content}article{display:grid;justify-items:center;align-items:center;gap:4px}svg{display:block}</style>';
+ await writeFile(out+'/review.html','<!doctype html><meta charset="utf-8"><title>PR 138 reconstruction review</title>'+style+'<label>Background <select id="bg"><option value="#f8efde">Ivory</option><option value="#173729">Forest</option><option value="transparent">Transparent</option></select></label><main style="background:#f8efde">'+cards(220)+'</main><script>document.getElementById("bg").onchange=e=>{document.querySelector("main").style.background=e.target.value;document.querySelector("main").style.color=e.target.value==="#173729"?"#f8efde":"#43372c"}</script>');
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:2200,height:2280},deviceScaleFactor:1});
+  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
+  const report=[];
+  for(const [background,color] of [['ivory','#f8efde'],['forest','#173729'],['transparent','transparent']]){
+   for(const size of [72,512]){
+    await page.setContent('<!doctype html><meta charset="utf-8">'+style+'<main style="background:'+color+';color:'+(background==='forest'?'#f8efde':'#43372c')+'">'+cards(size)+'</main>');
+    const metrics=await page.locator('article').evaluateAll(cards=>cards.map(card=>{const svg=card.querySelector('svg'),art=svg.querySelector('g[id$="-art"]'),b=art.getBBox();const mount=art.querySelector('[data-local-support] path');const end=mount.getPointAtLength(mount.getTotalLength()).matrixTransform(mount.getScreenCTM());const touching=[...art.querySelectorAll('path,ellipse')].some(shape=>!shape.closest('defs,[data-local-support]')&&shape.getAttribute('fill')!=='none'&&shape.isPointInFill(end.matrixTransform(shape.getScreenCTM().inverse())));return {id:card.dataset.reviewId,bounds:[b.x,b.y,b.width,b.height],mountTouchesFilledGeometry:touching};}));
+    assert.equal(metrics.length,13);
+    for(const m of metrics){assert.ok(m.bounds.every(Number.isFinite)&&m.bounds[2]>0&&m.bounds[3]>0,m.id);assert.ok(m.bounds[0]>=-80&&m.bounds[1]>=-80&&m.bounds[0]+m.bounds[2]<=80&&m.bounds[1]+m.bounds[3]<=80,m.id+' clipping');assert.ok(m.mountTouchesFilledGeometry,m.id+' detached local support');}
+    await page.locator('main').screenshot({path:out+'/'+background+'-'+size+'-sheet.png',omitBackground:true});
+    for(const id of ids)await page.locator('[data-review-id="'+id+'"] svg').screenshot({path:out+'/'+id+'-'+background+'-'+size+'.png',omitBackground:true});
+    report.push({background,size,metrics});
+   }
+  }
+  assert.deepEqual(errors,[]);
+  await writeFile(out+'/manifest.json',JSON.stringify({renderer:'production assetMarkup',browser:browser.version(),conditions:report},null,2));
+ }finally{await browser?.close();}
 });
