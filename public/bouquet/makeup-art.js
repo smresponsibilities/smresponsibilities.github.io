@@ -1,4 +1,4 @@
-import {reconstructedArt} from './reconstructed-gift-art.js?v=1';
+import {reconstructedArt} from './reconstructed-gift-art.js?v=2';
 // Hand-authored, unbranded dimensional cosmetic illustrations.
 // Local product geometry connects to the florist pick at (0,76).
 export const makeupItems={
