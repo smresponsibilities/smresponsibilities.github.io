@@ -68,7 +68,7 @@ function rabbit(k,lop=false){
  const body='M-42 -18C-32 -28 -23 -29 -12 -26C7 -38 33 -31 46 -12C57 1 58 15 52 23Q47 36 26 39Q11 41 -4 38Q-21 36 -32 28Q-43 21 -44 10Q-48 -1 -42 -18Z';
  return part('tail','46 18',coat('M43 13Q49 4 56 7Q65 11 60 21Q55 28 46 25Z',k+'tail',under,'tail'))+
  coat('M-23 9Q-16 9 -13 21L-17 34L-9 36Q-6 42 -22 42L-35 41Q-37 37 -30 33L-28 21Z',k+'farleg',far)+
- coat(body,k+'trunk',color)+
+ coat(body,k+'trunk',color,'down',.25)+mark('M-11 -22Q2 -29 15 -26M-4 -18Q10 -25 25 -19M5 -13Q19 -17 31 -10M14 -5Q26 -7 37 2','#e7c39b',.62,.58)+
  coat('M-44 -13Q-31 -14 -26 -3Q-22 11 -18 21L-22 31Q-35 27 -40 16Q-45 3 -44 -13Z',k+'throat',under)+
  // The haunch is part of the trunk silhouette; shade only the compressed fur above the folded foot.
  compressedFur('M8 11Q8 23 22 29Q35 32 45 22Q39 34 25 35Q13 34 8 26Q3 20 8 11Z',k+'hindfur','#a57955','M8 12Q6 21 13 27M15 29q7 4 15 3',.54,.32)+
@@ -89,7 +89,7 @@ function lopRabbit(k){
  const fur='cream',shadow='#b69c79';
  return part('tail','43 22',coat('M40 15Q50 7 55 16Q58 26 49 30L42 28Z',k+'tail','white','tail',.14))+
  coat('M-34 13Q-20 9 -17 24L-20 34L-9 36Q-8 41 -21 42L-33 41Q-38 37 -34 13Z',k+'farfoot','rabbit')+
- coat('M-43 -12Q-30 -31 -12 -25Q3 -35 28 -24Q48 -13 49 9Q53 29 32 37Q12 43 -12 37L-29 32Q-43 24 -45 9Z',k+'body',fur,'down',.14)+
+ coat('M-43 -12Q-30 -31 -12 -25Q3 -35 28 -24Q48 -13 49 9Q53 29 32 37Q12 43 -12 37L-29 32Q-43 24 -45 9Z',k+'body',fur,'down',.20)+mark('M-14 -22Q1 -28 15 -22M-8 -17Q8 -23 21 -15M3 -9Q17 -13 30 -4','#f4e5ca',.64,.67)+
  p('M-39 -6Q-32 5 -26 19L-28 29Q-40 22 -43 9Z','#efe1c7')+
  compressedFur('M7 12Q8 25 20 31Q33 35 43 24Q35 37 20 36Q9 34 6 24Q3 17 7 12Z',k+'hindfur',shadow,'M7 13Q5 24 13 29M16 31q7 4 15 2',.58,.42)+
  part('hindFeet','28 27',coat('M29 27Q39 29 39 35Q35 42 22 42L-4 42Q-10 40 -7 36Q0 32 15 33Z',k+'hind',fur)+toe(-5,37))+
@@ -101,13 +101,13 @@ function lopRabbit(k){
  mark('M-49 -33Q-43 -38 -36 -34','#8a6e58',.8,.7)+eye(-43,-28,3.55)+
  part('nose','-65 -17',p('M-70 -19Q-66 -22 -61 -18L-65 -14Q-68 -14 -70 -19Z','#66483c')+l('M-65 -14L-64 -10Q-60 -7 -55 -9','#896654',.75))+whiskers(-61,-13)+
  part('ear','-27 -38',coat('M-32 -40Q-18 -48 -10 -35Q-6 -25 -14 -12Q-18 -1 -23 8Q-31 16 -39 11Q-44 6 -39 -7L-34 -25Z',k+'earn',fur,'down',.14)+
- p('M-29 -36Q-18 -40 -16 -29Q-17 -17 -24 -5L-31 5Q-36 8 -35 0L-29 -14Z','#cda995')+mark('M-29 -37Q-19 -34 -23 -20L-32 2','#a17f69',1,.65)+mark('M-34 -32Q-31 -22 -37 -8','#fff1d8',.8,.68)));
+ p('M-29 -36Q-18 -40 -16 -29Q-17 -17 -24 -5L-31 5Q-36 8 -35 0L-29 -14Z','#cda995')+mark('M-29 -37Q-19 -34 -23 -20L-32 2','#a17f69',1,.65)+mark('M-34 -32Q-31 -22 -37 -8M-31 -36Q-23 -35 -21 -27M-28 -30Q-23 -24 -27 -17','#fff1d8',.64,.68)));
 }
 function squirrel(k){
  const tail='M15 33C32 28 44 15 43 -2Q42 -13 36 -19L33 -19L34 -23Q22 -29 17 -39L14 -39L16 -44Q10 -54 17 -64L16 -68L22 -70Q26 -77 34 -77L36 -81L41 -79Q48 -83 53 -79L58 -81L60 -77Q70 -75 75 -64L79 -63L78 -58Q83 -52 80 -39L83 -36L79 -32Q80 -21 72 -11L73 -7L68 -7Q65 5 54 18Q41 33 22 39Z';
- const plumes=Array.from({length:36},(_,i)=>{const t=hash(i,71),u=hash(i,72),x=23+46*t,y=-70+100*u;const dx=4+6*hash(i,73),dy=-3-5*hash(i,74);return 'M'+n(x)+' '+n(y)+'q'+n(dx*.64)+' '+n(dy*.18)+' '+n(dx)+' '+n(dy);});
+ const plumes=Array.from({length:76},(_,i)=>{const t=hash(i,71),u=hash(i,72),x=23+46*t,y=-70+100*u;const dx=4+6*hash(i,73),dy=-3-5*hash(i,74);return 'M'+n(x)+' '+n(y)+'q'+n(dx*.64)+' '+n(dy*.18)+' '+n(dx)+' '+n(dy);});
  return part('tail','20 30',coat(tail,k+'brush','red','tail',.33)+
- '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',.48),.17)+g(l(plumes.filter((_,i)=>i%3===0).join(''),'#f5c28c',.66),.48)+'</g>')+
+ '<g clip-path="url(#'+k+'brush-p)">'+g(l(plumes.join(''),'#8d4e2c',.35),.28)+g(l(plumes.filter((_,i)=>i%3===0).join(''),'#f5c28c',.66),.48)+'</g>')+
  coat('M-27 -26Q-10 -33 5 -23Q16 -16 22 -3Q34 10 29 24Q24 40 4 40Q-16 43 -25 31Q-35 18 -32 1Z',k+'trunk','red','down',.18)+
  p('M-29 -19Q-18 -17 -11 -4Q-5 9 -9 22L-5 33Q-19 41 -28 29Q-34 16 -33 1Z','#f4dfbb')+
  coat('M8 -1Q24 -7 29 12Q32 25 18 32L5 31Q-1 23 1 11Z',k+'thigh','red','tail',.16)+
@@ -149,10 +149,10 @@ function hedgehog(k){
  // Seeded, non-grid banded spines. Each visible shaft grows backwards
  // from its base, with length/pitch varying with the position on the curved back.
  let shafts='',lightTips='',darkRoots='';
- for(let i=0;i<330;i++){
+ for(let i=0;i<390;i++){
   const u=hash(i,19),v=hash(i,20),x=-40+107*u,y=-34+68*v;
   const ang=-.53+.87*v+.22*Math.sin(u*3.1)+(hash(i,21)-.5)*.62;
-  const length=6.2+hash(i,22)*8.8,dx=Math.cos(ang)*length,dy=Math.sin(ang)*length;
+  const length=5.5+hash(i,22)*8.2,dx=Math.cos(ang)*length,dy=Math.sin(ang)*length;
   const nx=-Math.sin(ang)*(0.62+hash(i,23)*.6),ny=Math.cos(ang)*(0.62+hash(i,23)*.6);
   const q=(a,b)=>n(a)+' '+n(b);
   shafts+='M'+q(x-nx,y-ny)+'Q'+q(x+dx*.43-nx*.55,y+dy*.43-ny*.55)+' '+q(x+dx,y+dy)+'Q'+q(x+dx*.48+nx*.58,y+dy*.48+ny*.58)+' '+q(x+nx,y+ny)+'Z';
@@ -215,9 +215,9 @@ function robin(k){
  coat('M-47 7Q-39 18 -27 23Q-12 33 11 31Q31 27 46 18Q29 36 7 37Q-13 39 -31 29Q-43 21 -47 7Z',k+'belly','cream','feather',.13)+
  // Gray fringe of plumage around continuous orange breast; no perfect badge.
  p('M-47 -24Q-36 -37 -20 -32Q-11 -29 -8 -18Q-4 -8 -5 2Q-7 15 -19 24L-16 28Q-34 27 -42 16Q-51 3 -47 -24Z','#a49b83')+
- coat('M-47 -20Q-38 -35 -25 -31Q-14 -26 -13 -16L-9 -10L-12 -3L-10 4L-16 12L-14 16L-23 23Q-35 23 -43 13Q-51 0 -47 -20Z',k+'breast','rust','feather',.18)+
+ coat('M-47 -20Q-38 -35 -25 -31Q-14 -26 -13 -16L-9 -10L-12 -3L-10 4L-16 12L-14 16L-23 23Q-35 23 -43 13Q-51 0 -47 -20Z',k+'breast','rust','feather',.25)+
  mark('M-44 7q4 9 11 12M-42 -3q3 8 8 10M-31 12q4 3 7 4','#9d5131',.8,.72)+
- part('wing','8 -10',coat('M-12 -22Q3 -31 23 -21Q39 -11 51 3L57 9Q49 20 35 22Q15 24 1 12Q-13 1 -12 -22Z',k+'wing','olive','feather',.16)+flight+coverts+
+ part('wing','8 -10',coat('M-12 -22Q3 -31 23 -21Q39 -11 51 3L57 9Q49 20 35 22Q15 24 1 12Q-13 1 -12 -22Z',k+'wing','olive','feather',.19)+flight+coverts+
  mark('M-8 -20Q8 -25 21 -17','#d7c6a6',.8,.75))+
  part('head','-28 -16',
  coat('M-49 -28Q-42 -46 -24 -47Q-7 -47 5 -34L11 -25Q5 -19 -6 -17L-17 -13Q-33 -9 -45 -18Z',k+'head','olive','feather',.16)+
@@ -259,7 +259,7 @@ function fox(k){
  return studySurface(body,k+'body',['#d99551','#c47238','#98512d'],
  p('M-60 -12Q-49 -37 -23 -45Q-4 -52 13 -46Q-13 -45 -28 -29Q-39 -13 -37 2Q-46 2 -55 -3Z','#e3a25e')+
  p('M-20 -30Q0 -40 20 -30Q40 -21 42 0Q42 17 30 22Q18 27 4 19Q-8 12 -11 -1Z','#b36032')+
- fineFur('M-55 -14Q-48 -32 -30 -39M-51 -4Q-45 -20 -31 -27M-40 -6Q-34 -20 -22 -25M-22 -35Q-6 -43 9 -40M7 -34Q24 -32 34 -18M13 -23Q27 -20 31 -9M21 -12Q31 -6 30 6M12 7Q23 16 35 10','#f0bb79','#99502d'))+
+ fineFur('M-55 -14Q-48 -32 -30 -39M-51 -4Q-45 -20 -31 -27M-40 -6Q-34 -20 -22 -25M-22 -35Q-6 -43 9 -40M7 -34Q24 -32 34 -18M13 -23Q27 -20 31 -9M21 -12Q31 -6 30 6M12 7Q23 16 35 10M-61 -2Q-59 -15 -48 -23M-48 -28Q-41 -38 -28 -44M-17 -47Q-5 -50 5 -47M17 -42Q30 -36 37 -25M39 -17Q47 -7 47 4','#f0bb79','#99502d'))+
  studySurface('M-10 10Q1 3 13 9Q20 15 15 23L2 29L-17 26Q-22 21 -10 10Z',k+'chest',['#f5e7ce','#eed9b9','#d4b18a'],
  fineFur('M-12 18q8 -5 16 -4M-9 23q10 -5 18 -4','#fff4df','#b88b63'))+
  studySurface('M7 23Q13 18 20 20Q27 23 25 27L18 30L7 30Q1 27 7 23Z',k+'paws',['#76503b','#55392d','#382c25'],p('M9 27Q15 24 22 26L18 30L7 30Z','#50362c'))+
@@ -329,12 +329,12 @@ function frog(k){
 function duck(k){
  return part('feet','-6 23',p('M-12 22L-9 33L-23 35L-26 38L-18 39L-21 42L-10 41L-5 43L0 39L-1 23Z','#c58948','#8e5f34',.65)+digitAxis(-9,34,-22,37,'#925c31',.65)+digitAxis(-9,34,-17,40,'#925c31',.65)+digitAxis(-9,34,-11,41,'#925c31',.65))+
  part('feet','16 24',p('M13 23L15 33L1 35L-2 38L6 39L3 42L14 41L19 43L24 39L22 33L22 23Z','#d69e50','#8e5f34',.65)+digitAxis(15,34,2,37,'#925c31',.65)+digitAxis(15,34,7,40,'#925c31',.65)+digitAxis(15,34,13,41,'#925c31',.65))+
- coat('M-44 -17Q-36 -30 -22 -21Q-5 -22 13 -17Q29 -13 38 -17L47 -24L45 -15L54 -18L50 -7Q57 8 44 21Q28 35 5 36Q-19 39 -37 25Q-51 13 -50 -1Z',k+'body','duck','feather',.20)+
+ coat('M-44 -17Q-36 -30 -22 -21Q-5 -22 13 -17Q29 -13 38 -17L47 -24L45 -15L54 -18L50 -7Q57 8 44 21Q28 35 5 36Q-19 39 -37 25Q-51 13 -50 -1Z',k+'body','duck','feather',.26)+
  coat('M-46 -8Q-35 -4 -26 9Q-14 26 7 31L24 30Q5 39 -17 34Q-38 30 -47 14Q-52 4 -46 -8Z',k+'belly','cream','feather',.14)+
  part('wing','10 -5',coat('M-13 -15Q5 -26 25 -17Q39 -11 45 -1Q46 3 42 7Q48 9 43 13Q37 14 38 17Q36 21 29 22Q22 23 17 21Q2 17 -7 6Z',k+'wing','duck','feather',.19)+
  p('M-6 -11Q9 -19 24 -13L35 -5Q19 -10 7 -4L0 -2Z','#f8dc8d')+
  Array.from({length:8},(_,i)=>mark('M'+(-4+i*3)+' '+(-3+i*2.1)+'q12 -2 21 6',i%2?'#c2a052':'#f8e3a1',.52,.56)).join('')+
- mark('M2 13Q14 20 26 17','#fff1b4',.85,.8))+
+ mark('M2 13Q14 20 26 17M-8 -9Q1 -15 12 -13M-4 -5Q5 -10 16 -8M1 0Q10 -4 22 -1','#fff1b4',.75,.8))+
  part('head','-33 -17',coat('M-56 -25Q-61 -40 -46 -52L-42 -58L-37 -53L-30 -57L-27 -53Q-14 -51 -10 -39Q-6 -25 -17 -15L-26 -6Q-40 0 -52 -14Z',k+'head','duck','feather',.18)+
  p('M-55 -25Q-63 -22 -72 -22Q-78 -21 -77 -17Q-74 -12 -65 -13L-53 -16L-49 -21Z','#d89445','#915d34',.6)+
  p('M-76 -17Q-67 -16 -51 -21L-54 -16Q-67 -11 -75 -14Z','#b87737')+mark('M-75 -17Q-65 -16 -53 -20','#8a552d',.72,.87)+
