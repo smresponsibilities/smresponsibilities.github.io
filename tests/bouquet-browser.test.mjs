@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===254&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===257&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -57,8 +57,8 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
-  assert.equal(checked.length,164);
-  assert.ok(checked.some(item=>item.id==='watermelon'),'watermelon included in transform and attachment coverage');
+  assert.equal(checked.length,167);
+  for(const id of ['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'])assert.ok(checked.some(item=>item.id===id),id+' included in transform and attachment coverage');
   for(const id of ["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"])assert.ok(checked.some(item=>item.id===id),id+' included in attachment coverage');
   const beautyIds=Object.keys(catalog).filter(id=>catalog[id].category==='Makeup & beauty').sort();
   assert.equal(beautyIds.length,58);
@@ -82,17 +82,18 @@ test('all new artwork stays attached in the real browser editor through transfor
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/bridal-mounted-pearls.png'});
   await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#kind button[data-kind="lychee"]').click();assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),2);const lycheePositions=await page.locator('#blooms use[href="#lychee-art"]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.dataset.livingAnchor));assert.notEqual(lycheePositions[0].split(' ').slice(0,2).join(' '),lycheePositions[1].split(' ').slice(0,2).join(' '));await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
   await page.locator('#catalog-search').fill('watermelon');
-  assert.equal(await page.locator('#kind button:visible').count(),1);
+  assert.equal(await page.locator('#kind button:visible').count(),4);
   await page.locator('#kind button[data-asset-id="stem:watermelon"]').click();
   assert.equal(await page.locator('#blooms use[href="#scene-watermelon-art"]').count(),1);
   assert.equal(await page.locator('#stems use[href="#scene-watermelon-rear-mount-0"]').count(),1);
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/watermelon-in-bouquet.png'});
   await page.locator('#kind button[data-asset-id="stem:watermelon"]').screenshot({path:'artifacts/bouquet/watermelon-picker.png'});
+  for(const id of ['watermelonHalf','watermelonQuarter','watermelonWhole']){await page.locator('#kind button[data-asset-id="stem:'+id+'"]').click();assert.equal(await page.locator('#blooms use[href="#scene-'+id+'-art"]').count(),1);assert.equal(await page.locator('#stems use[href="#scene-'+id+'-rear-mount-0"]').count(),1);await page.locator('#kind button[data-asset-id="stem:'+id+'"]').screenshot({path:'artifacts/bouquet/'+id+'-picker.png'});}
   await page.locator('#catalog-search').fill('');
   await page.selectOption('#catalog-category','3D flowers');assert.equal(await page.locator('#kind button:visible').count(),60);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-flower-picker.png'});await page.locator('#kind button[data-kind="reliefRose"]').click();await page.locator('#preview').screenshot({path:'artifacts/bouquet/relief-flower-in-bouquet.png'});
-  await page.selectOption('#catalog-category','3D greenery');assert.equal(await page.locator('#kind button:visible').count(),17);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-greenery-picker.png'});
+  await page.selectOption('#catalog-category','3D greenery');assert.equal(await page.locator('#kind button:visible').count(),20);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-greenery-picker.png'});
   await page.selectOption('#catalog-category','3D accessories');assert.equal(await page.locator('#kind button:visible').count(),13);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-accessories-picker.png'});
-  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),90);
+  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),93);
   await page.selectOption('#catalog-category','Accessories');
   await page.locator('#kind').screenshot({path:'artifacts/bouquet/accessory-picker.png'});
   const reliefGroups=Object.entries(catalog).filter(([,a])=>a.category.startsWith('3D'));
