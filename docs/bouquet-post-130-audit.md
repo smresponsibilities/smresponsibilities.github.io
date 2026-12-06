@@ -305,3 +305,23 @@ Inspected actual run 95 WebKit artifact 15944156890 recipient mobile and desktop
 
 ## Recipient top typography and illustration refinement
 Run 97 exact head 2eeb1c0d passed all four jobs; inspected actual WebKit artifact 15944976176 sealed and opened mobile. Top generic geometric knot and default Georgia heading were weak; static envelope artboard left ~130 SVG units of blank space. Reviewed actual stationery product images: https://www.overthec.com/product-page/wildflower-digital-and-letterpress-thank-you-card ; https://www.minted.com/product/letterpress-bridal-shower-invitations/MIN-003-LBR/rustic-elegance ; https://shopverdant.com/products/thank-you-1 ; https://www.haguruma.co.jp/useful-contents-and-inspirations/information_details/view/5182/ ; https://jennifertune.co.uk/products/you-are-blooming-wonderful-card-in-gold-foil . Font candidates: https://github.com/CatharsisFonts/Cormorant ; https://github.com/Instrument/instrument-serif ; https://github.com/google/fonts/tree/main/ofl/fraunces ; https://github.com/davelab6/manrope ; https://blog.adobe.com/en/publish/2021/03/04/source-serif-gets-optical-sizes ; https://web.dev/articles/font-best-practices . Selected Instrument Serif and Manrope, existing first-party TTFs with adjacent OFL licenses (70,012 and 164,700 bytes respectively); no third-party network fonts or added font binaries. Original engraved sprig replaces geometric ornament only before reveal; once opened ornament is suppressed, bouquet alone is illustration. Responsive condensed typography, longer greeting scaling, fallback for Hindi/Japanese, static envelope viewport crop (animated modes and exports untouched). Cross-browser checks force font loading and confirm font status, motif concealment and crop, plus actual screenshots. No change to bouquet, no merge/deploy. Exact successor CI evidence pending.
+
+
+## Comprehensive UI/UX follow-up
+Baseline actual WebKit artifact 15945831890 reviewed. See docs/bouquet-ui-ux-audit.md and docs/bouquet-competitor-matrix.md. First candidate reorders existing control markup, improves editor text and sealed layout; exact candidate CI pending. No asset replacement or privacy changes.
+
+Batch 2: actual WebKit artifact 15947857044 inspected; documented 320px first-viewport issue. Local recipient preview, viewport-height-aware mobile canvas, and language selector placement candidate implemented; see new UI audit for limitations. No merge or deploy.
+
+Batch 3: prior all-four gate green (47556397863). Added eight original cosmetics and two authored beauty layouts, compact licensed local stationery/reading fonts. See UI audit and competitor matrix. Exact-head verification pending; no merge/deployment.
+
+Batch 4: audited actual WebKit renders at 227a951a; three green jobs, Chromium stale stem count corrected. Targeted tile, navigation, duplicate controls, preview copy and new beauty arrangement improvements. Pending exact-head CI.
+
+Batch 5: 8 new products, 2 authored designs, strict geometry diagnostics and catalog filter reset. Prior WebKit/Firefox containment gate failed; candidate correction pending exact-head browser confirmation.
+
+Batch 6: mobile preview scheduling and lazy gallery optimizations, local quality selector, conditional history toolbar, compact stationery. Export geometry and design format unchanged. Actual phone performance and exact-head CI pending.
+
+Batch 6 follow-up: optional pinned contextual mobile editor and staggered makeup layouts. Pending exact-head browser verification and real handset performance.
+
+Batch 8: fixed conflicting gift preset overrides, re-authored fourteen gift arrangements and rebuilt basket container depth and mask. No catalog expansion; exact-head verification pending.
+
+Batch 9: accessibility, disclosure, catalog scale, desktop fit, eight gift composition families, product contact shading, basket weave, ribbons and woodland materials. Source changes only until browser renders and CI reviewed.

@@ -1,11 +1,6 @@
-@font-face {
-  font-family: "Departure Mono";
-  src: url("/fonts/departure-mono-latin.woff2") format("woff2");
-  font-display: swap;
-}
 :root {
   color-scheme: dark;
-  font-family: "Departure Mono", ui-monospace, monospace;
+  font-family: "Bouquet Sans", system-ui, sans-serif;
   color: #e6edf3;
   background: #0b0e12;
   --panel: #111a27;
@@ -397,9 +392,8 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 
 /* Recipient type system: reuse licensed first-party fonts already present on this site.
    Fonts are requested only when recipient styling is used. Native script fallback for Hindi/Japanese. */
-@font-face{font-family:"Bouquet Display";src:url("../linkedin-business-card-animation/instrument-serif.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
 @font-face{font-family:"Bouquet Sans";src:url("../linkedin-business-card-animation/manrope.ttf") format("truetype");font-weight:200 800;font-style:normal;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20A0-20CF}
-.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Bouquet Display",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Stationery Serif",Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.65rem,8vw,4.25rem);line-height:1.02;letter-spacing:0;max-width:21ch;overflow-wrap:anywhere;text-wrap:balance}
 .gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.95rem,6.1vw,3.15rem);line-height:1.1}
 .gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-family:Georgia,serif;font-size:clamp(1.75rem,5vw,2.8rem);line-height:1.35}
 .gift-view #recipient-stationery #recipient-masthead:not([hidden]){gap:5px;margin:0 0 9px}
@@ -410,7 +404,7 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 .gift-view #recipient-kicker{font:500 .67rem/1.5 "Bouquet Sans",system-ui,sans-serif;letter-spacing:.15em;margin:0 0 7px}
 .gift-view #recipient-subtitle:not([hidden]){font:400 .92rem/1.6 "Bouquet Sans",system-ui,sans-serif;max-width:29ch;margin:12px auto 0;letter-spacing:0}
 .gift-view #gift-reveal,.gift-view #gift-next,.gift-view #gift-skip,.gift-view #gift-play-music{font-family:"Bouquet Sans",system-ui,sans-serif;font-size:.88rem;font-weight:500;letter-spacing:.005em}
-.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Bouquet Display",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Stationery Serif",Georgia,serif;font-size:1.75rem;font-weight:400;letter-spacing:0;text-transform:none}
 .gift-view #gift-meaning-title,.gift-view #recipient-colophon #gift-edit{font-family:"Bouquet Sans",system-ui,sans-serif}
 .gift-view.recipient-opened #recipient-stationery header{padding:10px 5px clamp(17px,3.6vw,29px)}
 .gift-view.recipient-opened #recipient-stationery::before{opacity:.22}
@@ -419,3 +413,251 @@ html:not(.gift-view) #preview #bouquet{flex:none}
 .gift-view:not(.recipient-opened) #recipient-presentation #gift-view:not([hidden]){gap:16px}
 .gift-view #gift-view #gift-reveal{border-radius:99px;min-height:48px;padding:11px 25px;box-shadow:0 3px 9px var(--gift-shadow)}
 @media(max-width:420px){.gift-view.recipient-opened #recipient-stationery header{padding:9px 5px 16px}.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(2.25rem,9.2vw,3rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.65rem,6.8vw,2.25rem)}.gift-view:lang(hi) #recipient-stationery h1,.gift-view:lang(ja) #recipient-stationery h1{font-size:clamp(1.55rem,6vw,2rem)}}
+
+
+/* UI audit batch 1: editor hierarchy and legibility. No artwork or export rules. */
+html:not(.gift-view){font-family:"Bouquet Sans",system-ui,sans-serif}
+html:not(.gift-view) header h1{font-family:"Stationery Serif",Georgia,serif;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:0;color:#f4e8cf}
+html:not(.gift-view) header a{font-size:.78rem;letter-spacing:.025em}
+html:not(.gift-view) .controls{gap:12px;line-height:1.5}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{font-weight:600;font-size:.9rem;letter-spacing:0}
+html:not(.gift-view) .controls :is(input,select,textarea,button){font-size:.9rem;line-height:1.4}
+html:not(.gift-view) .controls :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){max-width:100%;min-width:0}
+html:not(.gift-view) .controls .hint{font-size:.82rem;line-height:1.55}
+html:not(.gift-view) .controls summary{font-size:.95rem;font-weight:600}
+html:not(.gift-view) .controls .flower-tile{font-size:.78rem;font-weight:500;line-height:1.3}
+html:not(.gift-view) .controls .flower-picker{border-top:1px solid var(--border);padding-top:12px}
+html:not(.gift-view) .workspace-nav button{font-weight:600;letter-spacing:0}
+html:not(.gift-view) #canvas-focus-mode{font-weight:650;background:#344d3e;color:#fff5df}
+html:not(.gift-view) #canvas-focus-mode[aria-pressed="true"]{background:#e1d5af;color:#18231f}
+html:not(.gift-view) .controls #share-gift{background:#e1d5af;color:#18231f;border-color:#e1d5af;font-weight:650}
+html:not(.gift-view) .controls :focus-visible,html:not(.gift-view) .canvas-history :focus-visible{outline:2px solid #f5d991;outline-offset:2px}
+@media(max-width:760px){
+ html:not(.gift-view) .controls :is(input,select,textarea):not([type=range]):not([type=checkbox]):not([type=radio]){font-size:16px}
+ html:not(.gift-view) .controls :is(button,input,select,textarea,summary,details){scroll-margin-top:76px}
+ html:not(.gift-view) .workspace-nav{padding-inline:3px}
+ html:not(.gift-view) .workspace-nav button{font-size:.85rem}
+ html:not(.gift-view) .controls .flower-tile{font-size:.78rem}
+}
+.gift-view:not(.recipient-opened) #recipient-presentation{min-height:calc(100dvh - 84px);align-content:safe center;padding-top:0;padding-bottom:12px}
+.gift-view #recipient-colophon #gift-edit:not([hidden]){font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+
+/* Batch 2: a usable first viewport, plus real recipient preview. */
+html:not(.gift-view) #gift-preview-open{min-height:48px;background:var(--screen);border-color:var(--accent);font-weight:650}
+#gift-preview-dialog{box-sizing:border-box;width:min(1160px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:clamp(10px,2vw,20px);background:var(--panel);color:inherit;border:1px solid var(--border);border-radius:12px;overflow:auto}
+#gift-preview-dialog[open]{display:grid;gap:10px;overscroll-behavior:contain}
+#gift-preview-dialog::backdrop{background:#07100cbb}
+.gift-preview-toolbar,.gift-preview-sizes{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.gift-preview-toolbar h3{font:400 1.6rem/1.15 "Stationery Serif",Georgia,serif;margin:0}
+.gift-preview-sizes{justify-content:flex-start}
+.gift-preview-sizes button[aria-pressed=true]{background:#e1d5af;color:#18231f}
+#gift-preview-stage{display:grid;justify-items:center;min-width:0}
+#gift-preview-stage iframe{display:block;width:min(100%,390px);height:min(68dvh,760px);min-height:180px;border:1px solid var(--border);background:#f5efe4;border-radius:5px}
+#gift-preview-stage[data-size=desktop] iframe{width:100%}
+#gift-preview-status:empty{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) main{padding-top:10px}
+ html:not(.gift-view) header{margin-bottom:10px;padding-bottom:9px}
+ html:not(.gift-view) header h1{font-size:clamp(2.15rem,8vw,2.8rem);margin-top:.12em}
+ html:not(.gift-view) .studio:not(.canvas-focused) #bouquet{max-height:40dvh;min-height:0}
+ html:not(.gift-view) #preview .canvas-history{margin-top:4px}
+ html:not(.gift-view) #preview .canvas-editor{margin-bottom:5px}
+ #gift-preview-desktop{display:none}
+ #gift-preview-dialog{width:calc(100% - 12px);max-height:calc(100dvh - 12px)}
+ #gift-preview-stage iframe{height:60dvh}
+}
+
+/* Batch 3: dedicated editorial display and reading typefaces, locally hosted Latin WOFF2.
+   Script-specific system fallbacks avoid forcing Latin glyph shapes onto Hindi/Japanese. */
+@font-face{font-family:"Stationery Serif";src:url("./fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Letter Serif";src:url("./fonts/source-serif-4-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+html:not(.gift-view){--panel:#202923;--screen:#17221d;--border:#637363;--accent:#f0e1c5;--gold:#f0d5a1;--dim:#d2dacd}
+html:not(.gift-view) header h1,.gift-preview-toolbar h3{font-family:"Stationery Serif",Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{color:#f0e3cb;font-size:.94rem;font-weight:650}
+html:not(.gift-view) .controls .hint{color:#d2dacd;font-size:.85rem}
+html:not(.gift-view) .controls summary{line-height:1.5;font-weight:650}
+html:not(.gift-view) .workspace-nav button{background:#2b3b30;border-color:#647461;color:#f5ead6}
+html:not(.gift-view) .controls .flower-tile{font-size:.81rem}
+.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-family:"Stationery Serif",Georgia,serif;font-weight:500;font-size:clamp(2.15rem,6.5vw,3.6rem);letter-spacing:-.025em;line-height:1.1;max-width:22ch}
+.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.85rem,5.6vw,2.85rem);line-height:1.2}
+.gift-view #gift-letter-chapter h2,.gift-view #gift-photo-chapter h2,.gift-view #gift-media-chapter h2{font-family:"Stationery Serif",Georgia,serif;font-weight:500;line-height:1.25}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{font-family:"Letter Serif",Georgia,serif;font-size:clamp(1.05rem,2vw,1.16rem);line-height:1.8;overflow-wrap:anywhere}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-note,#gift-view #gift-letter-chapter.gift-short-note #gift-note{font-family:"Letter Serif",Georgia,serif;line-height:1.55}
+.gift-view #recipient-subtitle:not([hidden]){font-size:1rem;line-height:1.6;max-width:30ch}
+.gift-view #gift-view #gift-reveal{font-size:.94rem;font-weight:650}
+html:lang(hi) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif Devanagari","Nirmala UI","Kohinoor Devanagari",serif!important;letter-spacing:normal}
+html:lang(ja) :is(header h1,#gift-note,#gift-full-letter,#gift-letter-chapter h2,#gift-photo-chapter h2,#gift-media-chapter h2){font-family:"Noto Serif CJK JP","Hiragino Mincho ProN","Yu Mincho",serif!important;letter-spacing:normal}
+@media(max-width:420px){.gift-view #recipient-stationery h1,.gift-view #recipient-stationery h1.recipient-message-title{font-size:clamp(1.95rem,7.9vw,2.65rem)}.gift-view #recipient-stationery h1[data-long-title="true"]{font-size:clamp(1.6rem,6.4vw,2.15rem)}html:not(.gift-view) header h1{font-size:clamp(2rem,7.5vw,2.6rem)}}
+
+/* Visual nitpick pass, based on WebKit artifact 15950547531. */
+html:not(.gift-view) .flower-grid{grid-auto-rows:minmax(114px,auto);align-items:stretch;align-content:start;gap:8px;padding:4px}
+html:not(.gift-view) .controls .flower-tile{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:114px;height:auto;padding:9px 5px;background:#19271f;line-height:1.35;white-space:normal;overflow-wrap:break-word}
+html:not(.gift-view) .flower-tile svg{flex:0 0 56px;width:56px;height:56px;max-width:100%}
+html:not(.gift-view) .flower-tile>span{display:block;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:center}
+html:not(.gift-view) .flower-tile:hover:not(:disabled),html:not(.gift-view) .flower-tile:focus-visible{background:#314437;border-color:#e2d3b3}
+html:not(.gift-view) .controls select,html:not(.gift-view) .controls input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),html:not(.gift-view) .controls textarea{border-radius:7px}
+html:not(.gift-view) .workspace-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+html:not(.gift-view) .workspace-nav button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:6px 5px}
+html:not(.gift-view) .workspace-nav button[data-jump="share-url"]{background:#e8d6af;color:#24352a;font-weight:700;border-color:#e8d6af}
+html:not(.gift-view) .controls label[for="arrangement"]{font-size:1.04rem}
+html:not(.gift-view) .controls #arrangement{min-height:48px;border-color:#ad9d7b}
+html:not(.gift-view) .controls details{border-color:#4b5c4d}
+html:not(.gift-view) .controls #inspiration-panel>summary{color:#f0dfba}
+html:not(.gift-view) .controls #gift-preview-open{background:#30463a}
+html:not(.gift-view) .gift-preview-toolbar h3{font-size:1.65rem}
+@media(min-width:761px){html:not(.gift-view) .studio-toolbar{display:none}}
+@media(max-width:760px){
+ html:not(.gift-view) .workspace-nav{overflow:visible;position:static;padding:6px 0 10px}
+ html:not(.gift-view) .workspace-nav button{font-size:.78rem;min-height:44px}
+ html:not(.gift-view) .studio.canvas-focused .workspace-nav{position:sticky;top:0;min-height:0}
+ html:not(.gift-view) .studio.canvas-focused .studio-toolbar{display:none}
+ html:not(.gift-view) .studio:not(.canvas-focused) #bouquet{max-height:34dvh}
+ html:not(.gift-view) .studio-toolbar .preview-link{margin-left:auto;min-height:44px;display:inline-flex;align-items:center}
+ html:not(.gift-view) .controls .flower-tile{min-height:122px}
+ html:not(.gift-view) .flower-grid{grid-auto-rows:minmax(122px,auto)}
+ html:not(.gift-view) .flower-tile svg{flex-basis:58px;width:58px;height:58px}
+}
+@media(min-width:860px){
+ .gift-view.recipient-opened #recipient-presentation:not(.recipient-spread){max-width:min(650px,calc((100dvh - 185px)*.8 + 54px))}
+}
+
+/* Use intrinsic grid sizing rather than native button flex layout. Only the
+   direct product tile children participate; labels can grow to any line count. */
+html:not(.gift-view) .flower-grid{grid-auto-rows:max-content;align-items:stretch}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){appearance:none;-webkit-appearance:none;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:56px max-content;align-content:start;align-items:start;justify-items:center;min-height:114px;height:auto;max-height:none;min-width:0;width:100%;padding:9px 5px;gap:6px;overflow:visible}
+html:not(.gift-view) .flower-tile>svg{display:block;width:56px;height:56px;max-width:100%;margin:0;align-self:start}
+html:not(.gift-view) .flower-tile>span{display:block;width:100%;min-width:0;height:auto;max-height:none;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35;margin:0;padding:0;align-self:start}
+@media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){grid-template-rows:58px max-content;min-height:122px}html:not(.gift-view) .flower-tile>svg{width:58px;height:58px}}
+
+/* Explicit reset keeps combined search/category/library filters discoverable. */
+html:not(.gift-view) .catalog-results-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;margin:8px 0 4px}
+html:not(.gift-view) .catalog-results-bar #catalog-count{min-width:0;flex:1;line-height:1.45}
+html:not(.gift-view) .catalog-results-bar #catalog-reset{flex:0 0 auto;max-width:55%;min-height:44px;padding-inline:9px;font-size:.78rem;white-space:normal;overflow-wrap:anywhere;border-radius:7px}
+html:not(.gift-view) #catalog-reset:disabled{opacity:.5}
+html:not(.gift-view) #catalog-reset:not(:disabled){color:#f4e6c5;border-color:#bba984}
+
+/* Mobile UI: expose one history toolbar at a time, keep the jump link. */
+@media(max-width:760px){
+ html:not(.gift-view):not(.preview-offscreen) .studio-toolbar :is(#undo,#redo){display:none}
+ html:not(.gift-view) .studio-toolbar{gap:8px;justify-content:flex-end}
+ html:not(.gift-view) .studio-toolbar .preview-link{font-weight:600}
+ html:not(.gift-view) .canvas-editor{background:#26392e;border-color:#70806e}
+ html:not(.gift-view) .controls{border-color:#546756;border-radius:14px}
+ html:not(.gift-view) .controls details>summary{color:#e9dfc8}
+}
+html:not(.gift-view) .inspiration-card{background:#19271f;min-width:0;border-radius:8px}
+html:not(.gift-view) .inspiration-card svg{aspect-ratio:4/5;background:#344539}
+html:not(.gift-view) .controls fieldset:not(.flower-picker){border:1px solid #536554;border-radius:10px;padding:12px}
+html:not(.gift-view) .controls fieldset legend{padding-inline:6px}
+html:not(.gift-view) .workspace-nav button:focus-visible{outline-offset:1px}
+.gift-view:not(.recipient-opened) #recipient-presentation{min-height:min(660px,calc(100dvh - 64px));gap:12px;align-content:center}
+.gift-view:not(.recipient-opened) #gift-view[data-reveal="simple"] #gift-reveal-art{width:min(370px,100%)}
+.gift-view:not(.recipient-opened) #recipient-presentation #gift-view:not([hidden]){gap:12px}
+@media(max-width:420px){.gift-view:not(.recipient-opened) #recipient-presentation{min-height:min(560px,calc(100dvh - 44px))}}
+
+/* Keep all tools visible in the ordinary editor. Pin preview activates a
+   contextual workspace on narrow screens; no controls are recreated or lost. */
+.workspace-section{display:contents}
+html:not(.gift-view) .workspace-nav button[aria-current="true"]{box-shadow:inset 0 -3px #dfc892;border-color:#dfc892}
+@media(max-width:760px){
+ html:not(.gift-view) .studio.canvas-focused .workspace-section{display:none}
+ html:not(.gift-view) .studio.canvas-focused .workspace-section.workspace-section-current{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0;padding:3px 1px 12px}
+ html:not(.gift-view) .studio.canvas-focused .workspace-section :is(button,input,select,textarea,summary,details){scroll-margin-top:116px}
+ html:not(.gift-view) .studio.canvas-focused .workspace-section .flower-grid{max-height:min(380px,40dvh)}
+ html:not(.gift-view) .studio.canvas-focused .workspace-nav{box-shadow:0 5px 10px #14221b33}
+}
+
+/* Three-family editorial hierarchy. */
+html:not(.gift-view) header h1{font-size:clamp(2.5rem,5vw,3.65rem);font-weight:500}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{font-size:.92rem;font-weight:650;line-height:1.45}
+html:not(.gift-view) .controls .hint{font-size:.84rem;line-height:1.65}
+.gift-view #recipient-subtitle:not([hidden]){font-family:"Letter Serif",Georgia,serif;line-height:1.65}
+#gift-view #gift-letter-chapter:not(.gift-short-note) h2{font-family:"Stationery Serif",Georgia,serif;font-weight:500;font-size:1.55rem;line-height:1.25}
+#gift-view #gift-letter-chapter:not(.gift-short-note) #gift-full-letter{max-width:52ch;font-size:clamp(1.06rem,2vw,1.17rem);line-height:1.85;letter-spacing:0}
+#gift-view #gift-from{font-family:"Letter Serif",Georgia,serif}
+@media(max-width:420px){html:not(.gift-view) header h1{font-size:clamp(2rem,7.5vw,2.6rem)}html:not(.gift-view) .controls .hint{font-size:.82rem}}
+
+/* Editorial worktable: neutral paper chrome around the dark artwork stage.
+   This is scoped to the editor; the gift recipient's selected theme is untouched. */
+html:not(.gift-view){color-scheme:light;color:#28372d;background:#f3efe5;--panel:#fcf9f1;--screen:#fffdf8;--border:#c9c7b6;--accent:#385943;--gold:#79613e;--dim:#526254}
+html:not(.gift-view) body{background:linear-gradient(145deg,#f7f4ec 0%,#eae7dc 100%)}
+html:not(.gift-view) main>header{border-bottom:1px solid #c7c4b4;padding-bottom:16px}
+html:not(.gift-view) main>header h1{color:#293c31;font-size:clamp(2.6rem,5vw,3.75rem)}
+html:not(.gift-view) main>header>a{color:#4d634f;font-weight:650;text-decoration-thickness:1px}
+html:not(.gift-view) .studio{gap:clamp(12px,2.5vw,28px)}
+html:not(.gift-view) #preview{border:1px solid #71816d;border-radius:13px;overflow:clip;box-shadow:0 6px 20px #38483a20}
+html:not(.gift-view) .controls{border:1px solid #cfccbd;border-radius:13px;background:#fcf9f1;box-shadow:0 4px 18px #4b47330b;padding:clamp(14px,2vw,24px);gap:12px}
+html:not(.gift-view) .controls label,html:not(.gift-view) .controls legend{color:#374c3a;font-weight:650}
+html:not(.gift-view) .controls .hint,html:not(.gift-view) .controls #status{color:#526254}
+html:not(.gift-view) .controls :is(input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){background:#fffdf8;color:#293b2e;border:1px solid #b9bca9;border-radius:6px;padding:9px 12px;min-height:44px}
+html:not(.gift-view) .controls :is(select,textarea,input)::placeholder{color:#6b7465}
+html:not(.gift-view) .controls button:not(.flower-tile){background:#f0eee3;color:#324637;border:1px solid #c6c8b7;border-radius:7px;font-weight:600}
+html:not(.gift-view) .controls button:not(:disabled):hover{background:#e5eadc;border-color:#71846b}
+html:not(.gift-view) .controls :focus-visible{outline:2px solid #3c654b;outline-offset:2px}
+html:not(.gift-view) .workspace-nav{border-bottom:1px solid #d9d5c6;padding:0 0 12px;gap:5px}
+html:not(.gift-view) .workspace-nav button[data-jump]{background:transparent;color:#405643;border:1px solid transparent;border-radius:6px;box-shadow:none}
+html:not(.gift-view) .workspace-nav button[data-jump][aria-current=true]{background:#e2e8d9;border-color:#acbba3;color:#294c35;box-shadow:inset 0 -2px #74906e}
+html:not(.gift-view) .workspace-nav button[data-jump="share-url"],html:not(.gift-view) .controls #share-gift,html:not(.gift-view) .controls #gift-preview-open{background:#365742;color:#fffaf0;border-color:#365742;font-weight:700}
+html:not(.gift-view) .workspace-nav button[data-jump="share-url"]:hover,html:not(.gift-view) .controls :is(#share-gift,#gift-preview-open):hover{background:#294635;color:#fffaf0}
+html:not(.gift-view) .controls #arrangement{border-color:#94a38a;background:#fffdf8;min-height:48px}
+html:not(.gift-view) .controls details{border-color:#d9d5c6;color:#526254}
+html:not(.gift-view) .controls details>summary,html:not(.gift-view) .controls #inspiration-panel>summary{color:#354c3a}
+html:not(.gift-view) .controls fieldset:not(.flower-picker){border-color:#d6d2c4;border-radius:8px;padding:12px}
+html:not(.gift-view) .controls .flower-picker{border-color:#d6d2c4}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){background:#f2f0e6;color:#364a3a;border:1px solid #d8d6c7;box-shadow:none}
+html:not(.gift-view) .controls .flower-tile:hover:not(:disabled),html:not(.gift-view) .controls .flower-tile:focus-visible{background:#e3e9dc;color:#253c2c;border-color:#899e82}
+html:not(.gift-view) .controls .inspiration-card{background:#f0eee3;color:#34493a;border:1px solid #d2d2c2}
+html:not(.gift-view) .controls #catalog-reset:not(:disabled){color:#345640;border-color:#9aaf92}
+html:not(.gift-view) .controls .living-panel{border-color:#d3d4c5}
+html:not(.gift-view) .controls #gift-preview-dialog{background:#f7f3e9;color:#314737;border:1px solid #bec5b2}
+html:not(.gift-view) .controls .gift-preview-sizes button[aria-pressed=true]{background:#dce6d5;color:#284531;border-color:#9ab08f}
+html:not(.gift-view) .canvas-history,html:not(.gift-view) .canvas-editor{color:#f6efdc}
+html:not(.gift-view) .canvas-editor label{color:#f6efdc}
+html:not(.gift-view) #preview .canvas-history button{background:#21392e;color:#f6efdc;border-color:#87967f}
+html:not(.gift-view) #preview .canvas-history #canvas-focus-mode[aria-pressed=true]{background:#dce7d4;color:#263b2d}
+@media(max-width:760px){
+ html:not(.gift-view) main>header{padding-bottom:9px}
+ html:not(.gift-view) main>header h1{font-size:clamp(2rem,7.5vw,2.7rem)}
+ html:not(.gift-view) .controls{padding:12px}
+ html:not(.gift-view) .studio.canvas-focused .workspace-nav{background:#fcf9f1;box-shadow:0 4px 8px #4b473312}
+ html:not(.gift-view) .controls .flower-tile:not([hidden]){border-radius:8px}
+}
+
+/* Final narrow-screen and native-form audit. Keep native select accessibility. */
+html:not(.gift-view) #preview .canvas-editor{background:#243a2e;color:#f7f0df;border-color:#7a8b75}
+html:not(.gift-view) #preview .canvas-editor select#quick-target{color-scheme:light;color:#253b2e;-webkit-text-fill-color:#253b2e;background:#fffdf5;border:1px solid #acb9a3;font-size:16px;font-weight:550;min-width:0}
+html:not(.gift-view) #preview #quick-target option{color:#253b2e;background:#fffdf5}
+html:not(.gift-view) #preview .canvas-editor button{color:#fff8e9;background:#304c3b;border-color:#85967d}
+html:not(.gift-view) .workspace-nav button[data-jump]{white-space:normal;word-break:normal;overflow-wrap:normal;hyphens:none;line-height:1.25;padding-inline:4px;min-height:44px}
+html:not(.gift-view) .workspace-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:not(.gift-view) .workspace-nav button[data-jump="share-url"]{grid-column:span 3}
+@media(min-width:420px){html:not(.gift-view) .workspace-nav{grid-template-columns:repeat(4,minmax(0,1fr))}html:not(.gift-view) .workspace-nav button[data-jump="share-url"]{grid-column:span 2}}
+@media(min-width:1280px){html:not(.gift-view) .workspace-nav:lang(en){grid-template-columns:repeat(7,minmax(0,1fr))}html:not(.gift-view) .workspace-nav:lang(en) button[data-jump="share-url"]{grid-column:auto}}
+html:not(.gift-view) #variation-options{padding-block:4px 10px}
+html:not(.gift-view) #variation-options[open]{display:grid;gap:8px}
+html:not(.gift-view) #variation-options>summary{min-height:44px;display:flex;align-items:center;gap:8px}
+html:not(.gift-view) #variation-options>summary::before{content:"+";font-weight:700}
+html:not(.gift-view) #variation-options[open]>summary::before{content:"−"}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){grid-template-rows:78px max-content;min-height:137px;padding:8px 4px;gap:5px}
+html:not(.gift-view) .flower-tile>svg{width:78px;height:78px;max-width:100%}
+@media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){grid-template-rows:76px max-content;min-height:140px}html:not(.gift-view) .flower-tile>svg{width:76px;height:76px}}
+@media(min-width:1000px) and (min-height:600px){
+ html:not(.gift-view) main{padding-top:14px}
+ html:not(.gift-view) main>header{margin-bottom:14px;padding-bottom:10px}
+ html:not(.gift-view) main>header h1{font-size:clamp(2.4rem,4vw,3.2rem);margin-top:.15em}
+ html:not(.gift-view) #preview{max-height:calc(100dvh - 136px);min-height:0;overflow:auto}
+ html:not(.gift-view) #preview #bouquet{flex:1 1 auto;min-height:150px;max-height:calc(100dvh - 268px);height:auto}
+ html:not(.gift-view) #preview .canvas-editor{flex:0 0 auto}
+}
+
+/* Direct creation entry without requiring users to scroll through the preview. */
+#mobile-create{display:none}
+@media(max-width:760px){
+ html:not(.gift-view) #preview .canvas-history{align-items:center}
+ html:not(.gift-view) #preview .canvas-history #mobile-create{display:block;background:#e5eadc;color:#263e30;border-color:#a6b49b;flex:1 1 100%;font-weight:700}
+ html:not(.gift-view) .studio:not(.canvas-focused) #preview #bouquet{max-height:30dvh}
+ html:not(.gift-view) .studio.canvas-focused #mobile-create{display:none}
+ html:not(.gift-view) .studio:not(.canvas-focused) .canvas-history button:not(#mobile-create){flex:1 1 auto;min-width:44px}
+}
+html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:120px}
+@media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:126px}}

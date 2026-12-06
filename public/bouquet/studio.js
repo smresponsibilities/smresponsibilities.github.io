@@ -1,16 +1,16 @@
-import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=48';
-import {creatureArt} from './living-creatures.js?v=32';
+import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=53';
+import {creatureArt} from './living-creatures.js?v=48';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=21';
-import {bowNames, bowMarkup} from './bow-art.js?v=4';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=26';
+import {bowNames, bowMarkup} from './bow-art.js?v=5';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
-import {matchesAsset} from './gallery-search.js?v=3';
-import {curatedPresets} from './curated-presets.js?v=9';
+import {matchesAsset} from './gallery-search.js?v=5';
+import {curatedPresets} from './curated-presets.js?v=17';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
 import {fetchHostedGift} from './hosted-client.js?v=1';
 import {initHosted} from './hosted-ui.js?v=1';
-import {initEditorLocale} from './editor-locale.js?v=2';
+import {initEditorLocale} from './editor-locale.js?v=7';
 import {compactDesign,expandDesign,qrSvg} from './gift-qr.js?v=1';
 import {baseAsset,matchesOccasion,meanings,localizedMeanings} from './asset-library.js?v=3';
 import {voiceBytes,voiceFromBlob,voiceUrl,recordVoice,playChime,stopChime,musicThemes} from './gift-audio.js?v=2';
@@ -34,10 +34,36 @@ const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster
   pinkLily: 162, lisianthus: 117, statice: 100, freesia: 115,
 };
 // Preserve the card engravings while recoloring their petals.
+// Re-light each engraved petal individually, retaining the original silhouette,
+// engraving, aspect ratio and image-backed legacy export contract.
+function legacyPetalMaterial(name,svg,palette){
+ const profiles={rose:[.26,.68,.17,.24],carnation:[.18,.79,.12,.31],chrysanthemum:[.37,.61,.22,.19],gerbera:[.29,.78,.17,.23],sunflower:[.32,.72,.19,.27]};
+ const profile=profiles[name];if(!profile)return svg;
+ const original=svg.match(/<linearGradient id="petal"[^>]*>([\s\S]*?)<\/linearGradient>/);
+ if(!original)throw Error('Missing engraved petal gradient: '+name);
+ const shades=[...original[1].matchAll(/stop-color="(#[a-f0-9]{6})"/gi)].map(m=>m[1]);
+ if(shades.length!==3)throw Error('Unexpected engraved palette: '+name);
+ const blend=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ let defs='',serial=0;
+ const art=svg.replace(/<path d="([^"]+)" fill="url\(#petal\)"([^>]*?)\/>/g,(all,d,rest)=>{
+  const i=serial++,id='legacy-'+name+'-petal-'+i,phase=(Math.sin(i*2.399963)+1)*.5;
+  const [hi,mid,lo]=shades,light=blend(hi,'#fff8df',profile[2]*(.55+.45*phase)),base=blend(lo,mid,.18+phase*.2);
+  defs+='<linearGradient id="'+id+'" x1="'+(profile[0]+phase*.13).toFixed(3)+'" y1="0" x2="'+(profile[1]-.08*phase).toFixed(3)+'" y2="1"><stop stop-color="'+light+'"/><stop offset=".26" stop-color="'+blend(hi,mid,.18+phase*.2)+'"/><stop offset=".62" stop-color="'+mid+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient>';
+  // Restrained curved fold highlights are clipped to the existing petal silhouette.
+  const nums=(d.match(/-?(?:\d*\.?\d+)/g)||[]).map(Number),xs=nums.filter((_,i)=>i%2===0),ys=nums.filter((_,i)=>i%2),minY=Math.min(...ys),maxY=Math.max(...ys),minX=Math.min(...xs),maxX=Math.max(...xs),w=maxX-minX,h=maxY-minY;
+  const f=x=>x.toFixed(2),cx=(minX+maxX)*.5,side=phase>.5?1:-1;
+  const crease='M'+f(cx)+' '+f(maxY-h*.06)+'Q'+f(cx+side*w*.22)+' '+f(minY+h*.48)+' '+f(cx+side*w*.15)+' '+f(minY+h*.12);
+  defs+='<clipPath id="'+id+'-fold"><path d="'+d+'"/></clipPath>';
+  return '<path d="'+d+'" fill="url(#'+id+')"'+rest+'/>'+'<g clip-path="url(#'+id+'-fold)" opacity="'+profile[3]+'"><path d="'+crease+'" stroke="'+light+'" stroke-width="'+Math.max(.6,w*.025).toFixed(2)+'" stroke-linecap="round" fill="none"/></g>';
+ });
+ if(!serial)throw Error('No engraved petals: '+name);
+ return art.replace('</defs>',defs+'</defs>');
+}
+
 async function recolor(name, palette) {
   const response = await fetch(`/floral/${name}.svg`);
   if (!response.ok) throw Error(`Missing card SVG: ${name}`);
-  const art = (await response.text()).replace(/#[\da-f]{6}/gi, color => palette[color] ?? color);
+  const art = legacyPetalMaterial(name,(await response.text()).replace(/#[\da-f]{6}/gi, color => palette[color] ?? color),palette);
   return `data:image/svg+xml,${encodeURIComponent(art)}`;
 }
 const art = {};
@@ -238,6 +264,8 @@ function addStem(kind, x, y, angle, view, scale = 1, palette='original', stage='
     bloom.append(element('circle', { r: radius, fill: 'transparent' }));
     outline = element('circle', { ...outlineStyle, r: radius + 1.5 });
   }
+  if(giftProduct(kind))bloom.append(element('ellipse',{cx:3,cy:49,rx:Math.max(17,Math.min(39,size*.27)),ry:12,fill:'url(#gift-contact-shade)','data-gift-contact-shadow':'','pointer-events':'none'}));
+  if(curatedPresets[currentPreset]?.authoredDepth&&catalog[kind]?.category==='3D flowers')bloom.append(element('ellipse',{cx:4,cy:24,rx:Math.max(18,Math.min(36,size*.23)),ry:13,fill:'url(#gift-contact-shade)','data-flower-contact-shadow':'','pointer-events':'none'}));
   bloom.append(artwork, outline);
   svg.querySelector('#blooms').append(bloom);
   const stem = { id, kind, x, y, angle, view: lilyView, scale, palette, stage, mirror:!!options.mirror,locked:!!options.locked,group:options.group||0, artwork, inSatin, bloom, outline, branch, stalk, leaves };
@@ -265,18 +293,16 @@ function prepareSceneSupports(key){
  }
  art.setAttribute('data-scene-supports',ids.join(' '));return ids;
 }
+function sceneFaceKey(kind,key=kind){
+ ensureAsset(kind);
+ if(!defs.querySelector('#'+key+'-art')?.querySelector('[data-local-support]'))return key;
+ if(key===kind){let sceneKey=sceneSupportKeys.get(kind);if(!sceneKey){sceneKey='scene-'+kind;defs.insertAdjacentHTML('beforeend',assetMarkup(kind,{key:sceneKey}));sceneSupportKeys.set(kind,sceneKey);}key=sceneKey;}
+ prepareSceneSupports(key);return key;
+}
 function assignSceneArt(stem,key){
  stem.branch.querySelectorAll('[data-rear-local-support]').forEach(node=>node.remove());
- let ids=[];
- const original=defs.querySelector('#'+key+'-art');
- if(original?.querySelector('[data-local-support]')){
-  if(key===stem.kind){
-   let sceneKey=sceneSupportKeys.get(key);
-   if(!sceneKey){sceneKey='scene-'+key;defs.insertAdjacentHTML('beforeend',assetMarkup(stem.kind,{key:sceneKey}));sceneSupportKeys.set(key,sceneKey);}
-   key=sceneKey;
-  }
-  ids=prepareSceneSupports(key);
- }
+ key=sceneFaceKey(stem.kind,key);
+ const ids=prepareSceneSupports(key);
  stem.artwork.setAttribute('href','#'+key+'-art');
  const hidden=giftProduct(stem.kind);
  stem.branch.dataset.supportPolicy=hidden?'concealed-gift':'rear-botanical';
@@ -413,18 +439,22 @@ function renderBow() {
   const tails=art?document.getElementById(art)?.querySelector('[data-bow-tails]'):null;
   document.getElementById('bow-tails').disabled=!tails;
   if(tails){tails.dataset.tailLength=String(bowTails);tails.setAttribute('transform','scale(1 '+bowTails+')');}
-  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:492;
+  const x=currentWrap==='satin'?249:238,y=currentWrap==='satin'?515:currentWrap==='wicker-basket'?451:492;
   const transform='translate(0 '+bowOffset+') translate('+x+' '+y+') scale('+bowScale+') translate('+(-x)+' '+(-y)+')';
   for(const wrap of wraps)document.getElementById(wrap+'-default-bow').setAttribute('transform',wrap===currentWrap?transform:'');
   custom.style.display = art ? '' : 'none';
   if (art) {
     document.getElementById('custom-bow-art').setAttribute('href', '#' + art);
-    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : 'translate(0 0)'));
+    custom.setAttribute('transform', transform+' '+(currentWrap === 'satin' ? 'translate(11 23)' : currentWrap==='wicker-basket'?'translate(0 -41)':'translate(0 0)'));
   }
 }
 
 function renderWrapFinish(){
   const face=document.getElementById(currentWrap+'-face');document.getElementById('stem-occlusion-face').setAttribute('d',face?.getAttribute('d')||'');
+  // The basket's physical front wall must cover the lower parts of its contents.
+  // Mask at the scene-group level (canvas coordinates), not per rotated product.
+  const bloomLayer=svg.querySelector('#blooms');
+  if(currentWrap==='wicker-basket')bloomLayer.setAttribute('mask','url(#stem-front-occlusion)');else bloomLayer.removeAttribute('mask');
   document.getElementById('wrap-tint-matrix').setAttribute('values',wrapHue);
   for(const w of wraps)for(const layer of ['front','back'])for(const node of document.getElementById(w+'-'+layer).children){
     if(node.id===w+'-default-bow')continue;
@@ -456,7 +486,7 @@ function renderMessage(){
  if(message.length>18)label.setAttribute('textLength','102');else label.removeAttribute('textLength');
 }
 function renderArrangement(layout = presets[currentPreset], selectedIndex = -1,options=[]) {
-  if(arguments.length===0){const greenery=row=>['Greenery','3D greenery'].includes(catalog[row[0]]?.category)||['eucalyptus','foliageArc'].includes(row[0]);layout=[...layout.filter(greenery),...layout.filter(row=>!greenery(row))];}
+  if(arguments.length===0&&!curatedPresets[currentPreset]?.authoredDepth){const greenery=row=>['Greenery','3D greenery'].includes(catalog[row[0]]?.category)||['eucalyptus','foliageArc'].includes(row[0]);layout=[...layout.filter(greenery),...layout.filter(row=>!greenery(row))];}
   layerPicked.clear();
   if(arguments.length===0)livingConfig={...livingConfig,pin:-1};
   clearHover();
@@ -610,23 +640,39 @@ for(const [kind,name] of Object.entries(creatureNames)){
 }
 const ornamentTypes=document.getElementById('living-ornaments-select');
 for(const [kind,name] of Object.entries(ornamentNames)){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=kind;label.append(check,document.createTextNode(' '+name));ornamentTypes.append(label);}
-let lastTick=null,animationFrame=0;
-function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);syncQuick();}
+// Preview scheduling is independent of serialized design and export sampling.
+const previewSurface=document.getElementById('preview'),previewQuality=document.getElementById('preview-quality');
+const compactPreview=matchMedia('(max-width: 760px), (pointer: coarse)');
+let lastTick=null,animationFrame=0,previewVisible=true;
+function previewInterval(){const quality=giftView?'auto':previewQuality.value;return quality==='smooth'?16:quality==='balanced'||quality==='auto'&&compactPreview.matches?32:16;}
+function previewCanAnimate(){return !document.hidden&&!previewSurface.hidden&&previewVisible&&!document.getElementById('gift-preview-dialog').open&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches&&(giftView||previewQuality.value!=='still');}
+function paintLiving(){renderLivingScene(svg,livingPhase,livingConfig);if(!giftView)syncQuick();}
 function tickLiving(now){
  animationFrame=0;
- if(document.hidden||livingPaused||!livingConfig.enabled||motionPreference.matches)return;
+ if(!previewCanAnimate()){syncAmbientMotion();return;}
  if(lastTick===null)lastTick=now;
- const delta=now-lastTick;
- if(delta>=16){livingPhase=(livingPhase+Math.min(delta,50)*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;paintLiving();}
+ const delta=now-lastTick,interval=previewInterval();
+ if(delta>=interval-.8){livingPhase=(livingPhase+Math.min(delta,100)*livingConfig.playback/(livingConfig.duration*1000))%1;lastTick=now;
+  // The animated scene updates independently of editor controls and locale observers.
+  renderLivingScene(svg,livingPhase,livingConfig);
+ }
  animationFrame=requestAnimationFrame(tickLiving);
 }
 function syncAmbientMotion(){
  if(animationFrame)cancelAnimationFrame(animationFrame);animationFrame=0;lastTick=null;
- if(!document.hidden&&!livingPaused&&livingConfig.enabled&&!motionPreference.matches)animationFrame=requestAnimationFrame(tickLiving);
- document.documentElement.classList.toggle('ambient-paused',document.hidden||livingPaused||motionPreference.matches||!livingConfig.enabled);
- livingPause.textContent=livingPaused?'Resume':'Pause';
- livingPause.disabled=motionPreference.matches||!livingConfig.enabled;
+ const running=previewCanAnimate();
+ if(running)animationFrame=requestAnimationFrame(tickLiving);
+ previewSurface.dataset.previewRunning=String(running);previewSurface.dataset.previewInterval=String(previewInterval());
+ document.documentElement.classList.toggle('ambient-paused',!running);
+ const label=livingPaused?'Resume':'Pause';if(livingPause.textContent!==label)livingPause.textContent=label;
+ livingPause.disabled=motionPreference.matches||!livingConfig.enabled||(!giftView&&previewQuality.value==='still');
 }
+if(typeof IntersectionObserver==='function'){
+ const previewObserver=new IntersectionObserver(entries=>{const visible=entries[0].isIntersecting&&entries[0].intersectionRatio>0;if(visible===previewVisible)return;previewVisible=visible;document.documentElement.classList.toggle('preview-offscreen',!visible);syncAmbientMotion();},{threshold:0});
+ previewObserver.observe(svg);
+}
+compactPreview.addEventListener('change',syncAmbientMotion);
+previewQuality.addEventListener('change',syncAmbientMotion);
 function setLivingConfig(config){
  livingConfig=normalizeConfig(config);document.getElementById('living-unpin').disabled=livingConfig.pin<0;livingPreset.value=livingConfig.preset;livingEnabled.checked=livingConfig.enabled;livingBehavior.value=livingConfig.behavior;
  for(const k of livingKeys){livingFields[k].value=livingConfig[k];livingFields[k].nextElementSibling.value=livingConfig[k];}
@@ -743,40 +789,88 @@ setLivingConfig(welcomeLiving);
 try {
   const ivoryPetals = { '#4d5143': '#fff8dd', '#293632': '#eae0b9', '#152327': '#aa956a', '#cbb489': '#fff0cc', '#cdb68b': '#a69574' };
   const flowers = [
-    ['rose', 'rose', { '#4d5143': '#ba5153', '#293632': '#922c3a', '#152327': '#531c2b', '#cbb489': '#f0a48c', '#cdb68b': '#e49685' }],
     ['whiteRose', 'rose', ivoryPetals],
     ['carnation', 'carnation', { '#4d5143': '#f5c0ca', '#293632': '#d8809a', '#152327': '#a14e73', '#cbb489': '#ffd3d9', '#cdb68b': '#b96685' }],
     ['chrysanthemum', 'chrysanthemum', { '#44504a': '#fcf4d1', '#283431': '#e4cd89', '#121e20': '#a48248', '#bca578': '#fff4d6', '#ceb98c': '#b89d62', '#1b2927': '#b59852' }],
     ['gerbera', 'gerbera', { ...ivoryPetals, '#202c29': '#8f673f', '#d4ba82': '#d39f63' }],
-    ['iris', 'iris', { '#4d5143': '#b5aaf6', '#293632': '#7778c5', '#152327': '#49478c', '#cbb489': '#ded1ff', '#cdb68b': '#8a79bc' }],
-    ['pinkLily', 'lily', { '#4d5143': '#ffd2dc', '#293632': '#e588a9', '#152327': '#aa4e78', '#cbb489': '#ffe0e8', '#cdb68b': '#ad5277' }],
     ['sunflower', 'sunflower', { '#4d5143': '#ffe066', '#293632': '#eaaa37', '#152327': '#9a531c', '#cbb489': '#ffdc77', '#cdb68b': '#b87622', '#202c29': '#553324', '#ad9267': '#9f6734' }],
   ];
   await Promise.all(flowers.map(async ([kind, asset, palette]) => {
     art[kind] = await recolor(asset, palette);
   }));
+  // Standalone original red rose and pink lily. These remain independently editable
+  // legacy flower identities, and preserve the existing center attachment.
+  const originalDefs=svg.querySelector('defs');
+  const originalTone=(id,colors)=>'<linearGradient id="'+id+'" x1=".24" y1="1" x2=".65" y2="0">'+colors.map(([offset,color])=>'<stop offset="'+offset+'" stop-color="'+color+'"/>').join('')+'</linearGradient>';
+  const roseColors=[[0,'#612437'],[.38,'#a33749'],[.76,'#d65f68'],[1,'#efa097']];
+  const roseOuter='M0 5C-13 2-30-8-34-25Q-41-43-26-47Q-16-55-3-48Q10-57 26-47C44-39 41-18 25-7Q12 3 0 5Z';
+  const rosePetal='<path d="'+roseOuter+'" fill="url(#rose-original-face)" stroke="#863243" stroke-width=".65"/><path d="M-33-27Q-19-46-4-42Q14-50 32-33L26-47Q10-57-3-48Q-16-55-26-47Q-41-43-33-27Z" fill="url(#rose-original-rim)" opacity=".86"/><path d="M0 3Q-17-9-25-26M0 3Q9-13 24-33M-2 0Q-1-16 2-33" fill="none" stroke="#f0a0a0" stroke-opacity=".33" stroke-width=".72"/><path d="M-29-40Q-18-49-6-44Q10-51 25-43" fill="none" stroke="#f3a4a1" stroke-width=".85" opacity=".8"/>';
+  let rose='';
+  for(const [layer,count,radius,scale] of [[0,6,5,1.04],[1,7,4,.82],[2,6,3,.64],[3,5,2,.47],[4,4,1,.30]]){
+    for(let i=0;i<count;i++){
+      const angle=i*360/count+layer*47+Math.sin(i*2.7+layer)*7,rad=angle*Math.PI/180;
+      rose+='<g transform="translate('+(radius*Math.sin(rad)).toFixed(2)+' '+(-layer*2+radius*Math.cos(rad)*.48).toFixed(2)+') rotate('+angle.toFixed(2)+') scale('+scale+' '+(scale*(.89+.09*Math.sin(i+layer))).toFixed(3)+')">'+rosePetal+'</g>';
+    }
+  }
+  rose+='<path d="M-8-10C-11-19 4-24 9-15Q12-6 0-4Q-10-5-8-10Z" fill="#7d2b40" stroke="#cf6871" stroke-width=".9"/><path d="M-5-10Q-1-18 6-13Q7-8 0-8" fill="none" stroke="#eda0a1" stroke-width="1.15"/>';
+  const lilyPetal='<path d="M0 2C-8-6-22-21-26-42C-30-57-15-66-3-76Q7-70 17-65C31-54 30-36 18-20Q7-8 0 2Z" fill="url(#pink-lily-original)" stroke="#b2658b" stroke-width=".52"/><path d="M0 1Q-12-17-9-42Q-5-59-3-76Q4-54 10-34Q8-15 0 1Z" fill="#ffd6d6" opacity=".65"/><path d="M0-1Q-5-36-3-70M0-2Q13-36 16-60M0-3Q-18-30-17-52" fill="none" stroke="#a45a80" stroke-width=".65" opacity=".62"/>'+Array.from({length:19},(_,i)=>{const x=((i%5)-2)*2.65+Math.sin(i*2.4)*1.1,y=-9-Math.floor(i/5)*5.2;return '<ellipse cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" rx=".83" ry="1.2" fill="#ae557f" transform="rotate('+(i%2?17:-20)+' '+x.toFixed(2)+' '+y.toFixed(2)+')"/>';}).join('');
+  const lily=Array.from({length:6},(_,i)=>'<g transform="rotate('+(i*60+10+(i%2?3:-2))+') scale('+(i%2?.92:1)+' '+(i%2?.87:.98)+')">'+lilyPetal+'</g>').join('')+Array.from({length:6},(_,i)=>{const a=(i*60+12)*Math.PI/180,x=(21*Math.cos(a)).toFixed(2),y=(18*Math.sin(a)-5).toFixed(2);return '<path d="M0 1Q'+(Number(x)*.45).toFixed(2)+' -16 '+x+' '+y+'" stroke="#a9a45e" stroke-width="1.25" fill="none" stroke-linecap="round"/><ellipse cx="'+x+'" cy="'+y+'" rx="4.2" ry="1.75" fill="#a36243" transform="rotate('+(i*60+9)+' '+x+' '+y+')"/>';}).join('')+'<path d="M0 1Q5-12 2-26" fill="none" stroke="#c5bf7f" stroke-width="1.7"/><ellipse cx="2" cy="-26" rx="2.9" ry="2" fill="#a0af68"/>';
+  originalDefs.insertAdjacentHTML('beforeend',originalTone('rose-original-face',roseColors)+originalTone('rose-original-rim',[[0,'#74283b'],[.52,'#d66a74'],[1,'#edb0a5']])+originalTone('pink-lily-original',[[0,'#aa547f'],[.32,'#d77caa'],[.71,'#f6acc8'],[1,'#ffe1e3']])+'<g id="rose-art" data-anatomy="rose-curled-petals">'+rose+'</g><g id="pinkLily-art" data-anatomy="lilium-six-tepals">'+lily+'</g>');
+  const bud=document.querySelector('#bud-art');
+  bud.setAttribute('data-anatomy','lilium-closed-bud');
+  bud.innerHTML='<path d="M0 22C-15 11-16-8-8-23Q-4-32 1-37Q9-31 13-20C20-3 15 16 0 22Z" fill="url(#bud)" stroke="#75874f" stroke-width=".7"/><path d="M0 19Q-5-2 1-37Q9-30 11-18Q13 4 0 19Z" fill="#d8dfb1" stroke="#9baa71" stroke-width=".55"/><path d="M-12-13Q-11-1-4 12Q-6-7-1-30Q-7-25-12-13Z" fill="#c4d29b" opacity=".82"/><path d="M1-32Q4-8 1 17M-8-23Q-12-4-3 13M9-22Q15-4 6 13" fill="none" stroke="#91a06b" stroke-width=".6" stroke-linecap="round"/><path d="M0 23Q-11 18-12 8Q-6 13 0 18Q7 13 12 8Q11 18 0 23Z" fill="#80965b" stroke="#627745" stroke-width=".65"/>';
+  // Compound sprays: shared curved branches, then short secondary pedicels.
+  // All artwork stays in the original local coordinate system and keeps its existing identity.
+  function compoundSpray(group, baseY, branches, flower){
+    for (const [root, tips] of branches) {
+      const [rx,ry]=root;
+      group.append(element('path',{d:`M0 ${baseY}Q${rx*.42} ${ry+13} ${rx} ${ry}`,fill:'none',stroke:'#71845c','stroke-width':1.05,'stroke-linecap':'round'}));
+      for (const [x,y] of tips) {
+        group.append(element('path',{d:`M${rx} ${ry}Q${(rx+x)*.5} ${y+8} ${x} ${y}`,fill:'none',stroke:'#84936c','stroke-width':.62,'stroke-linecap':'round'}));
+        for(const [dx,dy,scale] of [[-3.4,-.4,.83],[0,-3,1],[3.2,1,.73]]) {
+          group.append(element('path',{d:`M${x} ${y+3}Q${x+dx*.35} ${y+1} ${x+dx} ${y+dy}`,fill:'none',stroke:'#8c9a73','stroke-width':.42}));
+          const head=element('g',{transform:`translate(${x+dx} ${y+dy}) scale(${scale})`});
+          flower(head);
+          group.append(head);
+        }
+      }
+    }
+  }
+  // Bearded blue iris, side-facing rather than a radial rosette.
+  const irisDefs=svg.querySelector('defs');
+  irisDefs.insertAdjacentHTML('beforeend',`<linearGradient id="iris-original-standard" x1=".17" y1="1" x2=".65" y2="0"><stop stop-color="#3c438b"/><stop offset=".46" stop-color="#7586c8"/><stop offset="1" stop-color="#b9c9f1"/></linearGradient>
+    <linearGradient id="iris-original-fall" x1=".4" y1="0" x2=".5" y2="1"><stop stop-color="#ede9f5"/><stop offset=".23" stop-color="#a7b5e0"/><stop offset=".58" stop-color="#4d579e"/><stop offset="1" stop-color="#6265b1"/></linearGradient>
+    <g id="iris-original-standard-shape"><path d="M0 3C-6-7-22-13-28-30Q-34-43-24-48Q-27-55-15-52Q-10-62-2-54Q8-61 17-52Q28-55 29-42C34-24 19-8 0 3Z" fill="url(#iris-original-standard)" stroke="#555e9d" stroke-width=".6"/><path d="M0 2Q-7-16-23-34Q-30-43-24-48Q-22-35-9-25Z" fill="#c1cff2" opacity=".72"/><path d="M0-2Q-13-22-17-47M0-2Q-7-30-7-51M0-2Q5-28 7-49M0-2Q14-21 21-41" fill="none" stroke="#c9d3f3" stroke-width=".65" opacity=".78"/></g>
+    <g id="iris-original-fall-shape"><path d="M0-4C-9-4-20 0-25 12C-28 23-19 30-23 39Q-26 49-15 49Q-9 57-2 51Q7 58 15 49Q28 48 26 36C25 22 17 6 0-4Z" fill="url(#iris-original-fall)" stroke="#414b90" stroke-width=".65"/><path d="M0-3C-11-1-19 6-15 14Q-9 23 0 20Q12 23 16 13Q16 5 0-3Z" fill="#f1edf7" opacity=".9"/><path d="M0-2Q-13 11-20 37M0-2Q-10 14-11 44M0-2Q-3 19-2 47M0-2Q6 19 9 45M0-2Q16 15 20 37" fill="none" stroke="#6468ad" stroke-width=".65" opacity=".8"/><path d="M-21 40Q-7 47 3 43Q16 47 26 36Q28 48 15 49Q7 58-2 51Q-9 57-15 49Q-26 49-21 40Z" fill="#9daae1" opacity=".8"/><path d="M0-1Q-1 6 0 13" fill="none" stroke="#d8a13b" stroke-width="3.4" stroke-linecap="round"/><path d="M-1 0l-3 2m3 0l3 2m-4 0l-2 3m3-1l3 2m-4 0l-2 3m3-1l4 2m-4 0l-2 3" fill="none" stroke="#ffe39a" stroke-width="1.4" stroke-linecap="round"/></g>
+    <g id="iris-art" data-anatomy="iris-three-standards-three-falls"><use href="#iris-original-standard-shape" transform="translate(0 -2) rotate(-19) scale(.88 .95)"/><use href="#iris-original-standard-shape" transform="translate(0 -2) rotate(25) scale(.83 .92)"/><use href="#iris-original-standard-shape" transform="translate(0 0) rotate(-2) scale(.68 .8)"/><path d="M0 12Q-12 5-8-4Q0 4 8-4Q11 7 0 12Z" fill="#84936d" stroke="#5f7451" stroke-width=".6"/><use href="#iris-original-fall-shape" transform="rotate(76) scale(.78 .76)"/><use href="#iris-original-fall-shape" transform="rotate(-66) scale(.79 .85)"/><use href="#iris-original-fall-shape" transform="rotate(-8) scale(.91 1)"/></g>`);
   const breath = document.querySelector('#breath-art');
-  for (const [x, y] of [[-29, -13], [-22, -28], [-8, -16], [-3, -39], [11, -29], [21, -37], [22, -12], [35, -21]]) {
-    breath.append(element('path', { d: `M0 28Q${x * .31} 3 ${x} ${y}`, fill: 'none', stroke: '#819163', 'stroke-width': .8 }));
-    for (const [dx, dy, r] of [[-3, 2, 1.9], [0, -2, 2.5], [3, 1, 1.7], [1, 4, 1.6]]) {
-      breath.append(element('circle', { cx: x + dx, cy: y + dy, r, fill: dy < 0 ? '#fff8e5' : '#dedcc0' }));
-    }
+  breath.setAttribute('data-anatomy','gypsophila-compound-panicle');
+  compoundSpray(breath,28,[[[-13,8],[[-29,-13],[-22,-28],[-8,-16]]],[[1,-3],[[-3,-35],[11,-25]]],[[15,7],[[21,-34],[22,-12],[33,-20]]]],head=>{
+    for(let i=0;i<5;i++)head.append(element('ellipse',{cy:-.95,rx:.85,ry:1.25,transform:`rotate(${i*72+12})`,fill:i%2?'#fffbed':'#e9e4d1',stroke:'#c8c9ae','stroke-width':.15}));
+    head.append(element('circle',{r:.48,fill:'#a6a37a'}));
+  });
+  // Aster: two overlapping rings of narrow ray florets and a textured disc.
+  const floralDefs=svg.querySelector('defs');
+  const asterTone=element('linearGradient',{id:'aster-ray-tone',x1:'0',y1:'1',x2:'.45',y2:'0'});
+  for(const [offset,color] of [['0','#c6bb9b'],['.3','#e8e0cb'],['1','#fffdf4']])asterTone.append(element('stop',{offset,'stop-color':color}));
+  floralDefs.append(asterTone);
+  const aster = element('g', { id:'aster-art','data-anatomy':'aster-ray-disc-florets' });
+  for(const [count,scale,phase] of [[19,1,0],[16,.74,8]])for(let i=0;i<count;i++){
+    const localScale=scale*(.92+(i%5)*.035);
+    aster.append(element('path',{d:'M-1.25-4.6C-3.7-10.2-4.1-18.2-1.3-21.5Q1.1-23 2.8-20.2C4-15.1 2.6-9.3 1.1-4.6Z',transform:`rotate(${phase+i*360/count}) scale(${localScale})`,fill:'url(#aster-ray-tone)',stroke:'#c9bea4','stroke-width':.28}));
   }
-  // Aster heads use their own white ray florets and yellow disc.
-  const aster = element('g', { id: 'aster-art', fill: '#fff9e9', stroke: '#d8ceb0', 'stroke-width': .7 });
-  for (let angle = 0; angle < 360; angle += 24) {
-    aster.append(element('ellipse', { cy: -12, rx: 3, ry: 10, transform: `rotate(${angle})` }));
+  aster.append(element('circle',{r:7.2,fill:'#af833b',stroke:'#967037','stroke-width':.45}));
+  for(let i=0;i<43;i++){
+    const a=i*2.3999632297,r=6.1*Math.sqrt(i/43);
+    aster.append(element('circle',{cx:Math.cos(a)*r,cy:Math.sin(a)*r,r:.56+(i%3)*.09,fill:['#efcb67','#d8aa4c','#977033'][i%3]}));
   }
-  aster.append(element('circle', { r: 7, fill: '#cead59' }));
-  svg.querySelector('defs').append(aster);
+  floralDefs.append(aster);
   const statice = document.querySelector('#statice-art');
-  for (const [x, y] of [[-30, -18], [-22, -31], [-4, -45], [14, -35], [25, -27], [36, -20], [4, -19]]) {
-    statice.append(element('path', { d: `M0 34Q${x * .35} -6 ${x} ${y}`, fill: 'none', stroke: '#849368', 'stroke-width': 1.1 }));
-    for (const [dx, dy] of [[-4, 1], [1, -3], [5, 2], [0, 5]]) {
-      statice.append(element('circle', { cx: x + dx, cy: y + dy, r: 2.7, fill: dx < 0 ? '#b193eb' : '#8564c5' }));
-      statice.append(element('circle', { cx: x + dx, cy: y + dy - .6, r: .7, fill: '#ede0ff' }));
-    }
-  }
+  statice.setAttribute('data-anatomy','limonium-branched-cymes');
+  compoundSpray(statice,34,[[[-12,7],[[-29,-18],[-22,-31]]],[[2,-1],[[-4,-41],[14,-35],[4,-19]]],[[17,8],[[25,-27],[33,-20]]]],head=>{
+    for(let i=0;i<5;i++)head.append(element('ellipse',{cy:-1.2,rx:1.15,ry:1.45,transform:`rotate(${i*72+18})`,fill:['#9a79c3','#c1a7df','#7853ab'][i%3],stroke:'#7956a5','stroke-width':.14}));
+    head.append(element('circle',{r:.68,fill:'#f3e3b9'}));
+  });
   function renderAssetPreview(tile,preview){
    const kind=tile.dataset.kind,type=tile.dataset.assetType;
    if(type==='creature'){preview.innerHTML=creatureArt(kind,'catalog-'+kind);const halo=preview.querySelector('[data-halo]');if(halo)halo.setAttribute('opacity','.55');}
@@ -788,7 +882,7 @@ try {
       const tile=entry.target, preview=tile.querySelector('svg');
       renderAssetPreview(tile,preview);tileObserver.unobserve(tile);
     }
-  },{root:controls.kind,rootMargin:'100px'}):null;
+  },{rootMargin:'100px'}):null;
   for (const [kind, name] of Object.entries(kinds)) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -802,7 +896,7 @@ try {
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
     const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[kind]?.category)?'-80 -80 160 160':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
-    if(!tileObserver || !catalog[kind])preview.append(flowerArt(kind));
+    if(!tileObserver)preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
     button.append(preview, label);
@@ -821,7 +915,7 @@ try {
       controls.status.textContent = `${name} added.`;
     });
     controls.kind.append(button);
-    if(tileObserver && catalog[kind])tileObserver.observe(button);
+    if(tileObserver)tileObserver.observe(button);
   }
   const dynamicGroups=[['Woodland animals',woodlandSpecies,'creature'],['Butterflies & moths',species,'creature'],['Garden creatures',['firefly',...gardenSpecies],'creature'],['Botanical ornaments',Object.keys(ornamentNames),'ornament']];
   for(const [category,keys,type] of dynamicGroups)for(const kind of keys){
@@ -836,8 +930,20 @@ try {
   // Public curated inspiration: no user upload, no private data, use the actual authored composition.
   const gallery=document.getElementById('inspiration-grid'),galleryPanel=document.getElementById('inspiration-panel');
   const templateOccasion=document.getElementById('inspiration-occasion');
-  function populateInspiration(){gallery.replaceChildren();let visible=0;
-  for(const [id,preset] of Object.entries(curatedPresets)){if(templateOccasion.value!=='all'&&templateOccasion.value!==preset.occasion)continue;visible++;const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233'};art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));const stemsPreview=element('g',{});for(const [,x,y] of preset.layout)stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);const paper=element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60',stroke:'#81674f','stroke-width':2});art.append(paper);for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(flowerArt(kind,v??'face'));art.append(g);}const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);}
+  function renderInspirationArt(art,preset){
+   const colors={cream:'#eadcc2',forest:'#243a30',rose:'#d9b6c3',sage:'#7d927a',gallery:'#3b3233',white:'#fff',night:'#172238'};
+   art.append(element('rect',{width:480,height:600,fill:colors[preset.background]||'#243a30'}));
+   const basket=preset.wrap==='wicker-basket',paperFill=preset.wrap==='ivory'?'#eee3c8':preset.wrap==='pixel-pink'?'#ca8ca3':preset.wrap==='mesh'?'#b7a78a':'#b28b60';
+   if(basket){art.append(element('path',{d:'M108 396C105 248 172 224 240 224C309 224 375 248 372 396',fill:'none',stroke:'#a78557','stroke-width':18}));art.append(element('ellipse',{cx:240,cy:391,rx:149,ry:36,fill:'#5f492e',stroke:'#b68b55','stroke-width':4}));}
+   else art.append(element('path',{d:'M238 500Q58 435 45 269Q75 169 157 135Q241 88 325 135Q422 176 440 267Q432 414 238 500Z',fill:paperFill,stroke:'#a98b62','stroke-width':2}));
+   const stemsPreview=element('g',{});for(const [kind,x,y] of preset.layout)if(!giftProduct(kind))stemsPreview.append(element('path',{d:'M'+x+' '+y+'Q240 420 240 492',fill:'none',stroke:'#6f7b4f','stroke-width':2.5}));art.append(stemsPreview);
+   if(!basket)art.append(element('path',{d:'M50 323Q240 410 430 323Q360 441 259 493L280 575Q240 590 195 575L221 493Q116 442 50 323Z',fill:paperFill,stroke:'#81674f','stroke-width':2}));
+   for(const [kind,x,y,a,v,scale=1] of preset.layout){const g=element('g',{transform:'translate('+x+' '+y+') rotate('+a+') scale('+scale+')'});g.append(giftProduct(kind)?element('use',{href:'#'+sceneFaceKey(kind)+'-art','pointer-events':'none'}):flowerArt(kind,v??'face'));art.append(g);}
+   if(basket){art.append(element('use',{href:'#wicker-basket-face'}));art.append(element('path',{d:'M91 391Q240 429 389 391',fill:'none',stroke:'#d5ae75','stroke-width':8}));}
+  }
+  const inspirationObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){const card=entry.target;renderInspirationArt(card.querySelector('svg'),curatedPresets[card.dataset.preset]);inspirationObserver.unobserve(card);}},{rootMargin:'160px'}):null;
+  function populateInspiration(){inspirationObserver?.disconnect();gallery.replaceChildren();let visible=0;
+  for(const [id,preset] of Object.entries(curatedPresets)){if(templateOccasion.value!=='all'&&templateOccasion.value!==preset.occasion)continue;visible++;const card=document.createElement('button');card.type='button';card.className='inspiration-card';card.dataset.preset=id;const art=element('svg',{viewBox:'0 0 480 600','aria-hidden':'true'});const title=document.createElement('span');title.textContent=preset.name;card.append(art,title);card.addEventListener('click',()=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});});gallery.append(card);if(inspirationObserver)inspirationObserver.observe(card);else renderInspirationArt(art,preset);}
   document.getElementById('inspiration-count').textContent=visible+' designs';}
   templateOccasion.addEventListener('change',populateInspiration);
   galleryPanel.addEventListener('toggle',()=>{if(galleryPanel.open&&!gallery.childElementCount)populateInspiration();});
@@ -854,11 +960,13 @@ try {
   controls.kind.addEventListener('click',event=>{const tile=event.target.closest('button[data-asset-id]');if(!tile)return;const id=tile.dataset.assetId;assetChoice.value=id;recent=[id,...recent.filter(k=>k!==id)].slice(0,24);persistKeys('bouquet:recent',recent);syncAssetChoice();if(libraryMode.value==='recent')filterCatalog();});
   favoriteButton.addEventListener('click',()=>{const id=assetChoice.value;if(!byId.has(id))return;favorites=favorites.includes(id)?favorites.filter(k=>k!==id):[...favorites,id];persistKeys('bouquet:favorites',favorites);syncAssetChoice();filterCatalog();});
   document.getElementById('asset-download').addEventListener('click',()=>{const tile=byId.get(assetChoice.value);if(!tile)return;const standalone=element('svg',{viewBox:tile.querySelector('svg').getAttribute('viewBox'),width:512,height:512});const preview=element('g',{});renderAssetPreview(tile,preview);standalone.append(defs.cloneNode(true),preview);const a=document.createElement('a'),url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(standalone)],{type:'image/svg+xml'}));a.href=url;a.download='bouquet-'+tile.dataset.assetType+'-'+tile.dataset.kind+'.svg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);});
+  const catalogReset=document.getElementById('catalog-reset'),catalogCategory=document.getElementById('catalog-category'),catalogSearch=document.getElementById('catalog-search');
   const filterCatalog=()=>{
     const category=document.getElementById('catalog-category').value;
     const query=document.getElementById('catalog-search').value.trim().toLowerCase();
-    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query)||!matchesOccasion(button.dataset,occasion.value)||(libraryMode.value==='favorites'&&!favorites.includes(button.dataset.assetId))||(libraryMode.value==='recent'&&!recent.includes(button.dataset.assetId));if(!button.hidden)visible++;}controls.kind.scrollTop=0;document.getElementById('catalog-count').textContent=visible?visible+' assets':'0 assets — no matches. Try another search or category.';
+    let visible=0;for(const button of controls.kind.children){button.hidden=!matchesAsset(button.dataset,category,query)||!matchesOccasion(button.dataset,occasion.value)||(libraryMode.value==='favorites'&&!favorites.includes(button.dataset.assetId))||(libraryMode.value==='recent'&&!recent.includes(button.dataset.assetId));if(!button.hidden)visible++;}controls.kind.scrollTop=0;const filtered=category!=='All'||query!==''||occasion.value!=='all'||libraryMode.value!=='all';catalogReset.disabled=!filtered;document.getElementById('catalog-count').textContent=visible?visible+' of '+tiles.length+' assets':'0 of '+tiles.length+' assets — no matches.';
   };
+  catalogReset.addEventListener('click',()=>{catalogCategory.value='All';catalogSearch.value='';occasion.value='all';libraryMode.value='all';filterCatalog();catalogSearch.focus({preventScroll:true});});
   document.getElementById('catalog-category').addEventListener('change',filterCatalog);
   document.getElementById('catalog-search').addEventListener('input',filterCatalog);libraryMode.addEventListener('change',filterCatalog);occasion.addEventListener('change',filterCatalog);filterCatalog();
   for(const action of ['group','ungroup','left','right','up','down','mirror'])document.getElementById('layer-'+action).addEventListener('click',()=>editLayers(action));
@@ -976,7 +1084,20 @@ try {
   });
   const shareField=document.getElementById('share-url'),shareStatus=document.getElementById('share-status'),openShare=document.getElementById('open-share-url');
   function designState(){const state=stateSnapshot();delete state.selectedIndex;return {v:1,...state};}
-  async function generateShare(view='edit'){const url=new URL(location.href),data=designState();url.searchParams.delete('view');if(view==='gift')url.searchParams.set('view','gift');url.hash='bouquet='+encodeURIComponent(JSON.stringify(data));if(url.hash.length>30000)url.hash='bouquet-z='+await compactDesign(data);if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');shareField.value=url.href;openShare.href=url.href;openShare.hidden=false;return url.href;}
+  async function buildShareUrl(view='edit',data=designState()){const url=new URL(location.href);url.searchParams.delete('view');if(view==='gift')url.searchParams.set('view','gift');url.hash='bouquet='+encodeURIComponent(JSON.stringify(data));if(url.hash.length>30000)url.hash='bouquet-z='+await compactDesign(data);if(url.hash.length>30000)throw Error('This design is too large for a link. Save the design JSON instead.');return url.href;}
+  async function generateShare(view='edit'){const url=await buildShareUrl(view);shareField.value=url;openShare.href=url;openShare.hidden=false;return url;}
+  // Preview uses the real recipient renderer, never the clipboard or hosted service.
+  const previewDialog=document.getElementById('gift-preview-dialog'),previewStage=document.getElementById('gift-preview-stage'),previewStatus=document.getElementById('gift-preview-status'),previewOpen=document.getElementById('gift-preview-open'),previewPhone=document.getElementById('gift-preview-phone'),previewDesktop=document.getElementById('gift-preview-desktop'),previewRestart=document.getElementById('gift-preview-restart');
+  let previewGeneration=0,previewUrl='';
+  function setPreviewSize(size){previewStage.dataset.size=size;previewPhone.setAttribute('aria-pressed',String(size==='phone'));previewDesktop.setAttribute('aria-pressed',String(size==='desktop'));}
+  function mountGiftPreview(url){const frame=document.createElement('iframe');frame.id='gift-preview-frame';frame.title='Recipient gift preview';frame.referrerPolicy='no-referrer';frame.src=url;previewStage.replaceChildren(frame);}
+  previewPhone.addEventListener('click',()=>setPreviewSize('phone'));
+  previewDesktop.addEventListener('click',()=>setPreviewSize('desktop'));
+  previewRestart.addEventListener('click',()=>{if(previewUrl)mountGiftPreview(previewUrl);});
+  document.getElementById('gift-preview-close').addEventListener('click',()=>previewDialog.close());
+  previewDialog.addEventListener('close',()=>{syncAmbientMotion();previewGeneration++;previewUrl='';previewStage.replaceChildren();previewStatus.textContent='';previewRestart.disabled=true;previewOpen.focus({preventScroll:true});});
+  previewOpen.addEventListener('click',async()=>{if(previewDialog.open)return;const generation=++previewGeneration;previewRestart.disabled=true;setPreviewSize('phone');previewDialog.showModal();syncAmbientMotion();previewStatus.textContent='Preparing preview…';try{const url=await buildShareUrl('gift');if(generation!==previewGeneration||!previewDialog.open)return;previewUrl=url;mountGiftPreview(url);previewStatus.textContent='';previewRestart.disabled=false;}catch(error){if(generation===previewGeneration&&previewDialog.open)previewStatus.textContent=error.message||'Could not prepare preview.';}});
+
   document.getElementById('share-bouquet').addEventListener('click',async()=>{
     try{const url=await generateShare();try{await navigator.clipboard.writeText(url);shareStatus.textContent='Link copied. Anyone with it can reopen this design.';}catch{shareField.focus();shareField.select();shareStatus.textContent='Select and copy the generated URL.';}}
     catch(e){shareStatus.textContent=e.message;}
@@ -1082,7 +1203,7 @@ try {
        const revealArt=document.getElementById('gift-reveal-art');let revealFrame=0;revealArt.innerHTML=packagingSvg(giftReveal,0);
        // Static simple reveal has no moving flap: crop unused artboard space without altering geometry.
        if(giftReveal==='simple'){const seal=revealArt.querySelector('svg');seal.setAttribute('viewBox','26 111 308 169');seal.setAttribute('width','308');seal.setAttribute('height','169');}
-       panel.hidden=false;preview.hidden=true;note.textContent=message;edit.hidden=true;
+       panel.hidden=false;preview.hidden=true;syncAmbientMotion();note.textContent=message;edit.hidden=true;
        const studio=document.querySelector('.studio'),header=document.querySelector('main > header'),presentation=document.createElement('div'),stationery=document.createElement('div');
        presentation.id='recipient-presentation';stationery.id='recipient-stationery';
        header.before(presentation);presentation.append(stationery,panel);stationery.append(header,studio);
@@ -1113,10 +1234,10 @@ try {
        };
        refreshSections();
        const editUrl=new URL(location.href);editUrl.searchParams.delete('view');edit.href=editUrl.href;const footer=document.createElement('footer');footer.id='recipient-colophon';presentation.after(footer);footer.append(edit);
-       const completeReveal=()=>{cancelAnimationFrame(revealFrame);panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;meaningCard.hidden=!meaningRows.length;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-photo-album').hidden=!giftPhotos.length;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;document.getElementById('gift-story-actions').hidden=true;refreshSections();preview.focus({preventScroll:true});};
+       const completeReveal=()=>{cancelAnimationFrame(revealFrame);panel.classList.remove('opening');panel.removeAttribute('aria-busy');preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;meaningCard.hidden=!meaningRows.length;note.hidden=!message;document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;document.getElementById('gift-play-music').hidden=giftMusic==='none';document.getElementById('gift-voice').hidden=!giftVoice;document.getElementById('gift-photo').hidden=!giftPhoto;document.getElementById('gift-photo-album').hidden=!giftPhotos.length;document.getElementById('gift-ink').hidden=!giftInk.length;document.getElementById('gift-view').classList.add('revealed');edit.hidden=false;reveal.hidden=true;document.getElementById('gift-story-actions').hidden=true;refreshSections();syncAmbientMotion();preview.focus({preventScroll:true});};
        const storyText={en:['Your flowers','A personal letter','Your keepsake','Next chapter','Show everything'],hi:['आपके फूल','एक निजी पत्र','आपकी यादगार','अगला भाग','सब दिखाएं'],es:['Tus flores','Una carta personal','Tu recuerdo','Siguiente capítulo','Mostrar todo'],ja:['あなたの花','手紙','思い出','次の章','すべて表示']}[giftLanguage];
        const chapter=document.getElementById('gift-chapter'),actions=document.getElementById('gift-story-actions'),next=document.getElementById('gift-next'),skip=document.getElementById('gift-skip');let stage=0;next.textContent=storyText[3];skip.textContent=storyText[4];
-       function advanceStory(){stage++;panel.classList.add('revealed');reveal.hidden=true;preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;chapter.hidden=false;chapter.textContent=stage+' / 3 · '+storyText[stage-1];note.hidden=!message;actions.hidden=false;if(stage>=2){document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;}if(stage>=3){completeReveal();chapter.textContent='3 / 3 · '+storyText[2];}else{refreshSections();next.focus({preventScroll:true});}}
+       function advanceStory(){stage++;panel.classList.add('revealed');reveal.hidden=true;preview.hidden=false;document.documentElement.classList.add('recipient-opened');recipientSubtitle.hidden=true;chapter.hidden=false;chapter.textContent=stage+' / 3 · '+storyText[stage-1];note.hidden=!message;actions.hidden=false;if(stage>=2){document.getElementById('gift-full-letter').hidden=!letter;document.getElementById('gift-from').hidden=!senderName;}if(stage>=3){completeReveal();chapter.textContent='3 / 3 · '+storyText[2];}else{refreshSections();syncAmbientMotion();next.focus({preventScroll:true});}}
        next.addEventListener('click',advanceStory);skip.addEventListener('click',()=>{stage=2;advanceStory();});
        reveal.addEventListener('click',()=>{if(panel.classList.contains('revealed'))return;if(panel.classList.contains('opening')){completeReveal();return;}if(giftReveal==='story'){advanceStory();return;}if(giftReveal==='simple'||motionPreference.matches){completeReveal();return;}panel.classList.add('opening');panel.setAttribute('aria-busy','true');reveal.textContent=recipientCopy[9];const start=performance.now();let last=-Infinity;const tick=now=>{const seconds=(now-start)/1000;if(seconds>=OPEN_SECONDS||motionPreference.matches){completeReveal();return;}if(now-last>=32){revealArt.innerHTML=packagingSvg(giftReveal,seconds);last=now;}revealFrame=requestAnimationFrame(tick);};revealFrame=requestAnimationFrame(tick);});
       }
@@ -1126,8 +1247,11 @@ try {
    const workspace=document.querySelector('.studio'),focusMode=document.getElementById('canvas-focus-mode'),workspaceNav=document.getElementById('workspace-nav');
    const navWords={en:['Arrange','Assets','Wrap','Motion','Message','Save','Share','Pin preview','Unpin preview'],hi:['रचना','सामग्री','रैप','गति','संदेश','सहेजें','साझा करें','प्रीव्यू पिन करें','प्रीव्यू हटाएं'],es:['Arreglo','Elementos','Papel','Movimiento','Mensaje','Guardar','Compartir','Fijar vista','Soltar vista'],ja:['配置','素材','包装','動き','メッセージ','保存','共有','プレビュー固定','固定解除']};
    const syncWorkspaceLanguage=()=>{const lang=document.getElementById('editor-language').value,words=navWords[lang]||navWords.en;workspaceNav.lang=lang;workspaceNav.querySelectorAll('button').forEach((b,i)=>b.textContent=words[i]);focusMode.textContent=words[focusMode.getAttribute('aria-pressed')==='true'?8:7];};
-   focusMode.addEventListener('click',()=>{const pinned=focusMode.getAttribute('aria-pressed')!=='true';focusMode.setAttribute('aria-pressed',String(pinned));workspace.classList.toggle('canvas-focused',pinned);syncWorkspaceLanguage();if(pinned)workspace.scrollIntoView({block:'start'});});
-   workspaceNav.addEventListener('click',event=>{const button=event.target.closest('button[data-jump]');if(!button)return;const target=document.getElementById(button.dataset.jump);if(!target)return;if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest'});});
+   function setWorkspaceSection(id){workspace.dataset.workspaceSection=id;for(const section of workspace.querySelectorAll('[data-workspace-section]'))section.classList.toggle('workspace-section-current',section.dataset.workspaceSection===id);for(const button of workspaceNav.querySelectorAll('button[data-jump]')){if(button.dataset.jump===id)button.setAttribute('aria-current','true');else button.removeAttribute('aria-current');}}
+   setWorkspaceSection('arrangement');
+   document.getElementById('mobile-create').addEventListener('click',()=>workspaceNav.querySelector('[data-jump="arrangement"]').click());
+   focusMode.addEventListener('click',()=>{const pinned=focusMode.getAttribute('aria-pressed')!=='true';focusMode.setAttribute('aria-pressed',String(pinned));workspace.classList.toggle('canvas-focused',pinned);syncWorkspaceLanguage();if(pinned){if(workspace.dataset.workspaceSection==='living-panel')livingPanel.open=true;workspace.querySelector('.controls').scrollTop=0;workspace.scrollIntoView({block:'start'});}});
+   workspaceNav.addEventListener('click',event=>{const button=event.target.closest('button[data-jump]');if(!button)return;const target=document.getElementById(button.dataset.jump);if(!target)return;setWorkspaceSection(button.dataset.jump);if(target.tagName==='DETAILS'){target.open=true;target.querySelector('summary')?.focus({preventScroll:true});}else target.focus({preventScroll:true});target.scrollIntoView({block:'start',inline:'nearest'});});
    document.getElementById('editor-language').addEventListener('change',syncWorkspaceLanguage);syncWorkspaceLanguage();
    initGuide({templates:curatedPresets,names:kinds,designState,applyTemplate:id=>{controls.arrangement.value=id;controls.arrangement.dispatchEvent(new Event('change'));document.getElementById('preview').scrollIntoView({block:'start'});},applyMessage:(target,value)=>{const input=document.getElementById(target==='card'?'gift-message':'gift-letter');input.value=value;input.dispatchEvent(new Event('change'));input.focus({preventScroll:true});}});
    const savedKey='bouquet-studio:saved:v1',savedName=document.getElementById('saved-design-name'),savedChoice=document.getElementById('saved-design-choice'),savedLoad=document.getElementById('saved-design-load'),savedDelete=document.getElementById('saved-design-delete'),savedStatus=document.getElementById('saved-design-status');

@@ -63,7 +63,7 @@ export function bowMarkup(id){
   if(id==='lace')art+=repeat(17,i=>'<circle cx="'+(-64+i*8)+'" cy="'+(-18+Math.abs(i-8)*1.2)+'" r="3" fill="#fffdf1" stroke="'+dark+'" stroke-width=".5"/>')+l('M-61 -7Q-39 2 -13 1M13 1Q39 2 61 -7',light,2);
   if(id==='velvet')art+=l('M-65 -15Q-32 -10 -7 -1M65 -15Q32 -10 7 -1',c[1],4,.55);
  }
- art+=p('M-10 -7Q0 -11 9 -7Q15 2 8 12Q0 16 -10 9Z',dark,'opacity=".4"')+p('M-9 -8Q-2 -13 7 -9Q12 -2 8 10Q0 13 -9 7Q-13 0 -9 -8Z','url(#'+gid+'-knot)',edge)+l('M-6 -7Q-3 0 -6 7M-2 -9Q1 -2 -1 9M3 -9Q6 -2 4 8',light,.95,.68)+l('M-8 7Q0 12 8 10',dark,.7,.8);
+ art+=p('M-15 3Q-7 0 0 4Q8 0 16 4Q12 17 1 18Q-11 17 -15 3Z',dark,'opacity=".28"')+p('M-10 -7Q0 -11 9 -7Q15 2 8 12Q0 16 -10 9Z',dark,'opacity=".4"')+p('M-9 -8Q-2 -13 7 -9Q12 -2 8 10Q0 13 -9 7Q-13 0 -9 -8Z','url(#'+gid+'-knot)',edge)+l('M-6 -7Q-3 0 -6 7M-2 -9Q1 -2 -1 9M3 -9Q6 -2 4 8',light,.95,.68)+l('M-8 7Q0 12 8 10',dark,.7,.8)+l('M-8 -6Q-4 -8 0 -7M4 -7Q8 -5 9 -1',light,1.4,.85)+l('M-7 2Q0 5 7 2',dark,.6,.55);
  if(id==='pearl'){defs+='<radialGradient id="'+gid+'-pearl" cx=".3" cy=".25" r=".8"><stop stop-color="#fffef3"/><stop offset=".5" stop-color="#e8d9c8"/><stop offset="1" stop-color="#96869b"/></radialGradient>';art+='<circle r="7" fill="url(#'+gid+'-pearl)" stroke="#b3a798" stroke-width=".8"/><circle cx="-2" cy="-2" r="2.5" fill="#fff"/>';}
  if(id==='organza')art='<g opacity="'+materialOpacity+'">'+art+'</g>';
  return defs+'<g id="bow-art-'+id+'" transform="translate(238 492)">'+art+'</g>';

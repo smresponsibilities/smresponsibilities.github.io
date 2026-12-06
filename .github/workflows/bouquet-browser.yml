@@ -162,3 +162,35 @@ jobs:
           path: artifacts/bouquet/woodland-benchmark/
           if-no-files-found: ignore
           retention-days: 7
+
+  blind-asset-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Capture complete source-hidden catalog
+        env:
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-blind-browser.test.mjs
+      - name: Upload anonymous images only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-blind-sheets
+          path: artifacts/bouquet-blind/sheets/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload separate identity key and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-blind-key
+          path: artifacts/bouquet-blind/key/
+          if-no-files-found: error
+          retention-days: 7

@@ -36,7 +36,7 @@ function fruit(key){
   const lit=clamp(-.48*u-.52*v+.70*z),tone=clamp(.13+.78*lit+.065*Math.sin(x*.56+y*.19)+.09*(rnd(i,7)-.5));
   const t=Math.round(tone*31)/31,body=mix('#5a1627','#ea9276',t);
   const shadow=mix('#481322','#a74642',Math.round(t*24)/24),highlight=mix('#a23d43','#f5b29a',Math.round(t*24)/24);
-  const inset=cell.map(q=>lerp(center,q,.91)),peak=[x-.23*z,y-.33*z];
+  const inset=cell.map(q=>lerp(center,q,.93)),peak=[x-.29*z,y-.39*z];
   add(fills,body,roundPolygon(inset));
   // Two facets follow the actual irregular cell boundary. The raised peak
   // catches the upper-left light; lower-right valleys stay in shadow.
@@ -52,7 +52,7 @@ function fruit(key){
   }
  }
  const layers=(map,opacity)=>[...map].map(([c,d])=>p(d,c,'none',0,opacity)).join('');
- return '<defs><radialGradient id="'+key+'" cx=".29" cy=".23" r=".86"><stop stop-color="#dc8c70"/><stop offset=".48" stop-color="#b64b4b"/><stop offset=".78" stop-color="#7c2736"/><stop offset="1" stop-color="#481723"/></radialGradient><clipPath id="'+key+'c"><path d="'+silhouette+'"/></clipPath></defs>'+p(silhouette,'url(#'+key+')','#74303a',.36)+'<g clip-path="url(#'+key+'c)" data-rind-relief="projected">'+layers(fills,1)+layers(shadows,.43)+layers(lights,.48)+line(grainDark,'#4d1725',.19,.36)+line(grainLight,'#f1ac8a',.18,.48)+'</g>';
+ return '<defs><radialGradient id="'+key+'" cx=".29" cy=".23" r=".86"><stop stop-color="#dc8c70"/><stop offset=".48" stop-color="#b64b4b"/><stop offset=".78" stop-color="#7c2736"/><stop offset="1" stop-color="#481723"/></radialGradient><clipPath id="'+key+'c"><path d="'+silhouette+'"/></clipPath></defs>'+p(silhouette,'url(#'+key+')','#74303a',.36)+'<g clip-path="url(#'+key+'c)" data-rind-relief="projected">'+layers(fills,1)+layers(shadows,.47)+layers(lights,.55)+line(grainDark,'#4d1725',.19,.36)+line(grainLight,'#f1ac8a',.18,.48)+'</g>';
 }
 function twig(){
  // Uneven taper, branch collar, small snapped side shoot and bark grain.
