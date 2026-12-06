@@ -8,6 +8,7 @@ const aliases=Object.freeze({
   "lopBunny": "rabbit bunny lop hare",
   "lychee": "litchi leechee fruit",
   "watermelon": "water melon fruit slice wedge tarbooz tarbuj",
+  giftRasmalai:"ras malai rassmalai indian sweet mithai chhena",giftWatermelonSlushie:"water melon slush frozen drink juice ice tarbooz",giftCheese:"cheddar swiss cheese wedge",giftChilli:"chili pepper mirch red chilli",giftPizza:"vegetarian pizza slice capsicum mushroom olive",giftVeggieFingers:"burger king bk veggie strips vegetable fingers crispy snack",giftHeels:"high heel heels stilettos shoes pink bow pumps footwear",
   "ladybird": "ladybug lady beetle",
   "bumblebee": "bumble bee",
   "honeybee": "honey bee",
