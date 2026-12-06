@@ -105,7 +105,7 @@ function undersideWing(w,key,kind){
  if(kind==='swallowtail')marks+=lines('M13 -12L22 -25M28 -13L39 -35M23 12L35 23',base,3)+eye(32,27,3,['#725340','#be8150','#e8bd7d']);
  if(kind==='luna')marks+=w.marks;
  if(kind==='rosyMaple')marks+=p('M30 -35Q44 -39 49 -28L43 -17L35 -24Z','#cc9b9b')+p('M28 6Q43 12 36 24L23 29L25 22Z','#ca9994');
- let h='';for(let i=0;i<115;i++){const x=5+i*23%62,y=-49+i*41%103;h+='M'+x+' '+y+'q1 -1 2 -1.5';}
+ let h='';for(let i=0;i<185;i++){const x=5+i*23%62,y=-49+i*41%103;h+='M'+x+' '+y+'q1 -1 2 -1.5';}
  return '<g clip-path="url(#'+key+'-clip)">'+p(w.hind,base)+p(w.fore,base)+p(shape,inner)+
  '<g opacity=".42">'+lines(h,light,.6)+'</g>'+lines(w.veins,kind==='morpho'?'#6b5141':'#8c7858',.8)+marks+'</g>';
 }
@@ -119,12 +119,14 @@ function butterflyWing(w,key,kind){
  let grain='';for(let i=0;i<310;i++){const x=4+(i*37%67),y=-50+(i*29%107),len=1.3+(i%5)*.28,a=Math.atan2(y-2,x+4),dx=Math.cos(a)*len,dy=Math.sin(a)*len;grain+='M'+x+' '+y+'q'+(dx*.4-dy*.17).toFixed(2)+' '+(dy*.4+dx*.17).toFixed(2)+' '+dx.toFixed(2)+' '+dy.toFixed(2);}
  const wash='<g clip-path="url(#'+key+'-clip)" opacity=".30"><path d="'+w.fore+' '+w.hind+'" fill="url(#'+key+'-pigment)"/></g>';
  const scales='<g clip-path="url(#'+key+'-clip)" opacity=".32">'+lines(grain,pigment,.55)+'</g>';
+ const sector={monarch:'M8 0Q17 -19 27 -27M15 12Q21 20 23 28M26 12Q33 18 38 25',morpho:'M6 -2Q24 -26 44 -40M8 2Q28 -11 52 -24M9 10Q27 11 43 17M12 17Q24 27 34 31',swallowtail:'M6 2Q20 -20 39 -37M11 9Q23 4 39 9M32 25Q39 34 44 41',paintedLady:'M10 -3Q18 -16 24 -17M28 -23Q33 -29 40 -31M12 13Q21 18 25 25',cabbageWhite:'M7 0Q21 -22 37 -37M10 8Q21 10 36 15M13 14Q18 22 24 27',peacock:'M8 0Q20 -16 28 -23M13 10Q20 15 22 24',luna:'M6 0Q27 -20 49 -34M8 8Q22 8 37 8M25 25Q28 39 37 49',rosyMaple:'M7 -3Q15 -20 29 -30M8 8Q19 17 24 22M34 -30Q42 -25 44 -18'}[kind];
+ const wingRibs='<g clip-path="url(#'+key+'-clip)" opacity="'+(kind==='morpho'?.56:.39)+'">'+lines(sector,pigment,.72)+'</g>';
  const extra=kind==='monarch'?dots([[49,-37,1],[51,-30,.9],[47,-23,1],[44,-17,.8],[39,12,.9],[38,21,1],[29,29,.9]],'#f8e9cc'):kind==='paintedLady'?p('M20 -18L28 -23L31 -18L26 -12L19 -12Z','#735044')+p('M32 8L36 13L31 18L26 13Z','#8e5846'):kind==='peacock'?lines('M32 -32Q44 -39 48 -27M26 10Q38 5 43 18','#e5b480',1.2):kind==='luna'?lines('M26 26Q28 39 38 50','#e8ebc8',1.1):'';
  const hue=kind==='morpho'?'#55d0ef':kind==='luna'?'#dceba8':kind==='rosyMaple'?'#f2a6b7':kind==='monarch'?'#f7b74e':kind==='swallowtail'?'#f6d46f':kind==='peacock'?'#e78652':kind==='paintedLady'?'#e6a36b':'#f6f1dc';
  const sheen='<g clip-path="url(#'+key+'-clip)" opacity="'+(kind==='morpho'?.48:.21)+'">'+p(w.fore+' '+w.hind,'url(#'+key+'-sheen)')+'</g>';
  const rim='<g clip-path="url(#'+key+'-clip)" opacity=".42">'+lines(w.fore,hue,1.1)+lines(w.hind,hue,.9)+'</g>';
  return p(w.hind,w.base,ink,.9)+p(w.fore,w.base,ink,.9)+w.pigment+wash+extra+sheen+scales+rim+
- tone+texture+lines(w.veins,ink,.67)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
+ tone+texture+wingRibs+lines(w.veins,ink,.67)+ '<g opacity=".42">'+lines(w.hatch,'#f4e2b7',.5)+'</g>'+w.marks+
  '<g opacity=".34">'+lines(w.fore,'#f6e3c5',.42)+lines(w.hind,'#f6e3c5',.42)+'</g>';
 }
 function body(w){
@@ -148,13 +150,13 @@ export function creatureArt(kind,key=kind){
   const gradient=(name,colors)=>'<radialGradient id="'+id+'-'+name+'" cx=".28" cy=".18" r=".96">'+colors.map((color,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+color+'"/>').join('')+'</radialGradient>';
   const defs='<defs>'+gradient('wing',['#f3f1d5','#c5d4bc','#759387'])+gradient('shell',['#b0a274','#675b42','#302a25'])+gradient('neck',['#e2bd71','#b97d45','#654333'])+gradient('body',['#d8bc83','#7a6644','#4b4134'])+gradient('lamp',['#fffcd2','#f8ea89','#b7bb54'])+'</defs>';
   const wing=p('M1 -6C9 -18 24 -16 27 -5C29 8 16 15 2 7Z',paint('wing'),'#697d6c',.48)+lines('M2 -4Q12 -7 25 -4M7 -7L15 -14M10 -6L20 -10M14 -6L24 0M6 1Q14 5 21 10M11 4L17 0M16 7L24 5','#849e88',.45)+lines('M2 -4Q12 -7 25 -4M6 1Q14 5 21 10','#fff0cf',.22);
-  const shell=p('M0 -9C6 -12 8 -7 7 1L5 9Q2 12 0 7Z',paint('shell'),ink,.48)+lines('M1 -7Q4 -8 4 0L3 7M3 -7Q6 -6 6 0L5 5','#c1ae7b',.36)+lines('M2 -5L3 5M5 -4L5 4','#433c2d',.28);
+  const shell=p('M0 -9C6 -12 8 -7 7 1L5 9Q2 12 0 7Z',paint('shell'),ink,.48)+lines('M1 -7Q4 -8 4 0L3 7M3 -7Q6 -6 6 0L5 5','#c1ae7b',.36)+lines('M2 -5L3 5M5 -4L5 4','#433c2d',.28)+Array.from({length:12},(_,i)=>{const y=-6+i*.95;return lines('M1.2 '+y.toFixed(2)+'q1.6 -.5 2.3 -.2','#d0bd89',.22);}).join('');
   return defs+'<g data-halo="" opacity="0"><circle cy="9" r="24" fill="url(#living-firefly-halo)"/></g>'+
    '<g data-wing="left"><g transform="scale(-1 1)">'+wing+'</g></g><g data-wing="right">'+wing+'</g>'+
    lines('M-4 -5L-10 -7L-13 -2M4 -5L10 -7L13 -2M-5 0L-13 5L-14 9M5 0L13 5L14 9M-4 5L-9 11L-7 15M4 5L9 11L7 15',ink,.82)+
    p('M-5 -7C-8 -1 -6 9 -4 13Q0 17 4 13C6 9 8 -1 5 -7Z',paint('body'),ink,.65)+
    lines('M-5 2Q0 4 5 2M-5 6Q0 8 5 6M-4 10Q0 12 4 10','#9f9362',.5)+
-   '<g data-lantern="">'+p('M-4 7Q0 9 4 7L4 12Q0 16 -4 12Z',paint('lamp'),'#a1a457',.35)+lines('M-3 11Q0 13 3 11','#fff9b8',.38)+'</g>'+
+   '<g data-lantern="">'+p('M-4 7Q0 9 4 7L4 12Q0 16 -4 12Z',paint('lamp'),'#a1a457',.35)+lines('M-3 11Q0 13 3 11M-3.1 8.4Q0 10 3.1 8.4','#fff9b8',.38)+'</g>'+
    '<g transform="scale(-1 1)">'+shell+'</g>'+shell+
    p('M-6 -8C-7 -13 -3 -15 0 -15C4 -15 7 -12 6 -8Q0 -5 -6 -8Z',paint('neck'),ink,.55)+
    p('M-3 -13Q0 -14 3 -13L2 -9L-2 -9Z','#594335','none')+dots([[-2.6,-14,.8],[2.6,-14,.8]],'#24241f')+
