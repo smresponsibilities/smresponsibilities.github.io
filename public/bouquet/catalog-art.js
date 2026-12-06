@@ -1,5 +1,5 @@
-import {reconstructedArt} from './reconstructed-gift-art.js?v=1';
-import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=13';
+import {reconstructedArt} from './reconstructed-gift-art.js?v=2';
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=14';
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js?v=2';
 import {expandedReliefArt,legacyRelief} from './relief-library.js?v=6';
