@@ -26,4 +26,9 @@ jobs:
           export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
           test -n "$CHROMIUM_PATH"
           node --test tests/clickless-lab.browser.mjs
+      - name: Firefox and WebKit desktop regression
+        run: |
+          npx playwright-core install --with-deps firefox webkit
+          CLICKLESS_BROWSER=firefox node --test tests/clickless-lab.browser.mjs
+          CLICKLESS_BROWSER=webkit node --test tests/clickless-lab.browser.mjs
       - run: npm run build
