@@ -1064,7 +1064,7 @@ function finishGreenery(id,c,key,dim=false){
   for(let k=0;k<heads.length;k++){const [x,y,a,s]=heads[k];support+=stem(`M0 76Q${xy(x*.35,35)} ${xy(x,y)}`,2,false);let h=p('M0 1C-9-8-17-26-15-42Q-14-61-2-77Q7-65 13-46C19-26 11-9 0 1Z',f,'none',.1,.72),parts=['','',''];for(let j=0;j<365;j++){const t=rnd(j,k+9),v=rnd(j,k+31)*2-1,w=17*Math.sin(Math.PI*t)**.72,xx=w*v,yy=-77*t,dx=Math.sign(v)*(4+rnd(j,15)*8)*(1-t*.43),dy=5+rnd(j,16)*10;parts[j%3]+=`M${xy(xx*.56,yy+4)}Q${xy(xx,yy)} ${xy(xx+dx,yy-dy)}`;}h+=l(parts[0],c[0],.41,.45)+l(parts[1],c[1],.52,.76)+l(parts[2],c[2],.5,.9);art+=g(h,x,y,a,s);}
   support+=`<g data-leaf-form="strap">`+p('M0 76Q-22 62-37 44Q-15 55 0 76Z',mix(c[0],'#889264',.48))+p('M0 76Q17 60 29 37Q20 65 0 76Z',mix(c[0],'#889264',.54))+'</g>';
  }else throw Error(id);
- return `<defs>${defs}</defs><g id="${key}-art"><g data-attachment="botanical" data-joint="0 76" data-greenery-refinement="${id}">${support}${art}</g></g>`;
+ return `<defs>${defs}</defs><g id="${key}-art"><g data-attachment="botanical" data-joint="0 76" data-greenery-refinement="${id}"${dim?` data-relief-source="${id}"`:""}>${support}${art}</g></g>`;
 }
 
 export function assetMarkup(id,options={}){
