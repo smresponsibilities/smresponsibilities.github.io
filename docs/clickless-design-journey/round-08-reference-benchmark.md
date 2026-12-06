@@ -610,3 +610,64 @@ Page order: wordmark and short purpose → one striking mythic/technology collag
 - Verified initial full grid, prefix narrowing, refinement, key-held nudge/release, backspace, cancel, free movement/click, reset, mobile on-screen keys, grayscale switch, no horizontal overflow, no uncaught page errors during primary suite. A transient viewport resize during full-page capture originally reset the model; fixed by resetting only when practice-surface dimensions actually change. Local file navigation was blocked by Chromium policy; tests used set_content with exact saved HTML, no public deployment.
 - Visual assessment: desktop/mobile contact sheets inspected. First study captures simple editorial structure but the archer is a rough geometric vector, not sufficiently rich Nous-caliber archival/halftone artwork. Several other studies share the same five-target arrangement and common overlay; their individual interaction/graphic systems need more distinct refinements. Study 6 desktop hierarchy needs tightening. Mobile on-screen keys are functional but small and numerous; no device hardware audit. The semantic element-hint feature remains separate and unshipped; no live native interaction claims.
 - The dozens of earlier research ideas are not all implemented. Do not treat a functional test pass as visual acceptance. No design is approved; prior rejections preserved. Next batch should develop genuinely differentiated art plates, overlay variants and task-specific structures using real browser screenshots, with particular priority to the Hindu-inspired Nous homepage direction. No merge, production deployment, or native changes.
+
+
+## Round 10 — complete named-direction atlas, preliminary specimens
+
+[Interactive atlas](round-10/atlas.html), committed at `6b165daaa7a0fa77235852223e539a93328b93f6`. All 45 explicitly named or grouped proposed directions from extensions 1–9 now have a selectable preliminary visual/interaction study. Earlier rejected Rounds 01–07 are not revived. Individual cited sources are inputs to these studies, not a promise of a website per reference. Existing Round 09 is preserved.
+
+| # | Direction | Mechanism / visual plate | Layout |
+|---:|---|---|---|
+| 1 | Collection Cabinet | objects / cabinet | split |
+| 2 | Weaving Grammar | weave / loom | wide |
+| 3 | Movement Score | path / score | side |
+| 4 | Wayfinding | route / signs | split |
+| 5 | Chord School | grid / chord | side |
+| 6 | Counterform | type / counter | wide |
+| 7 | Resonance Print | print / resonance | split |
+| 8 | Moving Relief | relief / relief | side |
+| 9 | Window Within Window | nested / window | wide |
+| 10 | Three Acts | modes / triptych | side |
+| 11 | Route Marks | route / routes | split |
+| 12 | Paper Register | nested / register | side |
+| 13 | Concrete Address | type / poem | wide |
+| 14 | Constraint Garden | weave / garden | split |
+| 15 | Object Sentence | sentence / strips | side |
+| 16 | Quiet Mechanism | quiet / mechanical | split |
+| 17 | Living Specification | print / spec | wide |
+| 18 | Reactive Alphabet | reactive / alphabet | wide |
+| 19 | Figure/Ground Switch | grid / figure | split |
+| 20 | Conditional Print | print / conditional | side |
+| 21 | Object Orchestra | objects / orchestra | wide |
+| 22 | Boundary Game | boundary / boundary | split |
+| 23 | Magnetic Preview | magnetic / magnetic | side |
+| 24 | Hinged Context | nested / hinge | split |
+| 25 | Incised / Reserved | grid / pottery | wide |
+| 26 | Context Frieze | frieze / frieze | wide |
+| 27 | Local Insignia | objects / insignia | side |
+| 28 | Relational Aperture | semantic / graph | split |
+| 29 | Impossible Workshop | print / workshop | wide |
+| 30 | Threshold Imprint | nested / threshold | wide |
+| 31 | Threefold Register | modes / threefold | split |
+| 32 | Still Center | grid / center | side |
+| 33 | Letter Archive | reactive / archive | wide |
+| 34 | Working Antiquity | restore / antiquity | split |
+| 35 | Alchemical Release | print / alchemy | side |
+| 36 | Lakshya | grid / aim | poster |
+| 37 | Rekha | path / line | poster |
+| 38 | Pramana | grid / evidence | poster |
+| 39 | ASTRA | grid / archer | poster |
+| 40 | VAYU | path / wind | poster |
+| 41 | TRIVIKRAMA | nested / scale | poster |
+| 42 | SANJAYA | semantic / vision | poster |
+| 43 | MANTHAN | print / churn | poster |
+| 44 | VISHVAKARMA | restore / craft | poster |
+| 45 | Epic Editorial | grid / epic | poster |
+
+- 45 studies × 2 Chromium viewports (1280×900 and 390×844): 90/90 checks passed using programmatically dispatched DOM button clicks for all studies, with 300 outer hints, 30 after prefix, backspace, cancel, refinement and intended-target selection, artwork undo, free movement, grayscale, reset and no overflow/uncaught page errors.
+- 18/18 additional focused checks with browser keyboard simulation and actual control clicks: local semantic hint selection and cancellation (four studies per viewport), crossing requires explicit confirmation, nearest-target preview requires explicit confirmation, contrast toggle preserves addresses, held refinement key nudge/release, free movement trace.
+- 124 local JPEG screenshots generated: 90 idle viewport screenshots, 32 active/refine field screenshots across eight representative studies on each viewport, 2 gallery captures. Both contact sheets inspected. Full mobile device audit, exhaustive state screenshots per study, and accessibility audit not complete. Browser tests used set_content and locally captured HTML, not a deployed site.
+- The atlas is an exploration tool, not 45 independent production-ready websites. It shares one existing grid model, four layout families, five overlay treatments and reusable procedural graphic/interaction primitives. Several related directions remain visually too close (nested rectangles, repeated object compositions). Epic Editorial and ASTRA still have rough vector archer artwork; they do not meet the requested Nous Research art quality. Other mythic release plates remain largely abstract. Chord School is a sequential-address lesson only, not implemented simultaneous chords. Specialized metaphors are limited to local demo interactions, not native feature claims; the detailed original art and task-specific mechanisms are still incomplete in some studies.
+- Native Homerow-inspired feature is already isolated in [Clickless PR #10](https://github.com/smresponsibilities/clickless/pull/10) (`a14ceeea79db842e6cfe8b78a0a9e5586d55bd02`, draft/open). No duplicate PR or changes to native runtime in this round. The native PR remains only core hint-session scaffolding, without accessibility-provider integration or validated native behavior.
+- No merge, production changes, deployment, or owner approval. Next review: prioritize genuinely independent compositions and richer original mythology artwork, then compare visual and task-specific states rather than counting prototypes.
+
