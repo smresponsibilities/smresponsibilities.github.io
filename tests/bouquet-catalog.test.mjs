@@ -12,10 +12,10 @@ const clean=markup=>{
  assert.equal(ids.length,new Set(ids).size);
  for(const ref of markup.matchAll(/(?:url\(#([^)]+)\)|href="#([^"]+)")/g))assert.ok(ids.includes(ref[1]??ref[2]),'missing '+(ref[1]??ref[2]));
 };
-test('all 183 catalog assets and supported palette and growth variants produce self-contained vector artwork',()=>{
- assert.equal(Object.keys(catalog).length,226);
+test('all 227 catalog assets and supported palette and growth variants produce self-contained vector artwork',()=>{
+ assert.equal(Object.keys(catalog).length,227);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Flowers').length,44);
- assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,14);
+ assert.equal(Object.values(catalog).filter(a=>a.category==='Greenery').length,15);
  assert.equal(Object.values(catalog).filter(a=>a.category==='Accessories').length,13);
  for(const [id,a] of Object.entries(catalog)){
   assert.ok(a.size>0);
@@ -141,12 +141,12 @@ test('lychee crown has only red rind and the support ends inside the fruit',()=>
 
 test('three relief flowers are distinct projected petal studies and lychee has a thin bark support',()=>{const entries=Object.entries(catalog).filter(([id,a])=>a.category==='3D flowers'&&!a.source);assert.equal(entries.length,3);for(const [id] of entries){const a=assetMarkup(id);clean(a);assert.ok(a.includes('data-relief-flower="'+id+'"'));assert.ok(a.length>100000&&a.length<350000);assert.equal(a,assetMarkup(id));}assert.ok(assetMarkup('lychee').includes('data-bark="jagged" transform="scale(.58 1)"'));});
 
-test('every original static asset has a separate dimensional counterpart or approved lychee relief',()=>{
+test('every original static asset has a separate dimensional counterpart or a shared fruit relief',()=>{
  const sources=[...Object.keys(catalog).filter(id=>!catalog[id].category.startsWith('3D')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[id].category)), ...original];
- assert.equal(sources.length,89);assert.equal(Object.keys(reliefFor).length,89);
- for(const id of sources){const target=reliefFor[id];assert.ok(target&&catalog[target],id);if(id!=='lychee')assert.notEqual(target,id);const a=assetMarkup(target);clean(a);assert.ok(a.includes('data-joint="0 76"'),id);if(catalog[target].source)assert.ok(a.includes('data-relief-source="'+id+'"'),id);assert.ok(a.length<350000,id);}
+ assert.equal(sources.length,90);assert.equal(Object.keys(reliefFor).length,90);
+ for(const id of sources){const target=reliefFor[id];assert.ok(target&&catalog[target],id);if(!['lychee','watermelon'].includes(id))assert.notEqual(target,id);else assert.equal(target,id);const a=assetMarkup(target);clean(a);assert.ok(a.includes('data-joint="0 76"'),id);if(catalog[target].source)assert.ok(a.includes('data-relief-source="'+id+'"'),id);assert.ok(a.length<350000,id);}
  for(const [group,count] of [['3D flowers',60],['3D greenery',15],['3D accessories',13]])assert.equal(Object.values(catalog).filter(a=>a.category===group).length,count);
- assert.equal(new Set(Object.values(reliefFor)).size,89);
+ assert.equal(new Set(Object.values(reliefFor)).size,90);
 });
 
 import {matchesAsset} from '../public/bouquet/gallery-search.js';
@@ -369,3 +369,5 @@ test('refined botanical signatures preserve unique morphology and deterministic 
 test('all gift arrangements use authored depth and the basket contents sit within its cavity',()=>{const gifts=Object.entries(curatedPresets).filter(([id])=>id.startsWith('beauty')||id.startsWith('gift'));assert.equal(gifts.length,14);for(const [id,p] of gifts){assert.equal(p.authoredDepth,true,id);const products=p.layout.filter(row=>row[0].startsWith('makeup')||row[0].startsWith('gift'));assert.ok(products.length>=5,id);assert.ok(p.layout.length-products.length>=10,id);if(id==='beautyBasket')assert.ok(products.every(([,x,y])=>x>=110&&x<=370&&y>=280&&y<=405));else assert.ok(products.every(([,x,y])=>x>=110&&x<=365&&y>=140&&y<=350));}});
 
 test('gift silhouette families have distinct authored botanical geometry',()=>{const gifts=Object.values(curatedPresets).filter(p=>p.authoredDepth);assert.equal(gifts.length,14);assert.equal(new Set(gifts.map(p=>p.compositionFamily)).size,8);for(const p of gifts)assert.ok(p.layout.length<=60);const families=new Map();for(const p of gifts){const shapes=p.layout.filter(r=>!r[0].startsWith('makeup')&&!r[0].startsWith('gift')).map(r=>r.slice(1,4));families.set(p.compositionFamily,JSON.stringify(shapes));}assert.equal(new Set(families.values()).size,8);});
+
+ test('watermelon slice has real rind, cut flesh, seeds and a shared mounted identity',()=>{const a=assetMarkup('watermelon'),b=assetMarkup('watermelon',{key:'second-watermelon'});clean(a);clean(b);assert.equal(a,assetMarkup('watermelon'));assert.ok(a.includes('data-watermelon-fruit="slice"'));assert.ok(a.includes('data-watermelon-flesh=""'));assert.equal((a.match(/data-watermelon-seed=/g)||[]).length,14);assert.ok(a.includes('data-local-support=""'));assert.ok(a.includes('d="M0 76Q'));assert.deepEqual(jointFor('watermelon'),[0,76,0,1]);assert.equal(reliefFor.watermelon,'watermelon');assert.ok(a.length<100000);for(const id of [...a.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]))assert.ok(!b.includes('id="'+id+'"'));const item={kind:'watermelon',assetType:'stem',assetName:'Watermelon slice',category:'Greenery'};for(const category of ['All','Greenery','2D assets','3D assets','3D greenery'])assert.ok(matchesAsset(item,category,'fruit'));assert.ok(matchesAsset(item,'All','tarbooz'));assert.ok(!matchesAsset(item,'Living assets',''));});
