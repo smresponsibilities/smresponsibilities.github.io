@@ -60,6 +60,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['pampas','Pampas grass','plume',['#a48b65','#d7c3a1','#f8eed5'],188],
 ['berry','Berry sprig','berry',['#7d273d','#bd5262','#f2a7a5'],148],
 ['lychee','Lychee','lychee',['#762d36','#bf5358','#f2b39a'],58],
+['watermelon','Watermelon slice','watermelon',['#ae3649','#e86b76','#ffb5a0'],112],
 ['dustyMiller','Dusty miller','fern',['#667d78','#9daea3','#dae0cf'],154],
 ['ivy','Trailing ivy','ivy',['#284d39','#6d905b','#b7ca8c'],180],
 ['monstera','Monstera','monstera',['#214e38','#588c51','#a8ba74'],164],
@@ -89,7 +90,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['reliefAnemone','3D anemone','relief',['#65273b','#df657a','#ffe3d1'],110],
 ].forEach(v=>add(...v,'3D flowers'));
 // Separate IDs keep old saved bouquets and 2D artwork unchanged.
-export const reliefFor={rose:'reliefRose',dahlia:'reliefDahlia',anemone:'reliefAnemone',lychee:'lychee'};
+export const reliefFor={rose:'reliefRose',dahlia:'reliefDahlia',anemone:'reliefAnemone',lychee:'lychee',watermelon:'watermelon'};
 const originals=[...Object.entries(catalog).filter(([,a])=>!a.category.startsWith('3D')).map(([id,a])=>[id,a.name,a.category,a.colors,a.size]),...legacyRelief];
 for(const [source,name,category,colors,size] of originals){
  if(reliefFor[source])continue;
@@ -1068,9 +1069,41 @@ function finishGreenery(id,c,key,dim=false){
  return `<defs>${defs}</defs><g id="${key}-art"><g data-attachment="botanical" data-joint="0 76" data-greenery-refinement="${id}"${dim?` data-relief-source="${id}"`:""}>${support}${art}</g></g>`;
 }
 
+
+ // A cut red watermelon wedge, with a curved peel and a visible rear cut plane.
+ // The support meets the established joint at (0,76); it is separated behind
+ // the fruit in the editor just like the other rear-mounted botanical artwork.
+ function watermelonArt(key){
+  const K='melon-'+key, U=s=>'url(#'+K+'-'+s+')';
+  const face='M-48 -19Q-2 -22 48 -16C44 10 24 34 -1 35C-26 35 -43 12 -48 -19Z';
+  const peel='M-55 -23Q-3 -27 55 -20C51 15 28 43 -1 44C-30 43 -49 17 -55 -23Z';
+  const pith='M-51 -21Q-2 -25 51 -18C47 13 26 39 -1 40C-29 39 -46 15 -51 -21Z';
+  const gradient=(s,stops,rad=false)=>'<'+(rad?'radialGradient':'linearGradient')+' id="'+K+'-'+s+'" '+(rad?'cx=".36" cy=".15" r=".90"':'x1=".1" y1="0" x2=".86" y2="1"')+'>'+stops.map(([t,c])=>'<stop offset="'+t+'" stop-color="'+c+'"/>').join('')+'</'+(rad?'radialGradient':'linearGradient')+'>';
+  const defs='<defs>'+gradient('peel',[[0,'#8cad54'],[.43,'#538343'],[1,'#254c34']])+gradient('pith',[[0,'#faf0c7'],[.59,'#e2e6b4'],[1,'#a9bd78']])+gradient('flesh',[[0,'#ffafa1'],[.27,'#ed7979'],[.62,'#d94b5a'],[1,'#ae3649']],true)+gradient('back',[[0,'#f69d8e'],[.68,'#d75a65'],[1,'#a93d4b']])+gradient('seed',[[0,'#88634c'],[.38,'#543631'],[1,'#2d2627']])+gradient('skin',[[0,'#467b43'],[.55,'#355f39'],[1,'#23452e']])+'<clipPath id="'+K+'-fleshclip"><path d="'+face+'"/></clipPath><clipPath id="'+K+'-peelclip"><path d="'+peel+'"/></clipPath></defs>';
+  const support='<g data-attachment="botanical" data-joint="0 76" data-local-support="">'+path('M-1.3 76Q-1.9 54 -1.1 35L1.1 35Q1.8 55 1.3 76Z','#9f8058','stroke="#735b41" stroke-width=".45"')+line('M0 76Q-.4 54 0 35','#d2b58a',.52,.86)+'</g>';
+  // A thin rear wedge is displaced upward and right, giving real thickness.
+  let body=path('M-55 -23L-47 -29Q4 -33 62 -26C57 8 35 37 6 38L-1 44Q31 44 48 19Q60 0 62 -26L55 -20C51 15 28 43 -1 44C-30 43 -49 17 -55 -23Z',U('skin'),'stroke="#355739" stroke-width=".72"')+
+    path('M-55 -23L-47 -29Q4 -33 62 -26L55 -20Q-3 -27 -55 -23Z',U('back'),'stroke="#aa4d50" stroke-width=".55"')+
+    line('M-47 -29Q4 -32 60 -26','#ffd2ad',.65,.65)+
+    path(peel,U('peel'),'stroke="#315539" stroke-width=".85"');
+  let stripes='';
+  for(let i=0;i<13;i++){const a=(i+.5)*Math.PI/13,x=q(-55*Math.cos(a)),y=q(-21+65*Math.sin(a)),x2=q(-46*Math.cos(a)),y2=q(-20+54*Math.sin(a));stripes+=path('M'+q(x-1.3)+' '+y+'Q'+q((x+x2)/2-1)+' '+q((y+y2)/2)+' '+q(x2-1)+' '+y2+'L'+q(x2+1)+' '+q(y2-.7)+'Q'+q((x+x2)/2+1.5)+' '+q((y+y2)/2)+' '+q(x+1.4)+' '+y+'Z','#315f3c','opacity=".72"');}
+  body+='<g clip-path="url(#'+K+'-peelclip)">'+stripes+'</g>'+path(pith,U('pith'),'stroke="#8fa45e" stroke-width=".45"')+path(face,U('flesh'),'stroke="#ca5f63" stroke-width=".55"');
+  let grain='',fibers='';
+  for(let i=0;i<620;i++){const x=q(-50+100*rnd(i,31)),y=q(-23+62*rnd(i,32));grain+='M'+x+' '+y+'q'+q(.25+rnd(i,33)*.45)+' '+q(-.6-rnd(i,34)*.65)+' '+q(.62+rnd(i,35)*.85)+' '+q(-.3-rnd(i,36)*.45);}
+  for(let i=0;i<23;i++){const a=Math.PI*(i+.5)/23,x=q(-44*Math.cos(a)),y=q(-18+50*Math.sin(a));fibers+='M'+q(x*.24)+' '+q(-16+((y+18)*.20))+'Q'+q(x*.64)+' '+q(-15+(y+18)*.55)+' '+x+' '+y;}
+  body+='<g clip-path="url(#'+K+'-fleshclip)" data-watermelon-flesh="">'+line(grain,'#ffe0bd',.39,.44)+line(fibers,'#ffb2a0',.50,.37);
+  // Two uneven radial seed rows, with tapered seeds oriented away from the core.
+  const seeds=[[-31,-7,.79],[-19,-9,.93],[-6,-7,.86],[10,-8,.92],[24,-5,.85],[34,0,.74],[-26,8,.84],[-13,14,.95],[1,17,.96],[14,14,.87],[27,9,.86],[-14,25,.68],[0,28,.72],[13,23,.68]];
+  for(let i=0;i<seeds.length;i++){const [x,y,s]=seeds[i],a=q(Math.atan2(-x,y+25)*180/Math.PI+(rnd(i,42)-.5)*16);body+=g(path('M0 -4C-2.6 -1.4 -3.1 1.7 -1.1 3.3Q1.2 4.7 2.3 1.7Q2.9 -.6 0 -4Z',U('seed'),'stroke="#5d3834" stroke-width=".35"')+line('M-.8 -1.9Q-1.6 .7 -.8 2.2','#c89976',.48,.67),'translate('+x+' '+y+') rotate('+a+') scale('+s+')').replace('<g ','<g data-watermelon-seed="" ');}
+  body+=line('M-46 -18Q-2 -21 46 -15','#ffc7ae',.73,.66)+'</g>'+line('M-50 -19C-43 13 -26 37 -1 39Q25 38 43 12','#f5edc6',.53,.62);
+  return defs+support+'<g data-watermelon-fruit="slice">'+body+'</g>';
+ }
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
+ if(id==='watermelon')return '<g id="'+key+'-art">'+watermelonArt(key)+'</g>';
  if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  if(options.stage!=='bud'&&options.stage!=='half'&&['calla','craspedia','delphinium','stock','anthurium','cosmos','strawflower','queenAnne'].includes(id))return round8Artwork(id,c,key);
  if(options.stage!=='bud'&&options.stage!=='half'&&['lilyValley','hibiscus','zinnia'].includes(id))return round11Artwork(id,c,key);
