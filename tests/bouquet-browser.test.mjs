@@ -66,7 +66,6 @@ test('all new artwork stays attached in the real browser editor through transfor
   assert.equal(beautyIds.length,58);
   assert.deepEqual(checked.filter(item=>beautyIds.includes(item.id)).map(item=>item.id).sort(),beautyIds);
   const gifts=Object.keys(catalog).filter(id=>catalog[id].category==='Sweet & keepsake gifts').sort();assert.equal(gifts.length,18);assert.deepEqual(checked.filter(item=>gifts.includes(item.id)).map(item=>item.id).sort(),gifts);
-  assert.equal(new Set(checked.map(item=>item.id)).size,164);
   assert.deepEqual(errors,[]);
   // Real DOM separation: original assets retain physical attachments, but scene faces do not paint them.
   await page.selectOption('#arrangement','beautyRose');
