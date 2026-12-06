@@ -373,19 +373,20 @@ function foliage(id,key,c){
  const leaf=(len,w,i,form='point')=>surface(c,-Math.PI/2,len,w,0,5,4,form,i);
  const botanicalLeaf=(L,W,i,kind)=>{
   const N=n,point=(x,y)=>N(x)+' '+N(y),profile=kind==='silverEucalyptus'?'coin':kind==='eucalyptus'?'sickle':kind==='ivy'?'ivy':kind==='dustyMiller'?'lobed':kind==='fern'?'pinna':kind==='olive'?'lance':'blade';
-  const tip=profile==='sickle'?W*1.9:0;
+  const revised=['foliageArc','ivy','ruscus','trailingVine','fern'].includes(kind),tip=profile==='sickle'?W*1.9:kind==='trailingVine'?W*.27:0;
   let d;
   if(profile==='coin')d='M0 0C'+point(-W*.95,-L*.15)+' '+point(-W*1.18,-L*.55)+' '+point(-W*.56,-L*.82)+'Q'+point(0,-L*1.10)+' '+point(W*.63,-L*.82)+'C'+point(W*1.14,-L*.55)+' '+point(W*.93,-L*.15)+' 0 0Z';
   else if(profile==='ivy')d='M0 0Q'+point(-W*.6,-L*.09)+' '+point(-W,-L*.30)+'L'+point(-W*.52,-L*.44)+'L'+point(-W*.9,-L*.78)+'L'+point(-W*.30,-L*.68)+'L0 '+N(-L)+'L'+point(W*.31,-L*.66)+'L'+point(W*.87,-L*.77)+'L'+point(W*.51,-L*.42)+'L'+point(W,-L*.28)+'Q'+point(W*.46,-L*.06)+' 0 0Z';
   else if(profile==='lobed'||profile==='pinna'){
-   const steps=profile==='lobed'?18:12,points=[];for(let j=0;j<=steps;j++){const t=j/steps,w=W*Math.sin(Math.PI*t)**.72*(j%2?(profile==='lobed'?.3:.46):1)*(1+.08*Math.sin(j*2));points.push([-w,-L*t]);}
+   const steps=profile==='lobed'?18:24,points=[];for(let j=0;j<=steps;j++){const t=j/steps,w=W*Math.sin(Math.PI*t)**.72*(j%2?(profile==='lobed'?.3:.46):1)*(1+.08*Math.sin(j*2));points.push([-w,-L*t]);}
    for(let j=steps-1;j>=0;j--){const t=j/steps,w=W*Math.sin(Math.PI*t)**.72*(j%2?(profile==='lobed'?.3:.46):1)*(1+.08*Math.sin(j*2+1));points.push([w,-L*t]);}
    const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];d='M'+xy(mid(points.at(-1),points[0]))+points.map((a,j)=>'Q'+xy(a)+' '+xy(mid(a,points[(j+1)%points.length]))).join('')+'Z';
-  }else d='M0 0C'+point(-W*.94,-L*.29)+' '+point(tip-W,-L*.65)+' '+point(tip,-L)+'C'+point(tip+W*.73,-L*.64)+' '+point(W*.91,-L*.27)+' 0 0Z';
+  }else d='M0 0C'+point(-W*(kind==='ruscus'?.78:.94),-L*.29)+' '+point(tip-W,-L*.65)+' '+point(tip,-L)+'C'+point(tip+W*.73,-L*.64)+' '+point(W*.91,-L*.27)+' 0 0Z';
   let veins='';for(let j=1;j<=5;j++){const t=j/7,ww=W*Math.sin(Math.PI*t)*(profile==='lobed'?.55:.75),x=tip*t*t,y=-L*t;veins+='M'+point(x,y)+'Q'+point(x-ww*.44,y-L*.07)+' '+point(x-ww,y-L*.15)+'M'+point(x,y)+'Q'+point(x+ww*.42,y-L*.07)+' '+point(x+ww,y-L*.15);}
   if(profile==='ivy')veins+='M0 0L'+point(-W*.64,-L*.28)+'M0 0L'+point(W*.64,-L*.28)+'M0 0L'+point(-W*.52,-L*.65)+'M0 0L'+point(W*.52,-L*.65);
   const mid='M0 0Q'+point(tip*.25,-L*.54)+' '+point(tip,-L);
   let detail='';if(profile==='lobed'){for(let j=1;j<17;j++){const t=j/18,x=W*Math.sin(t*Math.PI)*.22*Math.sin(j*4),y=-L*t;detail+=line('M'+point(x,y)+'l.65 -.9',c[2],.5,.8);}}else if(profile==='sickle'){for(let j=1;j<9;j++){const t=j/10,x=tip*t*t,y=-L*t;detail+=line('M'+point(x,y)+'q'+N(-W*.35)+' -2 '+N(-W*.6)+' -4',c[2],.5,.7);}}
+  if(revised){let fine='';for(let j=1;j<=7;j++){const t=j/9,y=-L*t,x=tip*t*t,ww=W*Math.sin(Math.PI*t)*(kind==='fern'?.54:.65);fine+='M'+point(x,y)+'Q'+point(x-ww*.42,y-L*.05)+' '+point(x-ww,y-L*.10)+'M'+point(x,y)+'Q'+point(x+ww*.42,y-L*.05)+' '+point(x+ww,y-L*.10);}const fold='M0 0Q'+point(-W*.14,-L*.50)+' '+point(tip,-L)+'Q'+point(W*.31,-L*.53)+' 0 0Z';detail+=p(fold,c[0],'none',.1,.16)+line(fine,c[2],.28,.55);if(kind==='ivy')detail+=line('M0 0Q'+point(-W*.4,-L*.30)+' '+point(-W*.52,-L*.44)+'M0 0Q'+point(W*.4,-L*.30)+' '+point(W*.51,-L*.42),c[0],.52,.42);}
   return '<g data-leaf-profile="'+profile+'">'+p(d,url(K+'f'),c[0],.48)+p(d,url(K+'s'),'none',.1,.24)+line(mid,c[0],.80,.52)+line(mid,c[2],.34,.85)+line(veins,c[2],.32,.67)+line(d,c[2],.28,.48)+detail+'</g>';
  };
  if(id==='monstera'){
@@ -408,7 +409,7 @@ function foliage(id,key,c){
  for(let i=0;i<count;i++){
   const t=i/(count-1),[x,y]=reliefAxis(.20+.77*t,curved);
   for(const side of (paired?[-1,1]:[i%2?-1:1])){
-   const L=(id==='fern'?42:id==='olive'?35:id==='silverEucalyptus'?27:id==='eucalyptus'?46:42)*(1-.55*t),W=(id==='fern'?6:id==='olive'?5:id==='silverEucalyptus'?14:id==='eucalyptus'?7:id==='ivy'?18:id==='dustyMiller'?14:9)*(1-.36*t),angle=side*(id==='fern'?68:51)+8*Math.sin(i);
+   const L=(id==='fern'?42:id==='olive'?35:id==='silverEucalyptus'?27:id==='eucalyptus'?46:id==='ruscus'?46:id==='foliageArc'?38:id==='trailingVine'?43:42)*(1-.55*t),W=(id==='fern'?6:id==='olive'?5:id==='silverEucalyptus'?14:id==='eucalyptus'?7:id==='ivy'?18:id==='dustyMiller'?14:id==='ruscus'?6.4:id==='trailingVine'?10.2:id==='foliageArc'?7.1:9)*(1-.36*t),angle=side*(id==='fern'?72-17*t:id==='ruscus'?48:id==='foliageArc'?58:id==='trailingVine'?46:51)+8*Math.sin(i);
    stems+=wood('M'+n(x)+' '+n(y)+'l'+(side*3)+' -3',1.05);
    blades+=g(botanicalLeaf(L,W,i,id),x+side*3,y-3,angle);
   }
