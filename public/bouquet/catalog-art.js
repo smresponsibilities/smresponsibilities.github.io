@@ -1036,12 +1036,44 @@ function round11Artwork(id,c,key){
  return `<defs>${defs}</defs><g id="${key}-art" data-r11-profile="${id}"><g data-attachment="botanical" data-joint="0 76" data-local-support="">${support}</g>${art}</g>`;
 }
 
+function finishGreenery(id,c,key,dim=false){
+ const n=v=>+v.toFixed(2),xy=(x,y)=>n(x)+' '+n(y),mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join(''),rnd=(i,s)=>((Math.sin(i*127.1+s*311.7)*43758.5453)%1+1)%1;
+ const p=(d,f,s='none',w=.5,o=1)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" opacity="${o}" stroke-linecap="round" stroke-linejoin="round"/>`,l=(d,s,w,o=1)=>p(d,'none',s,w,o),g=(a,x,y,angle=0,s=1)=>`<g transform="translate(${n(x)} ${n(y)}) rotate(${n(angle)}) scale(${n(s)})">${a}</g>`,e=(x,y,rx,ry,f,s='none',w=.4)=>`<ellipse cx="${n(x)}" cy="${n(y)}" rx="${n(rx)}" ry="${n(ry)}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;
+ const uid='r15-'+key;let defs='',support='',art='';
+ const grad=(suffix,stops,rad=false,attrs)=>{const tag=rad?'radialGradient':'linearGradient',k=uid+'-'+suffix;defs+=`<${tag} id="${k}" ${attrs??(rad?'cx=".29" cy=".25" r=".82"':'x1=".12" y1=".85" x2=".88" y2=".08"')}>${stops.map(([t,f])=>`<stop offset="${t}" stop-color="${f}"/>`).join('')}</${tag}>`;return 'url(#'+k+')';};
+ const stem=(d,w=2.6,green=true)=>l(d,green?'#405d37':'#796648',w)+l(d,green?'#94ad6d':'#cdb991',w*.42,.9);
+ const blade=(L,W,form,angleSeed)=>{const coin=form==='coin',tip=coin?0:W*.12,d=coin?`M0 0C${xy(-W*.9,-L*.08)} ${xy(-W*1.2,-L*.42)} ${xy(-W*.88,-L*.7)}Q${xy(-W*.49,-L*.98)} ${xy(0,-L)}C${xy(W*.94,-L*.99)} ${xy(W*1.33,-L*.35)} ${xy(W*.65,-L*.12)}Q${xy(W*.32,0)} 0 0Z`:`M0 0C${xy(-W*.52,-L*.25)} ${xy(-W,-L*.64)} ${xy(tip,-L)}C${xy(W*.84,-L*.68)} ${xy(W*.72,-L*.28)} 0 0Z`;const fill=grad('leaf-'+angleSeed,[[0,c[0]],[.38,c[1]],[.68,mix(c[1],c[2],.35)],[1,c[2]]]);let b=p(d,fill,c[0],.45),v='';const mid=`M0 0Q${xy(-W*.12,-L*.5)} ${xy(tip,-L)}`;if(dim)b+=p(`M0 0Q${xy(-W*.12,-L*.5)} ${xy(tip,-L)}C${xy(W*.84,-L*.68)} ${xy(W*.72,-L*.28)} 0 0Z`,grad('fold-'+angleSeed,[[0,c[2]],[.43,c[1]],[1,c[0]]],false,'x1="0" y1="0" x2="1" y2=".4"'),'none',.1,.72);for(let j=1;j<=6;j++){const t=j/8,y=-L*t,x=W*Math.sin(Math.PI*t)*.72;v+=`M${xy(-W*.05,y)}Q${xy(-x*.4,y-L*.05)} ${xy(-x,y-L*.12)}M${xy(-W*.05,y)}Q${xy(x*.4,y-L*.05)} ${xy(x,y-L*.12)}`;}b+=l(mid,c[0],.85,.5)+l(mid,c[2],.42,.86)+l(v,c[2],.37,.68)+l(d,c[2],.32,.52);return `<g data-leaf-form="${coin?'round':'lance'}" data-leaf-profile="${form}">${b}</g>`;};
+ if(id==='silverEucalyptus'||id==='olive'){
+  const coin=id==='silverEucalyptus',count=7;
+  const nodes=Array.from({length:count},(_,i)=>{const t=.2+.77*i/(count-1),u=1-t;return dim?[n(2*u*t*-5+t*t*3),n(u*u*76+2*u*t*14+t*t*-65)]:[n(5*Math.sin(i*.6)),n(57-i*19.3)];});
+  support=stem(dim?'M0 76Q-5 14 3 -65':'M0 76'+nodes.map(([x,y])=>'L'+xy(x,y)).join(''),2.8);
+  for(let i=0;i<count;i++){const [x,y]=nodes[i],t=i/(count-1);for(const side of [-1,1]){const px=n(x+side*(dim?3:5)),py=n(y-3);support+=stem(dim?`M${xy(x,y)}l${side*3} -3`:`M${xy(x,y)}Q${xy((x+px)/2,y-1)} ${xy(px,py)}`,1.15);const L=(coin?30:40)*(1-.54*t),W=(coin?15:5.2)*(1-.37*t);art+=g(blade(L,W,coin?'coin':'lance',i+'-'+side),px,py,side*(coin?57:54)+8*Math.sin(i*1.3),1);}}
+ }else if(id==='berry'||id==='seedPods'){
+  const pod=id==='seedPods',nodes=[[0,76],[-4,53],[-2,35],[4,17],[7,-1],[5,-19],[10,-38],[8,-58]];support=stem('M'+nodes.map(a=>xy(...a)).join('L'),2.8,false);
+  let serial=0;
+  const fruit=(x,y,scale,ang)=>{const fill=grad('fruit-'+serial++,[[0,mix(c[1],c[2],dim?.86:.62)],[.31,c[1]],[.73,mix(c[1],c[0],.36)],[1,c[0]]],true);let b='';if(pod){b=p('M0 1C-6 0-9-8-8-16Q-6-26 0-27Q7-27 9-17C12-6 6 1 0 1Z',fill,c[0],.5)+e(0,-25,5.9,2.6,c[0],c[1],.7)+e(0,-25,3.6,1.25,mix(c[0],'#332820',.3))+l('M0-23Q-2-12 1-1',c[2],.65,.75)+l('M-5-22Q-7-13-4-6',c[2],.55,.69);}
+  else{b=e(0,-6,8.1,8.4,fill,c[0],.42)+p('M-2-13L-1-15L0-13L2-14L2-12L0-11Z',mix(c[0],'#594737',.37))+l('M-5-10Q-6-7-5-5',c[2],1.1,.65);}
+  return g(b,x,y,ang,scale);};
+  for(let i=1;i<nodes.length;i++){const [x,y]=nodes[i],t=(i-1)/(nodes.length-2),side=i%2?-1:1,xx=x+side*(22-8*t+(rnd(i,2)-.5)*5),yy=y-8-rnd(i,3)*6,scale=(1-.24*t)*(.88+rnd(i,8)*.22);support+=stem(`M${xy(x,y)}Q${xy(x+(xx-x)*.55,y-4)} ${xy(xx,yy)}`,1.3,false);art+=fruit(xx,yy,scale,pod?side*(25+i%3*6):side*12);if(!pod&&[2,4,5].includes(i)){const xx2=xx+side*10,yy2=yy-9;support+=stem(`M${xy(x,y)}Q${xy(xx,y-6)} ${xy(xx2,yy2)}`,.9,false);art+=fruit(xx2,yy2,scale*.79,0);}}
+ }else if(id==='wheat'){
+  const nodes=[[0,76],[-2,50],[0,26],[1,10],...Array.from({length:12},(_,i)=>[n(1+i*.23),n(10-i*5.25)])];support=stem('M'+nodes.map(a=>xy(...a)).join('L'),2.3,false);
+  const strip='M0 0C-3-12-3-32 0-48Q4-30 0 0Z';art+=`<g data-leaf-form="strap">`+g(p(strip,mix(c[0],'#8b9561',.55))+l('M0 0L0 -44',c[2],.4,.55),0,65,-34)+g(p(strip,mix(c[0],'#8b9561',.47)),0,58,32,.8)+'</g>';
+  for(let i=0;i<12;i++){const x=n(1+i*.23),y=n(10-i*5.25),t=i/11;for(const side of [-1,1]){const xx=x+side*(4.9-2.2*t),yy=y-2,s=1-.37*t;support+=stem(`M${xy(x,y)}L${xy(xx,yy)}`,.75,false);const f=grad('grain-'+i+'-'+side,[[0,c[0]],[.41,c[1]],[.7,mix(c[1],c[2],dim?.8:.58)],[1,c[2]]]);const h=p('M0 1C-5-2-6-10-2-15Q0-18 2-15C6-10 5-2 0 1Z',f,c[0],.48)+l('M0 0Q-1-9 0-15',c[0],.51,.62)+l('M-2-3Q-4-8-2-12',c[2],.6,.72)+l('M0 -15Q0-22 1-31',c[1],.61,.9);art+=g(h,xx,yy,side*29,s);}}
+ }else if(id==='pampas'){
+  const heads=[[-23,-10,-13,.76],[3,-5,3,.94],[24,5,17,.70]],f=grad('plume',[[0,c[0]],[.42,c[1]],[.84,c[2]],[1,mix(c[1],c[2],.6)]]);
+  for(let k=0;k<heads.length;k++){const [x,y,a,s]=heads[k];support+=stem(`M0 76Q${xy(x*.35,35)} ${xy(x,y)}`,2,false);let h=p('M0 1C-9-8-17-26-15-42Q-14-61-2-77Q7-65 13-46C19-26 11-9 0 1Z',f,'none',.1,.72),parts=['','',''];for(let j=0;j<365;j++){const t=rnd(j,k+9),v=rnd(j,k+31)*2-1,w=17*Math.sin(Math.PI*t)**.72,xx=w*v,yy=-77*t,dx=Math.sign(v)*(4+rnd(j,15)*8)*(1-t*.43),dy=5+rnd(j,16)*10;parts[j%3]+=`M${xy(xx*.56,yy+4)}Q${xy(xx,yy)} ${xy(xx+dx,yy-dy)}`;}h+=l(parts[0],c[0],.41,.45)+l(parts[1],c[1],.52,.76)+l(parts[2],c[2],.5,.9);art+=g(h,x,y,a,s);}
+  support+=`<g data-leaf-form="strap">`+p('M0 76Q-22 62-37 44Q-15 55 0 76Z',mix(c[0],'#889264',.48))+p('M0 76Q17 60 29 37Q20 65 0 76Z',mix(c[0],'#889264',.54))+'</g>';
+ }else throw Error(id);
+ return `<defs>${defs}</defs><g id="${key}-art"><g data-attachment="botanical" data-joint="0 76" data-greenery-refinement="${id}">${support}${art}</g></g>`;
+}
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
  if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  if(options.stage!=='bud'&&options.stage!=='half'&&['calla','craspedia','delphinium','stock','anthurium','cosmos','strawflower','queenAnne'].includes(id))return round8Artwork(id,c,key);
  if(options.stage!=='bud'&&options.stage!=='half'&&['lilyValley','hibiscus','zinnia'].includes(id))return round11Artwork(id,c,key);
+ if(["reliefBerry","reliefOlive","reliefSeedPods","reliefWheat","reliefSilverEucalyptus","berry","pampas","seedPods","silverEucalyptus","wheat"].includes(id))return finishGreenery(a.source??id,c,key,a.category==='3D greenery');
  let art;
  if(a.category==='Accessories')art=accessory(f,c,fill);
  else if(id==='tulip')art=tulipArt(c,fill,options.stage);
