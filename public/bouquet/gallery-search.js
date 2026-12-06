@@ -7,6 +7,7 @@ const aliases=Object.freeze({
   "bunny": "rabbit hare",
   "lopBunny": "rabbit bunny lop hare",
   "lychee": "litchi leechee fruit",
+  "watermelon": "water melon fruit slice wedge tarbooz tarbuj",
   "ladybird": "ladybug lady beetle",
   "bumblebee": "bumble bee",
   "honeybee": "honey bee",
@@ -24,10 +25,10 @@ const aliases=Object.freeze({
 });
 export function matchesAsset(asset,category,query){
  const {kind,assetType,assetName}=asset,group=asset.category;
- const dimensional=assetType==='stem'&&(group.startsWith('3D ')||kind==='lychee');
+ const dimensional=assetType==='stem'&&(group.startsWith('3D ')||['lychee','watermelon'].includes(kind));
  const original=assetType==='stem'&&!group.startsWith('3D ')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(group);
  const living=assetType==='creature'||assetType==='ornament';
- const categoryMatch=category==='All'||(category==='2D assets'?original:category==='3D assets'?dimensional:category==='Living assets'?living:category==='Living creatures'?assetType==='creature':category==='3D greenery'?group===category||kind==='lychee':group===category);
+ const categoryMatch=category==='All'||(category==='2D assets'?original:category==='3D assets'?dimensional:category==='Living assets'?living:category==='Living creatures'?assetType==='creature':category==='3D greenery'?group===category||['lychee','watermelon'].includes(kind):group===category);
  if(!categoryMatch)return false;
  const source=kind.startsWith('relief')?kind.slice(6,7).toLowerCase()+kind.slice(7):kind;
  const haystack=normalizeSearch([assetName,kind,source,group,aliases[kind],aliases[source],dimensional?'3D dimensional':'',original?'2D original':'',living?'living animated':''].filter(Boolean).join(' '));
