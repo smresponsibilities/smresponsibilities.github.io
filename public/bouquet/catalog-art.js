@@ -803,7 +803,7 @@ function foldedBlade(c,form,seed,profile=''){
  const veins=round?[[.24,-14,-10],[.43,-18,-23],[.62,-12,-34],[.25,15,-12],[.46,18,-26],[.65,10,-36]]:olive?[[.25,-6,-25],[.46,-6,-38],[.68,-3,-46],[.22,7,-22],[.44,8,-35],[.67,5,-44]]:dusty?[[.21,-16,-17],[.42,-19,-34],[.65,-5,-46],[.17,11,-9],[.38,17,-24],[.57,15,-37]]:[[.23,-10,-20],[.45,-14,-32],[.66,-7,-43],[.22,10,-18],[.43,15,-32],[.65,12,-43]];
  let v='',fine='';for(const [t,x,y] of veins){const sx=q(tx*t*t-2*t*(1-t)*2),sy=q(ty*t),cx=q((sx+x)*.52),cy=q(sy+(y-sy)*.35);v+='M'+sx+' '+sy+'Q'+cx+' '+cy+' '+x+' '+y;const bx=q(.25*sx+.5*cx+.25*x),by=q(.25*sy+.5*cy+.25*y);fine+='M'+bx+' '+by+'q'+q((x-bx)*.45)+' -2 '+q((x-bx)*.65)+' -4';}
  let grain='';if(dusty)for(let i=0;i<127;i++){const t=.1+rnd(i+seed,11)*.8,x=q((rnd(i+seed,21)-.5)*15*Math.sin(Math.PI*t)),y=q(ty*t);grain+='M'+x+' '+y+'l.6 -.8';}
- return '<g data-leaf-form="'+form+'">'+path(d,fill,'stroke="'+c[0]+'" stroke-width=".6"')+path(shade,mix(c[0],c[1],.5),'opacity=".30"')+line('M0 0Q-2 '+q(ty*.5)+' '+tx+' '+ty,c[2],.8,.88)+line(v,c[2],dusty?.6:.48,.70)+line(fine,c[0],.32,.32)+line(grain,c[2],dusty?.38:.55,dusty?.72:.64)+(ruscus?line('M0 0Q-4 -24 7 -55M-10 -18Q0 -32 7 -45',c[2],.56,.46):vine?line('M0 0Q10 -19 7 -55M-12 -32Q-9 -40 -4 -45',c[2],.40,.66):'')+'</g>';
+ return '<g data-leaf-form="'+form+'">'+path(d,fill,'stroke="'+c[0]+'" stroke-width=".6"')+path(shade,mix(c[0],c[1],.5),'opacity=".30"')+line('M0 0Q-2 '+q(ty*.5)+' '+tx+' '+ty,c[2],.8,.88)+line(v,c[2],dusty?.6:.48,.70)+line(fine,c[0],.32,.32)+line(grain,c[2],dusty?.38:.55,dusty?.72:.64)+(profile==='olive'?line('M0 0Q-1 -29 1 -57M-2 -16Q-5 -28 -6 -33M1 -23Q4 -31 5 -40M0 -34Q-2 -43 -2 -48',c[2],.31,.56):ruscus?line('M0 0Q-4 -24 7 -55M-10 -18Q0 -32 7 -45',c[2],.56,.46):vine?line('M0 0Q10 -19 7 -55M-12 -32Q-9 -40 -4 -45',c[2],.40,.66):'')+'</g>';
 }
 function specimenFoliage(id,c){
  const fern=id==='fern',dust=id==='dustyMiller',round=id==='silverEucalyptus',olive=id==='olive',vine=id==='trailingVine';
@@ -816,7 +816,7 @@ function specimenFoliage(id,c){
   for(const side of sides){const px=q(x+side*(fern?1:round?6:5)),py=q(y-(side===1?3:0));stem+=greenStem('M'+x+' '+y+'Q'+q((x+px)/2)+' '+q(y-1)+' '+px+' '+py,fern?.8:1.05);
    const seed=i*5+(side===1?1:3),angle=side*(fern?72-t*27:round?64-t*17:olive?57-t*17:vine?53:51)+(rnd(seed,9)-.5)*16;
    const shape=fern?frondPinna((45-30*t)*(side===1?.92:1),7.5*s,c,seed):foldedBlade(c,dust?'lobed':round?'round':olive?'lance':'ovate',seed,id);
-   const tr=fern?'':' scale('+q((round?.91:olive?.81:dust?.80:id==='ruscus'?.57:.73)*s*(side===1?.92:1))+' '+q((round?.91:olive?.85:dust?.80:id==='ruscus'?.91:.83)*s)+')';
+   const tr=fern?'':' scale('+q((round?.91:olive?.75:dust?.80:id==='ruscus'?.57:.73)*s*(side===1?.92:1))+' '+q((round?.91:olive?.85:dust?.80:id==='ruscus'?.91:.83)*s)+')';
    blades+=g(shape,'translate('+px+' '+py+') rotate('+q(angle)+')'+tr);
   }
  }
