@@ -27,20 +27,20 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true,reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(String(e)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(expectedInventory=>document.querySelectorAll('#kind button').length===expectedInventory&&document.querySelectorAll('#blooms>.bloom').length>0,baseline?218:295);
+  await page.waitForFunction(expectedInventory=>document.querySelectorAll('#kind button').length===expectedInventory&&document.querySelectorAll('#blooms>.bloom').length>0,baseline?218:298);
   const inventory=await page.locator('#kind button').evaluateAll(nodes=>nodes.map(n=>({...n.dataset})));
   // Original saved IDs are scoped by asset type. Raw keys pearls and charm intentionally overlap.
   const identities=inventory.map(a=>a.assetType+':'+a.kind);
   await writeFile(out+'/inventory.json',JSON.stringify(inventory,null,2));
-  assert.equal(new Set(identities).size,baseline?218:295);
+  assert.equal(new Set(identities).size,baseline?218:298);
   const duplicates=inventory.filter((a,i)=>inventory.findIndex(b=>b.kind===a.kind)!==i).map(a=>a.kind).sort();
   assert.deepEqual(duplicates,['charm','pearls']);
   if(!baseline)assert.deepEqual(inventory.map(a=>a.assetId),identities);
   const original=inventory.filter(a=>a.assetType==='stem'&&!a.category.startsWith('3D ')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(a.category));
-  const dimensional=inventory.filter(a=>a.assetType==='stem'&&(a.category.startsWith('3D ')||['lychee','watermelon'].includes(a.kind)));
+  const dimensional=inventory.filter(a=>a.assetType==='stem'&&(a.category.startsWith('3D ')||['lychee','watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'].includes(a.kind)));
   const creatures=inventory.filter(a=>a.assetType==='creature'),ornaments=inventory.filter(a=>a.assetType==='ornament');
-  assert.equal(original.length,baseline?89:90);assert.equal(dimensional.length,baseline?89:90);
-  assert.equal(new Set([...original,...dimensional].map(a=>a.kind)).size,baseline?177:178);
+  assert.equal(original.length,baseline?89:93);assert.equal(dimensional.length,baseline?89:93);
+  assert.equal(new Set([...original,...dimensional].map(a=>a.kind)).size,baseline?177:181);
   assert.equal(creatures.length,27);assert.equal(ornaments.length,14);
   const manifest={sourceCommit:execFileSync('git',['-C',root,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),prHead:process.env.BOUQUET_PR_HEAD||null,browser:browser.version(),baseline};
   await writeFile(out+'/manifest.json',JSON.stringify(manifest,null,2));
@@ -53,7 +53,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('.flower-picker').screenshot({path:out+'/mobile-gallery.png'});
   await page.setViewportSize({width:1200,height:1000});
   if(baseline){assert.deepEqual(errors,[]);return;}
-  for(const [group,count] of [['2D assets',90],['3D assets',90],['Living assets',41],['Makeup & beauty',58],['Sweet & keepsake gifts',18],['All',295]]){
+  for(const [group,count] of [['2D assets',93],['3D assets',93],['Living assets',41],['Makeup & beauty',58],['Sweet & keepsake gifts',18],['All',298]]){
    await page.selectOption('#catalog-category',group);assert.equal(await page.locator('#kind button:visible').count(),count);
   }
   await page.locator('#catalog-search').fill('litchi');
@@ -63,7 +63,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   assert.equal(await page.locator('#kind button:visible').count(),0);
   assert.match(await page.locator('#catalog-count').textContent(),/no matches/i);
   await page.locator('#catalog-search').fill('');
-  // All 295 typed identities stay discoverable, including colliding raw keys.
+  // All 298 typed identities stay discoverable, including colliding raw keys.
   for(const key of ['pearls','charm'])assert.equal(await page.locator('#kind button[data-kind="'+key+'"]').count(),2);
   // Material and motion evidence: actual editor, all existing wrap and bow options.
   const beforeWrap=await page.locator('#wrap').inputValue(),beforeBow=await page.locator('#bow').inputValue();
