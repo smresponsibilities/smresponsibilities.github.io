@@ -1,3 +1,4 @@
+import {reconstructedArt} from './reconstructed-gift-art.js?v=2';
 // Hand-authored, unbranded dimensional cosmetic illustrations.
 // Local product geometry connects to the florist pick at (0,76).
 export const makeupItems={
@@ -38,6 +39,14 @@ export const makeupItems={
  makeupGuaSha:["Rose quartz gua sha and roller",138]
 };
 export const giftItems={
+ giftJeans:['Blue denim jeans',132],giftTrousers:['Tailored trousers',132],
+ giftHeels:['Pink bow heels',140],
+ giftRasmalai:["Rasmalai",128],
+ giftWatermelonSlushie:["Watermelon slushie",144],
+ giftCheese:["Cheese wedge",122],
+ giftChilli:["Red chilli",132],
+ giftPizza:["Veggie pizza slice",132],
+ giftVeggieFingers:["Burger King-style veggie fingers",144],
  giftChocolateStrawberry:["Chocolate dipped strawberries",132],
  giftTruffleBox:["Heart truffle presentation box",144],
  "giftFoilPraline": [
@@ -76,7 +85,9 @@ const colorable=new Set(['makeupLipstick','makeupLipGloss','makeupLiquidLipstick
 // Foundation and concealer use complexion shades, rather than lipstick hues.
 export const complexionPalettes={fair:['#a5785b','#dfbda0','#f8e0c8'],light:['#95674a','#d2a17e','#efceb0'],medium:['#76523e','#bc9476','#f1d5b7'],tan:['#5e3929','#996445','#d5a27a'],deep:['#3f241b','#754732','#bb8969']};
 export const makeupPaletteOptions=id=>['makeupFoundation','makeupConcealer'].includes(id)?complexionPalettes:colorable.has(id)?makeupPalettes:{};
+const reconstructedIds=new Set(["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"]);
 export function makeupArt(id,key,c=makeupPalettes.rose){
+ if(reconstructedIds.has(id))return reconstructedArt(id,key);
  if(!Object.hasOwn(makeupItems,id)&&!Object.hasOwn(giftItems,id))throw Error('Unknown makeup item');
  const K='beauty-'+key,u=k=>'url(#'+K+'-'+k+')',metal=u('metal'),dark=u('black'),pig=u('pigment'),glass=u('glass'),mirror=u('mirror'),powder=u('powder'),edge='#62473c',light='#fff0d6';
  const defs='<defs>'+gradient(K+'-metal',[[0,'#604536'],[.10,'#ab805c'],[.24,'#efd4a7'],[.30,'#fff3d9'],[.35,'#e6ba90'],[.49,'#98684e'],[.67,'#d8b28b'],[.74,'#f9dfb6'],[1,'#76503e']])+gradient(K+'-black',[[0,'#211d22'],[.18,'#5b5158'],[.34,'#302b31'],[.76,'#211c23'],[1,'#4a3e47']])+gradient(K+'-pigment',[[0,c[0]],[.28,c[1]],[.49,c[2]],[.7,c[1]],[1,c[0]]])+gradient(K+'-glass',[[0,'#938475'],[.08,'#cdb7a0'],[.15,'#fff3dc'],[.21,'#e6d5be'],[.39,'#f2e6d3'],[.70,'#c4b29c'],[.86,'#fff9e9'],[.92,'#ddd0bd'],[1,'#8f8071']])+gradient(K+'-mirror',[[0,'#b6c2bb'],[.4,'#e8e9de'],[.52,'#fff9ef'],[.62,'#cdd4c8'],[1,'#899d95']])+gradient(K+'-powder',[[0,c[2]],[.45,c[1]],[1,c[0]]],true)+gradient(K+'-bristle',[[0,'#e3c7ab'],[.42,'#ae8d74'],[1,'#584139']],true)+gradient(K+'-pearl',[[0,'#fffaf0'],[.35,'#eadfca'],[.69,'#c9b7a2'],[1,'#9b8b7c']],true)+gradient(K+'-gem',[[0,'#e0ecce'],[.38,'#9ab9a0'],[.76,'#577f72'],[1,'#35564e']],true)+'</defs>';

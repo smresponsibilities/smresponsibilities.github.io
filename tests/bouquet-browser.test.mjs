@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile, mkdir} from 'node:fs/promises';
+import {readFile, mkdir, writeFile} from 'node:fs/promises';
 import {resolve, extname, sep} from 'node:path';
 import {chromium} from 'playwright-core';
-import {catalog} from '../public/bouquet/catalog-art.js';
+import {catalog,assetMarkup} from '../public/bouquet/catalog-art.js';
 
 test('all new artwork stays attached in the real browser editor through transforms and wrap changes', {timeout:180000}, async()=>{
  const root=resolve('public');
@@ -26,7 +26,7 @@ test('all new artwork stays attached in the real browser editor through transfor
   const page=await browser.newPage({viewport:{width:1200,height:1000},acceptDownloads:true});
   const errors=[];page.on('pageerror',error=>errors.push(String(error)));
   await page.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');
-  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===244&&document.querySelectorAll('#blooms > .bloom').length>0);
+  await page.waitForFunction(()=>document.querySelectorAll('#kind button[data-asset-type="stem"]').length===257&&document.querySelectorAll('#blooms > .bloom').length>0);
   const checked=await page.evaluate(ids=>{
    const $=id=>document.getElementById(id);
    const change=(id,value)=>{const el=$(id);el.value=value;el.dispatchEvent(new Event('change',{bubbles:true}));};
@@ -57,12 +57,15 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
-  assert.equal(checked.length,154);
+  // 164 previous mountable entries + three new watermelon forms.
+  assert.equal(new Set(checked.map(item=>item.id)).size,167);
+  assert.equal(checked.length,167);
+  for(const id of ['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'])assert.ok(checked.some(item=>item.id===id),id+' included in transform and attachment coverage');
+  for(const id of ["giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers","giftHeels","giftJeans","giftTrousers"])assert.ok(checked.some(item=>item.id===id),id+' included in attachment coverage');
   const beautyIds=Object.keys(catalog).filter(id=>catalog[id].category==='Makeup & beauty').sort();
   assert.equal(beautyIds.length,58);
   assert.deepEqual(checked.filter(item=>beautyIds.includes(item.id)).map(item=>item.id).sort(),beautyIds);
-  const gifts=Object.keys(catalog).filter(id=>catalog[id].category==='Sweet & keepsake gifts').sort();assert.equal(gifts.length,9);assert.deepEqual(checked.filter(item=>gifts.includes(item.id)).map(item=>item.id).sort(),gifts);
-  assert.equal(new Set(checked.map(item=>item.id)).size,154);
+  const gifts=Object.keys(catalog).filter(id=>catalog[id].category==='Sweet & keepsake gifts').sort();assert.equal(gifts.length,18);assert.deepEqual(checked.filter(item=>gifts.includes(item.id)).map(item=>item.id).sort(),gifts);
   assert.deepEqual(errors,[]);
   // Real DOM separation: original assets retain physical attachments, but scene faces do not paint them.
   await page.selectOption('#arrangement','beautyRose');
@@ -79,10 +82,19 @@ test('all new artwork stays attached in the real browser editor through transfor
   await page.selectOption('#arrangement','bridal');
   await page.locator('#preview').screenshot({path:'artifacts/bouquet/bridal-mounted-pearls.png'});
   await page.selectOption('#catalog-category','Greenery');await page.locator('#catalog-search').fill('lychee');await page.locator('#kind button[data-kind="lychee"]').click();await page.locator('#kind button[data-kind="lychee"]').click();assert.equal(await page.locator('#blooms use[href="#lychee-art"]').count(),2);const lycheePositions=await page.locator('#blooms use[href="#lychee-art"]').evaluateAll(nodes=>nodes.map(n=>n.parentElement.dataset.livingAnchor));assert.notEqual(lycheePositions[0].split(' ').slice(0,2).join(' '),lycheePositions[1].split(' ').slice(0,2).join(' '));await page.locator('#preview').screenshot({path:'artifacts/bouquet/lychee-in-bouquet.png'});await page.locator('#kind').screenshot({path:'artifacts/bouquet/lychee-picker.png'});await page.locator('#catalog-search').fill('');
+  await page.locator('#catalog-search').fill('watermelon');
+  assert.equal(await page.locator('#kind button:visible').count(),4);
+  await page.locator('#kind button[data-asset-id="stem:watermelon"]').click();
+  assert.equal(await page.locator('#blooms use[href="#scene-watermelon-art"]').count(),1);
+  assert.equal(await page.locator('#stems use[href="#scene-watermelon-rear-mount-0"]').count(),1);
+  await page.locator('#preview').screenshot({path:'artifacts/bouquet/watermelon-in-bouquet.png'});
+  await page.locator('#kind button[data-asset-id="stem:watermelon"]').screenshot({path:'artifacts/bouquet/watermelon-picker.png'});
+  for(const id of ['watermelonHalf','watermelonQuarter','watermelonWhole']){await page.locator('#kind button[data-asset-id="stem:'+id+'"]').click();assert.equal(await page.locator('#blooms use[href="#scene-'+id+'-art"]').count(),1);assert.equal(await page.locator('#stems use[href="#scene-'+id+'-rear-mount-0"]').count(),1);await page.locator('#kind button[data-asset-id="stem:'+id+'"]').screenshot({path:'artifacts/bouquet/'+id+'-picker.png'});}
+  await page.locator('#catalog-search').fill('');
   await page.selectOption('#catalog-category','3D flowers');assert.equal(await page.locator('#kind button:visible').count(),60);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-flower-picker.png'});await page.locator('#kind button[data-kind="reliefRose"]').click();await page.locator('#preview').screenshot({path:'artifacts/bouquet/relief-flower-in-bouquet.png'});
-  await page.selectOption('#catalog-category','3D greenery');assert.equal(await page.locator('#kind button:visible').count(),16);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-greenery-picker.png'});
+  await page.selectOption('#catalog-category','3D greenery');assert.equal(await page.locator('#kind button:visible').count(),20);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-greenery-picker.png'});
   await page.selectOption('#catalog-category','3D accessories');assert.equal(await page.locator('#kind button:visible').count(),13);await page.locator('#kind').screenshot({path:'artifacts/bouquet/relief-accessories-picker.png'});
-  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),89);
+  await page.selectOption('#catalog-category','3D assets');assert.equal(await page.locator('#kind button:visible').count(),93);
   await page.selectOption('#catalog-category','Accessories');
   await page.locator('#kind').screenshot({path:'artifacts/bouquet/accessory-picker.png'});
   const reliefGroups=Object.entries(catalog).filter(([,a])=>a.category.startsWith('3D'));
@@ -98,4 +110,36 @@ test('all new artwork stays attached in the real browser editor through transfor
   assert.equal(png.subarray(1,4).toString(),'PNG');
   assert.deepEqual(errors,[]);
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
+});
+
+test('named reconstruction review package is rendered by native Chromium from production SVG markup',{timeout:180000},async()=>{
+ const ids=['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole','giftRasmalai','giftWatermelonSlushie','giftCheese','giftChilli','giftPizza','giftVeggieFingers','giftHeels','giftJeans','giftTrousers'];
+ const out='artifacts/bouquet/r138-review';
+ await mkdir(out,{recursive:true});
+ const artwork=ids.map(id=>({id,label:catalog[id].name,markup:assetMarkup(id,{key:'review-'+id})}));
+ const wrap=(a,size)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-80 -80 160 160" width="'+size+'" height="'+size+'">'+a.markup+'</svg>';
+ for(const a of artwork)await writeFile(out+'/'+a.id+'.svg',wrap(a,512));
+ const cards=(size)=>artwork.map(a=>'<article data-review-id="'+a.id+'">'+wrap(a,size)+'<div>'+a.label+'</div></article>').join('');
+ const style='<style>html,body{margin:0;background:transparent}body{font:16px Georgia,serif;color:#43372c}main{display:grid;grid-template-columns:repeat(4,max-content);gap:12px;padding:16px;width:max-content}article{display:grid;justify-items:center;align-items:center;gap:4px}svg{display:block}</style>';
+ await writeFile(out+'/review.html','<!doctype html><meta charset="utf-8"><title>PR 138 reconstruction review</title>'+style+'<label>Background <select id="bg"><option value="#f8efde">Ivory</option><option value="#173729">Forest</option><option value="transparent">Transparent</option></select></label><main style="background:#f8efde">'+cards(220)+'</main><script>document.getElementById("bg").onchange=e=>{document.querySelector("main").style.background=e.target.value;document.querySelector("main").style.color=e.target.value==="#173729"?"#f8efde":"#43372c"}</script>');
+ let browser;
+ try{
+  browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:2200,height:2280},deviceScaleFactor:1});
+  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
+  const report=[];
+  for(const [background,color] of [['ivory','#f8efde'],['forest','#173729'],['transparent','transparent']]){
+   for(const size of [72,512]){
+    await page.setContent('<!doctype html><meta charset="utf-8">'+style+'<main style="background:'+color+';color:'+(background==='forest'?'#f8efde':'#43372c')+'">'+cards(size)+'</main>');
+    const metrics=await page.locator('article').evaluateAll(cards=>cards.map(card=>{const svg=card.querySelector('svg'),art=svg.querySelector('g[id$="-art"]'),b=art.getBBox();const mount=art.querySelector('[data-local-support] path');const end=mount.getPointAtLength(mount.getTotalLength()).matrixTransform(mount.getScreenCTM());const touching=[...art.querySelectorAll('path,ellipse')].some(shape=>!shape.closest('defs,[data-local-support]')&&shape.getAttribute('fill')!=='none'&&shape.isPointInFill(end.matrixTransform(shape.getScreenCTM().inverse())));return {id:card.dataset.reviewId,bounds:[b.x,b.y,b.width,b.height],mountTouchesFilledGeometry:touching};}));
+    assert.equal(metrics.length,13);
+    for(const m of metrics){assert.ok(m.bounds.every(Number.isFinite)&&m.bounds[2]>0&&m.bounds[3]>0,m.id);assert.ok(m.bounds[0]>=-80&&m.bounds[1]>=-80&&m.bounds[0]+m.bounds[2]<=80&&m.bounds[1]+m.bounds[3]<=80,m.id+' clipping');assert.ok(m.mountTouchesFilledGeometry,m.id+' detached local support');}
+    await page.locator('main').screenshot({path:out+'/'+background+'-'+size+'-sheet.png',omitBackground:true});
+    for(const id of ids)await page.locator('[data-review-id="'+id+'"] svg').screenshot({path:out+'/'+id+'-'+background+'-'+size+'.png',omitBackground:true});
+    report.push({background,size,metrics});
+   }
+  }
+  assert.deepEqual(errors,[]);
+  await writeFile(out+'/manifest.json',JSON.stringify({renderer:'production assetMarkup',browser:browser.version(),conditions:report},null,2));
+ }finally{await browser?.close();}
 });

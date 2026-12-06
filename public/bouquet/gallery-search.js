@@ -7,6 +7,9 @@ const aliases=Object.freeze({
   "bunny": "rabbit hare",
   "lopBunny": "rabbit bunny lop hare",
   "lychee": "litchi leechee fruit",
+  "watermelon": "water melon fruit slice wedge tarbooz tarbuj",
+  watermelonHalf:"water melon fruit half moon slice tarbooz tarbuj",watermelonQuarter:"water melon fruit quarter triangle wedge tarbooz tarbuj",watermelonWhole:"water melon full whole uncut fruit tarbooz tarbuj",
+  giftRasmalai:"ras malai rassmalai indian sweet mithai chhena",giftWatermelonSlushie:"water melon slush frozen drink juice ice tarbooz",giftCheese:"cheddar swiss cheese wedge",giftChilli:"chili pepper mirch red chilli",giftPizza:"vegetarian pizza slice capsicum mushroom olive",giftVeggieFingers:"burger king bk veggie strips vegetable fingers crispy snack",giftHeels:"high heel heels stilettos shoes pink bow pumps footwear",giftJeans:"blue jeans denim pants trousers casual clothing",giftTrousers:"tailored trousers pants slacks formal beige clothing",
   "ladybird": "ladybug lady beetle",
   "bumblebee": "bumble bee",
   "honeybee": "honey bee",
@@ -24,10 +27,10 @@ const aliases=Object.freeze({
 });
 export function matchesAsset(asset,category,query){
  const {kind,assetType,assetName}=asset,group=asset.category;
- const dimensional=assetType==='stem'&&(group.startsWith('3D ')||kind==='lychee');
+ const dimensional=assetType==='stem'&&(group.startsWith('3D ')||['lychee','watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'].includes(kind));
  const original=assetType==='stem'&&!group.startsWith('3D ')&&!['Makeup & beauty','Sweet & keepsake gifts'].includes(group);
  const living=assetType==='creature'||assetType==='ornament';
- const categoryMatch=category==='All'||(category==='2D assets'?original:category==='3D assets'?dimensional:category==='Living assets'?living:category==='Living creatures'?assetType==='creature':category==='3D greenery'?group===category||kind==='lychee':group===category);
+ const categoryMatch=category==='All'||(category==='2D assets'?original:category==='3D assets'?dimensional:category==='Living assets'?living:category==='Living creatures'?assetType==='creature':category==='3D greenery'?group===category||['lychee','watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'].includes(kind):group===category);
  if(!categoryMatch)return false;
  const source=kind.startsWith('relief')?kind.slice(6,7).toLowerCase()+kind.slice(7):kind;
  const haystack=normalizeSearch([assetName,kind,source,group,aliases[kind],aliases[source],dimensional?'3D dimensional':'',original?'2D original':'',living?'living animated':''].filter(Boolean).join(' '));

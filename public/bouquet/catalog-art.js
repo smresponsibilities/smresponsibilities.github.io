@@ -1,4 +1,5 @@
-import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=10';
+import {reconstructedArt} from './reconstructed-gift-art.js?v=2';
+import {makeupItems,giftItems,makeupArt,makeupPaletteOptions} from './makeup-art.js?v=14';
 import {lycheeArt} from './lychee-art.js?v=4';
 import {reliefFlowerArt} from './relief-flower-art.js?v=2';
 import {expandedReliefArt,legacyRelief} from './relief-library.js?v=6';
@@ -60,6 +61,10 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['pampas','Pampas grass','plume',['#a48b65','#d7c3a1','#f8eed5'],188],
 ['berry','Berry sprig','berry',['#7d273d','#bd5262','#f2a7a5'],148],
 ['lychee','Lychee','lychee',['#762d36','#bf5358','#f2b39a'],58],
+['watermelon','Watermelon thick slice','watermelon',['#ae3649','#e86b76','#ffb5a0'],112],
+['watermelonHalf','Watermelon half-moon slice','watermelon',['#ae3649','#e86b76','#ffb5a0'],112],
+['watermelonQuarter','Watermelon quarter wedge','watermelon',['#ae3649','#e86b76','#ffb5a0'],112],
+['watermelonWhole','Whole watermelon','watermelon',['#274b32','#617d3a','#b4c96b'],128],
 ['dustyMiller','Dusty miller','fern',['#667d78','#9daea3','#dae0cf'],154],
 ['ivy','Trailing ivy','ivy',['#284d39','#6d905b','#b7ca8c'],180],
 ['monstera','Monstera','monstera',['#214e38','#588c51','#a8ba74'],164],
@@ -89,7 +94,7 @@ const add=(id,name,family,colors,size=126,category='Flowers')=>catalog[id]={name
 ['reliefAnemone','3D anemone','relief',['#65273b','#df657a','#ffe3d1'],110],
 ].forEach(v=>add(...v,'3D flowers'));
 // Separate IDs keep old saved bouquets and 2D artwork unchanged.
-export const reliefFor={rose:'reliefRose',dahlia:'reliefDahlia',anemone:'reliefAnemone',lychee:'lychee'};
+export const reliefFor={rose:'reliefRose',dahlia:'reliefDahlia',anemone:'reliefAnemone',lychee:'lychee',watermelon:'watermelon',watermelonHalf:'watermelonHalf',watermelonQuarter:'watermelonQuarter',watermelonWhole:'watermelonWhole'};
 const originals=[...Object.entries(catalog).filter(([,a])=>!a.category.startsWith('3D')).map(([id,a])=>[id,a.name,a.category,a.colors,a.size]),...legacyRelief];
 for(const [source,name,category,colors,size] of originals){
  if(reliefFor[source])continue;
@@ -1068,9 +1073,11 @@ function finishGreenery(id,c,key,dim=false){
  return `<defs>${defs}</defs><g id="${key}-art"><g data-attachment="botanical" data-joint="0 76" data-greenery-refinement="${id}"${dim?` data-relief-source="${id}"`:""}>${support}${art}</g></g>`;
 }
 
+
 export function assetMarkup(id,options={}){
  const a=catalog[id];if(!a)throw Error('Unknown catalog asset '+id);
  const c=options.colors??a.colors, key=options.key??id, gradient='floral-'+key, fill='url(#'+gradient+')', f=a.family;
+ if(['watermelon','watermelonHalf','watermelonQuarter','watermelonWhole'].includes(id))return reconstructedArt(id,key);
  if(f==='makeup')return makeupArt(id,key,options.colors??(id==='makeupFoundation'||id==='makeupConcealer'?['#76523e','#bc9476','#f1d5b7']:c));
  if(options.stage!=='bud'&&options.stage!=='half'&&['calla','craspedia','delphinium','stock','anthurium','cosmos','strawflower','queenAnne'].includes(id))return round8Artwork(id,c,key);
  if(options.stage!=='bud'&&options.stage!=='half'&&['lilyValley','hibiscus','zinnia'].includes(id))return round11Artwork(id,c,key);
