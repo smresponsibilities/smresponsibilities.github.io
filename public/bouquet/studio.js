@@ -1,10 +1,10 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=53';
 import {creatureArt} from './living-creatures.js?v=48';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=26';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=27';
 import {bowNames, bowMarkup} from './bow-art.js?v=5';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
-import {matchesAsset} from './gallery-search.js?v=5';
+import {matchesAsset} from './gallery-search.js?v=6';
 import {curatedPresets} from './curated-presets.js?v=17';
 import {initGuide} from './guide-ui.js?v=4';
 import {protectGift,openProtectedGift} from './gift-private.js?v=1';
@@ -895,7 +895,7 @@ try {
     // Include the whole visible support in new-asset thumbnails. Legacy framing stays unchanged.
     const top=catalog[kind]?Math.max(edge,94):edge;
     const bottom=catalog[kind]?Math.max(edge,81):edge;
-    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[kind]?.category)?'-80 -80 160 160':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
+    const preview = element('svg', { viewBox: kind==='lychee'?'-30 -31 60 64':kind==='watermelon'?'-59 -36 124 86':catalog[kind]?.category==='3D flowers'?'-70 -76 140 144':catalog[kind]?.category==='3D greenery'?'-64 -86 128 164':catalog[kind]?.category==='3D accessories'?'-65 -65 130 130':['Makeup & beauty','Sweet & keepsake gifts'].includes(catalog[kind]?.category)?'-80 -80 160 160':`${-edge} ${-top} ${edge * 2} ${top+bottom}`, 'aria-hidden': 'true' });
     if(!tileObserver)preview.append(flowerArt(kind));
     const label = document.createElement('span');
     label.textContent = name;
