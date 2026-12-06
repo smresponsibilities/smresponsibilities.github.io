@@ -11,12 +11,12 @@ const root=resolve('public');
 const sheets='artifacts/bouquet-blind/sheets';
 const keys='artifacts/bouquet-blind/key';
 const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.gif':'image/gif'};
-const expected=285;
+const expected=286;
 
 // This evidence job is intentionally independent of the release regression job.
 // The PNGs expose only random opaque numbers. The inventory and mapping are
 // uploaded separately. Assess every image before opening the mapping artifact.
-test('all 285 runtime catalog identities in anonymous six-condition browser sheets',{timeout:540000},async()=>{
+test('all 286 runtime catalog identities in anonymous six-condition browser sheets',{timeout:540000},async()=>{
  await mkdir(sheets,{recursive:true});await mkdir(keys,{recursive:true});
  const server=createServer(async(req,res)=>{
   try{
@@ -40,7 +40,7 @@ test('all 285 runtime catalog identities in anonymous six-condition browser shee
   assert.equal(inventory.length,expected);
   assert.equal(new Set(inventory.map(a=>a.assetId)).size,expected);
   assert.deepEqual(inventory.map(a=>a.assetId),inventory.map(a=>a.assetType+':'+a.kind));
-  assert.equal(inventory.filter(a=>a.assetType==='stem').length,244);
+  assert.equal(inventory.filter(a=>a.assetType==='stem').length,245);
   assert.equal(inventory.filter(a=>a.assetType==='creature').length,27);
   assert.equal(inventory.filter(a=>a.assetType==='ornament').length,14);
   const checkout=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
