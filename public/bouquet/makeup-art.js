@@ -38,6 +38,7 @@ export const makeupItems={
  makeupGuaSha:["Rose quartz gua sha and roller",138]
 };
 export const giftItems={
+ giftJeans:['Blue denim jeans',132],giftTrousers:['Tailored trousers',132],
  giftHeels:['Pink bow heels',140],
  giftRasmalai:["Rasmalai",128],
  giftWatermelonSlushie:["Watermelon slushie",144],
@@ -140,7 +141,38 @@ function edibleArt(id,key){
  return '<defs>'+defs.join('')+'</defs><g id="'+key+'-art" data-gift-item="'+id+'" '+(id==='giftHeels'?'data-fashion-item':'data-edible-item')+'="'+id+'">'+art+'</g>';
 }
 const edibleIds=new Set(["giftHeels","giftRasmalai","giftWatermelonSlushie","giftCheese","giftChilli","giftPizza","giftVeggieFingers"]);
+function garmentArt(id,key){
+ const K='garment-'+key,denim=id==='giftJeans',defs=[],grad=(name,stops)=>{defs.push(gradient(K+'-'+name,stops));return 'url(#'+K+'-'+name+')';};
+ const left=grad('left',denim?[[0,'#263e56'],[.19,'#456985'],[.43,'#7899ae'],[.70,'#557c99'],[1,'#2d4e69']]:[[0,'#49413c'],[.22,'#827269'],[.45,'#b2a093'],[.64,'#a28c7b'],[1,'#5e5049']]);
+ const right=grad('right',denim?[[0,'#294b67'],[.27,'#789bb2'],[.56,'#567b98'],[.83,'#3c607e'],[1,'#29455c']]:[[0,'#5c5049'],[.25,'#c0aea0'],[.48,'#a99989'],[.78,'#8a7467'],[1,'#56483f']]);
+ const waist=grad('waist',denim?[[0,'#233c52'],[.42,'#577b95'],[.7,'#42637f'],[1,'#294359']]:[[0,'#52433b'],[.4,'#aa9789'],[.78,'#8b7567'],[1,'#56473f']]);
+ const outline=denim?'#2d4355':'#59483f',seam=denim?'#d3ad77':'#cbb8a5',shadow=denim?'#2c4c66':'#736154',light=denim?'#a1bdce':'#d4c2b1';
+ const ld=denim?'M-37 -55Q-45 -31 -40 -9L-34 23 -32 60Q-20 64 -7 60L-5 24 0 -9 0 -56Z':'M-39 -55Q-43 -34 -42 -12L-40 60Q-23 63 -8 60L-4 13 0 -10V-56Z';
+ const rd=denim?'M0 -56H37Q45 -31 40 -9L34 23 32 60Q20 64 7 60L5 24 0 -9Z':'M0 -56H39Q43 -34 42 -12L40 60Q23 63 8 60L4 13 0 -10Z';
+ // A shallow mounting crossbar stays behind both leg hems rather than through the open crotch.
+ let a='<g data-attachment="mounted" data-joint="0 76" data-local-support="">'+l('M0 76Q0 69 -19 58','#9c8058',1.8)+l('M0 76Q0 69 19 58','#9c8058',1.8)+l('M0 76Q0 69 0 67','#e7c997',.65)+'</g>';
+ a+=p(ld,left,outline,.85)+p(rd,right,outline,.85);
+ const tex=(d,name,side)=>{defs.push('<clipPath id="'+K+'-'+name+'"><path d="'+d+'"/></clipPath>');let a='';for(let i=0;i<(denim?90:45);i++){const x=-44+i*.98; a+='M'+n(x)+' -55l'+(denim?13:3)+' 118';}return '<g clip-path="url(#'+K+'-'+name+')" opacity="'+(denim?.20:.12)+'">'+l(a,light,denim?.37:.34)+'</g>';};
+ a+=tex(ld,'lclip',-1)+tex(rd,'rclip',1);
+ a+=p('M-37 -62Q0 -66 37 -62L39 -48Q0 -51 -39 -48Z',waist,outline,.8)+l('M-35 -59Q0 -62 35 -59M-38 -49Q0 -52 38 -49',seam,.62);
+ for(const x of [-29,-12,13,30])a+=r(x-1.7,-63,3.4,15,1,waist,outline,.35)+l('M'+n(x-.7)+' -61v11',seam,.45);
+ a+=e(0,-55,2.5,2.5,denim?'#b48a50':'#6e5141',outline,.45)+e(-.6,-55.6,.6,.6,'#ebd6b6')+l('M1 -49V-26Q1 -20 -5 -19',outline,.75)+l('M4 -48V-27Q4 -19 -3 -17',seam,.5)+l('M0 -18Q-2 -13 0 -9',shadow,.6);
+ if(denim){
+  a+=p('M-34 -46Q-27 -30 -13 -30L-12 -47Z',waist,outline,.55)+p('M34 -46Q27 -30 13 -30L12 -47Z',waist,outline,.55)+l('M-32 -45Q-25 -33 -14 -32M32 -45Q25 -33 14 -32',seam,.65)+r(18,-47,11,10,1.2,waist,outline,.45)+l('M19 -38H28',seam,.5);
+  for(const [x,y] of [[-33,-46],[-13,-32],[33,-46],[13,-32],[19,-38],[28,-38]])a+=e(x,y,1.4,1.4,'#b88a54',outline,.3)+e(x-.4,y-.4,.4,.4,'#f4dbac');
+  a+=l('M-38 -24Q-37 4 -32 24L-30 58M38 -24Q37 4 32 24L30 58M-6 -14Q-10 26 -9 57M6 -14Q10 26 9 57',seam,.55)+l('M-34 -20Q-21 -14 -10 -19M-32 -15Q-19 -9 -9 -14M34 -20Q21 -14 10 -19M32 -15Q19 -9 9 -14',light,.8);
+  a+=p('M-30 8Q-22 4 -13 12L-15 37Q-23 40 -29 33Z',light,'none',0).replace('fill="'+light+'"','fill="'+light+'" opacity=".25"')+p('M14 9Q24 4 30 13L28 36Q21 40 14 33Z',light,'none',0).replace('fill="'+light+'"','fill="'+light+'" opacity=".25"');
+  a+=l('M-32 55Q-20 59 -7 55M7 55Q20 59 32 55M-32 58Q-20 62 -7 58M7 58Q20 62 32 58',seam,.7);
+ }else{
+  a+=l('M-34 -45L-23 -25M34 -45L23 -25',outline,1.6)+l('M-32 -45L-21 -26M32 -45L21 -26',light,.7);
+  a+=p('M-18 -48L-13 -48L-17 -17L-22 -6Z',shadow,'none',0)+p('M18 -48L13 -48L17 -17L22 -6Z',shadow,'none',0)+l('M-18 -47Q-17 -30 -22 -8M18 -47Q17 -30 22 -8',light,.75);
+  a+=p('M-22 -6Q-24 20 -24 60L-21 60Q-19 21 -22 -6Z',light,'none',0)+p('M22 -6Q24 20 24 60L21 60Q19 21 22 -6Z',light,'none',0)+l('M-25 -4L-25 58M25 -4L25 58',shadow,.48)+l('M-39 -10L-37 57M39 -10L37 57',shadow,.65);
+  a+=l('M-40 55Q-24 58 -8 55M8 55Q24 58 40 55',shadow,.75)+l('M-39 58Q-24 60 -8 58M8 58Q24 60 39 58',light,.55);
+ }
+ return '<defs>'+defs.join('')+'</defs><g id="'+key+'-art" data-gift-item="'+id+'" data-fashion-item="'+id+'">'+a+'</g>';
+}
 export function makeupArt(id,key,c=makeupPalettes.rose){
+ if(id==='giftJeans'||id==='giftTrousers')return garmentArt(id,key);
  if(edibleIds.has(id))return edibleArt(id,key);
  if(!Object.hasOwn(makeupItems,id)&&!Object.hasOwn(giftItems,id))throw Error('Unknown makeup item');
  const K='beauty-'+key,u=k=>'url(#'+K+'-'+k+')',metal=u('metal'),dark=u('black'),pig=u('pigment'),glass=u('glass'),mirror=u('mirror'),powder=u('powder'),edge='#62473c',light='#fff0d6';
