@@ -34,10 +34,36 @@ const sizes = { lily: 162, bud: 78, breath: 82, eucalyptus: 76, rose: 108, aster
   pinkLily: 162, lisianthus: 117, statice: 100, freesia: 115,
 };
 // Preserve the card engravings while recoloring their petals.
+// Re-light each engraved petal individually, retaining the original silhouette,
+// engraving, aspect ratio and image-backed legacy export contract.
+function legacyPetalMaterial(name,svg,palette){
+ const profiles={rose:[.26,.68,.17,.24],carnation:[.18,.79,.12,.31],chrysanthemum:[.37,.61,.22,.19],gerbera:[.29,.78,.17,.23],sunflower:[.32,.72,.19,.27]};
+ const profile=profiles[name];if(!profile)return svg;
+ const original=svg.match(/<linearGradient id="petal"[^>]*>([\s\S]*?)<\/linearGradient>/);
+ if(!original)throw Error('Missing engraved petal gradient: '+name);
+ const shades=[...original[1].matchAll(/stop-color="(#[a-f0-9]{6})"/gi)].map(m=>m[1]);
+ if(shades.length!==3)throw Error('Unexpected engraved palette: '+name);
+ const blend=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-t)+parseInt(b.slice(i,i+2),16)*t).toString(16).padStart(2,'0')).join('');
+ let defs='',serial=0;
+ const art=svg.replace(/<path d="([^"]+)" fill="url\(#petal\)"([^>]*?)\/>/g,(all,d,rest)=>{
+  const i=serial++,id='legacy-'+name+'-petal-'+i,phase=(Math.sin(i*2.399963)+1)*.5;
+  const [hi,mid,lo]=shades,light=blend(hi,'#fff8df',profile[2]*(.55+.45*phase)),base=blend(lo,mid,.18+phase*.2);
+  defs+='<linearGradient id="'+id+'" x1="'+(profile[0]+phase*.13).toFixed(3)+'" y1="0" x2="'+(profile[1]-.08*phase).toFixed(3)+'" y2="1"><stop stop-color="'+light+'"/><stop offset=".26" stop-color="'+blend(hi,mid,.18+phase*.2)+'"/><stop offset=".62" stop-color="'+mid+'"/><stop offset="1" stop-color="'+base+'"/></linearGradient>';
+  // Restrained curved fold highlights are clipped to the existing petal silhouette.
+  const nums=(d.match(/-?(?:\d*\.?\d+)/g)||[]).map(Number),xs=nums.filter((_,i)=>i%2===0),ys=nums.filter((_,i)=>i%2),minY=Math.min(...ys),maxY=Math.max(...ys),minX=Math.min(...xs),maxX=Math.max(...xs),w=maxX-minX,h=maxY-minY;
+  const f=x=>x.toFixed(2),cx=(minX+maxX)*.5,side=phase>.5?1:-1;
+  const crease='M'+f(cx)+' '+f(maxY-h*.06)+'Q'+f(cx+side*w*.22)+' '+f(minY+h*.48)+' '+f(cx+side*w*.15)+' '+f(minY+h*.12);
+  defs+='<clipPath id="'+id+'-fold"><path d="'+d+'"/></clipPath>';
+  return '<path d="'+d+'" fill="url(#'+id+')"'+rest+'/>'+'<g clip-path="url(#'+id+'-fold)" opacity="'+profile[3]+'"><path d="'+crease+'" stroke="'+light+'" stroke-width="'+Math.max(.6,w*.025).toFixed(2)+'" stroke-linecap="round" fill="none"/></g>';
+ });
+ if(!serial)throw Error('No engraved petals: '+name);
+ return art.replace('</defs>',defs+'</defs>');
+}
+
 async function recolor(name, palette) {
   const response = await fetch(`/floral/${name}.svg`);
   if (!response.ok) throw Error(`Missing card SVG: ${name}`);
-  const art = (await response.text()).replace(/#[\da-f]{6}/gi, color => palette[color] ?? color);
+  const art = legacyPetalMaterial(name,(await response.text()).replace(/#[\da-f]{6}/gi, color => palette[color] ?? color),palette);
   return `data:image/svg+xml,${encodeURIComponent(art)}`;
 }
 const art = {};
