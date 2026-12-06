@@ -57,12 +57,13 @@ test('all new artwork stays attached in the real browser editor through transfor
    }
    return result;
   },Object.keys(catalog).filter(id=>!catalog[id].source||['reliefTulip','reliefPeony','reliefHydrangea','reliefLilyValley','reliefLily','reliefCalla','reliefFern','reliefMonstera','reliefBerry','reliefPearls','reliefTeddy','reliefChocolate','reliefGiftTag'].includes(id)));
-  assert.equal(checked.length,154);
+  assert.equal(checked.length,155);
+  assert.ok(checked.some(item=>item.id==='watermelon'),'watermelon included in transform and attachment coverage');
   const beautyIds=Object.keys(catalog).filter(id=>catalog[id].category==='Makeup & beauty').sort();
   assert.equal(beautyIds.length,58);
   assert.deepEqual(checked.filter(item=>beautyIds.includes(item.id)).map(item=>item.id).sort(),beautyIds);
   const gifts=Object.keys(catalog).filter(id=>catalog[id].category==='Sweet & keepsake gifts').sort();assert.equal(gifts.length,9);assert.deepEqual(checked.filter(item=>gifts.includes(item.id)).map(item=>item.id).sort(),gifts);
-  assert.equal(new Set(checked.map(item=>item.id)).size,154);
+  assert.equal(new Set(checked.map(item=>item.id)).size,155);
   assert.deepEqual(errors,[]);
   // Real DOM separation: original assets retain physical attachments, but scene faces do not paint them.
   await page.selectOption('#arrangement','beautyRose');
