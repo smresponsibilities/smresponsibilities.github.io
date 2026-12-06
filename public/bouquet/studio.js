@@ -1,7 +1,7 @@
 import {normalizeConfig,creatureRoster,renderLivingScene,presets as livingPresets,creatureNames,ornamentNames,species,gardenSpecies,woodlandSpecies} from './living-scene.js?v=53';
 import {creatureArt} from './living-creatures.js?v=48';
 import {ornamentArt} from './living-ornaments.js?v=33';
-import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=30';
+import {catalog, assetMarkup, jointFor, paletteOptions, stageable} from './catalog-art.js?v=31';
 import {bowNames, bowMarkup} from './bow-art.js?v=5';
 import {presetNames, extraPresets} from './presets-extra.js?v=2';
 import {matchesAsset} from './gallery-search.js?v=9';
