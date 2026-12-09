@@ -1,5 +1,5 @@
 // Offline editorial cues, not AI-authorship detection or ATS scoring.
-const heading = /^(?:#{1,6}\s*)?(?:\*\*)?(education|experience|work experience|professional experience|projects|technical projects|skills|technical skills|achievements|awards|certifications|summary|professional summary|publications|volunteer experience|leadership|open source)(?:\*\*)?:?$/i;
+const heading = /^(?:#{1,6}\s*)?(?:\*\*)?(education|experience|work experience|professional experience|projects|technical projects|selected projects|skills|technical skills|skills and tools|tools and technologies|research|research experience|achievements|awards|certifications|summary|professional summary|publications|volunteer experience|leadership|open source)(?:\*\*)?:?$/i;
 const bullet = /^\s*(?:[-*•▪]|\d+[.)])\s+(.+)$/u;
 const filler = /\b(?:world[- ]class|cutting[- ]edge|enterprise[- ]grade|best[- ]in[- ]class|results[- ](?:driven|oriented)|synerg(?:y|ies)|maximized ROI|proven track record|seamless(?:ly)?|game[- ]chang(?:er|ing))\b/i;
 // Contextual combinations, not a ban on normal technical adjectives or leadership verbs.
@@ -8,7 +8,14 @@ const generic = /\b(?:innovative (?:solutions?|technolog(?:y|ies)|approach(?:es)
 const vagueCombinations = /\b(?:dynamic professional|fast[- ]paced environments?|operational excellence|holistic approach|wide range of technologies|plethora of|impactful solutions?|team player|strong communication skills|drove digital transformation|groundbreaking initiatives|high[- ]quality solutions? tailored to business needs|strategic approach to achieve meaningful results|collaborated with stakeholders to deliver business value|detail[- ]oriented developer|passion for technology|state[- ]of[- ]the[- ]art solutions?)\b/i;
 const vague = /^(?:responsible for|duties included|worked on|helped with|involved in)\b/i;
 const number = /\d/u;
-const strip = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_\x60]/g,'').trim();
+const excludedSections = new Set(['skills','technical skills','skills and tools','tools and technologies','education']);
+const markdownHeading = /^\s*#{1,6}\s+\S/u;
+// Strip paired emphasis delimiters at word boundaries, not code punctuation or identifiers.
+const strip = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+ .replace(/(^|[\s([{])(\*\*|__|\*|_)(\S(?:.*?\S)?)\2(?=$|[\s.,;:!?%)\]}])/gu,'$1$3')
+ .replace(/\x60([^\x60]+)\x60/g,'$1').trim();
+// Conservative duplicate cue: preserve case, internal punctuation, signs, units and identifiers.
+const duplicateKey = s => s.normalize('NFC').replace(/\s+/gu,' ').trim().replace(/\.$/u,'');
 export function inspectWriting(text, options={}){
  if(typeof text!=='string'||!text.trim())return {status:'NOT TESTED',bulletCount:0,quantifiedCount:0,findings:[],reason:'empty-input'};
  const maxWords=Number.isInteger(options.maxWords)&&options.maxWords>0?options.maxWords:38;
@@ -17,7 +24,8 @@ export function inspectWriting(text, options={}){
  for(let i=0;i<lines.length;i++){
   const line=lines[i],h=line.trim().match(heading),b=line.match(bullet);
   if(h){section=h[1].toLowerCase();active=null;continue}
-  if(b){active={line:i+1,section,text:strip(b[1])};if(!['skills','technical skills','education'].includes(section))bullets.push(active);continue}
+  if(markdownHeading.test(line)){section='other';active=null;continue}
+  if(b){active={line:i+1,section,text:strip(b[1])};if(!excludedSections.has(section))bullets.push(active);continue}
   if(!line.trim()||/^\s*#{1,6}\s|^\s*\*\*[^*]+\*\*\s*(?:\||$)/.test(line)){active=null;continue}
   if(active&&/^\s{2,}\S/.test(line))active.text+=' '+strip(line);
   else active=null;
@@ -33,7 +41,7 @@ export function inspectWriting(text, options={}){
   if(opener&&options.uniqueOpeners!==false){
    if(opens.has(opener))add('repeated-opener',b.line,opens.get(opener));else opens.set(opener,b.line);
   }
-  const normalized=t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  const normalized=duplicateKey(t);
   if(normalized){
    if(seen.has(normalized))add('duplicate-bullet',b.line,seen.get(normalized));else seen.set(normalized,b.line);
   }
