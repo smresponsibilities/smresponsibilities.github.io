@@ -9,15 +9,15 @@
     "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
     "normalized_channel_groups": 94,
     "states": {
-      "qualification_pending": 49,
-      "owner_review": 8,
+      "qualification_pending": 47,
+      "owner_review": 10,
       "distribution_or_low_seo_priority": 7,
       "editorial_hold": 17,
       "research_only": 6,
       "excluded_current_route": 10,
       "execution_blocked": 1
     },
-    "preferred_peer_channels": 16,
+    "preferred_peer_channels": 20,
     "ready": 0,
     "new_acquisitions": 0
   },
@@ -584,11 +584,20 @@
       "intake_host": "blogr.directory",
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "16",
+        "page": "https://blogr.directory/collections/technology",
+        "href": "https://andre.lackmann.net/posts/",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Audit actual journal authorship; native duplicate, rights and intake checks.",
       "source_evidence": "| [BlogR](https://blogr.directory/submit/) | Journal | Invites independent blogs and personal websites via GitHub form, native duplicate check required. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "BlogR technology collection ordinary peer links; original human-written content mandatory, AI-built site permitted.",
+      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R018",
@@ -597,12 +606,22 @@
       "intake_url": "https://personalwebsites.org/submit",
       "intake_host": "personalwebsites.org",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "16",
+        "page": "https://personalwebsites.org/site/madebymanish.com",
+        "href": "https://madebymanish.com",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Explicit ordinary free listing, native duplicate, owner email/terms; skip optional reciprocal badge.",
       "source_evidence": "| [PersonalWebsites.org](https://personalwebsites.org/submit) | Portfolio | Website tags and email management link; carryover. Verify fees, rights and full duplicates. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/",
+      "qualification": "Actual individual Indian developer peer links ordinary; email-managed submission, no account required; backlink badge optional, cost not explicitly verified.",
+      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R019",
@@ -645,12 +664,22 @@
       "intake_url": "https://webdesignclip.com/submit/",
       "intake_host": "webdesignclip.com",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "16",
+        "page": "https://world.webdesignclip.com/mr-pandas-psychologically-safe-portfolio/",
+        "href": "https://www.mr-pandas-psychologically-safe-portfolio.com/",
+        "rel": "noopener",
+        "metadata": "self-canonical; index,follow"
+      },
+      "next_gate": "Explicit fee/rights policy, native duplicate and owner form; genuine international category.",
       "source_evidence": "| [Web Design Clip](https://webdesignclip.com/submit/) | Portfolio | Carryover international gallery, self-recommendation; fee, actual anchor, rights/AI and duplicates pending. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/",
+      "qualification": "Japanese first-party form invites self recommendations, international category; international interactive portfolio peer ordinary anchors.",
+      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R022",
@@ -661,10 +690,13 @@
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Peer actual href/rel, curatorial fit, rights, full native duplicate.",
       "source_evidence": "| [Minimal Gallery](https://minimal.gallery/submit/) | Portfolio | Carryover free editorial route; curation and rights gates pending. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Explicit no paid website submissions; one to two week review, gallery makes screenshots; rights terms. Three peer extractions failed. Dec 3 discovery only.",
+      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R023",
@@ -674,11 +706,20 @@
       "intake_host": "siteofsites.co",
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "16",
+        "page": "https://www.siteofsites.co/websites/geokash",
+        "href": "https://geokash.com/",
+        "rel": "noopener",
+        "metadata": "self-canonical; robots unknown; related links nofollow"
+      },
+      "next_gate": "Owner confirms artwork/trademark rights, authentic credits, terms and native duplicate before submitting.",
       "source_evidence": "| [Site of Sites](https://www.siteofsites.co/submit) | Portfolio | Carryover form; fee, credits, rights, AI terms, duplicates pending. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Explicit free submission; geokash three direct ordinary anchors; terms broad perpetual promotional license, third-party trademark/trade-dress gate; prior Dec 3 discovery.",
+      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R024",
