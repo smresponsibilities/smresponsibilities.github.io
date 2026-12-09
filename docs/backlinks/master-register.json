@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "12d3bccfe9076365585c556c7995fae0bf87d256",
+  "source_head": "174c425c01f0441e888d0be7fae691743743cdd4",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 972,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups).",
-    "normalized_channel_groups": 935,
+    "extracted_route_records": 1000,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups).",
+    "normalized_channel_groups": 963,
     "states": {
-      "qualification_pending": 288,
+      "qualification_pending": 292,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 92,
-      "excluded_current_route": 145,
-      "editorial_hold": 167,
-      "research_only": 234,
+      "distribution_or_low_seo_priority": 95,
+      "excluded_current_route": 155,
+      "editorial_hold": 172,
+      "research_only": 240,
       "execution_blocked": 30,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -2866,6 +2866,90 @@
     ],
     "pcworld.com": [
       "R972"
+    ],
+    "launch-daddy.com": [
+      "R973"
+    ],
+    "launchradar.xyz": [
+      "R974"
+    ],
+    "lazyhunt.com": [
+      "R975"
+    ],
+    "startap.cc": [
+      "R976"
+    ],
+    "robodebut.com": [
+      "R977"
+    ],
+    "fark.com": [
+      "R978"
+    ],
+    "webrazzi.com": [
+      "R979"
+    ],
+    "siliconangle.com": [
+      "R980"
+    ],
+    "vantora.com": [
+      "R981"
+    ],
+    "deeplaunch.io": [
+      "R982"
+    ],
+    "productwatch.io": [
+      "R983"
+    ],
+    "angi.com": [
+      "R984"
+    ],
+    "pando.com": [
+      "R985"
+    ],
+    "firstlook.tools": [
+      "R986"
+    ],
+    "list.ly": [
+      "R987"
+    ],
+    "sprout24.com": [
+      "R988"
+    ],
+    "dayslaunch.com": [
+      "R989"
+    ],
+    "auraplusplus.com": [
+      "R990"
+    ],
+    "startupsavant.com": [
+      "R991"
+    ],
+    "ideakiln.com": [
+      "R992"
+    ],
+    "startupslab.site": [
+      "R993"
+    ],
+    "dealmirror.com": [
+      "R994"
+    ],
+    "index.co": [
+      "R995"
+    ],
+    "inside.com": [
+      "R996"
+    ],
+    "submito.net": [
+      "R997"
+    ],
+    "shipboost.io": [
+      "R998"
+    ],
+    "lvxventures.com": [
+      "R999"
+    ],
+    "launchit.site": [
+      "R1000"
     ]
   },
   "records": [
@@ -20062,6 +20146,510 @@
       "latest_qualification_source": "docs/backlinks/batch-65-launch-policy-and-peer-recheck.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0549"
+    },
+    {
+      "id": "R973",
+      "channel": "launch-daddy",
+      "channel_group": "launch-daddy.com",
+      "intake_url": "https://launch-daddy.com/",
+      "intake_host": "launch-daddy.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Live launch leaderboard with submit navigation and sign-in support; price and badge terms unconfirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live launch leaderboard with submit navigation and sign-in support; price and badge terms unconfirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0512"
+    },
+    {
+      "id": "R974",
+      "channel": "Launchradar Xyz",
+      "channel_group": "launchradar.xyz",
+      "intake_url": "https://www.launchradar.xyz/",
+      "intake_host": "launchradar.xyz",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Reviewed launch wave and three-step submission, code/build and plugins categories; peer outbound destinations visible, free ordinary-link rules not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Reviewed launch wave and three-step submission, code/build and plugins categories; peer outbound destinations visible, free ordinary-link rules not established.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0514"
+    },
+    {
+      "id": "R975",
+      "channel": "lazyhunt",
+      "channel_group": "lazyhunt.com",
+      "intake_url": "https://lazyhunt.com/",
+      "intake_host": "lazyhunt.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Link sharing with AI title generation and Google sign-in; listings still loading, no raw peer anchor evidence.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Link sharing with AI title generation and Google sign-in; listings still loading, no raw peer anchor evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0516"
+    },
+    {
+      "id": "R976",
+      "channel": "StarTap",
+      "channel_group": "startap.cc",
+      "intake_url": "https://startap.cc/",
+      "intake_host": "startap.cc",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Free startup leaderboard with game-based ranking and external destinations on top entries; no rank manipulation; ordinary listing policy unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free startup leaderboard with game-based ranking and external destinations on top entries; no rank manipulation; ordinary listing policy unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0520"
+    },
+    {
+      "id": "R977",
+      "channel": "RoboDebut",
+      "channel_group": "robodebut.com",
+      "intake_url": "https://robodebut.com/",
+      "intake_host": "robodebut.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Requires deployed homepage badge before proposal; operator review. Explicitly operated by Boon, also builds LinkBunny; not automatic ownership of linked directories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Requires deployed homepage badge before proposal; operator review. Explicitly operated by Boon, also builds LinkBunny; not automatic ownership of linked directories.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0522"
+    },
+    {
+      "id": "R978",
+      "channel": "Fark",
+      "channel_group": "fark.com",
+      "intake_url": "https://www.fark.com/",
+      "intake_host": "fark.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Active community news aggregation; login and news links; genuine newsworthiness needed, no self-promotion presumed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active community news aggregation; login and news links; genuine newsworthiness needed, no self-promotion presumed.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0555"
+    },
+    {
+      "id": "R979",
+      "channel": "Webrazzi",
+      "channel_group": "webrazzi.com",
+      "intake_url": "https://webrazzi.com/",
+      "intake_host": "webrazzi.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Turkish startup and technology publication; relevant editorial story needed, no free directory intake established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Turkish startup and technology publication; relevant editorial story needed, no free directory intake established.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0559"
+    },
+    {
+      "id": "R980",
+      "channel": "Silicon Angle",
+      "channel_group": "siliconangle.com",
+      "intake_url": "https://siliconangle.com/",
+      "intake_host": "siliconangle.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Enterprise and emerging-technology journalism; genuine enterprise or technical news only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Enterprise and emerging-technology journalism; genuine enterprise or technical news only.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0561"
+    },
+    {
+      "id": "R981",
+      "channel": "Up Labs",
+      "channel_group": "vantora.com",
+      "intake_url": "https://uplabs.com/",
+      "intake_host": "uplabs.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Redirects to Vantora enterprise AI company builder; old design showcase intake not available.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Redirects to Vantora enterprise AI company builder; old design showcase intake not available.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0562"
+    },
+    {
+      "id": "R982",
+      "channel": "Deeplaunch Io",
+      "channel_group": "deeplaunch.io",
+      "intake_url": "https://deeplaunch.io/",
+      "intake_host": "deeplaunch.io",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Directory has submission, pricing and dedicated backlink navigation; terms not readable in pricing retrieval.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Directory has submission, pricing and dedicated backlink navigation; terms not readable in pricing retrieval.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0566"
+    },
+    {
+      "id": "R983",
+      "channel": "Product Watch",
+      "channel_group": "productwatch.io",
+      "intake_url": "https://productwatch.io/",
+      "intake_host": "productwatch.io",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Active launch feed, developer/design/productivity awards, submit and sign-in; free and raw peer-link terms unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active launch feed, developer/design/productivity awards, submit and sign-in; free and raw peer-link terms unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0568"
+    },
+    {
+      "id": "R984",
+      "channel": "Agni",
+      "channel_group": "angi.com",
+      "intake_url": "https://www.angi.com/",
+      "intake_host": "angi.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Home-service professional marketplace, not relevant to software portfolio.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Home-service professional marketplace, not relevant to software portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0569"
+    },
+    {
+      "id": "R985",
+      "channel": "Pando",
+      "channel_group": "pando.com",
+      "intake_url": "https://pando.com/",
+      "intake_host": "pando.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Current site is career progression software; homepage announces acquisition by Lattice, not former editorial intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current site is career progression software; homepage announces acquisition by Lattice, not former editorial intake.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0570"
+    },
+    {
+      "id": "R986",
+      "channel": "First Look",
+      "channel_group": "firstlook.tools",
+      "intake_url": "https://firstlook.tools/",
+      "intake_host": "firstlook.tools",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "AI/SaaS catalog with open-source category and submit tool link; exact product eligibility and free rules unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "AI/SaaS catalog with open-source category and submit tool link; exact product eligibility and free rules unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0575"
+    },
+    {
+      "id": "R987",
+      "channel": "Listly",
+      "channel_group": "list.ly",
+      "intake_url": "https://list.ly/",
+      "intake_host": "list.ly",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Official final service shutdown notice dated November 15, 2025.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official final service shutdown notice dated November 15, 2025.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0577"
+    },
+    {
+      "id": "R988",
+      "channel": "Sprout24",
+      "channel_group": "sprout24.com",
+      "intake_url": "https://sprout24.com/",
+      "intake_host": "sprout24.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Email marketing stack comparison publication; genuine relevant software story needed, no directory route confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Email marketing stack comparison publication; genuine relevant software story needed, no directory route confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0583"
+    },
+    {
+      "id": "R989",
+      "channel": "dayslaunch",
+      "channel_group": "dayslaunch.com",
+      "intake_url": "https://dayslaunch.com/",
+      "intake_host": "dayslaunch.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Current developer/productivity/mobile/open-source catalog including desktop apps; pricing and submission navigation, actual free terms unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current developer/productivity/mobile/open-source catalog including desktop apps; pricing and submission navigation, actual free terms unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0584"
+    },
+    {
+      "id": "R990",
+      "channel": "Aura++",
+      "channel_group": "auraplusplus.com",
+      "intake_url": "https://auraplusplus.com/",
+      "intake_host": "auraplusplus.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "First-party structured summary advertises launches, badges and backlinks; actual pricing/badge terms and peer link not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party structured summary advertises launches, badges and backlinks; actual pricing/badge terms and peer link not established.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0586"
+    },
+    {
+      "id": "R991",
+      "channel": "Startup Savant",
+      "channel_group": "startupsavant.com",
+      "intake_url": "https://startupsavant.com/",
+      "intake_host": "startupsavant.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Founder guides and tech startup coverage; authentic editorial story only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Founder guides and tech startup coverage; authentic editorial story only.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0587"
+    },
+    {
+      "id": "R992",
+      "channel": "IdeaKiln",
+      "channel_group": "ideakiln.com",
+      "intake_url": "https://ideakiln.com/pricing",
+      "intake_host": "ideakiln.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Followed free link requires reciprocal badge and DR above 10; $19/$29 boosts sell followed links. No reciprocal campaign.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Followed free link requires reciprocal badge and DR above 10; $19/$29 boosts sell followed links. No reciprocal campaign.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0593"
+    },
+    {
+      "id": "R993",
+      "channel": "Startups Lab",
+      "channel_group": "startupslab.site",
+      "intake_url": "https://startupslab.site/",
+      "intake_host": "startupslab.site",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Free listing advertised with no manual review; no badge match in parsed page, but actual link rules and quality unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free listing advertised with no manual review; no badge match in parsed page, but actual link rules and quality unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0594"
+    },
+    {
+      "id": "R994",
+      "channel": "DealMirror",
+      "channel_group": "dealmirror.com",
+      "intake_url": "https://dealmirror.com/",
+      "intake_host": "dealmirror.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Lifetime paid software deals marketplace; genuine commercial vendor fit and merchant terms needed, not a backlink directory.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Lifetime paid software deals marketplace; genuine commercial vendor fit and merchant terms needed, not a backlink directory.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0595"
+    },
+    {
+      "id": "R995",
+      "channel": "Index",
+      "channel_group": "index.co",
+      "intake_url": "https://index.co/",
+      "intake_host": "index.co",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Redirects to premium domain sale page on Atom; directory no longer accessible. Do not treat parking platform as candidate publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Redirects to premium domain sale page on Atom; directory no longer accessible. Do not treat parking platform as candidate publisher.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0597"
+    },
+    {
+      "id": "R996",
+      "channel": "Inside",
+      "channel_group": "inside.com",
+      "intake_url": "https://inside.com/",
+      "intake_host": "inside.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "First-party page says premium domain being privately sold; no news community intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party page says premium domain being privately sold; no news community intake.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0598"
+    },
+    {
+      "id": "R997",
+      "channel": "Submito",
+      "channel_group": "submito.net",
+      "intake_url": "https://submito.net/",
+      "intake_host": "submito.net",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Advertises free listings for indie apps, SaaS and AI tools; many sponsored entries, including account marketplace. Free rules and editorial quality unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Advertises free listings for indie apps, SaaS and AI tools; many sponsored entries, including account marketplace. Free rules and editorial quality unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0602"
+    },
+    {
+      "id": "R998",
+      "channel": "ShipBoost",
+      "channel_group": "shipboost.io",
+      "intake_url": "https://shipboost.io/pricing",
+      "intake_host": "shipboost.io",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Free listing requires verified badge; premium $19 promotional price guarantees followed links.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free listing requires verified badge; premium $19 promotional price guarantees followed links.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0603"
+    },
+    {
+      "id": "R999",
+      "channel": "Lets Venture",
+      "channel_group": "lvxventures.com",
+      "intake_url": "https://letsventure.com/",
+      "intake_host": "letsventure.com",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Redirects to LVX, formerly LetsVenture; genuine fundraising/investment platform, not relevant backlink intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Redirects to LVX, formerly LetsVenture; genuine fundraising/investment platform, not relevant backlink intake.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0605"
+    },
+    {
+      "id": "R1000",
+      "channel": "launchit",
+      "channel_group": "launchit.site",
+      "intake_url": "https://www.launchit.site/launch-your-startup",
+      "intake_host": "launchit.site",
+      "source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual product fit, accessible free intake, raw peer href/rel, native duplicate and owner approval.",
+      "source_evidence": "Free Monday launches advertised with badge and followed backlink; whether badge optional, raw rel, actual eligibility and duplicate gates unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free Monday launches advertised with badge and followed backlink; whether badge optional, raw rel, actual eligibility and duplicate gates unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0610"
     }
   ]
 }
