@@ -18,7 +18,7 @@ test('approved source screenshots retain exact bytes and original-resolution lin
       const filename=key+'.'+(match[1]==='jpeg'?'jpg':match[1]);
       const bytes=Buffer.from(match[2],'base64');
       assert.deepEqual(images.get(filename),bytes,filename+' source bytes altered');
-      if(filename !== 'v1b.png') assert.ok(Object.values(cards).some(c=>c.art.includes('href="/projects/card-visuals/'+filename+'"')),filename+' original link missing');
+      if(!['v1b.png','v6.png','v10.png','v14.png'].includes(filename)) assert.ok(Object.values(cards).some(c=>c.art.includes('href="/projects/card-visuals/'+filename+'"')),filename+' original link missing');
       originals++;
     }
   }
@@ -37,4 +37,56 @@ test('CatCaller keeps incoming call first and uses exact native home screen seco
   assert.match(art,/v1\.png[\s\S]*catcaller-home-original\.png/);
   assert.doesNotMatch(art,/v1b\.png/);
   assert.match(art,/Actual CatCaller Today home screen/);
+});
+
+
+test('five approved fresh captures preserve source bytes, dimensions, original links and honest captions',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const {createHash}=await import('node:crypto');
+  const {cards,images}=buildProjectVisuals();
+  const expected=[
+  [
+    "ClickHouse Data Ingestion Tool",
+    "006-clickhouse-import.png",
+    "e0142c73eda1ecfc0a0e11d7983d6cde1d45cf7076d3ada5a07f289de2c1c1ba",
+    "no database connection"
+  ],
+  [
+    "JobScraper Hourly",
+    "008-jobscraper-catalogue.png",
+    "3e53b851ec226373136a62921749801123c37839364f82b7a52e58b2a8feb355",
+    "public catalogue data"
+  ],
+  [
+    "Postie",
+    "010-postie-response.png",
+    "68cc7ad60c9e4df0dcc2be3eadae56a18778a5edb57f95bc520b5c0dcadd4c30",
+    "test endpoint"
+  ],
+  [
+    "Python Game Arcade",
+    "012-gamehub-hangman.png",
+    "4f942854781a9c59d0af861e7ba02e8f642ff467c2557ac1fd32babdfa71f6fa",
+    "live local gameplay"
+  ],
+  [
+    "Terminal Wordle",
+    "014-wordle-wasm.png",
+    "121e9a5375efef5a2207969b3fc379df17ddbd7e1bc1095c177ef823c02e876f",
+    "test word and guesses"
+  ]
+];
+  for(const [name,file,sha,caption] of expected){
+    const bytes=images.get(file);assert.ok(bytes,file);
+    assert.deepEqual(bytes,readFileSync('docs/project-card-review/fresh-captures/'+file));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),sha);
+    assert.equal(bytes.readUInt32BE(16),2560);assert.equal(bytes.readUInt32BE(20),1700);
+    assert.ok(cards[name].art.includes('src="/projects/card-visuals/'+file+'"'));
+    assert.ok(cards[name].art.includes('href="/projects/card-visuals/'+file+'"'));
+    assert.ok(cards[name].art.includes(caption));
+    assert.doesNotMatch(cards[name].art,/evidence-frame/);
+  }
+  assert.equal(Object.values(cards).filter(c=>expected.some(([,file])=>c.art.includes('src="/projects/card-visuals/'+file+'"'))).length,5);
+  assert.match(cards.Clickless.art,/v13\.gif/);
+  assert.match(cards['Shopify Insights'].art,/v5\.svg/);
 });
