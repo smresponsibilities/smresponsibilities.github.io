@@ -37,3 +37,23 @@
 - malformed entry: PASS (expected FAIL; invalid-fact)
 
 Null input: PASS (expected FAIL). PDF evidence recorded separately.
+
+## Actual local PDF regression
+
+Executed `python scripts/test_pdf_check.py` in the local test environment against eight generated PDFs. All eight expected flag sets matched exactly.
+
+| Fixture | Findings expected and observed |
+|---|---|
+| clean | none |
+| wrong-order | missing-or-out-of-order-text |
+| no-text | empty-text-page, missing-link, missing-or-out-of-order-text |
+| small-font | small-text |
+| tight-margin | tight-text-margin |
+| missing-link | missing-link |
+| placeholder-link | missing-link, placeholder-link |
+| extra-page | page-count |
+
+Local tested Git blob IDs: pdf_check.py 9e9e56ffd786bbb78b41dfb8a2048c7547ce9e97; test_pdf_check.py 31b3ce06031463c2cbe39ee8a4f72fee1e0f7993. No real resume, network access, visual grading or ATS validation in these tests.
+
+## Remaining gates
+Paired live agent trials, commercial parser tests, full competitor execution and subjective writing quality remain NOT TESTED. Do not claim state-of-the-art superiority without these measurements.
