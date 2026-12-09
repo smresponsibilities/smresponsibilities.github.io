@@ -5,15 +5,15 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 270,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37.",
-    "normalized_channel_groups": 261,
+    "extracted_route_records": 278,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38.",
+    "normalized_channel_groups": 269,
     "states": {
-      "qualification_pending": 129,
+      "qualification_pending": 132,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 31,
+      "distribution_or_low_seo_priority": 32,
       "excluded_current_route": 24,
-      "editorial_hold": 48,
+      "editorial_hold": 52,
       "research_only": 21,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
@@ -816,6 +816,30 @@
     ],
     "openuse.app": [
       "R270"
+    ],
+    "omgubuntu.co.uk": [
+      "R271"
+    ],
+    "itsfoss.com": [
+      "R272"
+    ],
+    "rustacean-station.org": [
+      "R273"
+    ],
+    "weeklyrust.substack.com": [
+      "R274"
+    ],
+    "linuxcommunity.io": [
+      "R275"
+    ],
+    "openappscout.com": [
+      "R276"
+    ],
+    "webofdevs.com": [
+      "R277"
+    ],
+    "listofwebsites.net": [
+      "R278"
     ]
   },
   "records": [
@@ -5589,6 +5613,142 @@
       "new_acquisition": false,
       "qualification": "Active open-source directory, GitHub popularity emphasized; no verified submission route or direct independent site destination.",
       "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R271",
+      "channel": "OMG! Ubuntu!",
+      "channel_group": "omgubuntu.co.uk",
+      "intake_url": "https://www.omgubuntu.co.uk/tip",
+      "intake_host": "www.omgubuntu.co.uk",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Official news tip form invites Linux app coverage and project links; genuine new release/newsworthiness, native test and editorial discretion required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official news tip form invites Linux app coverage and project links; genuine new release/newsworthiness, native test and editorial discretion required.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R272",
+      "channel": "It's FOSS",
+      "channel_group": "itsfoss.com",
+      "intake_url": "https://itsfoss.com/get-featured-on-its-foss/",
+      "intake_host": "itsfoss.com",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Official feature intake; community submission explicitly prohibits link-building pitches (https://itsfoss.com/community-submission/). Only genuine reader-serving news or independent educational material; no SEO-driven pitch.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official feature intake; community submission explicitly prohibits link-building pitches (https://itsfoss.com/community-submission/). Only genuine reader-serving news or independent educational material; no SEO-driven pitch.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R273",
+      "channel": "Rustacean Station",
+      "channel_group": "rustacean-station.org",
+      "intake_url": "https://rustacean-station.org/",
+      "intake_host": "rustacean-station.org",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Official invitation for Rust podcast content; Feb 27 2026 Hopp episode links both founders' personal sites and gethopp.app; Oct 30 2026 migration episode links jonaskruckenberg.de. Raw rel unverified; no confirmed guest booking.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official invitation for Rust podcast content; Feb 27 2026 Hopp episode links both founders' personal sites and gethopp.app; Oct 30 2026 migration episode links jonaskruckenberg.de. Raw rel unverified; no confirmed guest booking.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R274",
+      "channel": "Rust Bytes",
+      "channel_group": "weeklyrust.substack.com",
+      "intake_url": "https://weeklyrust.substack.com/about",
+      "intake_host": "weeklyrust.substack.com",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Project Spotlight active in Nov 2026 archive; published contact hello@rustbytes.com in July 20 issue; no dedicated project self-submission guarantee. https://weeklyrust.substack.com/p/rebuild-rust-in-milliseconds",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Project Spotlight active in Nov 2026 archive; published contact hello@rustbytes.com in July 20 issue; no dedicated project self-submission guarantee. https://weeklyrust.substack.com/p/rebuild-rust-in-milliseconds",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R275",
+      "channel": "LinuxCommunity.io",
+      "channel_group": "linuxcommunity.io",
+      "intake_url": "https://linuxcommunity.io/t/saturday-showcase-built-shared-by-members-this-week/8366",
+      "intake_host": "linuxcommunity.io",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Community showcase explicitly invites member projects and desktop customization. Forum rules, account eligibility, raw rel and referral value unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Community showcase explicitly invites member projects and desktop customization. Forum rules, account eligibility, raw rel and referral value unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R276",
+      "channel": "Open App Scout (Open Apps)",
+      "channel_group": "openappscout.com",
+      "intake_url": "https://github.com/tortuvshin/open-apps/blob/main/CONTRIBUTING.md",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Official form or PR; app page links to upstream website with ref=openappscout.com. Optional badge offered; no mandatory reciprocity identified in excerpt. Need native catalog dedup, full rules, source homepage check and raw rel.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form or PR; app page links to upstream website with ref=openappscout.com. Optional badge offered; no mandatory reciprocity identified in excerpt. Need native catalog dedup, full rules, source homepage check and raw rel.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R277",
+      "channel": "Web of Devs",
+      "channel_group": "webofdevs.com",
+      "intake_url": "https://webofdevs.com/about",
+      "intake_host": "webofdevs.com",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Official login/Add Website; personal English site, HTTPS, mobile, under 2 seconds and iframe embeddability required. Actual direct anchor and existing own listing unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official login/Add Website; personal English site, HTTPS, mobile, under 2 seconds and iframe embeddability required. Actual direct anchor and existing own listing unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R278",
+      "channel": "ListOfWebsites",
+      "channel_group": "listofwebsites.net",
+      "intake_url": "https://listofwebsites.net/submit/",
+      "intake_host": "listofwebsites.net",
+      "source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchor attributes, actual eligibility and editorial terms; no submission authorized.",
+      "source_evidence": "Human-reviewed intake, permanent listing URL if accepted; payment cannot influence editorial verdict per policy, but exact fee and peer anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Human-reviewed intake, permanent listing URL if accepted; payment cannot influence editorial verdict per policy, but exact fee and peer anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
