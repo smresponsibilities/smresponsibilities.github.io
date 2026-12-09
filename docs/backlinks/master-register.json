@@ -9,9 +9,9 @@
     "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
     "normalized_channel_groups": 94,
     "states": {
-      "qualification_pending": 40,
+      "qualification_pending": 38,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 11,
+      "distribution_or_low_seo_priority": 13,
       "excluded_current_route": 11,
       "editorial_hold": 17,
       "research_only": 6,
@@ -325,10 +325,20 @@
         "rel": "noopener",
         "metadata": "canonical https://toolcommons.org; robots unknown"
       },
-      "next_gate": "Verify OSI license, static local-only data flow, no ads/login/tracking and actual tool fit.",
+      "next_gate": "Verify complete dependency/network runtime, actual export, applicable GPL and third-party asset rights, full issue history and maintainer responsiveness. Do not assert checklist or open issue yet.",
       "source_evidence": "| [Tool Commons](https://toolcommons.org/) | Flight Sun Tracker or card animator | Merview direct external link in parsed page. Requires OSI license, local-first, static hosting, no login, no ads/tracking except anonymous aggregate analytics, single purpose. Verify actual client/network behavior before GitHub intake. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Exact single-purpose candidate LinkedIn Business Card Animator. Live self-canonical editor, source uses browser object URLs, File and explicit native sharing; sampled studio/video/GIF/index files no fetch/sendBeacon/XHR/WebSocket calls found by keyword scan. Official GitHub issue checklist requires OSI license, no login, local-first, no ads/tracking, static hostable, single purpose. Repository one star, last push Dec 2 2025, 80 returned issues with no own alias match; recent submissions open. Maintainer throughput unproven.",
+      "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
+      "evidence_urls": [
+        "https://toolcommons.org/",
+        "https://github.com/ToolCommons/toolcommons.github.io/issues/new?template=submit-tool.md",
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/tree/main/public/linkedin-business-card-animation",
+        "https://shivammahajan.com/linkedin-business-card-animation/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R002",
@@ -339,10 +349,13 @@
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Successful official form and peer detail extraction, explicit listing fee, exact app category and native duplicate/owner review.",
       "source_evidence": "| [AppDirectory](https://appdirectory.org/get-listed) | Flight Sun Tracker | Free or free-tier browser apps; app name, URL, description max 400 chars, tags max 80 chars, arithmetic check; curated and no duplicate submissions. Price and actual peer link still need check; owner handles form. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Indexed official submission explicitly accepts free web apps, asks directory search and manual curation; fresh extraction of form returned navigation only; homepage category navigation, no actual external peer href.",
+      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R003",
@@ -409,12 +422,20 @@
       "intake_url": "https://ultimatefreetools.com/",
       "intake_host": "ultimatefreetools.com",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Actual free core flow, native duplicate and owner account/terms; referral lane unless stronger ordinary peer link verified.",
       "source_evidence": "| [Ultimate Free Tools](https://ultimatefreetools.com/) | Flight Sun Tracker | Advertises free tool submissions and no sign-up for tool use; publisher dashboard, exact intake and actual peer anchors pending. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Official submit-a-tool page explicitly free human-reviewed listings, free publisher account, no pay-to-rank. Sample Nyangson Studio self-canonical peer official href rel=noopener nofollow; no-login free tool use required.",
+      "evidence_urls": [
+        "https://ultimatefreetools.com/submit-a-tool/",
+        "https://ultimatefreetools.com/utility-tools/nyangson-studio/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R006",
@@ -425,10 +446,13 @@
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Find genuine official submission mechanism, exact fee, successful peer fetch and link behavior; no assumed form.",
       "source_evidence": "| [OpenToolVault](https://opentoolvault.com/) | Browser tools | Relevant calculator and OSS catalog; exact intake/fee not found, verify before qualifying. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Indexed Squoosh and Kando tool pages mention launch/source actions; repeated direct homepage and peer fetches timed out. Actual intake/fee and website anchor not confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R007",
@@ -437,12 +461,21 @@
       "intake_url": "https://launch.ignlab.net/",
       "intake_host": "launch.ignlab.net",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Actual form/terms, native duplicate, owner review and genuine product fit; avoid votes/engagement manipulation; referral lane.",
       "source_evidence": "| [Ignlab Launch](https://launch.ignlab.net/) | Browser tools | Advertises no-sign-up tool submission and public feed; verify editorial quality, free policy, real peer anchors and absence of engagement gate. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Official homepage indexed text confirms free no-account reviewed submissions. Tooldex peer self-canonical index/follow, actual official website href rel=noopener nofollow ugc. Submit page extraction navigation-only; no mandatory voting rule established.",
+      "evidence_urls": [
+        "https://launch.ignlab.net/",
+        "https://launch.ignlab.net/submit.html",
+        "https://launch.ignlab.net/t/tooldex"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R008",
