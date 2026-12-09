@@ -31,6 +31,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 23: historical intake qualification](batch-23-historical-intake-qualification.md): fresh free intake, activity and remaining native gates.
 - [Batch 24: portfolio galleries and independent blogs](batch-24-portfolio-and-blog-qualification.md): iframe distinction, gallery activity and shared RSS/content gate.
 - [Batch 25: creative-development showcases](batch-25-creative-development-showcases.md): Three.js, WebGL, Codrops and developer directories.
+- [Batch 26: framework ecosystems](batch-26-framework-ecosystem-qualification.md): Astro, Kotlin, Rust, Wasm and standalone vanilla tools; existing Rust listings preserved.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
