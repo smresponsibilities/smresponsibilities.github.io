@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {prepare,job,blind} from './blind_eval.mjs';
+import {compareTen} from './compare_ten.mjs';
+export function runTenTests(suite){
+ let i=0;const plan=prepare(suite,2,()=> (++i).toString(16).padStart(32,'0'),a=>a.reverse());
+ const config={model:'mock',settings:'mock',tools:'mock',budget:'mock'};
+ const s=plan.assignments.map(a=>({id:a.id,text:'TEST ONLY',run:config}));
+ const packet=blind(plan,s,a=>a.reverse());
+ const grades={grader:'MOCK ONLY',independent:true,items:packet.items.map(i=>({id:i.id,identityLeak:false,criteria:i.rubric.map(r=>({id:r.id,pass:true,evidence:'MOCK ONLY'}))}))};
+ let n=0;const ok=(x)=>{assert.ok(x);n++;};const rejects=f=>{assert.throws(f);n++;};
+ ok(plan.assignments.length===192);
+ ok(plan.conditions.length===12);
+ ok(new Set(plan.conditions.filter(c=>c.id!=='baseline').map(c=>c.repository)).size===11);
+ ok(packet.items.every(i=>Object.keys(i).sort().join(',')==='id,output,rubric,task'));
+ ok(plan.assignments.every(a=>!('rubric' in job(plan,a.id))));
+ let r=compareTen(plan,s,packet,grades);
+ ok(r.localPairs.length===11);
+ ok(r.localPairs.every(p=>p.ties===16&&p.wins===0&&p.losses===0&&p.meanDelta===0));
+ const a=plan.assignments.find(a=>a.conditionId==='tribunal');grades.items.find(g=>g.id===a.id).criteria[0].pass=false;
+ r=compareTen(plan,s,packet,grades);let p=r.localPairs.find(p=>p.against==='tribunal');
+ ok(p.wins===1&&p.criticalWins===1&&p.ties===15&&p.meanDelta===1/16);
+ ok(p.caseDeltas.length===8&&p.caseDeltas.some(c=>c.meanDelta===.5));
+ const l=plan.assignments.find(a=>a.conditionId==='local-v18');grades.items.find(g=>g.id===l.id).criteria[0].pass=false;
+ r=compareTen(plan,s,packet,grades);p=r.localPairs.find(p=>p.against==='baseline');ok(p.losses===1&&p.criticalLosses===1&&p.meanDelta===-1/16);
+ rejects(()=>compareTen(plan,s.slice(1),packet,grades));
+ rejects(()=>compareTen(plan,s,packet,{...grades,independent:false}));
+ rejects(()=>compareTen(plan,s,packet,grades,'baseline'));
+ return {logisticsChecks:n,prepared:192,actualGenerations:0,actualGrades:0};
+}
+if(process.argv[1])console.log(JSON.stringify(runTenTests(JSON.parse(readFileSync(new URL('./full-resume-ten-suite.json',import.meta.url),'utf8'))),null,2));
