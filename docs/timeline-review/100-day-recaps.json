@@ -1,0 +1,495 @@
+{
+  "status": "draft_for_owner_review",
+  "basis": "Original LinkedIn export re-read; evidence references independently matched against existing public repository journal. No original export content or contact information copied.",
+  "coverage_end": "2026-11-26",
+  "chapters": [
+    {
+      "lo": 1,
+      "hi": 100,
+      "title": "The first 100 days",
+      "recap": "We picked 1,001 days instead of 1,000 because of Arabian Nights. I reached 100 LeetCode questions on day 30 and 200 on day 46, then decided to slow down. Longest Common Prefix was still giving me trouble at day 100. I wanted to try C++ next.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 1,
+          "date": "2023-05-13",
+          "anchor": "Arabian nights",
+          "journal": "/blog/day-1/"
+        },
+        {
+          "day": 30,
+          "date": "2023-06-11",
+          "anchor": "100 questions",
+          "journal": "/blog/day-30/"
+        },
+        {
+          "day": 46,
+          "date": "2023-06-27",
+          "anchor": "200 questions",
+          "journal": "/blog/day-46/"
+        },
+        {
+          "day": 100,
+          "date": "2023-08-20",
+          "anchor": "move on to cpp",
+          "journal": "/blog/day-100/"
+        }
+      ]
+    },
+    {
+      "lo": 101,
+      "hi": 200,
+      "title": "C++ and my first contest",
+      "recap": "Started C++ with loops on day 101. My first LeetCode contest got me one solved question; I didn't have the right data structure for the second. I reached 500 questions on day 200, but had already lost my submission streak once by running a solution without submitting it.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 101,
+          "date": "2023-08-21",
+          "anchor": "started C++",
+          "journal": "/blog/day-101/"
+        },
+        {
+          "day": 141,
+          "date": "2023-09-30",
+          "anchor": "first contest",
+          "journal": "/blog/day-141/"
+        },
+        {
+          "day": 200,
+          "date": "2023-11-28",
+          "anchor": "not submitting it",
+          "journal": "/blog/day-200/"
+        },
+        {
+          "day": 200,
+          "date": "2023-11-28",
+          "anchor": "500 questions",
+          "journal": "/blog/day-200/"
+        }
+      ]
+    },
+    {
+      "lo": 201,
+      "hi": 300,
+      "title": "Three contest questions, finally",
+      "recap": "On day 201 I compared solutions with different time complexities. By day 296, prefix sums helped me solve three questions in a contest for the first time. I was still avoiding 2D prefix sums. Four days later I reached 700 questions.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 201,
+          "date": "2023-11-29",
+          "anchor": "Time complexities",
+          "journal": "/blog/day-201/"
+        },
+        {
+          "day": 296,
+          "date": "2024-03-03",
+          "anchor": "first time solved three questions",
+          "journal": "/blog/day-296/"
+        },
+        {
+          "day": 296,
+          "date": "2024-03-03",
+          "anchor": "2d prefix sum",
+          "journal": "/blog/day-296/"
+        },
+        {
+          "day": 300,
+          "date": "2024-03-07",
+          "anchor": "700 questions",
+          "journal": "/blog/day-300/"
+        }
+      ]
+    },
+    {
+      "lo": 301,
+      "hi": 400,
+      "title": "Learning heaps; 1,000 questions",
+      "recap": "Started this block with pandas and bit manipulation. Day 371 was my first heap problem where I actually used a heap; a few days later I used one unnecessarily on a tree problem. Then came Top K Frequent Words. Reached 1,000 questions on day 400.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 301,
+          "date": "2024-03-08",
+          "anchor": "pandas and bit manipulation",
+          "journal": "/blog/day-301/"
+        },
+        {
+          "day": 371,
+          "date": "2024-05-17",
+          "anchor": "First heap question",
+          "journal": "/blog/day-371/"
+        },
+        {
+          "day": 377,
+          "date": "2024-05-23",
+          "anchor": "unnecessary use of heap",
+          "journal": "/blog/day-377/"
+        },
+        {
+          "day": 378,
+          "date": "2024-05-24",
+          "anchor": "Top K Frequent Words",
+          "journal": "/blog/day-378/"
+        },
+        {
+          "day": 400,
+          "date": "2024-06-15",
+          "anchor": "1000 questions",
+          "journal": "/blog/day-400/"
+        }
+      ]
+    },
+    {
+      "lo": 401,
+      "hi": 500,
+      "title": "Halfway there, more or less",
+      "recap": "A lot of this block was spent solving contest questions after the contest. I brute-forced Count Substrings That Satisfy K-Constraint I and noted that sliding window would be better. I forgot to post once while busy with a project. Day 500 ended at 1,150 questions rather than the 1,200 I wanted.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 430,
+          "date": "2024-07-15",
+          "anchor": "easy contest questions",
+          "journal": "/blog/day-430/"
+        },
+        {
+          "day": 450,
+          "date": "2024-08-04",
+          "anchor": "Downsolving",
+          "journal": "/blog/day-450/"
+        },
+        {
+          "day": 464,
+          "date": "2024-08-18",
+          "anchor": "sliding window",
+          "journal": "/blog/day-464/"
+        },
+        {
+          "day": 483,
+          "date": "2024-09-06",
+          "anchor": "forgotten to post",
+          "journal": "/blog/day-483/"
+        },
+        {
+          "day": 500,
+          "date": "2024-09-23",
+          "anchor": "1150 questions",
+          "journal": "/blog/day-500/"
+        }
+      ]
+    },
+    {
+      "lo": 501,
+      "hi": 600,
+      "title": "ChainCode and day 600",
+      "recap": "Our team won third prize at HackIndia Final Spark with ChainCode. The prototype compared submitted solutions and minted an NFT on Holesky for a unique solution; I worked on the Web3 side. I still kept solving problems, including My Calendar II. By day 600 I had 1,288 questions instead of 1,300.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 504,
+          "date": "2024-09-27",
+          "anchor": "My Calendar II",
+          "journal": "/blog/day-504/"
+        },
+        {
+          "day": 515,
+          "date": "2024-10-08",
+          "anchor": "third prize",
+          "journal": "/blog/day-515/"
+        },
+        {
+          "day": 515,
+          "date": "2024-10-08",
+          "anchor": "mint a nft on holesky",
+          "journal": "/blog/day-515/"
+        },
+        {
+          "day": 527,
+          "date": "2024-10-20",
+          "anchor": "web3 side",
+          "journal": "/blog/day-527/"
+        },
+        {
+          "day": 600,
+          "date": "2025-01-01",
+          "anchor": "1288 questions",
+          "journal": "/blog/day-600/"
+        }
+      ]
+    },
+    {
+      "lo": 601,
+      "hi": 700,
+      "title": "BFS, DFS and the two-question plateau",
+      "recap": "I used to prefer DFS because it was short, but started enjoying BFS on grid problems. Day 632 was one of my worst contest attempts. On day 666 I got past one question again, although two questions remained a plateau. I reached 1,400 on day 681 and 1,420 on day 700.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 622,
+          "date": "2025-01-23",
+          "anchor": "enjoy writing it even in grid questions",
+          "journal": "/blog/day-622/"
+        },
+        {
+          "day": 632,
+          "date": "2025-02-02",
+          "anchor": "worst ever in a contest",
+          "journal": "/blog/day-632/"
+        },
+        {
+          "day": 666,
+          "date": "2025-03-09",
+          "anchor": "only 1 question",
+          "journal": "/blog/day-666/"
+        },
+        {
+          "day": 687,
+          "date": "2025-03-29",
+          "anchor": "plateau",
+          "journal": "/blog/day-687/"
+        },
+        {
+          "day": 681,
+          "date": "2025-03-24",
+          "anchor": "1400 questions",
+          "journal": "/blog/day-681/"
+        },
+        {
+          "day": 700,
+          "date": "2025-04-12",
+          "anchor": "1420 questions",
+          "journal": "/blog/day-700/"
+        }
+      ]
+    },
+    {
+      "lo": 701,
+      "hi": 800,
+      "title": "Backsolving contests and watching DP",
+      "recap": "I solved two questions in Weekly Contest 445 but was unhappy with my speed. I went back to questions from contests I missed, spent time on DP and Kadane's algorithm, and worked through Course Schedule and other topological-sort problems. Day 800: 1,550 questions.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 701,
+          "date": "2025-04-13",
+          "anchor": "due to my slowness",
+          "journal": "/blog/day-701/"
+        },
+        {
+          "day": 722,
+          "date": "2025-05-04",
+          "anchor": "Backsolving",
+          "journal": "/blog/day-722/"
+        },
+        {
+          "day": 750,
+          "date": "2025-06-01",
+          "anchor": "binary search on answer",
+          "journal": "/blog/day-750/"
+        },
+        {
+          "day": 751,
+          "date": "2025-06-02",
+          "anchor": "kadane",
+          "journal": "/blog/day-751/"
+        },
+        {
+          "day": 773,
+          "date": "2025-06-24",
+          "anchor": "Course Schedule",
+          "journal": "/blog/day-773/"
+        },
+        {
+          "day": 800,
+          "date": "2025-07-20",
+          "anchor": "1550 questions",
+          "journal": "/blog/day-800/"
+        }
+      ]
+    },
+    {
+      "lo": 801,
+      "hi": 900,
+      "title": "No more free Easy problems",
+      "recap": "On day 801 I had finished the non-premium Easy algorithm questions available to me on LeetCode. I had been putting off Medium and Hard problems, so that removed an excuse. By day 900 I was at 1,661 questions, which I liked because it was a palindrome.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 801,
+          "date": "2025-07-21",
+          "anchor": "all easy non premium algorithms questions",
+          "journal": "/blog/day-801/"
+        },
+        {
+          "day": 801,
+          "date": "2025-07-21",
+          "anchor": "procrastinating",
+          "journal": "/blog/day-801/"
+        },
+        {
+          "day": 900,
+          "date": "2025-10-28",
+          "anchor": "1661",
+          "journal": "/blog/day-900/"
+        },
+        {
+          "day": 900,
+          "date": "2025-10-28",
+          "anchor": "palindrome",
+          "journal": "/blog/day-900/"
+        }
+      ]
+    },
+    {
+      "lo": 901,
+      "hi": 1000,
+      "title": "Why stop at 1,001?",
+      "recap": "Worked on DP, SQL and tree problems. For Lowest Common Ancestor of Deepest Leaves I reused my solution to Smallest Subtree with all the Deepest Nodes. On day 1000 I announced that we were extending the challenge to 2,002 days. That post was scheduled.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 901,
+          "date": "2025-10-29",
+          "anchor": "Number of People Aware of a Secret",
+          "journal": "/blog/day-901/"
+        },
+        {
+          "day": 910,
+          "date": "2025-11-07",
+          "anchor": "SQL question",
+          "journal": "/blog/day-910/"
+        },
+        {
+          "day": 975,
+          "date": "2026-01-11",
+          "anchor": "Smallest Subtree",
+          "journal": "/blog/day-975/"
+        },
+        {
+          "day": 1000,
+          "date": "2026-02-02",
+          "anchor": "extending this",
+          "journal": "/blog/day-1000/"
+        },
+        {
+          "day": 1000,
+          "date": "2026-02-02",
+          "anchor": "scheduled",
+          "journal": "/blog/day-1000/"
+        }
+      ]
+    },
+    {
+      "lo": 1001,
+      "hi": 1100,
+      "title": "Another 1,001 days",
+      "recap": "Reached 1,800 questions on day 1036. I liked the constant-space sliding-window solution to Longest Arithmetic Sequence After Changing At Most One Element and used caching again for House Robber V. The day 1100 post reported 1,865 questions.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 1001,
+          "date": "2026-02-02",
+          "anchor": "scheduled post",
+          "journal": "/blog/day-1001/"
+        },
+        {
+          "day": 1036,
+          "date": "2026-03-13",
+          "anchor": "1800 questions",
+          "journal": "/blog/day-1036/"
+        },
+        {
+          "day": 1042,
+          "date": "2026-03-19",
+          "anchor": "O(1) space",
+          "journal": "/blog/day-1042/"
+        },
+        {
+          "day": 1050,
+          "date": "2026-03-27",
+          "anchor": "using cache",
+          "journal": "/blog/day-1050/"
+        },
+        {
+          "day": 1100,
+          "date": "2026-05-16",
+          "anchor": "1865 questions",
+          "journal": "/blog/day-1100/"
+        }
+      ]
+    },
+    {
+      "lo": 1101,
+      "hi": 1200,
+      "title": "Graphs and getting closer to 2,000",
+      "recap": "Used Dijkstra for Minimum Obstacle Removal to Reach Corner and read about 0-1 BFS afterward. I reached 1,900 questions on day 1141, worked through interval problems, and reported 1,950 on day 1184.",
+      "partial": false,
+      "sources": [
+        {
+          "day": 1120,
+          "date": "2026-06-06",
+          "anchor": "read about 0-1 BFS",
+          "journal": "/blog/day-1120/"
+        },
+        {
+          "day": 1141,
+          "date": "2026-06-27",
+          "anchor": "1900 questions",
+          "journal": "/blog/day-1141/"
+        },
+        {
+          "day": 1145,
+          "date": "2026-07-01",
+          "anchor": "merged interval",
+          "journal": "/blog/day-1145/"
+        },
+        {
+          "day": 1184,
+          "date": "2026-08-09",
+          "anchor": "1950 questions",
+          "journal": "/blog/day-1184/"
+        }
+      ]
+    },
+    {
+      "lo": 1201,
+      "hi": 1294,
+      "title": "The Pokédex portfolio and app testing",
+      "recap": "Shared my Pokédex portfolio on day 1219, including the feature to add yourself as a Pokémon. Reached 2,000 LeetCode questions on day 1228. I started asking for Android app testers in October, and on day 1294 reported over 100 recorded active users during internal testing.",
+      "partial": true,
+      "sources": [
+        {
+          "day": 1219,
+          "date": "2026-09-13",
+          "anchor": "add yourself",
+          "journal": "/blog/day-1219/"
+        },
+        {
+          "day": 1228,
+          "date": "2026-09-22",
+          "anchor": "2000 questions",
+          "journal": "/blog/day-1228/"
+        },
+        {
+          "day": 1260,
+          "date": "2026-10-23",
+          "anchor": "tester of my android app",
+          "journal": "/blog/day-1260/"
+        },
+        {
+          "day": 1294,
+          "date": "2026-11-26",
+          "anchor": "100+ recorded active users",
+          "journal": "/blog/day-1294/"
+        }
+      ]
+    }
+  ],
+  "unpublished_evidence_notes": [
+    "The export includes a day 1200 milestone without a #day tag, reporting 1,970 questions on 2026-08-25. It was not found under day 1200 in the current repository data; omitted from proposed public copy pending reconciliation.",
+    "An apprenticeship announcement appears outside day tags; omit from the coding-block recap unless a public source is separately verified.",
+    "Export ends at day 1294. Later journal records require separate review."
+  ]
+}
