@@ -5,11 +5,11 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 178,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29.",
-    "normalized_channel_groups": 172,
+    "extracted_route_records": 183,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30.",
+    "normalized_channel_groups": 177,
     "states": {
-      "qualification_pending": 77,
+      "qualification_pending": 82,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 22,
       "excluded_current_route": 17,
@@ -546,6 +546,21 @@
     ],
     "extensionbazaar.com": [
       "R178"
+    ],
+    "forkfree.dev": [
+      "R179"
+    ],
+    "lorikroo.com": [
+      "R180"
+    ],
+    "thewebisfree.com": [
+      "R181"
+    ],
+    "tobefree.app": [
+      "R182"
+    ],
+    "github.com/rahulcvwebsitehosting/open-source-tools": [
+      "R183"
     ]
   },
   "records": [
@@ -3755,6 +3770,91 @@
       "new_acquisition": false,
       "qualification": "Official intake free curated listing and developer credit; promised direct Chrome Web Store link, not own website; directory extraction no entries.",
       "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R179",
+      "channel": "ForkFree",
+      "channel_group": "forkfree.dev",
+      "intake_url": "https://www.forkfree.dev/submit",
+      "intake_host": "www.forkfree.dev",
+      "source": "docs/backlinks/batch-30-free-software-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors, eligibility and owner review.",
+      "source_evidence": "Free email intake; GitHub URL required, owner disclosure, license/setup/star checks. Portfolio link unproven.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free email intake; GitHub URL required, owner disclosure, license/setup/star checks. Portfolio link unproven.",
+      "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R180",
+      "channel": "Lorik Roo",
+      "channel_group": "lorikroo.com",
+      "intake_url": "https://lorikroo.com/resources",
+      "intake_host": "lorikroo.com",
+      "source": "docs/backlinks/batch-30-free-software-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors, eligibility and owner review.",
+      "source_evidence": "Official publisher website or repository links; moderated community form; raw rel unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official publisher website or repository links; moderated community form; raw rel unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R181",
+      "channel": "The Web Is Free",
+      "channel_group": "thewebisfree.com",
+      "intake_url": "https://www.thewebisfree.com/",
+      "intake_host": "www.thewebisfree.com",
+      "source": "docs/backlinks/batch-30-free-software-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors, eligibility and owner review.",
+      "source_evidence": "Earlier discovery; fresh intake and peer links unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Earlier discovery; fresh intake and peer links unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R182",
+      "channel": "To Be Free",
+      "channel_group": "tobefree.app",
+      "intake_url": "https://tobefree.app/en/",
+      "intake_host": "tobefree.app",
+      "source": "docs/backlinks/batch-30-free-software-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors, eligibility and owner review.",
+      "source_evidence": "Earlier discovery; intake and peer links unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Earlier discovery; intake and peer links unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R183",
+      "channel": "Open Source Tools",
+      "channel_group": "github.com/rahulcvwebsitehosting/open-source-tools",
+      "intake_url": "https://github.com/rahulcvwebsitehosting/open-source-tools",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-30-free-software-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors, eligibility and owner review.",
+      "source_evidence": "Earlier discovery; activity and intake unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Earlier discovery; activity and intake unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
