@@ -35,6 +35,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 27: CSS, SVG and browser tools](batch-27-css-svg-browser-tools.md): NoSignups, browser-tool lists and original CSS showcases.
 - [Batch 28: browser-tool native preflight](batch-28-browser-tool-native-preflight.md): full NoSignups catalog, scoped PR history and existing browser export/privacy test.
 - [Batch 29: local-first and extension routes](batch-29-local-first-and-extension-routes.md): six additional ecosystems and extended native dedup evidence.
+- [Batch 34: expanded software and web discovery](batch-34-expanded-software-and-web-discovery.md): 29 additional routes with eligibility and remaining gates.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
