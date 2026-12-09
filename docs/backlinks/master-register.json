@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "4a06fd851a580068126092a84baa36935ef092fd",
+  "source_head": "5f2fcbede013e314e8acdedf30fbd42075025bcd",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 486,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50.",
-    "normalized_channel_groups": 477,
+    "extracted_route_records": 504,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups).",
+    "normalized_channel_groups": 494,
     "states": {
-      "qualification_pending": 197,
+      "qualification_pending": 203,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 52,
-      "excluded_current_route": 41,
-      "editorial_hold": 101,
-      "research_only": 76,
-      "execution_blocked": 3,
+      "distribution_or_low_seo_priority": 53,
+      "excluded_current_route": 44,
+      "editorial_hold": 104,
+      "research_only": 80,
+      "execution_blocked": 4,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1464,6 +1464,58 @@
     ],
     "programy.do": [
       "R486"
+    ],
+    "unmatchedstyle.com": [
+      "R487"
+    ],
+    "footer.design": [
+      "R488"
+    ],
+    "404s.design": [
+      "R489"
+    ],
+    "ogimage.gallery": [
+      "R490",
+      "R491"
+    ],
+    "darkmodedesign.com": [
+      "R492"
+    ],
+    "dark.design": [
+      "R493"
+    ],
+    "uxdesignweekly.com": [
+      "R494"
+    ],
+    "curated.design": [
+      "R495"
+    ],
+    "builtatlightspeed.com": [
+      "R496"
+    ],
+    "freebiesupply.com": [
+      "R497"
+    ],
+    "sitesondisplay.com": [
+      "R498"
+    ],
+    "godly.website": [
+      "R499"
+    ],
+    "tailkits.com": [
+      "R500"
+    ],
+    "flatui.com": [
+      "R501"
+    ],
+    "usetools.design": [
+      "R502"
+    ],
+    "landings.dev": [
+      "R503"
+    ],
+    "bentogrids.com": [
+      "R504"
     ]
   },
   "records": [
@@ -9987,6 +10039,333 @@
       "qualification": "First-party Polish contact page explicitly invites additions of software and pricing corrections. Fee, catalogue fit, actual anchors and native duplicates unverified.",
       "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R487",
+      "channel": "Unmatched Style",
+      "channel_group": "unmatchedstyle.com",
+      "intake_url": "https://unmatchedstyle.com/submit",
+      "intake_host": "unmatchedstyle.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm free standard policy, own original portfolio rights and live visual quality, native history, peer raw attributes; no altered-template misrepresentation.",
+      "source_evidence": "Live original-site-only human editorial form, author role/bio, country, 508x326 screenshot, 30–40-word summary; sponsored route separate, fee not stated. Nov13 2026 Studio Office peer visible direct website link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live original-site-only human editorial form, author role/bio, country, 508x326 screenshot, 30–40-word summary; sponsored route separate, fee not stated. Nov13 2026 Studio Office peer visible direct website link.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0190",
+      "proposed_target": "https://shivammahajan.com/"
+    },
+    {
+      "id": "R488",
+      "channel": "Footer Design",
+      "channel_group": "footer.design",
+      "intake_url": "https://www.footer.design/submit",
+      "intake_host": "www.footer.design",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual distinctive deployed footer, truthful author credit, fee, raw peer attributes, native duplicate and owner consent.",
+      "source_evidence": "Live form with website URL, designer name/site and submitter site, optional X; rejects staging/unhosted sites, editorial review. Peer Adarsh Bhadauria personal portfolio visible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live form with website URL, designer name/site and submitter site, optional X; rejects staging/unhosted sites, editorial review. Peer Adarsh Bhadauria personal portfolio visible.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0210"
+    },
+    {
+      "id": "R489",
+      "channel": "404s",
+      "channel_group": "404s.design",
+      "intake_url": "https://404s.design/",
+      "intake_host": "404s.design",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual deployed custom 404 renders with correct response, visual quality/rights, fee, native duplicates and peer rel. Existing Astro source custom Wild 404; live /404.html retrieval failed.",
+      "source_evidence": "Live curated gallery and actual submit form asks error-page URL, designer/site and optional submitter details; current December archive visible; terms nonexclusive display rights.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live curated gallery and actual submit form asks error-page URL, designer/site and optional submitter details; current December archive visible; terms nonexclusive display rights.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0214",
+      "proposed_target": "https://shivammahajan.com/404.html"
+    },
+    {
+      "id": "R490",
+      "channel": "OGimage Gallery",
+      "channel_group": "ogimage.gallery",
+      "intake_url": "https://www.ogimage.gallery/submit",
+      "intake_host": "www.ogimage.gallery",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual original share image, deployed OG metadata and rights, fee, peer anchors and native duplicates. Appshot part of same publisher.",
+      "source_evidence": "Live website URL form, optional social handle, private review; active gallery.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live website URL form, optional social handle, private review; active gallery.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0216",
+      "proposed_target": "https://shivammahajan.com/"
+    },
+    {
+      "id": "R491",
+      "channel": "Appshot Gallery",
+      "channel_group": "ogimage.gallery",
+      "intake_url": "https://www.appshot.gallery/submit-an-app",
+      "intake_host": "www.appshot.gallery",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual published Cat Caller iOS App Store listing and rights-cleared screenshots, native duplicates, free terms and peer link; separate route, same publisher.",
+      "source_evidence": "Live submission requires Apple App Store URL, optional contact; footer explicitly part of OGimage.gallery.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live submission requires Apple App Store URL, optional contact; footer explicitly part of OGimage.gallery.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0224"
+    },
+    {
+      "id": "R492",
+      "channel": "Dark Mode Design",
+      "channel_group": "darkmodedesign.com",
+      "intake_url": "https://www.darkmodedesign.com/about",
+      "intake_host": "www.darkmodedesign.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Genuine dark design in deployed portfolio, actual peer destination, free terms and native duplicate; owner-led appropriate editorial suggestion.",
+      "source_evidence": "Live handpicked dark website gallery and email suggestion route, curator disclosed; screenshots owners' copyright.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live handpicked dark website gallery and email suggestion route, curator disclosed; screenshots owners' copyright.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0198"
+    },
+    {
+      "id": "R493",
+      "channel": "Dark Design",
+      "channel_group": "dark.design",
+      "intake_url": "https://www.dark.design/submit",
+      "intake_host": "www.dark.design",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Current live intake/free terms, genuine dark-mode fit, publisher independence, peer attributes and duplicates.",
+      "source_evidence": "Live personal/software design gallery with Visit Site peers including Morrow and Cursor; submit URL extracted category navigation only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live personal/software design gallery with Visit Site peers including Morrow and Cursor; submit URL extracted category navigation only.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0196"
+    },
+    {
+      "id": "R494",
+      "channel": "UX Design Weekly",
+      "channel_group": "uxdesignweekly.com",
+      "intake_url": "https://uxdesignweekly.com/contact/",
+      "intake_host": "uxdesignweekly.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original tested UX case study; confirm current issue cadence, fees and previous pitches, peer anchors; not generic SEO request.",
+      "source_evidence": "Live contact asks for interesting links, sponsor route separate; no feature promise.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live contact asks for interesting links, sponsor route separate; no feature promise.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0194"
+    },
+    {
+      "id": "R495",
+      "channel": "Curated",
+      "channel_group": "curated.design",
+      "intake_url": "https://curated.design/pricing/",
+      "intake_host": "curated.design",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "No submission or workaround, revisit when first-party intake reopens.",
+      "source_evidence": "Fresh official pricing page explicitly says new website submissions temporarily paused, superseding indexed free-submission snippet.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Fresh official pricing page explicitly says new website submissions temporarily paused, superseding indexed free-submission snippet.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0193"
+    },
+    {
+      "id": "R496",
+      "channel": "Built At Lightspeed",
+      "channel_group": "builtatlightspeed.com",
+      "intake_url": "https://www.builtatlightspeed.com/submit",
+      "intake_host": "www.builtatlightspeed.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid listing; real reusable template only if existing legitimate listing to claim or future free policy.",
+      "source_evidence": "Live $79 one-time listing with promised dofollow link and instant publishing, no free new listing. Claiming existing seeded listings free.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live $79 one-time listing with promised dofollow link and instant publishing, no free new listing. Claiming existing seeded listings free.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0191"
+    },
+    {
+      "id": "R497",
+      "channel": "Freebie Supply",
+      "channel_group": "freebiesupply.com",
+      "intake_url": "https://freebiesupply.com/submit-freebie/",
+      "intake_host": "freebiesupply.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual reusable design asset with redistribution rights, current form and terms, peer destinations and duplicates.",
+      "source_evidence": "Official About invites creators' free original design resources; submit page extraction navigation only; actual attribution peers present.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official About invites creators' free original design resources; submit page extraction navigation only; actual attribution peers present.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0186"
+    },
+    {
+      "id": "R498",
+      "channel": "SitesOnDisplay",
+      "channel_group": "sitesondisplay.com",
+      "intake_url": "https://www.sitesondisplay.com/add.html",
+      "intake_host": "www.sitesondisplay.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify live intake, editorial relevance, real external anchors and native duplicate; not assume useful SEO.",
+      "source_evidence": "Indexed official about says free website search/directory submission, actual add page retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official about says free website search/directory submission, actual add page retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0221"
+    },
+    {
+      "id": "R499",
+      "channel": "Godly",
+      "channel_group": "godly.website",
+      "intake_url": "https://godly.website/info",
+      "intake_host": "godly.website",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Find actual intake and current cost, rights, peer evidence and duplicate before promotion to actionable status.",
+      "source_evidence": "Secondary seed only; direct official info retrieval failed, current terms not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary seed only; direct official info retrieval failed, current terms not established.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0189"
+    },
+    {
+      "id": "R500",
+      "channel": "Tailkits",
+      "channel_group": "tailkits.com",
+      "intake_url": "https://tailkits.com/submit/",
+      "intake_host": "tailkits.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid listing; no free new option verified.",
+      "source_evidence": "Live redirected submit page $29 one-time listing, editor review after payment; optional recurring sponsorship. Seed price describes outdated free assumption.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live redirected submit page $29 one-time listing, editor review after payment; optional recurring sponsorship. Seed price describes outdated free assumption.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0197"
+    },
+    {
+      "id": "R501",
+      "channel": "Flat UI",
+      "channel_group": "flatui.com",
+      "intake_url": "https://flatui.com/submit-flat-ui-designs/",
+      "intake_host": "flatui.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Actual flat-design fit and active recent editorial moderation, real peer attributes and rights; no paid queue bypass.",
+      "source_evidence": "Live free standard noncommercial-theme submission, 1700–1800+ claimed backlog, optional $15–$69 expedited packages; sample Start Select peer dated about 2017.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free standard noncommercial-theme submission, 1700–1800+ claimed backlog, optional $15–$69 expedited packages; sample Start Select peer dated about 2017.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0199"
+    },
+    {
+      "id": "R502",
+      "channel": "Usetools.Design",
+      "channel_group": "usetools.design",
+      "intake_url": "https://www.usetools.design/submit",
+      "intake_host": "www.usetools.design",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid placement; no current free listing established.",
+      "source_evidence": "Live €9.99 standard listing and €29.99 priority, advertises backlink; optional advertising separate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live €9.99 standard listing and €29.99 priority, advertises backlink; optional advertising separate.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0227"
+    },
+    {
+      "id": "R503",
+      "channel": "Landings",
+      "channel_group": "landings.dev",
+      "intake_url": "https://landings.dev/post/unkey",
+      "intake_host": "landings.dev",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Find genuine intake and free policy, actual portfolio/product landing-page fit, native duplicates and raw peer links.",
+      "source_evidence": "First-party peer Unkey entry visible Visit Website link; no actual submission route found.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party peer Unkey entry visible Visit Website link; no actual submission route found.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0217"
+    },
+    {
+      "id": "R504",
+      "channel": "Bento Grids",
+      "channel_group": "bentogrids.com",
+      "intake_url": "https://bentogrids.com/",
+      "intake_host": "bentogrids.com",
+      "source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Original relevant bento layout, current submission mechanism/fee, native duplicates and actual peer destinations.",
+      "source_evidence": "Live grid-layout inspiration gallery and templates; no actual primary submission route established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live grid-layout inspiration gallery and templates; no actual primary submission route established.",
+      "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0211"
     }
   ]
 }
