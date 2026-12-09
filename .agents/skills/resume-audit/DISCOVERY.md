@@ -10,3 +10,6 @@ After every edit or export, invalidate earlier visual approvals. Privately recor
 
 ## Single master and quantified evidence gaps
 See GAP-SCORECARD.md. Keep unverified fill-ins in a marked private draft mode and omit them from clean submissions. Provide a measurement method and distinguish existing facts from future work.
+
+## Repository-grounded engineering evidence
+When project claims rely on a repository, pin the revision and privately record supporting file paths, relevant diffs/PRs, and observed test or release evidence. Distinguish declared dependency from actual use, implemented feature from shipped behavior, test definition from executed result, and release/downloads from verified use. Git authorship, commit counts and repository ownership alone do not establish the candidate's contribution (merges, bots, copied code, pair work and AI assistance can distort attribution). Ask about one material missing contribution rather than inventing it. Do not execute untrusted repository code solely to derive a statistic. For skill lists, distinguish current hands-on, older/rusty and learning-only experience; use the actual implementation in a bullet where it materially supports the role. Treat hard eligibility separately from potentially trainable gaps and avoid arbitrary keyword or metric quotas.
