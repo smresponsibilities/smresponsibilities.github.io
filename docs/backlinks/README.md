@@ -109,3 +109,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 57 supplement: specialist open-source and editorial](batch-57-specialist-open-source-editorial.md): 12 screens, explicit free rules and two confirmed alias exclusions.
 
 - [Batch 57: review-directory and publisher audit](batch-57-review-directory-and-publisher-audit.md): 29 screened routes, alias reconciliation and review integrity rules.
+
+- [Specialist publisher screening: Linux, aviation and creative software](batch-59-specialist-publisher-screening.md): 20 routes, editorial opportunities and exclusions.
