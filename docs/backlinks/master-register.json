@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 473,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49.",
-    "normalized_channel_groups": 464,
+    "extracted_route_records": 486,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50.",
+    "normalized_channel_groups": 477,
     "states": {
-      "qualification_pending": 193,
+      "qualification_pending": 197,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 51,
-      "excluded_current_route": 40,
-      "editorial_hold": 99,
-      "research_only": 71,
+      "distribution_or_low_seo_priority": 52,
+      "excluded_current_route": 41,
+      "editorial_hold": 101,
+      "research_only": 76,
       "execution_blocked": 3,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1425,6 +1425,45 @@
     ],
     "microsaas.directory": [
       "R473"
+    ],
+    "informer.com": [
+      "R474"
+    ],
+    "macupdate.com": [
+      "R475"
+    ],
+    "allmacapps.com": [
+      "R476"
+    ],
+    "portableapps.com": [
+      "R477"
+    ],
+    "toolfinder.com": [
+      "R478"
+    ],
+    "european-alternatives.eu": [
+      "R479"
+    ],
+    "cnet.com": [
+      "R480"
+    ],
+    "filehippo.com": [
+      "R481"
+    ],
+    "dobreprogramy.pl": [
+      "R482"
+    ],
+    "boilerplatelist.com": [
+      "R483"
+    ],
+    "cloudfindr.co": [
+      "R484"
+    ],
+    "appsandwebsites.com": [
+      "R485"
+    ],
+    "programy.do": [
+      "R486"
     ]
   },
   "records": [
@@ -9715,6 +9754,239 @@
       "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
       "latest_qualification_date": "2026-12-09",
       "seed_id": "S0060"
+    },
+    {
+      "id": "R474",
+      "channel": "Software Informer",
+      "channel_group": "informer.com",
+      "intake_url": "https://software.informer.com/partners.php",
+      "intake_host": "software.informer.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party developer guide permits PAD submission without registration and explicitly prefers developer-domain product page. Ordinary listing independent of reciprocal-link Today's highlight promotion; avoid latter. Raw peer anchors, fees and native duplicates unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party developer guide permits PAD submission without registration and explicitly prefers developer-domain product page. Ordinary listing independent of reciprocal-link Today's highlight promotion; avoid latter. Raw peer anchors, fees and native duplicates unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0101"
+    },
+    {
+      "id": "R475",
+      "channel": "MacUpdate",
+      "channel_group": "macupdate.com",
+      "intake_url": "https://www.macupdate.com/help/submit-app",
+      "intake_host": "www.macupdate.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party guidelines require app website and App Store or direct installer URL. Third-party reports free and ordinary developer links; raw rel not independently verified. Account, actual tested Mac package and owner consent to broad content license needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party guidelines require app website and App Store or direct installer URL. Third-party reports free and ordinary developer links; raw rel not independently verified. Account, actual tested Mac package and owner consent to broad content license needed.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0103"
+    },
+    {
+      "id": "R476",
+      "channel": "All Mac Apps",
+      "channel_group": "allmacapps.com",
+      "intake_url": "https://allmacapps.com/submit",
+      "intake_host": "allmacapps.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party live form accepts app URL, actual screenshot 1200x675+, release channel including Homebrew, signing status, architecture, optional source and developer website. Peer pages show Visit website. Fee and raw rel unverified; genuine tested Mac release required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party live form accepts app URL, actual screenshot 1200x675+, release channel including Homebrew, signing status, architecture, optional source and developer website. Peer pages show Visit website. Fee and raw rel unverified; genuine tested Mac release required.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0095"
+    },
+    {
+      "id": "R477",
+      "channel": "PortableApps",
+      "channel_group": "portableapps.com",
+      "intake_url": "https://portableapps.com/development",
+      "intake_host": "portableapps.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Indexed first-party development guide and beta test forum show genuine portable packaging pipeline. Direct retrieval robots-blocked. Need tested portable packaging, upstream licensing, official contribution rules; no ordinary homepage link assumed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party development guide and beta test forum show genuine portable packaging pipeline. Direct retrieval robots-blocked. Need tested portable packaging, upstream licensing, official contribution rules; no ordinary homepage link assumed.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0104"
+    },
+    {
+      "id": "R478",
+      "channel": "Tool Finder",
+      "channel_group": "toolfinder.com",
+      "intake_url": "https://toolfinder.com/terms-of-use",
+      "intake_host": "toolfinder.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid submission through current route.",
+      "source_evidence": "First-party terms specify $29 vendor submission fee plus applicable tax, no free route confirmed. Exclude paid listing route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party terms specify $29 vendor submission fee plus applicable tax, no free route confirmed. Exclude paid listing route.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0113"
+    },
+    {
+      "id": "R479",
+      "channel": "European Alternatives",
+      "channel_group": "european-alternatives.eu",
+      "intake_url": "https://european-alternatives.eu/about",
+      "intake_host": "european-alternatives.eu",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party geographic rules require eligible European company, but explicitly waive geographic requirement for easily self-hosted open-source projects. No suitable existing category and self-hostable release demonstrated. Do not assume ineligible solely by country or misrepresent eligibility.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party geographic rules require eligible European company, but explicitly waive geographic requirement for easily self-hosted open-source projects. No suitable existing category and self-hostable release demonstrated. Do not assume ineligible solely by country or misrepresent eligibility.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0106"
+    },
+    {
+      "id": "R480",
+      "channel": "CNET Download",
+      "channel_group": "cnet.com",
+      "intake_url": "https://download.cnet.com/add-your-software",
+      "intake_host": "download.cnet.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Secondary source identifies submission route, direct retrieval failed. Actual current intake, fees and target links unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary source identifies submission route, direct retrieval failed. Actual current intake, fees and target links unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0100"
+    },
+    {
+      "id": "R481",
+      "channel": "FileHippo",
+      "channel_group": "filehippo.com",
+      "intake_url": "https://filehippo.com/info/contact/",
+      "intake_host": "filehippo.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Official general contact and active software catalogue confirmed, dedicated free publisher intake not verified. Advertising page not evidence of free listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official general contact and active software catalogue confirmed, dedicated free publisher intake not verified. Advertising page not evidence of free listing.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0105"
+    },
+    {
+      "id": "R482",
+      "channel": "Dobreprogramy",
+      "channel_group": "dobreprogramy.pl",
+      "intake_url": "https://www.dobreprogramy.pl/",
+      "intake_host": "www.dobreprogramy.pl",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Current first-party software catalogue active. Official announcement confirms forum closure in March 2026; historical contact references not current dedicated intake. Genuine editorial news only, verify current contact policy.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current first-party software catalogue active. Official announcement confirms forum closure in March 2026; historical contact references not current dedicated intake. Genuine editorial news only, verify current contact policy.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0108"
+    },
+    {
+      "id": "R483",
+      "channel": "BoilerplateList",
+      "channel_group": "boilerplatelist.com",
+      "intake_url": "https://boilerplatelist.com/submit/",
+      "intake_host": "boilerplatelist.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Official reviewed submission form for actual reusable boilerplate. No existing eligible product established; do not relabel standalone software.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official reviewed submission form for actual reusable boilerplate. No existing eligible product established; do not relabel standalone software.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0087"
+    },
+    {
+      "id": "R484",
+      "channel": "CloudFindr",
+      "channel_group": "cloudfindr.co",
+      "intake_url": "https://www.cloudfindr.co/how-we-review",
+      "intake_host": "www.cloudfindr.co",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party active B2B software review methodology; secondary sources describe free self-service listing. Actual intake and fee not verified firsthand, and genuine B2B fit not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party active B2B software review methodology; secondary sources describe free self-service listing. Actual intake and fee not verified firsthand, and genuine B2B fit not established.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0076"
+    },
+    {
+      "id": "R485",
+      "channel": "Apps and Websites",
+      "channel_group": "appsandwebsites.com",
+      "intake_url": "https://appsandwebsites.com/directory/",
+      "intake_host": "appsandwebsites.com",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party active AI/SaaS catalogue with submit control; actual intake terms and project fit unverified. Do not claim non-AI apps are AI tools.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party active AI/SaaS catalogue with submit control; actual intake terms and project fit unverified. Do not claim non-AI apps are AI tools.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0082"
+    },
+    {
+      "id": "R486",
+      "channel": "Programy.do",
+      "channel_group": "programy.do",
+      "intake_url": "https://programy.do/kontakt/",
+      "intake_host": "programy.do",
+      "source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "First-party Polish contact page explicitly invites additions of software and pricing corrections. Fee, catalogue fit, actual anchors and native duplicates unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party Polish contact page explicitly invites additions of software and pricing corrections. Fee, catalogue fit, actual anchors and native duplicates unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-50-established-publisher-screening.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
