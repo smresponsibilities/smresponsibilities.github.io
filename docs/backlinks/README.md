@@ -159,3 +159,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 76: technical editorial and accessibility news](batch-76-technical-editorial-and-access-news.md): 14 screens, explicit free editorial rules, nofollow disclosures, paused intake and shared publisher grouping.
 
 - [Batch 77: aviation photography and solar tools](batch-77-aviation-photography-and-solar-tools.md): 23 opened sources, author-link policies, paid and nofollow exclusions, five competitor benchmarks.
+
+- [Batch 78: scrobbling and music editorial](batch-78-scrobbling-and-music-editorial.md): 15 new screens, competitor documentation, explicit promotional exclusions and two primary retrieval blockers.
