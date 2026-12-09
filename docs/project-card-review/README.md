@@ -1,6 +1,6 @@
 # Project card visual reference
 
-Original seven HTML previews from [the approved Page](https://chatgpt.com/space/page_a297223cb6188191b1bcc6f6a86b4f79) are preserved unchanged for review. Production builds extract their visual assets locally, rather than loading them from external URLs. QuizDeck is an interactive source-derived demo with an illustrative question, and TaskFlow retains the original form with a quote from its project collection. These are previews, not live services.
+Original seven HTML previews from [the approved Page](https://chatgpt.com/space/page_a297223cb6188191b1bcc6f6a86b4f79) are preserved unchanged for review. Production builds extract their visual assets locally, rather than loading them from external URLs. QuizDeck is an interactive source-derived demo with an illustrative question, and TaskFlow uses the reviewed task form with interactive color selection, required fields, Cancel and a local-only submission result; the reviewed quote and palette are retained. These are previews, not live services.
 
 Original logo files are vendored without modification; source and blob hashes:
 
@@ -15,3 +15,10 @@ Original logo files are vendored without modification; source and blob hashes:
 | TaskFlow | FEETODOWEBSITE/sidebar/logo1.jpg | 678b903a9b4606d6c69204a0f5bbb71b4f7c3362 |
 
 No invented logos. SM'S DEX uses its existing portfolio logo. Other headers omit logos when none was located.
+
+## Later review scratch files
+
+- `project-card-004-011-logo-review.html`: targeted revised preview, recovered from the file library.
+- `all-15-projects-final-review.html`: later assembled review, recovered from the file library. This is not a replacement for the seven exact Page originals; the library text representation is preserved as scratch only.
+
+The production component uses the exact Page originals for the other thirteen visual bodies, and the targeted review for 004/011. The dedicated PR acceptance workflow checks image decoding, 15-card coverage on /projects/, both screen sizes, quiz selection/reset, and task form interactions, and uploads screenshots. Do not treat pending CI as passed.
