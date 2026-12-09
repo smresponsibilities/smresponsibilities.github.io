@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "writing": [
+    {
+      "id": "N01",
+      "input": "A dynamic professional who thrives in fast-paced environments.",
+      "expected": true
+    },
+    {
+      "id": "N02",
+      "input": "Implemented a state-of-the-art solution to improve business outcomes.",
+      "expected": true
+    },
+    {
+      "id": "N03",
+      "input": "Ensured operational excellence through a holistic approach.",
+      "expected": true
+    },
+    {
+      "id": "N04",
+      "input": "Worked across a wide range of technologies.",
+      "expected": true
+    },
+    {
+      "id": "N05",
+      "input": "Delivered a plethora of impactful solutions.",
+      "expected": true
+    },
+    {
+      "id": "N06",
+      "input": "Known as a team player with strong communication skills.",
+      "expected": true
+    },
+    {
+      "id": "N07",
+      "input": "Successfully drove digital transformation.",
+      "expected": true
+    },
+    {
+      "id": "N08",
+      "input": "Pioneered groundbreaking initiatives across the organization.",
+      "expected": true
+    },
+    {
+      "id": "N09",
+      "input": "Developed high-quality solutions tailored to business needs.",
+      "expected": true
+    },
+    {
+      "id": "N10",
+      "input": "Used a strategic approach to achieve meaningful results.",
+      "expected": true
+    },
+    {
+      "id": "N11",
+      "input": "Collaborated with stakeholders to deliver business value.",
+      "expected": true
+    },
+    {
+      "id": "N12",
+      "input": "A detail-oriented developer with a passion for technology.",
+      "expected": true
+    },
+    {
+      "id": "N13",
+      "input": "Orchestrated Kubernetes jobs with a custom scheduler.",
+      "expected": false
+    },
+    {
+      "id": "N14",
+      "input": "Developed a dynamic programming solution for interval scheduling.",
+      "expected": false
+    },
+    {
+      "id": "N15",
+      "input": "Reduced state-of-the-art benchmark error from 5.2% to 4.1% on a named test set.",
+      "expected": false
+    },
+    {
+      "id": "N16",
+      "input": "Optimized key lookup by replacing a linear scan with a hash map.",
+      "expected": false
+    },
+    {
+      "id": "N17",
+      "input": "Streamlined a five-step build into two commands.",
+      "expected": false
+    },
+    {
+      "id": "N18",
+      "input": "Implemented a robust loss function for noisy labels.",
+      "expected": false
+    },
+    {
+      "id": "N19",
+      "input": "Leveraged SIMD instructions to decode 8 bytes per iteration.",
+      "expected": false
+    },
+    {
+      "id": "N20",
+      "input": "Collaborated with two designers to fix keyboard navigation.",
+      "expected": false
+    },
+    {
+      "id": "N21",
+      "input": "Resolved critical errors in TLS certificate validation.",
+      "expected": false
+    },
+    {
+      "id": "N22",
+      "input": "Created an end-to-end test for the checkout flow.",
+      "expected": false
+    },
+    {
+      "id": "N23",
+      "input": "Maintained a key-value store with snapshot recovery.",
+      "expected": false
+    },
+    {
+      "id": "N24",
+      "input": "Used a wide range of signed integer values in fuzz tests.",
+      "expected": false
+    }
+  ],
+  "source": [
+    {
+      "id": "S01",
+      "description": "clean source",
+      "mutation": "clean",
+      "expected": true
+    },
+    {
+      "id": "S02",
+      "description": "changed metric text",
+      "mutation": "metric",
+      "expected": false
+    },
+    {
+      "id": "S03",
+      "description": "swapped URL",
+      "mutation": "url",
+      "expected": false
+    },
+    {
+      "id": "S04",
+      "description": "extra unsupported bullet",
+      "mutation": "extra",
+      "expected": false
+    },
+    {
+      "id": "S05",
+      "description": "missing approved block",
+      "mutation": "missing",
+      "expected": false
+    },
+    {
+      "id": "S06",
+      "description": "reordered blocks",
+      "mutation": "reorder",
+      "expected": false
+    },
+    {
+      "id": "S07",
+      "description": "renamed section",
+      "mutation": "kind",
+      "expected": false
+    },
+    {
+      "id": "S08",
+      "description": "missing binding",
+      "mutation": "binding-missing",
+      "expected": false
+    },
+    {
+      "id": "S09",
+      "description": "duplicate binding",
+      "mutation": "binding-duplicate",
+      "expected": false
+    },
+    {
+      "id": "S10",
+      "description": "unknown claim",
+      "mutation": "claim-unknown",
+      "expected": false
+    },
+    {
+      "id": "S11",
+      "description": "unapproved wording in ledger",
+      "mutation": "approval-missing",
+      "expected": false
+    },
+    {
+      "id": "S12",
+      "description": "wrong link label but identical text",
+      "mutation": "link-label",
+      "expected": false
+    },
+    {
+      "id": "S13",
+      "description": "duplicate occurrence of link",
+      "mutation": "extra-link",
+      "expected": false
+    },
+    {
+      "id": "S14",
+      "description": "unauthorized claim in document",
+      "mutation": "excluded",
+      "expected": false
+    },
+    {
+      "id": "S15",
+      "description": "changed bold only",
+      "mutation": "bold",
+      "expected": true
+    },
+    {
+      "id": "S16",
+      "description": "split plain text runs",
+      "mutation": "split",
+      "expected": true
+    },
+    {
+      "id": "S17",
+      "description": "unverified claim",
+      "mutation": "unverified",
+      "expected": false
+    },
+    {
+      "id": "S18",
+      "description": "unbound additional claim",
+      "mutation": "unused-claim",
+      "expected": false
+    },
+    {
+      "id": "S19",
+      "description": "invisible character inserted",
+      "mutation": "invisible",
+      "expected": false
+    },
+    {
+      "id": "S20",
+      "description": "wrong policy type",
+      "mutation": "invalid-public",
+      "expected": false
+    }
+  ]
+}
