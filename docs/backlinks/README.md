@@ -46,6 +46,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 37 supplement: specialist software and personal web](batch-37-specialist-software-web-research.md): six new routes, appsgit intake recheck.
 - [Batch 38: developer publications and showcases](batch-38-developer-publications-and-showcases.md): editorial rules, podcast peer examples and portfolio intake gates.
 - [Batch 39: mobile and developer ecosystems](batch-39-mobile-and-developer-ecosystems.md): 16 new routes, actual F-Droid dependency blocker and native portfolio checks.
+- [Batch 40: international software and independent web](batch-40-international-independent-web.md): Japanese publishers, RSS directories and native contribution policies.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
