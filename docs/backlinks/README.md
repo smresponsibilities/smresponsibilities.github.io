@@ -145,3 +145,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 69: open-source and international publishers](batch-69-open-source-and-international-publishers.md): 15 individual screens, conservative shared-publisher grouping, 1,000 provisional groups.
 
 - [Batch 70: independent web and editorial intake](batch-70-independent-web-and-editorial-intake.md): 14 screened routes, native OpenAppScout alias reconciliation, explicit editorial policies.
+
+- [Batch 71: international software media and catalogs](batch-71-international-software-media.md): 19 screens, two catalog candidates, closure evidence and shared-publisher grouping.
