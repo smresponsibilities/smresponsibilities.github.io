@@ -359,10 +359,19 @@
         "rel": "noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Working app URL, category, native duplicate and owner form.",
+      "next_gate": "Fresh deployed app operation, native duplicate, owner terms/email/form; no offline/installable claim.",
       "source_evidence": "| [Web Apps Directory](https://webapps.directory/submit) | Flight Sun Tracker / card animator | Free standard review, advertised ~32 days and 4,083 queued at retrieval; HTTPS working browser app, not download landing page. Name, category, email, description <=300, optional screenshots. Do not buy $19.99 fast-track. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Actual browser editor reachable and historical browser CI green; Design & Creative suggested. Official rules confirm PWA/offline optional and free standard review about 32 days.",
+      "evidence_urls": [
+        "https://webapps.directory/about",
+        "https://webapps.directory/launches",
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R004",
@@ -379,10 +388,19 @@
         "rel": "noopener",
         "metadata": "self-canonical; index, follow"
       },
-      "next_gate": "Exact functioning app URL/category, rights, owner account and native duplicate.",
+      "next_gate": "Native domain duplicate check and same-host multi-product rule, actual category/pricing, real media, owner login/rights/terms.",
       "source_evidence": "| [Upfynd](https://upfynd.com/submit) | Flight Sun Tracker | Free human-reviewed; [RupayaTools](https://upfynd.com/products/rupayatools) exposes external link to rupayatools.com. [Terms](https://upfynd.com/terms) require content rights; [duplicate process](https://upfynd.com/how-we-list) offers claiming rather than another listing. Owner account/consent, category fit, link rel pending. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Exact product URL selected, free human review and real screenshot/logo/category requirements established.",
+      "evidence_urls": [
+        "https://upfynd.com/submit",
+        "https://upfynd.com/faq/what-does-a-listing-need-before-i-can-submit",
+        "https://upfynd.com/terms"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R005",
@@ -767,10 +785,16 @@
         "rel": "noopener",
         "metadata": "self-canonical; max-image-preview:large"
       },
-      "next_gate": "Owner Google login, rights, native duplicate and terms.",
+      "next_gate": "Complete native duplicate, owner Google login, rights and terms.",
       "source_evidence": "| [Arche Directory](https://arche.directory/suggest) | Portfolio / held | Free human review, dedicated page/link/credit; Google sign-in, category, optional explanation, affiliation and legal consent. [Developer category](https://arche.directory/personal-portfolios/developers) has 25 sites as of Dec 7; motion, typography and layout judged. Verify peer actual anchor, IP rights, duplicate history. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "No portfolio alias match in sampled 25-site developer category and indexed search.",
+      "evidence_urls": [
+        "https://arche.directory/personal-portfolios/developers"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R031",
@@ -787,10 +811,17 @@
         "rel": "me noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Owner site checker, deployed Person JSON-LD/MIME, native duplicate and terms.",
+      "next_gate": "Full native duplicate, raw deployed Person JSON-LD/MIME and owner site checker/terms. Browser service insufficient credits; no retry.",
       "source_evidence": "| [Portfolios.here](https://portfolios.here/submit) | Portfolio / held | No paid listings; URL required, rationale and email optional; own site checker and alternate form. [Directory](https://portfolios.here/) includes game-like portfolio shakanksh.com and personal developer sites. Verify individual listing anchor, AI rules, duplicate history and any site-check prerequisites. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Directory llms.txt and indexed search show no sampled alias match; live homepage readable and self-canonical; source Person JSON-LD previously confirmed.",
+      "evidence_urls": [
+        "https://portfolios.here/llms.txt",
+        "https://shivammahajan.com/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R032",
@@ -1171,10 +1202,19 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Live SVG download test, explicit free-publication policy, rights and native duplicate.",
+      "next_gate": "Explicit free-publication policy, fresh deployed SVG export, complete native duplicate and owner rights/terms.",
       "source_evidence": "| [SVGShip](https://www.svgship.com/en/submit) | Held; Bouquet Studio / SVG tools | First-party English/Chinese curated SVG directory. Required name, URL, category, description; optional tags/email. Valid SVG-related content, no duplicate/unrelated entries. No fee displayed on form, not proof of free publication. Confirm real SVG export and live product URL, accepted peer anchor, fee, AI/rights terms and duplicate history. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Merged PR138 successful actual historical SVG file-download assertions; tested audit blob unchanged in main; live interface fetched; tools category sample no name/domain match.",
+      "evidence_urls": [
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259",
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/blob/833fac085476387d7c1e7a84dbd1b3ca0830550d/tests/bouquet-audit-browser.test.mjs",
+        "https://www.svgship.com/en/tools"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R059",
