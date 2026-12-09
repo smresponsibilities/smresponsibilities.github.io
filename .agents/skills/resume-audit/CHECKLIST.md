@@ -88,7 +88,7 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 
 - [ ] Exact and explicit-alias keyword coverage distinguished from proven competence; inspect context and skills-only placement; check lost terms in extracted artifacts.
 
-- [ ] Public generator invoked with independent approval ledger, snapshot check and ledger hash; gate failure blocks delivery; verify actual content and hashes again.
+- [ ] Public generator invoked with independently approved ledger and separately retained reviewer-held exact source/ledger SHA-256 pin, snapshot check and hash verification; gate failure blocks delivery; verify actual content and hashes again; a pin does not authenticate the approver.
 
 - [ ] Derived facts trace to original evidence, with all inherited restrictions and no new numeric or ownership claims.
 - [ ] Private restricted JD matches not counted as public qualifications; scoped claims match actual section/project placement.
