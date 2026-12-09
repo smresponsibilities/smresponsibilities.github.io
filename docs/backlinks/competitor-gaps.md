@@ -43,3 +43,9 @@ Asset candidates: an architecture case study covering CSS/Canvas and accessible 
 3. Add optional reusable image or small embed only if travel writers want it; attribution optional and natural, no forced followed links.
 4. Package a small, accurate media kit for each released public project: current screenshot, canonical URL, license, install commands, limitations and changelog. No unsupported performance claims.
 5. Measure referring-page clicks and tool usage; never fabricate demand or DR impact.
+
+## Batch 73 — 2026-12-10 travel citation follow-up
+
+Three historical SunFlight citations directly observed in parsed first-party pages: [The Neighborhooders (2024)](https://www.theneighborhooders.com/how-to-pick-the-best-seat-on-the-plane/), [PhocusWire (2012)](https://www.phocuswire.com/SunFlight-choose-your-airline-seat-based-on-what-side-the-sun-will-be), [UponArriving (2018)](https://www.uponarriving.com/2018/06/06/travel-hacking-tools/). Legacy .net destinations are not proven broken. [Maps Mania (2012)](https://googlemapsmania.blogspot.com/2012/06/best-plane-seats-with-google-maps.html) indexed but direct retrieval blocked. [Travel Massive](https://www.travelmassive.com/pages/post-guide) has free moderated launch intake and prohibits AI-written posts and SEO guest posts. Owner-written authentic project story only.
+
+New competitor benchmark sources: [Window Seat](https://windowseat.travel/) advertises recent routes, landmarks and cloud awareness; [CabinShade](https://cabinshade.com/sunflight-alternative) advertises seat-letter recommendations; [FlightSide](https://flightside.app/guide) advertises offline use. Vendor claims only, not independent validation. Owned indexed page https://shivammahajan.com/projects/flight-sun-tracker/ describes great-circle interpolation and solar positions; prior accuracy and deployment gates remain. No production code change. See [Batch 73](batch-73-travel-tool-competitor-citations.md) for route-level evidence.

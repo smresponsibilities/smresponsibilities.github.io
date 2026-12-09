@@ -149,3 +149,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 71: international software media and catalogs](batch-71-international-software-media.md): 19 screens, two catalog candidates, closure evidence and shared-publisher grouping.
 
 - [Batch 72: Rust and extension ecosystems](batch-72-rust-and-extension-ecosystems.md): 13 screens, native contributor policies, genuine editorial peer destinations and distribution-index distinctions.
+
+- [Batch 73: travel-tool competitor citations](batch-73-travel-tool-competitor-citations.md): 21 screens, historical competitor citation evidence and explicit free community launch rules.

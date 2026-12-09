@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "as_of": "2026-12-09",
-  "source_head": "d799bd32656800b1e77e9b58188450a5fe7334c2",
+  "as_of": "2026-12-10",
+  "source_head": "8426921812724d6c142b4e6b2e9f1065e2bc537b",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1088,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups).",
-    "normalized_channel_groups": 1041,
+    "extracted_route_records": 1109,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups).",
+    "normalized_channel_groups": 1062,
     "states": {
-      "qualification_pending": 302,
+      "qualification_pending": 303,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 97,
       "excluded_current_route": 159,
-      "editorial_hold": 224,
-      "research_only": 254,
+      "editorial_hold": 237,
+      "research_only": 261,
       "execution_blocked": 37,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -3194,6 +3194,69 @@
     ],
     "wxt.dev": [
       "R1088"
+    ],
+    "theneighborhooders.com": [
+      "R1089"
+    ],
+    "phocuswire.com": [
+      "R1090"
+    ],
+    "uponarriving.com": [
+      "R1091"
+    ],
+    "googlemapsmania.blogspot.com": [
+      "R1092"
+    ],
+    "flyertalk.com": [
+      "R1093"
+    ],
+    "travelmassive.com": [
+      "R1094"
+    ],
+    "airlinereporter.com": [
+      "R1095"
+    ],
+    "airlinegeeks.com": [
+      "R1096"
+    ],
+    "boardingarea.com": [
+      "R1097"
+    ],
+    "travelcodex.com": [
+      "R1098"
+    ],
+    "thepointsguy.com": [
+      "R1099"
+    ],
+    "upgradedpoints.com": [
+      "R1100"
+    ],
+    "awardwallet.com": [
+      "R1101"
+    ],
+    "princeoftravel.com": [
+      "R1102"
+    ],
+    "viewfromthewing.com": [
+      "R1103"
+    ],
+    "valnetinc.com": [
+      "R1104"
+    ],
+    "windowseat.travel": [
+      "R1105"
+    ],
+    "cabinshade.com": [
+      "R1106"
+    ],
+    "flightside.app": [
+      "R1107"
+    ],
+    "pointsdepartures.com": [
+      "R1108"
+    ],
+    "baabeel.com": [
+      "R1109"
     ]
   },
   "records": [
@@ -22434,6 +22497,363 @@
       "qualification": "Official browser extension framework documents packaging and submission to actual browser stores, not a showcase listing. Relevant to OmniScrobbler release correctness; no separate backlink intake established.",
       "latest_qualification_source": "docs/backlinks/batch-72-rust-and-extension-ecosystems.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1089",
+      "channel": "The Neighborhooders",
+      "channel_group": "theneighborhooders.com",
+      "intake_url": "https://www.theneighborhooders.com/how-to-pick-the-best-seat-on-the-plane/",
+      "intake_host": "theneighborhooders.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "2024-08-30 article directly links sunflight.org and explains an overnight Doha–Bangkok use case. Separate travel-tools article https://www.theneighborhooders.com/travel-tools-that-helped-me-plan-6-weeks-of-non-stop-travel/ also mentions the competitor. Genuine existing editorial fit; no request to replace working links. Raw rel and editorial contact unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "2024-08-30 article directly links sunflight.org and explains an overnight Doha–Bangkok use case. Separate travel-tools article https://www.theneighborhooders.com/travel-tools-that-helped-me-plan-6-weeks-of-non-stop-travel/ also mentions the competitor. Genuine existing editorial fit; no request to replace working links. Raw rel and editorial contact unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1090",
+      "channel": "PhocusWire",
+      "channel_group": "phocuswire.com",
+      "intake_url": "https://www.phocuswire.com/SunFlight-choose-your-airline-seat-based-on-what-side-the-sun-will-be",
+      "intake_host": "phocuswire.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened 2012-06-08 article directly links legacy sunflight.net and credits Maps Mania coverage. Historic competitor citation, not current intake permission. Historical editorial guidance https://www.phocuswire.com/A-brief-word-about-guest-articles-on-Tnooz rejects SEO-driven pitches. Industry-level news angle required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened 2012-06-08 article directly links legacy sunflight.net and credits Maps Mania coverage. Historic competitor citation, not current intake permission. Historical editorial guidance https://www.phocuswire.com/A-brief-word-about-guest-articles-on-Tnooz rejects SEO-driven pitches. Industry-level news angle required.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1091",
+      "channel": "UponArriving",
+      "channel_group": "uponarriving.com",
+      "intake_url": "https://www.uponarriving.com/2018/06/06/travel-hacking-tools/",
+      "intake_host": "uponarriving.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened 2018 travel-tool roundup directly links legacy sunflight.net and discusses aerial photography. Actual competitor citation; current editorial activity, contact and raw anchor attributes unresolved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened 2018 travel-tool roundup directly links legacy sunflight.net and discusses aerial photography. Actual competitor citation; current editorial activity, contact and raw anchor attributes unresolved.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1092",
+      "channel": "Maps Mania",
+      "channel_group": "googlemapsmania.blogspot.com",
+      "intake_url": "https://googlemapsmania.blogspot.com/2012/06/best-plane-seats-with-google-maps.html",
+      "intake_host": "googlemapsmania.blogspot.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Indexed 2012 article and PhocusWire independently identify SunFlight coverage. Direct retrieval blocked; historical citation target/rel not directly reconfirmed. Verify current map-editorial scope and contact.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed 2012 article and PhocusWire independently identify SunFlight coverage. Direct retrieval blocked; historical citation target/rel not directly reconfirmed. Verify current map-editorial scope and contact.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1093",
+      "channel": "FlyerTalk",
+      "channel_group": "flyertalk.com",
+      "intake_url": "https://www.flyertalk.com/forum/travel-tools/2080140-booking-window-seat-won-t-direct-sunlight.html",
+      "intake_host": "flyertalk.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "Indexed discussion explicitly covers SunFlight and sunlight seat selection; direct page retrieval blocked. Community discussion, not editorial or guaranteed followed backlink. No promotional posts or artificial engagement.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed discussion explicitly covers SunFlight and sunlight seat selection; direct page retrieval blocked. Community discussion, not editorial or guaranteed followed backlink. No promotional posts or artificial engagement.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1094",
+      "channel": "Travel Massive",
+      "channel_group": "travelmassive.com",
+      "intake_url": "https://www.travelmassive.com/pages/post-guide",
+      "intake_host": "travelmassive.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened official policy explicitly permits free reviewed launch posts for genuine innovative travel apps, original story and media; expected scheduling 5–10 days. Explicitly rejects AI-written posts, generic planning apps and SEO guest posts. Actual peer flight-app post https://www.travelmassive.com/posts/the-flight-app-we-waited-15-years-to-build-593409423. Owner-written post only if genuine release and community value; no votes or badge requirement inferred.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened official policy explicitly permits free reviewed launch posts for genuine innovative travel apps, original story and media; expected scheduling 5–10 days. Explicitly rejects AI-written posts, generic planning apps and SEO guest posts. Actual peer flight-app post https://www.travelmassive.com/posts/the-flight-app-we-waited-15-years-to-build-593409423. Owner-written post only if genuine release and community value; no votes or badge requirement inferred.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1095",
+      "channel": "AirlineReporter",
+      "channel_group": "airlinereporter.com",
+      "intake_url": "https://www.airlinereporter.com/write/",
+      "intake_host": "airlinereporter.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened official writer guidance welcomes aviation enthusiasts with compelling story ideas, good writing, visuals and WordPress ability. Page links Great Circle Mapper as an external peer resource. No guaranteed article or backlink; current response and genuine expertise pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened official writer guidance welcomes aviation enthusiasts with compelling story ideas, good writing, visuals and WordPress ability. Page links Great Circle Mapper as an external peer resource. No guaranteed article or backlink; current response and genuine expertise pending.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1096",
+      "channel": "AirlineGeeks",
+      "channel_group": "airlinegeeks.com",
+      "intake_url": "https://airlinegeeks.com/submit-an-op-ed/",
+      "intake_host": "airlinegeeks.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened official op-ed page accepts well-supported airline-business opinion articles of 750–1000 words with short bio and sources. Consumer utility promotion alone does not meet scope; no SEO guest post.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened official op-ed page accepts well-supported airline-business opinion articles of 750–1000 words with short bio and sources. Consumer utility promotion alone does not meet scope; no SEO guest post.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1097",
+      "channel": "BoardingArea",
+      "channel_group": "boardingarea.com",
+      "intake_url": "https://boardingarea.com/our-bloggers/",
+      "intake_host": "boardingarea.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "Opened publisher directory lists travel bloggers and individual external blog/contact links, including Travel Codex. Discovery source, not a generic tool listing. Affiliation is not evidence of shared legal ownership of independent blogs.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened publisher directory lists travel bloggers and individual external blog/contact links, including Travel Codex. Discovery source, not a generic tool listing. Affiliation is not evidence of shared legal ownership of independent blogs.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1098",
+      "channel": "Travel Codex",
+      "channel_group": "travelcodex.com",
+      "intake_url": "https://www.travelcodex.com/never-use-a-seat-map-to-estimate-how-full-your-flight-is/",
+      "intake_host": "travelcodex.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "First-party seat-map guide and separate family-seat dashboard coverage show relevant travel utility editorial interest. BoardingArea lists author blog and contact. Verify exact current contact and substantive new angle; no guaranteed link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party seat-map guide and separate family-seat dashboard coverage show relevant travel utility editorial interest. BoardingArea lists author blog and contact. Verify exact current contact and substantive new angle; no guaranteed link.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1099",
+      "channel": "The Points Guy",
+      "channel_group": "thepointsguy.com",
+      "intake_url": "https://thepointsguy.com/legal/tpg-publishing-standards",
+      "intake_host": "thepointsguy.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Official editorial standards specify accuracy and independent editorial decision-making; existing travel advice covers tools. No open submission lane verified. Genuine consumer-service story only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editorial standards specify accuracy and independent editorial decision-making; existing travel advice covers tools. No open submission lane verified. Genuine consumer-service story only.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1100",
+      "channel": "Upgraded Points",
+      "channel_group": "upgradedpoints.com",
+      "intake_url": "https://upgradedpoints.com/travel/airlines/find-what-plane-youre-flying-on/",
+      "intake_host": "upgradedpoints.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "First-party 2026 guide recommends AeroLOPA, SeatMaps and ExpertFlyer for seat choice; separate app launch news https://upgradedpoints.com/news/aerolopa-airplane-seat-map-app/. Related but distinct from sun-side prediction. Genuine independently testable utility only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party 2026 guide recommends AeroLOPA, SeatMaps and ExpertFlyer for seat choice; separate app launch news https://upgradedpoints.com/news/aerolopa-airplane-seat-map-app/. Related but distinct from sun-side prediction. Genuine independently testable utility only.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1101",
+      "channel": "AwardWallet",
+      "channel_group": "awardwallet.com",
+      "intake_url": "https://awardwallet.com/travel/seats-aero-guide/",
+      "intake_host": "awardwallet.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "First-party guide reviews Seats.aero and its seat-map viewer; other guides compare award-search tools and disclose commercial relationships. Relevant passenger planning angle, no free directory intake established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party guide reviews Seats.aero and its seat-map viewer; other guides compare award-search tools and disclose commercial relationships. Relevant passenger planning angle, no free directory intake established.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1102",
+      "channel": "Prince of Travel",
+      "channel_group": "princeoftravel.com",
+      "intake_url": "https://princeoftravel.com/news/expertflyer-update-2026/",
+      "intake_host": "princeoftravel.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "First-party 2026 ExpertFlyer update discusses aeroLOPA seat maps. Adjacent travel tool coverage, not a SunFlight citation. Current intake and independent editorial fit unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party 2026 ExpertFlyer update discusses aeroLOPA seat maps. Adjacent travel tool coverage, not a SunFlight citation. Current intake and independent editorial fit unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1103",
+      "channel": "View from the Wing",
+      "channel_group": "viewfromthewing.com",
+      "intake_url": "https://viewfromthewing.com/seatguru-is-gone-after-24-years-heres-what-killed-it-and-what-to-use-now/",
+      "intake_host": "viewfromthewing.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "First-party article covers SeatGuru closure and recommends AeroLOPA. Genuine alternative tool coverage, not a confirmed solar calculator citation; no guaranteed link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party article covers SeatGuru closure and recommends AeroLOPA. Genuine alternative tool coverage, not a confirmed solar calculator citation; no guaranteed link.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1104",
+      "channel": "Simple Flying",
+      "channel_group": "valnetinc.com",
+      "intake_url": "https://www.valnetinc.com/simpleflying",
+      "intake_host": "simpleflying.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current exact owned target, live functionality, factual accuracy, historical/native duplicates, publisher terms and peer href/rel; owner authorization and original editorial relevance required.",
+      "source_evidence": "Opened corporate publisher page confirms Valnet ownership and 2026 flight tracker and seat-map tools. Potential news or technical comparison only; advertising route is not editorial intake. Group under Valnet provisionally; cross-brand ownership audit pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened corporate publisher page confirms Valnet ownership and 2026 flight tracker and seat-map tools. Potential news or technical comparison only; advertising route is not editorial intake. Group under Valnet provisionally; cross-brand ownership audit pending.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1105",
+      "channel": "Window Seat",
+      "channel_group": "windowseat.travel",
+      "intake_url": "https://windowseat.travel/",
+      "intake_host": "windowseat.travel",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "First-party competitor offers flight-path, landmark, solar glare/sunset and cloud-aware window recommendations, plus agent endpoint https://windowseat.travel/agents. Competitive benchmark, not a backlink outreach candidate. Claims not independently validated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party competitor offers flight-path, landmark, solar glare/sunset and cloud-aware window recommendations, plus agent endpoint https://windowseat.travel/agents. Competitive benchmark, not a backlink outreach candidate. Claims not independently validated.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1106",
+      "channel": "CabinShade",
+      "channel_group": "cabinshade.com",
+      "intake_url": "https://cabinshade.com/sunflight-alternative",
+      "intake_host": "cabinshade.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "First-party competitor comparison explains seat-letter guidance, duration by side and sun route. Competitive benchmark only; no outreach or verified external intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party competitor comparison explains seat-letter guidance, duration by side and sun route. Competitive benchmark only; no outreach or verified external intake.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1107",
+      "channel": "FlightSide",
+      "channel_group": "flightside.app",
+      "intake_url": "https://flightside.app/guide",
+      "intake_host": "flightside.app",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "First-party guide describes sunlight/shadow and offline installation. Adjacent competitor; no backlink intake established. Do not claim our project matches functionality without testing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party guide describes sunlight/shadow and offline installation. Adjacent competitor; no backlink intake established. Do not claim our project matches functionality without testing.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1108",
+      "channel": "Points Departures",
+      "channel_group": "pointsdepartures.com",
+      "intake_url": "https://pointsdepartures.com/",
+      "intake_host": "pointsdepartures.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "First-party indexed feed aggregates numerous points/travel publications. Direct retrieval blocked; secondary discovery only, not a portfolio submission route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party indexed feed aggregates numerous points/travel publications. Direct retrieval blocked; secondary discovery only, not a portfolio submission route.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1109",
+      "channel": "BAABEEL",
+      "channel_group": "baabeel.com",
+      "intake_url": "https://baabeel.com/flights/",
+      "intake_host": "baabeel.com",
+      "source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm relevant genuine intake if any; competitor and community discovery not actionable by default.",
+      "source_evidence": "First-party indexed flight resources list aviation publishers and seat advice. Direct retrieval blocked; actual listing terms and publisher quality unknown. Discovery only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party indexed flight resources list aviation publishers and seat advice. Direct retrieval blocked; actual listing terms and publisher quality unknown. Discovery only.",
+      "latest_qualification_source": "docs/backlinks/batch-73-travel-tool-competitor-citations.md",
+      "latest_qualification_date": "2026-12-10"
     }
   ]
 }
