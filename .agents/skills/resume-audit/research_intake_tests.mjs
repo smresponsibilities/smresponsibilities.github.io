@@ -21,6 +21,8 @@ const cases=[
  ['unsafe URL',x=>x.jobs[0].url='file:///private/source','FAIL','invalid-job-url'],
  ['same requisition',x=>x.jobs.push({...x.jobs[0],id:'J2',relation:'comparison',url:'https://example.org/jobs/456'}),'FAIL','duplicate-requisition'],
  ['tracking URL duplicate',x=>x.jobs.push({...x.jobs[0],id:'J2',relation:'comparison',requisitionId:'456',url:'https://example.org/jobs/123?track=abc'}),'FAIL','duplicate-job-url'],
+ ['query identity distinct',x=>{x.jobs[0].url='https://example.org/jobs?id=123';x.jobs.push({...x.jobs[0],id:'J2',relation:'comparison',requisitionId:'456',url:'https://example.org/jobs?id=456'});},'REVIEW'],
+ ['query identity with tracking',x=>{x.jobs[0].url='https://example.org/jobs?id=123';x.jobs.push({...x.jobs[0],id:'J2',relation:'comparison',requisitionId:'456',url:'https://example.org/jobs?utm_source=abc&id=123'});},'FAIL','duplicate-job-url'],
  ['same id',x=>x.jobs.push({...x.jobs[0],relation:'comparison'}),'FAIL','duplicate-job-id'],
  ['made up requirement',x=>x.requirements[0].quote='Kubernetes required','FAIL','ungrounded-requirement'],
  ['wrong job reference',x=>x.requirements[0].jobId='J9','FAIL','unknown-requirement-job'],
