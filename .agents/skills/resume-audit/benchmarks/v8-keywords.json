@@ -1,0 +1,182 @@
+[
+  {
+    "id": "K01",
+    "term": "Java",
+    "body": "JavaScript",
+    "expected": false
+  },
+  {
+    "id": "K02",
+    "term": "Java",
+    "body": "Java-based service",
+    "expected": true
+  },
+  {
+    "id": "K03",
+    "term": "SQL",
+    "body": "PostgreSQL",
+    "expected": false
+  },
+  {
+    "id": "K04",
+    "term": "SQL",
+    "body": "SQL queries",
+    "expected": true
+  },
+  {
+    "id": "K05",
+    "term": "C",
+    "body": "C++ renderer",
+    "expected": false
+  },
+  {
+    "id": "K06",
+    "term": "C",
+    "body": "C# service",
+    "expected": false
+  },
+  {
+    "id": "K07",
+    "term": "C",
+    "body": "C, Rust and Python",
+    "expected": true
+  },
+  {
+    "id": "K08",
+    "term": "C++",
+    "body": "C++ renderer",
+    "expected": true
+  },
+  {
+    "id": "K09",
+    "term": "C++",
+    "body": "C++++",
+    "expected": false
+  },
+  {
+    "id": "K10",
+    "term": "C++",
+    "body": "C++17",
+    "expected": false
+  },
+  {
+    "id": "K11",
+    "term": "C#",
+    "body": "C#sharp",
+    "expected": false
+  },
+  {
+    "id": "K12",
+    "term": "C#",
+    "body": "C# developer",
+    "expected": true
+  },
+  {
+    "id": "K13",
+    "term": ".NET",
+    "body": "ASP.NET Core",
+    "expected": false
+  },
+  {
+    "id": "K14",
+    "term": ".NET",
+    "body": "Built a .NET service",
+    "expected": true
+  },
+  {
+    "id": "K15",
+    "term": "Node.js",
+    "body": "NodeXjs",
+    "expected": false
+  },
+  {
+    "id": "K16",
+    "term": "Node.js",
+    "body": "Node.js-based API",
+    "expected": true
+  },
+  {
+    "id": "K17",
+    "term": "Java",
+    "body": "Java_services",
+    "expected": false
+  },
+  {
+    "id": "K18",
+    "term": "SQL",
+    "body": "préSQL",
+    "expected": false
+  },
+  {
+    "id": "K19",
+    "term": "SQL",
+    "body": "SQLé",
+    "expected": false
+  },
+  {
+    "id": "K20",
+    "term": "API",
+    "body": "REST APIs",
+    "expected": false
+  },
+  {
+    "id": "K21",
+    "term": "API",
+    "body": "REST API.",
+    "expected": true
+  },
+  {
+    "id": "K22",
+    "term": "PySpark",
+    "body": "pyspark",
+    "expected": true
+  },
+  {
+    "id": "K23",
+    "term": "Kafka",
+    "body": "Ｋａｆｋａ",
+    "expected": true
+  },
+  {
+    "id": "K24",
+    "term": "OAuth 2.0",
+    "body": "OAuth 2.0 token",
+    "expected": true
+  },
+  {
+    "id": "K25",
+    "term": "OAuth 2.0",
+    "body": "OAuth 2.01",
+    "expected": false
+  },
+  {
+    "id": "K26",
+    "term": "SQL",
+    "body": "NoSQL, SQL-like",
+    "expected": true
+  },
+  {
+    "id": "K27",
+    "term": "Go",
+    "body": "Golang",
+    "expected": false
+  },
+  {
+    "id": "K28",
+    "term": "C++",
+    "body": "C++/Rust",
+    "expected": true
+  },
+  {
+    "id": "K29",
+    "term": "Python",
+    "body": "Python3",
+    "expected": false
+  },
+  {
+    "id": "K30",
+    "term": "REST API",
+    "body": "REST   API",
+    "expected": true
+  }
+]
