@@ -147,3 +147,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 70: independent web and editorial intake](batch-70-independent-web-and-editorial-intake.md): 14 screened routes, native OpenAppScout alias reconciliation, explicit editorial policies.
 
 - [Batch 71: international software media and catalogs](batch-71-international-software-media.md): 19 screens, two catalog candidates, closure evidence and shared-publisher grouping.
+
+- [Batch 72: Rust and extension ecosystems](batch-72-rust-and-extension-ecosystems.md): 13 screens, native contributor policies, genuine editorial peer destinations and distribution-index distinctions.
