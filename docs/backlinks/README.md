@@ -43,6 +43,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 35: Software download directories](batch-35-software-download-directories.md): intake evidence and remaining qualification gates.
 - [Batch 36: Native distribution ecosystems](batch-36-native-distribution-ecosystems.md): intake evidence and remaining qualification gates.
 - [Batch 37: specialist MCP, aviation and software](batch-37-specialist-mcp-aviation-and-software.md): 24 routes, existing Glama listing and registry source preflight.
+- [Batch 37 supplement: specialist software and personal web](batch-37-specialist-software-web-research.md): six new routes, appsgit intake recheck.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
