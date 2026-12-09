@@ -133,3 +133,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 65: launch policy and peer recheck](batch-65-launch-policy-and-peer-recheck.md): 43 screens, all 29 historical peer routes rechecked, owner gates retained.
 
 - [Batch 66: 1,000 research-route checkpoint](batch-66-thousand-route-checkpoint.md): 28 new screens; 963 provisional groups, no ready or acquired backlinks.
+
+- [Batch 67: owner-review qualification](batch-67-owner-review-qualification.md): all 13 gates rechecked; FindOpenSource objective star threshold exclusion; 12 remain conditional.

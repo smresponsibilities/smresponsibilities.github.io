@@ -1,7 +1,7 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "174c425c01f0441e888d0be7fae691743743cdd4",
+  "source_head": "c7bcca535c166d28e71ba460d3d8e6f0c8c831af",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
@@ -10,9 +10,9 @@
     "normalized_channel_groups": 963,
     "states": {
       "qualification_pending": 292,
-      "owner_review": 13,
+      "owner_review": 12,
       "distribution_or_low_seo_priority": 95,
-      "excluded_current_route": 155,
+      "excluded_current_route": 156,
       "editorial_hold": 172,
       "research_only": 240,
       "execution_blocked": 30,
@@ -3016,18 +3016,19 @@
         "rel": "noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Fresh deployed app operation, native duplicate, owner terms/email/form; no offline/installable claim.",
+      "next_gate": "Confirm live browser operation and native duplicate; owner supplies email/terms. Use standard queue only.",
       "source_evidence": "| [Web Apps Directory](https://webapps.directory/submit) | Flight Sun Tracker / card animator | Free standard review, advertised ~32 days and 4,083 queued at retrieval; HTTPS working browser app, not download landing page. Name, category, email, description <=300, optional screenshots. Do not buy $19.99 fast-track. | H |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/bouquet/",
-      "qualification": "Actual browser editor reachable and historical browser CI green; Design & Creative suggested. Official rules confirm PWA/offline optional and free standard review about 32 days.",
+      "qualification": "Actual browser editor reachable and historical browser CI green; Design & Creative suggested. Official rules confirm PWA/offline optional and free standard review about 32 days.\nBatch 67: Free standard review explicitly confirmed, approximately 32 days and 4,126 in queue at retrieval. HTTPS must open actual browser app, PWA optional. Current bouquet target fetch failed in this research tool; do not interpret that as a public outage.",
       "evidence_urls": [
         "https://webapps.directory/about",
         "https://webapps.directory/launches",
-        "https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259"
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259",
+        "https://webapps.directory/submit"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -3045,18 +3046,18 @@
         "rel": "noopener",
         "metadata": "self-canonical; index, follow"
       },
-      "next_gate": "Native domain duplicate check and same-host multi-product rule, actual category/pricing, real media, owner login/rights/terms.",
+      "next_gate": "Owner performs native domain check without creating duplicate; resolve path versus domain eligibility and supply authentic media/terms.",
       "source_evidence": "| [Upfynd](https://upfynd.com/submit) | Flight Sun Tracker | Free human-reviewed; [RupayaTools](https://upfynd.com/products/rupayatools) exposes external link to rupayatools.com. [Terms](https://upfynd.com/terms) require content rights; [duplicate process](https://upfynd.com/how-we-list) offers claiming rather than another listing. Owner account/consent, category fit, link rel pending. | H |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/bouquet/",
-      "qualification": "Exact product URL selected, free human review and real screenshot/logo/category requirements established.",
+      "qualification": "Exact product URL selected, free human review and real screenshot/logo/category requirements established.\nBatch 67: Free listing and claim, human review, no paid placement. Native domain duplicate check explicitly part of intake; requires logo, screenshot, category, product type and pricing. Current bouquet fetch failed in this research tool.",
       "evidence_urls": [
         "https://upfynd.com/submit",
         "https://upfynd.com/faq/what-does-a-listing-need-before-i-can-submit",
         "https://upfynd.com/terms"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -3220,7 +3221,7 @@
       "intake_url": "https://findopensource.dev/submit",
       "intake_host": "findopensource.dev",
       "source": "docs/backlinks/opportunities.md",
-      "status": "owner_review",
+      "status": "excluded_current_route",
       "peer_evidence": {
         "batch": "17",
         "page": "https://findopensource.dev/projects/storytold/photocraft",
@@ -3228,14 +3229,18 @@
         "rel": "noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Verify genuine MCP developer-tool fit, actual native duplicate, terms and owner submission; correct repo/homepage.",
+      "next_gate": "Do not submit DIYPets until it independently reaches 100 stars or publisher changes criteria. Recheck native duplicates and terms then.",
       "source_evidence": "| [FindOpenSource](https://findopensource.dev/submit) | Clickless / DIYPets | Carryover; confirm license, current intake, peer direct link and fee. | D |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/diypets/",
-      "qualification": "Free human review; relevant developer tool, public OSS repo and recent commits. PhotoCraft ordinary peer link. Guessed own listing URLs navigation-only noindex shells, not native duplicate clearance.",
-      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Free human review; relevant developer tool, public OSS repo and recent commits. PhotoCraft ordinary peer link. Guessed own listing URLs navigation-only noindex shells, not native duplicate clearance.\nBatch 67: Explicit current threshold at least 100 GitHub stars, recent commits, OSS license and developer utility. Native GitHub API reports DIYPets 7 stars, MIT and last push 2026-12-08; therefore fails objective threshold despite fit.",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09",
+      "evidence_urls": [
+        "https://findopensource.dev/submit",
+        "https://api.github.com/repos/smresponsibilities/diypets"
+      ]
     },
     {
       "id": "R014",
@@ -3341,14 +3346,17 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Explicit ordinary free listing, native duplicate, owner email/terms; skip optional reciprocal badge.",
+      "next_gate": "Verify listing cost, native duplicate, email and rights; optional profile photo/location not required. Do not add reciprocal badge.",
       "source_evidence": "| [PersonalWebsites.org](https://personalwebsites.org/submit) | Portfolio | Website tags and email management link; carryover. Verify fees, rights and full duplicates. | H |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/",
-      "qualification": "Actual individual Indian developer peer links ordinary; email-managed submission, no account required; backlink badge optional, cost not explicitly verified. Fresh official submit page still indexed; email-managed submission, optional verification backlink wording surfaced. No explicit free standard fee verified.",
-      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Actual individual Indian developer peer links ordinary; email-managed submission, no account required; backlink badge optional, cost not explicitly verified. Fresh official submit page still indexed; email-managed submission, optional verification backlink wording surfaced. No explicit free standard fee verified.\nBatch 67: Current form confirms website, description, tags and required email for management link; no account/password. No explicit free standard listing policy found; separate create-site pricing not proof of listing fee.",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09",
+      "evidence_urls": [
+        "https://personalwebsites.org/submit"
+      ]
     },
     {
       "id": "R019",
@@ -3365,10 +3373,16 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Owner-led issue, complete native/history dedup; PR needs full Python checks.",
+      "next_gate": "Owner-led submission, historical receipts and any alternate aliases remain. Do not edit generated DIRECTORY.md; if PR, follow repository checks.",
       "source_evidence": "| [One Person One Site](https://github.com/realchendahuang/one-person-one-site/blob/main/README_EN.md) | Portfolio | Personal developer portfolios fit stated scope; issue form requires title, URL, owner, description. Check activity/rules and prior ledger; carryover. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "\nBatch 67: Fresh English README explicitly accepts personal developer portfolios and curates real original work; full DIRECTORY.md (48 entries) has no literal shivammahajan or smresponsibilities alias. Native exact-domain issue/PR searches returned zero, incomplete=false.",
+      "evidence_urls": [
+        "https://github.com/realchendahuang/one-person-one-site/blob/main/README_EN.md"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R020",
@@ -3405,14 +3419,17 @@
         "rel": "noopener",
         "metadata": "self-canonical; index,follow"
       },
-      "next_gate": "Explicit fee/rights policy, native duplicate and owner form; genuine international category.",
+      "next_gate": "Confirm free recommendation and image/IP rights plus native duplicate, then owner submits genuine recommendation.",
       "source_evidence": "| [Web Design Clip](https://webdesignclip.com/submit/) | Portfolio | Carryover international gallery, self-recommendation; fee, actual anchor, rights/AI and duplicates pending. | H |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/",
-      "qualification": "Japanese first-party form invites self recommendations, international category; international interactive portfolio peer ordinary anchors.",
-      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Japanese first-party form invites self recommendations, international category; international interactive portfolio peer ordinary anchors.\nBatch 67: Current Japanese form permits self or third-party recommendation; editor chooses international/design category, approval not assured. Site name and URL required, email and PR fields available; no explicit fee/rights confirmation.",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09",
+      "evidence_urls": [
+        "https://webdesignclip.com/submit/"
+      ]
     },
     {
       "id": "R022",
@@ -3463,10 +3480,16 @@
       "source": "docs/backlinks/opportunities.md",
       "status": "owner_review",
       "peer_evidence": null,
-      "next_gate": "Owner-authored intake only, respect maintainer AI preference; native and historical dedup.",
+      "next_gate": "Owner authors issue personally; verify historical/alternate aliases and site content, do not generate external PR against maintainer preference.",
       "source_evidence": "| [PersonalSit.es](https://github.com/xdesro/personalsit.es) | Portfolio | Carryover; current activity, intake, rules and duplicates pending. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "\nBatch 67: Current README supports issue form or site YAML PR; maintainer explicitly closes conspicuously AI-generated PRs. Complete nontruncated recursive tree has 1,282 paths, no literal candidate alias. Exact-domain issue/PR searches both zero, incomplete=false.",
+      "evidence_urls": [
+        "https://github.com/xdesro/personalsit.es"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R025",
@@ -3559,15 +3582,16 @@
         "rel": "noopener",
         "metadata": "self-canonical; max-image-preview:large"
       },
-      "next_gate": "Complete native duplicate, owner Google login, rights and terms.",
+      "next_gate": "Complete native duplicate and owner Google login/terms/rights. Use free suggestion only.",
       "source_evidence": "| [Arche Directory](https://arche.directory/suggest) | Portfolio / held | Free human review, dedicated page/link/credit; Google sign-in, category, optional explanation, affiliation and legal consent. [Developer category](https://arche.directory/personal-portfolios/developers) has 25 sites as of Dec 7; motion, typography and layout judged. Verify peer actual anchor, IP rights, duplicate history. |",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "No portfolio alias match in sampled 25-site developer category and indexed search.",
+      "qualification": "No portfolio alias match in sampled 25-site developer category and indexed search.\nBatch 67: Current form explicitly states suggesting a site takes a free Google account; link sent after sign-in; terms/privacy apply. Paid Pro is for separate archive functionality.",
       "evidence_urls": [
-        "https://arche.directory/personal-portfolios/developers"
+        "https://arche.directory/personal-portfolios/developers",
+        "https://arche.directory/suggest"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -3585,16 +3609,17 @@
         "rel": "me noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Full native duplicate, raw deployed Person JSON-LD/MIME and owner site checker/terms. Browser service insufficient credits; no retry.",
+      "next_gate": "Owner checks raw deployed HTML, JSON-LD, MIME and native duplicate; no production changes in this PR. Manual form/email only when checks pass.",
       "source_evidence": "| [Portfolios.here](https://portfolios.here/submit) | Portfolio / held | No paid listings; URL required, rationale and email optional; own site checker and alternate form. [Directory](https://portfolios.here/) includes game-like portfolio shakanksh.com and personal developer sites. Verify individual listing anchor, AI rules, duplicate history and any site-check prerequisites. |",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Directory llms.txt and indexed search show no sampled alias match; live homepage readable and self-canonical; source Person JSON-LD previously confirmed.",
+      "qualification": "Directory llms.txt and indexed search show no sampled alias match; live homepage readable and self-canonical; source Person JSON-LD previously confirmed.\nBatch 67: Explicit free human review, no paid listings; fallback HTML form and email route. Requires server-sent person content and JSON-LD plus text/plain llms.txt. Homepage extraction contains substantive portfolio content, but raw deployed MIME/JSON-LD and interactive checker not verified.",
       "evidence_urls": [
         "https://portfolios.here/llms.txt",
-        "https://shivammahajan.com/"
+        "https://shivammahajan.com/",
+        "https://portfolios.here/submit"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -3812,14 +3837,18 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown; destination redirect unverified"
       },
-      "next_gate": "Explicit fee, native duplicate, exact download URL/metadata, German copy and owner terms/rights; no reciprocal link.",
+      "next_gate": "Confirm free OSS listing, native duplicate, current exact downloadable Windows asset, German owner-authored text and license/rights.",
       "source_evidence": "| [Freeware-base](https://www.freeware-base.de/software-eintragen) | Released desktop binaries / held | German descriptions only, webmaster approval, one entry per file, real download URL and OS description, category, screenshots and update notes; open source accepted. Reciprocal link mandatory for freemium/adware only; reject those categories in strict lane. [AutoHotkey peer](https://www.freeware-base.de/utilities-und-tools/desktop/autohotkey) exists; raw website href and fee not confirmed. Confirm license and actual binaries; owner form. |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/diypets/",
-      "qualification": "Ordinary AutoHotkey website link; German descriptions, OSS admitted, reciprocal requirement only stated for freemium/adware; DIYPets v0.4.3 Windows ZIP and checksum published.",
-      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Ordinary AutoHotkey website link; German descriptions, OSS admitted, reciprocal requirement only stated for freemium/adware; DIYPets v0.4.3 Windows ZIP and checksum published.\nBatch 67: Current German rules accept OSS, freeware and other named license types; reciprocal only for freemium/adware, German descriptions required and editor approves. DIYPets MIT verified on GitHub API. No explicit fee confirmation.",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09",
+      "evidence_urls": [
+        "https://www.freeware-base.de/software-eintragen",
+        "https://api.github.com/repos/smresponsibilities/diypets"
+      ]
     },
     {
       "id": "R044",
@@ -4035,18 +4064,19 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Explicit free-publication policy, fresh deployed SVG export, complete native duplicate and owner rights/terms.",
+      "next_gate": "Verify free publication, real live SVG export, native complete duplicate and rights. No fabricated screenshot or demo.",
       "source_evidence": "| [SVGShip](https://www.svgship.com/en/submit) | Held; Bouquet Studio / SVG tools | First-party English/Chinese curated SVG directory. Required name, URL, category, description; optional tags/email. Valid SVG-related content, no duplicate/unrelated entries. No fee displayed on form, not proof of free publication. Confirm real SVG export and live product URL, accepted peer anchor, fee, AI/rights terms and duplicate history. |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/bouquet/",
-      "qualification": "Merged PR138 successful actual historical SVG file-download assertions; tested audit blob unchanged in main; live interface fetched; tools category sample no name/domain match.",
+      "qualification": "Merged PR138 successful actual historical SVG file-download assertions; tested audit blob unchanged in main; live interface fetched; tools category sample no name/domain match.\nBatch 67: Current form accepts SVG-related sites, tools and learning, checks valid links and rejects duplicates; email optional; no fee declaration. About says directory links originals. Fresh bouquet retrieval failed in this research tool.",
       "evidence_urls": [
         "https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259",
         "https://github.com/smresponsibilities/smresponsibilities.github.io/blob/833fac085476387d7c1e7a84dbd1b3ca0830550d/tests/bouquet-audit-browser.test.mjs",
-        "https://www.svgship.com/en/tools"
+        "https://www.svgship.com/en/tools",
+        "https://www.svgship.com/en/submit"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-15-product-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -4223,10 +4253,16 @@
         "rel": "noopener",
         "metadata": "self-canonical; robots unknown"
       },
-      "next_gate": "Prove developer-tool fit, live product, native duplicate, terms and owner login.",
+      "next_gate": "Select actual developer tool with documented use case and fresh live operation, native duplicate, owner account/terms. No paid priority.",
       "source_evidence": "| [DevTools Daily](https://www.devtoolsdaily.com/directory/submit/) | Free editorial review; up to five free listings/week, no fixed timeline. Paid priority review and labeled sponsorship separate; do not purchase. [Mockoon](https://www.devtoolsdaily.com/directory/api-development/mockoon/) href https://mockoon.com/ rel=noopener and [Context7](https://www.devtoolsdaily.com/directory/mcp-servers/context7/) href https://context7.com/ rel=noopener, both self-canonical; robots not returned. Genuine developer tool and working site required; reject SEO-only directories and link exchanges. DIYPets developer/MCP use case must be demonstrated, not merely desktop mascot. Native duplicate, category, terms and owner login pending. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "\nBatch 67: Current $0 editorial lane publishes up to five free listings/week; paid priority is not required or guaranteed approval. Real dev tools and working website required; SEO directories/link exchanges explicitly disallowed.",
+      "evidence_urls": [
+        "https://www.devtoolsdaily.com/directory/submit/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R070",
@@ -7990,14 +8026,17 @@
       "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
       "status": "owner_review",
       "peer_evidence": null,
-      "next_gate": "Owner review and historical Agent receipt reconciliation; open actual portfolio in browser and verify no parking/error; check feed and rendered gallery plus raw link attributes; only edit README in fork PR, never feed.json. No duplicate PR.",
+      "next_gate": "Owner confirm interactive browser and historical receipts/alternate aliases, inspect rendered gallery and raw destination. Then owner may use exact README entry; no external PR opened.",
       "source_evidence": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README. Native CONTRIBUTING.md read, latest 100 all-state PRs 90 merged/7 closed unmerged/3 open; no candidate literal matches. Combined issue search no matches. Public portfolio indexed with Software Developer title. Prepared exact alphabetical entry, no external write. Public homepage freshly fetched with substantive project content and title Software Developer, not a parked domain in extraction; actual interactive browser verification and historical receipts remain.",
-      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README. Native CONTRIBUTING.md read, latest 100 all-state PRs 90 merged/7 closed unmerged/3 open; no candidate literal matches. Combined issue search no matches. Public portfolio indexed with Software Developer title. Prepared exact alphabetical entry, no external write. Public homepage freshly fetched with substantive project content and title Software Developer, not a parked domain in extraction; actual interactive browser verification and historical receipts remain.\nBatch 67: Fresh README has 2,130 entries and no literal domain/account aliases. Exact-domain native issues/PR searches zero, incomplete=false. CONTRIBUTING requires browser check, strict alphabetical order, README-only (never feed.json). Homepage extraction shows substantive site, not parking; not an interactive browser test.",
+      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
       "latest_qualification_date": "2026-12-09",
-      "proposed_target": "https://shivammahajan.com/"
+      "proposed_target": "https://shivammahajan.com/",
+      "evidence_urls": [
+        "https://github.com/emmabostian/developer-portfolios/blob/master/CONTRIBUTING.md"
+      ]
     },
     {
       "id": "R287",
