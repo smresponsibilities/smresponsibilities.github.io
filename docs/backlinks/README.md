@@ -13,6 +13,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 06: owner-review queue](batch-06-owner-review-queue.md): individual peer anchors, source checks, and factual submission fields.
 - [Batch 07: submission history and peer audit](batch-07-submission-history-and-peer-audit.md): prior receipts, direct-link examples, noindex exclusion and revised queue.
 - [Batch 08: existing backlink baseline](batch-08-existing-backlink-baseline.md): exact own-link attributes, gallery status and measurement gaps.
+- [Batch 09: independent editorials and galleries](batch-09-independent-editorial-and-galleries.md): free developer directories, verified peer anchors and GitHub Pages contribution candidate.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
