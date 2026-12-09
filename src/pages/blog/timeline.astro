@@ -502,7 +502,7 @@ const structuredData = {
         hydrateRemaining();
         const items = document.querySelectorAll('.timeline-item');
         const q = (e.target as HTMLInputElement).value.normalize('NFKC').trim().toLowerCase();
-        const exactDay = q.match(/^#?day[\\s:-]*(\\d+)$/i);
+        const exactDay = q.match(/^#?day[\s:-]*(\d+)$/i);
         let visible = 0;
         items.forEach(item => {
           const text = ((item.textContent || '') + ' ' + ((item as HTMLElement).dataset.search || '')).normalize('NFKC').toLowerCase();
