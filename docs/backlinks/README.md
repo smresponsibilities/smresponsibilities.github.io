@@ -163,3 +163,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 78: scrobbling and music editorial](batch-78-scrobbling-and-music-editorial.md): 15 new screens, competitor documentation, explicit promotional exclusions and two primary retrieval blockers.
 
 - [Batch 79: developer editorial policies](batch-79-developer-editorial-policies.md): 13 new screens, explicit free and reciprocal-link policies, author attribution, scope and rights gates.
+
+- [Batch 80: Linux editorial and curator intake](batch-80-linux-and-curator-intake.md): 14 new screens, Noted/FossFeed migration grouping, portfolio-link policy and testing newsletter intake.
