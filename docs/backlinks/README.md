@@ -36,6 +36,12 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 28: browser-tool native preflight](batch-28-browser-tool-native-preflight.md): full NoSignups catalog, scoped PR history and existing browser export/privacy test.
 - [Batch 29: local-first and extension routes](batch-29-local-first-and-extension-routes.md): six additional ecosystems and extended native dedup evidence.
 - [Batch 34: expanded software and web discovery](batch-34-expanded-software-and-web-discovery.md): 29 additional routes with eligibility and remaining gates.
+- [Batch 30: Free software directories](batch-30-free-software-directories.md): intake evidence and remaining qualification gates.
+- [Batch 31: Open-source intake](batch-31-open-source-intake.md): intake evidence and remaining qualification gates.
+- [Batch 32: Accessibility directories](batch-32-accessibility-directories.md): intake evidence and remaining qualification gates.
+- [Batch 33: Music and desktop communities](batch-33-music-and-desktop-communities.md): intake evidence and remaining qualification gates.
+- [Batch 35: Software download directories](batch-35-software-download-directories.md): intake evidence and remaining qualification gates.
+- [Batch 36: Native distribution ecosystems](batch-36-native-distribution-ecosystems.md): intake evidence and remaining qualification gates.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
