@@ -94,8 +94,8 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Private restricted JD matches not counted as public qualifications; scoped claims match actual section/project placement.
 - [ ] Date ranges checked for chronology, precision and future/expected status; no legitimate dates removed to satisfy formatting heuristics.
 
-- [ ] Independent comparison uses isolated generation, equal run settings, blinded grading without condition metadata, complete criteria and critical-failure override; logistics tests not counted as model runs.
+- [ ] Independent comparison uses exact pinned skill revisions, explicit baseline, frozen suite/plan, isolated generation, equal run settings, blinded grading without condition metadata, complete criteria and critical-failure override; logistics tests not counted as model runs.
 
 - [ ] Single editable private master; unfilled evidence and certificate slots omitted from clean output; draft markers blocked.
 - [ ] Each suggested metric has a practical evidence-collection method and is not presented as completed work.
-- [ ] Comparative score uses declared weights, role stage, inspected evidence and reasons; no fabricated FAANG average, percentile or ATS probability.
+- [ ] Comparative score uses declared weights, role stage, inspected evidence and reasons; separate document quality from candidate experience and eligibility; no fabricated FAANG average, percentile or ATS probability.
