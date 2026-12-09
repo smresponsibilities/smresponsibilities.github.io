@@ -1,0 +1,9 @@
+{
+  "candidate": "b8be0efa52b189bf6c3ec1a13e08eaafd188d3f4",
+  "candidateBlob": "2abee378e72ef3feec754e80def992a5c2353af0",
+  "baseline": "865d59da26b9716a406f04609987b5865638c25b",
+  "search": "university career center resume bullet examples weak strong before after",
+  "selection": "First accessible university career center HTML page returned by search with at least two explicitly labeled weak/strong or before/after bullet examples and not already inspected in V22; include every explicitly labeled before/after bullet in the selected example section. If no eligible page report failure; no example-specific selection or tuning. Exact text passed to detectors; store source URL, retrieval date, local example order, SHA-256 of normalized exact input texts if native tooling permits, no copyrighted source text in public repository.",
+  "label": "before/weak -> review; after/strong -> no review; externally authored editorial contrast, not ground truth for particular lint cues or actual recruiter preference",
+  "metrics": "Predeclared primary local any of vague-opener, promotional-language, first-person-opener, explicit-self-passive; upstream same partial deductions definition as V22 baseline. Same raw bullets, individual evaluation, no labels in detectors. Compare baseline candidate and upstream, report raw flags, confusion, accuracy, recall, specificity; if groups unbalanced report class counts. Frozen implementation before source lookup; analyst sees labels and examples to transcribe; not independent model grader or secret holdout. Never tune on it and claim unseen."
+}
