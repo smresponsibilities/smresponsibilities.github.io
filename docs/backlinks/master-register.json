@@ -5,15 +5,15 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 234,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups).",
-    "normalized_channel_groups": 225,
+    "extracted_route_records": 240,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36.",
+    "normalized_channel_groups": 231,
     "states": {
-      "qualification_pending": 111,
+      "qualification_pending": 116,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 30,
       "excluded_current_route": 20,
-      "editorial_hold": 42,
+      "editorial_hold": 43,
       "research_only": 15,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
@@ -708,6 +708,24 @@
     ],
     "nologin.tools": [
       "R234"
+    ],
+    "flathub.org": [
+      "R235"
+    ],
+    "uptodown.com": [
+      "R236"
+    ],
+    "snapcraft.io": [
+      "R237"
+    ],
+    "aur.archlinux.org": [
+      "R238"
+    ],
+    "appimage.github.io": [
+      "R239"
+    ],
+    "downloadcrew.com": [
+      "R240"
     ]
   },
   "records": [
@@ -4869,6 +4887,108 @@
       "new_acquisition": false,
       "qualification": "Official no-login tool finder; actual intake not established.",
       "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R235",
+      "channel": "Flathub",
+      "channel_group": "flathub.org",
+      "intake_url": "https://docs.flathub.org/docs/for-app-authors/submission",
+      "intake_host": "docs.flathub.org",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Existing oneko project website points to independent domain; Taigo and ShimeLinux establish desktop pet fit. Current requirements https://docs.flathub.org/docs/for-app-authors/requirements include AI material disclosure. Flatpak install/launch, permissions, metadata and review required. Evidence: https://flathub.org/en/apps/com.daidouji.oneko",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Existing oneko project website points to independent domain; Taigo and ShimeLinux establish desktop pet fit. Current requirements https://docs.flathub.org/docs/for-app-authors/requirements include AI material disclosure. Flatpak install/launch, permissions, metadata and review required.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R236",
+      "channel": "Uptodown",
+      "channel_group": "uptodown.com",
+      "intake_url": "https://www.uptodown.dev/sign-up",
+      "intake_host": "www.uptodown.dev",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Free publication, official website field and developer rights verification. Platform claims files unmodified: https://support.uptodown.com/hc/en-us/articles/360062090652-Is-Uptodown-safe. Third-party anchor report not independently confirmed. Evidence: https://support.uptodown.com/hc/en-us/articles/360053260491-How-to-publish-an-app-on-Uptodown",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free publication, official website field and developer rights verification. Platform claims files unmodified: https://support.uptodown.com/hc/en-us/articles/360062090652-Is-Uptodown-safe. Third-party anchor report not independently confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R237",
+      "channel": "Snap Store",
+      "channel_group": "snapcraft.io",
+      "intake_url": "https://ubuntu.com/docs/snapcraft/latest/how-to/publishing/publish-a-snap/",
+      "intake_host": "ubuntu.com",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Website field documented, account and automated review required; verify GUI interfaces and confinement, native install/launch and peer anchors. Evidence: https://ubuntu.com/docs/snapcraft/latest/reference/snapcraft-yaml/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Website field documented, account and automated review required; verify GUI interfaces and confinement, native install/launch and peer anchors.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R238",
+      "channel": "Arch User Repository",
+      "channel_group": "aur.archlinux.org",
+      "intake_url": "https://wiki.archlinux.org/title/AUR_submission_guidelines",
+      "intake_host": "wiki.archlinux.org",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Desktop pet peer exists; real nonduplicate package, PKGBUILD review and maintenance required. No exact-name match in scoped web search, not native dedup. Evidence: https://aur.archlinux.org/packages/vixie-git",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Desktop pet peer exists; real nonduplicate package, PKGBUILD review and maintenance required. No exact-name match in scoped web search, not native dedup.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R239",
+      "channel": "AppImageHub",
+      "channel_group": "appimage.github.io",
+      "intake_url": "https://appimage.github.io/apps/",
+      "intake_host": "appimage.github.io",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Catalogue PR or issue route, actual downloadable AppImage needed; inspect upstream intake rules, executable integrity and native launch. Evidence: https://appimage.github.io/wishlist/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Catalogue PR or issue route, actual downloadable AppImage needed; inspect upstream intake rules, executable integrity and native launch.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R240",
+      "channel": "Downloadcrew",
+      "channel_group": "downloadcrew.com",
+      "intake_url": "https://downloadcrew.com/user/feedback",
+      "intake_host": "downloadcrew.com",
+      "source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine release eligibility, raw anchor rel, package maintenance and owner approval; no submission.",
+      "source_evidence": "Active editorial download site, general feedback form only. Dedicated editorial pitch permission, fee and anchors unverified. Evidence: https://downloadcrew.com/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active editorial download site, general feedback form only. Dedicated editorial pitch permission, fee and anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
