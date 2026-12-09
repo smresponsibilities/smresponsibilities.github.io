@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 425,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46.",
-    "normalized_channel_groups": 416,
+    "extracted_route_records": 436,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48.",
+    "normalized_channel_groups": 427,
     "states": {
-      "qualification_pending": 186,
+      "qualification_pending": 188,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 50,
-      "excluded_current_route": 35,
-      "editorial_hold": 84,
-      "research_only": 52,
+      "distribution_or_low_seo_priority": 51,
+      "excluded_current_route": 36,
+      "editorial_hold": 85,
+      "research_only": 58,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1281,6 +1281,39 @@
     ],
     "libregamewiki.org": [
       "R425"
+    ],
+    "websitehunt.co": [
+      "R426"
+    ],
+    "oss.gallery": [
+      "R427"
+    ],
+    "toolsunderradar.com": [
+      "R428"
+    ],
+    "besttoolvault.com": [
+      "R429"
+    ],
+    "mylaunchstash.com": [
+      "R430"
+    ],
+    "curlship.com": [
+      "R431"
+    ],
+    "macmenubar.com": [
+      "R432"
+    ],
+    "madewithvuejs.com": [
+      "R433"
+    ],
+    "onethingwell.org": [
+      "R434"
+    ],
+    "dododirectory.com": [
+      "R435"
+    ],
+    "saaswheel.com": [
+      "R436"
     ]
   },
   "records": [
@@ -8726,6 +8759,204 @@
       "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
       "latest_qualification_date": "2026-12-09",
       "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R426",
+      "channel": "WebsiteHunt",
+      "channel_group": "websitehunt.co",
+      "intake_url": "https://www.websitehunt.co/about",
+      "intake_host": "www.websitehunt.co",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Free editorial queue accepts owner submissions of standalone useful websites. New catalogue contains Ghostty and interactive utilities. Account required; raw anchor and own duplicates unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free editorial queue accepts owner submissions of standalone useful websites. New catalogue contains Ghostty and interactive utilities. Account required; raw anchor and own duplicates unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0050"
+    },
+    {
+      "id": "R427",
+      "channel": "OSS Gallery",
+      "channel_group": "oss.gallery",
+      "intake_url": "https://oss.gallery/",
+      "intake_host": "oss.gallery",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Crowdsourced OSS catalogue with Submit control. Actual free intake, destination and eligibility unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Crowdsourced OSS catalogue with Submit control. Actual free intake, destination and eligibility unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0054"
+    },
+    {
+      "id": "R428",
+      "channel": "Tools Under Radar",
+      "channel_group": "toolsunderradar.com",
+      "intake_url": "https://toolsunderradar.com/submit",
+      "intake_host": "toolsunderradar.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Homepage claims editorial review; submit redirects to login. Free terms not verified. Similar category and login template to My Launch Stash and Best Tool Vault; common publisher not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage claims editorial review; submit redirects to login. Free terms not verified. Similar category and login template to My Launch Stash and Best Tool Vault; common publisher not established.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0045"
+    },
+    {
+      "id": "R429",
+      "channel": "Best Tool Vault",
+      "channel_group": "besttoolvault.com",
+      "intake_url": "https://besttoolvault.com/",
+      "intake_host": "besttoolvault.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Homepage claims reviewed intake, direct submit retrieval failed. Similar template to other tool directories; ownership and free terms unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage claims reviewed intake, direct submit retrieval failed. Similar template to other tool directories; ownership and free terms unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0014"
+    },
+    {
+      "id": "R430",
+      "channel": "My Launch Stash",
+      "channel_group": "mylaunchstash.com",
+      "intake_url": "https://mylaunchstash.com/submit",
+      "intake_host": "mylaunchstash.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Software launch directory claims review; submit redirects to login. Free terms, ownership and actual peer anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Software launch directory claims review; submit redirects to login. Free terms, ownership and actual peer anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0013"
+    },
+    {
+      "id": "R431",
+      "channel": "CurlShip",
+      "channel_group": "curlship.com",
+      "intake_url": "https://curlship.com/pricing",
+      "intake_host": "curlship.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Free tier explicitly nofollow with tracking parameter; paid or reciprocal badge for followed link. No badge or spend.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free tier explicitly nofollow with tracking parameter; paid or reciprocal badge for followed link. No badge or spend.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0015"
+    },
+    {
+      "id": "R432",
+      "channel": "MacMenuBar",
+      "channel_group": "macmenubar.com",
+      "intake_url": "https://macmenubar.com/submit-your-menu-bar-app/",
+      "intake_host": "macmenubar.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Manual review, requires meaningful functionality in menu bar itself. Background apps with status-only menu icon excluded; no current project fit established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Manual review, requires meaningful functionality in menu bar itself. Background apps with status-only menu icon excluded; no current project fit established.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0049"
+    },
+    {
+      "id": "R433",
+      "channel": "Made with Vue.js",
+      "channel_group": "madewithvuejs.com",
+      "intake_url": "https://madewithvuejs.com/submit",
+      "intake_host": "madewithvuejs.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Official human-reviewed Vue showcase, 6–8 week review. Actual Vue dependency and project relevance required; no current fit verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official human-reviewed Vue showcase, 6–8 week review. Actual Vue dependency and project relevance required; no current fit verified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0008"
+    },
+    {
+      "id": "R434",
+      "channel": "One Thing Well",
+      "channel_group": "onethingwell.org",
+      "intake_url": "https://onethingwell.org/",
+      "intake_host": "onethingwell.org",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Homepage latest visible post January 25 2023, real external project links but dormant publication. Revisit only on resumption.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage latest visible post January 25 2023, real external project links but dormant publication. Revisit only on resumption.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0047"
+    },
+    {
+      "id": "R435",
+      "channel": "DodoDirectory",
+      "channel_group": "dododirectory.com",
+      "intake_url": "https://dododirectory.com/guidelines",
+      "intake_host": "dododirectory.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No submission through current route.",
+      "source_evidence": "Indexed guideline requires permanent reciprocal followed badge; direct retrieval failed. Exclude unless independent current rules establish no reciprocity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed guideline requires permanent reciprocal followed badge; direct retrieval failed. Exclude unless independent current rules establish no reciprocity.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0007"
+    },
+    {
+      "id": "R436",
+      "channel": "SaaS Wheel",
+      "channel_group": "saaswheel.com",
+      "intake_url": "https://saaswheel.com/submit",
+      "intake_host": "saaswheel.com",
+      "source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine fit, raw peer anchors, actual intake and owner approval.",
+      "source_evidence": "Subscription software comparison; submit redirects to login. Current genuine SaaS fit, free terms and publisher identity unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Subscription software comparison; submit redirects to login. Current genuine SaaS fit, free terms and publisher identity unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0016"
     }
   ]
 }
