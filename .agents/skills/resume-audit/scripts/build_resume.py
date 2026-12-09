@@ -261,10 +261,11 @@ def main():
     p.add_argument('--paper', choices=['letter', 'a4'], default='letter')
     p.add_argument('--verify', action='store_true')
     p.add_argument('--ledger', type=Path, required=True, help='Private independently approved claim ledger')
+    p.add_argument('--approval-pin', type=Path, required=True, help='Separately retained approved source and ledger SHA-256 values')
     a = p.parse_args()
     try:
         from approved_delivery import approved_delivery
-        result = approved_delivery(a.source, a.ledger, a.output, a.max_pages, a.paper, a.verify)
+        result = approved_delivery(a.source, a.ledger, a.output, a.max_pages, a.paper, a.verify, pin_path=a.approval_pin)
     except Exception as exc:
         print(json.dumps({'status': 'NOT TESTED', 'error_type': type(exc).__name__}))
         return 2
