@@ -26,11 +26,13 @@ test('approved DEX screenshot is local, branded and exclusive to the DEX card', 
       for (const width of [390, 1440]) {
         const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
         await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
-        await page.goto('http://127.0.0.1:' + server.address().port + route, { waitUntil: 'domcontentloaded' });
+        const response = await page.goto('http://127.0.0.1:' + server.address().port + route, { waitUntil: 'domcontentloaded' });
+        assert.equal(response?.status(), 200, route);
+        if (route === '/') await page.locator('#page-loader').waitFor({ state: 'detached' });
         const card = page.locator('.printed-project').filter({ has: page.locator('.dex-preview') });
         assert.equal(await card.count(), 1, route);
         assert.equal(await card.getAttribute('data-project-name'), "SM'S DEX");
-        assert.equal(await page.locator('.printed-project:not([data-project-name="SM\'S DEX"]) .dex-preview').count(), 0);
+        assert.equal(await page.locator('.printed-project .dex-preview').count(), 1);
         const image = card.locator('.dex-preview > img');
         await card.scrollIntoViewIfNeeded();
         await image.evaluate(img => img.decode());
@@ -38,6 +40,14 @@ test('approved DEX screenshot is local, branded and exclusive to the DEX card', 
         assert.ok(details.width > 0 && details.height > 0);
         assert.ok(details.src.includes('/_astro/') && details.src.includes('.webp'));
         assert.match(details.alt, /Pokédex/);
+        assert.equal(await image.getAttribute('loading'), 'lazy');
+        assert.ok(Number(await image.getAttribute('width')) > 0);
+        assert.ok(Number(await image.getAttribute('height')) > 0);
+        assert.ok((await image.getAttribute('srcset')).split(',').length >= 3);
+        assert.equal(await image.evaluate(img => img.closest('[aria-hidden="true"]') === null), true);
+        const bytes = readFileSync(path.join(root, new URL(details.src).pathname)).length;
+        assert.ok(bytes <= 60_000, 'DEX screenshot exceeds transfer budget: ' + bytes);
+        assert.ok(await image.isVisible());
         assert.ok(details.box > 100 && details.box <= width);
         const logo = card.locator('.dex-preview figcaption img');
         await logo.evaluate(img => img.decode());
