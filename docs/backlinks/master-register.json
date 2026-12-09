@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 504,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups).",
-    "normalized_channel_groups": 494,
+    "extracted_route_records": 515,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51.",
+    "normalized_channel_groups": 505,
     "states": {
-      "qualification_pending": 203,
+      "qualification_pending": 205,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 53,
-      "excluded_current_route": 44,
-      "editorial_hold": 104,
-      "research_only": 80,
+      "distribution_or_low_seo_priority": 55,
+      "excluded_current_route": 45,
+      "editorial_hold": 106,
+      "research_only": 84,
       "execution_blocked": 4,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1516,6 +1516,39 @@
     ],
     "bentogrids.com": [
       "R504"
+    ],
+    "opensourcesoftwaredirectory.com": [
+      "R505"
+    ],
+    "madewithreactjs.com": [
+      "R506"
+    ],
+    "indiedev.tools": [
+      "R507"
+    ],
+    "madewithlaravel.com": [
+      "R508"
+    ],
+    "thegreatapps.com": [
+      "R509"
+    ],
+    "extendhunt.com": [
+      "R510"
+    ],
+    "utilportal.com": [
+      "R511"
+    ],
+    "toolverified.com": [
+      "R512"
+    ],
+    "chromehunt.app": [
+      "R513"
+    ],
+    "apppicker.com": [
+      "R514"
+    ],
+    "websitevice.com": [
+      "R515"
     ]
   },
   "records": [
@@ -10366,6 +10399,202 @@
       "latest_qualification_source": "docs/backlinks/batch-51-design-showcase-seed-screening.md",
       "latest_qualification_date": "2026-12-09",
       "seed_id": "S0211"
+    },
+    {
+      "id": "R505",
+      "channel": "Open Source Software Directory",
+      "channel_group": "opensourcesoftwaredirectory.com",
+      "intake_url": "https://opensourcesoftwaredirectory.com/about",
+      "intake_host": "opensourcesoftwaredirectory.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Official criteria: OSI-approved license, stable or soon-stable release, activity and source download website. Public recent additions exist despite old news archive. Dedicated intake and fees not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official criteria: OSI-approved license, stable or soon-stable release, activity and source download website. Public recent additions exist despite old news archive. Dedicated intake and fees not established.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0150"
+    },
+    {
+      "id": "R506",
+      "channel": "Made with React.js",
+      "channel_group": "madewithreactjs.com",
+      "intake_url": "https://madewithreactjs.com/submit",
+      "intake_host": "madewithreactjs.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "First-party human review and stated six-to-eight-week queue; React project or React developer tool required. Example website https://madewithreactjs.com/annoying-submit-button links external developer project. Fee and raw rel unverified. Same editorial contact as Laravel and Vue showcases; publisher alias review pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party human review and stated six-to-eight-week queue; React project or React developer tool required. Example website https://madewithreactjs.com/annoying-submit-button links external developer project. Fee and raw rel unverified. Same editorial contact as Laravel and Vue showcases; publisher alias review pending.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0128"
+    },
+    {
+      "id": "R507",
+      "channel": "Indie Dev Tools",
+      "channel_group": "indiedev.tools",
+      "intake_url": "https://indiedev.tools/",
+      "intake_host": "indiedev.tools",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "First-party active catalogue lists local Windows/macOS software with external links to martingruner.com. Actual submit workflow, fee and raw rel not confirmed; no duplicate check beyond register.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party active catalogue lists local Windows/macOS software with external links to martingruner.com. Actual submit workflow, fee and raw rel not confirmed; no duplicate check beyond register.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0138"
+    },
+    {
+      "id": "R508",
+      "channel": "Made with Laravel",
+      "channel_group": "madewithlaravel.com",
+      "intake_url": "https://madewithlaravel.com/submit",
+      "intake_host": "madewithlaravel.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Official personally reviewed projects, six-to-eight-week review; actual Laravel project required. Same editor as React/Vue showcases; no currently established eligible project.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official personally reviewed projects, six-to-eight-week review; actual Laravel project required. Same editor as React/Vue showcases; no currently established eligible project.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0130"
+    },
+    {
+      "id": "R509",
+      "channel": "TheGreatApps",
+      "channel_group": "thegreatapps.com",
+      "intake_url": "https://www.thegreatapps.com/submit-apps",
+      "intake_host": "www.thegreatapps.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Official free gallery listing with stated minimum 30-day delay; terms separately say 10 days. Paid plans explicitly sell followed links. Only free genuine app exposure considered; actual destination, rights and raw rel unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free gallery listing with stated minimum 30-day delay; terms separately say 10 days. Paid plans explicitly sell followed links. Only free genuine app exposure considered; actual destination, rights and raw rel unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0140"
+    },
+    {
+      "id": "R510",
+      "channel": "Extend Hunt",
+      "channel_group": "extendhunt.com",
+      "intake_url": "https://extendhunt.com/",
+      "intake_host": "extendhunt.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Official Product Hunt login and temporary feature slot for existing products; minimum 12 hours, no durable link established. No artificial votes or account action.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official Product Hunt login and temporary feature slot for existing products; minimum 12 hours, no durable link established. No artificial votes or account action.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0144"
+    },
+    {
+      "id": "R511",
+      "channel": "UtilPortal",
+      "channel_group": "utilportal.com",
+      "intake_url": "https://utilportal.com/pricing",
+      "intake_host": "utilportal.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not purchase ranking links.",
+      "source_evidence": "Official pricing starts $2.90, explicitly sells followed links and maintenance. No free route verified; exclude paid link scheme.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official pricing starts $2.90, explicitly sells followed links and maintenance. No free route verified; exclude paid link scheme.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0131"
+    },
+    {
+      "id": "R512",
+      "channel": "ToolVerified",
+      "channel_group": "toolverified.com",
+      "intake_url": "https://www.toolverified.com/index",
+      "intake_host": "www.toolverified.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Current first-party FAQ explicitly states free submissions paused; older about page says free. Current terms and homepage take precedence; hold until genuinely free intake resumes. No purchase.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current first-party FAQ explicitly states free submissions paused; older about page says free. Current terms and homepage take precedence; hold until genuinely free intake resumes. No purchase.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R513",
+      "channel": "ChromeHunt",
+      "channel_group": "chromehunt.app",
+      "intake_url": "https://www.chromehunt.app/",
+      "intake_host": "www.chromehunt.app",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Indexed extension discovery pages describe searching Google live index; sample detail page extraction blank. No publisher intake or permanent homepage links verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed extension discovery pages describe searching Google live index; sample detail page extraction blank. No publisher intake or permanent homepage links verified.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0091"
+    },
+    {
+      "id": "R514",
+      "channel": "appPicker",
+      "channel_group": "apppicker.com",
+      "intake_url": "https://www.apppicker.com/",
+      "intake_host": "www.apppicker.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "Active readable iOS review catalogue, no submission mechanism found on homepage. Dedicated current editorial intake, fee, published iOS release and actual peer links need verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active readable iOS review catalogue, no submission mechanism found on homepage. Dedicated current editorial intake, fee, published iOS release and actual peer links need verification.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0116"
+    },
+    {
+      "id": "R515",
+      "channel": "Websitevice",
+      "channel_group": "websitevice.com",
+      "intake_url": "https://websitevice.com/contact",
+      "intake_host": "websitevice.com",
+      "source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine eligibility, native duplicates, actual free intake, peer attributes and owner review.",
+      "source_evidence": "First-party design inspiration catalogue and contact form, dedicated submission terms not verified. Genuine original design fit required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party design inspiration catalogue and contact form, dedicated submission terms not verified. Genuine original design fit required.",
+      "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
