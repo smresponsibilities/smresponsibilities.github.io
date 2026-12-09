@@ -11,6 +11,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 04: specialist audiences and Agent reconciliation](batch-04-specialist-and-agent-reconciliation.md): SVG, privacy, accessibility and Rust submission changes.
 - [Batch 05: anchor verification](batch-05-anchor-verification.md): actual peer href/rel, priority gates and scoped historical dedup.
 - [Batch 06: owner-review queue](batch-06-owner-review-queue.md): individual peer anchors, source checks, and factual submission fields.
+- [Batch 07: submission history and peer audit](batch-07-submission-history-and-peer-audit.md): prior receipts, direct-link examples, noindex exclusion and revised queue.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
