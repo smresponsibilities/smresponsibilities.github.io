@@ -1,0 +1,64 @@
+name: Navigation browser matrix
+on:
+  pull_request:
+    paths:
+      - 'src/components/SiteHeader.astro'
+      - 'src/pages/index.astro'
+      - 'tests/navigation-browser.mjs'
+      - '.github/workflows/navigation-browser.yml'
+permissions:
+  contents: read
+jobs:
+  navigation:
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - name: Candidate browser checks
+        env:
+          BROWSER: ${{ matrix.browser }}
+        run: |
+          npm run preview -- --host 127.0.0.1 > /tmp/navigation-preview.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/projects/postie/ >/dev/null && break; sleep 1; done
+          node tests/navigation-browser.mjs
+      - name: Baseline comparison
+        if: always()
+        env:
+          BROWSER: ${{ matrix.browser }}
+          BASELINE: '1'
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          cp tests/navigation-browser.mjs /tmp/navigation-browser.mjs
+          git worktree add --detach /tmp/navigation-base "$BASE_SHA"
+          cd /tmp/navigation-base
+          npm ci
+          npm run build
+          cp /tmp/navigation-browser.mjs tests/navigation-browser.mjs
+          npm run preview -- --host 127.0.0.1 > /tmp/navigation-base.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4321/projects/postie/ >/dev/null && break; sleep 1; done
+          node tests/navigation-browser.mjs
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/navigation"
+          cp -r artifacts/navigation/before "$GITHUB_WORKSPACE/artifacts/navigation/"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: navigation-${{ matrix.browser }}
+          path: |
+            artifacts/navigation/
+            /tmp/navigation-preview.log
+            /tmp/navigation-base.log
