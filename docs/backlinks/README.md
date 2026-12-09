@@ -127,3 +127,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 62: specialist editorial and launch audit](batch-62-specialist-editorial-and-launch-audit.md): 27 screened routes, first-party free policies, editorial gates and publisher overlap.
 
 - [Batch 63: free-policy and editorial screening](batch-63-free-policy-and-editorial-screening.md): 14 screened routes, explicit free policies and reciprocal exclusions.
+
+- [Batch 64: marketplace and directory screening](batch-64-marketplace-and-directory-screening.md): 26 individually screened routes; sale/integration exclusions and alias consolidation.

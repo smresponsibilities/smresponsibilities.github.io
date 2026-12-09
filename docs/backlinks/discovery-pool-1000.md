@@ -26,3 +26,7 @@ Method: conservative root-domain normalization (common two-level public suffixes
 ## Promotion gate
 
 Each seed remains unverified_secondary_seed and submission_ready=false. Check first-party live page, actual intake, free terms/no mandatory badge, editorial relevance for a genuine project, published peer href/rel and indexability, native duplicate history, exact owned target and owner approval. Reject irrelevant, misleading, dead, reciprocal, paid SEO and low-quality directories. Move qualified rows to stable R IDs in the individual register and remove from active seed pool or mark promoted. No mass submission, account creation or fabricated reviews. Combined counts must be recalculated after redirect/alias dedup and promotion. Source category and price are hints only.
+
+## Current register checkpoint — Batch 64
+
+929 individually researched routes, 892 provisional normalized channel groups, 216 active secondary seeds. Historical snapshot above is retained for provenance. No submission-ready or acquired backlink claims.
