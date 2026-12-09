@@ -125,3 +125,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [macOS application directories and Rust newsletters](batch-macos-rust-channels-20261209.md): 18 screens; free editorial routes and explicit exclusions.
 
 - [Batch 62: specialist editorial and launch audit](batch-62-specialist-editorial-and-launch-audit.md): 27 screened routes, first-party free policies, editorial gates and publisher overlap.
+
+- [Batch 63: free-policy and editorial screening](batch-63-free-policy-and-editorial-screening.md): 14 screened routes, explicit free policies and reciprocal exclusions.
