@@ -81,3 +81,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 
 - [ ] Numeric estimates explicitly approved and visibly qualified; unverified metrics withheld; optional baseline, denominator and population retained.
 - [ ] Scope fields correctly typed; no unconfirmed facts, stale approvals or wholly N/A check set used to authorize delivery.
+
+- [ ] Generated DOCX label/target pairs and PDF annotation label streams compared with approved source; ambiguous coverage inspected manually.

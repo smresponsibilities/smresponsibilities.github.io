@@ -155,16 +155,47 @@ def docx_content(path):
         body = ET.fromstring(z.read('word/document.xml')).find(W + 'body')
         text = normalize(' '.join(''.join(t.text or '' for t in p.iter(W + 't')) for p in body.iter(W + 'p')))
         rels = {r.get('Id'): r.get('Target') for r in ET.fromstring(z.read('word/_rels/document.xml.rels')).iter(P + 'Relationship') if r.get('Type', '').endswith('/hyperlink')}
-        return text, {rels[h.get(R + 'id')] for h in body.iter(W + 'hyperlink')}
+        pairs = [(normalize(''.join(t.text or '' for t in h.iter(W + 't'))), rels[h.get(R + 'id')]) for h in body.iter(W + 'hyperlink')]
+        return text, {url for _, url in pairs}, pairs
 
 
 def verify_content(blocks, docx, pdf, max_pages):
     text, links = expected(blocks)
-    actual_text, actual_links = docx_content(docx)
+    actual_text, actual_links, actual_pairs = docx_content(docx)
+    expected_pairs = [(normalize(r['text']), r['url']) for b in blocks for r in b['runs'] if 'url' in r]
     with fitz.open(pdf) as d:
         pdf_text = normalize(' '.join(p.get_text(sort=False) for p in d))
         pdf_links = {l['uri'] for p in d for l in p.get_links() if l.get('uri')}
-    checks = {'docx_text_exact': actual_text == text, 'docx_links_exact': actual_links == links,
+        pdf_pairs = []
+        for page in d:
+            # A boundary-touching glyph on the previous line can appear in
+            # get_textbox(). Use glyph centers, not any rectangle intersection.
+            chars = [c for block in page.get_text('rawdict')['blocks'] if 'lines' in block
+                     for line in block['lines'] for span in line['spans'] for c in span['chars']]
+            for link in sorted(page.get_links(), key=lambda l: (round(l['from'].y0, 1), l['from'].x0)):
+                if link.get('uri'):
+                    rect = link['from']
+                    label = ''.join(c['c'] for c in chars if rect.contains(fitz.Point(
+                        (c['bbox'][0] + c['bbox'][2]) / 2, (c['bbox'][1] + c['bbox'][3]) / 2)))
+                    pdf_pairs.append((label, link['uri']))
+    # PDF renderers can split one hyperlink across several line annotations.
+    # Compare ordered target/label streams so identical labels cannot swap targets.
+    # Coalesce adjacent same-target fragments to tolerate line wrapping.
+    def streams(pairs):
+        result = []
+        for label, uri in pairs:
+            compact = ''.join(normalize(label).split())
+            if not compact:
+                return None
+            if result and result[-1][0] == uri:
+                result[-1] = (uri, result[-1][1] + compact)
+            else:
+                result.append((uri, compact))
+        return result
+    actual_streams = streams(pdf_pairs)
+    checks = {'docx_label_targets_exact': actual_pairs == expected_pairs,
+              'pdf_label_streams_match': actual_streams is not None and actual_streams == streams(expected_pairs),
+              'docx_text_exact': actual_text == text, 'docx_links_exact': actual_links == links,
               'pdf_text_exact': pdf_text == text, 'pdf_links_exact': pdf_links == links}
     extractor = shutil.which('pdftotext')
     if extractor:

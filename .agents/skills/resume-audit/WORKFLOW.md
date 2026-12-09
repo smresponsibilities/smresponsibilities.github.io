@@ -31,3 +31,6 @@ The PDF checker also flags suspicious extracted private-use/radical glyphs, temp
 
 ## V6 evidence admission
 For an explicitly estimated metric, set fact.metricStatus='estimated', fact.estimateApproved=true, claim.metricStatus='estimated', and claim.estimateQualified=true only after verifying candidate approval and the actual approximate wording. Never treat a reported metric as verified; an unverified numeric claim must be withheld. Optional baseline, denominator and population must match exactly if present. Explicit confirmed=false or medium/low confidence requires confirmation before use. Boolean scope/policy fields must have correct types. An entirely N/A check list does not establish readiness. The structured validator cannot verify the truth of the supplied assertions, and reviewers must still inspect the source and final text.
+
+## V6 generated link parity
+Verify the actual DOCX ordered label/target pairs and PDF annotation label streams as well as URI sets. Swapped links, lost repeated links and additional linked text can otherwise survive set-only checks. PDF whitespace is normalized and consecutive same-target fragments coalesced; manually inspect exact coverage and ambiguous labels. Generated single-column path only, not arbitrary PDF certification.
