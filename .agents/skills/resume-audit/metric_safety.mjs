@@ -100,11 +100,15 @@ export function inspectMetricSafety(sites,evidence){
   }
   const priority=reasons.length?'UNRESOLVED':row.priority;
   const relation=reasons.length?'ABSTAIN':row.relation;
-  return {...row,legacyPriority:row.priority,legacyRelation:row.relation,priority,relation,guardReasons:reasons,effectiveState:reasons.length||row.wordReview?'REVIEW':row.state};
+  const state=reasons.length||row.wordReview?'REVIEW':row.state;
+  const code=reasons.length?'metric-safety-review':row.wordReview&&row.state==='NOT APPLICABLE'?'word-numeric-review':row.code;
+  const semantic=reasons.length||row.wordReview?'UNRESOLVED':row.semantic;
+  return {...row,legacyState:row.state,legacyCode:row.code,legacySemantic:row.semantic,legacyPriority:row.priority,legacyRelation:row.relation,state,code,semantic,priority,relation,guardReasons:reasons,effectiveState:state};
  });
- return {...base,rows,legacyQuantityCounts:base.quantityCounts,legacyRelationCounts:base.relationCounts,
+ return {...base,rows,legacyCounts:base.counts,legacyQuantityCounts:base.quantityCounts,legacyRelationCounts:base.relationCounts,
+  counts:{exact:rows.filter(r=>r.state==='EXACT MATCH').length,review:rows.filter(r=>r.state==='REVIEW').length,notApplicable:rows.filter(r=>r.state==='NOT APPLICABLE').length,formatEquivalent:rows.filter(r=>r.semantic==='FORMAT EQUIVALENT').length,aliasReview:rows.filter(r=>r.semantic==='ALIAS REVIEW').length,unresolved:rows.filter(r=>r.semantic==='UNRESOLVED').length},
   quantityCounts:{notation:rows.filter(r=>r.priority==='QUANTITY NOTATION REVIEW').length,unresolved:rows.filter(r=>r.priority==='UNRESOLVED').length,wordReview:rows.filter(r=>r.wordReview).length},
   relationCounts:{entailment:rows.filter(r=>r.relation==='ENTAILMENT').length,contradiction:rows.filter(r=>r.relation==='CONTRADICTION').length,abstain:rows.filter(r=>r.relation==='ABSTAIN').length},
   guardCounts:{guarded:rows.filter(r=>r.guardReasons.length>0).length,review:rows.filter(r=>r.effectiveState==='REVIEW').length},
-  safetyLimitations:'Token-context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference, repeated-processing and numeric-token budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
+  safetyLimitations:'Token-context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference, repeated-processing and numeric-token budgets. Word-only numeric cues also remain REVIEW. Primary state and effectiveState agree; legacyState preserves historical output. Use state and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
 }
