@@ -53,6 +53,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 43: regional software and scale discovery](batch-43-regional-software-and-scale-discovery.md)
 - [1,000-channel discovery inventory (unverified seed pool)](discovery-pool-1000.md)
 - [Batch 44: Wasm and creative web preflight](batch-44-wasm-and-creative-web-preflight.md): 9 routes, existing Wordle Wasm source and performance retrieval blocker.
+- [Batch 45: seed promotion](batch-45-seed-promotion.md): first-party policy checks, reciprocal exclusions and stable seed-to-register mapping.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
