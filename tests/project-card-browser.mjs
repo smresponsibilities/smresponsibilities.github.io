@@ -17,6 +17,18 @@ try {
       else assert.ok(count>0,'Homepage cards missing');
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
+      const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge"];
+      const aliases = {"Terminal Wordle in C":"Terminal Wordle","ClickHouse Ingestion Tool":"ClickHouse Data Ingestion Tool"};
+      for (const card of await cards.all()) {
+        const name = await card.getAttribute('data-project-name');
+        assert.equal(await card.locator('.printed-number strong').textContent(), String(canonicalOrder.indexOf(aliases[name] ?? name)+1).padStart(3,'0'), name+' approved number');
+        assert.equal(await card.evaluate(el=>getComputedStyle(el).transitionDuration.split(',').every(s=>parseFloat(s)===0)),true,'Reduced motion transition still enabled');
+      }
+      if(route === '/projects/') {
+        const items = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts=>scripts.flatMap(s=>{try {return JSON.parse(s.textContent)['@graph'] || [];} catch {return [];}}).find(n=>n['@type']==='CollectionPage')?.mainEntity?.itemListElement);
+        assert.deepEqual(items?.map(i=>i.name),names,'Structured data matches card order');
+        assert.deepEqual(items?.map(i=>i.position),names.map((_,i)=>i+1),'Structured data positions');
+      }
       const expectedLogos = {
         'Productivity Caller':'/projects/card-logos/catcaller.png',
         "SM'S DEX":'/favicon-sm-complete.svg',
@@ -56,6 +68,7 @@ try {
       const quiz=page.locator('.quiz-sample');
       assert.equal(await quiz.count(),1,'QuizDeck interactive preview missing');
       if(await quiz.count()){
+        assert.equal(await quiz.locator('button[data-answer][aria-pressed="false"]').count(),4);
         await quiz.locator('button[data-answer="false"]').first().click();
         assert.equal(await quiz.locator('.quiz-score').textContent(),'0');
         await quiz.locator('.quiz-reset').click();
@@ -90,5 +103,31 @@ try {
     }
     await page.close();
   }
+  const effects = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+  await effects.goto(base+'/projects/',{waitUntil:'domcontentloaded'});
+  const effectCards=effects.locator('.printed-project[data-project-name]');
+  for (const card of await effectCards.all()) {
+    await effects.mouse.move(0,0);
+    await card.scrollIntoViewIfNeeded();
+    const initial=await card.evaluate(el=>getComputedStyle(el).borderTopColor);
+    assert.notEqual(await card.evaluate(el=>getComputedStyle(el).transitionDuration),'0s','Normal motion transition missing');
+    await card.hover();
+    await effects.waitForFunction(el=>getComputedStyle(el).borderTopColor==='rgb(214, 178, 153)',await card.elementHandle());
+    assert.notEqual(initial,'rgb(214, 178, 153)','Hover did not change border');
+  }
+  await effects.mouse.move(0,0);
+  const keyboardQuiz=effects.locator('.quiz-sample');
+  await keyboardQuiz.getByRole('button',{name:'HTTP',exact:true}).focus();
+  await effects.keyboard.press('Tab');
+  const answer=keyboardQuiz.getByRole('button',{name:'WebSocket',exact:true});
+  assert.equal(await answer.evaluate(el=>el===document.activeElement),true,'Quiz keyboard navigation');
+  assert.equal(await answer.evaluate(el=>el.matches(':focus-visible')),true,'Keyboard focus indicator');
+  assert.equal(await keyboardQuiz.evaluate(el=>getComputedStyle(el.closest('.printed-project')).outlineStyle),'solid');
+  await effects.keyboard.press('Space');
+  assert.equal(await keyboardQuiz.locator('.quiz-score').textContent(),'1','Keyboard answer activation');
+  assert.equal(await keyboardQuiz.locator('.quiz-reset').evaluate(el=>el===document.activeElement),true,'Reset focus');
+  await effects.keyboard.press('Enter');
+  assert.equal(await keyboardQuiz.locator('.quiz-score').textContent(),'0','Keyboard reset');
+  await effects.close();
 } finally { await browser.close(); }
 console.log('Project card browser acceptance passed');

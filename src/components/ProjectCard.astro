@@ -6,6 +6,7 @@ const aliases: Record<string,string> = {'ClickHouse Ingestion Tool':'ClickHouse 
 const canonicalName = aliases[name] ?? name;
 const visual = getProjectVisuals().cards[canonicalName];
 if (!visual) throw new Error(`Missing approved project visual for ${name} (resolved: ${canonicalName})`);
+if (visual.number !== number) throw new Error(`Project number mismatch for ${name}: ${number} vs ${visual.number}`);
 const logo = projectLogo(canonicalName);
 const caller = name.toLowerCase().includes('productivity caller');
 const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.max(0, Number(number) - 1) % 6];
