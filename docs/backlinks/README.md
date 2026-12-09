@@ -117,3 +117,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 59: curated tools and launch screening](batch-59-curated-tools-and-launch-screening.md): 26 screened routes, editorial forms, free launch and reciprocal restrictions.
 
 - [Developer publications and Linux news](batch-developer-publications-linux-news-20261209.md): 14 screens, sister-publisher consolidation and editorial gates.
+
+- [Batch 60: editorial launch and eligibility screening](batch-60-editorial-launch-and-eligibility-screening.md): 22 screened routes, free editorial submissions, alias and eligibility gates.
