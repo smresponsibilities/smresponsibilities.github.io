@@ -20,6 +20,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 13: newsletters, podcasts and events](batch-13-newsletters-podcasts-and-events.md): actual guest-site links, topic-specific editorial intakes and exclusions.
 - [Master register (JSON)](master-register.json): consolidated routes, stable IDs and evidence.
 - [Batch 14: master register and action queue](batch-14-master-register.md): deduplication, accounting and execution priorities.
+- [Batch 15: priority product qualification](batch-15-product-qualification.md): actual SVG download CI evidence, live product targets and remaining gates.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
