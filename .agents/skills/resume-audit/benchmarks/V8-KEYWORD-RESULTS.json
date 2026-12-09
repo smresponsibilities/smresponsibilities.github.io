@@ -1,0 +1,347 @@
+{
+  "anonymous": {
+    "Q": {
+      "tp": 12,
+      "tn": 6,
+      "fp": 10,
+      "fn": 2,
+      "correct": 18,
+      "total": 30,
+      "rows": [
+        {
+          "id": "K01",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K02",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K03",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K04",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K05",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K06",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K07",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K08",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K09",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K10",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K11",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K12",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K13",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K14",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K15",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K16",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K17",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K18",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K19",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K20",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "K21",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K22",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K23",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "K24",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K25",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K26",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K27",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K28",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K29",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K30",
+          "expected": true,
+          "actual": false
+        }
+      ]
+    },
+    "R": {
+      "tp": 14,
+      "tn": 16,
+      "fp": 0,
+      "fn": 0,
+      "correct": 30,
+      "total": 30,
+      "rows": [
+        {
+          "id": "K01",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K02",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K03",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K04",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K05",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K06",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K07",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K08",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K09",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K10",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K11",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K12",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K14",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K15",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K16",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K18",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K19",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K20",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K21",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K22",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K23",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K24",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K25",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K26",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K27",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K28",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "K29",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "K30",
+          "expected": true,
+          "actual": true
+        }
+      ]
+    }
+  },
+  "reveal": {
+    "Q": "Mzupan term_re adapter",
+    "R": "V8 exact matcher"
+  },
+  "controls": {
+    "passed": 14,
+    "cases": [
+      "alias",
+      "exact",
+      "negation review",
+      "skills only",
+      "version alias",
+      "lost term",
+      "missing",
+      "required count",
+      "preferred count",
+      "missing artifact",
+      "duplicate ID",
+      "blank alias",
+      "not compound",
+      "punctuation"
+    ]
+  }
+}

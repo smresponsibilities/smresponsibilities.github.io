@@ -37,3 +37,6 @@ Verify the actual DOCX ordered label/target pairs and PDF annotation label strea
 
 ## V7 approved source gate
 For new structured generation, bind every outward-facing block to a distinct approved claim using the exact ordered approvedBlocks array and claim approvedText/approvedLinks fields described in V7-RESULTS.md. Require the source gate PASS immediately before rendering; verify exact source hash after render. A source gate is a separate CLI and does not authenticate approval or establish truth. Do not create approval by echoing proposed output. Keep the ledger private.
+
+## V8 literal keyword coverage
+Use keyword_cli.mjs with actual source sections and extracted artifacts. Explicitly record approved aliases, never silently infer a qualification. Review negation, homonyms and variants. Report missing required/preferred terms separately without stuffing. See V8-KEYWORDS.md.

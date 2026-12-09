@@ -85,3 +85,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Generated DOCX label/target pairs and PDF annotation label streams compared with approved source; ambiguous coverage inspected manually.
 
 - [ ] Every generated block binds to distinct independently approved claim text and exact ordered link labels/destinations; source gate PASS before render and source hash matches afterward.
+
+- [ ] Exact and explicit-alias keyword coverage distinguished from proven competence; inspect context and skills-only placement; check lost terms in extracted artifacts.

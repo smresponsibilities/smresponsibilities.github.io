@@ -33,6 +33,9 @@ Read [V6-LINKS.md](V6-LINKS.md) and run `python scripts/test_link_parity.py` for
 ## Approved source binding
 Before optional structured generation, run `node source_gate_cli.mjs PRIVATE_LEDGER.json PRIVATE_SOURCE.json` and require PASS. See [V7-RESULTS.md](V7-RESULTS.md) for exact ledger mapping, scope and regression evidence. Independently verify candidate approval; never construct it merely from a proposed draft. This is a separate preflight command, not a Python generator integration.
 
+## Literal JD keyword diagnostics
+Run `node keyword_cli.mjs PRIVATE_KEYWORD_MANIFEST.json` when a job description and actual resume text are available. Read [V8-KEYWORDS.md](V8-KEYWORDS.md). Exact/explicit alias matches, skills-only placement and lost terms are review cues; verify evidence and context separately. Never treat keyword counts as hiring probability.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.
