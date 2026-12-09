@@ -1,0 +1,1782 @@
+{
+  "version": 1,
+  "as_of": "2026-12-09",
+  "source_head": "f9cf0983b71c49b18308ae3ae42eabff874dd2f9",
+  "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
+  "accounting": {
+    "historical_reported_research_records": 97,
+    "extracted_route_records": 98,
+    "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
+    "normalized_channel_groups": 94,
+    "states": {
+      "qualification_pending": 49,
+      "owner_review": 8,
+      "distribution_or_low_seo_priority": 7,
+      "editorial_hold": 17,
+      "research_only": 6,
+      "excluded_current_route": 10,
+      "execution_blocked": 1
+    },
+    "preferred_peer_channels": 16,
+    "ready": 0,
+    "new_acquisitions": 0
+  },
+  "groups": {
+    "toolcommons.org": [
+      "R001"
+    ],
+    "appdirectory.org": [
+      "R002"
+    ],
+    "webapps.directory": [
+      "R003"
+    ],
+    "upfynd.com": [
+      "R004"
+    ],
+    "ultimatefreetools.com": [
+      "R005"
+    ],
+    "opentoolvault.com": [
+      "R006"
+    ],
+    "ignlab.net": [
+      "R007"
+    ],
+    "buildforpeople.dev": [
+      "R008",
+      "R087"
+    ],
+    "fossindex.org": [
+      "R009"
+    ],
+    "opensourcealternative.dev": [
+      "R010"
+    ],
+    "enlisted.directory": [
+      "R011"
+    ],
+    "libhunt.com": [
+      "R012"
+    ],
+    "findopensource.dev": [
+      "R013"
+    ],
+    "alternativeto.net": [
+      "R014"
+    ],
+    "astro.build": [
+      "R015"
+    ],
+    "blogroll.org": [
+      "R016"
+    ],
+    "blogr.directory": [
+      "R017"
+    ],
+    "personalwebsites.org": [
+      "R018"
+    ],
+    "realchendahuang.github.io/one-person-one-site": [
+      "R019"
+    ],
+    "gossipsweb.net": [
+      "R020"
+    ],
+    "webdesignclip.com": [
+      "R021"
+    ],
+    "minimal.gallery": [
+      "R022"
+    ],
+    "siteofsites.co": [
+      "R023"
+    ],
+    "personalsit.es": [
+      "R024"
+    ],
+    "onemileatatime.com": [
+      "R025"
+    ],
+    "changelog.com": [
+      "R026",
+      "R032"
+    ],
+    "github.com/maxlibin/free-directory-submissions": [
+      "R027"
+    ],
+    "submission.directory": [
+      "R028"
+    ],
+    "theindex.fyi": [
+      "R029"
+    ],
+    "arche.directory": [
+      "R030"
+    ],
+    "portfolios.here": [
+      "R031"
+    ],
+    "webtoolsweekly.com": [
+      "R033"
+    ],
+    "techproductivity.co": [
+      "R034"
+    ],
+    "css-weekly.com": [
+      "R035"
+    ],
+    "console.dev": [
+      "R036"
+    ],
+    "findopensources.com": [
+      "R037"
+    ],
+    "dev-station.dev": [
+      "R038"
+    ],
+    "sitefari.com": [
+      "R039"
+    ],
+    "valtersit.com": [
+      "R040"
+    ],
+    "japanwebdesign.com": [
+      "R041"
+    ],
+    "framalibre.org": [
+      "R042"
+    ],
+    "freeware-base.de": [
+      "R043"
+    ],
+    "oschina.net": [
+      "R044"
+    ],
+    "chineseindie.com": [
+      "R045"
+    ],
+    "alternativas-libres.com": [
+      "R046"
+    ],
+    "alternativeslibres.fr": [
+      "R047"
+    ],
+    "solosoftwarelibre.com": [
+      "R048"
+    ],
+    "heise.de": [
+      "R049"
+    ],
+    "mozilla.org": [
+      "R050"
+    ],
+    "microsoft.com": [
+      "R051"
+    ],
+    "find-extensions.com": [
+      "R052"
+    ],
+    "extensionlaunch.com": [
+      "R053"
+    ],
+    "aitoolsay.com": [
+      "R054"
+    ],
+    "chitkara.indevs.in": [
+      "R055"
+    ],
+    "chitkara.edu.in": [
+      "R056",
+      "R057",
+      "R080"
+    ],
+    "svgship.com": [
+      "R058"
+    ],
+    "creative.tech": [
+      "R059"
+    ],
+    "creativeapplications.net": [
+      "R060"
+    ],
+    "co-ders.com": [
+      "R061"
+    ],
+    "svgrepo.com": [
+      "R062"
+    ],
+    "openai.com": [
+      "R063"
+    ],
+    "w3.org": [
+      "R064"
+    ],
+    "beaccessible.online": [
+      "R065"
+    ],
+    "privacynex.org": [
+      "R066"
+    ],
+    "odipa.org": [
+      "R067"
+    ],
+    "desktoplab.org": [
+      "R068"
+    ],
+    "devtoolsdaily.com": [
+      "R069"
+    ],
+    "devresourc.es": [
+      "R070"
+    ],
+    "guilyx.github.io/awesome-github-pages-portfolios": [
+      "R071"
+    ],
+    "sidebar.io": [
+      "R072"
+    ],
+    "xhibit-show.vercel.app": [
+      "R073"
+    ],
+    "codeandcreateaward.com": [
+      "R074"
+    ],
+    "asyncmuseum.com": [
+      "R075"
+    ],
+    "w3canvas.org": [
+      "R076"
+    ],
+    "portfoliogallery.dev": [
+      "R077"
+    ],
+    "awesome-dev-portfolios.vercel.app": [
+      "R078"
+    ],
+    "portfolio-inspiration.vercel.app": [
+      "R079"
+    ],
+    "smashingmagazine.com": [
+      "R081"
+    ],
+    "infoq.com": [
+      "R082"
+    ],
+    "usesthis.com": [
+      "R083"
+    ],
+    "stackharden.com": [
+      "R084"
+    ],
+    "increment.com": [
+      "R085"
+    ],
+    "toolfavor.com": [
+      "R086"
+    ],
+    "hackaday.com": [
+      "R088"
+    ],
+    "pycoders.com": [
+      "R089"
+    ],
+    "cooperpress.com": [
+      "R090"
+    ],
+    "terminaltrove.com": [
+      "R091"
+    ],
+    "teasertrack.cc": [
+      "R092"
+    ],
+    "fosdem.org": [
+      "R093"
+    ],
+    "scot-osum.gitlab.io": [
+      "R094"
+    ],
+    "launchllama.co": [
+      "R095"
+    ],
+    "openroot.dev": [
+      "R096"
+    ],
+    "linuxlinks.com": [
+      "R097"
+    ],
+    "this-week-in-rust.org": [
+      "R098"
+    ]
+  },
+  "records": [
+    {
+      "id": "R001",
+      "channel": "Tool Commons",
+      "channel_group": "toolcommons.org",
+      "intake_url": "https://toolcommons.org/",
+      "intake_host": "toolcommons.org",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": {
+        "batch": "07",
+        "page": "https://toolcommons.org/",
+        "href": "https://merview.com",
+        "rel": "noopener",
+        "metadata": "canonical https://toolcommons.org; robots unknown"
+      },
+      "next_gate": "Verify OSI license, static local-only data flow, no ads/login/tracking and actual tool fit.",
+      "source_evidence": "| [Tool Commons](https://toolcommons.org/) | Flight Sun Tracker or card animator | Merview direct external link in parsed page. Requires OSI license, local-first, static hosting, no login, no ads/tracking except anonymous aggregate analytics, single purpose. Verify actual client/network behavior before GitHub intake. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R002",
+      "channel": "AppDirectory",
+      "channel_group": "appdirectory.org",
+      "intake_url": "https://appdirectory.org/get-listed",
+      "intake_host": "appdirectory.org",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [AppDirectory](https://appdirectory.org/get-listed) | Flight Sun Tracker | Free or free-tier browser apps; app name, URL, description max 400 chars, tags max 80 chars, arithmetic check; curated and no duplicate submissions. Price and actual peer link still need check; owner handles form. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R003",
+      "channel": "Web Apps Directory",
+      "channel_group": "webapps.directory",
+      "intake_url": "https://webapps.directory/submit",
+      "intake_host": "webapps.directory",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "07",
+        "page": "https://webapps.directory/directory/giftwise",
+        "href": "https://getgiftwise.com/",
+        "rel": "noopener",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Working app URL, category, native duplicate and owner form.",
+      "source_evidence": "| [Web Apps Directory](https://webapps.directory/submit) | Flight Sun Tracker / card animator | Free standard review, advertised ~32 days and 4,083 queued at retrieval; HTTPS working browser app, not download landing page. Name, category, email, description <=300, optional screenshots. Do not buy $19.99 fast-track. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R004",
+      "channel": "Upfynd",
+      "channel_group": "upfynd.com",
+      "intake_url": "https://upfynd.com/submit",
+      "intake_host": "upfynd.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "05",
+        "page": "https://upfynd.com/products/rupayatools",
+        "href": "https://rupayatools.com/?ref=upfynd",
+        "rel": "noopener",
+        "metadata": "self-canonical; index, follow"
+      },
+      "next_gate": "Exact functioning app URL/category, rights, owner account and native duplicate.",
+      "source_evidence": "| [Upfynd](https://upfynd.com/submit) | Flight Sun Tracker | Free human-reviewed; [RupayaTools](https://upfynd.com/products/rupayatools) exposes external link to rupayatools.com. [Terms](https://upfynd.com/terms) require content rights; [duplicate process](https://upfynd.com/how-we-list) offers claiming rather than another listing. Owner account/consent, category fit, link rel pending. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R005",
+      "channel": "Ultimate Free Tools",
+      "channel_group": "ultimatefreetools.com",
+      "intake_url": "https://ultimatefreetools.com/",
+      "intake_host": "ultimatefreetools.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Ultimate Free Tools](https://ultimatefreetools.com/) | Flight Sun Tracker | Advertises free tool submissions and no sign-up for tool use; publisher dashboard, exact intake and actual peer anchors pending. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R006",
+      "channel": "OpenToolVault",
+      "channel_group": "opentoolvault.com",
+      "intake_url": "https://opentoolvault.com/",
+      "intake_host": "opentoolvault.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [OpenToolVault](https://opentoolvault.com/) | Browser tools | Relevant calculator and OSS catalog; exact intake/fee not found, verify before qualifying. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R007",
+      "channel": "Ignlab Launch",
+      "channel_group": "ignlab.net",
+      "intake_url": "https://launch.ignlab.net/",
+      "intake_host": "launch.ignlab.net",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Ignlab Launch](https://launch.ignlab.net/) | Browser tools | Advertises no-sign-up tool submission and public feed; verify editorial quality, free policy, real peer anchors and absence of engagement gate. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R008",
+      "channel": "BuildForPeople",
+      "channel_group": "buildforpeople.dev",
+      "intake_url": "https://buildforpeople.dev/",
+      "intake_host": "buildforpeople.dev",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Espanso peer is noindex; referral only until indexable relevant peer proven.",
+      "source_evidence": "| [BuildForPeople](https://buildforpeople.dev/) | Clickless | OSS/free/low-profit niche, GitHub submission; inspect Espanso listing and current license/release. Carryover. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R009",
+      "channel": "FOSS Index",
+      "channel_group": "fossindex.org",
+      "intake_url": "https://fossindex.org/submit/",
+      "intake_host": "fossindex.org",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": {
+        "batch": "07",
+        "page": "https://fossindex.org/tools/flameshot/",
+        "href": "https://flameshot.org/docs/installation/installation-linux/",
+        "rel": null,
+        "metadata": "self-canonical; contextual docs not homepage"
+      },
+      "next_gate": "Verify project release/license, website link type, native duplicate and exact issue rules.",
+      "source_evidence": "| [FOSS Index](https://fossindex.org/submit/) | Clickless / DIYPets | Human-reviewed open-source, maintained, useful tools; issue intake. Check actual current repository rules, accepted peer and link destination. Carryover. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R010",
+      "channel": "Open Source Alternative",
+      "channel_group": "opensourcealternative.dev",
+      "intake_url": "https://opensourcealternative.dev/submit/",
+      "intake_host": "opensourcealternative.dev",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Open Source Alternative](https://opensourcealternative.dev/submit/) | Clickless / OmniScrobbler | Free listing advertised, public source and legitimate proprietary alternative required. Confirm exact comparable software and released parity, peer website link. Distinct from openalternative.co. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R011",
+      "channel": "Enlisted",
+      "channel_group": "enlisted.directory",
+      "intake_url": "https://enlisted.directory/",
+      "intake_host": "enlisted.directory",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Enlisted](https://enlisted.directory/) | Clickless / DIYPets | Free reviewed listings, account required to submit/claim; software links to repo may not benefit portfolio domain. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R012",
+      "channel": "LibHunt",
+      "channel_group": "libhunt.com",
+      "intake_url": "https://www.libhunt.com/repo/submit",
+      "intake_host": "libhunt.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [LibHunt](https://www.libhunt.com/repo/submit) | Clickless | Public project submission route. DIYPets already surfaced in prior research; check native listings and exact outbound URL before new action. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R013",
+      "channel": "FindOpenSource",
+      "channel_group": "findopensource.dev",
+      "intake_url": "https://findopensource.dev/submit",
+      "intake_host": "findopensource.dev",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [FindOpenSource](https://findopensource.dev/submit) | Clickless / DIYPets | Carryover; confirm license, current intake, peer direct link and fee. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R014",
+      "channel": "AlternativeTo: keynav",
+      "channel_group": "alternativeto.net",
+      "intake_url": "https://alternativeto.net/software/keynav/",
+      "intake_host": "alternativeto.net",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [AlternativeTo: keynav](https://alternativeto.net/software/keynav/) | Clickless | Relevant competitor category; native intake, eligibility, exact alternatives and duplicates pending. Carryover. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R015",
+      "channel": "Astro Showcase",
+      "channel_group": "astro.build",
+      "intake_url": "https://astro.build/showcase/11/",
+      "intake_host": "astro.build",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Preserve existing Agent checkpoint and prior rules; no duplicate submission.",
+      "source_evidence": "| [Astro Showcase](https://astro.build/showcase/11/) | Portfolio | Official showcase invites submissions; existing held workflow, do not restart blindly. Full gallery duplicate search and rights/AI rules. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R016",
+      "channel": "Blogroll",
+      "channel_group": "blogroll.org",
+      "intake_url": "https://blogroll.org/submit-a-blog",
+      "intake_host": "blogroll.org",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Blogroll](https://blogroll.org/submit-a-blog) | Journal | Personal blog/site intake, technology category exists; verify feed/original content fit, fee and peer link. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R017",
+      "channel": "BlogR",
+      "channel_group": "blogr.directory",
+      "intake_url": "https://blogr.directory/submit/",
+      "intake_host": "blogr.directory",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [BlogR](https://blogr.directory/submit/) | Journal | Invites independent blogs and personal websites via GitHub form, native duplicate check required. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R018",
+      "channel": "PersonalWebsites.org",
+      "channel_group": "personalwebsites.org",
+      "intake_url": "https://personalwebsites.org/submit",
+      "intake_host": "personalwebsites.org",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [PersonalWebsites.org](https://personalwebsites.org/submit) | Portfolio | Website tags and email management link; carryover. Verify fees, rights and full duplicates. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R019",
+      "channel": "One Person One Site",
+      "channel_group": "realchendahuang.github.io/one-person-one-site",
+      "intake_url": "https://github.com/realchendahuang/one-person-one-site/blob/main/README_EN.md",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "11",
+        "page": "https://realchendahuang.github.io/one-person-one-site/directory/",
+        "href": "https://jask.dev/",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Owner-led issue, complete native/history dedup; PR needs full Python checks.",
+      "source_evidence": "| [One Person One Site](https://github.com/realchendahuang/one-person-one-site/blob/main/README_EN.md) | Portfolio | Personal developer portfolios fit stated scope; issue form requires title, URL, owner, description. Check activity/rules and prior ledger; carryover. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R020",
+      "channel": "Gossip's Web",
+      "channel_group": "gossipsweb.net",
+      "intake_url": "https://gossipsweb.net/submit",
+      "intake_host": "gossipsweb.net",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Gossip's Web](https://gossipsweb.net/submit) | Portfolio | Handmade creative sites considered; coding-only blog explicitly disfavored. AI/IP rules and curation fit must be checked honestly. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R021",
+      "channel": "Web Design Clip",
+      "channel_group": "webdesignclip.com",
+      "intake_url": "https://webdesignclip.com/submit/",
+      "intake_host": "webdesignclip.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Web Design Clip](https://webdesignclip.com/submit/) | Portfolio | Carryover international gallery, self-recommendation; fee, actual anchor, rights/AI and duplicates pending. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R022",
+      "channel": "Minimal Gallery",
+      "channel_group": "minimal.gallery",
+      "intake_url": "https://minimal.gallery/submit/",
+      "intake_host": "minimal.gallery",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Minimal Gallery](https://minimal.gallery/submit/) | Portfolio | Carryover free editorial route; curation and rights gates pending. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R023",
+      "channel": "Site of Sites",
+      "channel_group": "siteofsites.co",
+      "intake_url": "https://www.siteofsites.co/submit",
+      "intake_host": "siteofsites.co",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Site of Sites](https://www.siteofsites.co/submit) | Portfolio | Carryover form; fee, credits, rights, AI terms, duplicates pending. | H |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R024",
+      "channel": "PersonalSit.es",
+      "channel_group": "personalsit.es",
+      "intake_url": "https://github.com/xdesro/personalsit.es",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "owner_review",
+      "peer_evidence": null,
+      "next_gate": "Owner-authored intake only, respect maintainer AI preference; native and historical dedup.",
+      "source_evidence": "| [PersonalSit.es](https://github.com/xdesro/personalsit.es) | Portfolio | Carryover; current activity, intake, rules and duplicates pending. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R025",
+      "channel": "One Mile at a Time: SunFlight article",
+      "channel_group": "onemileatatime.com",
+      "intake_url": "https://onemileatatime.com/insights/which-side-of-plane-sun/",
+      "intake_host": "onemileatatime.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "editorial_hold",
+      "peer_evidence": {
+        "batch": "05",
+        "page": "https://onemileatatime.com/insights/which-side-of-plane-sun/",
+        "href": "https://sunflight.org/",
+        "rel": "noreferrer noopener",
+        "metadata": "self-canonical; index, follow"
+      },
+      "next_gate": "Fix and validate Flight Sun Tracker accuracy, original editorial usefulness.",
+      "source_evidence": "| [One Mile at a Time: SunFlight article](https://onemileatatime.com/insights/which-side-of-plane-sun/) | Genuine competitor citation; see competitor-gaps.md. Not open submission or a guaranteed link. | E |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R026",
+      "channel": "Changelog Nightly example",
+      "channel_group": "changelog.com",
+      "intake_url": "https://nightly.changelog.com/2025/06/30/index.html",
+      "intake_host": "nightly.changelog.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Changelog Nightly example](https://nightly.changelog.com/2025/06/30/index.html) | Developer editorial discovery; actual news intake and release angle pending; not a directory. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R027",
+      "channel": "Free-directory-submissions",
+      "channel_group": "github.com/maxlibin/free-directory-submissions",
+      "intake_url": "https://github.com/maxlibin/free-directory-submissions",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Free-directory-submissions](https://github.com/maxlibin/free-directory-submissions) | Lead source only; third-party DA estimates and claimed browser checks must be independently validated. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R028",
+      "channel": "Submission Directory",
+      "channel_group": "submission.directory",
+      "intake_url": "https://www.submission.directory/",
+      "intake_host": "submission.directory",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Submission Directory](https://www.submission.directory/) | Research index only; never submit all entries blindly. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R029",
+      "channel": "The Index",
+      "channel_group": "theindex.fyi",
+      "intake_url": "https://theindex.fyi/",
+      "intake_host": "theindex.fyi",
+      "source": "docs/backlinks/opportunities.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [The Index](https://theindex.fyi/) | Indie-web discovery catalog; identify appropriate subdirectories, not a verified backlink intake. | D |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R030",
+      "channel": "Arche Directory",
+      "channel_group": "arche.directory",
+      "intake_url": "https://arche.directory/suggest",
+      "intake_host": "arche.directory",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "06",
+        "page": "https://arche.directory/sites/emil",
+        "href": "https://emilkowal.ski/?ref=arche.directory",
+        "rel": "noopener",
+        "metadata": "self-canonical; max-image-preview:large"
+      },
+      "next_gate": "Owner Google login, rights, native duplicate and terms.",
+      "source_evidence": "| [Arche Directory](https://arche.directory/suggest) | Portfolio / held | Free human review, dedicated page/link/credit; Google sign-in, category, optional explanation, affiliation and legal consent. [Developer category](https://arche.directory/personal-portfolios/developers) has 25 sites as of Dec 7; motion, typography and layout judged. Verify peer actual anchor, IP rights, duplicate history. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R031",
+      "channel": "Portfolios.here",
+      "channel_group": "portfolios.here",
+      "intake_url": "https://portfolios.here/submit",
+      "intake_host": "portfolios.here",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "05",
+        "page": "https://portfolios.here/saim-shafique",
+        "href": "https://saimshafique.com/",
+        "rel": "me noopener",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Owner site checker, deployed Person JSON-LD/MIME, native duplicate and terms.",
+      "source_evidence": "| [Portfolios.here](https://portfolios.here/submit) | Portfolio / held | No paid listings; URL required, rationale and email optional; own site checker and alternate form. [Directory](https://portfolios.here/) includes game-like portfolio shakanksh.com and personal developer sites. Verify individual listing anchor, AI rules, duplicate history and any site-check prerequisites. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R032",
+      "channel": "Changelog News",
+      "channel_group": "changelog.com",
+      "intake_url": "https://changelog.com/news/submit",
+      "intake_host": "changelog.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Changelog News](https://changelog.com/news/submit) | Public OSS releases / held | Own work welcome; account for attribution; URL/title required, reason optional. Not tutorials, commercial products or hostile sites. Newsworthy release only; verify peer external URL and rules, owner submits. Separate from Nightly algorithmic discovery; carryover domain. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R033",
+      "channel": "Web Tools Weekly",
+      "channel_group": "webtoolsweekly.com",
+      "intake_url": "https://webtoolsweekly.com/submit",
+      "intake_host": "webtoolsweekly.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Web Tools Weekly](https://webtoolsweekly.com/submit) | Bouquet Studio / technical utilities / held | Accepts web apps, libraries, scripts, desktop apps etc.; no tutorials. Curator explicitly invites X DMs Mon/Tue or Bluesky chat. [Issue 592](https://webtoolsweekly.com/archives/issue-592/) includes image conversion and keyboard CLI tools. Owner-only invited channel; no automatic outreach. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R034",
+      "channel": "Tech Productivity",
+      "channel_group": "techproductivity.co",
+      "intake_url": "https://techproductivity.co/",
+      "intake_host": "techproductivity.co",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Tech Productivity](https://techproductivity.co/) | Clickless / held | Web Tools Weekly redirects productivity suggestions to this separate newsletter; same invited curator channel. Verify current archive, peer link, rules and actual release. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R035",
+      "channel": "CSS Weekly",
+      "channel_group": "css-weekly.com",
+      "intake_url": "https://css-weekly.com/contact",
+      "intake_host": "css-weekly.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [CSS Weekly](https://css-weekly.com/contact) | Portfolio engineering article / held | Contact form invites original CSS-related posts/videos. Need actual substantive published article, archive peer, AI rules and duplicates; not homepage promotion. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R036",
+      "channel": "Console",
+      "channel_group": "console.dev",
+      "intake_url": "https://console.dev/selection-criteria",
+      "intake_host": "console.dev",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Console](https://console.dev/selection-criteria) | Genuine developer tools / held | Weekly editorial review; [about](https://console.dev/about) invites tool suggestions by email. Developer usefulness is essential, not general consumer productivity. Verify criteria for actual tool and archive destination; owner-only suggestion. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R037",
+      "channel": "FindOpenSources",
+      "channel_group": "findopensources.com",
+      "intake_url": "https://findopensources.com/submit",
+      "intake_host": "findopensources.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [FindOpenSources](https://findopensources.com/submit) | Public OSS / held | Different domain from FindOpenSource.dev. Public GitHub/GitLab, identifiable open-source license, not archived, documentation sufficient for substantial listing and at least one published image. English, Dutch, German, French, Chinese, Russian. Automated check and review; fee, editorial policy, native duplicates and peer href unresolved. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R038",
+      "channel": "DEV/STATION",
+      "channel_group": "dev-station.dev",
+      "intake_url": "https://www.dev-station.dev/about",
+      "intake_host": "dev-station.dev",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [DEV/STATION](https://www.dev-station.dev/about) | Portfolio / held | International archive with creator attribution, live links, Google/Discord/GitHub sign-in. [Portfolio archive](https://www.dev-station.dev/portfolios) shows relevant work. Existing Agent carryover possible; no duplicate submission. Free tier, rights, native duplicate and actual rel gates. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R039",
+      "channel": "Sitefari",
+      "channel_group": "sitefari.com",
+      "intake_url": "https://sitefari.com/",
+      "intake_host": "sitefari.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Sitefari](https://sitefari.com/) | Portfolio / discovered | International developer portfolio showcase invites account creation and URL submission. Fee, rules, actual peer anchor, approval and duplicate gates remain. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R040",
+      "channel": "Valters IT Projects",
+      "channel_group": "valtersit.com",
+      "intake_url": "https://www.valtersit.com/it-projects/it-submission-terms-v4/",
+      "intake_host": "valtersit.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Valters IT Projects](https://www.valtersit.com/it-projects/it-submission-terms-v4/) | OSS / excluded | Nov 18 v4 terms: free but requires permanent visible README badge, automated monitoring and eventual unpublishing if removed. Exclude strict no-reciprocal-link lane; do not add badge or accept terms. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R041",
+      "channel": "Japan Web Design Gallery",
+      "channel_group": "japanwebdesign.com",
+      "intake_url": "https://japanwebdesign.com/about-us/",
+      "intake_host": "japanwebdesign.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Japan Web Design Gallery](https://japanwebdesign.com/about-us/) | Portfolio / excluded | Official about page requests Japanese websites. No established Japan-specific fit for this portfolio. Do not fake locale or submit merely for a link. Distinct from international Web Design Clip. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R042",
+      "channel": "Framalibre",
+      "channel_group": "framalibre.org",
+      "intake_url": "https://framalibre.org/contribuer/",
+      "intake_host": "framalibre.org",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Framalibre](https://framalibre.org/contribuer/) | DIYPets, Clickless / held | French-language libre directory; form requests software name and license, website, supported platforms, languages, creator, tags, short description <=200 characters and long Markdown description. Contribution under CC BY-SA 4.0. [Admission/creation rules](https://docs.framasoft.org/fr/framalibre/creer-modifier-une-notice.html) must be satisfied; consent, AI rules, exact fee, native duplicate and accepted peer anchor pending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R043",
+      "channel": "Freeware-base",
+      "channel_group": "freeware-base.de",
+      "intake_url": "https://www.freeware-base.de/software-eintragen",
+      "intake_host": "freeware-base.de",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Freeware-base](https://www.freeware-base.de/software-eintragen) | Released desktop binaries / held | German descriptions only, webmaster approval, one entry per file, real download URL and OS description, category, screenshots and update notes; open source accepted. Reciprocal link mandatory for freemium/adware only; reject those categories in strict lane. [AutoHotkey peer](https://www.freeware-base.de/utilities-und-tools/desktop/autohotkey) exists; raw website href and fee not confirmed. Confirm license and actual binaries; owner form. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R044",
+      "channel": "OSCHINA",
+      "channel_group": "oschina.net",
+      "intake_url": "https://www.oschina.net/help-center/oschina-guides/how-to-play-in-osc.html",
+      "intake_host": "oschina.net",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [OSCHINA](https://www.oschina.net/help-center/oschina-guides/how-to-play-in-osc.html) | DIYPets, Clickless / held | Official guide confirms GitHub/Gitee software submission through signed-in profile; accepted software gains a project page. Technical architecture, features and implementation preferred over marketing. Fee, identity/locale restrictions, AI policy, peer website link and duplicate checks pending. No account. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R045",
+      "channel": "Chinese Indie",
+      "channel_group": "chineseindie.com",
+      "intake_url": "https://chineseindie.com/",
+      "intake_host": "chineseindie.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Chinese Indie](https://chineseindie.com/) | Excluded pending genuine audience eligibility | Site syncs upstream 1c7/chinese-independent-developer lists daily; Chinese independent developer/community scope. Do not claim Chinese identity or create cosmetic localization to obtain links. No verified eligibility for our projects; do not open upstream PR. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R046",
+      "channel": "Alternativas Libres",
+      "channel_group": "alternativas-libres.com",
+      "intake_url": "https://alternativas-libres.com/colabora",
+      "intake_host": "alternativas-libres.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Alternativas Libres](https://alternativas-libres.com/colabora) | Held, likely weak fit | Spanish self-hosted alternatives to SaaS; requests repo, official website, audience explanation by invited email; activity within six months and distinct use case. Our desktop utilities are not self-hosted SaaS replacements. Only revisit when real qualifying product exists. No email. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R047",
+      "channel": "AlternativesLibres.fr",
+      "channel_group": "alternativeslibres.fr",
+      "intake_url": "https://alternativeslibres.fr/nous-contacter.html",
+      "intake_host": "alternativeslibres.fr",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [AlternativesLibres.fr](https://alternativeslibres.fr/nous-contacter.html) | Held | French sovereign libre software recommendations and separate sponsorship. Must verify sovereignty/geographic and project eligibility, free editorial intake and peer URL. Do not purchase sponsorship. Distinct domain from Spanish directory. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R048",
+      "channel": "Solo Software Libre",
+      "channel_group": "solosoftwarelibre.com",
+      "intake_url": "https://solosoftwarelibre.com/contacto/",
+      "intake_host": "solosoftwarelibre.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Solo Software Libre](https://solosoftwarelibre.com/contacto/) | Discovered | Spanish Windows/macOS/Linux OSS download directory with contact page. Explicit project submission policy, fee, relevant peer and website link not established. No unsolicited pitch. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R049",
+      "channel": "heise Download",
+      "channel_group": "heise.de",
+      "intake_url": "https://www.heise.de/download/page/Haeufig-gestellte-Fragen-zu-heise-Download-3140200",
+      "intake_host": "heise.de",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [heise Download](https://www.heise.de/download/page/Haeufig-gestellte-Fragen-zu-heise-Download-3140200) | Discovered | German software directory and actual platform/license filters. No confirmed publisher intake from retrieved FAQ; no assumption of free listing or followed link. Research relevant peer and official editorial route first. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R050",
+      "channel": "Mozilla Add-ons",
+      "channel_group": "mozilla.org",
+      "intake_url": "https://extensionworkshop.com/documentation/develop/create-an-appealing-listing/",
+      "intake_host": "extensionworkshop.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Mozilla Add-ons](https://extensionworkshop.com/documentation/develop/create-an-appealing-listing/) | Distribution / held | Official listing supports homepage and support URL. [Web Scrobbler peer](https://addons.mozilla.org/en-US/firefox/addon/web-scrobbler/) exposes homepage via Mozilla outgoing redirect; not a direct ordinary-link precedent. [Current policies](https://extensionworkshop.com/documentation/publish/add-on-policies/) govern permissions, privacy and user expectations. Actual release, listing state, destination and certification must be verified. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R051",
+      "channel": "Microsoft Edge Add-ons",
+      "channel_group": "microsoft.com",
+      "intake_url": "https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension",
+      "intake_host": "learn.microsoft.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Microsoft Edge Add-ons](https://learn.microsoft.com/en-us/microsoft-edge/extensions/publish/publish-extension) | Distribution / held | Official listing accepts website URL on developer's own site; Partner Center account and certification required. No publish or metadata mutation here. Verify existing store status and useful homepage before owner submission. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R052",
+      "channel": "Find Extensions",
+      "channel_group": "find-extensions.com",
+      "intake_url": "https://find-extensions.com/submit/",
+      "intake_host": "find-extensions.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Find Extensions](https://find-extensions.com/submit/) | Held | Free editorial consideration, invited email only; extension name, live Chrome Web Store link, description and submitter role. Actively maintained live Chrome listing mandatory, permission review. Badge offered after listing, not established as required. Peer website anchor, AI terms and duplicates pending. No email. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R053",
+      "channel": "ExtensionLaunch",
+      "channel_group": "extensionlaunch.com",
+      "intake_url": "https://extensionlaunch.com/?platform=chrome",
+      "intake_host": "extensionlaunch.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [ExtensionLaunch](https://extensionlaunch.com/?platform=chrome) | Held | Advertises free submission with one-per-day limit and current slot consumed at retrieval; paid listing from $9 also shown. Sign-in, store URL, automatic listing. Actual free-tier website destination, rel, policy and duplicate gate pending. No payment, voting or account creation. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R054",
+      "channel": "AIToolSay",
+      "channel_group": "aitoolsay.com",
+      "intake_url": "https://aitoolsay.com/submit-extensions",
+      "intake_host": "aitoolsay.com",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [AIToolSay](https://aitoolsay.com/submit-extensions) | Rejected | $5 submission fee per cross-browser extension listing; excluded no-spend lane. No action. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R055",
+      "channel": "Developers in Chitkara",
+      "channel_group": "chitkara.indevs.in",
+      "intake_url": "https://chitkara.indevs.in/projects/dic-web",
+      "intake_host": "chitkara.indevs.in",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Developers in Chitkara](https://chitkara.indevs.in/projects/dic-web) | High relevance / held | Independent student platform, not verified university-owned. University-email verification, personal website field in [privacy policy](https://chitkara.indevs.in/privacy), project demo/repo URLs, public tech profile and team attribution. [OFFSET peer](https://chitkara.indevs.in/projects/offset-xflir) and [KilnWatch peer](https://chitkara.indevs.in/projects/kilnwatch-satellite-ai-for-brick-kiln-detection-5d552) show demo/source actions. Verify current student/alumni eligibility, consent, existing profile, actual links and platform terms. No university-email disclosure. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R056",
+      "channel": "Evolve AI",
+      "channel_group": "chitkara.edu.in",
+      "intake_url": "https://evolveai.chitkara.edu.in/",
+      "intake_host": "evolveai.chitkara.edu.in",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Evolve AI](https://evolveai.chitkara.edu.in/) | Discovered | University-subdomain student AI club has project showcase and alumni area. Specific affiliation and active intake not verified. No claims of club membership. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R057",
+      "channel": "CIIF",
+      "channel_group": "chitkara.edu.in",
+      "intake_url": "https://www.chitkara.edu.in/ciif/Startup-accelerator-program.php",
+      "intake_host": "chitkara.edu.in",
+      "source": "docs/backlinks/batch-03-international-stores-campus.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [CIIF](https://www.chitkara.edu.in/ciif/Startup-accelerator-program.php) | Institutional lead | Official university page documenting alumni/student ventures and accelerator activity. Not a link directory or established open intake for a portfolio. Only pursue genuine program fit/recognition through appropriate owner channel. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R058",
+      "channel": "SVGShip",
+      "channel_group": "svgship.com",
+      "intake_url": "https://www.svgship.com/en/submit",
+      "intake_host": "svgship.com",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "06",
+        "page": "https://www.svgship.com/en/tools/svgator",
+        "href": "https://www.svgator.com",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Live SVG download test, explicit free-publication policy, rights and native duplicate.",
+      "source_evidence": "| [SVGShip](https://www.svgship.com/en/submit) | Held; Bouquet Studio / SVG tools | First-party English/Chinese curated SVG directory. Required name, URL, category, description; optional tags/email. Valid SVG-related content, no duplicate/unrelated entries. No fee displayed on form, not proof of free publication. Confirm real SVG export and live product URL, accepted peer anchor, fee, AI/rights terms and duplicate history. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R059",
+      "channel": "Creative.Tech",
+      "channel_group": "creative.tech",
+      "intake_url": "https://creative.tech/submit/",
+      "intake_host": "creative.tech",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Creative.Tech](https://creative.tech/submit/) | Held; Bouquet Studio / interactive portfolio | Invites projects combining art and emerging technology including creative coding and generative design. Submission links to external Notion form; fee, fields, rights, actual published peer anchor and policy not established. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R060",
+      "channel": "Creative Applications Network",
+      "channel_group": "creativeapplications.net",
+      "intake_url": "https://www.creativeapplications.net/submit-project/",
+      "intake_host": "creativeapplications.net",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Creative Applications Network](https://www.creativeapplications.net/submit-project/) | Discovered | Indexed first-party excerpt advertises member submission. Full page retrieval failed. Membership price/terms, rights, exact publication mechanism and relevance require confirmation. No membership purchase. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R061",
+      "channel": "CO-DERS",
+      "channel_group": "co-ders.com",
+      "intake_url": "https://co-ders.com/submit",
+      "intake_host": "co-ders.com",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [CO-DERS](https://co-ders.com/submit) | Discovered | Indexed form includes development environment and tags, project review. Direct page retrieval failed; actual eligibility, fee, ownership and external links unknown. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R062",
+      "channel": "SVG Repo tools",
+      "channel_group": "svgrepo.com",
+      "intake_url": "https://www.svgrepo.com/tools/",
+      "intake_host": "svgrepo.com",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [SVG Repo tools](https://www.svgrepo.com/tools/) | Editorial research | Existing fffuel generators are attributed by creator, evidence of a genuinely useful SVG-tool audience. No public third-party intake established. Do not count as submission opportunity; examine linked creator tools and actual external destinations. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R063",
+      "channel": "OpenAI Showcase",
+      "channel_group": "openai.com",
+      "intake_url": "https://openai.com/form/showcase-submission/",
+      "intake_host": "openai.com",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [OpenAI Showcase](https://openai.com/form/showcase-submission/) | Owner consent required | Explicit form for projects built with OpenAI models, including open-source demos and coding-agent workflows. Requires factual building-process description and grants broad irrevocable worldwide royalty-free rights in submitted content. Only if actual qualifying model usage, IP rights and owner consent established. No submission; not a promise of link. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R064",
+      "channel": "W3C WAI evaluation tool list",
+      "channel_group": "w3.org",
+      "intake_url": "https://www.w3.org/WAI/test-evaluate/tools/submit-a-tool/",
+      "intake_host": "w3.org",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [W3C WAI evaluation tool list](https://www.w3.org/WAI/test-evaluate/tools/submit-a-tool/) | Excluded for current Clickless scope | Intended for accessibility evaluation tools; do not portray keyboard navigation software as a compliance auditor. Assistive technology excluded from this specific list when not an evaluation tool. Revisit only if a genuinely qualifying evaluation product exists. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R065",
+      "channel": "beaccessible.online",
+      "channel_group": "beaccessible.online",
+      "intake_url": "https://beaccessible.online/criteria/",
+      "intake_host": "beaccessible.online",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [beaccessible.online](https://beaccessible.online/criteria/) | Held | Tool submission route and assistive technology category. Clickless requires actual supported accessibility use case, independent functional evidence, and precise limitations. No medical claims, WCAG conformance or accessibility certification inferred. Check fees, listing peer, native duplicate and exact form. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R066",
+      "channel": "Privacynex",
+      "channel_group": "privacynex.org",
+      "intake_url": "https://privacynex.org/en/tools/dev/toolbox",
+      "intake_host": "privacynex.org",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Privacynex](https://privacynex.org/en/tools/dev/toolbox) | Held | First-party directory has Suggest a tool route, privacy evaluation criteria and peers Bruno/Hurl with local/low-telemetry claims. Possible OmniScrobbler only after verified release and actual privacy behavior; determine relevant category, fee, rights and peer destination. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R067",
+      "channel": "ODIPA Community Privacy Tools",
+      "channel_group": "odipa.org",
+      "intake_url": "https://www.odipa.org/get-involved/contribute-code/",
+      "intake_host": "odipa.org",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [ODIPA Community Privacy Tools](https://www.odipa.org/get-involved/contribute-code/) | Low fit / held | Free directory with code/security review and board approval, requires a real privacy problem solved, not merely a privacy-conscious product. Form includes name, tagline <=80, category, description and privacy problem. No candidate proven to meet this specialized purpose. Do not invent privacy function. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R068",
+      "channel": "desktoplab.org FOSS",
+      "channel_group": "desktoplab.org",
+      "intake_url": "https://desktoplab.org/foss/",
+      "intake_host": "desktoplab.org",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [desktoplab.org FOSS](https://desktoplab.org/foss/) | Editorial discovery | Lists Espanso, Flow Launcher and AutoHotkey in automation/productivity. No confirmed open submission mechanism. Relevant audience for Clickless; verify actual peer external anchors and editorial policy, no unsolicited pitch. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R069",
+      "channel": "DevTools Daily",
+      "channel_group": "devtoolsdaily.com",
+      "intake_url": "https://www.devtoolsdaily.com/directory/submit/",
+      "intake_host": "devtoolsdaily.com",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "09",
+        "page": "https://www.devtoolsdaily.com/directory/api-development/mockoon/",
+        "href": "https://mockoon.com/",
+        "rel": "noopener",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Prove developer-tool fit, live product, native duplicate, terms and owner login.",
+      "source_evidence": "| [DevTools Daily](https://www.devtoolsdaily.com/directory/submit/) | Free editorial review; up to five free listings/week, no fixed timeline. Paid priority review and labeled sponsorship separate; do not purchase. [Mockoon](https://www.devtoolsdaily.com/directory/api-development/mockoon/) href https://mockoon.com/ rel=noopener and [Context7](https://www.devtoolsdaily.com/directory/mcp-servers/context7/) href https://context7.com/ rel=noopener, both self-canonical; robots not returned. Genuine developer tool and working site required; reject SEO-only directories and link exchanges. DIYPets developer/MCP use case must be demonstrated, not merely desktop mascot. Native duplicate, category, terms and owner login pending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R070",
+      "channel": "Dev Resources",
+      "channel_group": "devresourc.es",
+      "intake_url": "https://devresourc.es/",
+      "intake_host": "devresourc.es",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": {
+        "batch": "09",
+        "page": "https://devresourc.es/resource/minimal-gallery/fyi06ocu",
+        "href": "https://minimal.gallery/?ref=dr-pa&utm_source=dev-resources-website&utm_medium=referral",
+        "rel": "noopener",
+        "metadata": "self-canonical; index, follow"
+      },
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Dev Resources](https://devresourc.es/) | [Minimal Gallery peer](https://devresourc.es/resource/minimal-gallery/fyi06ocu) direct href https://minimal.gallery/?ref=dr-pa&utm_source=dev-resources-website&utm_medium=referral rel=noopener; self-canonical, index, follow. Site has editorial resource categories including personal websites, design and tools. [Contact](https://devresourc.es/contact) offers suggest-a-resource; exact free intake and eligibility need confirmation; /submit unavailable. Separate paid guest-post/link-insertion service excluded. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R071",
+      "channel": "Awesome GitHub Pages Portfolios",
+      "channel_group": "guilyx.github.io/awesome-github-pages-portfolios",
+      "intake_url": "https://guilyx.github.io/awesome-github-pages-portfolios/",
+      "intake_host": "guilyx.github.io",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "execution_blocked",
+      "peer_evidence": {
+        "batch": "09",
+        "page": "https://guilyx.github.io/awesome-github-pages-portfolios/",
+        "href": "https://sanoj.dev",
+        "rel": "noopener",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Fork access, actual upstream npm tests/validate/build, consent and remaining history.",
+      "source_evidence": "| [Awesome GitHub Pages Portfolios](https://guilyx.github.io/awesome-github-pages-portfolios/) | Gallery href https://sanoj.dev and https://v5.elejeune.me rel=noopener; self-canonical, robots not returned. [Contribution guide](https://github.com/guilyx/awesome-github-pages-portfolios/blob/master/CONTRIBUTING.md) explicitly invites one YAML file per PR; HTTPS, GitHub Pages, public repo, real content, factual description, CC0 contribution and code of conduct. Own repo API confirms public, has_pages=true, homepage=https://shivammahajan.com/, GPL-3.0. Upstream tree not truncated, 42 entries under data/portfolios including directory, no Shivam/smresponsibilities filename. Full YAML content, PR history, Agent ledger, actual deployment and CI dry-run still needed; no external PR in this pass. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R072",
+      "channel": "Sidebar",
+      "channel_group": "sidebar.io",
+      "intake_url": "https://sidebar.io/submit",
+      "intake_host": "sidebar.io",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Sidebar](https://sidebar.io/submit) | [Editorial rules](https://sidebar.io/about) explicitly permit own work; new, substantial design articles/portfolios/demos, no generic lists, heavy downloads or paid-only tools. Login required. Homepage extraction did not establish direct editorial href; verify individual archive and genuinely new Bouquet or portfolio design case study. No account creation, sponsored submission or automated UGC. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R073",
+      "channel": "Xhibit",
+      "channel_group": "xhibit-show.vercel.app",
+      "intake_url": "https://xhibit-show.vercel.app/about",
+      "intake_host": "xhibit-show.vercel.app",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Xhibit](https://xhibit-show.vercel.app/about) | Invites live creative/experimental web works, own work or permission; embeds or direct link if needed. Actual homepage no external anchor extracted, submit page unavailable in web check. Fee, activity, public listing and rights pending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R074",
+      "channel": "Code & Create Award",
+      "channel_group": "codeandcreateaward.com",
+      "intake_url": "https://codeandcreateaward.com/",
+      "intake_host": "codeandcreateaward.com",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Code & Create Award](https://codeandcreateaward.com/) | Advertises free 2027 entries, portfolio/interactive web categories, original work launched within 10 years; advertised deadline Jan 18 2027. Verify organizer/jury legitimacy, privacy/rights, any later charges and actual prior winner link before recommending. Not a verified high-authority award or backlink. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R075",
+      "channel": "Async Museum",
+      "channel_group": "asyncmuseum.com",
+      "intake_url": "https://www.asyncmuseum.com/submit",
+      "intake_host": "asyncmuseum.com",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Async Museum](https://www.asyncmuseum.com/submit) | Exclude current portfolio and tool demos: explicitly rejects commercial/design work and technical demos; requires pure browser-native art. No relabeling a product as art for links. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R076",
+      "channel": "W3Canvas",
+      "channel_group": "w3canvas.org",
+      "intake_url": "https://w3canvas.org/call-to-artists",
+      "intake_host": "w3canvas.org",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [W3Canvas](https://w3canvas.org/call-to-artists) | Free rolling visual-art intake, optional membership, accepts AI-assisted work, 1920px-wide standalone image, artist portfolio URL requested, artist retains rights. Only a genuine standalone original artwork, not promotional screenshot. Actual published peer anchor and rights pending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R077",
+      "channel": "PortfolioGallery",
+      "channel_group": "portfoliogallery.dev",
+      "intake_url": "https://www.portfoliogallery.dev/",
+      "intake_host": "portfoliogallery.dev",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [PortfolioGallery](https://www.portfoliogallery.dev/) | Gallery advertises contribution and live/code actions; actual anchor and exact repository contribution/duplicate rules pending. Potential carryover; no PR. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R078",
+      "channel": "Awesome Dev Portfolios",
+      "channel_group": "awesome-dev-portfolios.vercel.app",
+      "intake_url": "https://github.com/Kiran1689/Awesome-Dev-Portfolios",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Owner issue with genuine 1900x900 screenshot, correct data path, actual checks.",
+      "source_evidence": "| [Awesome Dev Portfolios](https://github.com/Kiran1689/Awesome-Dev-Portfolios) | Live gallery and contribution invitation in README; verify current CONTRIBUTING, public data, actual peer links, AI policy and historical duplicates. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R079",
+      "channel": "Portfolio Inspiration",
+      "channel_group": "portfolio-inspiration.vercel.app",
+      "intake_url": "https://github.com/SofiDevO/portfolio-inspiration",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Wrong deployed canonical (example.com), screenshot and maintenance gates.",
+      "source_evidence": "| [Portfolio Inspiration](https://github.com/SofiDevO/portfolio-inspiration) | README invites portfolio PRs; actual listing URL/anchor, repo activity and rules pending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R080",
+      "channel": "Chitkara Alumni Network",
+      "channel_group": "chitkara.edu.in",
+      "intake_url": "https://www.chitkara.edu.in/can/stories",
+      "intake_host": "chitkara.edu.in",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Chitkara Alumni Network](https://www.chitkara.edu.in/can/stories) | Official alumni stories page explicitly invites graduates to share stories. Self-canonical to chitkara.edu.in/can/stories and index, follow. No external personal website link in sampled anchors, not a verified backlink route. Owner verifies alumni eligibility, genuine achievements, story intake and website citation policy. No private university or employer details. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R081",
+      "channel": "Smashing Magazine",
+      "channel_group": "smashingmagazine.com",
+      "intake_url": "https://www.smashingmagazine.com/write-for-us/",
+      "intake_host": "smashingmagazine.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": {
+        "batch": "12",
+        "page": "https://www.smashingmagazine.com/author/stefan-kaltenegger/",
+        "href": "https://stk.works/",
+        "rel": null,
+        "metadata": "self-canonical; robots noodp"
+      },
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Smashing Magazine](https://www.smashingmagazine.com/write-for-us/) | Editorial pitch via contact form; original unpublished article and collaboration with editor. Initial outline describes target readers, their experience and learning outcomes. [Author Stefan Kaltenegger](https://www.smashingmagazine.com/author/stefan-kaltenegger/) href https://stk.works/ rel absent; [Michelle Barker](https://www.smashingmagazine.com/author/michelle-barker/) href https://css-irl.info/ rel absent. Both self-canonical, robots noodp. Author-site link precedent, not guaranteed. Owner checks AI policy, rights, publication terms and writes genuine technical content. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R082",
+      "channel": "InfoQ",
+      "channel_group": "infoq.com",
+      "intake_url": "https://www.infoq.com/guidelines/",
+      "intake_host": "infoq.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": {
+        "batch": "12",
+        "page": "https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/",
+        "href": "https://kitesurf.dev/wpt",
+        "rel": null,
+        "metadata": "self-canonical; editorial news precedent"
+      },
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [InfoQ](https://www.infoq.com/guidelines/) | Original practitioner-led articles; outline/full article form; topic/reader/technologies/real project details required. Four-week educational article exclusivity; disclose all generative AI use, no full AI-generated articles or replacement of practitioner expertise; image rights/indemnity policy requires owner review. [Kitesurf news example](https://www.infoq.com/news/2026/12/cloudflare-kitesurf-open-source/) direct ordinary anchors to https://blog.cloudflare.com/kitesurf-open-source/ and https://kitesurf.dev/wpt, rel absent. Self-canonical. News citation precedent, not proof that a contributed article earns author-site link. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R083",
+      "channel": "Uses This",
+      "channel_group": "usesthis.com",
+      "intake_url": "https://www.usesthis.com/about/",
+      "intake_host": "usesthis.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Uses This](https://www.usesthis.com/about/) | Invites suggestions of other interviewees but explicitly has long specific queue for self-suggestions and recommends a personal /uses/ page instead. Do not self-pitch or arrange fake nominations. Hold as discovery/editorial relationship only; own /uses/ page is not an external backlink. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R084",
+      "channel": "StackHarden",
+      "channel_group": "stackharden.com",
+      "intake_url": "https://stackharden.com/contribute/",
+      "intake_host": "stackharden.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [StackHarden](https://stackharden.com/contribute/) | Invites 150–300-word practitioner pitch for security/hardening/compliance topics, exact OS/version and tested commands, prior writing sample. Bio permits one outbound link to site/profile; first-publication rights and indefinite hosting; unpaid contributor program. Actual guest-author anchor not verified. Fit only with genuinely relevant documented security engineering; not generic portfolio promotion. Owner reviews rights and submits; no automated email. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R085",
+      "channel": "Increment",
+      "channel_group": "increment.com",
+      "intake_url": "https://increment.com/submissions/",
+      "intake_host": "increment.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Increment](https://increment.com/submissions/) | Reject stale submission page: [official FAQ](https://store.increment.com/pages/faq) confirms final issue November 2021; [about](https://increment.com/about/) confirms concluded publication run. No submission. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R086",
+      "channel": "ToolFavor",
+      "channel_group": "toolfavor.com",
+      "intake_url": "https://toolfavor.com/developers",
+      "intake_host": "toolfavor.com",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [ToolFavor](https://toolfavor.com/developers) | Indexed developer page says GitHub submission form and planned free developer profiles. Actual fetch timed out. Planned profile is not existing backlink; verify actual listing, rules, peer links and status before any action. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R087",
+      "channel": "BuildForPeople guest articles",
+      "channel_group": "buildforpeople.dev",
+      "intake_url": "https://buildforpeople.dev/articles/write-for-buildforpeople",
+      "intake_host": "buildforpeople.dev",
+      "source": "docs/backlinks/batch-12-editorial-and-university.md",
+      "status": "editorial_hold",
+      "peer_evidence": {
+        "batch": "12",
+        "page": "https://buildforpeople.dev/articles/free-open-source-tools-classroom-no-budget",
+        "href": "https://rehmanahmad.com",
+        "rel": "author",
+        "metadata": "self-canonical; max-image-preview:large"
+      },
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [BuildForPeople guest articles](https://buildforpeople.dev/articles/write-for-buildforpeople) | Existing domain, different editorial route. Policy says ordinary byline link, body external links nofollow; original unpublished, affiliation disclosure, source every factual claim, no paid links or sales-driven posts. [Actual Dec 5 guest article](https://buildforpeople.dev/articles/free-open-source-tools-classroom-no-budget) author href https://rehmanahmad.com rel=author, separate body href same site rel=nofollow noopener. Self-canonical; robots max-image-preview:large. This advances the editorial route only: earlier Espanso product listing noindex remains referral-only. Login and owner review required. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R088",
+      "channel": "FLOSS Weekly / Hackaday",
+      "channel_group": "hackaday.com",
+      "intake_url": "https://hackaday.com/category/podcasts/",
+      "intake_host": "hackaday.com",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "editorial_hold",
+      "peer_evidence": {
+        "batch": "13",
+        "page": "https://hackaday.com/2026/11/11/floss-weekly-episode-883-telnet-broke-us/",
+        "href": "https://www.sattyamjjain.in",
+        "rel": null,
+        "metadata": "self-canonical; max-image-preview:large"
+      },
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [FLOSS Weekly / Hackaday](https://hackaday.com/category/podcasts/) | [Episode 883, Nov 11 2026](https://hackaday.com/2026/11/11/floss-weekly-episode-883-telnet-broke-us/) explicitly invites guest suggestions/contact. Self-canonical; robots max-image-preview:large. Actual extracted anchor https://www.sattyamjjain.in has no rel; guest GitHub/project links have nofollow. Ordinary guest-site precedent, not guarantee. Owner-only relevant pitch after verifying public release, firsthand engineering narrative and current contact details. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R089",
+      "channel": "PyCoder's Weekly",
+      "channel_group": "pycoders.com",
+      "intake_url": "https://pycoders.com/submissions",
+      "intake_host": "pycoders.com",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [PyCoder's Weekly](https://pycoders.com/submissions) | Explicit editorial link-suggestion route for Python projects/articles. [Issue 761](https://pycoders.com/issues/761) shows relevant Python projects and articles in text; extraction did not expose their direct destination anchors. Canonical self; link attributes unresolved. Only actual relevant Python work; no generic portfolio pitch. Owner form, native duplicate and rules checks. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R090",
+      "channel": "Cooperpress",
+      "channel_group": "cooperpress.com",
+      "intake_url": "https://cooperpress.com/publications/",
+      "intake_host": "cooperpress.com",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Cooperpress](https://cooperpress.com/publications/) | [Contact page](https://cooperpress.com/contact/) offers editorial email for questions/suggestions, not guaranteed formal listing. JavaScript Weekly, Frontend Focus, Node Weekly etc. Treat as one publisher, not automatically multiple referring domains. Specific new technical tool/article and appropriate publication required; verify actual archive href, rel and editorial rules. Owner may send only a genuinely relevant suggestion. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R091",
+      "channel": "Terminal Trove",
+      "channel_group": "terminaltrove.com",
+      "intake_url": "https://terminaltrove.com/submit/",
+      "intake_host": "terminaltrove.com",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Terminal Trove](https://terminaltrove.com/submit/) | Actual intake: ideally cross-platform; standalone binary preferred; genuine image preview PNG/GIF/MP4 required; not already listed. [mcp-probe](https://terminaltrove.com/mcp-probe/) and [lazygit](https://terminaltrove.com/lazygit/) self-canonical peer pages link directly to GitHub repositories with no rel attribute, not verified independent project-domain links. Standard submission vs paid express lane; no payment. Real CLI/TUI fit needed; do not portray a GUI mascot as terminal tool. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R092",
+      "channel": "TeaserTrack",
+      "channel_group": "teasertrack.cc",
+      "intake_url": "https://teasertrack.cc/submit",
+      "intake_host": "teasertrack.cc",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [TeaserTrack](https://teasertrack.cc/submit) | Free human-reviewed listing; early/recent developer tools with working link; GitHub/Google sign-in; square logo >=256px, genuine cover 1600x1000, tagline <=160 and description >=220. [Woxi peer](https://teasertrack.cc/tool/woxi) self-canonical; two href https://woxi.ad-si.com/ anchors with rel=noopener noreferrer nofollow ugc. Referral/discovery lane, not preferred ordinary-link channel. Owner checks affiliation, rights, launch stage and native duplicate. No generated mockup. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R093",
+      "channel": "FOSDEM 2027",
+      "channel_group": "fosdem.org",
+      "intake_url": "https://fosdem.org/2027/calendar/",
+      "intake_host": "fosdem.org",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [FOSDEM 2027](https://fosdem.org/2027/calendar/) | Stand intake was free, closed Oct 31 2026; main-track talk deadline Nov 16 2026; local-first devroom closed Dec 3. Conference Jan 30–31 2027. Those three routes are closed as of Dec 9; do not infer every track is closed. Future genuine talk/demo only when applicable CFP opens and owner can participate. No registration or travel spending. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R094",
+      "channel": "Scotland Open Source podcast",
+      "channel_group": "scot-osum.gitlab.io",
+      "intake_url": "https://scot-osum.gitlab.io/podcast/",
+      "intake_host": "scot-osum.gitlab.io",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Scotland Open Source podcast](https://scot-osum.gitlab.io/podcast/) | Explicit self-nomination form, but mission focuses on Scottish developers and impact on Scottish tech industry. No verified genuine connection or recent episode date; low fit, hold rather than invent affiliation. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R095",
+      "channel": "Launch Llama",
+      "channel_group": "launchllama.co",
+      "intake_url": "https://tools.launchllama.co/faq",
+      "intake_host": "tools.launchllama.co",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [Launch Llama](https://tools.launchllama.co/faq) | Free listing path described as requiring five upvotes and rating/written feedback. Exclude incentivized engagement route; no voting, fake review or paid placement. Independent newsletter editorial pick is separate and not established as open direct intake. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R096",
+      "channel": "OpenRoot",
+      "channel_group": "openroot.dev",
+      "intake_url": "https://openroot.dev/",
+      "intake_host": "openroot.dev",
+      "source": "docs/backlinks/batch-13-newsletters-podcasts-and-events.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "| [OpenRoot](https://openroot.dev/) | Free builder program but projects develop under OpenRootdev GitHub organization; visibility is best effort. Not a simple link submission; no repository transfer, membership or legal commitment for promotion. Hold unless owner independently wants program and understands governance. |",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R097",
+      "channel": "LinuxLinks",
+      "channel_group": "linuxlinks.com",
+      "intake_url": "https://www.linuxlinks.com/suggest-open-source-program/",
+      "intake_host": "linuxlinks.com",
+      "source": "docs/backlinks/batch-02-editorial-international.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "Separate LinuxLinks policy audit; OSS eligibility, AI policy, fee and actual peer anchors pending.",
+      "submission_ready": false,
+      "new_acquisition": false
+    },
+    {
+      "id": "R098",
+      "channel": "This Week in Rust",
+      "channel_group": "this-week-in-rust.org",
+      "intake_url": "https://github.com/rust-lang/this-week-in-rust/issues/8575",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "source_evidence": "Projects/Tooling PR intake closed; do not submit promotional replacement.",
+      "submission_ready": false,
+      "new_acquisition": false
+    }
+  ]
+}
