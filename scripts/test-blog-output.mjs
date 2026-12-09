@@ -64,6 +64,14 @@ assert.ok(!indexHtml.includes('Discipline compounds when measured daily'));
 const timelineHtml = readFileSync(path.join(blogDir,'timeline','index.html'),'utf8');
 const chapterCount = [...timelineHtml.matchAll(/data-chapter="\d+"/g)].length;
 assert.equal(chapterCount,editorial.chapters.length,'Rendered chapter cards');
+const retiredEraLabels = ['Ultra Apex','Time Origin','Systems Core','Apex Era','Gen I · Kanto','Gen II · Johto','Gen III · Hoenn','Gen IV · Sinnoh','Gen V · Unova','Gen VI · Kalos','Gen VII · Alola','Gen VIII · Galar','Gen IX · Paldea'];
+for (const route of ['timeline','archive',...editorial.chapters.map(c=>'archive/'+c.lo+'-'+(c.lo+99))]) {
+  const rendered = readFileSync(path.join(blogDir,route,'index.html'),'utf8');
+  for (const label of retiredEraLabels) assert.ok(!rendered.includes(label),route+' contains retired era label: '+label);
+  for (const card of rendered.matchAll(/class="chapter-number"[^>]*>([^<]*)<\/p>/g)) {
+    assert.match(card[1].trim(),/^Chapter \d+$/);
+  }
+}
 for(const chapter of editorial.chapters) {
   const archive = path.join(blogDir,'archive',chapter.lo+'-'+(chapter.lo+99),'index.html');
   assert.ok(existsSync(archive),'Missing archive for day '+chapter.lo);
