@@ -55,6 +55,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 44: Wasm and creative web preflight](batch-44-wasm-and-creative-web-preflight.md): 9 routes, existing Wordle Wasm source and performance retrieval blocker.
 - [Batch 45: seed promotion](batch-45-seed-promotion.md): first-party policy checks, reciprocal exclusions and stable seed-to-register mapping.
 - [Batch 46: browser games and programming education](batch-46-browser-games-and-programming-education.md): 29 routes, actual first-party free intake and eligibility gates.
+- [Batch 48: seed editorial screening](batch-48-seed-editorial-screening.md): 11 candidates checked, seed IDs reconciled, free editorial and reciprocal policies distinguished.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
