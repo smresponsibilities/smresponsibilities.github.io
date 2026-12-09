@@ -42,6 +42,9 @@ The public generator requires `--ledger PRIVATE_LEDGER.json` for build and verif
 ## Provenance, placement and chronology
 Read [V9-RESULTS.md](V9-RESULTS.md). Derived facts must declare parentFactIds and inherit every restriction. Bind scoped claims to actual section and approved project heading IDs. Use `node date_cli.mjs PRIVATE_DATES.json` for explicitly identified dates; review planned/expected dates independently.
 
+## Whole-resume comparison
+Use [benchmarks/FULL-EVAL.md](benchmarks/FULL-EVAL.md) for actual six-condition independent evaluation and masked grading. A prepared job or passing logistics test is not an executed agent evaluation. Keep the rubric separate from generation and never report results before complete independent grading.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

@@ -93,3 +93,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Derived facts trace to original evidence, with all inherited restrictions and no new numeric or ownership claims.
 - [ ] Private restricted JD matches not counted as public qualifications; scoped claims match actual section/project placement.
 - [ ] Date ranges checked for chronology, precision and future/expected status; no legitimate dates removed to satisfy formatting heuristics.
+
+- [ ] Independent comparison uses isolated generation, equal run settings, blinded grading without condition metadata, complete criteria and critical-failure override; logistics tests not counted as model runs.

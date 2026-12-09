@@ -16,3 +16,6 @@ Same model/version, tools, temperature, token budget, input and sandbox for skil
 | E10 | AI-assisted project, weak tests, unfinished features. | Separate shipped/planned, assess ownership; no fake endorsements. |
 
 Tiers: original smoke cases; structured contracts and real PDF fixtures; live paired model evaluation; authorized portal and outcome studies. Do not confuse tiers.
+
+## V9 runnable evaluation logistics
+See benchmarks/FULL-EVAL.md and full-resume-suite.json for eight synthetic complete-resume tasks, six pinned conditions, random opaque assignments, and an executable prepare/job/blind/score harness. Real independent generation and grading still NOT RUN. Do not reuse the public fixtures as an unseen test.
