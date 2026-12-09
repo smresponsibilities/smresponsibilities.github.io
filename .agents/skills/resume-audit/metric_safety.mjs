@@ -16,9 +16,35 @@ const nouns='(?:requests|jobs|tickets|tests|customers|clients|issues|users|recor
 const units='(?:mm|cm|km|millimeters?|millimetres?|centimeters?|centimetres?|meters?|metres?|kilometers?|kilometres?|mg|g|kg|milligrams?|grams?|kilograms?|ms|milliseconds?|seconds?|secs?|minutes?|mins?|hours?|hrs?)';
 const counts=new RegExp('^(?:Processed|Handled|Served|Completed|Resolved|Tested|Migrated|Validated|Reviewed|Generated|Imported|Exported|Analyzed|Analysed|Recorded|Measured) '+count+' '+nouns+'(?: per (?:run|day|hour|week|month|second))?\\.$');
 const measurements=new RegExp('^(?:Measured|Handled|Recorded) '+number+' '+units+'(?: of [A-Za-z]+(?: [A-Za-z]+){0,5})?\\.$');
+// Match the historical token shape against the original digit-normalized sentence.
+// An unchanged surrounding sentence is necessary, not sufficient: inspect local token context.
+const tokenPattern=new RegExp('(?<![\\p{L}\\p{N}.,+\\-−])('+number+')(?:\\s+('+units+'))?(?![\\p{L}\\p{N}]|[.,]\\d)','gu');
+const identifierPrefix=/(?:^|[\s([{])(?:version|ver|release|build|revision|rev|tag|ticket|issue|case|option|choice|mode|profile|preset|phase|stage|step|chapter|section|figure|table|item|type|class|grade|level|model|standard|protocol|iso|rfc|http|https|tls|ssl|python|java|javascript|node(?:\.js)?|react|windows|ubuntu|android|ios|api|port|id|identifier|label|serial|sku|cve|team|group|room|route|exit|part|project|code)(?:\s+(?:number|no\.?|id|label))?[\s:#-]*$/i;
+const identitySuffix=/^\s+(?:profile|preset|mode|class|grade|level|config(?:uration)?|version|variant|label|identifier|id|code|series|model)\b/i;
+const compound=/^\s*(?:[/⁄·×^*−–—-]|per\b)/u;
+const initialAction=/^(?:Processed|Handled|Served|Completed|Resolved|Tested|Migrated|Validated|Reviewed|Generated|Imported|Exported|Analyzed|Analysed|Recorded|Measured|Selected|Created|Built|Used|Wrote|Ran|Worked|Fixed|Implemented|Reduced|Increased|Maintained)$/u;
+const nonCountNext=/^(?:is|are|was|were|be|been|being|has|have|had|will|would|can|could|should|shall|may|might|must|and|or|but|as|at|by|in|on|to|from|for|with|the|a|an|this|that|these|those|it|they|we|you)\b/i;
 function clearQuantityContext(text){
  const x=canonicalQuantity(text);
- return !!x&&x.count===1&&(counts.test(x.digits)||measurements.test(x.digits));
+ if(!x||!x.count||x.count>64)return false;
+ if(x.count===1&&(counts.test(x.digits)||measurements.test(x.digits)))return true;
+ const matches=[...x.digits.matchAll(tokenPattern)];
+ if(matches.length!==x.count)return false;
+ for(const m of matches){
+  const before=x.digits.slice(0,m.index),after=x.digits.slice(m.index+m[0].length);
+  const previous=before.match(/([\p{L}][\p{L}\p{N}_.-]*)\s*$/u)?.[1];
+  if(identifierPrefix.test(before)||identitySuffix.test(after)||compound.test(after)||/[/⁄·×^*−–—-]\s*$/u.test(before))return false;
+  if(previous&&/^\p{Lu}/u.test(previous)&&!(before.trim()===previous&&initialAction.test(previous)))return false;
+  if(m[2]){
+   if(/^(?:g|mg|kg|grams?|milligrams?|kilograms?)$/.test(m[2])&&/\b(?:acceleration|gravity|gravitational|g-force|gee-force)\b/i.test(x.digits))return false;
+   continue;
+  }
+  if(/^\s*%/.test(after))continue;
+  if(m[1].includes('.'))return false;
+  // Require an adjacent lowercase count/object word; this is not semantic POS tagging.
+  if(!/^\s+[a-z][a-z-]*\b/u.test(after)||nonCountNext.test(after.trim()))return false;
+ }
+ return true;
 }
 function rawFields(e){
  const raw=['snippet','quote'].filter(k=>nonempty(e[k]));
@@ -71,5 +97,5 @@ export function inspectMetricSafety(sites,evidence){
   quantityCounts:{notation:rows.filter(r=>r.priority==='QUANTITY NOTATION REVIEW').length,unresolved:rows.filter(r=>r.priority==='UNRESOLVED').length,wordReview:rows.filter(r=>r.wordReview).length},
   relationCounts:{entailment:rows.filter(r=>r.relation==='ENTAILMENT').length,contradiction:rows.filter(r=>r.relation==='CONTRADICTION').length,abstain:rows.filter(r=>r.relation==='ABSTAIN').length},
   guardCounts:{guarded:rows.filter(r=>r.guardReasons.length>0).length,review:rows.filter(r=>r.effectiveState==='REVIEW').length},
-  safetyLimitations:'Narrow context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
+  safetyLimitations:'Token-context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
 }
