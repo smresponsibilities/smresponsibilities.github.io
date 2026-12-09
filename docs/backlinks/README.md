@@ -167,3 +167,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 80: Linux editorial and curator intake](batch-80-linux-and-curator-intake.md): 14 new screens, Noted/FossFeed migration grouping, portfolio-link policy and testing newsletter intake.
 
 - [Batch 81: newsletter and accessibility resource intake](batch-81-newsletter-and-accessibility-resource-intake.md): 11 opened sources, scope and community eligibility, Lazarpress sister-publisher reconciliation.
+
+- [Batch 82: creative web and tool curation](batch-82-creative-web-and-tool-curation.md): 9 new screens, contributor hosting terms, real peer destinations, paid and artistic eligibility exclusions.
