@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "a14a01b233b4f9392a80854e23463f286d6f184c",
+  "source_head": "7193acf9a393199e62450ea6946210aefee0e154",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1145,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker).",
-    "normalized_channel_groups": 1097,
+    "extracted_route_records": 1159,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped).",
+    "normalized_channel_groups": 1110,
     "states": {
-      "qualification_pending": 304,
+      "qualification_pending": 306,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 97,
-      "excluded_current_route": 159,
-      "editorial_hold": 259,
-      "research_only": 273,
-      "execution_blocked": 38,
+      "distribution_or_low_seo_priority": 99,
+      "excluded_current_route": 160,
+      "editorial_hold": 266,
+      "research_only": 274,
+      "execution_blocked": 39,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -3363,6 +3363,46 @@
     ],
     "a21.dev": [
       "R1145"
+    ],
+    "paunovski.dev": [
+      "R1146"
+    ],
+    "developerfusion.com": [
+      "R1147"
+    ],
+    "1stepgrow.com": [
+      "R1148"
+    ],
+    "tutscoder.com": [
+      "R1149"
+    ],
+    "futurestack-online.netlify.app": [
+      "R1150"
+    ],
+    "publcity.com": [
+      "R1151"
+    ],
+    "cloudsoftzone.com": [
+      "R1152"
+    ],
+    "platform.text.com": [
+      "R1153"
+    ],
+    "sanishtech.com": [
+      "R1154"
+    ],
+    "webtransport.day": [
+      "R1155"
+    ],
+    "toptechtidbits.com": [
+      "R1156",
+      "R1157"
+    ],
+    "sigaccess.org": [
+      "R1158"
+    ],
+    "designforall.in": [
+      "R1159"
     ]
   },
   "records": [
@@ -23571,6 +23611,244 @@
       "new_acquisition": false,
       "qualification": "Opened February 2025 first-person competitor author case study links its store and source, discusses earlier scrobbling issues. Competitor-owned content, not independent editorial intake. Target: OmniScrobbler.",
       "latest_qualification_source": "docs/backlinks/batch-75-keyboard-and-desktop-media-citations.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1146",
+      "channel": "Paunovski Dev Blog",
+      "channel_group": "paunovski.dev",
+      "intake_url": "https://paunovski.dev/authors-contributors/",
+      "intake_host": "paunovski.dev",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original native Linux engineering case study, verify actual guest credit and current contact.",
+      "source_evidence": "Official contributor page invites practical Linux internals, systems tooling and runtime articles. Current owner/author profile visible; external guest link treatment not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contributor page invites practical Linux internals, systems tooling and runtime articles. Current owner/author profile visible; external guest link treatment not verified. Target: DIYPets / Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1147",
+      "channel": "developerFusion",
+      "channel_group": "developerfusion.com",
+      "intake_url": "https://www.developerfusion.com/about-us/write/",
+      "intake_host": "developerfusion.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check recent publication activity and author profile anchors before proposing original implementation guide.",
+      "source_evidence": "Official writer guidance welcomes independent technical tutorials and architecture articles, including Windows, Linux, Android and iOS. Overt advertising discouraged. Current editorial throughput unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official writer guidance welcomes independent technical tutorials and architecture articles, including Windows, Linux, Android and iOS. Overt advertising discouraged. Current editorial throughput unknown. Target: Clickless / Productivity Caller.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1148",
+      "channel": "1stepGrow",
+      "channel_group": "1stepgrow.com",
+      "intake_url": "https://www.1stepgrow.com/write-for-us/",
+      "intake_host": "1stepgrow.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check publisher quality, current peer anchors, and produce original relevant article with required disclosure.",
+      "source_evidence": "Official policy says merit-selected editorial contributions are free and permits one genuinely useful contextual link. Paid sponsorship separate; wholly AI-generated articles prohibited and AI assistance must be disclosed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official policy says merit-selected editorial contributions are free and permits one genuinely useful contextual link. Paid sponsorship separate; wholly AI-generated articles prohibited and AI assistance must be disclosed. Target: Portfolio technical guides.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1149",
+      "channel": "TutsCoder",
+      "channel_group": "tutscoder.com",
+      "intake_url": "https://www.tutscoder.com/write-for-us",
+      "intake_host": "tutscoder.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit or buy links; reconsider only if free editorial intake reopens.",
+      "source_evidence": "Official FAQ explicitly pauses free guest posts; paid sponsorship remains open and is marked sponsored. AI-generated articles rejected.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ explicitly pauses free guest posts; paid sponsorship remains open and is marked sponsored. AI-generated articles rejected. Target: Portfolio technical guides.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1150",
+      "channel": "FutureStack",
+      "channel_group": "futurestack-online.netlify.app",
+      "intake_url": "https://futurestack-online.netlify.app/write-for-us",
+      "intake_host": "futurestack-online.netlify.app",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Only consider genuine technical audience benefit; no followed-link or ranking assumption.",
+      "source_evidence": "Official contributor handbook explicitly assigns author portfolio links rel=nofollow ugc. Independent hosted blog; actual peer attributes and readership unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contributor handbook explicitly assigns author portfolio links rel=nofollow ugc. Independent hosted blog; actual peer attributes and readership unverified. Target: Browser tools / portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1151",
+      "channel": "Publcity",
+      "channel_group": "publcity.com",
+      "intake_url": "https://publcity.com/software-write-for-us/",
+      "intake_host": "publcity.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify free intake and genuine peer coverage before considering any pitch.",
+      "source_evidence": "Official software contributor page reserves discretion to remove links; publication not guaranteed. Fee, audience quality and editorial independence not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official software contributor page reserves discretion to remove links; publication not guaranteed. Fee, audience quality and editorial independence not established. Target: Portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1152",
+      "channel": "Cloudsoft Zone",
+      "channel_group": "cloudsoftzone.com",
+      "intake_url": "https://www.cloudsoftzone.com/write-for-us",
+      "intake_host": "cloudsoftzone.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check recent independent articles, peer anchors and free attribution; no sponsorship.",
+      "source_evidence": "Official page offers both free expert contributions and paid posts; editorial team writes from expert input and credits author with short bio. New policy page; actual author external links unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official page offers both free expert contributions and paid posts; editorial team writes from expert input and credits author with short bio. New policy page; actual author external links unverified. Target: Portfolio engineering.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1153",
+      "channel": "Text Platform",
+      "channel_group": "platform.text.com",
+      "intake_url": "https://platform.text.com/resource-center/updates/submit-a-guest-post",
+      "intake_host": "platform.text.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm intake remains current; produce standalone tested engineering guide; verify real author anchors.",
+      "source_evidence": "Official historical call permits one educational homepage/blog link, prohibits promotional links, requires original content and editorial pitch. Developer software/testing scope. LiveChat contact and Text branding indicate shared publisher relationship to verify.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official historical call permits one educational homepage/blog link, prohibits promotional links, requires original content and editorial pitch. Developer software/testing scope. LiveChat contact and Text branding indicate shared publisher relationship to verify. Target: OmniScrobbler / browser tools.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1154",
+      "channel": "SanishTech",
+      "channel_group": "sanishtech.com",
+      "intake_url": "https://sanishtech.com/write-for-us-guest-post/",
+      "intake_host": "sanishtech.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Assess actual editorial readership; no followed-link claim.",
+      "source_evidence": "Official policy explicitly marks links to author's own website/products/clients nofollow and denies guaranteed links. Original unpublished work required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official policy explicitly marks links to author's own website/products/clients nofollow and denies guaranteed links. Original unpublished work required. Target: Portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1155",
+      "channel": "WebTransport.day",
+      "channel_group": "webtransport.day",
+      "intake_url": "https://webtransport.day/write-for-us/",
+      "intake_host": "webtransport.day",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify relevant tested topic, actual peer anchors and publisher ownership; no generic pitch.",
+      "source_evidence": "Official pitch page invites original web platform, realtime systems and developer-tool engineering articles; author note may include one site/profile link. Real first-hand tests and primary sources required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official pitch page invites original web platform, realtime systems and developer-tool engineering articles; author note may include one site/profile link. Real first-hand tests and primary sources required. Target: Browser tools / portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1156",
+      "channel": "Top Tech Tidbits",
+      "channel_group": "toptechtidbits.com",
+      "intake_url": "https://toptechtidbits.com/editorial-guidelines/",
+      "intake_host": "toptechtidbits.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Publish genuinely informative tested accessibility tutorial; verify live peer destination and article age before consideration.",
+      "source_evidence": "Official editorial guidelines require individual, generally week-old-or-newer educational access-technology articles and editor approval; only sponsors may promote products. Free consideration confirmed at https://toptechtidbits.com/sponsored-tidbits/.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editorial guidelines require individual, generally week-old-or-newer educational access-technology articles and editor approval; only sponsors may promote products. Free consideration confirmed at https://toptechtidbits.com/sponsored-tidbits/. Target: Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1157",
+      "channel": "Access Information News",
+      "channel_group": "toptechtidbits.com",
+      "intake_url": "https://accessinformationnews.com/newsletter-10-26-2026/",
+      "intake_host": "accessinformationnews.com",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Group with Top Tech Tidbits; choose one relevant editorial route, not duplicate pitches; confirm current form and anchor attributes.",
+      "source_evidence": "October 2026 issue explicitly offers free news consideration separate from sponsored items; Top Tech Tidbits official guidelines identify it as sister publication. Historical official issue identifies Mind Vault Solutions publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "October 2026 issue explicitly offers free news consideration separate from sponsored items; Top Tech Tidbits official guidelines identify it as sister publication. Historical official issue identifies Mind Vault Solutions publisher. Target: Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1158",
+      "channel": "SIGACCESS newsletter",
+      "channel_group": "sigaccess.org",
+      "intake_url": "https://www.sigaccess.org/newsletter/2023-01/frontmatter.html",
+      "intake_host": "sigaccess.org",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current editors and newsletter activity; only substantive accessibility research with evidence and appropriate consent.",
+      "source_evidence": "Historical official ACM newsletter invites research reports, product reviews, and useful web resources; nonexclusive publication terms. Actual issue contains external personal and university links. Current intake not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical official ACM newsletter invites research reports, product reviews, and useful web resources; nonexclusive publication terms. Actual issue contains external personal and university links. Current intake not verified. Target: Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1159",
+      "channel": "Design for All Institute of India",
+      "channel_group": "designforall.in",
+      "intake_url": "https://designforall.in/guide-for-authors/",
+      "intake_host": "designforall.in",
+      "source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Retrieve native guidelines and recent issue; verify publication terms and genuine design-research fit.",
+      "source_evidence": "Indexed first-party author guidance mentions article submissions and guest-edited issues; direct page retrieval failed. Contact and ethics pages indexed, but current intake/fee and actual anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party author guidance mentions article submissions and guest-edited issues; direct page retrieval failed. Contact and ethics pages indexed, but current intake/fee and actual anchors unverified. Target: Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-76-technical-editorial-and-access-news.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]
