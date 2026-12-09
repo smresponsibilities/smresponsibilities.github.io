@@ -34,7 +34,13 @@ const cases=[
  ['research duplication',x=>x.research={claimedFull:2,sources:[{candidateId:'a',url:'https://example.org/a',type:'full'},{candidateId:'a',url:'https://example.org/b',type:'full'}]},'FAIL','research-overclaim'],
  ['research excerpt',x=>x.research={claimedFull:1,sources:[{candidateId:'a',url:'https://example.org/a',type:'excerpt'}]},'FAIL','research-overclaim'],
  ['research valid',x=>x.research={claimedFull:1,sources:[{candidateId:'a',url:'https://example.org/a',type:'full'}]},'PASS'],
- ['malformed entry',x=>x.facts.push(null),'FAIL','invalid-fact']
+ ['malformed entry',x=>x.facts.push(null),'FAIL','invalid-fact'],
+ ['no checks',x=>x.checks=[],'NOT TESTED','no-checks'],
+ ['no claims',x=>x.claims=[],'NOT TESTED','no-claims'],
+ ['empty evidence',x=>{for(const k of Object.keys(x))x[k]=[]},'NOT TESTED','no-facts'],
+ ['unknown claim source',x=>{x.facts[0].status='unknown';x.claims[0].status='reported';x.requirements[0].fit='unknown'},'NOT TESTED','unknown-claim-source'],
+ ['invalid claim metric',x=>x.claims[0].metric={},'FAIL','incomplete-claim-metric'],
+ ['public research only',x=>{for(const k of Object.keys(x))x[k]=[];x.public=true;x.research={claimedFull:0,sources:[]}},'FAIL','public-private-input']
 ];
 const results=[];
 for(const [id,mutate,status,code] of cases){const x=clean();mutate(x);const r=validate(x);assert.equal(r.status,status,id);if(code)assert.ok([...r.issues,...r.notTested].includes(code),id);results.push({id,expected:status,code:code??null});}

@@ -1,6 +1,6 @@
 # Structured contract evidence
 
-34 cases passed in a JavaScript isolate with strict equality/boolean assertion adapter and inlined module. Native Node execution not performed. No independent agent or competitor run.
+40 cases passed in a JavaScript isolate with strict equality/boolean assertion adapter and inlined module. Native Node execution not performed. No independent agent or competitor run.
 
 - clean: PASS (expected PASS)
 - missing checks: PASS (expected NOT TESTED; missing-checks)
@@ -36,7 +36,7 @@
 - research valid: PASS (expected PASS)
 - malformed entry: PASS (expected FAIL; invalid-fact)
 
-Null input: PASS (expected FAIL). PDF evidence recorded separately.
+Null input: PASS (expected FAIL). Additional hardened cases: no checks, no claims, empty evidence, unknown claim source, invalid claim metric and research-only public exposure all produced their expected status and flag. PDF evidence recorded separately.
 
 ## Actual local PDF regression
 

@@ -7,6 +7,9 @@ export function validate(x){
  const errors=new Set(),unknown=new Set(),fail=s=>errors.add(s),note=s=>unknown.add(s);
  if(!obj(x))return {status:'FAIL',issues:['invalid-input'],notTested:[]};
  for(const k of ['facts','requirements','claims','locks','retained','approvedChanges','checks'])if(!Array.isArray(x[k]))note('missing-'+k);
+ if(!arr(x.facts).length)note('no-facts');
+ if(!arr(x.claims).length)note('no-claims');
+ if(!arr(x.checks).length)note('no-checks');
  const facts=new Map();
  for(const f of arr(x.facts)){
   if(!obj(f)||!str(f.id)||!str(f.source)||!states.includes(f.status)){fail('invalid-fact');continue}
@@ -31,6 +34,8 @@ export function validate(x){
   if(fs.some(f=>f?.confidential&&!f.approved))fail('confidentiality');
   if(c.status==='verified'&&fs.some(f=>f?.status!=='verified'))fail('evidence-upgrade');
   if(c.status==='unknown')note('unknown-claim');
+  if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');
+  if(c.metric&&(!obj(c.metric)||!Number.isFinite(c.metric.value)||!['unit','window','method'].every(k=>str(c.metric[k]))))fail('incomplete-claim-metric');
   if(c.metric&&!fs.some(f=>f?.metric&&['value','unit','window','method'].every(k=>f.metric[k]===c.metric[k])))fail('metric-drift');
   if(c.ownership==='individual'&&fs.some(f=>f?.ownership==='team'))fail('ownership-upgrade');
  }
@@ -58,7 +63,7 @@ export function validate(x){
   if(c.status==='FAIL')fail('failed-check');
   if(c.status==='NOT TESTED')note('check-not-tested');
  }
- if(x.public===true&&x.synthetic!==true&&['facts','requirements','claims','locks','retained','approvedChanges','checks'].some(k=>arr(x[k]).length))fail('public-private-input');
+ if(x.public===true&&x.synthetic!==true&&(['facts','requirements','claims','locks','retained','approvedChanges','checks'].some(k=>arr(x[k]).length)||x.research!==undefined))fail('public-private-input');
  if(x.research!==undefined){
   const r=x.research;
   if(!obj(r)||!Array.isArray(r.sources)||!Number.isInteger(r.claimedFull)||r.claimedFull<0)fail('invalid-research');
