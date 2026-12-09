@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "d864a3ce01a14275a67d1f9125146dbe8b4454c4",
+  "source_head": "b748697b6a4f3de67e87ca336a6d7f37d4905f42",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 601,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family.",
-    "normalized_channel_groups": 580,
+    "extracted_route_records": 615,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added.",
+    "normalized_channel_groups": 592,
     "states": {
-      "qualification_pending": 216,
+      "qualification_pending": 218,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 60,
-      "excluded_current_route": 57,
-      "editorial_hold": 112,
-      "research_only": 128,
+      "distribution_or_low_seo_priority": 61,
+      "excluded_current_route": 62,
+      "editorial_hold": 114,
+      "research_only": 132,
       "execution_blocked": 12,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -678,7 +678,9 @@
       "R223"
     ],
     "devhunt.org": [
-      "R224"
+      "R224",
+      "R611",
+      "R612"
     ],
     "launchingnext.com": [
       "R225"
@@ -1785,6 +1787,42 @@
     ],
     "productdir.com": [
       "R601"
+    ],
+    "themegatools.com": [
+      "R602"
+    ],
+    "boilerplatehub.com": [
+      "R603"
+    ],
+    "growthjunkie.com": [
+      "R604"
+    ],
+    "feedbacktools.org": [
+      "R605"
+    ],
+    "saaspirate.com": [
+      "R606"
+    ],
+    "ecommercetech.io": [
+      "R607"
+    ],
+    "faith.tools": [
+      "R608"
+    ],
+    "vcstack.io": [
+      "R609"
+    ],
+    "freelancethings.co": [
+      "R610"
+    ],
+    "reallygoodinnovation.com": [
+      "R613"
+    ],
+    "b2saas.com": [
+      "R614"
+    ],
+    "codeornocode.com": [
+      "R615"
     ]
   },
   "records": [
@@ -12377,6 +12415,258 @@
       "latest_qualification_source": "docs/backlinks/batch-55-directory-network-audit.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0181"
+    },
+    {
+      "id": "R602",
+      "channel": "The Mega Tools",
+      "channel_group": "themegatools.com",
+      "intake_url": "https://themegatools.com/get-started",
+      "intake_host": "themegatools.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Dev/design/extension categories, Google login gate. Overlapping taxonomy with Tool Journey; free listing unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Dev/design/extension categories, Google login gate. Overlapping taxonomy with Tool Journey; free listing unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0042"
+    },
+    {
+      "id": "R603",
+      "channel": "BoilerplateHub",
+      "channel_group": "boilerplatehub.com",
+      "intake_url": "https://boilerplatehub.com/",
+      "intake_host": "boilerplatehub.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine project scope or business offer changes.",
+      "source_evidence": "Live directory advertises 65 starter kits and boilerplate submission control. Current portfolio apps are not reusable SaaS starter kits; fees unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live directory advertises 65 starter kits and boilerplate submission control. Current portfolio apps are not reusable SaaS starter kits; fees unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0046"
+    },
+    {
+      "id": "R604",
+      "channel": "Growth Junkie",
+      "channel_group": "growthjunkie.com",
+      "intake_url": "https://growthjunkie.com/register/?redirect_to=https://growthjunkie.com/account/",
+      "intake_host": "growthjunkie.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Growth marketing catalog and tool submission redirects to account registration. No free terms or project fit established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Growth marketing catalog and tool submission redirects to account registration. No free terms or project fit established.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0081"
+    },
+    {
+      "id": "R605",
+      "channel": "Feedback Tools",
+      "channel_group": "feedbacktools.org",
+      "intake_url": "https://feedbacktools.org/",
+      "intake_host": "feedbacktools.org",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine project scope or business offer changes.",
+      "source_evidence": "Curated customer/bug/UI feedback tools; no direct listing intake found and current portfolio products do not provide feedback collection.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Curated customer/bug/UI feedback tools; no direct listing intake found and current portfolio products do not provide feedback collection.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0098"
+    },
+    {
+      "id": "R606",
+      "channel": "SaaSPirate",
+      "channel_group": "saaspirate.com",
+      "intake_url": "https://saaspirate.com/submit-a-deal/",
+      "intake_host": "saaspirate.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine project scope or business offer changes.",
+      "source_evidence": "Live form specifically requests software deals; pricing and discounts required in guidance. No genuine commercial offer established for current free projects.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live form specifically requests software deals; pricing and discounts required in guidance. No genuine commercial offer established for current free projects.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0111"
+    },
+    {
+      "id": "R607",
+      "channel": "eCommerce Tech",
+      "channel_group": "ecommercetech.io",
+      "intake_url": "https://ecommercetech.io/seller-solutions",
+      "intake_host": "ecommercetech.io",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original useful audience-specific content, editorial terms, actual author links, owner consent; no payment for SEO.",
+      "source_evidence": "Seller solutions explicitly distinguishes free thought-leadership guest blogging from paid advertisements and promotional listicles. Relevant only for genuine ecommerce engineering case study; no purchase.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Seller solutions explicitly distinguishes free thought-leadership guest blogging from paid advertisements and promotional listicles. Relevant only for genuine ecommerce engineering case study; no purchase.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0115"
+    },
+    {
+      "id": "R608",
+      "channel": "Faith Tools",
+      "channel_group": "faith.tools",
+      "intake_url": "https://faith.tools/",
+      "intake_host": "faith.tools",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine project scope or business offer changes.",
+      "source_evidence": "Explicit Christian app scope; no relevant faith-specific portfolio product established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Explicit Christian app scope; no relevant faith-specific portfolio product established.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0119"
+    },
+    {
+      "id": "R609",
+      "channel": "VC Stack",
+      "channel_group": "vcstack.io",
+      "intake_url": "https://www.vcstack.io/",
+      "intake_host": "www.vcstack.io",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine project scope or business offer changes.",
+      "source_evidence": "Official FAQ and product suggestion link; audience specifically venture capital firms and angel investors. No current genuine VC-tool fit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ and product suggestion link; audience specifically venture capital firms and angel investors. No current genuine VC-tool fit.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0132"
+    },
+    {
+      "id": "R610",
+      "channel": "Freelance Things",
+      "channel_group": "freelancethings.co",
+      "intake_url": "https://www.freelancethings.co/",
+      "intake_host": "www.freelancethings.co",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Live editorial resource suggestion form requests URL and email; catalog claims 407 curated resources and includes A1 Gallery. No mandatory fee visible; link rel and duplicate checks pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live editorial resource suggestion form requests URL and email; catalog claims 407 curated resources and includes A1 Gallery. No mandatory fee visible; link rel and duplicate checks pending.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0135"
+    },
+    {
+      "id": "R611",
+      "channel": "Hosted Software",
+      "channel_group": "devhunt.org",
+      "intake_url": "https://hostedsoftware.org/submit/",
+      "intake_host": "hostedsoftware.org",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Official form states free queue approximately six months, $49 expedited followed link; free link rel unknown. Actual server-deployable app required; same makers as DevHunt, OSS Software, SaaS Software and Startups Tools.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form states free queue approximately six months, $49 expedited followed link; free link rel unknown. Actual server-deployable app required; same makers as DevHunt, OSS Software, SaaS Software and Startups Tools.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0136"
+    },
+    {
+      "id": "R612",
+      "channel": "SaaS Software",
+      "channel_group": "devhunt.org",
+      "intake_url": "https://saassoftware.org/",
+      "intake_host": "saassoftware.org",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Live SaaS catalog claims 9737 tools, dev/design/planning categories. Hosted Software official submission page identifies same makers; current intake and free listing unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live SaaS catalog claims 9737 tools, dev/design/planning categories. Hosted Software official submission page identifies same makers; current intake and free listing unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0068"
+    },
+    {
+      "id": "R613",
+      "channel": "Really Good Innovation",
+      "channel_group": "reallygoodinnovation.com",
+      "intake_url": "https://www.reallygoodinnovation.com/tools",
+      "intake_host": "www.reallygoodinnovation.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Live innovation/ideation tools catalog with outbound peer links; no public tool intake located. Current app relevance limited to real ideation features.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live innovation/ideation tools catalog with outbound peer links; no public tool intake located. Current app relevance limited to real ideation features.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0139"
+    },
+    {
+      "id": "R614",
+      "channel": "B2SaaS",
+      "channel_group": "b2saas.com",
+      "intake_url": "https://b2saas.com/admin/10/topics/create",
+      "intake_host": "b2saas.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm native duplicate, genuine product fit, free/non-reciprocal terms, raw peer href/rel, publisher independence and owner consent; no login bypass.",
+      "source_evidence": "Live development, design and productivity categories; List your software redirects to admin login. Actual free terms and peer link pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live development, design and productivity categories; List your software redirects to admin login. Actual free terms and peer link pending.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0156"
+    },
+    {
+      "id": "R615",
+      "channel": "Code or No Code",
+      "channel_group": "codeornocode.com",
+      "intake_url": "https://codeornocode.com/",
+      "intake_host": "codeornocode.com",
+      "source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original useful audience-specific content, editorial terms, actual author links, owner consent; no payment for SEO.",
+      "source_evidence": "Live no-code tool comparison and tutorial publisher; no public listing route confirmed. Only pitch genuine no-code-relevant editorial content, not relabel conventional software.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live no-code tool comparison and tutorial publisher; no public listing route confirmed. Only pitch genuine no-code-relevant editorial content, not relabel conventional software.",
+      "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0161"
     }
   ]
 }

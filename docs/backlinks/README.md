@@ -97,3 +97,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Google crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
 - [Google Search Console Links report](https://support.google.com/webmasters/answer/9049606)
 - [Peetal playbook](https://github.com/smresponsibilities/peetal/blob/main/docs/backlinks-playbook.md) and [BuyPeetal directory ledger](https://github.com/smresponsibilities/buypeetal/blob/master/docs/directory-guidance-ledger.md) are internal workflow references; their publication/access is not assumed.
+
+- [Batch 55: publisher overlap and specialist screening](batch-55-publisher-overlap-and-specialist-screening.md): 14 screened routes, explicit publisher grouping and editorial gates.
