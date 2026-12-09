@@ -9,7 +9,7 @@ const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const matchingMetric=(a,b)=>metricFields.every(k=>a[k]===b[k]&&has(a,k)===has(b,k));
 const boolFields=['confidential','approved','pending','includeInResume','confirmed','estimateApproved'];
 const candidateKinds=['user','resume','artifact','derived'];
-const externalKinds=['job-description','template','market-article'];
+const externalKinds=['job-description','template','market-article','benchmark-resume','recruiter-review'];
 const invalidMetric=m=>!obj(m)||!Number.isFinite(m.value)||!['unit','window','method'].every(k=>str(m[k]))||(has(m,'baseline')&&!Number.isFinite(m.baseline))||(has(m,'denominator')&&(!Number.isFinite(m.denominator)||m.denominator<=0))||(has(m,'population')&&!str(m.population));
 const usablePrivate=f=>f&&f.status!=='unknown'&&f.pending!==true&&f.confirmed!==false&&!['medium','low'].includes(f.confidence)&&!externalKinds.includes(f.sourceKind);
 const usableDisplay=f=>usablePrivate(f)&&f.includeInResume!==false&&(!f.confidential||f.approved===true);
@@ -84,7 +84,7 @@ export function validate(x){
   if(has(c,'estimateQualified')&&typeof c.estimateQualified!=='boolean')fail('invalid-estimate-qualification');
   if(fs.some(f=>f&&Array.isArray(f.allowedProjectIds)&&!f.allowedProjectIds.includes(c.projectId)))fail('fact-project-scope');
   if(fs.some(f=>f&&Array.isArray(f.allowedSections)&&!f.allowedSections.includes(c.section)))fail('fact-section-scope');
-  if(fs.some(f=>['job-description','template','market-article'].includes(f?.sourceKind)))fail('invalid-candidate-source');
+  if(fs.some(f=>externalKinds.includes(f?.sourceKind)))fail('invalid-candidate-source');
   if(c.status==='verified'&&fs.some(f=>f?.status!=='verified'))fail('evidence-upgrade');
   if(c.status==='unknown')note('unknown-claim');
   if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');
