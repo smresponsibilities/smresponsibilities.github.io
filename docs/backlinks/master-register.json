@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "99393dc7f8e1261504335ddade8ab24eaa929562",
+  "source_head": "02ff01a1231f4380443cec14be996aa22937d80d",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 316,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40.",
-    "normalized_channel_groups": 307,
+    "extracted_route_records": 325,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41.",
+    "normalized_channel_groups": 316,
     "states": {
-      "qualification_pending": 147,
-      "owner_review": 12,
-      "distribution_or_low_seo_priority": 36,
+      "qualification_pending": 152,
+      "owner_review": 13,
+      "distribution_or_low_seo_priority": 37,
       "excluded_current_route": 25,
       "editorial_hold": 64,
-      "research_only": 27,
+      "research_only": 29,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -954,6 +954,33 @@
     ],
     "github.com/0PandaDEV/awesome-windows": [
       "R316"
+    ],
+    "github.com/Evavic44/portfolio-ideas": [
+      "R317"
+    ],
+    "github.com/benzara-tahar/awesome-portfolios": [
+      "R318"
+    ],
+    "github.com/NotStark/Devfolios": [
+      "R319"
+    ],
+    "gitdevfolio.vercel.app": [
+      "R320"
+    ],
+    "1mb.club": [
+      "R321"
+    ],
+    "250kb.club": [
+      "R322"
+    ],
+    "512kb.club": [
+      "R323"
+    ],
+    "wiby.me": [
+      "R324"
+    ],
+    "iii.social": [
+      "R325"
     ]
   },
   "records": [
@@ -5991,15 +6018,16 @@
       "intake_url": "https://github.com/emmabostian/developer-portfolios",
       "intake_host": "github.com",
       "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
-      "status": "qualification_pending",
+      "status": "owner_review",
       "peer_evidence": null,
-      "next_gate": "Read current CONTRIBUTING.md, verify prior PR history and merge throughput, actual live gallery link, owner approval. No duplicate PR.",
+      "next_gate": "Owner review and historical Agent receipt reconciliation; open actual portfolio in browser and verify no parking/error; check feed and rendered gallery plus raw link attributes; only edit README in fork PR, never feed.json. No duplicate PR.",
       "source_evidence": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
-      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README. Native CONTRIBUTING.md read, latest 100 all-state PRs 90 merged/7 closed unmerged/3 open; no candidate literal matches. Combined issue search no matches. Public portfolio indexed with Software Developer title. Prepared exact alphabetical entry, no external write.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/"
     },
     {
       "id": "R287",
@@ -6509,6 +6537,159 @@
       "new_acquisition": false,
       "qualification": "Native README expressly prohibits AI-powered contributions and low-quality vibecoded tools. Do not submit via assistant; no workarounds or duplicate fork submissions.",
       "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R317",
+      "channel": "Portfolio Ideas (Evavic44)",
+      "channel_group": "github.com/Evavic44/portfolio-ideas",
+      "intake_url": "https://github.com/Evavic44/portfolio-ideas",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual contributing guide, full list/PR duplicates, recent review throughput and live gallery. BunsDev fork is not separate opportunity.",
+      "source_evidence": "6,451 stars; last push Aug2 2026; upstream README invites contribution and no own alias match; public gallery URL.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "6,451 stars; last push Aug2 2026; upstream README invites contribution and no own alias match; public gallery URL.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R318",
+      "channel": "Awesome Portfolios (Benzara)",
+      "channel_group": "github.com/benzara-tahar/awesome-portfolios",
+      "intake_url": "https://github.com/benzara-tahar/awesome-portfolios",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant; verify resumed activity before any contribution.",
+      "source_evidence": "11 stars; last push Apr25 2022; contribution guide referenced; no own alias in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "11 stars; last push Apr25 2022; contribution guide referenced; no own alias in README.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R319",
+      "channel": "Devfolios (NotStark)",
+      "channel_group": "github.com/NotStark/Devfolios",
+      "intake_url": "https://github.com/NotStark/Devfolios",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read full requirements/catalog, actual live gallery, history, fee and peer href/rel; no duplicate.",
+      "source_evidence": "35 stars; last push Dec5 2026; explicit one portfolio per GitHub username and PR workflow; no own aliases in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "35 stars; last push Dec5 2026; explicit one portfolio per GitHub username and PR workflow; no own aliases in README.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R320",
+      "channel": "DevFolio (Sajid Alam)",
+      "channel_group": "gitdevfolio.vercel.app",
+      "intake_url": "https://gitdevfolio.vercel.app/submit",
+      "intake_host": "gitdevfolio.vercel.app",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm full form, free policy, actual peer listings/attributes, independent review and native duplicates.",
+      "source_evidence": "Live multi-step URL submission; editorial six-dimension scoring, public gallery and privacy policy.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live multi-step URL submission; editorial six-dimension scoring, public gallery and privacy policy.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R321",
+      "channel": "1MB Club",
+      "channel_group": "1mb.club",
+      "intake_url": "https://1mb.club/",
+      "intake_host": "1mb.club",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Measure real full page payload under official rules; read exact submission, duplicate and raw peer checks. Existing portfolio or genuinely useful lightweight resume; no artificial page.",
+      "source_evidence": "Active list of performance-focused pages with actual external destinations (e.g. cv.btxx.org, diego.dev); submit navigation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active list of performance-focused pages with actual external destinations (e.g. cv.btxx.org, diego.dev); submit navigation.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R322",
+      "channel": "250KB Club",
+      "channel_group": "250kb.club",
+      "intake_url": "https://250kb.club/",
+      "intake_host": "250kb.club",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Real compressed transfer measurement under official method, native duplicate and peer raw links; respect Codeberg workflow.",
+      "source_evidence": "Official 256KB compressed limit, Sourcehut or Codeberg intake, no longer GitHub; per-entry pages and external destinations.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official 256KB compressed limit, Sourcehut or Codeberg intake, no longer GitHub; per-entry pages and external destinations.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R323",
+      "channel": "512KB Club",
+      "channel_group": "512kb.club",
+      "intake_url": "https://512kb.club/faq/",
+      "intake_host": "512kb.club",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Measure uncompressed page resources and verify fresh submission rules, native duplicates, actual peer attributes.",
+      "source_evidence": "Indexed official FAQ 512KB uncompressed total and mailing list patch to _data/sites.yml; direct FAQ retrieval failed; active public list indexed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official FAQ 512KB uncompressed total and mailing list patch to _data/sites.yml; direct FAQ retrieval failed; active public list indexed.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R324",
+      "channel": "Wiby",
+      "channel_group": "wiby.me",
+      "intake_url": "https://wiby.me/submit/",
+      "intake_host": "wiby.me",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Search indexing not conventional editorial backlink; genuine simple relevant page and owner CAPTCHA only.",
+      "source_evidence": "Live CAPTCHA-protected URL suggestion for simple mostly noncommercial HTML pages, no heavy cosmetic scripts or mass page submissions.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live CAPTCHA-protected URL suggestion for simple mostly noncommercial HTML pages, no heavy cosmetic scripts or mass page submissions.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R325",
+      "channel": "Indie Internet Index",
+      "channel_group": "iii.social",
+      "intake_url": "https://iii.social/",
+      "intake_host": "iii.social",
+      "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify live intake, moderation, fee, peer links and native duplicate; no submission.",
+      "source_evidence": "Community discovery reference in HN; direct homepage yielded no readable lines.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Community discovery reference in HN; direct homepage yielded no readable lines.",
+      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
