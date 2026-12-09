@@ -1,0 +1,121 @@
+{
+  "exportEnd": "2026-11-26",
+  "shareRows": 1305,
+  "codingRows": 1301,
+  "distinctDayLabels": 1290,
+  "untaggedCodingRows": 5,
+  "unrelatedShares": 4,
+  "missingLabels": [
+    345,
+    692,
+    774,
+    1241
+  ],
+  "repeatedLabels": [
+    344,
+    497,
+    630,
+    631,
+    632,
+    635,
+    672,
+    687,
+    691,
+    1018,
+    1101
+  ],
+  "day1200": {
+    "status": "editorial_summary",
+    "date": "2026-08-25",
+    "reportedQuestions": 1970
+  },
+  "normalizedOriginalRows": 1300,
+  "normalization": "NFKC; retain ASCII letters/digits, lowercase; sort by (day, ISO date, normalized text); join day|date|text with LF, no trailing LF; SHA-256 UTF-8. Ignores punctuation, whitespace, and non-ASCII symbols; not byte identity.",
+  "blocks": [
+    {
+      "first": 1,
+      "last": 100,
+      "count": 100,
+      "sha256": "9e882b8168f4fd9ce83b597ae80b0be77142b780bd187a8e85cd9129ec58ea92"
+    },
+    {
+      "first": 101,
+      "last": 200,
+      "count": 100,
+      "sha256": "e31cdca26f2d6f47ec035f865c6d75046b4387bccaf3567fe1a6b2872037a8b8"
+    },
+    {
+      "first": 201,
+      "last": 300,
+      "count": 100,
+      "sha256": "3eaf6c18e8f5973a27b9eb5bfd4dfe0fc14fb1e81fd5be22bbd1eeed1d643f4c"
+    },
+    {
+      "first": 301,
+      "last": 400,
+      "count": 100,
+      "sha256": "58a24d96311b95dc180e92997c13801f9ea1fa406f0cd96f520277ef01e013ca"
+    },
+    {
+      "first": 401,
+      "last": 500,
+      "count": 101,
+      "sha256": "0250603af1adbe44820f82f9731fb1c786fd09e45934d806faa9157447e0c1ee"
+    },
+    {
+      "first": 501,
+      "last": 600,
+      "count": 100,
+      "sha256": "88626017b65dc62bdedb5e75e6414a23871908c3da0d5b1ffa0dfa36e66e5811"
+    },
+    {
+      "first": 601,
+      "last": 700,
+      "count": 106,
+      "sha256": "18ad47eb43d5c7cde8b8d8f0b487477b387e2019515f5c31e9f074562219cc0e"
+    },
+    {
+      "first": 701,
+      "last": 800,
+      "count": 99,
+      "sha256": "24c48a908b7129c5c476bef95dcfaa818a692379e9ce40b34e3bd38a77e02dc3"
+    },
+    {
+      "first": 801,
+      "last": 900,
+      "count": 100,
+      "sha256": "42c7720c083fa3c121ccafcb99d308d40c651791e4801a6421a6ec8102ceeceb"
+    },
+    {
+      "first": 901,
+      "last": 1000,
+      "count": 100,
+      "sha256": "17df3aa78b67c152a3fc16717a95479f9201440ff7b4aa8f6c29ae5269d6da51"
+    },
+    {
+      "first": 1001,
+      "last": 1100,
+      "count": 101,
+      "sha256": "22710a1a2d73419789fe0bd5a170077efd09ca531d95c4cb412f6bcb64a1e7db"
+    },
+    {
+      "first": 1101,
+      "last": 1200,
+      "count": 100,
+      "sha256": "63db49aeda293fcf2b5c2167e8d5518b00a57b62bbfc5d2657dc6cd222fc56fc"
+    },
+    {
+      "first": 1201,
+      "last": 1294,
+      "count": 93,
+      "sha256": "5b6bd13081d56c7e5da31275cdb37d317f6e7b67b26edb15a0dc45c4ec1ffc2a"
+    }
+  ],
+  "notes": [
+    "All original repository post strings, dates and URLs are unchanged compared with the pre-implementation PR head.",
+    "One export-only coding post (day 1200) is represented by a labeled editorial summary, excluded from original-post fingerprints.",
+    "Existing activity URLs and short links were retained; equivalent day/date/normalized text matched all original rows.",
+    "Five later repository posts (1295–1299) are outside the export window. The last chapter recap identifies its review cutoff.",
+    "Four unrelated shares are not imported. Raw export is not included."
+  ]
+}
