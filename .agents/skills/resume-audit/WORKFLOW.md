@@ -22,3 +22,6 @@ For DOCX use `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIF
 
 ## Optional generation and source parity
 When the user requests a new single-column layout, use BUILD-RESUME.md and scripts/build_resume.py after evidence approval. Compare the complete approved text with DOCX and PDF extraction (plus a second PDF parser when available). Verify exact distinct external URI sets and inspect label-target associations manually. Do not silently shrink fonts or override requested page count. Keep generated artifacts private and review all pages separately.
+
+## Spacing geometry
+For PDF spacing-only audits, run `python scripts/layout_check.py PRIVATE.pdf` and inspect each page render. The reported margins are visible extracted text bounds, not declared document margins; a large right-side text bound may simply reflect short lines. Median pitch only uses comparable same-block lines. Review cues include excessive internal gaps, uneven top/bottom whitespace, tight edges, short wrap tails, stranded headings, overlaps and possible concealed text. No numeric threshold substitutes for full-page visual review; avoid padding a short resume. Use --margin, --gap and --min-pitch as configurable review thresholds, not universal hiring rules. Exit 0 means measurements produced, not visual approval. Exit 2 means NOT TESTED. Never print or upload private text.

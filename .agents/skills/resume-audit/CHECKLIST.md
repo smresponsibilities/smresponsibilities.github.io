@@ -71,3 +71,6 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Second parser agrees or remains NOT TESTED.
 - [ ] Page-limit failures block delivery without font shrinking; private output is not overwritten.
 - [ ] Artifact and preview hashes match the exact source; actual page images reviewed after every export.
+
+- [ ] Actual PDF visible margins and line pitch measured; short wraps, internal gaps, overlaps and stranded headings reviewed in context.
+- [ ] Concealed/invisible/white text cues investigated; no deceptive content or hidden keywords.
