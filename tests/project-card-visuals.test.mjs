@@ -30,7 +30,7 @@ test('CatCaller keeps incoming call first and uses exact native home screen seco
   const {cards,images}=buildProjectVisuals();
   const home=images.get('catcaller-home-original.png');
   assert.ok(home);
-  assert.equal(createHash('sha1').update('blob '+home.length+'\0').update(home).digest('hex'),'7fa8e749f93e492028f017705b37e207218d85f0');
+  assert.equal(createHash('sha1').update('blob '+home.length+'\0').update(home).digest('hex'),'6af2e41923d5bff513ca89c16d20e33bb05ae20b');
   assert.equal(home.readUInt32BE(16),1080);
   assert.equal(home.readUInt32BE(20),2340);
   const art=cards['Productivity Caller'].art;

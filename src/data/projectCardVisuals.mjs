@@ -37,7 +37,7 @@ export function buildProjectVisuals(root = process.cwd()) {
         const home = 'catcaller-home-original.png';
         images.set(home, readFileSync(join(root, 'docs/project-card-review', home)));
         art = art.replace('src="/projects/card-visuals/v1b.png"', 'src="/projects/card-visuals/'+home+'"')
-          .replace('Actual reminder creation form from December 2 QA', 'Actual CatCaller Today home screen from December 2 QA');
+          .replace('Actual reminder creation form from December 2 QA', 'Actual CatCaller Today home screen, empty day, from December 2 QA');
       }
       // Link actual source images, not resampled card screenshots; the browser
       // can display the unchanged native-resolution file in a separate tab.
