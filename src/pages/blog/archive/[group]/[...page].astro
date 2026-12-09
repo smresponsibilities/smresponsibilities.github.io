@@ -3,22 +3,6 @@ import EditorialShell from '../../../../components/EditorialShell.astro';
 import allPosts from '../../../../data/linkedin-posts.json';
 import PokemonCarouselTimeline from '../../../../components/PokemonCarouselTimeline.astro';
 
-const pokemonEras: Record<string, { era: string; pokemon: string; id: number }> = {
-  '1-100': { era: 'Gen I · Kanto', pokemon: 'Pikachu', id: 25 },
-  '101-200': { era: 'Gen II · Johto', pokemon: 'Cyndaquil', id: 155 },
-  '201-300': { era: 'Gen III · Hoenn', pokemon: 'Torchic', id: 255 },
-  '301-400': { era: 'Gen IV · Sinnoh', pokemon: 'Piplup', id: 393 },
-  '401-500': { era: 'Gen V · Unova', pokemon: 'Snivy', id: 495 },
-  '501-600': { era: 'Gen VI · Kalos', pokemon: 'Froakie', id: 656 },
-  '601-700': { era: 'Gen VII · Alola', pokemon: 'Rowlet', id: 722 },
-  '701-800': { era: 'Gen VIII · Galar', pokemon: 'Scorbunny', id: 813 },
-  '801-900': { era: 'Gen IX · Paldea', pokemon: 'Sprigatito', id: 906 },
-  '901-1000': { era: 'Ultra Apex', pokemon: 'Mewtwo', id: 150 },
-  '1001-1100': { era: 'Time Origin', pokemon: 'Dialga', id: 483 },
-  '1101-1200': { era: 'Systems Core', pokemon: 'Arceus', id: 493 },
-  '1201-1300': { era: 'Apex Era', pokemon: 'Koraidon', id: 1007 },
-};
-
 export async function getStaticPaths({ paginate }: any) {
   const posts = [...allPosts].sort((a, b) => b.day - a.day);
   
@@ -52,7 +36,6 @@ const minDay = sortedPosts[0]?.day || 1;
 const maxDay = sortedPosts[sortedPosts.length - 1]?.day || 100;
 const startDate = sortedPosts[0]?.date || '';
 const endDate = sortedPosts[sortedPosts.length - 1]?.date || '';
-const eraInfo = (group && pokemonEras[group]) || { era: 'Century Block', pokemon: 'Pikachu', id: 25 };
 
 const pageTitle = `Days ${group} Archive | 2,002 Days of Code`;
 const pageDescription = `Daily engineering logs for Days ${group} (${startDate} to ${endDate}) in Shivam Mahajan's 2,002 Days of Code archive.`;
@@ -93,11 +76,11 @@ const missingDays = Array.from({length: maxDay - minDay + 1}, (_,i)=>minDay+i).f
 
 ---
 
-<EditorialShell title={pageTitle} description={pageDescription} eyebrow={`Century Archive · ${eraInfo.era}`} heading={`Days ${group}`} intro={`${totalDays} entries covering ${recordedDays} recorded day labels. Find a day or read the original journal.`} image="/peony-gold-1200x630.png" imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony" structuredData={structuredData}>
+<EditorialShell title={pageTitle} description={pageDescription} eyebrow="100-day archive" heading={`Days ${group}`} intro={`${totalDays} entries covering ${recordedDays} recorded day labels. Find a day or read the original journal.`} image="/peony-gold-1200x630.png" imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony" structuredData={structuredData}>
   <nav class="breadcrumb-nav" aria-label="Breadcrumbs"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><a href="/blog/archive/">Archive</a><span>/</span><span>Days {group}</span></nav>
   <PokemonCarouselTimeline layout="grid" compact chapterIndex={chapterIndex} />
   <section class="daily-archive" id="daily-logs" aria-labelledby="daily-heading" data-daily-archive>
-    <div class="daily-heading"><h2 id="daily-heading">Inside this chapter</h2><label>Chapter <select id="archive-chapter" aria-label="Switch chapter">{chapterGroups.map(item=><option value={`/blog/archive/${item}/`} selected={item===group}>Days {item}</option>)}</select></label></div>
+    <div class="daily-heading"><h2 id="daily-heading">Daily entries</h2><label>Chapter <select id="archive-chapter" aria-label="Switch chapter">{chapterGroups.map(item=><option value={`/blog/archive/${item}/`} selected={item===group}>Days {item}</option>)}</select></label></div>
     <div class="daily-tools"><label class="daily-search-label">Find a day or topic<input id="archive-search" type="search" placeholder="Day number, algorithm, topic…" /></label><label>Order<select id="archive-order"><option value="latest">Latest first</option><option value="oldest">Oldest first</option></select></label><form id="archive-jump"><label>Jump to day<input id="archive-day" type="number" min={minDay} max={maxDay} placeholder={String(minDay)} required /></label><button type="submit">Go →</button></form></div>
     {missingDays.length > 0 && <p class="daily-count">No original post for day {missingDays.join(", ")} in the archive.</p>}
     <p class="daily-count" role="status" id="archive-count">{totalDays} logs</p>
