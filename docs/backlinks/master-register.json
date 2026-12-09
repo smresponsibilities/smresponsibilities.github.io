@@ -5,11 +5,11 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 198,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33.",
-    "normalized_channel_groups": 191,
+    "extracted_route_records": 205,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35.",
+    "normalized_channel_groups": 198,
     "states": {
-      "qualification_pending": 91,
+      "qualification_pending": 98,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 25,
       "excluded_current_route": 17,
@@ -604,6 +604,27 @@
     ],
     "rainmeter.net": [
       "R198"
+    ],
+    "fosshub.com": [
+      "R199"
+    ],
+    "softonic.com": [
+      "R200"
+    ],
+    "filehorse.com": [
+      "R201"
+    ],
+    "freeapps.net": [
+      "R202"
+    ],
+    "apprater.net": [
+      "R203"
+    ],
+    "softmola.com": [
+      "R204"
+    ],
+    "globalsoftwareindex.com": [
+      "R205"
     ]
   },
   "records": [
@@ -4153,6 +4174,125 @@
       "new_acquisition": false,
       "qualification": "Official showcase focuses on compatible skins; no DIYPets compatibility established.",
       "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R199",
+      "channel": "FossHub",
+      "channel_group": "fosshub.com",
+      "intake_url": "https://www.fosshub.com/signup.html",
+      "intake_host": "www.fosshub.com",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Official contact form requests project website; no new hosting accounts.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contact form requests project website; no new hosting accounts.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R200",
+      "channel": "Softonic web apps",
+      "channel_group": "softonic.com",
+      "intake_url": "https://developers.softonic.com/publish-web-app/",
+      "intake_host": "developers.softonic.com",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Free reviewed browser app listing, explicit website link; extensions excluded.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free reviewed browser app listing, explicit website link; extensions excluded.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R201",
+      "channel": "FileHorse",
+      "channel_group": "filehorse.com",
+      "intake_url": "https://www.filehorse.com/en/submit/",
+      "intake_host": "www.filehorse.com",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Official contact form requires website, version, installer and license; fee not explicit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contact form requires website, version, installer and license; fee not explicit.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R202",
+      "channel": "FreeApps",
+      "channel_group": "freeapps.net",
+      "intake_url": "https://freeapps.net/",
+      "intake_host": "freeapps.net",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Editorial email requests link and paragraph; fee unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Editorial email requests link and paragraph; fee unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R203",
+      "channel": "AppRater",
+      "channel_group": "apprater.net",
+      "intake_url": "https://apprater.net/about",
+      "intake_host": "apprater.net",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Free screened permanent listings; actual peer anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free screened permanent listings; actual peer anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R204",
+      "channel": "Softmola",
+      "channel_group": "softmola.com",
+      "intake_url": "https://softmola.com/submit-software",
+      "intake_host": "softmola.com",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Email reviewed submissions from authorized developers; fee unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Email reviewed submissions from authorized developers; fee unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R205",
+      "channel": "Global Software Index",
+      "channel_group": "globalsoftwareindex.com",
+      "intake_url": "https://en.globalsoftwareindex.com/submitsoftware",
+      "intake_host": "en.globalsoftwareindex.com",
+      "source": "docs/backlinks/batch-35-software-download-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "source_evidence": "Moderated form with author website field; fee and raw anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Moderated form with author website field; fee and raw anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
