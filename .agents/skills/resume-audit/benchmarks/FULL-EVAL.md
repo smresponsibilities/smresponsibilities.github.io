@@ -30,3 +30,6 @@ Local condition pins 6d2af4ef336bca2d9599f818e819a89445658be6. For synthetic doc
 
 ## V15 pin and external research parity
 Local condition pins 8cb3c0baa54a89e0c6ec28b9fa719f3065131ff1. Give every condition the same frozen synthetic candidate facts and JD text; disable live browsing during controlled comparison or provide the same dated public-source evidence packet to all conditions. Treat general, exact-vacancy and market-proxy modes separately. Intake tests are mechanical checks, not blind model results. Independent trials remain 0/96.
+
+## V16 pin and requirement logic
+Local condition pins 76f42d6464cbbd292767e26d760e233de0d9dd5e. Compound qualification truth-table cases and the frozen research challenge are development checks, not independent resume quality or role-fit judgments. Give each trial identical frozen job text, facts, and constraints; do not provide expected judgments to generation. Independent model runs remain 0/96.
