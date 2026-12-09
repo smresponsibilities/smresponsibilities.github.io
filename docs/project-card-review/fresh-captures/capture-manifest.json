@@ -1,0 +1,49 @@
+[
+  {
+    "id": "012-gamehub-hangman",
+    "url": "http://127.0.0.1:8765/gamehub/",
+    "scenario": "Actual Gamehub local browser app; Hangman in progress",
+    "status": "captured",
+    "width": 2560,
+    "height": 1700
+  },
+  {
+    "id": "010-postie-response",
+    "url": "http://127.0.0.1:8765/postie/",
+    "scenario": "Actual Postie; real HTTP GET against local static JSON test endpoint, not live service data",
+    "status": "captured",
+    "width": 2560,
+    "height": 1700
+  },
+  {
+    "id": "014-wordle-wasm",
+    "url": "http://127.0.0.1:8765/wordle-simulator/",
+    "scenario": "Actual C/Wasm browser simulator; repository test word APPLE, played CRANE and SLATE",
+    "status": "captured",
+    "width": 2560,
+    "height": 1700
+  },
+  {
+    "id": "006-clickhouse-import",
+    "url": "http://127.0.0.1:8766/",
+    "scenario": "Actual application import workflow; no database connection or ingestion claimed",
+    "status": "captured",
+    "width": 2560,
+    "height": 1700
+  },
+  {
+    "id": "008-jobscraper-catalogue",
+    "url": "http://127.0.0.1:8767/",
+    "scenario": "Actual public jobs catalogue, real data branch; no applications sent",
+    "status": "captured",
+    "width": 2560,
+    "height": 1700
+  },
+  {
+    "id": "005-shopify-dashboard",
+    "url": "http://127.0.0.1:8768/dashboard",
+    "scenario": "Actual UI with zero-store test state and original repository mock customer endpoint; not real merchant metrics",
+    "status": "blocked",
+    "reason": "TimeoutError: locator.waitFor: Timeout 90000ms exceeded.\nCall log:\n  - waiting for getByText(/Total Revenue/i).first() to be visible\n"
+  }
+]
