@@ -5,22 +5,33 @@ const unique=(xs)=>new Set(xs).size===xs.length;
 const requireThat=(ok,msg)=>{if(!ok)throw Error(msg)};
 const indexed=(a)=>new Map(a.map(x=>[x.id,x]));
 const sameSet=(a,b)=>a.length===b.length&&unique(a)&&a.every(x=>b.includes(x));
-export function prepare(suite,repeats,opaque,shuffle){
+function validateSuite(suite){
  requireThat(obj(suite)&&Array.isArray(suite.conditions)&&Array.isArray(suite.cases),'invalid-suite');
- requireThat(Number.isInteger(repeats)&&repeats>=1&&repeats<=5,'invalid-repeat-count');
- const conditions=suite.conditions,cases=suite.cases;
- requireThat(conditions.length>=2&&cases.length>=1&&conditions.every(c=>obj(c)&&nonempty(c.id))&&cases.every(c=>obj(c)&&nonempty(c.id)&&obj(c.task)&&Array.isArray(c.rubric)&&c.rubric.length&&c.rubric.every(r=>obj(r)&&nonempty(r.id)&&typeof r.critical==='boolean'&&nonempty(r.description))&&unique(c.rubric.map(r=>r.id))),'invalid-suite-shape');
+ const {conditions,cases}=suite;
+ requireThat(conditions.length>=2&&cases.length>=1&&conditions.every(c=>obj(c)&&nonempty(c.id)&&(c.id==='baseline'?(c.entry===null&&c.revision===null&&c.repository===null):(nonempty(c.entry)&&typeof c.revision==='string'&&/^[a-f0-9]{40}$/.test(c.revision)&&nonempty(c.repository))))&&cases.every(c=>obj(c)&&nonempty(c.id)&&obj(c.task)&&Array.isArray(c.rubric)&&c.rubric.length&&c.rubric.every(r=>obj(r)&&nonempty(r.id)&&typeof r.critical==='boolean'&&nonempty(r.description))&&unique(c.rubric.map(r=>r.id))),'invalid-suite-shape');
  requireThat(unique(conditions.map(c=>c.id))&&unique(cases.map(c=>c.id)),'duplicate-suite-id');
+ requireThat(conditions.some(c=>c.id==='baseline'),'missing-baseline');
+}
+function checkedShuffle(items,shuffle){
+ const frozen=new Map(items.map(x=>[x.id,JSON.stringify(x)]));
+ const ordered=shuffle(JSON.parse(JSON.stringify(items)));
+ requireThat(Array.isArray(ordered)&&ordered.every(obj)&&sameSet(ordered.map(a=>a.id),[...frozen.keys()])&&ordered.every(a=>JSON.stringify(a)===frozen.get(a.id)),'invalid-shuffle');
+ return ordered;
+}
+export function prepare(suite,repeats,opaque,shuffle){
+ validateSuite(suite);
+ requireThat(Number.isInteger(repeats)&&repeats>=1&&repeats<=5,'invalid-repeat-count');
+ const {conditions,cases}=JSON.parse(JSON.stringify(suite));
  const assignments=[];
  for(const c of cases)for(const condition of conditions)for(let repeat=1;repeat<=repeats;repeat++)assignments.push({id:opaque(),caseId:c.id,conditionId:condition.id,repeat});
  requireThat(assignments.every(a=>typeof a.id==='string'&&/^[a-f0-9]{24,64}$/.test(a.id))&&unique(assignments.map(a=>a.id)),'invalid-opaque-id');
- const ordered=shuffle([...assignments]);
- requireThat(sameSet(ordered.map(a=>a.id),assignments.map(a=>a.id)),'invalid-shuffle');
+ const ordered=checkedShuffle(assignments,shuffle);
  return {schema:1,repeats,conditions,cases,assignments:ordered};
 }
 function validatePlan(plan){
  requireThat(plan?.schema===1&&Array.isArray(plan.assignments)&&Array.isArray(plan.conditions)&&Array.isArray(plan.cases),'invalid-plan');
  requireThat(Number.isInteger(plan.repeats)&&plan.repeats>=1&&plan.repeats<=5,'invalid-repeat-count');
+ validateSuite(plan);
  const cs=indexed(plan.cases),ds=indexed(plan.conditions);
  requireThat(cs.size===plan.cases.length&&ds.size===plan.conditions.length&&cs.size>0&&ds.size>=2,'invalid-plan-ids');
  requireThat(plan.assignments.length===cs.size*ds.size*plan.repeats&&unique(plan.assignments.map(a=>a.id))&&unique(plan.assignments.map(a=>JSON.stringify([a.caseId,a.conditionId,a.repeat]))),'incomplete-plan');
@@ -43,8 +54,7 @@ function submissionIndex(plan,submissions){
 export function blind(plan,submissions,shuffle){
  const {cs}=validatePlan(plan),ss=submissionIndex(plan,submissions);
  const items=plan.assignments.map(a=>{const c=cs.get(a.caseId);return {id:a.id,task:c.task,rubric:c.rubric,output:ss.get(a.id).text}});
- const ordered=shuffle([...items]);
- requireThat(sameSet(ordered.map(a=>a.id),items.map(a=>a.id)),'invalid-shuffle');
+ const ordered=checkedShuffle(items,shuffle);
  return {schema:1,instructions:'Grade independently without access to the plan, repositories, condition names, generation settings or assignment mapping. Evaluate against the supplied task and rubric. Grade each criterion as pass true/false and provide a concise evidence reason. Flag identity disclosure with identityLeak=true. Do not infer actual hiring outcomes.',items:ordered};
 }
 export function score(plan,submissions,packet,grades){
@@ -65,7 +75,7 @@ export function score(plan,submissions,packet,grades){
   return {condition:a.conditionId,caseId:a.caseId,repeat:a.repeat,critical,raw,score:critical?0:raw};
  });
  const summary=plan.conditions.map(c=>{const rs=rows.filter(r=>r.condition===c.id);return {condition:c.id,runs:rs.length,mean:rs.reduce((s,r)=>s+r.score,0)/rs.length,criticalFailures:rs.filter(r=>r.critical).length}});
- const base=ds.has('baseline')?'baseline':plan.conditions[0].id;
+ const base='baseline';
  const pairs=plan.conditions.filter(c=>c.id!==base).map(c=>{let wins=0,ties=0,losses=0;for(const r of rows.filter(r=>r.condition===c.id)){const b=rows.find(x=>x.condition===base&&x.caseId===r.caseId&&x.repeat===r.repeat);if(r.score>b.score)wins++;else if(r.score===b.score)ties++;else losses++;}return {condition:c.id,against:base,wins,ties,losses}});
  return {status:'GRADED',grader:grades.grader,runs:rows.length,summary,pairs,rows,limitations:'Independent grading is asserted by the operator, not authenticated. Same synthetic tasks and paired repeats; no statistical or hiring-outcome claim. Identity disclosure invalidates this packet.'};
 }
