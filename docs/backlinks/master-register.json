@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "141c9dc555a6c00511a1d4bdf52ee7356d76a20d",
+  "source_head": "1eeac8969f58b1e0c283e6efb6fc371a4f4ae387",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 240,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36.",
-    "normalized_channel_groups": 231,
+    "extracted_route_records": 264,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37.",
+    "normalized_channel_groups": 255,
     "states": {
-      "qualification_pending": 116,
+      "qualification_pending": 125,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 30,
-      "excluded_current_route": 20,
-      "editorial_hold": 43,
-      "research_only": 15,
-      "execution_blocked": 1,
+      "distribution_or_low_seo_priority": 31,
+      "excluded_current_route": 24,
+      "editorial_hold": 48,
+      "research_only": 19,
+      "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -726,6 +726,78 @@
     ],
     "downloadcrew.com": [
       "R240"
+    ],
+    "modelcontextprotocol.io": [
+      "R241"
+    ],
+    "glama.ai": [
+      "R242"
+    ],
+    "pulsemcp.com": [
+      "R243"
+    ],
+    "mcp.so": [
+      "R244"
+    ],
+    "mcpservers.org": [
+      "R245"
+    ],
+    "mcpmarket.com": [
+      "R246"
+    ],
+    "mcpdirectory.fyi": [
+      "R247"
+    ],
+    "pilotaitools.com": [
+      "R248"
+    ],
+    "aviation-links.co.uk": [
+      "R249"
+    ],
+    "globalair.com": [
+      "R250"
+    ],
+    "epicflightacademy.com": [
+      "R251"
+    ],
+    "thankatc.com": [
+      "R252"
+    ],
+    "flugzeuginfo.net": [
+      "R253"
+    ],
+    "crankyflier.com": [
+      "R254"
+    ],
+    "aviarank.com": [
+      "R255"
+    ],
+    "listenbrainz.org": [
+      "R256"
+    ],
+    "closingthegap.com": [
+      "R257"
+    ],
+    "assistivesoftware.amac.gatech.edu": [
+      "R258"
+    ],
+    "accesscomputing.uw.edu": [
+      "R259"
+    ],
+    "accessibility.com": [
+      "R260"
+    ],
+    "dirfile.com": [
+      "R261"
+    ],
+    "sooftware.com": [
+      "R262"
+    ],
+    "softwaredownloading.in": [
+      "R263"
+    ],
+    "majorgeeks.com": [
+      "R264"
     ]
   },
   "records": [
@@ -4989,6 +5061,414 @@
       "new_acquisition": false,
       "qualification": "Active editorial download site, general feedback form only. Dedicated editorial pitch permission, fee and anchors unverified.",
       "latest_qualification_source": "docs/backlinks/batch-36-native-distribution-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R241",
+      "channel": "Official MCP Registry",
+      "channel_group": "modelcontextprotocol.io",
+      "intake_url": "https://registry.modelcontextprotocol.io/",
+      "intake_host": "registry.modelcontextprotocol.io",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify existing registry entry first; published crate README marker, server schema, command arguments and actual clean install/stdio handshake. No duplicate publish.",
+      "source_evidence": "Official registry supports Cargo packages and published package README ownership marker. DIYPets main server.json and README marker already present, version 0.4.3. Exact live API lookup failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official registry supports Cargo packages and published package README ownership marker. DIYPets main server.json and README marker already present, version 0.4.3. Exact live API lookup failed.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R242",
+      "channel": "Glama DIYPets existing listing",
+      "channel_group": "glama.ai",
+      "intake_url": "https://glama.ai/mcp/servers/smresponsibilities/diypets",
+      "intake_host": "glama.ai",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Check canonical homepage destination and raw anchor, existing ownership/claim; no resubmission.",
+      "source_evidence": "Actual public DIYPets listing exists; existing distribution, not new acquired link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual public DIYPets listing exists; existing distribution, not new acquired link.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R243",
+      "channel": "PulseMCP",
+      "channel_group": "pulsemcp.com",
+      "intake_url": "https://www.pulsemcp.com/submit",
+      "intake_host": "www.pulsemcp.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "No direct submission or repeat outreach during pause; verify official registry status.",
+      "source_evidence": "Official submit page updated Sep 3 2026 pauses new and changed listings; promises automatic registry ingestion after reopening.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submit page updated Sep 3 2026 pauses new and changed listings; promises automatic registry ingestion after reopening.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R244",
+      "channel": "MCP.so",
+      "channel_group": "mcp.so",
+      "intake_url": "https://mcp.so/submit",
+      "intake_host": "mcp.so",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid links; only reconsider genuine free distribution if first-party policy changes.",
+      "source_evidence": "Current live form advertises $39 paid listing and followed project link; no free option exposed in retrieved form.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current live form advertises $39 paid listing and followed project link; no free option exposed in retrieved form.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R245",
+      "channel": "MCPServers.org",
+      "channel_group": "mcpservers.org",
+      "intake_url": "https://mcpservers.org/submit",
+      "intake_host": "mcpservers.org",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Free only; verify existing DIYPets listing, server functionality, exact link attributes; no paid acceleration.",
+      "source_evidence": "Official free $0 review within two weeks; accepts repo, website or docs, optional registry name; $39 premium followed link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free $0 review within two weeks; accepts repo, website or docs, optional registry name; $39 premium followed link.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R246",
+      "channel": "MCP Market",
+      "channel_group": "mcpmarket.com",
+      "intake_url": "https://mcpmarket.com/submit",
+      "intake_host": "mcpmarket.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm standard free review and existing listing, actual destination; no paid link.",
+      "source_evidence": "Live repo/remote MCP review form with contact; $29 upgrade with own-site Try Now link. Free review fee not explicitly established in retrieved section.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live repo/remote MCP review form with contact; $29 upgrade with own-site Try Now link. Free review fee not explicitly established in retrieved section.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R247",
+      "channel": "MCPDirectory FYI",
+      "channel_group": "mcpdirectory.fyi",
+      "intake_url": "https://mcpdirectory.fyi/support/articles/listings/submit-a-listing",
+      "intake_host": "mcpdirectory.fyi",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual MCP-specific intake, fee, policy and genuine peer listings; avoid link exchange.",
+      "source_evidence": "Oct24 help page says submit when enabled; references generic business address/place fields and owner permission.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Oct24 help page says submit when enabled; references generic business address/place fields and owner permission.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R248",
+      "channel": "Pilot AI Tools",
+      "channel_group": "pilotaitools.com",
+      "intake_url": "https://pilotaitools.com/submit",
+      "intake_host": "pilotaitools.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm passenger tool category fit; resolve Flight Sun Tracker accuracy/runtime gate, actual peer links, native duplicate and owner email.",
+      "source_evidence": "Official editor email intake and free listing confirmed, optional sponsorship separate. Aviation app directory 60 tools.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editor email intake and free listing confirmed, optional sponsorship separate. Aviation app directory 60 tools.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R249",
+      "channel": "AirNet Aviation Links",
+      "channel_group": "aviation-links.co.uk",
+      "intake_url": "https://www.aviation-links.co.uk/",
+      "intake_host": "www.aviation-links.co.uk",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only genuine aviation resource recommendation for readers, not SEO pitch; confirm software/travel category, accuracy, duplicates and owner consent.",
+      "source_evidence": "Updated Dec6 2026, free link suggestion via email; expressly rejects SEO emails. Optional reciprocal appreciation not mandatory.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Updated Dec6 2026, free link suggestion via email; expressly rejects SEO emails. Optional reciprocal appreciation not mandatory.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R250",
+      "channel": "GlobalAir Aviation Directory",
+      "channel_group": "globalair.com",
+      "intake_url": "https://www.globalair.com/directories/add.aspx",
+      "intake_host": "www.globalair.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual passenger-tool category/company fit, truthful required fields and privacy/owner review; no paid placement.",
+      "source_evidence": "Explicit free listing option with human review; requires company, city, country, phone/email, aviation category. $120/year bold optional.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Explicit free listing option with human review; requires company, city, country, phone/email, aviation category. $120/year bold optional.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R251",
+      "channel": "Epic Flight Academy resources",
+      "channel_group": "epicflightacademy.com",
+      "intake_url": "https://epicflightacademy.com/aviation-resources/",
+      "intake_host": "epicflightacademy.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine educational fit for validated sunlight model, no operational claims; fee, peer anchor and native duplicates.",
+      "source_evidence": "Official aviation educational resource directory invites website suggestions by email; actual aviation resources.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official aviation educational resource directory invites website suggestions by email; actual aviation resources.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R252",
+      "channel": "Thank ATC resources",
+      "channel_group": "thankatc.com",
+      "intake_url": "https://thankatc.com/resources",
+      "intake_host": "thankatc.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Audience fit, genuine public resource, actual intake/permission; no unsolicited generic pitch.",
+      "source_evidence": "Curated aviation resources with external SkyVector/ForeFlight destinations; no explicit submission path confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Curated aviation resources with external SkyVector/ForeFlight destinations; no explicit submission path confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R253",
+      "channel": "Flugzeuginfo aviation links",
+      "channel_group": "flugzeuginfo.net",
+      "intake_url": "https://www.flugzeuginfo.net/links_en.php",
+      "intake_host": "www.flugzeuginfo.net",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not exchange links for SEO; retain exclusion.",
+      "source_evidence": "Official only lists sites already linking back to it.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official only lists sites already linking back to it.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R254",
+      "channel": "Cranky Flier travel directory",
+      "channel_group": "crankyflier.com",
+      "intake_url": "https://crankyflier.com/directory/",
+      "intake_host": "crankyflier.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid placement; separate genuine editorial coverage only if invited and relevant.",
+      "source_evidence": "Official directory $25/year advertising; free airline/airport exception not applicable.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official directory $25/year advertising; free airline/airport exception not applicable.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R255",
+      "channel": "AviaRank",
+      "channel_group": "aviarank.com",
+      "intake_url": "https://aviarank.com/en/submit",
+      "intake_host": "aviarank.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Current Flight Sun Tracker not eligible; no relabeling.",
+      "source_evidence": "Official only aviation photo gallery/community recommendations, explicitly excludes trackers and personal blogs.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official only aviation photo gallery/community recommendations, explicitly excludes trackers and personal blogs.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R256",
+      "channel": "ListenBrainz add-data official",
+      "channel_group": "listenbrainz.org",
+      "intake_url": "https://listenbrainz.org/add-data/",
+      "intake_host": "listenbrainz.org",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "OmniScrobbler only if actual ListenBrainz support verified in released app; correct contribution route and prior listing check; no unsupported provider claim.",
+      "source_evidence": "Official page lists community listening submission tools and compatible clients; not same endpoint as R195 MusicBrainz External Resources.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official page lists community listening submission tools and compatible clients; not same endpoint as R195 MusicBrainz External Resources.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R257",
+      "channel": "Closing The Gap AT guide",
+      "channel_group": "closingthegap.com",
+      "intake_url": "https://www.closingthegap.com/submit-update/",
+      "intake_host": "www.closingthegap.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Clickless only with validated assistive use, limitations and user evidence; confirm fee/rights and actual external link.",
+      "source_evidence": "Official producer/company and product consideration route, resource directory over 1400 products; free current producer fee not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official producer/company and product consideration route, resource directory over 1400 products; free current producer fee not verified.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R258",
+      "channel": "Georgia Tech Assistive Software Knowledgebase",
+      "channel_group": "assistivesoftware.amac.gatech.edu",
+      "intake_url": "https://prod.assistivesoftware.amac.gatech.edu/custom-search",
+      "intake_host": "prod.assistivesoftware.amac.gatech.edu",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Genuine assistive benefit and accessibility user testing; actual suggestion mechanism, no invented university endorsement.",
+      "source_evidence": "University assistive software directory includes alternative input and motor-accessibility tools; no public intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "University assistive software directory includes alternative input and motor-accessibility tools; no public intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R259",
+      "channel": "AccessComputing UW",
+      "channel_group": "accesscomputing.uw.edu",
+      "intake_url": "https://accesscomputing.uw.edu/knowledge-base/where-can-i-learn-about-free-assistive-technology",
+      "intake_host": "accesscomputing.uw.edu",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Relevant educational resource and evidence only; no unsolicited backlink request.",
+      "source_evidence": "University knowledge-base references free assistive software lists; no explicit public intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "University knowledge-base references free assistive software lists; no explicit public intake.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R260",
+      "channel": "Accessibility.com",
+      "channel_group": "accessibility.com",
+      "intake_url": "https://www.accessibility.com/blog/free-and-open-source-applications-for-accessibility",
+      "intake_host": "www.accessibility.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Clickless accessibility case study only after real assistive testing and editor policy; not a compliance claim.",
+      "source_evidence": "Published article names peer keyboard overlay Hunt-n-Peck and OptiKey; no direct submission route established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Published article names peer keyboard overlay Hunt-n-Peck and OptiKey; no direct submission route established.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R261",
+      "channel": "DirFile",
+      "channel_group": "dirfile.com",
+      "intake_url": "https://www.dirfile.com/submit.php",
+      "intake_host": "www.dirfile.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm active recent reviews, fee, accurate PAD schema and real release, native duplicate and peer link.",
+      "source_evidence": "Live PAD file URL form, pure freeware only, rejects adware.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live PAD file URL form, pure freeware only, rejects adware.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R262",
+      "channel": "Sooftware",
+      "channel_group": "sooftware.com",
+      "intake_url": "https://www.sooftware.com/submit",
+      "intake_host": "www.sooftware.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm cost, activity, release verification, actual links and duplicates.",
+      "source_evidence": "Official PAD/manual submissions for Windows, Mac, Android; author/copyright owner required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official PAD/manual submissions for Windows, Mac, Android; author/copyright owner required.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R263",
+      "channel": "SoftwareDownloading India",
+      "channel_group": "softwaredownloading.in",
+      "intake_url": "https://softwaredownloading.in/add-your-software/",
+      "intake_host": "softwaredownloading.in",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify recent genuine reviews and safe download behavior, owner rights, exact peer anchors and native duplicates.",
+      "source_evidence": "Official standard free listing asks version, developer, website, download URL, requirements, license and screenshots; optional promotion.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official standard free listing asks version, developer, website, download URL, requirements, license and screenshots; optional promotion.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R264",
+      "channel": "MajorGeeks",
+      "channel_group": "majorgeeks.com",
+      "intake_url": "https://forums.majorgeeks.com/threads/can-i-submit-an-app.326463/",
+      "intake_host": "forums.majorgeeks.com",
+      "source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm current contact and no fee, actual release integrity and existing listing; owner review.",
+      "source_evidence": "Staff forum thread supplies software submission email in 2025; current official editorial intake and cost not reverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Staff forum thread supplies software submission email in 2025; current official editorial intake and cost not reverified.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
