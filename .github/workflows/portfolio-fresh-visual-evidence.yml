@@ -1,0 +1,128 @@
+name: Portfolio fresh visual evidence (audit only)
+on:
+  push:
+    branches: [audit/visual-capture-evidence-20261210]
+    paths: [.github/workflows/portfolio-fresh-visual-evidence.yml]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Fetch original project source
+        shell: bash
+        run: |
+          set -eu
+          mkdir -p /tmp/visual-capture/site /tmp/visual-capture/out
+          cd /tmp/visual-capture
+          for repo in Gamehub Wordle Postie Ingestion-Tool jobscraper_hourly Xeno2; do
+            git clone --depth 1 "https://github.com/smresponsibilities/$repo.git" "$repo" &
+          done
+          wait
+          for repo in Gamehub Wordle Postie Ingestion-Tool jobscraper_hourly Xeno2; do
+            git -C "$repo" rev-parse HEAD | xargs printf "$repo %s\n" >> out/source-commits.txt
+          done
+          ln -s ../Gamehub site/gamehub
+          ln -s ../Postie site/postie
+          ln -s ../Wordle/web site/wordle-simulator
+          printf '{"project":"Postie","environment":"local demonstration","status":"ok"}\n' > site/postie-demo.json
+          npm install --prefix /tmp/visual-capture playwright --no-audit --no-fund
+          /tmp/visual-capture/node_modules/.bin/playwright install chromium
+          (cd site && python3 -m http.server 8765 > /tmp/visual-static.log 2>&1) &
+      - name: Start actual application frontends
+        shell: bash
+        run: |
+          cd /tmp/visual-capture
+          (cd Ingestion-Tool/client && npm install --no-audit --no-fund && npm run dev -- --host 127.0.0.1 --port 8766) > /tmp/visual-ingestion.log 2>&1 &
+          (cd jobscraper_hourly/web && npm install --no-audit --no-fund && NEXT_PUBLIC_REPO=smresponsibilities/jobscraper_hourly npm run dev -- --hostname 127.0.0.1 --port 8767) > /tmp/visual-jobs.log 2>&1 &
+          # Shopify is a local-only fixture capture, never a real customer account.
+          (cd Xeno2 && npm install --no-audit --no-fund && NEXT_PUBLIC_SUPABASE_URL=https://example.invalid NEXT_PUBLIC_SUPABASE_ANON_KEY=local-fixture-only npm run dev -- --hostname 127.0.0.1 --port 8768) > /tmp/visual-shopify.log 2>&1 &
+      - name: Capture original application interfaces
+        shell: bash
+        run: |
+          cd /tmp/visual-capture
+          cat > capture.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+          const records=[];
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          async function ready(port) {
+            for(let i=0;i<90;i++){
+              try{await fetch('http://127.0.0.1:'+port,{signal:AbortSignal.timeout(1500)});return;}catch{}
+              await sleep(1000);
+            }
+            throw Error('Local frontend unavailable: '+port);
+          }
+          async function capture(id, url, scenario, action, setup) {
+            const p=await browser.newPage({viewport:{width:1280,height:850},deviceScaleFactor:2,reducedMotion:'reduce'});
+            try {
+              if(setup) await setup(p);
+              await p.goto(url,{waitUntil:'domcontentloaded',timeout:90000});
+              await action(p);
+              await p.evaluate(()=>document.fonts.ready);
+              await p.screenshot({path:'out/'+id+'.png',animations:'disabled'});
+              records.push({id,url,scenario,status:'captured',width:2560,height:1700});
+            }catch(e){records.push({id,url,scenario,status:'blocked',reason:String(e).slice(0,400)});}
+            finally{await p.close();fs.writeFileSync('out/capture-manifest.json',JSON.stringify(records,null,2));}
+          }
+          await ready(8765);
+          await capture('012-gamehub-hangman','http://127.0.0.1:8765/gamehub/','Actual Gamehub local browser app; Hangman in progress',async p=>{
+            await p.getByRole('button',{name:'Guest',exact:true}).click();
+            await p.getByRole('button',{name:'2: Hangman',exact:true}).click();
+            for(const letter of ['e','a']){await p.locator('#term-input').fill(letter);await p.getByRole('button',{name:'Send',exact:true}).click();}
+            await p.locator('#term-body').getByText('Letters guessed: ea',{exact:true}).waitFor();
+          });
+          await capture('010-postie-response','http://127.0.0.1:8765/postie/','Actual Postie; real HTTP GET against local static JSON test endpoint, not live service data',async p=>{
+            await p.locator('#url').fill('http://127.0.0.1:8765/postie-demo.json');
+            await p.getByRole('button',{name:/^Send/}).click();
+            await p.locator('#status').getByText(/200/).waitFor({timeout:15000});
+            await p.locator('#responseBodyContent').getByText(/local demonstration/).waitFor({timeout:15000});
+          });
+          await capture('014-wordle-wasm','http://127.0.0.1:8765/wordle-simulator/','Actual C/Wasm browser simulator; repository test word APPLE, played CRANE and SLATE',async p=>{
+            await p.locator('#stdout-window').getByText(/WebAssembly module loaded/).waitFor({timeout:20000});
+            await p.locator('#btn-custom-mode').click();
+            await p.locator('[data-word="APPLE"]').click();
+            if(await p.locator('#btn-apply-custom-word').isVisible())await p.locator('#btn-apply-custom-word').click();
+            for(const word of ['CRANE','SLATE']){for(const c of word)await p.keyboard.press(c);await p.keyboard.press('Enter');await sleep(300);}
+            await p.locator('#grid-container').getByText('C',{exact:true}).first().waitFor();
+          });
+          await Promise.all([
+            (async()=>{try{await ready(8766);await capture('006-clickhouse-import','http://127.0.0.1:8766/','Actual application import workflow; no database connection or ingestion claimed',async p=>{
+              await p.getByRole('heading',{name:'Flat File',exact:true}).click();
+              await p.getByRole('button',{name:'Continue',exact:true}).click();
+              await p.waitForURL('**/file-to-clickhouse');
+              await p.getByText(/ClickHouse/).first().waitFor();
+            });}catch(e){records.push({id:'006-clickhouse-import',status:'blocked',reason:String(e)});}})(),
+            (async()=>{try{await ready(8767);await capture('008-jobscraper-catalogue','http://127.0.0.1:8767/','Actual public jobs catalogue, real data branch; no applications sent',async p=>{
+              await p.locator('li.job').first().waitFor({timeout:90000});
+              await p.evaluate(()=>window.scrollTo(0,0));
+            });}catch(e){records.push({id:'008-jobscraper-catalogue',status:'blocked',reason:String(e)});}})(),
+            (async()=>{try{await ready(8768);await capture('005-shopify-dashboard','http://127.0.0.1:8768/dashboard','Actual UI with zero-store test state and original repository mock customer endpoint; not real merchant metrics',async p=>{
+              await p.getByText(/Total Revenue/i).first().waitFor({timeout:90000});
+              await p.getByText(/Sarah/i).first().waitFor({timeout:30000});
+            },async p=>{
+              await p.route('https://example.invalid/**',r=>r.abort());
+              await p.route('**/api/insights/kpis',r=>r.fulfill({json:{totalRevenue:0,totalOrders:0,totalCustomers:0,averageOrderValue:0,source:'empty-store-test'}}));
+              await p.route('**/api/insights/orders-over-time?*',r=>r.fulfill({json:[]}));
+              await p.route('**/api/insights/top-customers',async r=>{
+                const f=await r.fetch({url:'http://127.0.0.1:8768/api/insights/top-customers/mock'});
+                await r.fulfill({response:f});
+              });
+              await p.route('**/api/**',r=>{const url=r.request().url();if(url.includes('/api/insights/'))return r.fallback();return r.abort();});
+            });}catch(e){records.push({id:'005-shopify-dashboard',status:'blocked',reason:String(e)});}})()
+          ]);
+          await browser.close();
+          fs.writeFileSync('out/capture-manifest.json',JSON.stringify(records,null,2));
+          console.log(JSON.stringify(records,null,2));
+          JS
+          node capture.mjs
+      - name: Upload lossless capture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-application-captures
+          path: /tmp/visual-capture/out/
+          if-no-files-found: warn
+          retention-days: 7
