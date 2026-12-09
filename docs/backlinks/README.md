@@ -16,6 +16,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 09: independent editorials and galleries](batch-09-independent-editorial-and-galleries.md): free developer directories, verified peer anchors and GitHub Pages contribution candidate.
 - [Batch 10: GitHub gallery preflight](batch-10-github-gallery-preflight.md): complete source-entry scan, activity and schema prechecks, actual execution blockers.
 - [Batch 11: gallery rules and queue](batch-11-gallery-rules-and-queue.md): activity, owner-only intake and peer-link evidence.
+- [Batch 12: editorial and university routes](batch-12-editorial-and-university.md): author-link evidence, publication rules and realistic topic proposals.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
