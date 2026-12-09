@@ -78,6 +78,7 @@ const structuredData = {
           id="btn-view-daily"
           role="tab"
           aria-selected="false"
+          tabindex="-1"
           aria-controls="view-panel-daily"
         >
 
@@ -106,7 +107,7 @@ const structuredData = {
       <div class="timeline-scroll">
         <div class="timeline" id="timeline-list">
           {initialPosts.map(post => (
-            <div class={`timeline-item ${post.easterEgg ? "has-egg" : ""}`} id={post.entryId} data-search={post.content || ""}>
+            <div class={`timeline-item ${post.easterEgg ? "has-egg" : ""}`} id={post.entryId} data-day={post.day} data-search={post.content || ""}>
               <div class="timeline-marker"></div>
               <details class="timeline-content">
                 <summary>
@@ -116,7 +117,7 @@ const structuredData = {
                     ) : post.date}
                   </span>
                   <h3>Day {post.day}</h3>
-                  {post.easterEgg && <span class="egg-badge">Archive note</span>}
+                  {post.contentStatus === "editorial_summary" && <span class="egg-badge">Editorial summary</span>}{post.easterEgg && <span class="egg-badge">Archive note</span>}
                 </summary>
                 <div class="expanded">
                   <p class="post-text">{post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' ').slice(0, 150)}...</p>
@@ -351,6 +352,7 @@ const structuredData = {
         const itemEl = document.createElement('div');
         itemEl.className = `timeline-item ${post.easterEgg ? 'has-egg' : ''}`;
         itemEl.id = post.entryId;
+        itemEl.dataset.day = String(post.day);
         itemEl.dataset.search = post.searchText || "";
 
         const marker = document.createElement('div');
@@ -377,6 +379,12 @@ const structuredData = {
         h3.textContent = `Day ${post.day}`;
         summary.appendChild(h3);
 
+        if (post.contentStatus === 'editorial_summary') {
+          const summaryBadge = document.createElement('span');
+          summaryBadge.className = 'egg-badge';
+          summaryBadge.textContent = 'Editorial summary';
+          summary.appendChild(summaryBadge);
+        }
         if (post.easterEgg) {
           const eggBadge = document.createElement('span');
           eggBadge.className = 'egg-badge';
@@ -437,6 +445,8 @@ const structuredData = {
 
     function switchView(mode: 'centuries' | 'daily') {
       if (mode === 'centuries') {
+        if (btnCenturies) btnCenturies.tabIndex = 0;
+        if (btnDaily) btnDaily.tabIndex = -1;
         btnCenturies?.classList.add('is-active');
         btnCenturies?.setAttribute('aria-selected', 'true');
         btnDaily?.classList.remove('is-active');
@@ -444,6 +454,8 @@ const structuredData = {
         if (panelCenturies) panelCenturies.hidden = false;
         if (panelDaily) panelDaily.hidden = true;
       } else {
+        if (btnCenturies) btnCenturies.tabIndex = -1;
+        if (btnDaily) btnDaily.tabIndex = 0;
         btnDaily?.classList.add('is-active');
         btnDaily?.setAttribute('aria-selected', 'true');
         btnCenturies?.classList.remove('is-active');
@@ -456,6 +468,14 @@ const structuredData = {
 
     btnCenturies?.addEventListener('click', () => switchView('centuries'));
     btnDaily?.addEventListener('click', () => switchView('daily'));
+
+    for (const button of [btnCenturies, btnDaily]) button?.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'centuries' : event.key === 'End' ? 'daily' : button === btnCenturies ? 'daily' : 'centuries';
+      switchView(next);
+      (next === 'centuries' ? btnCenturies : btnDaily)?.focus();
+    });
 
     // If direct link to specific day (e.g. #day-500), switch to daily view and hydrate
     if (window.location.hash && window.location.hash.startsWith('#day-')) {
@@ -482,10 +502,11 @@ const structuredData = {
         hydrateRemaining();
         const items = document.querySelectorAll('.timeline-item');
         const q = (e.target as HTMLInputElement).value.normalize('NFKC').trim().toLowerCase();
+        const exactDay = q.match(/^#?day[\\s:-]*(\\d+)$/i);
         let visible = 0;
         items.forEach(item => {
           const text = ((item.textContent || '') + ' ' + ((item as HTMLElement).dataset.search || '')).normalize('NFKC').toLowerCase();
-          const match = !q || text.includes(q);
+          const match = exactDay ? (item as HTMLElement).dataset.day === String(Number(exactDay[1])) : !q || text.includes(q);
           (item as HTMLElement).style.display = match ? '' : 'none';
           if (match) visible++;
         });

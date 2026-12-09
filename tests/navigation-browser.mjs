@@ -8,8 +8,10 @@ const out = 'artifacts/navigation/' + (baseline ? 'before' : 'after') + '/' + en
 await mkdir(out, {recursive:true});
 const browser = await { chromium, firefox, webkit }[engine].launch();
 const results = [];
+const posts = JSON.parse(await readFile('src/data/linkedin-posts.json','utf8'));
+const editorial = baseline ? null : JSON.parse(await readFile('src/data/timeline-editorial.json','utf8'));
 const widths = [320,375,390,430,768,1024,1440,1920];
-const routes = ['/', '/projects/', '/blog/', '/blog/timeline/', '/blog/milestones/', '/blog/archive/', '/timelines/', '/resume/', '/wordle-simulator/', '/productivity-caller-simulator/', '/clickless/', '/linkedin-business-card-animation/', '/Postie/', '/FEETODOWEBSITE/', '/Gamehub/', '/Wordle/', '/bouquet/'];
+const routes = ['/', '/projects/', '/blog/', '/blog/timeline/', '/blog/milestones/', '/blog/day-1200/', '/blog/day-1241/', '/blog/day-632/', '/blog/archive/', '/timelines/', '/resume/', '/wordle-simulator/', '/productivity-caller-simulator/', '/clickless/', '/linkedin-business-card-animation/', '/Postie/', '/FEETODOWEBSITE/', '/Gamehub/', '/Wordle/', '/bouquet/'];
 for (const prefix of ['projects','blog/archive','blog/month']) {
   for (const dir of await readdir('dist/'+prefix,{withFileTypes:true})) {
     if (dir.isDirectory() && await stat('dist/'+prefix+'/'+dir.name+'/index.html').then(x=>x.isFile(),()=>false)) routes.push('/'+prefix+'/'+dir.name+'/');
@@ -17,7 +19,8 @@ for (const prefix of ['projects','blog/archive','blog/month']) {
 }
 const cases = widths.flatMap(width=>[1,2].map(dpr=>({route:'/projects/postie/',width,height:width<768?844:900,dpr,capture:true})));
 cases.push({route:'/projects/postie/',width:844,height:390,dpr:2,capture:true},{route:'/projects/postie/',width:320,height:844,dpr:2,enlarge:true,capture:true});
-if (!baseline) for (const route of new Set(routes)) for (const width of [390,1440]) cases.push({route,width,height:900,dpr:1});
+if (!baseline) for (const route of new Set(routes)) for (const width of [390,1440]) cases.push({route,width,height:900,dpr:1,capture:['/blog/timeline/','/blog/milestones/','/blog/archive/','/blog/archive/1101-1200/'].includes(route)});
+if (!baseline) for (const width of [320,375,430,768,1024,1920]) cases.push({route:'/blog/timeline/',width,height:900,dpr:2,capture:true});
 try {
   for (const c of cases) {
     const page = await browser.newPage({viewport:{width:c.width,height:c.height},deviceScaleFactor:c.dpr, reducedMotion:'reduce'});
@@ -64,6 +67,39 @@ try {
         await drawer.waitFor({state:'hidden',timeout:4000});
         if(!baseline && !await toggle.evaluate(el=>el===document.activeElement))row.issues.push('focus not restored');
       } else row.independentNavigation=true;
+      if (!baseline && editorial && (c.route === '/blog/timeline/' || c.route === '/blog/archive/' || /^\/blog\/archive\/\d+-\d+\/$/.test(c.route))) {
+        const cards = page.locator('.chapter-card');
+        const match = c.route.match(/archive\/(\d+)-/);
+        const expected = match ? editorial.chapters.filter(x=>x.lo===Number(match[1])) : editorial.chapters;
+        assert.equal(await cards.count(),expected.length,'Chapter card count');
+        for (const chapter of expected) {
+          const card = cards.filter({has:page.locator('.chapter-title').filter({hasText:chapter.title})});
+          assert.equal(await card.count(),1,'Reviewed chapter title '+chapter.lo);
+          assert.equal((await card.locator('.chapter-description').textContent()).trim(),chapter.recap);
+          assert.ok(await card.evaluate(el=>{const box=el.getBoundingClientRect();const copy=el.querySelector('.chapter-copy').getBoundingClientRect();return copy.top>=box.top-2&&copy.bottom<=box.bottom+2&&copy.left>=box.left-2&&copy.right<=box.right+2;}),'Chapter copy clipped '+chapter.lo);
+        }
+        if(c.capture) await page.screenshot({path:out+'/chapters-'+c.route.replaceAll('/','_')+'-'+c.width+'.png'});
+      }
+      if (!baseline && c.route === '/blog/timeline/') {
+        await page.locator('#btn-view-centuries').focus();
+        await page.keyboard.press('ArrowRight');
+        await page.locator('#view-panel-daily').waitFor({state:'visible'});
+        assert.equal(await page.locator('.timeline-item').count(),posts.length,'All journal records hydrated');
+        const ids = await page.locator('.timeline-item').evaluateAll(els=>els.map(x=>x.id));
+        assert.equal(new Set(ids).size,ids.length,'Daily feed duplicate DOM IDs');
+        const search=page.locator('#timeline-search');
+        await search.fill('day 632');
+        assert.equal(await page.locator('.timeline-item:visible').count(),2,'Same-day posts retained');
+        await search.fill('day 1200');
+        assert.equal(await page.locator('.timeline-item:visible').count(),1,'Exact day filtering');
+        assert.ok(await page.locator('#day-1200').isVisible());
+        assert.ok((await page.locator('#day-1200').textContent()).includes('Editorial summary'));
+        await search.fill('day 345');
+        assert.equal(await page.locator('.timeline-item:visible').count(),0,'Missing day must not invent a post');
+        await search.fill('spice things up');
+        assert.ok(await page.locator('#day-100').isVisible(),'Search must match original text beyond the preview');
+        if(c.capture) await page.screenshot({path:out+'/timeline-search-'+c.width+'.png'});
+      }
       row.pageOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
     } catch(e){row.issues.push(String(e));}
     results.push(row); await page.close();
