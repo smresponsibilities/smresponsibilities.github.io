@@ -107,3 +107,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 57: review-directory screening](batch-57-review-directory-screening.md): 22 routes, G2 ecosystem grouping and vendor gates.
 
 - [Batch 57 supplement: specialist open-source and editorial](batch-57-specialist-open-source-editorial.md): 12 screens, explicit free rules and two confirmed alias exclusions.
+
+- [Batch 57: review-directory and publisher audit](batch-57-review-directory-and-publisher-audit.md): 29 screened routes, alias reconciliation and review integrity rules.

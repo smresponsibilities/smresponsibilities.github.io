@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "9c5c5f3ed46f5bbe1f50ba7e7599a9075860b9ba",
+  "source_head": "6c436ed242d74134f637246084f65912a988b3f0",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 688,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded.",
-    "normalized_channel_groups": 663,
+    "extracted_route_records": 717,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers).",
+    "normalized_channel_groups": 689,
     "states": {
-      "qualification_pending": 238,
+      "qualification_pending": 244,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 63,
-      "excluded_current_route": 79,
-      "editorial_hold": 122,
-      "research_only": 156,
-      "execution_blocked": 14,
+      "distribution_or_low_seo_priority": 65,
+      "excluded_current_route": 86,
+      "editorial_hold": 123,
+      "research_only": 167,
+      "execution_blocked": 16,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1960,7 +1960,8 @@
       "R660"
     ],
     "serchen.com": [
-      "R661"
+      "R661",
+      "R706"
     ],
     "featuredcustomers.com": [
       "R662"
@@ -1974,7 +1975,8 @@
     "g2.com": [
       "R665",
       "R666",
-      "R669"
+      "R669",
+      "R689"
     ],
     "financesonline.com": [
       "R667"
@@ -1986,7 +1988,8 @@
       "R670"
     ],
     "peerspot.com": [
-      "R671"
+      "R671",
+      "R701"
     ],
     "softwarefinder.com": [
       "R672"
@@ -2038,6 +2041,84 @@
     ],
     "fsf.org": [
       "R688"
+    ],
+    "techimply.com": [
+      "R690"
+    ],
+    "slant.co": [
+      "R691"
+    ],
+    "selecthub.com": [
+      "R692"
+    ],
+    "b2bstack.com.br": [
+      "R693"
+    ],
+    "trustedrevie.ws": [
+      "R694"
+    ],
+    "trustpilot.com": [
+      "R695"
+    ],
+    "smartcustomer.com": [
+      "R696"
+    ],
+    "expertinsights.com": [
+      "R697"
+    ],
+    "cloudwards.net": [
+      "R698"
+    ],
+    "merchantmaverick.com": [
+      "R699"
+    ],
+    "softwareconnect.com": [
+      "R700"
+    ],
+    "sonary.com": [
+      "R702"
+    ],
+    "technologycounter.com": [
+      "R703"
+    ],
+    "betterbuys.com": [
+      "R704"
+    ],
+    "marketsandmarkets.com": [
+      "R705"
+    ],
+    "saaslist.com": [
+      "R707"
+    ],
+    "cloudratings.com": [
+      "R708"
+    ],
+    "theiphoneappreview.com": [
+      "R709"
+    ],
+    "androidappsreview.com": [
+      "R710"
+    ],
+    "discovercrm.com": [
+      "R711"
+    ],
+    "revleads.com": [
+      "R712"
+    ],
+    "indiegamereviewer.com": [
+      "R713"
+    ],
+    "suitapp.de": [
+      "R714"
+    ],
+    "apptooltester.com": [
+      "R715"
+    ],
+    "best-alternatives.com": [
+      "R716"
+    ],
+    "applensy.com": [
+      "R717"
     ]
   },
   "records": [
@@ -14174,6 +14255,528 @@
       "qualification": "Known GNU/FSF directory documented in Producing Open Source Software, but direct official participation page retrieval failed. No current intake verification; not certified unavailable.",
       "latest_qualification_source": "docs/backlinks/batch-57-specialist-open-source-editorial.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R689",
+      "channel": "GetApp",
+      "channel_group": "g2.com",
+      "intake_url": "https://www.getapp.com/resources/how-we-ensure-transparency/",
+      "intake_host": "www.getapp.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official transparency page states free vendor profiles independent of lead generation purchases; vendor terms https://www.getapp.com/vendor_terms_of_use/ identify G2, Capterra and Software Advice entities. Shared publisher group; actual B2B fit and vendor profile path pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official transparency page states free vendor profiles independent of lead generation purchases; vendor terms https://www.getapp.com/vendor_terms_of_use/ identify G2, Capterra and Software Advice entities. Shared publisher group; actual B2B fit and vendor profile path pending.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0265"
+    },
+    {
+      "id": "R690",
+      "channel": "TechImply",
+      "channel_group": "techimply.com",
+      "intake_url": "https://www.techimply.com/why-get-listed",
+      "intake_host": "www.techimply.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official free listing policy and registration fields include organization, website and contact. B2B product categorization and raw anchor not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free listing policy and registration fields include organization, website and contact. B2B product categorization and raw anchor not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0268"
+    },
+    {
+      "id": "R691",
+      "channel": "Slant",
+      "channel_group": "slant.co",
+      "intake_url": "https://www.slant.co/help",
+      "intake_host": "www.slant.co",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Official help expressly prohibits professionally affiliated users adding or editing their own or competitors' products outside comments; no self-listing or promotional commenting.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official help expressly prohibits professionally affiliated users adding or editing their own or competitors' products outside comments; no self-listing or promotional commenting.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0270"
+    },
+    {
+      "id": "R692",
+      "channel": "SelectHub",
+      "channel_group": "selecthub.com",
+      "intake_url": "https://www.selecthub.com/seller/",
+      "intake_host": "www.selecthub.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Seller partnership for software purchase leads; vendor portal https://vendors.selecthub.com/session/new requires sign-in. Free standalone listing not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Seller partnership for software purchase leads; vendor portal https://vendors.selecthub.com/session/new requires sign-in. Free standalone listing not established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0272"
+    },
+    {
+      "id": "R693",
+      "channel": "B2B Stack",
+      "channel_group": "b2bstack.com.br",
+      "intake_url": "https://www.b2bstack.com.br/duvidas",
+      "intake_host": "www.b2bstack.com.br",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official FAQ describes software suggestion with name, URL, category and description, followed by review. Brazilian B2B audience; fee not explicit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ describes software suggestion with name, URL, category and description, followed by review. Brazilian B2B audience; fee not explicit.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0273"
+    },
+    {
+      "id": "R694",
+      "channel": "Trusted Reviews",
+      "channel_group": "trustedrevie.ws",
+      "intake_url": "https://trustedrevie.ws/add-company",
+      "intake_host": "trustedrevie.ws",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Add company redirects to sign-in. Homepage displays recovery-service-style customer review text; quality and authenticity require scrutiny, not endorsement. No SEO priority.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Add company redirects to sign-in. Homepage displays recovery-service-style customer review text; quality and authenticity require scrutiny, not endorsement. No SEO priority.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0278"
+    },
+    {
+      "id": "R695",
+      "channel": "Trustpilot",
+      "channel_group": "trustpilot.com",
+      "intake_url": "https://help.trustpilot.com/s/article/Claim-your-business-profile?language=en_US",
+      "intake_host": "help.trustpilot.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Authorized genuine business profile only, no fabricated reviews; verify terms, duplicate and owner approval.",
+      "source_evidence": "Free business profile with active website per official help; genuine customer reviews only, not generic developer gallery or guaranteed followed link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free business profile with active website per official help; genuine customer reviews only, not generic developer gallery or guaranteed followed link.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0284"
+    },
+    {
+      "id": "R696",
+      "channel": "SmartCustomer (Sitejabber)",
+      "channel_group": "smartcustomer.com",
+      "intake_url": "https://biz.smartcustomer.com/register",
+      "intake_host": "biz.smartcustomer.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Authorized genuine business profile only, no fabricated reviews; verify terms, duplicate and owner approval.",
+      "source_evidence": "Sitejabber root redirects to SmartCustomer. Official FAQ https://www.smartcustomer.com/faq confirms free business profile and anti-manipulation rules. Genuine authorized business only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Sitejabber root redirects to SmartCustomer. Official FAQ https://www.smartcustomer.com/faq confirms free business profile and anti-manipulation rules. Genuine authorized business only.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0290"
+    },
+    {
+      "id": "R697",
+      "channel": "Expert Insights",
+      "channel_group": "expertinsights.com",
+      "intake_url": "https://expertinsights.com/",
+      "intake_host": "expertinsights.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Live cybersecurity and enterprise cloud IT research publication; no current named project in covered security categories and no free submission proven.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live cybersecurity and enterprise cloud IT research publication; no current named project in covered security categories and no free submission proven.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0293"
+    },
+    {
+      "id": "R698",
+      "channel": "Cloudwards",
+      "channel_group": "cloudwards.net",
+      "intake_url": "https://www.cloudwards.net/",
+      "intake_host": "www.cloudwards.net",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live expert software and privacy review publication focused on VPN, storage, backup, passwords and project management. No direct self-listing verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live expert software and privacy review publication focused on VPN, storage, backup, passwords and project management. No direct self-listing verified.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0296"
+    },
+    {
+      "id": "R699",
+      "channel": "Merchant Maverick",
+      "channel_group": "merchantmaverick.com",
+      "intake_url": "https://www.merchantmaverick.com/",
+      "intake_host": "www.merchantmaverick.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Live small business payments, POS, finance and merchant reviews; no genuine named payment or POS product demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live small business payments, POS, finance and merchant reviews; no genuine named payment or POS product demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0298"
+    },
+    {
+      "id": "R700",
+      "channel": "Software Connect",
+      "channel_group": "softwareconnect.com",
+      "intake_url": "https://softwareconnect.com/",
+      "intake_host": "softwareconnect.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Live advisor-based ERP, inventory, maintenance and manufacturing software buyer service; no current matching product or free intake demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live advisor-based ERP, inventory, maintenance and manufacturing software buyer service; no current matching product or free intake demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0299"
+    },
+    {
+      "id": "R701",
+      "channel": "IT Central Station (PeerSpot alias)",
+      "channel_group": "peerspot.com",
+      "intake_url": "https://itcentralstation.com/",
+      "intake_host": "itcentralstation.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Observed redirect to https://www.peerspot.com/; existing R671. Alias reconciliation only, not independent publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Observed redirect to https://www.peerspot.com/; existing R671. Alias reconciliation only, not independent publisher.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0301"
+    },
+    {
+      "id": "R702",
+      "channel": "Sonary",
+      "channel_group": "sonary.com",
+      "intake_url": "https://sonary.com/",
+      "intake_host": "sonary.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live small business comparison site discloses provider commissions. No free self-listing established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live small business comparison site discloses provider commissions. No free self-listing established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0302"
+    },
+    {
+      "id": "R703",
+      "channel": "TechnologyCounter",
+      "channel_group": "technologycounter.com",
+      "intake_url": "https://vendor.technologycounter.com/software-listing/free-listing",
+      "intake_host": "vendor.technologycounter.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official free software listing page and vendor profile options; actual suitable B2B category, duplicate and raw link pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free software listing page and vendor profile options; actual suitable B2B category, duplicate and raw link pending.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0303"
+    },
+    {
+      "id": "R704",
+      "channel": "BetterBuys",
+      "channel_group": "betterbuys.com",
+      "intake_url": "https://www.betterbuys.com/",
+      "intake_host": "www.betterbuys.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live editorial business software directory across 26 categories, independent recognition claim. No direct free listing verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live editorial business software directory across 26 categories, independent recognition claim. No direct free listing verified.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0304"
+    },
+    {
+      "id": "R705",
+      "channel": "360Quadrants",
+      "channel_group": "marketsandmarkets.com",
+      "intake_url": "https://www.360quadrants.com/",
+      "intake_host": "www.360quadrants.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official identifies MarketsandMarkets research methodology and analyst-driven market benchmarking. No free project intake established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official identifies MarketsandMarkets research methodology and analyst-driven market benchmarking. No free project intake established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0305"
+    },
+    {
+      "id": "R706",
+      "channel": "Serchen UK",
+      "channel_group": "serchen.com",
+      "intake_url": "https://www.serchen.co.uk/get-listed",
+      "intake_host": "www.serchen.co.uk",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Official UK claim-or-create listing form links seller guides at serchen.com. Shared service with R661; not independent publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official UK claim-or-create listing form links seller guides at serchen.com. Shared service with R661; not independent publisher.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0307"
+    },
+    {
+      "id": "R707",
+      "channel": "SaaSList",
+      "channel_group": "saaslist.com",
+      "intake_url": "https://saaslist.com/advertise/",
+      "intake_host": "saaslist.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live software comparison site; vendor link leads to advertising/lead generation page. No free listing established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live software comparison site; vendor link leads to advertising/lead generation page. No free listing established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0309"
+    },
+    {
+      "id": "R708",
+      "channel": "Cloud Ratings",
+      "channel_group": "cloudratings.com",
+      "intake_url": "https://cloudratings.com/",
+      "intake_host": "cloudratings.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live analyst quadrants for marketing, sales, finance; no public software submission route identified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live analyst quadrants for marketing, sales, finance; no public software submission route identified.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0310"
+    },
+    {
+      "id": "R709",
+      "channel": "The iPhone App Review",
+      "channel_group": "theiphoneappreview.com",
+      "intake_url": "https://theiphoneappreview.com/submit-your-app/",
+      "intake_host": "theiphoneappreview.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Homepage displays unrelated gambling outbound links; submission link returns directory index rather than form. Exclude due to quality and broken intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage displays unrelated gambling outbound links; submission link returns directory index rather than form. Exclude due to quality and broken intake.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0313"
+    },
+    {
+      "id": "R710",
+      "channel": "Android Apps Review",
+      "channel_group": "androidappsreview.com",
+      "intake_url": "https://www.androidappsreview.com/submit-your-android-app/",
+      "intake_host": "www.androidappsreview.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Resolve direct accessibility, active intake and actual terms before any further action.",
+      "source_evidence": "Indexed first-party submit page exists but direct page and root inaccessible. Current terms, fees and editorial quality cannot be verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party submit page exists but direct page and root inaccessible. Current terms, fees and editorial quality cannot be verified.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0314"
+    },
+    {
+      "id": "R711",
+      "channel": "Discover CRM",
+      "channel_group": "discovercrm.com",
+      "intake_url": "https://discovercrm.com/",
+      "intake_host": "discovercrm.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Live specialist CRM implementation and selection publication; no matching CRM product established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live specialist CRM implementation and selection publication; no matching CRM product established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0316"
+    },
+    {
+      "id": "R712",
+      "channel": "SoftwareSelect (Revleads redirect)",
+      "channel_group": "revleads.com",
+      "intake_url": "https://vendor.revleads.com/",
+      "intake_host": "vendor.revleads.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Resolve direct accessibility, active intake and actual terms before any further action.",
+      "source_evidence": "Observed vendor.softwareselect.com redirects to vendor.revleads.com, no readable page content; free listing and ownership relationship not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Observed vendor.softwareselect.com redirects to vendor.revleads.com, no readable page content; free listing and ownership relationship not established.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0317"
+    },
+    {
+      "id": "R713",
+      "channel": "Indie Game Reviewer",
+      "channel_group": "indiegamereviewer.com",
+      "intake_url": "https://indiegamereviewer.com/contact-indie-game-reviewer/",
+      "intake_host": "indiegamereviewer.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Indexed official contact page states submission does not guarantee coverage. Direct retrieval failed; verify current editorial policy and actual game fit before contact.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official contact page states submission does not guarantee coverage. Direct retrieval failed; verify current editorial policy and actual game fit before contact.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0318"
+    },
+    {
+      "id": "R714",
+      "channel": "suitApp",
+      "channel_group": "suitapp.de",
+      "intake_url": "https://suitapp.de/",
+      "intake_host": "suitapp.de",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live German business software catalog reports 1906 tools, 156 categories. No direct free vendor intake verified; genuine German audience relevance needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live German business software catalog reports 1906 tools, 156 categories. No direct free vendor intake verified; genuine German audience relevance needed.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0319"
+    },
+    {
+      "id": "R715",
+      "channel": "AppToolTester",
+      "channel_group": "apptooltester.com",
+      "intake_url": "https://apptooltester.com/",
+      "intake_host": "apptooltester.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit unless genuine product fit and policies change; no prohibited self-promotion.",
+      "source_evidence": "Live comparison site for app builders, not reviews of arbitrary mobile apps. No matching app-builder product demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live comparison site for app builders, not reviews of arbitrary mobile apps. No matching app-builder product demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0321"
+    },
+    {
+      "id": "R716",
+      "channel": "Best Alternatives",
+      "channel_group": "best-alternatives.com",
+      "intake_url": "https://best-alternatives.com/",
+      "intake_host": "best-alternatives.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Live comparison/blog site visible posts dated 2023–24, no public free submission found; active editorial intake unproven.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live comparison/blog site visible posts dated 2023–24, no public free submission found; active editorial intake unproven.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0322"
+    },
+    {
+      "id": "R717",
+      "channel": "AppLensy",
+      "channel_group": "applensy.com",
+      "intake_url": "https://applensy.com/submit",
+      "intake_host": "applensy.com",
+      "source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm project fit, free/no reciprocal terms, native duplicate, actual ordinary peer anchors and owner approval.",
+      "source_evidence": "Indexed official submission form shows €0 listing, authorized submitter checkbox; live page requires login and editorial review. Current free terms behind login and raw links pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official submission form shows €0 listing, authorized submitter checkbox; live page requires login and editorial review. Current free terms behind login and raw links pending.",
+      "latest_qualification_source": "docs/backlinks/batch-57-review-directory-and-publisher-audit.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0323"
     }
   ]
 }
