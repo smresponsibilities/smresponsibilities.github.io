@@ -23,6 +23,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 15: priority product qualification](batch-15-product-qualification.md): actual SVG download CI evidence, live product targets and remaining gates.
 - [Batch 16: gallery qualification](batch-16-gallery-qualification.md): four new peer-link verifications, human-authorship and IP gates.
 - [Batch 17: international OSS qualification](batch-17-international-oss-qualification.md): verified peer links, release checks and age/AI policy gates.
+- [Batch 18: developer newsletters and software catalogs](batch-18-developer-newsletter-qualification.md): four ordinary peer links and actual editorial and discovery gates.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
