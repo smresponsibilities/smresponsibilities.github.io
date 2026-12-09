@@ -38,7 +38,9 @@ export function inspectResearch(x){
    if(requisitions.has(key))fail('duplicate-requisition');requisitions.add(key);
   }
   if(weburl(j.url)){
-   const key=j.url.split(/[?#]/)[0].replace(/\/$/,'');
+   const [path,query='']=j.url.split('#')[0].split('?');
+   const kept=query.split('&').filter(v=>v&&!/^(?:utm_[^=]+|gh_src|lever-source|tracking|track|ref|source)=/i.test(v)).sort().join('&');
+   const key=path.replace(/\/$/,'')+(kept?'?'+kept:'');
    if(urls.has(key))fail('duplicate-job-url');urls.add(key);
   }
   if(j.access==='full')fullJobs++;
