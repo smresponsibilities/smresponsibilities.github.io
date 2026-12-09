@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 325,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41.",
-    "normalized_channel_groups": 316,
+    "extracted_route_records": 350,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41.",
+    "normalized_channel_groups": 341,
     "states": {
-      "qualification_pending": 152,
+      "qualification_pending": 161,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 37,
-      "excluded_current_route": 25,
-      "editorial_hold": 64,
-      "research_only": 29,
+      "distribution_or_low_seo_priority": 38,
+      "excluded_current_route": 28,
+      "editorial_hold": 69,
+      "research_only": 36,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -981,6 +981,81 @@
     ],
     "iii.social": [
       "R325"
+    ],
+    "computerbild.de": [
+      "R326"
+    ],
+    "jetelecharge.com": [
+      "R327"
+    ],
+    "multibirds.com": [
+      "R328"
+    ],
+    "shareware4u.de": [
+      "R329"
+    ],
+    "ccm.net": [
+      "R330"
+    ],
+    "download3k.com": [
+      "R331"
+    ],
+    "thebakery.dev": [
+      "R332"
+    ],
+    "se-radio.net": [
+      "R333"
+    ],
+    "indiehacker.news": [
+      "R334"
+    ],
+    "mergeek.com": [
+      "R335"
+    ],
+    "iplaysoft.com": [
+      "R336"
+    ],
+    "dreamboat.kr": [
+      "R337"
+    ],
+    "disquiet.io": [
+      "R338"
+    ],
+    "news.hada.io": [
+      "R339"
+    ],
+    "moduapp.kr": [
+      "R340"
+    ],
+    "cozit.app": [
+      "R341"
+    ],
+    "sidedock.io": [
+      "R342"
+    ],
+    "getvibeshelf.com": [
+      "R343"
+    ],
+    "makey.kr": [
+      "R344"
+    ],
+    "oss.kr": [
+      "R345"
+    ],
+    "wdawards.com": [
+      "R346"
+    ],
+    "webguruawards.com": [
+      "R347"
+    ],
+    "websiteawards.com": [
+      "R348"
+    ],
+    "cssawards.org": [
+      "R349"
+    ],
+    "adopteunlogicielfrancais.fr": [
+      "R350"
     ]
   },
   "records": [
@@ -6690,6 +6765,431 @@
       "new_acquisition": false,
       "qualification": "Community discovery reference in HN; direct homepage yielded no readable lines.",
       "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R326",
+      "channel": "COMPUTER BILD",
+      "channel_group": "computerbild.de",
+      "intake_url": "https://www.computerbild.de/artikel/cb-Downloads-Neues-Programm-vorschlagen-32686013.html",
+      "intake_host": "www.computerbild.de",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official manufacturer email softwareanfrage@computerbild.de; freeware/open source accepted for review. Fee, raw anchor and installer handling unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official manufacturer email softwareanfrage@computerbild.de; freeware/open source accepted for review. Fee, raw anchor and installer handling unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R327",
+      "channel": "JeTelecharge",
+      "channel_group": "jetelecharge.com",
+      "intake_url": "https://www.jetelecharge.com/formulaire.php",
+      "intake_host": "www.jetelecharge.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official form explicitly free, Windows applications/games only. Verify distribution rights, direct peer anchors and current catalogue activity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form explicitly free, Windows applications/games only. Verify distribution rights, direct peer anchors and current catalogue activity.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R328",
+      "channel": "MultiBirds",
+      "channel_group": "multibirds.com",
+      "intake_url": "https://www.multibirds.com/fr/proposer-un-logiciel",
+      "intake_host": "www.multibirds.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official Windows desktop suggestion form, free-to-download criterion; excludes web/mobile/Mac/Linux. Verify current peers and package integrity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official Windows desktop suggestion form, free-to-download criterion; excludes web/mobile/Mac/Linux. Verify current peers and package integrity.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R329",
+      "channel": "Shareware4U",
+      "channel_group": "shareware4u.de",
+      "intake_url": "https://www.shareware4u.de/%EF%BF%BD_spam_anti_spy_tools/en/autorenbereich/anmeldung.html",
+      "intake_host": "www.shareware4u.de",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official free author signup and software database submission; instant publication claimed. Check actual editorial quality, current activity and raw anchors.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free author signup and software database submission; instant publication claimed. Check actual editorial quality, current activity and raw anchors.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R330",
+      "channel": "CCM software downloads",
+      "channel_group": "ccm.net",
+      "intake_url": "https://ccm.net/contact/17-partnership",
+      "intake_host": "ccm.net",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official program suggestion form, license and logo requested; editorial acceptance before listing. Fee and download mirroring rights unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official program suggestion form, license and logo requested; editorial acceptance before listing. Fee and download mirroring rights unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R331",
+      "channel": "Download3k",
+      "channel_group": "download3k.com",
+      "intake_url": "https://www.download3k.com/submit.php",
+      "intake_host": "www.download3k.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official PAD metadata intake, malware-free installers required, editorial discretion. French mirror same publisher, do not duplicate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official PAD metadata intake, malware-free installers required, editorial discretion. French mirror same publisher, do not duplicate.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R332",
+      "channel": "The Developers' Bakery",
+      "channel_group": "thebakery.dev",
+      "intake_url": "https://thebakery.dev/guest",
+      "intake_host": "thebakery.dev",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official guest form invites developers who built tools; asks for brief story and work link. Genuine technical conversation only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official guest form invites developers who built tools; asks for brief story and work link. Genuine technical conversation only.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R333",
+      "channel": "Software Engineering Radio",
+      "channel_group": "se-radio.net",
+      "intake_url": "https://se-radio.net/about/content-guidelines/",
+      "intake_host": "se-radio.net",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official topic proposal and guest expert requirements; supporting work links required. No SEO-only pitch.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official topic proposal and guest expert requirements; supporting work links required. No SEO-only pitch.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R334",
+      "channel": "IndieHacker.news",
+      "channel_group": "indiehacker.news",
+      "intake_url": "https://indiehacker.news/apply",
+      "intake_host": "indiehacker.news",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official open-source project feature application for YouTube deep dive; no guaranteed website backlink.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official open-source project feature application for YouTube deep dive; no guaranteed website backlink.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R335",
+      "channel": "Mergeek",
+      "channel_group": "mergeek.com",
+      "intake_url": "https://mergeek.com/zh/publish_project",
+      "intake_host": "mergeek.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official product launch and major-update form; homepage describes free publication. .cn and www mirrors same publisher; verify direct URL, language and actual moderation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official product launch and major-update form; homepage describes free publication. .cn and www mirrors same publisher; verify direct URL, language and actual moderation.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R336",
+      "channel": "iPlaySoft",
+      "channel_group": "iplaysoft.com",
+      "intake_url": "https://www.iplaysoft.com/contribute",
+      "intake_host": "www.iplaysoft.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official editorial contribution route for software and web apps; Dec 5 2026 software coverage observed. Verify reader relevance, language, external link and any sponsorship distinction.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editorial contribution route for software and web apps; Dec 5 2026 software coverage observed. Verify reader relevance, language, external link and any sponsorship distinction.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R337",
+      "channel": "Dreamboat",
+      "channel_group": "dreamboat.kr",
+      "intake_url": "https://dreamboat.kr/discover/dreamboat",
+      "intake_host": "dreamboat.kr",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official self-description updated Dec 7: free project listing and editorial introduction; accepts indie apps, websites, extensions and OSS. Korean-made catalogue emphasis; overseas eligibility and raw rel unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official self-description updated Dec 7: free project listing and editorial introduction; accepts indie apps, websites, extensions and OSS. Korean-made catalogue emphasis; overseas eligibility and raw rel unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R338",
+      "channel": "Disquiet",
+      "channel_group": "disquiet.io",
+      "intake_url": "https://disquiet.io/",
+      "intake_host": "disquiet.io",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary Korean guide https://dreamboat.kr/discover/disquiet reports owner-only project submission with approval; first-party intake not yet verified; no artificial votes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary Korean guide https://dreamboat.kr/discover/disquiet reports owner-only project submission with approval; first-party intake not yet verified; no artificial votes.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R339",
+      "channel": "GeekNews",
+      "channel_group": "news.hada.io",
+      "intake_url": "https://news.hada.io/",
+      "intake_host": "news.hada.io",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary guide https://dreamboat.kr/discover/geeknews-hada reports tech story submissions; Show GN rules and international language/participation eligibility need first-party verification. Referral rather than link-building.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary guide https://dreamboat.kr/discover/geeknews-hada reports tech story submissions; Show GN rules and international language/participation eligibility need first-party verification. Referral rather than link-building.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R340",
+      "channel": "Moduapp",
+      "channel_group": "moduapp.kr",
+      "intake_url": "https://moduapp.kr/",
+      "intake_host": "moduapp.kr",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary guide https://dreamboat.kr/discover/moduapp-indie-app-finder reports indie mobile developer registration. Actual official intake and country restrictions unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary guide https://dreamboat.kr/discover/moduapp-indie-app-finder reports indie mobile developer registration. Actual official intake and country restrictions unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R341",
+      "channel": "Cozit",
+      "channel_group": "cozit.app",
+      "intake_url": "https://cozit.app/",
+      "intake_host": "cozit.app",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary guide https://dreamboat.kr/discover/cozit-maker-launch reports project showcase and feedback. First-party terms and anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary guide https://dreamboat.kr/discover/cozit-maker-launch reports project showcase and feedback. First-party terms and anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R342",
+      "channel": "Sidedock",
+      "channel_group": "sidedock.io",
+      "intake_url": "https://sidedock.io/",
+      "intake_host": "sidedock.io",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary guide https://dreamboat.kr/discover/sidedock reports project registration and domestic product focus. First-party international eligibility unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary guide https://dreamboat.kr/discover/sidedock reports project registration and domestic product focus. First-party international eligibility unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R343",
+      "channel": "VibeShelf",
+      "channel_group": "getvibeshelf.com",
+      "intake_url": "https://www.getvibeshelf.com/",
+      "intake_host": "www.getvibeshelf.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Secondary guide https://dreamboat.kr/discover/vibeshelf reports public web app URL screenshot showcase. First-party rules and indexing unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary guide https://dreamboat.kr/discover/vibeshelf reports public web app URL screenshot showcase. First-party rules and indexing unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R344",
+      "channel": "Makey",
+      "channel_group": "makey.kr",
+      "intake_url": "https://makey.kr/",
+      "intake_host": "makey.kr",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "First-party direct extraction blank; secondary guide https://dreamboat.kr/discover/where-to-post-my-app-korea-2026 reports app registration and mutual Android tests. No fake reviews, no forced exchange; research only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party direct extraction blank; secondary guide https://dreamboat.kr/discover/where-to-post-my-app-korea-2026 reports app registration and mutual Android tests. No fake reviews, no forced exchange; research only.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R345",
+      "channel": "Korean Open Source Hub",
+      "channel_group": "oss.kr",
+      "intake_url": "https://www.oss.kr/openhub/main.html",
+      "intake_host": "www.oss.kr",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official registration button and tech map; foreign independent developer eligibility, exact intake and peer anchors not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official registration button and tech map; foreign independent developer eligibility, exact intake and peer anchors not established.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R346",
+      "channel": "WD Awards",
+      "channel_group": "wdawards.com",
+      "intake_url": "https://wdawards.com/submit-your-work",
+      "intake_host": "wdawards.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official free website intake; check latest awarded sites, published destination, terms and native duplicate before owner review.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free website intake; check latest awarded sites, published destination, terms and native duplicate before owner review.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R347",
+      "channel": "Web Guru Awards",
+      "channel_group": "webguruawards.com",
+      "intake_url": "https://www.webguruawards.com/site-submit",
+      "intake_host": "www.webguruawards.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official free plan one submission per email, website and designer URLs requested, screenshot and ownership consent. Paid visibility option excluded; raw rel and peer activity pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free plan one submission per email, website and designer URLs requested, screenshot and ownership consent. Paid visibility option excluded; raw rel and peer activity pending.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R348",
+      "channel": "Website Awards",
+      "channel_group": "websiteawards.com",
+      "intake_url": "https://websiteawards.com/submit/",
+      "intake_host": "websiteawards.com",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official form currently lists $15 standard / $39 / $69 packages, no explicit free option. Excluded from free acquisition queue.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form currently lists $15 standard / $39 / $69 packages, no explicit free option. Excluded from free acquisition queue.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R349",
+      "channel": "CSS Awards",
+      "channel_group": "cssawards.org",
+      "intake_url": "https://www.cssawards.org/rules",
+      "intake_host": "www.cssawards.org",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official July 2026 rules $49 one-time evaluation fee, no publication guarantee. Excluded from free acquisition queue.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official July 2026 rules $49 one-time evaluation fee, no publication guarantee. Excluded from free acquisition queue.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R350",
+      "channel": "Adopte un Logiciel Français",
+      "channel_group": "adopteunlogicielfrancais.fr",
+      "intake_url": "https://adopteunlogicielfrancais.fr/proposer-un-logiciel/",
+      "intake_host": "adopteunlogicielfrancais.fr",
+      "source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free terms, peer anchor attributes, project fit and owner review; no submission.",
+      "source_evidence": "Official free directory requires French registered company with visible SIREN. Current Indian independent projects not established eligible; do not misrepresent.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free directory requires French registered company with visible SIREN. Current Indian independent projects not established eligible; do not misrepresent.",
+      "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
