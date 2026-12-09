@@ -60,7 +60,9 @@ def run():
         assert deliver(src, led, out, verify=True)['reason'] == 'ledger-pin-mismatch'; count += 1
         altered['claims'][0]['approved'] = False
         write(data, altered)
-        assert deliver(src, led, root/'denied')['status'] == 'FAIL'; count += 1
+        pin.write_text(json.dumps({'schema': 1, 'source_sha256': digest(src.read_bytes()), 'ledger_sha256': digest(led.read_bytes())}), encoding='utf-8')
+        assert deliver(src, led, root/'denied')['reason'] == 'source-approval-gate'; count += 1
+        pin.write_text(approved_pin, encoding='utf-8')
         write(changed, ledger_for(changed))
         assert deliver(src, led, root/'coordinated')['reason'] == 'source-pin-mismatch'; count += 1
         assert not (root/'coordinated').exists()
