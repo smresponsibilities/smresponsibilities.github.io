@@ -5,33 +5,7 @@ const decode = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt
 const logos = {"Productivity Caller":"catcaller.png","Chaincode":"chaincode.svg","Clickless":"clickless.svg","Flight Sun Tracker":"flight-sun.svg","Postie":"postie.png","JobScraper Hourly":"jobscraper.png","TaskFlow & Daily Quotes":"taskflow.jpg","SM'S DEX":null};
 export const projectLogo = name => name === "SM'S DEX" ? '/favicon-sm-complete.svg' : logos[name] ? '/projects/card-logos/'+logos[name] : null;
 // Approved, byte-exact browser captures; archived review artwork stays intact.
-const freshCaptures = {
-  "ClickHouse Data Ingestion Tool": {
-    "file": "006-clickhouse-import.png",
-    "alt": "Actual ClickHouse CSV import workflow",
-    "caption": "Local application · import setup, no database connection"
-  },
-  "JobScraper Hourly": {
-    "file": "008-jobscraper-catalogue.png",
-    "alt": "JobScraper public jobs catalogue",
-    "caption": "Local application · public catalogue data"
-  },
-  "Postie": {
-    "file": "010-postie-response.png",
-    "alt": "Postie HTTP GET and JSON response",
-    "caption": "Local application · HTTP GET to test endpoint"
-  },
-  "Python Game Arcade": {
-    "file": "012-gamehub-hangman.png",
-    "alt": "Gamehub Hangman gameplay in progress",
-    "caption": "Browser arcade · live local gameplay"
-  },
-  "Terminal Wordle": {
-    "file": "014-wordle-wasm.png",
-    "alt": "Wordle C WebAssembly simulator with two guesses",
-    "caption": "C/Wasm browser simulator · test word and guesses"
-  }
-};
+import { freshCaptures } from './projectCaptureEvidence.mjs';
 let cache;
 export const getProjectVisuals = () => cache ??= buildProjectVisuals();
 export function buildProjectVisuals(root = process.cwd()) {

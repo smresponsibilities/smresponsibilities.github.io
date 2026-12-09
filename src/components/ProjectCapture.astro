@@ -1,0 +1,19 @@
+---
+interface Props {
+  capture: {src:string; width:number; height:number; alt:string; caption:string; slug:string};
+}
+const { capture } = Astro.props;
+---
+<figure class="project-capture" data-project-capture={capture.slug}>
+  <a href={capture.src} target="_blank" rel="noopener noreferrer" aria-label={'Open original-resolution image: '+capture.alt}>
+    <img src={capture.src} width={capture.width} height={capture.height} alt={capture.alt} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{capture.caption} · <a href={capture.src} target="_blank" rel="noopener noreferrer">View full resolution</a></figcaption>
+</figure>
+<style>
+  .project-capture{margin:1.25rem 0 1.75rem;max-width:100%;min-width:0}
+  .project-capture>a{display:block;cursor:zoom-in;max-width:100%}
+  .project-capture img{display:block;width:100%;height:auto;border:1px solid var(--border);border-radius:4px;object-fit:contain}
+  .project-capture figcaption{margin-top:.65rem;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+  .project-capture a:focus-visible{outline:2px solid var(--time-accent,var(--ink));outline-offset:3px}
+</style>

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
+import { projectCapture, freshCaptures } from '../src/data/projectCaptureEvidence.mjs';
 
 const base = process.env.PROJECT_CARD_BASE_URL || 'http://127.0.0.1:4321';
 const output = 'artifacts/project-cards';
@@ -158,6 +159,27 @@ try {
         }
       }
     }
+    for (const {slug} of Object.values(freshCaptures)) {
+      const capture=projectCapture(slug);
+      await page.goto(base+'/projects/'+slug+'/',{waitUntil:'domcontentloaded'});
+      const figure=page.locator('[data-project-capture="'+slug+'"]');
+      assert.equal(await figure.count(),1,slug+' case-study evidence');
+      const image=figure.locator('img');
+      await image.scrollIntoViewIfNeeded();
+      const info=await image.evaluate(async img=>{await img.decode();const rect=img.getBoundingClientRect();return {width:img.naturalWidth,height:img.naturalHeight,src:img.getAttribute('src'),alt:img.alt,href:img.parentElement.getAttribute('href'),left:rect.left,right:rect.right,ratio:rect.width/rect.height};});
+      assert.deepEqual([info.width,info.height,info.src,info.href,info.alt],[capture.width,capture.height,capture.src,capture.src,capture.alt],slug);
+      assert.ok(info.left>=-1 && info.right<=width+1 && Math.abs(info.ratio-capture.width/capture.height)<.02,slug+' image bounds');
+      assert.ok((await figure.locator('figcaption').textContent()).includes(capture.caption),slug+' provenance caption');
+      const absolute='https://shivammahajan.com'+capture.src;
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),absolute,slug+' OG');
+      assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),absolute,slug+' Twitter');
+      const graph=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)['@graph']||[]));
+      assert.ok(graph.some(n=>n['@type']==='TechArticle'&&n.image===absolute),slug+' structured data');
+      await figure.screenshot({path:output+'/high-resolution/case-'+slug+'-'+width+'-2x.png',scale:'device',animations:'disabled'});
+    }
+    await page.goto(base+'/wordle-simulator/',{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
     await page.close();
   }
   const effects = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});

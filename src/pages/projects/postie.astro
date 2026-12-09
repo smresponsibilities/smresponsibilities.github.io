@@ -1,11 +1,16 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
+import ProjectCapture from '../../components/ProjectCapture.astro';
+import { projectCapture } from '../../data/projectCaptureEvidence.mjs';
+const capture = projectCapture('postie')!;
+const captureUrl = new URL(capture.src, Astro.site!).href;
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'SoftwareApplication',
+      screenshot: captureUrl,
       '@id': 'https://shivammahajan.com/projects/postie/#software',
       name: 'Postie',
       operatingSystem: 'Web Browser',
@@ -22,6 +27,7 @@ const structuredData = {
     },
     {
       '@type': 'TechArticle',
+      image: captureUrl,
       '@id': 'https://shivammahajan.com/projects/postie/#article',
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
       headline: 'Postie: Zero-Dependency Browser HTTP & API Testing Client',
@@ -93,7 +99,7 @@ const structuredData = {
   eyebrow="Move 007 / Developer Tooling"
   heading="Postie: Zero-Dependency API Workbench"
   intro="Postie is a browser HTTP client. Set a method, add headers or a body, and inspect the response. It saves request history in browser storage."
-  structuredData={structuredData}
+  structuredData={structuredData} image={capture.src} imageAlt={capture.alt}
 >
   <a slot="actions" href="https://smresponsibilities.github.io/Postie/" target="_blank" rel="noopener noreferrer">Launch Live Tool ↗</a>
   <a slot="actions" href="https://github.com/smresponsibilities/Postie" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>
@@ -142,6 +148,7 @@ const structuredData = {
   </div>
 
   <article class="prose">
+    <ProjectCapture capture={capture} />
     <section>
       <h2>The Problem: The Bloat of Modern API Workbenches</h2>
       <p>
