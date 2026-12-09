@@ -5,11 +5,11 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 188,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31.",
-    "normalized_channel_groups": 182,
+    "extracted_route_records": 192,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32.",
+    "normalized_channel_groups": 186,
     "states": {
-      "qualification_pending": 84,
+      "qualification_pending": 88,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 24,
       "excluded_current_route": 17,
@@ -576,6 +576,18 @@
     ],
     "echojs.com": [
       "R188"
+    ],
+    "openassistive.org": [
+      "R189"
+    ],
+    "appsforgood.directory": [
+      "R190"
+    ],
+    "github.com/lukeslp/awesome-accessibility": [
+      "R191"
+    ],
+    "github.com/kritagyadubey/awesome-tools": [
+      "R192"
     ]
   },
   "records": [
@@ -3955,6 +3967,74 @@
       "new_acquisition": false,
       "qualification": "Third-party report of nofollow links; account needed.",
       "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R189",
+      "channel": "Open Assistive",
+      "channel_group": "openassistive.org",
+      "intake_url": "https://openassistive.org/",
+      "intake_host": "openassistive.org",
+      "source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual intake, raw peer anchors and genuine project eligibility.",
+      "source_evidence": "Project URL catalogue intake; genuine assistive use and peer anchor need verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Project URL catalogue intake; genuine assistive use and peer anchor need verification.",
+      "latest_qualification_source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R190",
+      "channel": "Apps for Good",
+      "channel_group": "appsforgood.directory",
+      "intake_url": "https://appsforgood.directory/",
+      "intake_host": "appsforgood.directory",
+      "source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual intake, raw peer anchors and genuine project eligibility.",
+      "source_evidence": "Independent useful apps and prototypes accepted for consideration; fee and peer anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Independent useful apps and prototypes accepted for consideration; fee and peer anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R191",
+      "channel": "Awesome Accessibility",
+      "channel_group": "github.com/lukeslp/awesome-accessibility",
+      "intake_url": "https://github.com/lukeslp/awesome-accessibility",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual intake, raw peer anchors and genuine project eligibility.",
+      "source_evidence": "Suggestions welcome; assistive use and contribution rules need verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Suggestions welcome; assistive use and contribution rules need verification.",
+      "latest_qualification_source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R192",
+      "channel": "Awesome Tools",
+      "channel_group": "github.com/kritagyadubey/awesome-tools",
+      "intake_url": "https://github.com/kritagyadubey/awesome-tools",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual intake, raw peer anchors and genuine project eligibility.",
+      "source_evidence": "1026 tools with accessibility category; contribution and peer anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "1026 tools with accessibility category; contribution and peer anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-32-accessibility-directories.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
