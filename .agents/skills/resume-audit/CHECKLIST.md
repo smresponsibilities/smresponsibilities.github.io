@@ -1,0 +1,44 @@
+# Release checklist
+
+Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLICABLE. Never precheck unknowns.
+
+## Scope and research
+- [ ] Exact role, seniority and job description established or missing explicitly disclosed.
+- [ ] Research date, links, source type and distinct actual sample count recorded; no double counting.
+- [ ] Real resumes distinguished from templates, excerpts and aggregates; screening distinguished from offers.
+- [ ] Video claims backed by inspected transcript/timestamp or clearly labeled description-only.
+- [ ] External advice not presented as personal feedback or employer policy.
+
+## Evidence and writing
+- [ ] Every claim traces to original or verified evidence; unsupported claims flagged.
+- [ ] Metrics retain date, scope, unit, baseline, denominator and measurement where applicable.
+- [ ] No invented ROI, fake precision, inflated ownership, or inferred causality.
+- [ ] Counts correctly distinguish people, downloads, sessions, test files, assertions and passing tests.
+- [ ] Suspicious analytics excluded or explicitly unresolved; no contaminated adoption claim.
+- [ ] Shipped versus experimental, benchmark versus reproduced, target versus result distinguished.
+- [ ] No confidential employer numbers or restricted disclosures without approval.
+- [ ] Meaningful metrics retained; code volume not used as a substitute for outcomes.
+- [ ] XYZ/CAR/STAR used naturally; clear action, method and result when supported.
+- [ ] Opening action verbs audited across sections; no forced synonyms.
+- [ ] Generic adjectives, filler, duplicate awards and redundant descriptions removed.
+- [ ] Project relevance, maturity, links, dates and personal contributions checked.
+- [ ] Skills job-relevant, correctly classified and interview-defensible; no speculative additions.
+- [ ] Recruiter, manager, peer, skeptical founder, ATS and editorial simulations clearly labeled.
+- [ ] AI-assisted work ownership and code comprehension questions prepared.
+
+## Layout and LaTeX
+- [ ] One page when requested; no clipping or overflowing headings.
+- [ ] Actual font size and margins inspected, not inferred from preview zoom.
+- [ ] Consistent line pitch, section gaps, heading-to-bullet spacing and indentation.
+- [ ] Header contact line fits; useful visible URLs and clickable destinations preserved.
+- [ ] No redundant overlays, malformed braces or conflicting spacing hacks.
+- [ ] PDF compiled; first error fixed before cascading errors; warnings disclosed.
+- [ ] Render inspected at normal reading size; text extraction order verified.
+- [ ] PDF annotations and all destinations checked; no placeholders.
+- [ ] Original vs final text and metrics compared; omissions disclosed.
+
+## Privacy and delivery
+- [ ] Public artifacts contain synthetic examples only; no names, personal contacts, profile links, screenshots, real resume, private chat, secrets or confidential metrics.
+- [ ] No private source embedded in examples, fixtures, filenames, logs, commit messages or PR body.
+- [ ] Destination and scope confirmed; no unrequested public release or sending.
+- [ ] Final artifact exists and exact file/link is verified; remaining blockers stated.
