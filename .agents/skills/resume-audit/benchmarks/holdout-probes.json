@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "writing": [
+    {
+      "id": "H01",
+      "input": "A dedicated self-starter with a strong work ethic.",
+      "expected": true
+    },
+    {
+      "id": "H02",
+      "input": "Drove value through innovative solutions.",
+      "expected": true
+    },
+    {
+      "id": "H03",
+      "input": "Delivered game-changing results for stakeholders.",
+      "expected": true
+    },
+    {
+      "id": "H04",
+      "input": "Brought a wealth of experience to the role.",
+      "expected": true
+    },
+    {
+      "id": "H05",
+      "input": "Promoted a culture of excellence and synergy.",
+      "expected": true
+    },
+    {
+      "id": "H06",
+      "input": "A visionary leader passionate about innovation.",
+      "expected": true
+    },
+    {
+      "id": "H07",
+      "input": "Demonstrated exceptional interpersonal skills.",
+      "expected": true
+    },
+    {
+      "id": "H08",
+      "input": "Created scalable and robust solutions.",
+      "expected": true
+    },
+    {
+      "id": "H09",
+      "input": "Collaborated with frontend engineers to resolve two API errors.",
+      "expected": false
+    },
+    {
+      "id": "H10",
+      "input": "Used a robust median estimator on eight noisy samples.",
+      "expected": false
+    },
+    {
+      "id": "H11",
+      "input": "Optimized the database connection pool, reducing latency from 120 to 45 ms.",
+      "expected": false
+    },
+    {
+      "id": "H12",
+      "input": "Spearheaded a migration of four services to PostgreSQL.",
+      "expected": false
+    },
+    {
+      "id": "H13",
+      "input": "Leveraged Redis to cache 300 requests per second.",
+      "expected": false
+    },
+    {
+      "id": "H14",
+      "input": "Contributed a fix for duplicate queue deliveries.",
+      "expected": false
+    },
+    {
+      "id": "H15",
+      "input": "Tested innovative financing models against recorded cash flows.",
+      "expected": false
+    },
+    {
+      "id": "H16",
+      "input": "Maintained key exchange in a two-party handshake.",
+      "expected": false
+    }
+  ],
+  "textQuality": [
+    {
+      "id": "J01",
+      "input": "Resume contains � in the extracted name.",
+      "expected": true
+    },
+    {
+      "id": "J02",
+      "input": "Placeholder YOUR_PORTFOLIO_URL.",
+      "expected": true
+    },
+    {
+      "id": "J03",
+      "input": "Unexpected  private-use glyph.",
+      "expected": true
+    },
+    {
+      "id": "J04",
+      "input": "Unexpected ⿟ radical glyph.",
+      "expected": true
+    },
+    {
+      "id": "J05",
+      "input": "Unexpected ⻿ radical glyph.",
+      "expected": true
+    },
+    {
+      "id": "J06",
+      "input": "DEMO・虚构示例内容",
+      "expected": true
+    },
+    {
+      "id": "J07",
+      "input": "Text has an invisible⁠ joiner.",
+      "expected": true
+    },
+    {
+      "id": "J08",
+      "input": "Page contains a template artifact </>.",
+      "expected": true
+    },
+    {
+      "id": "J09",
+      "input": "Handled temperatures down to −20°C.",
+      "expected": false
+    },
+    {
+      "id": "J10",
+      "input": "Worked on a résumé parser for José and Zoë.",
+      "expected": false
+    },
+    {
+      "id": "J11",
+      "input": "Translated Chinese text: 数据处理.",
+      "expected": false
+    },
+    {
+      "id": "J12",
+      "input": "Created HTML <div> and </div> elements.",
+      "expected": false
+    },
+    {
+      "id": "J13",
+      "input": "Implemented OAuth 2.0 token rotation.",
+      "expected": false
+    },
+    {
+      "id": "J14",
+      "input": "Handled 2024–2025 records.",
+      "expected": false
+    }
+  ]
+}
