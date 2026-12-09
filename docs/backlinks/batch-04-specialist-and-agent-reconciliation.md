@@ -29,11 +29,11 @@ Reviewed 2026-12-09. Continue [batch 03](batch-03-international-stores-campus.md
 
 ## Agent reconciliation
 
-Private Agent main inspected: portfolio checkpoint still points to Dec 4 roster PR #105 conflict; independent showcase queue preserves earlier Astro and Inspiring Portfolios gates. Dec 9 manual Peetal transfer ledger contains nine evidence records. Peetal batch 162 reports 687 research records since batch 100, 54 distinct historical A domains; zero acquisitions in that batch. These numbers belong to Peetal, not portfolio. Portfolio PR #142 open at 0dcf8b4691faf5594661f8361c1bd3370c30afc9 before this batch.
+Existing portfolio research was compared with earlier campaign records. The private coordination ledger tracks detailed internal checkpoints and historical counts; those are intentionally not reproduced here. PR #142 remains the documentation review surface.
 
-Transfer pattern: keep canonical domain dedup, raw peer anchor evidence, eligibility gates, and separate acquired counts. Never copy a Peetal A tier to portfolio without matching project fit and current proof. DesignNominees free intake is closed per batch 162; paid ranking-link lane excluded. JantaReview, Cybo and Intertoons were not established as transferable portfolio opportunities.
+Transfer pattern: keep canonical domain dedup, raw peer anchor evidence, eligibility gates, and separate acquired counts. Never copy a Peetal A tier to portfolio without matching project fit and current proof. DesignNominees free intake was reported closed in the earlier campaign research; paid ranking-link lane excluded. JantaReview, Cybo and Intertoons were not established as transferable portfolio opportunities.
 
-Maintain an independent private Agent index of the public docs and exact PR head; preserve existing roster checkpoint, scheduling, project lane ownership and all prior restrictions. Full historical scan is still pending. The present public document contains no private operational contact or secret.
+Maintain an independent private Agent index of the public docs and exact PR head; preserve existing roster checkpoint, scheduling, project lane ownership and all prior restrictions. Full historical scan is still pending. Keep internal checkpoints and operational details in the private ledger.
 
 ## Next order
 
