@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 384,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44.",
-    "normalized_channel_groups": 375,
+    "extracted_route_records": 396,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45.",
+    "normalized_channel_groups": 387,
     "states": {
-      "qualification_pending": 173,
+      "qualification_pending": 177,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 47,
-      "excluded_current_route": 29,
+      "distribution_or_low_seo_priority": 48,
+      "excluded_current_route": 34,
       "editorial_hold": 73,
-      "research_only": 44,
+      "research_only": 46,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1158,6 +1158,42 @@
     ],
     "showpage.me": [
       "R384"
+    ],
+    "softpedia.com": [
+      "R385"
+    ],
+    "saasbrowser.com": [
+      "R386"
+    ],
+    "saasfame.com": [
+      "R387"
+    ],
+    "showmysites.com": [
+      "R388"
+    ],
+    "thesaasdir.com": [
+      "R389"
+    ],
+    "webcatalog.io": [
+      "R390"
+    ],
+    "productwing.com": [
+      "R391"
+    ],
+    "justsimple.tools": [
+      "R392"
+    ],
+    "indietools.app": [
+      "R393"
+    ],
+    "alterbase.co": [
+      "R394"
+    ],
+    "publicapis.dev": [
+      "R395"
+    ],
+    "freestuff.dev": [
+      "R396"
     ]
   },
   "records": [
@@ -7872,6 +7908,222 @@
       "qualification": "First-party free developer portfolio builder and directory; existing external portfolio intake not established.",
       "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R385",
+      "channel": "Softpedia",
+      "channel_group": "softpedia.com",
+      "intake_url": "https://www.softpedia.com/user/submit.shtml",
+      "intake_host": "www.softpedia.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit through current route.",
+      "source_evidence": "Official application submission expressly prohibits any LLM-written code. Exclude current AI-assisted projects; do not evade policy.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official application submission expressly prohibits any LLM-written code. Exclude current AI-assisted projects; do not evade policy.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0002"
+    },
+    {
+      "id": "R386",
+      "channel": "SaaS Browser",
+      "channel_group": "saasbrowser.com",
+      "intake_url": "https://saasbrowser.com/en/add-your-saas",
+      "intake_host": "saasbrowser.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Official search listing describes free submission; live route redirects to signup. Faster lane offers analytics script; no script installation, genuine SaaS fit not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official search listing describes free submission; live route redirects to signup. Faster lane offers analytics script; no script installation, genuine SaaS fit not established.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0003"
+    },
+    {
+      "id": "R387",
+      "channel": "SaaSFame",
+      "channel_group": "saasfame.com",
+      "intake_url": "https://saasfame.com/pricing",
+      "intake_host": "saasfame.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Terms confirm free and premium plans. Site also sells mass submission with DR promises; do not buy or endorse. Free editorial relevance and peer anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Terms confirm free and premium plans. Site also sells mass submission with DR promises; do not buy or endorse. Free editorial relevance and peer anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0004"
+    },
+    {
+      "id": "R388",
+      "channel": "ShowMySites",
+      "channel_group": "showmysites.com",
+      "intake_url": "https://www.showmysites.com/pricing",
+      "intake_host": "www.showmysites.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Official free listing nofollow unless reciprocal link or badge detected. No reciprocal arrangement; referral only if genuine user value.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free listing nofollow unless reciprocal link or badge detected. No reciprocal arrangement; referral only if genuine user value.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0005"
+    },
+    {
+      "id": "R389",
+      "channel": "TheSaaSDir",
+      "channel_group": "thesaasdir.com",
+      "intake_url": "https://thesaasdir.com/pricing/",
+      "intake_host": "thesaasdir.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit through current route.",
+      "source_evidence": "Official free listing requires followed badge link, paid alternative. Exclude reciprocal/paid link scheme.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free listing requires followed badge link, paid alternative. Exclude reciprocal/paid link scheme.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0006"
+    },
+    {
+      "id": "R390",
+      "channel": "WebCatalog",
+      "channel_group": "webcatalog.io",
+      "intake_url": "https://webcatalog.io/en/developers/app-listing",
+      "intake_host": "webcatalog.io",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Official no-fee owner-only reviewed web app intake; account needed. Animator candidate; third-party nofollow report not independently checked. Verify actual peer anchor and runtime.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official no-fee owner-only reviewed web app intake; account needed. Animator candidate; third-party nofollow report not independently checked. Verify actual peer anchor and runtime.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0009"
+    },
+    {
+      "id": "R391",
+      "channel": "Product Wing",
+      "channel_group": "productwing.com",
+      "intake_url": "https://productwing.com/",
+      "intake_host": "productwing.com",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Official homepage says own product submissions reviewed. Actual form, cost and raw anchors not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official homepage says own product submissions reviewed. Actual form, cost and raw anchors not verified.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0010"
+    },
+    {
+      "id": "R392",
+      "channel": "JustTools",
+      "channel_group": "justsimple.tools",
+      "intake_url": "https://www.justsimple.tools/submit",
+      "intake_host": "www.justsimple.tools",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit through current route.",
+      "source_evidence": "Official submit page requires validated followed backlink. Excluded.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submit page requires validated followed backlink. Excluded.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0011"
+    },
+    {
+      "id": "R393",
+      "channel": "IndieTools",
+      "channel_group": "indietools.app",
+      "intake_url": "https://www.indietools.app/submit",
+      "intake_host": "www.indietools.app",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit through current route.",
+      "source_evidence": "Official free review requires product website badge; paid badge-free option. Exclude reciprocal/paid acquisition.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free review requires product website badge; paid badge-free option. Exclude reciprocal/paid acquisition.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0019"
+    },
+    {
+      "id": "R394",
+      "channel": "AlterBase",
+      "channel_group": "alterbase.co",
+      "intake_url": "https://alterbase.co/submit",
+      "intake_host": "alterbase.co",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit through current route.",
+      "source_evidence": "Official free review conditional on visible followed badge, checked weekly; $5 alternative followed link. Excluded.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free review conditional on visible followed badge, checked weekly; $5 alternative followed link. Excluded.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0021"
+    },
+    {
+      "id": "R395",
+      "channel": "Public APIs",
+      "channel_group": "publicapis.dev",
+      "intake_url": "https://publicapis.dev/terms",
+      "intake_host": "publicapis.dev",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Official terms confirm API submission review. No qualifying maintained public API verified; not a fit for ordinary app listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official terms confirm API submission review. No qualifying maintained public API verified; not a fit for ordinary app listing.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0023"
+    },
+    {
+      "id": "R396",
+      "channel": "Free Stuff for Developer",
+      "channel_group": "freestuff.dev",
+      "intake_url": "https://freestuff.dev/submit/",
+      "intake_host": "freestuff.dev",
+      "source": "docs/backlinks/batch-45-seed-promotion.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, genuine eligibility, actual peer anchor attributes and owner approval.",
+      "source_evidence": "Live form and upstream README https://github.com/hilmanski/freeStuffDev describe PR contribution. Must be useful to developers, verify project fit, repository history and raw link attributes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live form and upstream README https://github.com/hilmanski/freeStuffDev describe PR contribution. Must be useful to developers, verify project fit, repository history and raw link attributes.",
+      "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0044"
     }
   ]
 }
