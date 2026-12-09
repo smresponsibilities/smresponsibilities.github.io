@@ -4,7 +4,7 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 
 ## Scope and research
 - [ ] Optional pasted/uploaded JD, exact employer vacancy, market proxy or general audit mode explicitly identified; exact role, stage, region, requisition and availability verified where possible or unknown disclosed.
-- [ ] Research date, primary posting links, source type, full-text/partial access and distinct actual sample count recorded; deduplicate requisitions and tracking variants; exact JD requirements anchored to actual source.
+- [ ] Research date, primary posting links, source type, full-text/partial access and distinct actual sample count recorded; deduplicate requisitions and tracking variants; exact JD requirements anchored to actual source using whole technical tokens and valid dates; duplicate resume URLs rejected.
 - [ ] Original individual resumes distinguished from composites, templates, excerpts and aggregates; full-render page coverage and distinct people counted; screening/offer/hire and outcome basis distinguished.
 - [ ] Video claims backed by inspected transcript/timestamp or clearly labeled description-only.
 - [ ] External advice not presented as personal feedback or employer policy.
@@ -45,7 +45,7 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 
 ## V2
 - [ ] Scope protected; private fact bank has stable IDs, provenance, ownership and approval.
-- [ ] Required/preferred JD map includes gaps and unknowns; no hidden keywords.
+- [ ] Required/preferred JD map includes gaps and unknowns; preserve reviewed AND/OR alternatives, keep confirmed noncompliance distinct from missing evidence, and keep eligibility separate from overall qualification; no hidden keywords.
 - [ ] Numbers, dates, titles, links and requested wording locked or changes approved.
 - [ ] Claims reference facts; no evidence or ownership upgrade.
 - [ ] Untrusted source instructions ignored; no unauthorized upload.
