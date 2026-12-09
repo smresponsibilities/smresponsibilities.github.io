@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 264,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37.",
-    "normalized_channel_groups": 255,
+    "extracted_route_records": 270,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37.",
+    "normalized_channel_groups": 261,
     "states": {
-      "qualification_pending": 125,
+      "qualification_pending": 129,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 31,
       "excluded_current_route": 24,
       "editorial_hold": 48,
-      "research_only": 19,
+      "research_only": 21,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -798,6 +798,24 @@
     ],
     "majorgeeks.com": [
       "R264"
+    ],
+    "softharbor.net": [
+      "R265"
+    ],
+    "filepuma.com": [
+      "R266"
+    ],
+    "extcrate.com": [
+      "R267"
+    ],
+    "toolwild.com": [
+      "R268"
+    ],
+    "personalwebsitedirectory.com": [
+      "R269"
+    ],
+    "openuse.app": [
+      "R270"
     ]
   },
   "records": [
@@ -4872,8 +4890,8 @@
       "source_evidence": "Official free open-source self-hostable apps with install path and recent activity.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Official free open-source self-hostable apps with install path and recent activity.",
-      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "qualification": "Official free open-source self-hostable apps with install path and recent activity. Recheck 2026-12-09: official free form requires self-hostable working app and recognized license, activity within 12 months. Desktop catalogue alone does not waive self-hostability; seek clarification before submitting desktop-only software.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -5469,6 +5487,108 @@
       "new_acquisition": false,
       "qualification": "Staff forum thread supplies software submission email in 2025; current official editorial intake and cost not reverified.",
       "latest_qualification_source": "docs/backlinks/batch-37-specialist-mcp-aviation-and-software.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R265",
+      "channel": "SoftHarbor",
+      "channel_group": "softharbor.net",
+      "intake_url": "https://softharbor.net/contact",
+      "intake_host": "softharbor.net",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "392 apps; official developer site/repository links only; public GitLab issue for suggestions; free or buy-once software only. No fee stated; inspect raw rel and dataset duplicates. Evidence: https://softharbor.net/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "392 apps; official developer site/repository links only; public GitLab issue for suggestions; free or buy-once software only. No fee stated; inspect raw rel and dataset duplicates.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R266",
+      "channel": "Filepuma",
+      "channel_group": "filepuma.com",
+      "intake_url": "https://www.filepuma.com/submit_program",
+      "intake_host": "www.filepuma.com",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "PAD URL or manual website/version/installer fields; editorial review. Rights to use branding and potentially host installer granted by submission; fee, exact peer destination and integrity policy require verification. Evidence: https://www.filepuma.com/submit_program",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "PAD URL or manual website/version/installer fields; editorial review. Rights to use branding and potentially host installer granted by submission; fee, exact peer destination and integrity policy require verification.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R267",
+      "channel": "ExtCrate",
+      "channel_group": "extcrate.com",
+      "intake_url": "https://extcrate.com/submit/",
+      "intake_host": "extcrate.com",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "Free editorial option; published Chrome Web Store MV3 signed CRX required; host permissions and remote code audited. Store URL required, privacy URL optional; direct homepage not guaranteed. Sponsored option separate; conflicting sponsorship copy; avoid paid placement. Evidence: https://extcrate.com/directory/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free editorial option; published Chrome Web Store MV3 signed CRX required; host permissions and remote code audited. Store URL required, privacy URL optional; direct homepage not guaranteed. Sponsored option separate; conflicting sponsorship copy; avoid paid placement.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R268",
+      "channel": "ToolWild",
+      "channel_group": "toolwild.com",
+      "intake_url": "https://www.toolwild.com/contact/",
+      "intake_host": "www.toolwild.com",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "Official-source downloads, no repackaging; feedback form accepts suggestions but general tool request may refer to internally built features rather than external listing. Confirm dedicated intake. Evidence: https://www.toolwild.com/software/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official-source downloads, no repackaging; feedback form accepts suggestions but general tool request may refer to internally built features rather than external listing. Confirm dedicated intake.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R269",
+      "channel": "Personal Website Directory",
+      "channel_group": "personalwebsitedirectory.com",
+      "intake_url": "https://www.personalwebsitedirectory.com/",
+      "intake_host": "www.personalwebsitedirectory.com",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "582 sites shown, source accounts credited; no submission route verified. Check source policy and exact existing domain before outreach. Evidence: https://www.personalwebsitedirectory.com/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "582 sites shown, source accounts credited; no submission route verified. Check source policy and exact existing domain before outreach.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R270",
+      "channel": "OpenUse",
+      "channel_group": "openuse.app",
+      "intake_url": "https://openuse.app/",
+      "intake_host": "openuse.app",
+      "source": "docs/backlinks/batch-37-specialist-software-web-research.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check native duplicates, raw anchor attributes, free intake, genuine project eligibility and owner approval.",
+      "source_evidence": "Active open-source directory, GitHub popularity emphasized; no verified submission route or direct independent site destination. Evidence: https://openuse.app/",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active open-source directory, GitHub popularity emphasized; no verified submission route or direct independent site destination.",
+      "latest_qualification_source": "docs/backlinks/batch-37-specialist-software-web-research.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
