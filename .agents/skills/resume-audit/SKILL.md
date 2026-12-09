@@ -22,6 +22,8 @@ Optional: run `node metric_semantic_cli.mjs PRIVATE_PACKET.json` to distinguish 
 
 Optional experimental quantity notation review: `node metric_quantity_cli.mjs PRIVATE_PACKET.json` distinguishes candidate numeric notation equivalence without clearing any original review or approval gate. See [V20-RESULTS.md](V20-RESULTS.md) for the published-data evaluation, label anomalies and limits.
 
+Optional experimental explicit-bound review: `node metric_relations_cli.mjs PRIVATE_PACKET.json` compares narrow same-context numeric intervals; all original REVIEW states and approval gates remain. See [V21-RESULTS.md](V21-RESULTS.md): zero external MED relation coverage; not a general semantic verifier. Do not infer achievements from arithmetic or treat abstention as support.
+
 ## DOCX preflight
 Run `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` for direct OOXML structure, reading order, hyperlinks and formatting-risk cues. Reproduce with `python scripts/docx_check.py --selftest`. A successful XML check is not a rendered page or an ATS result; use the PDF and visual gates separately.
 
