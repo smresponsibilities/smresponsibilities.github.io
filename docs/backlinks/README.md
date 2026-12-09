@@ -57,6 +57,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 46: browser games and programming education](batch-46-browser-games-and-programming-education.md): 29 routes, actual first-party free intake and eligibility gates.
 - [Batch 47: creative tools and open education](batch-47-creative-tools-and-open-education.md): 20 new routes and conditional daily-game eligibility.
 - [Batch 48: seed editorial screening](batch-48-seed-editorial-screening.md): 11 candidates checked, seed IDs reconciled, free editorial and reciprocal policies distinguished.
+- [Batch 49: maker and editorial seed screening](batch-49-seed-maker-and-editorial-screening.md): 17 individually screened seeds and publisher-cluster cautions.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
