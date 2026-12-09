@@ -7,7 +7,7 @@
       "lo": 1,
       "hi": 100,
       "title": "The first 100 days",
-      "recap": "We picked 1,001 days instead of 1,000 because of Arabian Nights. I reached 100 LeetCode questions on day 30 and 200 on day 46, then decided to slow down. Longest Common Prefix was still giving me trouble at day 100. I wanted to try C++ next.",
+      "recap": "We picked 1,001 days instead of 1,000 because of Arabian Nights. I reached 100 LeetCode questions on day 30 and 200 on day 46, then decided to slow down. I still hadn't solved Longest Common Prefix by day 100 and wanted to try C++ next.",
       "partial": false,
       "sources": [
         {
@@ -40,7 +40,7 @@
       "lo": 101,
       "hi": 200,
       "title": "C++ and my first contest",
-      "recap": "Started C++ with loops on day 101. My first LeetCode contest got me one solved question; I didn't have the right data structure for the second. I reached 500 questions on day 200, but had already lost my submission streak once by running a solution without submitting it.",
+      "recap": "I started learning C++ loops on day 101. In my first LeetCode contest I solved one question and used the wrong data structure for the second. I timed my 500th question for day 200, but lost my submission streak along the way by running a solution without submitting it.",
       "partial": false,
       "sources": [
         {
@@ -145,7 +145,7 @@
       "lo": 401,
       "hi": 500,
       "title": "Halfway there, more or less",
-      "recap": "A lot of this block was spent solving contest questions after the contest. I brute-forced Count Substrings That Satisfy K-Constraint I and noted that sliding window would be better. I forgot to post once while busy with a project. Day 500 ended at 1,150 questions rather than the 1,200 I wanted.",
+      "recap": "I kept solving easy contest questions and trying other problems afterward. For Count Substrings That Satisfy K-Constraint I, I brute-forced it and guessed that sliding window would be better. I forgot to post once while busy with a project. I wanted 1,200 questions on day 500 but reached 1,150.",
       "partial": false,
       "sources": [
         {
@@ -184,7 +184,7 @@
       "lo": 501,
       "hi": 600,
       "title": "ChainCode and day 600",
-      "recap": "Our team won third prize at HackIndia Final Spark with ChainCode. The prototype compared submitted solutions and minted an NFT on Holesky for a unique solution; I worked on the Web3 side. I still kept solving problems, including My Calendar II. By day 600 I had 1,288 questions instead of 1,300.",
+      "recap": "Our team won third prize at HackIndia Final Spark with ChainCode. We used AI to compare submitted solutions and minted an NFT on Holesky when the prototype judged one unique. I worked on the Web3 side. I wanted 1,300 LeetCode questions on day 600 but ended up with 1,288.",
       "partial": false,
       "sources": [
         {
@@ -268,7 +268,7 @@
       "lo": 701,
       "hi": 800,
       "title": "Backsolving contests and watching DP",
-      "recap": "I solved two questions in Weekly Contest 445 but was unhappy with my speed. I went back to questions from contests I missed, spent time on DP and Kadane's algorithm, and worked through Course Schedule and other topological-sort problems. Day 800: 1,550 questions.",
+      "recap": "Two questions in Weekly Contest 445, and I was still unhappy with my speed. I went back to missed contests, worked on DP and binary search, and reached 1,500 questions on day 764 by doing graphs, a topic I'd neglected. I spent the following days on topological sorting and reached 1,550 on day 800.",
       "partial": false,
       "sources": [
         {
@@ -306,6 +306,18 @@
           "date": "2025-07-20",
           "anchor": "1550 questions",
           "journal": "/blog/day-800/"
+        },
+        {
+          "day": 764,
+          "date": "2025-06-15",
+          "anchor": "most neglected topics",
+          "journal": "/blog/day-764/"
+        },
+        {
+          "day": 764,
+          "date": "2025-06-15",
+          "anchor": "1500 questions",
+          "journal": "/blog/day-764/"
         }
       ]
     },
@@ -313,7 +325,7 @@
       "lo": 801,
       "hi": 900,
       "title": "No more free Easy problems",
-      "recap": "On day 801 I had finished the non-premium Easy algorithm questions available to me on LeetCode. I had been putting off Medium and Hard problems, so that removed an excuse. By day 900 I was at 1,661 questions, which I liked because it was a palindrome.",
+      "recap": "By day 801 I had finished all the free Easy algorithm questions available to me on LeetCode. I'd been putting off Medium and Hard problems. Day 822 was my first day at the office, and I reached 1,600 questions on day 841 while busy with onboarding. Day 900 ended at 1,661, which I liked because it was a palindrome.",
       "partial": false,
       "sources": [
         {
@@ -339,6 +351,24 @@
           "date": "2025-10-28",
           "anchor": "palindrome",
           "journal": "/blog/day-900/"
+        },
+        {
+          "day": 822,
+          "date": "2025-08-11",
+          "anchor": "First day of office",
+          "journal": "/blog/day-822/"
+        },
+        {
+          "day": 841,
+          "date": "2025-08-30",
+          "anchor": "1600 questions",
+          "journal": "/blog/day-841/"
+        },
+        {
+          "day": 841,
+          "date": "2025-08-30",
+          "anchor": "busy with onboarding",
+          "journal": "/blog/day-841/"
         }
       ]
     },
@@ -346,7 +376,7 @@
       "lo": 901,
       "hi": 1000,
       "title": "Why stop at 1,001?",
-      "recap": "Worked on DP, SQL and tree problems. For Lowest Common Ancestor of Deepest Leaves I reused my solution to Smallest Subtree with all the Deepest Nodes. On day 1000 I announced that we were extending the challenge to 2,002 days. That post was scheduled.",
+      "recap": "Reached 1,700 questions on day 939 and 1,500 questions in Python on day 989. I was still learning and making mistakes. On day 1000 I announced that we were extending the challenge to 2,002 days. That announcement was scheduled.",
       "partial": false,
       "sources": [
         {
@@ -378,6 +408,24 @@
           "date": "2026-02-02",
           "anchor": "scheduled",
           "journal": "/blog/day-1000/"
+        },
+        {
+          "day": 939,
+          "date": "2025-12-06",
+          "anchor": "1700 questions",
+          "journal": "/blog/day-939/"
+        },
+        {
+          "day": 989,
+          "date": "2026-01-25",
+          "anchor": "1500 questions in python",
+          "journal": "/blog/day-989/"
+        },
+        {
+          "day": 989,
+          "date": "2026-01-25",
+          "anchor": "still learning and making errors",
+          "journal": "/blog/day-989/"
         }
       ]
     },
@@ -385,7 +433,7 @@
       "lo": 1001,
       "hi": 1100,
       "title": "Another 1,001 days",
-      "recap": "Reached 1,800 questions on day 1036. I liked the constant-space sliding-window solution to Longest Arithmetic Sequence After Changing At Most One Element and used caching again for House Robber V. The day 1100 post reported 1,865 questions.",
+      "recap": "Reached 1,800 questions on day 1036. For problem 3872 I wrote an O(n) solution and liked the O(1)-space sliding-window approach. I used caching again for House Robber V. The day 1100 post reported 1,865 questions.",
       "partial": false,
       "sources": [
         {
@@ -488,8 +536,8 @@
     }
   ],
   "unpublished_evidence_notes": [
-    "The export includes a day 1200 milestone without a #day tag, reporting 1,970 questions on 2026-08-25. It was not found under day 1200 in the current repository data; omitted from proposed public copy pending reconciliation.",
-    "An apprenticeship announcement appears outside day tags; omit from the coding-block recap unless a public source is separately verified.",
+    "Day 1200 was not skipped: the owner-supplied export contains an explicitly numbered 1200th-day milestone published 2026-08-25 reporting 1,970 questions, without a #day tag. Existing journal has no day 1200; its day 1201 easterEgg incorrectly says it was skipped. Keep this factual correction in the review; do not publish or import the restricted post body without approval.",
+    "Day 822's existing public journal says first day of office; its existing milestone label and a separate owner-supplied announcement on the same date identify the Morgan Stanley technology apprenticeship. The employer announcement is distinct from the coding log.",
     "Export ends at day 1294. Later journal records require separate review."
   ]
 }
