@@ -16,7 +16,7 @@ const list = (posts as any[]).filter((p) => String(p.date ?? '').startsWith(mont
 const name = new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const rangeDesc = list.length > 0 ? ` (days ${list[list.length - 1]?.day} to ${list[0]?.day})` : '';
-const pageDescription = `Daily software engineering updates and coding streak logs from ${name}${rangeDesc} documented by developer Shivam Mahajan.`;
+const pageDescription = `Archived LinkedIn coding posts and milestones from ${name}${rangeDesc} by Shivam Mahajan, with links to the original day entries.`;
 
 const currentUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://shivammahajan.com').href;
 const structuredData = {
@@ -56,7 +56,7 @@ const cleanSnippet = (content: string) =>
   description={pageDescription} 
   eyebrow="Field notes / Monthly Archive" 
   heading={name} 
-  intro={`${list.length} days logged during ${name}.`}
+  intro={`${list.length} archive entries published in ${name}, using the original day labels.`}
   image="/peony-gold-1200x630.png"
   imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony"
   structuredData={structuredData}
@@ -74,7 +74,7 @@ const cleanSnippet = (content: string) =>
         <article class="card">
           <span class="eyebrow">{post.date} / Day {post.day}</span>
           <h2 class="card-title"><a href={`/blog/day-${post.day}/`}>Day {post.day} ↗</a></h2>
-          <p>{cleanSnippet(post.content)}...</p>
+          {post.contentStatus === 'editorial_summary' && <p>Editorial summary</p>}{post.contentStatus === 'editorial_note' ? <p>Archive note; no original post uses this day label.</p> : <p>{cleanSnippet(post.content)}…</p>}
         </article>
       ))}
     </div>

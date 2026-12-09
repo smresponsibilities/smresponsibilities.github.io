@@ -110,3 +110,12 @@ test('rejects visibly truncated OpenGraph text instead of publishing a partial p
   const snippet = '#day1132 of #2002daysofcode\nLeetcode: 223. Rectangle Area...';
   assert.equal(post('<meta property="og:description" content="' + snippet + '">', permalink, 1132), null);
 });
+
+test('century prose is accepted but conflicting or aspirational day labels are rejected', () => {
+  const body = 'I finally finish my 1300th day (along with 2071 questions) of our #2002DaysOfCode challenge.';
+  const markup = value => '<meta property="og:description" content="' + value + '">';
+  assert.equal(post(markup(body), permalink, 1300)?.day, 1300);
+  assert.equal(post(markup(body + ' #day1299'), permalink, 1300), null);
+  assert.equal(post(markup(body), permalink, 1299), null);
+  assert.equal(post(markup('Looking forward to my 1300th day #2002DaysOfCode'), permalink, 1300), null);
+});
