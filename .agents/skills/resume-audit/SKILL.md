@@ -16,13 +16,15 @@ Accept a resume alone, one or more pasted/uploaded JDs, employer job URLs, or a 
 Read [DISCOVERY.md](DISCOVERY.md) for targeted gap questions, plain-text/Markdown writing lint and delivery manifests. Run node writing_cli.mjs PRIVATE_EXTRACTED_RESUME.txt for editorial cues; node writing_tests.mjs for regression coverage. Read [SKILL-BENCHMARK.md](SKILL-BENCHMARK.md) for direct competing skill inspection. Do not use popularity as evidence of hiring performance.
 
 ## Numeric prose source review
-When numeric claims require source review, use `node metric_text_cli.mjs PRIVATE_PACKET.json` after independent evidence collection; see [DISCOVERY.md](DISCOVERY.md). This is advisory and deliberately flags some valid paraphrases. It never substitutes for the source, fact contract, or approval pin. See [V17-RESULTS.md](V17-RESULTS.md) for the actual upstream module comparison and trade-offs.
+When numeric claims require source review, use the guarded `node metric_safety_cli.mjs PRIVATE_PACKET.json` after independent evidence collection; see [DISCOVERY.md](DISCOVERY.md). This is advisory and deliberately flags some valid paraphrases. It never substitutes for the source, fact contract, or approval pin. See [V17-RESULTS.md](V17-RESULTS.md) for the actual upstream module comparison and trade-offs.
 
 Optional: run `node metric_semantic_cli.mjs PRIVATE_PACKET.json` to distinguish narrow numeric notation equivalence, potential aliases and unresolved wording. Every V17 REVIEW remains REVIEW. Never use aliases or formatting similarity to approve a claim. See [V18-RESULTS.md](V18-RESULTS.md).
 
 Optional experimental quantity notation review: `node metric_quantity_cli.mjs PRIVATE_PACKET.json` distinguishes candidate numeric notation equivalence without clearing any original review or approval gate. See [V20-RESULTS.md](V20-RESULTS.md) for the published-data evaluation, label anomalies and limits.
 
 Optional experimental explicit-bound review: `node metric_relations_cli.mjs PRIVATE_PACKET.json` compares narrow same-context numeric intervals; all original REVIEW states and approval gates remain. See [V21-RESULTS.md](V21-RESULTS.md): zero external MED relation coverage; not a general semantic verifier. Do not infer achievements from arithmetic or treat abstention as support.
+
+The V24 guarded CLI preserves historical cues in `legacy*` fields, but its primary `state` and `priority` govern advisory review. It detects conflicting exact-source bindings, ambiguous identifiers/units, invisible Unicode and oversized input/work budgets. Run `node metric_safety_tests.mjs`; see [V24-RESULTS.md](V24-RESULTS.md). The older standalone CLIs remain for historical reproduction only; do not bypass the guard in current workflows. `NOT TESTED` blocks any inference from this checker. No automated factual approval, numeric quota or private data transmission.
 
 ## DOCX preflight
 Run `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` for direct OOXML structure, reading order, hyperlinks and formatting-risk cues. Reproduce with `python scripts/docx_check.py --selftest`. A successful XML check is not a rendered page or an ATS result; use the PDF and visual gates separately.
