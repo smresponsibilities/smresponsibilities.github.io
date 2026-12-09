@@ -5,21 +5,23 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 98,
-    "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
-    "normalized_channel_groups": 94,
+    "extracted_route_records": 113,
+    "reason_for_delta": "98 routes extracted from public research batches (97 reported plus separate BuildForPeople editorial route); 15 historical Agent carryovers reconciled in batch 21. These are not new discoveries.",
+    "normalized_channel_groups": 109,
     "states": {
-      "qualification_pending": 38,
+      "qualification_pending": 48,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 13,
-      "excluded_current_route": 11,
-      "editorial_hold": 17,
+      "excluded_current_route": 13,
+      "editorial_hold": 19,
       "research_only": 6,
-      "execution_blocked": 1
+      "execution_blocked": 1,
+      "historical_accepted_unverified": 1
     },
     "preferred_peer_channels": 29,
     "ready": 0,
-    "new_acquisitions": 0
+    "new_acquisitions": 0,
+    "historical_carryover_routes_added": 15
   },
   "groups": {
     "toolcommons.org": [
@@ -307,6 +309,51 @@
     ],
     "this-week-in-rust.org": [
       "R098"
+    ],
+    "designspells.com": [
+      "R099"
+    ],
+    "websitedesignawards.com": [
+      "R100"
+    ],
+    "analogseek.com": [
+      "R101"
+    ],
+    "csshunt.com": [
+      "R102"
+    ],
+    "land-book.com": [
+      "R103"
+    ],
+    "siteinspire.com": [
+      "R104"
+    ],
+    "darktheme.club": [
+      "R105"
+    ],
+    "homepages-iota.vercel.app": [
+      "R106"
+    ],
+    "indiedeveloper.org": [
+      "R107"
+    ],
+    "cssnectar.com": [
+      "R108"
+    ],
+    "folios.gallery": [
+      "R109"
+    ],
+    "opendirectory.in": [
+      "R110"
+    ],
+    "onepagelove.com": [
+      "R111"
+    ],
+    "nownownow.com": [
+      "R112"
+    ],
+    "webdesignernews.com": [
+      "R113"
     ]
   },
   "records": [
@@ -2034,6 +2081,291 @@
       "source_evidence": "Projects/Tooling PR intake closed; do not submit promotional replacement.",
       "submission_ready": false,
       "new_acquisition": false
+    },
+    {
+      "id": "R099",
+      "channel": "Design Spells",
+      "channel_group": "designspells.com",
+      "intake_url": "https://designspells.com/",
+      "intake_host": "designspells.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Identify actual distinctive interaction, genuine capture, first-party fee/rights and native duplicate; owner suggestion only.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Curated individual UI details; previous invited email suggestion; recent newsletter indexed. Detail fetch timed out; free consideration only secondary evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R100",
+      "channel": "Website Design Awards",
+      "channel_group": "websitedesignawards.com",
+      "intake_url": "https://websitedesignawards.com/submit",
+      "intake_host": "websitedesignawards.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify current free offer, real criteria, complete form/terms and duplicate. No judge manipulation.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical free-during-launch offer, AI jury with anti-manipulation rules; no present fee verification.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R101",
+      "channel": "AnalogSeek",
+      "channel_group": "analogseek.com",
+      "intake_url": "https://analogseek.com/suggest-site",
+      "intake_host": "analogseek.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify current fee, actual human-authorship/AI eligibility, peer link and duplicates.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical human-made original maintained site requirement; excludes link farms and ordinary businesses.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R102",
+      "channel": "CSS Hunt",
+      "channel_group": "csshunt.com",
+      "intake_url": "https://www.csshunt.com/about/",
+      "intake_host": "csshunt.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual current intake, peer links, fee/rules and activity.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Previously indexed free gallery intake; direct page inaccessible in historical audit.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R103",
+      "channel": "Landbook",
+      "channel_group": "land-book.com",
+      "intake_url": "https://land-book.com/submission-guidelines",
+      "intake_host": "land-book.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "historical_accepted_unverified",
+      "peer_evidence": null,
+      "next_gate": "Owner recover plain public listing URL from existing account; verify href/rel/indexability. Never resubmit.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical discovery superseded by confirmed Nov 13 acceptance documented in batch 08. Exact public listing and external link remain unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "accepted_2026-11-13_exact_link_unverified"
+    },
+    {
+      "id": "R104",
+      "channel": "Siteinspire",
+      "channel_group": "siteinspire.com",
+      "intake_url": "https://www.siteinspire.com/account/submissions/new",
+      "intake_host": "siteinspire.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify official rules/fee, relevant peer anchor, fit and duplicates; owner account only.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical secondary free editorial/account-based claims; current direct intake fetch timed out.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R105",
+      "channel": "Darktheme Club",
+      "channel_group": "darktheme.club",
+      "intake_url": "https://darktheme.club/faq",
+      "intake_host": "darktheme.club",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual default rendering and theme behavior, target repo activity/rules/full duplicates and tests; no badge requirement or site change.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ accepts dark default or follows system preference, PR review; optional badge. Main global.css blob 142bd42fe2223e7a0d368fe4c8419457ae641bc1 declares color-scheme: dark. Base theme-color #0B0E12; no runtime proof. Gallery direct fetch timed out.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R106",
+      "channel": "Homepages",
+      "channel_group": "homepages-iota.vercel.app",
+      "intake_url": "https://homepages-iota.vercel.app/",
+      "intake_host": "homepages-iota.vercel.app",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual free intake, moderation, peer href, terms and duplicate.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical live directory 799 sites and Add site button; form/quality unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R107",
+      "channel": "Indie Developer",
+      "channel_group": "indiedeveloper.org",
+      "intake_url": "https://www.indiedeveloper.org/",
+      "intake_host": "indiedeveloper.org",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify basic fee, real peer site anchor, eligibility/rights/native profile duplicate; owner sign-in only.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical first-party maker profile guide, GitHub sign-in, optional website/project links and review.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R108",
+      "channel": "CSS Nectar",
+      "channel_group": "cssnectar.com",
+      "intake_url": "https://cssnectar.com/suggest-site/",
+      "intake_host": "cssnectar.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Reopen only on verified current free first-party policy.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical first-party $9 charge supersedes secondary free claim; not refreshed in this batch.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_rejected_fee"
+    },
+    {
+      "id": "R109",
+      "channel": "Folios.Gallery",
+      "channel_group": "folios.gallery",
+      "intake_url": "https://submit.folios.gallery/",
+      "intake_host": "submit.folios.gallery",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify form, fee, rights, AI rules, fit and native duplicate; no form action.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official indexed gallery specializes in interactive identities and unexpected layouts. Submit and Wodniack peer direct fetches timed out; no actual href/rel evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R110",
+      "channel": "OpenDirectory.in",
+      "channel_group": "opendirectory.in",
+      "intake_url": "https://www.opendirectory.in/suggest.html",
+      "intake_host": "opendirectory.in",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify current fee, genuine category fit, peer anchor, editorial rules and duplicates.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical first-party Indian editorial directory, canonical working address, category and contact required.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R111",
+      "channel": "One Page Love",
+      "channel_group": "onepagelove.com",
+      "intake_url": "https://onepagelove.com/submit",
+      "intake_host": "onepagelove.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit current portfolio homepage. Reconsider only a genuinely independent qualifying one-pager; no site changes for backlinks.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current first-party rules explicitly exclude portfolios linking to separate project pages; official Love Letter 87 says editorial inclusion free, optional promo paid. Current portfolio has separate project pages.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R112",
+      "channel": "NowNowNow",
+      "channel_group": "nownownow.com",
+      "intake_url": "https://nownownow.com/about",
+      "intake_host": "nownownow.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify real qualifying existing page and actual intake/fee/native duplicate; do not invent now page or email.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Prior first-party genuine now-page requirement. Current default-branch tree has no dedicated src/pages/now or public/now path; generated/dynamic route not ruled out. India directory fetch timed out.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
+    },
+    {
+      "id": "R113",
+      "channel": "Web Designer News",
+      "channel_group": "webdesignernews.com",
+      "intake_url": "https://webdesignernews.com/submit-story/",
+      "intake_host": "webdesignernews.com",
+      "source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify substantial already-published technical article, current free article rules, peer href, rights and duplicate; owner editorial submission only.",
+      "source_evidence": "Historical Agent carryover, Dec 3 2026; current evidence and historical limitations in batch 21.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical free article submission, separate possible paid tool route; current direct fetch timed out.",
+      "latest_qualification_source": "docs/backlinks/batch-21-historical-route-reconciliation.md",
+      "latest_qualification_date": "2026-12-09",
+      "provenance": "historical_reconciliation_not_new_discovery",
+      "historical_status": "prior_discovered_or_blocked"
     }
   ]
 }
