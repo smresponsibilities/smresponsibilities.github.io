@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "6fbc940708325a2dacf5bc9305f136b91de30bcf",
+  "source_head": "22bfa3e43c0ce7781a12c2dbe4ac18cee0801a60",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 644,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56.",
-    "normalized_channel_groups": 621,
+    "extracted_route_records": 654,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional.",
+    "normalized_channel_groups": 631,
     "states": {
-      "qualification_pending": 223,
+      "qualification_pending": 228,
       "owner_review": 13,
       "distribution_or_low_seo_priority": 63,
       "excluded_current_route": 77,
       "editorial_hold": 116,
-      "research_only": 136,
+      "research_only": 141,
       "execution_blocked": 13,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1910,6 +1910,36 @@
     ],
     "open-launch.com": [
       "R644"
+    ],
+    "toolsaid.com": [
+      "R645"
+    ],
+    "ritualdev.in": [
+      "R646"
+    ],
+    "ditchly.co": [
+      "R647"
+    ],
+    "dirhub.io": [
+      "R648"
+    ],
+    "toolshelf.dev": [
+      "R649"
+    ],
+    "directoryyy.com": [
+      "R650"
+    ],
+    "weirdnet.org": [
+      "R651"
+    ],
+    "choosemystack.com": [
+      "R652"
+    ],
+    "selfhosttools.com": [
+      "R653"
+    ],
+    "shplinks.com": [
+      "R654"
     ]
   },
   "records": [
@@ -13276,6 +13306,176 @@
       "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0357"
+    },
+    {
+      "id": "R645",
+      "channel": "ToolVane",
+      "channel_group": "toolsaid.com",
+      "intake_url": "https://vane.toolsaid.com/submit/",
+      "intake_host": "vane.toolsaid.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Official submission explicitly free; verification badge optional; GitHub issue or JSON PR; website URL required. DIYPets/Clickless candidate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submission explicitly free; verification badge optional; GitHub issue or JSON PR; website URL required. DIYPets/Clickless candidate.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R646",
+      "channel": "DevShelf",
+      "channel_group": "ritualdev.in",
+      "intake_url": "https://github.com/RitualDev-Lab/DevShelf",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Official repository describes free open-source directory and project issue form; manifest includes website, repo and license. DIYPets candidate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official repository describes free open-source directory and project issue form; manifest includes website, repo and license. DIYPets candidate.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R647",
+      "channel": "Ditchly",
+      "channel_group": "ditchly.co",
+      "intake_url": "https://ditchly.co/submit",
+      "intake_host": "ditchly.co",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Official free queue with no promised time; paid $79 review separate from ranking. Requires genuine replacement for paid app and public pricing/features; no paid route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free queue with no promised time; paid $79 review separate from ranking. Requires genuine replacement for paid app and public pricing/features; no paid route.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R648",
+      "channel": "Dir Hub",
+      "channel_group": "dirhub.io",
+      "intake_url": "https://dirhub.io/submit",
+      "intake_host": "dirhub.io",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Homepage describes free entries and paid features; submit redirects to sign-in. Actual free terms and peer rel pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage describes free entries and paid features; submit redirects to sign-in. Actual free terms and peer rel pending.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R649",
+      "channel": "ToolShelf",
+      "channel_group": "toolshelf.dev",
+      "intake_url": "https://www.toolshelf.dev/submit",
+      "intake_host": "www.toolshelf.dev",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Official submit page states reviewed developer tools; form remains Loading in parsed view; pricing and functioning intake not confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submit page states reviewed developer tools; form remains Loading in parsed view; pricing and functioning intake not confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R650",
+      "channel": "Perfolios",
+      "channel_group": "directoryyy.com",
+      "intake_url": "https://directoryyy.com/",
+      "intake_host": "directoryyy.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Gallery shows 353 portfolios and submission control, parsed direct peer destinations including maximeheckel.com; fee, form and raw anchor rel pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Gallery shows 353 portfolios and submission control, parsed direct peer destinations including maximeheckel.com; fee, form and raw anchor rel pending.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R651",
+      "channel": "Weirdnet directory",
+      "channel_group": "weirdnet.org",
+      "intake_url": "https://directory.weirdnet.org/",
+      "intake_host": "directory.weirdnet.org",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "New personal sites and web experiments dated Dec 7 2026; no submit or contact text found. Editorial discovery only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "New personal sites and web experiments dated Dec 7 2026; no submit or contact text found. Editorial discovery only.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R652",
+      "channel": "ChooseMyStack OSS",
+      "channel_group": "choosemystack.com",
+      "intake_url": "https://opensource.choosemystack.com/",
+      "intake_host": "opensource.choosemystack.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Catalog claims 78 curated open source tools; no verified public intake or free terms.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Catalog claims 78 curated open source tools; no verified public intake or free terms.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R653",
+      "channel": "Selfhost",
+      "channel_group": "selfhosttools.com",
+      "intake_url": "https://selfhosttools.com/",
+      "intake_host": "selfhosttools.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Site links Paperform suggestion, claims no account and 48-hour review; specifically self-hosted SaaS replacements. No genuine server-deployable portfolio fit established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Site links Paperform suggestion, claims no account and 48-hour review; specifically self-hosted SaaS replacements. No genuine server-deployable portfolio fit established.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R654",
+      "channel": "Open Repo",
+      "channel_group": "shplinks.com",
+      "intake_url": "https://open-repo.shplinks.com/t/tool",
+      "intake_host": "open-repo.shplinks.com",
+      "source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify exact project eligibility, free intake, peer href/rel/indexability, publisher independence, native history and owner approval.",
+      "source_evidence": "Catalog shows curated GitHub repositories and Rust/MCP categories; no public intake established. Repository discovery is not proof of portfolio-domain backlink.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Catalog shows curated GitHub repositories and Rust/MCP categories; no public intake established. Repository discovery is not proof of portfolio-domain backlink.",
+      "latest_qualification_source": "docs/backlinks/batch-56-independent-publisher-discovery.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
