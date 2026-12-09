@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 294,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39.",
-    "normalized_channel_groups": 285,
+    "extracted_route_records": 316,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40.",
+    "normalized_channel_groups": 307,
     "states": {
-      "qualification_pending": 135,
+      "qualification_pending": 147,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 35,
-      "excluded_current_route": 24,
-      "editorial_hold": 62,
-      "research_only": 21,
+      "distribution_or_low_seo_priority": 36,
+      "excluded_current_route": 25,
+      "editorial_hold": 64,
+      "research_only": 27,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -888,6 +888,72 @@
     ],
     "dev.to": [
       "R294"
+    ],
+    "forest.watch.impress.co.jp": [
+      "R295"
+    ],
+    "freesoft-100.com": [
+      "R296"
+    ],
+    "vector.co.jp": [
+      "R297"
+    ],
+    "kagi.com": [
+      "R298"
+    ],
+    "diff.blog": [
+      "R299"
+    ],
+    "powrss.com": [
+      "R300"
+    ],
+    "aboutideasnow.com": [
+      "R301"
+    ],
+    "minifeed.net": [
+      "R302"
+    ],
+    "blogroll.club": [
+      "R303"
+    ],
+    "webjamboree.net": [
+      "R304"
+    ],
+    "blogs.hn": [
+      "R305"
+    ],
+    "feedbagel.com": [
+      "R306"
+    ],
+    "snapfiles.com": [
+      "R307"
+    ],
+    "ilovefreesoftware.com": [
+      "R308"
+    ],
+    "selfh.st": [
+      "R309"
+    ],
+    "awesome-selfhosted.net": [
+      "R310"
+    ],
+    "bestofjs.org": [
+      "R311"
+    ],
+    "devtool.center": [
+      "R312"
+    ],
+    "github.com/Zio-Tibia/awesome-no-signup-tools": [
+      "R313"
+    ],
+    "github.com/abdessamadbettal/awesome-free-online-tools": [
+      "R314"
+    ],
+    "github.com/naranyala/awesome-unofficial-windows": [
+      "R315"
+    ],
+    "github.com/0PandaDEV/awesome-windows": [
+      "R316"
     ]
   },
   "records": [
@@ -6069,6 +6135,380 @@
       "new_acquisition": false,
       "qualification": "Official AI writing guideline requires disclosure and genuine human knowledge; publishing community, not a backlink submission directory.",
       "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R295",
+      "channel": "Windows Forest",
+      "channel_group": "forest.watch.impress.co.jp",
+      "intake_url": "https://forest.watch.impress.co.jp/info/sakusya/sakusya3.html",
+      "intake_host": "forest.watch.impress.co.jp",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official editor email welcomes developer recommendations with software name, version, license, project and download URL. Dec 7 updates establish activity. Japanese audience; verify language, installer and peer raw anchor.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editor email welcomes developer recommendations with software name, version, license, project and download URL. Dec 7 updates establish activity. Japanese audience; verify language, installer and peer raw anchor.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R296",
+      "channel": "FreeSoft100",
+      "channel_group": "freesoft-100.com",
+      "intake_url": "https://freesoft-100.com/about/help.html",
+      "intake_host": "freesoft-100.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official help welcomes self or third-party recommendation of freeware, extensions and web services; paid software excluded. Actual publisher example https://freesoft-100.com/publisher/nodakoubou/ links nodakoubou.net. Raw rel not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official help welcomes self or third-party recommendation of freeware, extensions and web services; paid software excluded. Actual publisher example https://freesoft-100.com/publisher/nodakoubou/ links nodakoubou.net. Raw rel not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R297",
+      "channel": "Vector Japan",
+      "channel_group": "vector.co.jp",
+      "intake_url": "https://www.vector.co.jp/info/web_form/webform_info.html",
+      "intake_host": "www.vector.co.jp",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official developer registration and library criteria; review distribution terms and Japanese metadata before consenting to hosting.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official developer registration and library criteria; review distribution terms and Japanese metadata before consenting to hosting.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R298",
+      "channel": "Kagi Small Web",
+      "channel_group": "kagi.com",
+      "intake_url": "https://github.com/kagisearch/smallweb",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Native README inspected: personal RSS/Atom, own-site submission must add two genuinely eligible independent sites not already listed; no AI-generated content; recency and noncommercial rules. Own human-authored feed unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native README inspected: personal RSS/Atom, own-site submission must add two genuinely eligible independent sites not already listed; no AI-generated content; recency and noncommercial rules. Own human-authored feed unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R299",
+      "channel": "diff.blog",
+      "channel_group": "diff.blog",
+      "intake_url": "https://diff.blog/FAQ/",
+      "intake_host": "diff.blog",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official FAQ confirms free signup or suggestion, valid RSS/Atom, 4300+ blogs tracked, external independent content. Verify actual own feed and raw anchor.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ confirms free signup or suggestion, valid RSS/Atom, 4300+ blogs tracked, external independent content. Verify actual own feed and raw anchor.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R300",
+      "channel": "powRSS",
+      "channel_group": "powrss.com",
+      "intake_url": "https://powrss.com/join",
+      "intake_host": "powrss.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Manual email/form review, valid RSS/Atom; explicitly excludes generative AI content per https://powrss.com/about. Do not submit unless genuine human-authored journal qualifies.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Manual email/form review, valid RSS/Atom; explicitly excludes generative AI content per https://powrss.com/about. Do not submit unless genuine human-authored journal qualifies.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R301",
+      "channel": "About Ideas Now",
+      "channel_group": "aboutideasnow.com",
+      "intake_url": "https://aboutideasnow.com/about",
+      "intake_host": "aboutideasnow.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official submit link for personal about/ideas/now pages; 1743 sites sampled on homepage; actual qualifying page and raw anchors needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submit link for personal about/ideas/now pages; 1743 sites sampled on homepage; actual qualifying page and raw anchors needed.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R302",
+      "channel": "Minifeed",
+      "channel_group": "minifeed.net",
+      "intake_url": "https://minifeed.net/about",
+      "intake_host": "minifeed.net",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official blog submission form linked; crawler respects robots. Verify current feed, native dedup and fee.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official blog submission form linked; crawler respects robots. Verify current feed, native dedup and fee.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R303",
+      "channel": "Blogroll Club",
+      "channel_group": "blogroll.club",
+      "intake_url": "https://blogroll.club/",
+      "intake_host": "blogroll.club",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official homepage invites submissions; archive latest observed Nov 1 2025, check current editorial throughput and eligibility.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official homepage invites submissions; archive latest observed Nov 1 2025, check current editorial throughput and eligibility.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R304",
+      "channel": "Jamboree",
+      "channel_group": "webjamboree.net",
+      "intake_url": "https://www.webjamboree.net/add/",
+      "intake_host": "www.webjamboree.net",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official form/email/patch intake, 10185 links, owner disclosure option, public request mailing list. Do not expose private email; use approved public contact only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form/email/patch intake, 10185 links, owner disclosure option, public request mailing list. Do not expose private email; use approved public contact only.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R305",
+      "channel": "blogs.hn",
+      "channel_group": "blogs.hn",
+      "intake_url": "https://blogs.hn/",
+      "intake_host": "blogs.hn",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Live tech blog directory; former surprisetalk/blogs.hn README fetch 404, current authoritative intake unverified. Do not submit to fork.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live tech blog directory; former surprisetalk/blogs.hn README fetch 404, current authoritative intake unverified. Do not submit to fork.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R306",
+      "channel": "FeedBagel",
+      "channel_group": "feedbagel.com",
+      "intake_url": "https://feedbagel.com/help/publishers",
+      "intake_host": "feedbagel.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official publisher page explains manual curation; no verified self-submission route. Do not confuse subscribing with publisher inclusion.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official publisher page explains manual curation; no verified self-submission route. Do not confuse subscribing with publisher inclusion.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R307",
+      "channel": "SnapFiles",
+      "channel_group": "snapfiles.com",
+      "intake_url": "https://www.snapfiles.com/about.html",
+      "intake_host": "www.snapfiles.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official description promises developer website link and manual install/review for each software. Current intake and fees not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official description promises developer website link and manual install/review for each software. Current intake and fees not established.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R308",
+      "channel": "I Love Free Software",
+      "channel_group": "ilovefreesoftware.com",
+      "intake_url": "https://www.ilovefreesoftware.com/submit-software-for-review",
+      "intake_host": "www.ilovefreesoftware.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official freeware-only publisher review intake. Verify recent review activity, terms, raw peer links and actual product release.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official freeware-only publisher review intake. Verify recent review activity, terms, raw peer links and actual product release.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R309",
+      "channel": "selfh.st",
+      "channel_group": "selfh.st",
+      "intake_url": "https://selfh.st/submit/",
+      "intake_host": "selfh.st",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official self-hosting content intake; no currently validated self-hosted product fit. Only actual self-hosted release or substantive reader-serving article.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official self-hosting content intake; no currently validated self-hosted product fit. Only actual self-hosted release or substantive reader-serving article.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R310",
+      "channel": "Awesome Selfhosted",
+      "channel_group": "awesome-selfhosted.net",
+      "intake_url": "https://github.com/awesome-selfhosted/awesome-selfhosted-data/blob/master/CONTRIBUTING.md",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official PR rules require real self-hosted software first released over four months ago. Existing desktop and static web apps not presumed eligible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official PR rules require real self-hosted software first released over four months ago. Existing desktop and static web apps not presumed eligible.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R311",
+      "channel": "Best of JS",
+      "channel_group": "bestofjs.org",
+      "intake_url": "https://classic.bestofjs.org/about",
+      "intake_host": "classic.bestofjs.org",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Official GitHub suggestion route for web platform projects; repo links observed in secondary evidence, independent homepage not established. Animator not assumed eligible as reusable developer library.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official GitHub suggestion route for web platform projects; repo links observed in secondary evidence, independent homepage not established. Animator not assumed eligible as reusable developer library.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R312",
+      "channel": "DevTool Center",
+      "channel_group": "devtool.center",
+      "intake_url": "https://www.devtool.center/submit",
+      "intake_host": "www.devtool.center",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Indexed first-party submit page, direct open failed. Verify actual intake and whether Cline Auto-Resume qualifies.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party submit page, direct open failed. Verify actual intake and whether Cline Auto-Resume qualifies.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R313",
+      "channel": "Awesome No-Signup Tools (Zio-Tibia)",
+      "channel_group": "github.com/Zio-Tibia/awesome-no-signup-tools",
+      "intake_url": "https://github.com/Zio-Tibia/awesome-no-signup-tools/blob/main/contributing.md",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Native contributing and README inspected: free core, no signup, one tool per root domain, owner disclosure, no referral links; scoped README own-domain aliases absent. Use upstream only, not yogesh-tewari fork. Verify no-go and PR history.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native contributing and README inspected: free core, no signup, one tool per root domain, owner disclosure, no referral links; scoped README own-domain aliases absent. Use upstream only, not yogesh-tewari fork. Verify no-go and PR history.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R314",
+      "channel": "Awesome Free Online Tools (abdessamadbettal)",
+      "channel_group": "github.com/abdessamadbettal/awesome-free-online-tools",
+      "intake_url": "https://github.com/abdessamadbettal/awesome-free-online-tools",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Native README inspected; accepts factual PR for genuinely free tool; scoped own-domain aliases absent. Verify upstream/fork status and recent merges.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native README inspected; accepts factual PR for genuinely free tool; scoped own-domain aliases absent. Verify upstream/fork status and recent merges.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R315",
+      "channel": "Awesome Unofficial Windows",
+      "channel_group": "github.com/naranyala/awesome-unofficial-windows",
+      "intake_url": "https://github.com/naranyala/awesome-unofficial-windows/blob/main/CONTRIBUTING.md",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Native rules require community-built Windows customization, recent maintenance and source repository URL, not mirror. GitHub distribution only; no direct portfolio link assumed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native rules require community-built Windows customization, recent maintenance and source repository URL, not mirror. GitHub distribution only; no direct portfolio link assumed.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R316",
+      "channel": "Awesome Windows (0PandaDEV)",
+      "channel_group": "github.com/0PandaDEV/awesome-windows",
+      "intake_url": "https://github.com/0PandaDEV/awesome-windows",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-40-international-independent-web.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicate history, raw peer anchors, genuine eligibility and intake rules before owner-approved submission.",
+      "source_evidence": "Native README expressly prohibits AI-powered contributions and low-quality vibecoded tools. Do not submit via assistant; no workarounds or duplicate fork submissions.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native README expressly prohibits AI-powered contributions and low-quality vibecoded tools. Do not submit via assistant; no workarounds or duplicate fork submissions.",
+      "latest_qualification_source": "docs/backlinks/batch-40-international-independent-web.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
