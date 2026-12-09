@@ -157,3 +157,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 75: keyboard and desktop media citations](batch-75-keyboard-and-desktop-media-citations.md): 18 screens, verified historical peer links, editorial intake rules, one retrieval blocker and Future PLC grouping.
 
 - [Batch 76: technical editorial and accessibility news](batch-76-technical-editorial-and-access-news.md): 14 screens, explicit free editorial rules, nofollow disclosures, paused intake and shared publisher grouping.
+
+- [Batch 77: aviation photography and solar tools](batch-77-aviation-photography-and-solar-tools.md): 23 opened sources, author-link policies, paid and nofollow exclusions, five competitor benchmarks.
