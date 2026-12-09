@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "02ff01a1231f4380443cec14be996aa22937d80d",
+  "source_head": "8731fdf16dbf7f9f6802f8791cc944a2dbdc508f",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 350,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41.",
-    "normalized_channel_groups": 341,
+    "extracted_route_records": 364,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42.",
+    "normalized_channel_groups": 355,
     "states": {
-      "qualification_pending": 161,
+      "qualification_pending": 165,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 38,
+      "distribution_or_low_seo_priority": 43,
       "excluded_current_route": 28,
-      "editorial_hold": 69,
-      "research_only": 36,
+      "editorial_hold": 71,
+      "research_only": 39,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1056,6 +1056,48 @@
     ],
     "adopteunlogicielfrancais.fr": [
       "R350"
+    ],
+    "sitejoy.dev": [
+      "R351"
+    ],
+    "topcssgallery.com": [
+      "R352"
+    ],
+    "1kb.club": [
+      "R353"
+    ],
+    "awesomeindie.com": [
+      "R354"
+    ],
+    "melonland.net": [
+      "R355"
+    ],
+    "designmunk.com": [
+      "R356"
+    ],
+    "dailyweb.design": [
+      "R357"
+    ],
+    "csslight.com": [
+      "R358"
+    ],
+    "web3inspiration.com": [
+      "R359"
+    ],
+    "websitelaunches.com": [
+      "R360"
+    ],
+    "github.com/iRaul/creative-portfolios": [
+      "R361"
+    ],
+    "github.com/christopherkade/awesome-dev-websites": [
+      "R362"
+    ],
+    "github.com/HackathonHackers/personal-sites": [
+      "R363"
+    ],
+    "github.com/Gitstar-OC/Developer-Portfolio": [
+      "R364"
     ]
   },
   "records": [
@@ -1452,8 +1494,8 @@
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/",
-      "qualification": "Actual individual Indian developer peer links ordinary; email-managed submission, no account required; backlink badge optional, cost not explicitly verified.",
-      "latest_qualification_source": "docs/backlinks/batch-16-gallery-qualification.md",
+      "qualification": "Actual individual Indian developer peer links ordinary; email-managed submission, no account required; backlink badge optional, cost not explicitly verified. Fresh official submit page still indexed; email-managed submission, optional verification backlink wording surfaced. No explicit free standard fee verified.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -6657,12 +6699,12 @@
       "source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read full requirements/catalog, actual live gallery, history, fee and peer href/rel; no duplicate.",
+      "next_gate": "Read full catalog and requirements, verify live gallery and prior receipts; latest push Dec5 but last returned PR merge Jun30. No duplicate PR.",
       "source_evidence": "35 stars; last push Dec5 2026; explicit one portfolio per GitHub username and PR workflow; no own aliases in README.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "35 stars; last push Dec5 2026; explicit one portfolio per GitHub username and PR workflow; no own aliases in README.",
-      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "qualification": "35 stars; last push Dec5 2026; explicit one portfolio per GitHub username and PR workflow; no own aliases in README. Native all-state PR snapshot: 10 returned, all merged, no own literal title/body match; last returned PR merge Jun30 2026, not current Dec acceptance proof.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -7190,6 +7232,244 @@
       "new_acquisition": false,
       "qualification": "Official free directory requires French registered company with visible SIREN. Current Indian independent projects not established eligible; do not misrepresent.",
       "latest_qualification_source": "docs/backlinks/batch-41-regional-publishers-and-engineering-media.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R351",
+      "channel": "SITEJOY",
+      "channel_group": "sitejoy.dev",
+      "intake_url": "https://www.sitejoy.dev/submit",
+      "intake_host": "www.sitejoy.dev",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual fresh mobile/desktop PSI and initial payload, peer raw link/fee/native duplicate, owner-led social submission only if compliant.",
+      "source_evidence": "1240+ sites, live first-party criteria: initial page <=3MB, average PageSpeed >=80 and each >70, JS <=200kB, no-JS preferred; submission via Twitter only. 100 and No-JS clubs same publisher/funnel.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "1240+ sites, live first-party criteria: initial page <=3MB, average PageSpeed >=80 and each >70, JS <=200kB, no-JS preferred; submission via Twitter only. 100 and No-JS clubs same publisher/funnel.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R352",
+      "channel": "Top CSS Gallery",
+      "channel_group": "topcssgallery.com",
+      "intake_url": "https://www.topcssgallery.com/submit-site/",
+      "intake_host": "www.topcssgallery.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm free terms, actual recent peer outbound links, screenshot rights, native duplicates and owner security check.",
+      "source_evidence": "Live editorial form, 147 Portfolio and 432 India category counts, title <=35 chars, tags <=5, screenshot 960x680, security check, English copy; cost not stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live editorial form, 147 Portfolio and 432 India category counts, title <=35 chars, tags <=5, screenshot 960x680, security check, English copy; cost not stated.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R353",
+      "channel": "1kB Club",
+      "channel_group": "1kb.club",
+      "intake_url": "https://1kb.club/submit/",
+      "intake_host": "1kb.club",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only useful existing genuine page if measured eligible; no manufactured thin SEO page. Native duplicate, actual patch rules and peer attributes.",
+      "source_evidence": "Live 19 external member rows including CV and card pages; less than 1024 bytes total size, not transferred size, Firefox Network measurement and SourceHut patch.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 19 external member rows including CV and card pages; less than 1024 bytes total size, not transferred size, Firefox Network measurement and SourceHut patch.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R354",
+      "channel": "Awesome Indie",
+      "channel_group": "awesomeindie.com",
+      "intake_url": "https://awesomeindie.com/about",
+      "intake_host": "awesomeindie.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Check native project history, actual launch and link rules; no artificial votes; separate distribution from backlinks.",
+      "source_evidence": "Official free launch, 17491 submitted products, 25–35 daily launches claimed; upvote-based rankings, genuine independent products.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free launch, 17491 submitted products, 25–35 daily launches claimed; upvote-based rankings, genuine independent products.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R355",
+      "channel": "MelonLand Surf Club",
+      "channel_group": "melonland.net",
+      "intake_url": "https://melonland.net/surf-club",
+      "intake_host": "melonland.net",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Only if genuine community participation independently wanted; no profile creation for SEO, confirm rules and duplicate.",
+      "source_evidence": "Live webring 1757 sites and direct personal-homepage destinations; automatic inclusion via genuine forum profile, widget optional status must be checked against wiki/guild.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live webring 1757 sites and direct personal-homepage destinations; automatic inclusion via genuine forum profile, widget optional status must be checked against wiki/guild.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R356",
+      "channel": "DesignMunk",
+      "channel_group": "designmunk.com",
+      "intake_url": "https://designmunk.com/submit/",
+      "intake_host": "designmunk.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "No premium purchase for links. Genuine free referral only if user wants; verify actual peer and native duplicate.",
+      "source_evidence": "Live $0 standard editorial form explicitly nofollow and 2–3 week review; $9 followed premium; no account, screenshot permission, Astro and design/dev categories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live $0 standard editorial form explicitly nofollow and 2–3 week review; $9 followed premium; no account, screenshot permission, Astro and design/dev categories.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R357",
+      "channel": "Dailyweb.Design",
+      "channel_group": "dailyweb.design",
+      "intake_url": "https://www.dailyweb.design/submit",
+      "intake_host": "www.dailyweb.design",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Fresh live form, free terms, actual activity/peer link and rights; no claims of publication.",
+      "source_evidence": "Indexed first-party form describes approved 24h homepage showcase and selected permanent gallery; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party form describes approved 24h homepage showcase and selected permanent gallery; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R358",
+      "channel": "CSS Light",
+      "channel_group": "csslight.com",
+      "intake_url": "https://www.csslight.com/about",
+      "intake_host": "www.csslight.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake and cost, recent activity, native duplicate and peer link.",
+      "source_evidence": "Live about page invites global design submissions; submit endpoint retrieval failed, registration navigation exists.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live about page invites global design submissions; submit endpoint retrieval failed, registration navigation exists.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R359",
+      "channel": "Web3Inspiration",
+      "channel_group": "web3inspiration.com",
+      "intake_url": "https://web3inspiration.com/submit",
+      "intake_host": "web3inspiration.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only if an actual relevant project fits gallery category; no misleading Web3 claims, fee, peer and duplicates.",
+      "source_evidence": "Live name/email/URL editorial form, design inspiration gallery; thematic fit and fee not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live name/email/URL editorial form, design inspiration gallery; thematic fit and fee not established.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R360",
+      "channel": "Website Launches",
+      "channel_group": "websitelaunches.com",
+      "intake_url": "https://websitelaunches.com/submit-site.php",
+      "intake_host": "websitelaunches.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Do not misrepresent existing portfolio as new launch; exact launch record and free rules.",
+      "source_evidence": "Live domain review request for newly detected sites; launch date determined automatically, older sites may be archived.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live domain review request for newly detected sites; launch date determined automatically, older sites may be archived.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R361",
+      "channel": "Creative Portfolios (iRaul)",
+      "channel_group": "github.com/iRaul/creative-portfolios",
+      "intake_url": "https://github.com/iRaul/creative-portfolios",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold, check live gallery and recent actual review before any PR.",
+      "source_evidence": "2882 stars, last push Jul17 2024; README invites contributions, no literal own alias. jjduarte fork confirmed, not separate route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "2882 stars, last push Jul17 2024; README invites contributions, no literal own alias. jjduarte fork confirmed, not separate route.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R362",
+      "channel": "Awesome Dev Websites (Christopher Kade)",
+      "channel_group": "github.com/christopherkade/awesome-dev-websites",
+      "intake_url": "https://github.com/christopherkade/awesome-dev-websites",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant family; no parallel fork submissions or speculative PR.",
+      "source_evidence": "270 stars, last push Jun8 2021; amitozdeol 507-star repo confirmed fork, last push Sep4 2021. Neither fetched README contains own literal alias.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "270 stars, last push Jun8 2021; amitozdeol 507-star repo confirmed fork, last push Sep4 2021. Neither fetched README contains own literal alias.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R363",
+      "channel": "Hackathon Hackers Personal Websites",
+      "channel_group": "github.com/HackathonHackers/personal-sites",
+      "intake_url": "https://github.com/HackathonHackers/personal-sites",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant; genuine community eligibility and recent maintainer review before contribution.",
+      "source_evidence": "1633 stars, last push Mar2 2024; alphabetical first-name contribution guide referenced, no literal own alias in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "1633 stars, last push Mar2 2024; alphabetical first-name contribution guide referenced, no literal own alias in README.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R364",
+      "channel": "Developer Portfolio (Gitstar OC)",
+      "channel_group": "github.com/Gitstar-OC/Developer-Portfolio",
+      "intake_url": "https://github.com/Gitstar-OC/Developer-Portfolio",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine live gallery, current rules/maintenance; no speculative external PR.",
+      "source_evidence": "7 stars, last push Dec13 2025, public discover.iamoc.me homepage in repo metadata, list no own alias; intake not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "7 stars, last push Dec13 2025, public discover.iamoc.me homepage in repo metadata, list no own alias; intake not established.",
+      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
