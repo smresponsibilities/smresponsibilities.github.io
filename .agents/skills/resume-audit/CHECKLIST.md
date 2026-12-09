@@ -87,3 +87,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Every generated block binds to distinct independently approved claim text and exact ordered link labels/destinations; source gate PASS before render and source hash matches afterward.
 
 - [ ] Exact and explicit-alias keyword coverage distinguished from proven competence; inspect context and skills-only placement; check lost terms in extracted artifacts.
+
+- [ ] Public generator invoked with independent approval ledger, snapshot check and ledger hash; gate failure blocks delivery; verify actual content and hashes again.

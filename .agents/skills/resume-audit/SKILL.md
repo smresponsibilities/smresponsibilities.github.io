@@ -31,10 +31,13 @@ Read [V6-EVIDENCE.md](V6-EVIDENCE.md) for the reference-informed contract compar
 Read [V6-LINKS.md](V6-LINKS.md) and run `python scripts/test_link_parity.py` for swapped, missing and extra links with unchanged destination sets. Verify ordered labels/targets and inspect exact clickable areas manually.
 
 ## Approved source binding
-Before optional structured generation, run `node source_gate_cli.mjs PRIVATE_LEDGER.json PRIVATE_SOURCE.json` and require PASS. See [V7-RESULTS.md](V7-RESULTS.md) for exact ledger mapping, scope and regression evidence. Independently verify candidate approval; never construct it merely from a proposed draft. This is a separate preflight command, not a Python generator integration.
+Before optional structured generation, run `node source_gate_cli.mjs PRIVATE_LEDGER.json PRIVATE_SOURCE.json` and require PASS. See [V7-RESULTS.md](V7-RESULTS.md) for exact ledger mapping, scope and regression evidence. Independently verify candidate approval; never construct it merely from a proposed draft. V8 integrates the source gate into the public Python generation and verification CLI; the separate command remains useful for preflight.
 
 ## Literal JD keyword diagnostics
 Run `node keyword_cli.mjs PRIVATE_KEYWORD_MANIFEST.json` when a job description and actual resume text are available. Read [V8-KEYWORDS.md](V8-KEYWORDS.md). Exact/explicit alias matches, skills-only placement and lost terms are review cues; verify evidence and context separately. Never treat keyword counts as hiring probability.
+
+## Required generation approval
+The public generator requires `--ledger PRIVATE_LEDGER.json` for build and verify. Read [BUILD-RESUME.md](BUILD-RESUME.md) and [V8-DELIVERY.md](V8-DELIVERY.md). Never call low-level helpers to bypass the source gate. Review exact rendered pages after every generation.
 
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.

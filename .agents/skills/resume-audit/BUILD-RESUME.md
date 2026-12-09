@@ -3,7 +3,7 @@
 Use this optional pipeline only for a new single-column resume or with explicit permission to change the candidate's existing template. For targeted LaTeX/layout edits, preserve the original source and compile it locally instead. This tool renders approved content; it does not select facts or rewrite text.
 
 ## Dependencies
-Python 3.10+, python-docx, PyMuPDF, LibreOffice/soffice on PATH, Liberation Sans (or an installed compatible fallback); Poppler pdftotext for independent extraction. Install dependencies only with user authorization. Tested with python-docx 1.2.0 and PyMuPDF 1.26.7. No remote parser, runtime downloads or application submissions.
+Python 3.10+, Node.js 18+, python-docx, PyMuPDF, LibreOffice/soffice on PATH, Liberation Sans (or an installed compatible fallback); Poppler pdftotext for independent extraction. Install dependencies only with user authorization. Tested with python-docx 1.2.0 and PyMuPDF 1.26.7. No remote parser, runtime downloads or application submissions.
 
 ## Private input
 Use a private directory outside any Git working tree. Create source JSON with schema 1 and ordered blocks. Each block has kind (name, contact, section, heading, body, bullet) and runs. Each run has text and optional bold boolean or url. The first block is the sole name. Put contact and role dates in body paragraphs. Example (fictional):
@@ -15,8 +15,8 @@ Use a private directory outside any Git working tree. Create source JSON with sc
 Before rendering, validate the approved evidence contract and compare all source blocks against candidate facts and revision locks; the renderer cannot establish that the approved input is truthful. Source-to-output extraction checks use the approved block content, not a second manually transcribed subset.
 
 ```sh
-python scripts/build_resume.py /private/source.json /private/new-delivery --max-pages 1 --paper letter
-python scripts/build_resume.py /private/source.json /private/new-delivery --verify
+python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --max-pages 1 --paper letter
+python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --max-pages 1 --verify
 python scripts/test_build_resume.py
 ```
 
@@ -27,3 +27,6 @@ The renderer uses 10pt body, consistent spacing, 0.55/0.65 inch margins, Letter 
 Exit 0: build requires review, or hash match only. Exit 1: detected failure. Exit 2: invalid or unavailable inspection; never treat as release approval. The repository-path check is a guardrail, not a sandbox; use a trusted private directory and do not run on untrusted symbolic links or manifests. Avoid committing candidate files even if ignored.
 
 Reproduce the V6 hyperlink regression with `python scripts/test_link_parity.py`; see V6-LINKS.md. A clean document must pass ordered pair/stream checks; do not override an unexplained mismatch.
+
+## V8 mandatory approval boundary
+The public generator and --verify now require --ledger, using the independently approved V7 claim mapping. They snapshot both private inputs, invoke the actual Node source gate, render only the validated snapshot and block final publication if the original inputs change during the operation. Verify requires the original ledger hash, checks source/artifact hashes and rechecks content parity. Reverify with the agreed page limit. Native build() and verify_bundle() remain low-level helpers for fixture tests, not approved delivery APIs. A previous V4-V7 bundle without approval hashes must be regenerated; do not hand-edit the manifest. Node absence or gate failure blocks output. This is not a security sandbox, tamper-proof signature, or proof of truthful candidate approval. Use a trusted private folder; no adversarial concurrent file-system guarantees. Visual review remains mandatory.

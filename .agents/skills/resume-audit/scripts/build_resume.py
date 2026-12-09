@@ -260,14 +260,16 @@ def main():
     p.add_argument('--max-pages', type=int, default=1)
     p.add_argument('--paper', choices=['letter', 'a4'], default='letter')
     p.add_argument('--verify', action='store_true')
+    p.add_argument('--ledger', type=Path, required=True, help='Private independently approved claim ledger')
     a = p.parse_args()
     try:
-        result = verify_bundle(a.source, a.output) if a.verify else build(a.source, a.output, a.max_pages, a.paper)
+        from approved_delivery import approved_delivery
+        result = approved_delivery(a.source, a.ledger, a.output, a.max_pages, a.paper, a.verify)
     except Exception as exc:
         print(json.dumps({'status': 'NOT TESTED', 'error_type': type(exc).__name__}))
         return 2
     print(json.dumps(result, indent=2))
-    return 1 if result['status'] == 'FAIL' else 0
+    return 1 if result['status'] == 'FAIL' else 2 if result['status'] == 'NOT TESTED' else 0
 
 
 if __name__ == '__main__':

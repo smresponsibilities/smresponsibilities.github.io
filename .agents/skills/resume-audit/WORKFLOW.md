@@ -40,3 +40,6 @@ For new structured generation, bind every outward-facing block to a distinct app
 
 ## V8 literal keyword coverage
 Use keyword_cli.mjs with actual source sections and extracted artifacts. Explicitly record approved aliases, never silently infer a qualification. Review negation, homonyms and variants. Report missing required/preferred terms separately without stuffing. See V8-KEYWORDS.md.
+
+## V8 integrated delivery
+Use the public build_resume.py CLI with --ledger; it snapshots source and approval, runs the actual source gate, checks input hashes and binds the ledger digest to the rendered bundle. Verify again with the same agreed constraints and inspect every preview. Low-level helpers are not release approval. See V8-DELIVERY.md.
