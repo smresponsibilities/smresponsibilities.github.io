@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "8731fdf16dbf7f9f6802f8791cc944a2dbdc508f",
+  "source_head": "1f8a5bb756a4050c75948a7439eb7ecee2eeef9d",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 375,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43.",
-    "normalized_channel_groups": 366,
+    "extracted_route_records": 384,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44.",
+    "normalized_channel_groups": 375,
     "states": {
       "qualification_pending": 173,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 43,
-      "excluded_current_route": 28,
-      "editorial_hold": 71,
-      "research_only": 42,
+      "distribution_or_low_seo_priority": 47,
+      "excluded_current_route": 29,
+      "editorial_hold": 73,
+      "research_only": 44,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1131,6 +1131,33 @@
     ],
     "yudum.net": [
       "R375"
+    ],
+    "siiimple.com": [
+      "R376"
+    ],
+    "okaydev.co": [
+      "R377"
+    ],
+    "nocss.club": [
+      "R378"
+    ],
+    "sloop.nz": [
+      "R379"
+    ],
+    "wasmweekly.news": [
+      "R380"
+    ],
+    "itch.io": [
+      "R381"
+    ],
+    "indiedb.com": [
+      "R382"
+    ],
+    "html.energy": [
+      "R383"
+    ],
+    "showpage.me": [
+      "R384"
     ]
   },
   "records": [
@@ -4016,15 +4043,16 @@
       "intake_url": "https://madewithwebassembly.com/about/",
       "intake_host": "madewithwebassembly.com",
       "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
-      "status": "editorial_hold",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Prove substantive deployed Wasm workload, upstream activity and acceptance rules, raw peer link, duplicates and tests before any PR.",
+      "next_gate": "Verify actual deployed browser Wasm execution and rights; upstream resumed activity, full project-content/native PR/history dedup, peer link attributes. Do not build new DIYPets Wasm just for listing.",
       "source_evidence": "134 listed projects; upstream README documents Markdown contribution; actual Wasm use required.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "134 listed projects; upstream README documents Markdown contribution; actual Wasm use required.",
-      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "134 listed projects; upstream README documents Markdown contribution; actual Wasm use required. Existing portfolio Terminal Wordle Simulator already includes actual 2422-byte .wasm and fetch/WebAssembly.instantiate in HTML at frozen main. Upstream 223 stars, last push May1 2024; 100 returned all-state PRs, 63 merged, most recent returned merge Dec5 2022; no literal candidate match and no matching tree path. Dormant.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
     },
     {
       "id": "R161",
@@ -6174,8 +6202,8 @@
       "source_evidence": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README. Native CONTRIBUTING.md read, latest 100 all-state PRs 90 merged/7 closed unmerged/3 open; no candidate literal matches. Combined issue search no matches. Public portfolio indexed with Software Developer title. Prepared exact alphabetical entry, no external write.",
-      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README. Native CONTRIBUTING.md read, latest 100 all-state PRs 90 merged/7 closed unmerged/3 open; no candidate literal matches. Combined issue search no matches. Public portfolio indexed with Software Developer title. Prepared exact alphabetical entry, no external write. Public homepage freshly fetched with substantive project content and title Software Developer, not a parked domain in extraction; actual interactive browser verification and historical receipts remain.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09",
       "proposed_target": "https://shivammahajan.com/"
     },
@@ -6770,8 +6798,8 @@
       "source_evidence": "Active list of performance-focused pages with actual external destinations (e.g. cv.btxx.org, diego.dev); submit navigation.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Active list of performance-focused pages with actual external destinations (e.g. cv.btxx.org, diego.dev); submit navigation.",
-      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "qualification": "Active list of performance-focused pages with actual external destinations (e.g. cv.btxx.org, diego.dev); submit navigation. Fresh public home/resume extracted successfully, but PageSpeed API retrieval failed; actual total resource or transfer sizes unmeasured.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -6787,8 +6815,8 @@
       "source_evidence": "Official 256KB compressed limit, Sourcehut or Codeberg intake, no longer GitHub; per-entry pages and external destinations.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Official 256KB compressed limit, Sourcehut or Codeberg intake, no longer GitHub; per-entry pages and external destinations.",
-      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "qualification": "Official 256KB compressed limit, Sourcehut or Codeberg intake, no longer GitHub; per-entry pages and external destinations. Fresh public home/resume extracted successfully, but PageSpeed API retrieval failed; actual total resource or transfer sizes unmeasured.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -6804,8 +6832,8 @@
       "source_evidence": "Indexed official FAQ 512KB uncompressed total and mailing list patch to _data/sites.yml; direct FAQ retrieval failed; active public list indexed.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Indexed official FAQ 512KB uncompressed total and mailing list patch to _data/sites.yml; direct FAQ retrieval failed; active public list indexed.",
-      "latest_qualification_source": "docs/backlinks/batch-41-portfolio-pr-preflight-and-small-web.md",
+      "qualification": "Indexed official FAQ 512KB uncompressed total and mailing list patch to _data/sites.yml; direct FAQ retrieval failed; active public list indexed. Fresh public home/resume extracted successfully, but PageSpeed API retrieval failed; actual total resource or transfer sizes unmeasured.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -7280,8 +7308,8 @@
       "source_evidence": "1240+ sites, live first-party criteria: initial page <=3MB, average PageSpeed >=80 and each >70, JS <=200kB, no-JS preferred; submission via Twitter only. 100 and No-JS clubs same publisher/funnel.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "1240+ sites, live first-party criteria: initial page <=3MB, average PageSpeed >=80 and each >70, JS <=200kB, no-JS preferred; submission via Twitter only. 100 and No-JS clubs same publisher/funnel.",
-      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "qualification": "1240+ sites, live first-party criteria: initial page <=3MB, average PageSpeed >=80 and each >70, JS <=200kB, no-JS preferred; submission via Twitter only. 100 and No-JS clubs same publisher/funnel. Fresh public home/resume extracted successfully, but PageSpeed API retrieval failed; actual total resource or transfer sizes unmeasured.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -7314,8 +7342,8 @@
       "source_evidence": "Live 19 external member rows including CV and card pages; less than 1024 bytes total size, not transferred size, Firefox Network measurement and SourceHut patch.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Live 19 external member rows including CV and card pages; less than 1024 bytes total size, not transferred size, Firefox Network measurement and SourceHut patch.",
-      "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "qualification": "Live 19 external member rows including CV and card pages; less than 1024 bytes total size, not transferred size, Firefox Network measurement and SourceHut patch. Fresh public home/resume extracted successfully, but PageSpeed API retrieval failed; actual total resource or transfer sizes unmeasured.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -7690,6 +7718,159 @@
       "new_acquisition": false,
       "qualification": "Turkish software catalogue with license and official source information; intake unverified.",
       "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R376",
+      "channel": "Siiimple",
+      "channel_group": "siiimple.com",
+      "intake_url": "https://siiimple.com/submit/",
+      "intake_host": "siiimple.com",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine minimalist design fit, editorial/owner-led submission only, free terms, actual peer attributes and duplicates; no SEO-only pitch.",
+      "source_evidence": "Live first-party form accepts finished minimalist personal portfolios and requires email confirmation within seven days, 30-word design rationale, relationship and rights; no client submissions for SEO. Standard fee not explicit; third-party nofollow reports not certified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live first-party form accepts finished minimalist personal portfolios and requires email confirmation within seven days, 30-word design rationale, relationship and rights; no client submissions for SEO. Standard fee not explicit; third-party nofollow reports not certified.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R377",
+      "channel": "OkayDev",
+      "channel_group": "okaydev.co",
+      "intake_url": "https://okaydev.co/pricing",
+      "intake_host": "okaydev.co",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine creative work (SM'S DEX or independent tools); verify actual peer homepage links, rights, native duplicates; no paid ranking placement or account creation.",
+      "source_evidence": "Official free account allows six listed projects and 16 concepts; free work may be hand-picked into gallery; directory and automatic project inclusion PRO. Public gallery active.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free account allows six listed projects and 16 concepts; free work may be hand-picked into gallery; directory and automatic project inclusion PRO. Public gallery active.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R378",
+      "channel": "No CSS Club",
+      "channel_group": "nocss.club",
+      "intake_url": "https://nocss.club/",
+      "intake_host": "nocss.club",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only meaningful existing HTML-only page, actual full source/network verification, intake and native duplicates; no artificial thin page.",
+      "source_evidence": "Official site explicitly invites qualifying websites; requires no JavaScript and no CSS under published rules.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official site explicitly invites qualifying websites; requires no JavaScript and no CSS under published rules.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R379",
+      "channel": "Classic Website Directory",
+      "channel_group": "sloop.nz",
+      "intake_url": "https://sloop.nz/classic/",
+      "intake_host": "sloop.nz",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Existing interactive portfolio not suitable without substantial verified compatibility; no fake retro version solely for listing.",
+      "source_evidence": "Official classic directory expects HTTP accessibility, lightweight CSS1, no JavaScript, IE5 compatibility.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official classic directory expects HTTP accessibility, lightweight CSS1, no JavaScript, IE5 compatibility.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R380",
+      "channel": "WebAssembly Weekly",
+      "channel_group": "wasmweekly.news",
+      "intake_url": "https://wasmweekly.news/subscribe/",
+      "intake_host": "wasmweekly.news",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant editorial hold; only revisit if publishing resumes, original tested Wasm article and prior receipt check.",
+      "source_evidence": "Official subscribe page invites GitHub issue/PR; public archive latest issue #198 Nov10 2023.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official subscribe page invites GitHub issue/PR; public archive latest issue #198 Nov10 2023.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R381",
+      "channel": "itch.io",
+      "channel_group": "itch.io",
+      "intake_url": "https://itch.io/docs/creators/html5",
+      "intake_host": "itch.io",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Only if rights to Wordle-inspired game, name and dictionary established and standalone package runtime tested; real playable release and owner approval; not SEO-only page.",
+      "source_evidence": "Official free account and HTML5 game upload, zipped multi-file builds allowed; quality guidelines require genuine playable project and accurate representation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free account and HTML5 game upload, zipped multi-file builds allowed; quality guidelines require genuine playable project and accurate representation.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R382",
+      "channel": "IndieDB",
+      "channel_group": "indiedb.com",
+      "intake_url": "https://www.indiedb.com/how-to",
+      "intake_host": "www.indiedb.com",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Actual independent playable game and rights, current free terms and moderation, prior listing; not a placeholder for backlink.",
+      "source_evidence": "Official developer guide invites creators to add games and manage project profiles.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official developer guide invites creators to add games and manage project profiles.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R383",
+      "channel": "HTML Energy HTML Day",
+      "channel_group": "html.energy",
+      "intake_url": "https://2026.html.energy/",
+      "intake_host": "2026.html.energy",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Next event genuine participation and new original work if relevant; no retroactive false submission.",
+      "source_evidence": "Official Aug8 2026 event page calls for websites made for HTML Day, links from event collection; event date past.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official Aug8 2026 event page calls for websites made for HTML Day, links from event collection; event date past.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R384",
+      "channel": "Showpage",
+      "channel_group": "showpage.me",
+      "intake_url": "https://www.showpage.me/",
+      "intake_host": "www.showpage.me",
+      "source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify whether external-site showcase supported; no duplicate portfolio or account solely for links.",
+      "source_evidence": "First-party free developer portfolio builder and directory; existing external portfolio intake not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party free developer portfolio builder and directory; existing external portfolio intake not established.",
+      "latest_qualification_source": "docs/backlinks/batch-44-wasm-and-creative-web-preflight.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
