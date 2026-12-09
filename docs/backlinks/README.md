@@ -129,3 +129,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 63: free-policy and editorial screening](batch-63-free-policy-and-editorial-screening.md): 14 screened routes, explicit free policies and reciprocal exclusions.
 
 - [Batch 64: marketplace and directory screening](batch-64-marketplace-and-directory-screening.md): 26 individually screened routes; sale/integration exclusions and alias consolidation.
+
+- [Batch 65: launch policy and peer recheck](batch-65-launch-policy-and-peer-recheck.md): 43 screens, all 29 historical peer routes rechecked, owner gates retained.
