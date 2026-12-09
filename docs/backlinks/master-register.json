@@ -9,15 +9,15 @@
     "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
     "normalized_channel_groups": 94,
     "states": {
-      "qualification_pending": 47,
-      "owner_review": 10,
-      "distribution_or_low_seo_priority": 7,
+      "qualification_pending": 44,
+      "owner_review": 12,
+      "distribution_or_low_seo_priority": 8,
       "editorial_hold": 17,
       "research_only": 6,
       "excluded_current_route": 10,
       "execution_blocked": 1
     },
-    "preferred_peer_channels": 20,
+    "preferred_peer_channels": 24,
     "ready": 0,
     "new_acquisitions": 0
   },
@@ -527,12 +527,22 @@
       "intake_url": "https://findopensource.dev/submit",
       "intake_host": "findopensource.dev",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "17",
+        "page": "https://findopensource.dev/projects/storytold/photocraft",
+        "href": "https://getartcraft.com/apps/photocraft",
+        "rel": "noopener",
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Verify genuine MCP developer-tool fit, actual native duplicate, terms and owner submission; correct repo/homepage.",
       "source_evidence": "| [FindOpenSource](https://findopensource.dev/submit) | Clickless / DIYPets | Carryover; confirm license, current intake, peer direct link and fee. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/diypets/",
+      "qualification": "Free human review; relevant developer tool, public OSS repo and recent commits. PhotoCraft ordinary peer link. Guessed own listing URLs navigation-only noindex shells, not native duplicate clearance.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R014",
@@ -943,10 +953,13 @@
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Explicit fee, actual peer website anchor, native duplicates and documentation/image fit.",
       "source_evidence": "| [FindOpenSources](https://findopensources.com/submit) | Public OSS / held | Different domain from FindOpenSource.dev. Public GitHub/GitLab, identifiable open-source license, not archived, documentation sufficient for substantial listing and at least one published image. English, Dutch, German, French, Chinese, Russian. Automated check and review; fee, editorial policy, native duplicates and peer href unresolved. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Public licensed nonarchived GitHub/GitLab repo, project-published image and sufficient source documentation for detailed listing; automated review.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R038",
@@ -1012,11 +1025,20 @@
       "intake_host": "framalibre.org",
       "source": "docs/backlinks/batch-03-international-stores-campus.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "17",
+        "page": "https://framalibre.org/notices/clavier.html",
+        "href": "https://gryder.org/software/clavier-plus/",
+        "rel": null,
+        "metadata": "canonical and robots unknown"
+      },
+      "next_gate": "DIYPets/Clickless age gate: creation-date anniversaries 2027-11-22/2027-08-26 absent earlier genuine evidence. OmniScrobbler extension excluded. Recheck rules/maintenance/rights before owner review.",
       "source_evidence": "| [Framalibre](https://framalibre.org/contribuer/) | DIYPets, Clickless / held | French-language libre directory; form requests software name and license, website, supported platforms, languages, creator, tags, short description <=200 characters and long Markdown description. Contribution under CC BY-SA 4.0. [Admission/creation rules](https://docs.framasoft.org/fr/framalibre/creer-modifier-une-notice.html) must be satisfied; consent, AI rules, exact fee, native duplicate and accepted peer anchor pending. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Clavier+ ordinary peer anchors; official minimum one year maintained whole software, French neutral notice, CC BY-SA 4.0 contribution. Extensions/plugins/scripts excluded.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R043",
@@ -1025,12 +1047,22 @@
       "intake_url": "https://www.freeware-base.de/software-eintragen",
       "intake_host": "freeware-base.de",
       "source": "docs/backlinks/batch-03-international-stores-campus.md",
-      "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "status": "owner_review",
+      "peer_evidence": {
+        "batch": "17",
+        "page": "https://www.freeware-base.de/utilities-und-tools/desktop/autohotkey",
+        "href": "http://www.autohotkey.com/",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; robots unknown; destination redirect unverified"
+      },
+      "next_gate": "Explicit fee, native duplicate, exact download URL/metadata, German copy and owner terms/rights; no reciprocal link.",
       "source_evidence": "| [Freeware-base](https://www.freeware-base.de/software-eintragen) | Released desktop binaries / held | German descriptions only, webmaster approval, one entry per file, real download URL and OS description, category, screenshots and update notes; open source accepted. Reciprocal link mandatory for freemium/adware only; reject those categories in strict lane. [AutoHotkey peer](https://www.freeware-base.de/utilities-und-tools/desktop/autohotkey) exists; raw website href and fee not confirmed. Confirm license and actual binaries; owner form. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/diypets/",
+      "qualification": "Ordinary AutoHotkey website link; German descriptions, OSS admitted, reciprocal requirement only stated for freemium/adware; DIYPets v0.4.3 Windows ZIP and checksum published.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R044",
@@ -1151,12 +1183,15 @@
       "intake_url": "https://find-extensions.com/submit/",
       "intake_host": "find-extensions.com",
       "source": "docs/backlinks/batch-03-international-stores-campus.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Actual indexable peer and live store listing, support/privacy URL, native duplicates; no assumption of store release.",
       "source_evidence": "| [Find Extensions](https://find-extensions.com/submit/) | Held | Free editorial consideration, invited email only; extension name, live Chrome Web Store link, description and submitter role. Actively maintained live Chrome listing mandatory, permission review. Badge offered after listing, not established as required. Peer website anchor, AI terms and duplicates pending. No email. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Sampled submit and QR extension pages noindex,follow navigation-only extraction; no verified website href. Live maintained Chrome store required.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R053",
@@ -1839,11 +1874,20 @@
       "intake_host": "linuxlinks.com",
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "17",
+        "page": "https://www.linuxlinks.com/mark-text-simple-elegant-markdown-editor/",
+        "href": "https://marktext.app/",
+        "rel": null,
+        "metadata": "self-canonical; index, follow"
+      },
+      "next_gate": "Owner-reviewed truthful public AI disclosure if applicable, Linux runtime evidence, native duplicate and terms. No source modification.",
       "source_evidence": "Separate LinuxLinks policy audit; OSS eligibility, AI policy, fee and actual peer anchors pending.",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Ordinary Mark Text website link, index/follow. Active Linux-native software and public AI-heavy disclosure required when applicable.",
+      "latest_qualification_source": "docs/backlinks/batch-17-international-oss-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R098",
