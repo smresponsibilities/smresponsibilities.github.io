@@ -113,3 +113,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Specialist publisher screening: Linux, aviation and creative software](batch-59-specialist-publisher-screening.md): 20 routes, editorial opportunities and exclusions.
 
 - [Batch 58: launch and community policy audit](batch-58-launch-and-community-policy-audit.md): 26 screened routes, free queue terms, shared contact and reciprocal exclusions.
+
+- [Batch 59: curated tools and launch screening](batch-59-curated-tools-and-launch-screening.md): 26 screened routes, editorial forms, free launch and reciprocal restrictions.
