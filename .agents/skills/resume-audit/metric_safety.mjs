@@ -3,7 +3,8 @@
 import {inspectMetricRelations} from './metric_relations.mjs';
 import {canonicalQuantity} from './metric_quantity.mjs';
 
-const maxChars=2_000_000,maxReferences=20_000,maxPerSite=100;
+const maxChars=2_000_000,maxReferences=20_000,maxPerSite=100,maxWorkChars=8_000_000;
+const oversizedNumber=/[0-9][0-9,.]{127,}/u;
 const fields=['fact','snippet','quote'];
 const unsafe=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\uD800-\uDFFF]/u;
 const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
@@ -12,10 +13,7 @@ const normalized=x=>x.normalize('NFC').replace(/\s+/gu,' ').trim();
 const blocked=code=>({status:'NOT TESTED',issues:[code],rows:[]});
 const count='(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]{0,14})';
 const number=count+'(?:\\.[0-9]{1,12})?';
-const nouns='(?:requests|jobs|tickets|tests|customers|clients|issues|users|records|events|files|documents|transactions|messages|samples|tasks|items|pipelines|services|components|reports)';
 const units='(?:mm|cm|km|millimeters?|millimetres?|centimeters?|centimetres?|meters?|metres?|kilometers?|kilometres?|mg|g|kg|milligrams?|grams?|kilograms?|ms|milliseconds?|seconds?|secs?|minutes?|mins?|hours?|hrs?)';
-const counts=new RegExp('^(?:Processed|Handled|Served|Completed|Resolved|Tested|Migrated|Validated|Reviewed|Generated|Imported|Exported|Analyzed|Analysed|Recorded|Measured) '+count+' '+nouns+'(?: per (?:run|day|hour|week|month|second))?\\.$');
-const measurements=new RegExp('^(?:Measured|Handled|Recorded) '+number+' '+units+'(?: of [A-Za-z]+(?: [A-Za-z]+){0,5})?\\.$');
 // Match the historical token shape against the original digit-normalized sentence.
 // An unchanged surrounding sentence is necessary, not sufficient: inspect local token context.
 const tokenPattern=new RegExp('(?<![\\p{L}\\p{N}.,+\\-−])('+number+')(?:\\s+('+units+'))?(?![\\p{L}\\p{N}]|[.,]\\d)','gu');
@@ -27,7 +25,6 @@ const nonCountNext=/^(?:is|are|was|were|be|been|being|has|have|had|will|would|ca
 function clearQuantityContext(text){
  const x=canonicalQuantity(text);
  if(!x||!x.count||x.count>64)return false;
- if(x.count===1&&(counts.test(x.digits)||measurements.test(x.digits)))return true;
  const matches=[...x.digits.matchAll(tokenPattern)];
  if(matches.length!==x.count)return false;
  for(const m of matches){
@@ -52,20 +49,32 @@ function rawFields(e){
 }
 function preflight(sites,evidence){
  if(!Array.isArray(sites)||!Array.isArray(evidence)||sites.length>2000||evidence.length>2000)return 'invalid-input';
- let chars=0,refs=0;
+ let chars=0,refs=0,work=0,sourceChars=0,wordOnlySites=0;
+ const sizes=new Map();
  for(const e of evidence){
   if(!object(e))return 'invalid-evidence';
+  let size=0;
   for(const k of [...fields,'id','scopeId','confidence','sourceKind']){
-   if(typeof e[k]==='string')chars+=e[k].length;
+   if(typeof e[k]==='string'){
+    chars+=e[k].length;size+=e[k].length;
+    if(fields.includes(k)&&oversizedNumber.test(e[k]))return 'numeric-token-budget-exceeded';
+   }
    if(chars>maxChars)return 'input-budget-exceeded';
   }
+  sizes.set(e.id,size);sourceChars+=size;
  }
  for(const s of sites){
   if(!object(s)||!Array.isArray(s.evidenceIds))return 'invalid-site';
   if(s.evidenceIds.length>maxPerSite)return 'reference-budget-exceeded';
   refs+=s.evidenceIds.length;if(refs>maxReferences)return 'reference-budget-exceeded';
   for(const k of ['path','text','scopeId'])if(typeof s[k]==='string')chars+=s[k].length;
-  for(const id of s.evidenceIds){if(typeof id!=='string')return 'invalid-site';chars+=id.length;}
+  if(typeof s.text==='string'){
+   if(oversizedNumber.test(s.text))return 'numeric-token-budget-exceeded';
+   if(!/\p{N}/u.test(s.text))wordOnlySites++;
+  }
+  for(const id of s.evidenceIds){if(typeof id!=='string')return 'invalid-site';chars+=id.length;work+=sizes.get(id)??0;}
+  // Historical word-only review can revalidate the full evidence ledger for each site.
+  if(work+wordOnlySites*sourceChars>maxWorkChars)return 'processing-budget-exceeded';
   if(chars>maxChars)return 'input-budget-exceeded';
  }
  return null;
@@ -97,5 +106,5 @@ export function inspectMetricSafety(sites,evidence){
   quantityCounts:{notation:rows.filter(r=>r.priority==='QUANTITY NOTATION REVIEW').length,unresolved:rows.filter(r=>r.priority==='UNRESOLVED').length,wordReview:rows.filter(r=>r.wordReview).length},
   relationCounts:{entailment:rows.filter(r=>r.relation==='ENTAILMENT').length,contradiction:rows.filter(r=>r.relation==='CONTRADICTION').length,abstain:rows.filter(r=>r.relation==='ABSTAIN').length},
   guardCounts:{guarded:rows.filter(r=>r.guardReasons.length>0).length,review:rows.filter(r=>r.effectiveState==='REVIEW').length},
-  safetyLimitations:'Token-context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
+  safetyLimitations:'Token-context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference, repeated-processing and numeric-token budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
 }
