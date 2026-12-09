@@ -16,6 +16,13 @@ try {
       const count = await cards.count();
       if (route === '/projects/') assert.equal(count,15);
       else assert.ok(count>0,'Homepage cards missing');
+      await page.waitForFunction(() => Array.from(document.querySelectorAll('.printed-project')).every(el=>el.dataset.cardReady==='true' && el.dataset.flippable==='true' && el.dataset.cardMode==='holo'));
+      assert.equal(await cards.locator('.site-card-front').count(),count,'Card fronts');
+      assert.equal(await cards.locator('.site-card-back').count(),count,'Card backs');
+      assert.equal(await cards.locator('.site-card-foil').count(),count,'Holographic foil');
+      assert.equal(await cards.locator('.site-card-glare').count(),count,'Glare effects');
+      const catImages = await cards.filter({has:page.locator('h3',{hasText:'Productivity Caller'})}).locator('.native-pair img').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
+      assert.deepEqual(catImages,['/projects/card-visuals/v1.png','/projects/card-visuals/catcaller-home-original.png']);
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
       const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge"];

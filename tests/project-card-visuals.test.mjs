@@ -18,9 +18,23 @@ test('approved source screenshots retain exact bytes and original-resolution lin
       const filename=key+'.'+(match[1]==='jpeg'?'jpg':match[1]);
       const bytes=Buffer.from(match[2],'base64');
       assert.deepEqual(images.get(filename),bytes,filename+' source bytes altered');
-      assert.ok(Object.values(cards).some(c=>c.art.includes('href="/projects/card-visuals/'+filename+'"')),filename+' original link missing');
+      if(filename !== 'v1b.png') assert.ok(Object.values(cards).some(c=>c.art.includes('href="/projects/card-visuals/'+filename+'"')),filename+' original link missing');
       originals++;
     }
   }
   assert.equal(originals,10);
+});
+
+test('CatCaller keeps incoming call first and uses exact native home screen second',async()=>{
+  const {createHash}=await import('node:crypto');
+  const {cards,images}=buildProjectVisuals();
+  const home=images.get('catcaller-home-original.png');
+  assert.ok(home);
+  assert.equal(createHash('sha1').update('blob '+home.length+'\0').update(home).digest('hex'),'7fa8e749f93e492028f017705b37e207218d85f0');
+  assert.equal(home.readUInt32BE(16),1080);
+  assert.equal(home.readUInt32BE(20),2340);
+  const art=cards['Productivity Caller'].art;
+  assert.match(art,/v1\.png[\s\S]*catcaller-home-original\.png/);
+  assert.doesNotMatch(art,/v1b\.png/);
+  assert.match(art,/Actual CatCaller Today home screen/);
 });
