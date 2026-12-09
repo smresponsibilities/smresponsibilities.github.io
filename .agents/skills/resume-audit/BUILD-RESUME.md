@@ -15,8 +15,8 @@ Use a private directory outside any Git working tree. Create source JSON with sc
 Before rendering, validate the approved evidence contract and compare all source blocks against candidate facts and revision locks; the renderer cannot establish that the approved input is truthful. Source-to-output extraction checks use the approved block content, not a second manually transcribed subset.
 
 ```sh
-python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --max-pages 1 --paper letter
-python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --max-pages 1 --verify
+python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --approval-pin /reviewer-private/approval-pin.json --max-pages 1 --paper letter
+python scripts/build_resume.py /private/source.json /private/new-delivery --ledger /private/approved-ledger.json --approval-pin /reviewer-private/approval-pin.json --max-pages 1 --verify
 python scripts/test_build_resume.py
 ```
 
@@ -30,3 +30,14 @@ Reproduce the V6 hyperlink regression with `python scripts/test_link_parity.py`;
 
 ## V8 mandatory approval boundary
 The public generator and --verify now require --ledger, using the independently approved V7 claim mapping. They snapshot both private inputs, invoke the actual Node source gate, render only the validated snapshot and block final publication if the original inputs change during the operation. Verify requires the original ledger hash, checks source/artifact hashes and rechecks content parity. Reverify with the agreed page limit. Native build() and verify_bundle() remain low-level helpers for fixture tests, not approved delivery APIs. A previous V4-V7 bundle without approval hashes must be regenerated; do not hand-edit the manifest. Node absence or gate failure blocks output. This is not a security sandbox, tamper-proof signature, or proof of truthful candidate approval. Use a trusted private folder; no adversarial concurrent file-system guarantees. Visual review remains mandatory.
+
+## V14 independent snapshot pin (required)
+The public CLI and approved_delivery API now require a third input: a small JSON pin file retained by the candidate or a separate approving operator, outside the repository and separate from editable draft custody. Only after reviewing the exact source AND ledger, that operator computes the SHA-256 of the original file bytes (e.g. `sha256sum /private/source.json /private/approved-ledger.json`; Windows PowerShell: `Get-FileHash -Algorithm SHA256 <path>`). Record the lowercase hex values, not the candidate content:
+
+```json
+{"schema":1,"source_sha256":"<64 lowercase hex characters>","ledger_sha256":"<64 lowercase hex characters>"}
+```
+
+The placeholders above are not valid hashes. Do not have the generation agent construct a fresh pin from its own revised files. For any approved change, obtain a newly reviewed pin. Missing, malformed, duplicate-key or mismatched pin blocks the public pipeline before the source gate and renderer; changing source, ledger, or pin during the operation blocks publication on the final snapshot check. Verification also requires the pin file's exact-byte digest from delivery.json. Old bundles without that digest require regeneration, never hand-editing the manifest. The private source-gate CLI remains a structural preflight, not final approval. Hash match verifies exact-byte integrity relative to a trusted external reference; it does not authenticate the approving person, prove the factual content, stop an attacker who controls the pin as well, or prevent all filesystem races. Manual visual review and factual source review remain required.
+
+Reproduce native unit tests with `cd scripts && python -m unittest test_approval_pin test_approval_boundary`; the boundary suite mocks the source gate and renderer. For actual document integration run `python scripts/test_approved_delivery.py` from skill root. See [V14-RESULTS.md](V14-RESULTS.md) for exact executed scope.
