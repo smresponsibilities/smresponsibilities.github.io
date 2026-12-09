@@ -5,17 +5,17 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 543,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups).",
-    "normalized_channel_groups": 532,
+    "extracted_route_records": 559,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53.",
+    "normalized_channel_groups": 548,
     "states": {
-      "qualification_pending": 210,
+      "qualification_pending": 213,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 55,
-      "excluded_current_route": 49,
-      "editorial_hold": 109,
-      "research_only": 97,
-      "execution_blocked": 7,
+      "distribution_or_low_seo_priority": 56,
+      "excluded_current_route": 52,
+      "editorial_hold": 111,
+      "research_only": 103,
+      "execution_blocked": 8,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1631,6 +1631,54 @@
     ],
     "pwastore.io": [
       "R543"
+    ],
+    "niceoneilike.com": [
+      "R544"
+    ],
+    "opengraphexamples.com": [
+      "R545"
+    ],
+    "storefront.design": [
+      "R546"
+    ],
+    "deck.gallery": [
+      "R547"
+    ],
+    "ecomm.design": [
+      "R548"
+    ],
+    "cartcraze.com": [
+      "R549"
+    ],
+    "uiuxdeck.com": [
+      "R550"
+    ],
+    "darkmodelist.com": [
+      "R551"
+    ],
+    "frameplate.co": [
+      "R552"
+    ],
+    "saascss.com": [
+      "R553"
+    ],
+    "saaspages.xyz": [
+      "R554"
+    ],
+    "h1gallery.com": [
+      "R555"
+    ],
+    "inspoweb.com": [
+      "R556"
+    ],
+    "playlists.design": [
+      "R557"
+    ],
+    "layers.to": [
+      "R558"
+    ],
+    "bypeople.com": [
+      "R559"
     ]
   },
   "records": [
@@ -11179,6 +11227,294 @@
       "qualification": "Live public URL checker for installable apps, automated browser verification; homepage 1600+ apps claim and active catalog.",
       "latest_qualification_source": "docs/backlinks/batch-53-pwa-and-developer-tool-screening.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R544",
+      "channel": "Nice One I Like",
+      "channel_group": "niceoneilike.com",
+      "intake_url": "https://www.niceoneilike.com/website-submission/",
+      "intake_host": "www.niceoneilike.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official form accepts finished websites, with separate designer URL; templates/themes excluded. Homepage exposes direct external peer destinations. Several recent-looking list entries refer to 2017 work; current editorial throughput and fee unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form accepts finished websites, with separate designer URL; templates/themes excluded. Homepage exposes direct external peer destinations. Several recent-looking list entries refer to 2017 work; current editorial throughput and fee unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0215"
+    },
+    {
+      "id": "R545",
+      "channel": "Open Graph Examples",
+      "channel_group": "opengraphexamples.com",
+      "intake_url": "https://opengraphexamples.com/submit/",
+      "intake_host": "opengraphexamples.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official manual-review intake and active Dec 2 2026 examples; requires complete OG metadata, 1200x630 original designed image and publicly reachable page. No fee stated; form, exact own metadata and peer rel require further checks. Generic screenshots rejected.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official manual-review intake and active Dec 2 2026 examples; requires complete OG metadata, 1200x630 original designed image and publicly reachable page. No fee stated; form, exact own metadata and peer rel require further checks. Generic screenshots rejected.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0223"
+    },
+    {
+      "id": "R546",
+      "channel": "Storefront.Design",
+      "channel_group": "storefront.design",
+      "intake_url": "https://www.storefront.design/",
+      "intake_host": "www.storefront.design",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official free submission with separate optional developer and designer website fields; ecommerce-only, distinctive design required. Potential genuine Vedic Hearth storefront case study only with verified authorship and owner consent; do not submit portfolio as store.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free submission with separate optional developer and designer website fields; ecommerce-only, distinctive design required. Potential genuine Vedic Hearth storefront case study only with verified authorship and owner consent; do not submit portfolio as store.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0204"
+    },
+    {
+      "id": "R547",
+      "channel": "Deck.Gallery",
+      "channel_group": "deck.gallery",
+      "intake_url": "https://www.deck.gallery/info/",
+      "intake_host": "www.deck.gallery",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official free reviewed deck submission, rights holder permission and source publication required. No eligible existing presentation established; no fabricated deck solely for a link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free reviewed deck submission, rights holder permission and source publication required. No eligible existing presentation established; no fabricated deck solely for a link.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0200"
+    },
+    {
+      "id": "R548",
+      "channel": "Ecomm Design",
+      "channel_group": "ecomm.design",
+      "intake_url": "https://ecomm.design/submit/",
+      "intake_host": "ecomm.design",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official intake expressly rejects portfolios and studios; accepts actual shops only. Potential separate Vedic Hearth opportunity, not direct portfolio submission. Fee and designer credit unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official intake expressly rejects portfolios and studios; accepts actual shops only. Potential separate Vedic Hearth opportunity, not direct portfolio submission. Fee and designer credit unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0187"
+    },
+    {
+      "id": "R549",
+      "channel": "Cart Craze",
+      "channel_group": "cartcraze.com",
+      "intake_url": "https://cartcraze.com/submit",
+      "intake_host": "cartcraze.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official email suggestion for well-designed ecommerce sites only. Same manager 2440 Media as SaaS CSS. No confirmed designer website attribution or recent throughput.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official email suggestion for well-designed ecommerce sites only. Same manager 2440 Media as SaaS CSS. No confirmed designer website attribution or recent throughput.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0202"
+    },
+    {
+      "id": "R550",
+      "channel": "UIUXDECK",
+      "channel_group": "uiuxdeck.com",
+      "intake_url": "https://uiuxdeck.com/pricing",
+      "intake_host": "uiuxdeck.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No submission through current route.",
+      "source_evidence": "First-party $0 listing explicitly requires reciprocal backlink and advertises followed links; paid sponsor separate. Exclude reciprocal route. Login gate confirmed; related InspoWeb/Rico OG properties linked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party $0 listing explicitly requires reciprocal backlink and advertises followed links; paid sponsor separate. Exclude reciprocal route. Login gate confirmed; related InspoWeb/Rico OG properties linked.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0201"
+    },
+    {
+      "id": "R551",
+      "channel": "Dark Mode List",
+      "channel_group": "darkmodelist.com",
+      "intake_url": "https://darkmodelist.com/add",
+      "intake_host": "darkmodelist.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No submission through current route.",
+      "source_evidence": "Current Submit Your App control leads to $50/month top placement; no free editorial intake verified. Exclude current paid route; do not infer free option from old directories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current Submit Your App control leads to $50/month top placement; no free editorial intake verified. Exclude current paid route; do not infer free option from old directories.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0220"
+    },
+    {
+      "id": "R552",
+      "channel": "Frameplate",
+      "channel_group": "frameplate.co",
+      "intake_url": "https://frameplate.co/submit",
+      "intake_host": "frameplate.co",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official Nov 3 2026 policy: all template submissions paid, other Framer plugins/resources have free option. No existing genuine Framer resource eligibility confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official Nov 3 2026 policy: all template submissions paid, other Framer plugins/resources have free option. No existing genuine Framer resource eligibility confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0195"
+    },
+    {
+      "id": "R553",
+      "channel": "SaaS CSS",
+      "channel_group": "saascss.com",
+      "intake_url": "https://saascss.com/",
+      "intake_host": "saascss.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Readable gallery of SaaS and web apps, general editorial contact, no dedicated submission confirmed. Same 2440 Media publisher as Cart Craze; not independent publisher evidence.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Readable gallery of SaaS and web apps, general editorial contact, no dedicated submission confirmed. Same 2440 Media publisher as Cart Craze; not independent publisher evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0206"
+    },
+    {
+      "id": "R554",
+      "channel": "SaaS Pages",
+      "channel_group": "saaspages.xyz",
+      "intake_url": "https://saaspages.xyz/",
+      "intake_host": "saaspages.xyz",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Versoly-operated collection of landing page copy and design; no external nomination mechanism established. Newsletter signup is not submission.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Versoly-operated collection of landing page copy and design; no external nomination mechanism established. Newsletter signup is not submission.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0213"
+    },
+    {
+      "id": "R555",
+      "channel": "H1 Gallery",
+      "channel_group": "h1gallery.com",
+      "intake_url": "https://h1gallery.com/about",
+      "intake_host": "h1gallery.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official weekly curated headline examples and founder commentary; no self-submission route listed. Genuine noteworthy headline/editorial angle only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official weekly curated headline examples and founder commentary; no self-submission route listed. Genuine noteworthy headline/editorial angle only.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0219"
+    },
+    {
+      "id": "R556",
+      "channel": "InspoWeb",
+      "channel_group": "inspoweb.com",
+      "intake_url": "https://www.inspoweb.com/",
+      "intake_host": "www.inspoweb.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Direct retrieval inaccessible; UIUXDECK links it as related product. Separate publisher and actual intake unverified; not certified dead.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; UIUXDECK links it as related product. Separate publisher and actual intake unverified; not certified dead.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0205"
+    },
+    {
+      "id": "R557",
+      "channel": "Playlists Design",
+      "channel_group": "playlists.design",
+      "intake_url": "https://playlists.design/",
+      "intake_host": "playlists.design",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No submission through current route.",
+      "source_evidence": "Live collection of music playlists curated by designers, not application or website listings. No eligible project submission route; no fake playlist participation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live collection of music playlists curated by designers, not application or website listings. No eligible project submission route; no fake playlist participation.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0222"
+    },
+    {
+      "id": "R558",
+      "channel": "Layers",
+      "channel_group": "layers.to",
+      "intake_url": "https://layers.to/legal/terms-and-conditions",
+      "intake_host": "layers.to",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official terms establish user-posted original design work and platform license. Genuine design portfolio distribution only, not guaranteed followed link; account and rights gate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official terms establish user-posted original design work and platform license. Genuine design portfolio distribution only, not guaranteed followed link; account and rights gate.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0188"
+    },
+    {
+      "id": "R559",
+      "channel": "ByPeople",
+      "channel_group": "bypeople.com",
+      "intake_url": "https://www.bypeople.com/faq/",
+      "intake_host": "www.bypeople.com",
+      "source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, actual free intake, genuine project fit, raw peer attributes and owner approval.",
+      "source_evidence": "Official FAQ describes submitting commercial deals with sales dashboard. Genuine design product/deal needed; no free ordinary project listing established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ describes submitting commercial deals with sales dashboard. Genuine design product/deal needed; no free ordinary project listing established.",
+      "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0209"
     }
   ]
 }
