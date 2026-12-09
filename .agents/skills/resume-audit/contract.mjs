@@ -8,6 +8,11 @@ const metricStates=['verified','estimated','unverified','not_applicable'];
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const matchingMetric=(a,b)=>metricFields.every(k=>a[k]===b[k]&&has(a,k)===has(b,k));
 const boolFields=['confidential','approved','pending','includeInResume','confirmed','estimateApproved'];
+const candidateKinds=['user','resume','artifact','derived'];
+const externalKinds=['job-description','template','market-article'];
+const invalidMetric=m=>!obj(m)||!Number.isFinite(m.value)||!['unit','window','method'].every(k=>str(m[k]))||(has(m,'baseline')&&!Number.isFinite(m.baseline))||(has(m,'denominator')&&(!Number.isFinite(m.denominator)||m.denominator<=0))||(has(m,'population')&&!str(m.population));
+const usablePrivate=f=>f&&f.status!=='unknown'&&f.pending!==true&&f.confirmed!==false&&!['medium','low'].includes(f.confidence)&&!externalKinds.includes(f.sourceKind);
+const usableDisplay=f=>usablePrivate(f)&&f.includeInResume!==false&&(!f.confidential||f.approved===true);
 const invalidScope=f=>['allowedSections','allowedProjectIds'].some(k=>has(f,k)&&(!Array.isArray(f[k])||f[k].some(v=>!str(v))));
 
 export function validate(x){
@@ -18,6 +23,7 @@ export function validate(x){
  if(!arr(x.claims).length)note('no-claims');
  if(!arr(x.checks).length)note('no-checks');
  if(arr(x.checks).length&&arr(x.checks).every(c=>c?.status==='NOT APPLICABLE'))note('no-applicable-checks');
+ if(['public','synthetic'].some(k=>has(x,k)&&typeof x[k]!=='boolean'))fail('invalid-public-policy');
  const facts=new Map();
  for(const f of arr(x.facts)){
   if(!obj(f)||!str(f.id)||!str(f.source)||!states.includes(f.status)){fail('invalid-fact');continue}
@@ -26,22 +32,43 @@ export function validate(x){
   if(boolFields.some(k=>has(f,k)&&typeof f[k]!=='boolean')||invalidScope(f))fail('invalid-fact-policy');
   if(has(f,'metricStatus')&&!metricStates.includes(f.metricStatus))fail('invalid-metric-status');
   if(has(f,'confidence')&&!['high','medium','low'].includes(f.confidence))fail('invalid-confidence');
-  if(f.metric&&(!Number.isFinite(f.metric.value)||!['unit','window','method'].every(k=>str(f.metric[k]))))fail('incomplete-metric');
+  if(has(f,'metric')&&invalidMetric(f.metric))fail('incomplete-metric');
+  if(has(f,'sourceKind')&&![...candidateKinds,...externalKinds].includes(f.sourceKind))fail('invalid-source-kind');
+  if(f.sourceKind==='derived'&&(!Array.isArray(f.parentFactIds)||!f.parentFactIds.length||f.parentFactIds.some(id=>!str(id))||new Set(f.parentFactIds).size!==f.parentFactIds.length))fail('invalid-derived-parents');
  }
+ // Walk only declared parent references. Cycle/depth failures never certify a claim.
+ const ancestry=new Map();
+ function lineage(id,stack=new Set()){
+  if(stack.has(id)){fail('derived-cycle');return []}
+  if(stack.size>=64){fail('derived-depth');return []}
+  if(ancestry.has(id))return ancestry.get(id);
+  const f=facts.get(id);if(!f){fail('unknown-fact-reference');return []}
+  const next=new Set(stack);next.add(id);
+  const parents=f.sourceKind==='derived'?arr(f.parentFactIds).flatMap(p=>lineage(p,next)):[];
+  const result=[...new Map([f,...parents].map(p=>[p.id,p])).values()];
+  if(f.sourceKind==='derived'){
+   if(f.status==='verified'&&parents.some(p=>p.status!=='verified'))fail('derived-evidence-upgrade');
+   if(f.ownership==='individual'&&parents.some(p=>p.ownership!=='individual'))fail('ownership-upgrade');
+   if(f.metric&&!parents.some(p=>p.sourceKind!=='derived'&&p.metric&&matchingMetric(p.metric,f.metric)))fail('derived-metric-drift');
+  }
+  ancestry.set(id,result);return result;
+ }
+ for(const id of facts.keys())lineage(id);
  const requirements=new Set();
  for(const r of arr(x.requirements)){
-  if(!obj(r)||!str(r.id)||!str(r.source)||!['required','preferred'].includes(r.importance)||!['supported','partial','missing','unknown'].includes(r.fit)||!Array.isArray(r.factIds)){fail('invalid-requirement');continue}
+  if(!obj(r)||!str(r.id)||!str(r.source)||!['required','preferred'].includes(r.importance)||!['supported','partial','missing','unknown','restricted'].includes(r.fit)||!Array.isArray(r.factIds)){fail('invalid-requirement');continue}
   if(requirements.has(r.id))fail('duplicate-requirement');requirements.add(r.id);
   if(r.factIds.some(id=>!facts.has(id)))fail('unknown-fact-reference');
-  if(r.fit==='supported'&&!r.factIds.some(id=>facts.has(id)&&facts.get(id).status!=='unknown'))fail('unsupported-match');
+  if(r.fit==='supported'&&!r.factIds.some(id=>facts.has(id)&&lineage(id).every(usableDisplay)))fail('unsupported-match');
+  if(r.fit==='restricted'&&!r.factIds.some(id=>facts.has(id)&&lineage(id).every(usablePrivate)&&lineage(id).some(f=>!usableDisplay(f))))fail('unsupported-restricted-match');
   if(r.fit==='unknown')note('unknown-requirement');
  }
  const claims=new Set();
  for(const c of arr(x.claims)){
   if(!obj(c)||!str(c.id)||!Array.isArray(c.factIds)||!c.factIds.length||!states.includes(c.status)){fail('invalid-claim');continue}
   if(claims.has(c.id))fail('duplicate-claim');claims.add(c.id);
-  const fs=c.factIds.map(id=>facts.get(id));
-  if(fs.some(f=>!f))fail('unknown-fact-reference');
+  if(c.factIds.some(id=>!facts.has(id)))fail('unknown-fact-reference');
+  const fs=[...new Map(c.factIds.filter(id=>facts.has(id)).flatMap(id=>lineage(id)).map(f=>[f.id,f])).values()];
   if(fs.some(f=>f?.confidential&&f.approved!==true))fail('confidentiality');
   if(fs.some(f=>f?.includeInResume===false))fail('excluded-fact');
   if(fs.some(f=>f?.pending===true))fail('pending-fact');
@@ -54,9 +81,9 @@ export function validate(x){
   if(c.status==='verified'&&fs.some(f=>f?.status!=='verified'))fail('evidence-upgrade');
   if(c.status==='unknown')note('unknown-claim');
   if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');
-  if(c.metric&&(!obj(c.metric)||!Number.isFinite(c.metric.value)||!['unit','window','method'].every(k=>str(c.metric[k]))))fail('incomplete-claim-metric');
+  if(has(c,'metric')&&invalidMetric(c.metric))fail('incomplete-claim-metric');
   if(c.metric){
-   const matched=fs.filter(f=>f?.metric&&matchingMetric(f.metric,c.metric));
+   const matched=fs.filter(f=>f?.sourceKind!=='derived'&&f?.metric&&matchingMetric(f.metric,c.metric));
    if(!matched.length)fail('metric-drift');
    if(c.metricStatus==='unverified'||c.metricStatus==='not_applicable'||matched.some(f=>['unverified','not_applicable'].includes(f.metricStatus)))fail('unverified-metric');
    const estimate=c.metricStatus==='estimated'||matched.some(f=>f.metricStatus==='estimated');

@@ -39,6 +39,9 @@ Run `node keyword_cli.mjs PRIVATE_KEYWORD_MANIFEST.json` when a job description 
 ## Required generation approval
 The public generator requires `--ledger PRIVATE_LEDGER.json` for build and verify. Read [BUILD-RESUME.md](BUILD-RESUME.md) and [V8-DELIVERY.md](V8-DELIVERY.md). Never call low-level helpers to bypass the source gate. Review exact rendered pages after every generation.
 
+## Provenance, placement and chronology
+Read [V9-RESULTS.md](V9-RESULTS.md). Derived facts must declare parentFactIds and inherit every restriction. Bind scoped claims to actual section and approved project heading IDs. Use `node date_cli.mjs PRIVATE_DATES.json` for explicitly identified dates; review planned/expected dates independently.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

@@ -43,3 +43,6 @@ Use keyword_cli.mjs with actual source sections and extracted artifacts. Explici
 
 ## V8 integrated delivery
 Use the public build_resume.py CLI with --ledger; it snapshots source and approval, runs the actual source gate, checks input hashes and binds the ledger digest to the rendered bundle. Verify again with the same agreed constraints and inspect every preview. Low-level helpers are not release approval. See V8-DELIVERY.md.
+
+## V9 derived evidence and placement
+For sourceKind=derived, parentFactIds must reference original facts; every ancestor's privacy, inclusion, scope, confidence and ownership constraints remain in force. Derived metrics must match an original metric exactly. A requirement may be marked restricted when confirmed private evidence exists but cannot be displayed; exclude this from public supported counts. For generated resumes, claims with section must match the actual recognized heading; projectId must match an independently approved heading binding (approvedBlocks heading may carry projectId, also present on its claim). Unscoped legacy records remain accepted; do not use absent scope to evade restrictions. Date review requires explicit asOf and kind; planned dates remain visibly expected, verify original sources separately.
