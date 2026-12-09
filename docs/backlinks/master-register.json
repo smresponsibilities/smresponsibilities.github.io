@@ -1,19 +1,19 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "1eeac8969f58b1e0c283e6efb6fc371a4f4ae387",
+  "source_head": "99393dc7f8e1261504335ddade8ab24eaa929562",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 278,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38.",
-    "normalized_channel_groups": 269,
+    "extracted_route_records": 294,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39.",
+    "normalized_channel_groups": 285,
     "states": {
-      "qualification_pending": 132,
+      "qualification_pending": 135,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 32,
+      "distribution_or_low_seo_priority": 35,
       "excluded_current_route": 24,
-      "editorial_hold": 52,
+      "editorial_hold": 62,
       "research_only": 21,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
@@ -840,6 +840,54 @@
     ],
     "listofwebsites.net": [
       "R278"
+    ],
+    "f-droid.org": [
+      "R279"
+    ],
+    "izzyondroid.org": [
+      "R280"
+    ],
+    "apps.obtainium.imranr.dev": [
+      "R281"
+    ],
+    "openapk.net": [
+      "R282"
+    ],
+    "iosdevweekly.com": [
+      "R283"
+    ],
+    "createwithswift.com": [
+      "R284"
+    ],
+    "swiftlee-weekly.com": [
+      "R285"
+    ],
+    "github.com/emmabostian/developer-portfolios": [
+      "R286"
+    ],
+    "github.com/fiedri/awesome-android-apps": [
+      "R287"
+    ],
+    "github.com/devxhub/awesome-mobile-apps": [
+      "R288"
+    ],
+    "github.com/binaryshrey/Awesome-Android-Open-Source-Projects": [
+      "R289"
+    ],
+    "github.com/pcqpcq/open-source-android-apps": [
+      "R290"
+    ],
+    "github.com/F3FFO/AndroidFossApps": [
+      "R291"
+    ],
+    "github.com/androiddevnotes/awesome-jetpack-compose-android-apps": [
+      "R292"
+    ],
+    "filezonic.com": [
+      "R293"
+    ],
+    "dev.to": [
+      "R294"
     ]
   },
   "records": [
@@ -5749,6 +5797,278 @@
       "new_acquisition": false,
       "qualification": "Human-reviewed intake, permanent listing URL if accepted; payment cannot influence editorial verdict per policy, but exact fee and peer anchor unverified.",
       "latest_qualification_source": "docs/backlinks/batch-38-developer-publications-and-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R279",
+      "channel": "F-Droid",
+      "channel_group": "f-droid.org",
+      "intake_url": "https://f-droid.org/en/docs/Submitting_to_F-Droid_Quick_Start_Guide/",
+      "intake_host": "f-droid.org",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Cat Caller target branch currently includes Firebase Analytics/Crashlytics and no root LICENSE retrieved. Owner license decision and genuinely compliant build, tagged source, metadata, reproducible testing and native duplicate check before any inclusion.",
+      "source_evidence": "Official metadata MR route, AuthorWebSite/WebSite fields, requires FOSS source and compliant dependency tree; FAQ excludes Firebase proprietary libraries.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official metadata MR route, AuthorWebSite/WebSite fields, requires FOSS source and compliant dependency tree; FAQ excludes Firebase proprietary libraries.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R280",
+      "channel": "IzzyOnDroid",
+      "channel_group": "izzyondroid.org",
+      "intake_url": "https://izzyondroid.org/docs/general/AppInclusionPolicy/",
+      "intake_host": "izzyondroid.org",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual OSI/FOSS license, dependency/security review, developer-signed APK, provenance, size and native duplicates.",
+      "source_evidence": "Official FOSS policy, security rules and usual APK size budget 30 MB; exceptions possible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FOSS policy, security rules and usual APK size budget 30 MB; exceptions possible.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R281",
+      "channel": "Obtainium Apps",
+      "channel_group": "apps.obtainium.imranr.dev",
+      "intake_url": "https://github.com/ImranR98/apps.obtainium.imranr.dev",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Stable public signed APK, working config and signature-preserving update test, full config catalog/PR dedup. Distribution not guaranteed backlink.",
+      "source_evidence": "Official crowdsourced app configurations, 648 stars, pushed Dec8 2026, README invites contribution; no own alias in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official crowdsourced app configurations, 648 stars, pushed Dec8 2026, README invites contribution; no own alias in README.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R282",
+      "channel": "OpenAPK",
+      "channel_group": "openapk.net",
+      "intake_url": "https://www.openapk.net/faq",
+      "intake_host": "www.openapk.net",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "License, stable signed release and integrity, actual submission terms, peer home link and duplicates.",
+      "source_evidence": "Official FAQ invites app submit form; live catalog of free open-source APKs.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ invites app submit form; live catalog of free open-source APKs.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R283",
+      "channel": "iOS Dev Weekly",
+      "channel_group": "iosdevweekly.com",
+      "intake_url": "https://suggest.iosdevweekly.com/",
+      "intake_host": "suggest.iosdevweekly.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original accurate iOS engineering article, owner rights and actual device verification; raw peer link and prior pitch checks.",
+      "source_evidence": "Official suggestion form invites link and reason; editorial curation distinct from sponsorship.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official suggestion form invites link and reason; editorial curation distinct from sponsorship.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R284",
+      "channel": "Create with Swift",
+      "channel_group": "createwithswift.com",
+      "intake_url": "https://www.createwithswift.com/weekly-newsletter/",
+      "intake_host": "www.createwithswift.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual released iOS app and relevant Swift/Apple engineering story; verify current intake terms and actual peer links.",
+      "source_evidence": "Official weekly newsletter invites Indie App of the Week and community articles.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official weekly newsletter invites Indie App of the Week and community articles.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R285",
+      "channel": "SwiftLee Weekly",
+      "channel_group": "swiftlee-weekly.com",
+      "intake_url": "https://swiftlee-weekly.com/for-writers/",
+      "intake_host": "swiftlee-weekly.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine Swift/Apple platform article, appropriate discovery mechanism, peer links and native duplicates. No paid promotion.",
+      "source_evidence": "Official writer guidance encourages useful original Swift work and directory discovery; sponsorship separate; direct self-submission channel not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official writer guidance encourages useful original Swift work and directory discovery; sponsorship separate; direct self-submission channel not established.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R286",
+      "channel": "Developer Portfolios (Emma Bostian)",
+      "channel_group": "github.com/emmabostian/developer-portfolios",
+      "intake_url": "https://github.com/emmabostian/developer-portfolios",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read current CONTRIBUTING.md, verify prior PR history and merge throughput, actual live gallery link, owner approval. No duplicate PR.",
+      "source_evidence": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "27,961 stars, last push Dec9 2026; upstream README explicitly invites portfolio PR and contains direct personal site destinations; no own literal aliases in full fetched README.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R287",
+      "channel": "Awesome Android Apps (Fiedri)",
+      "channel_group": "github.com/fiedri/awesome-android-apps",
+      "intake_url": "https://github.com/fiedri/awesome-android-apps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual open-source license/release, verify current fork-specific intake and valid category, duplicates.",
+      "source_evidence": "127 stars, pushed Dec3 2026; FOSS app replacement list, README welcomes issue/PR but links to older fork contribution routes; no own alias.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "127 stars, pushed Dec3 2026; FOSS app replacement list, README welcomes issue/PR but links to older fork contribution routes; no own alias.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R288",
+      "channel": "Awesome Mobile Apps (DevXHub)",
+      "channel_group": "github.com/devxhub/awesome-mobile-apps",
+      "intake_url": "https://github.com/devxhub/awesome-mobile-apps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold; actual current moderation and license/build eligibility before any submission.",
+      "source_evidence": "5 stars, last push Feb10 2026; README accepts PR, claims 380+ apps, no own literal alias.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "5 stars, last push Feb10 2026; README accepts PR, claims 380+ apps, no own literal alias.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R289",
+      "channel": "Awesome Android Open Source Projects",
+      "channel_group": "github.com/binaryshrey/Awesome-Android-Open-Source-Projects",
+      "intake_url": "https://github.com/binaryshrey/Awesome-Android-Open-Source-Projects",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold; genuine FOSS license and current intake/PR throughput; source repo destination not own-domain backlink.",
+      "source_evidence": "1273 stars, last push Mar26 2026; contribution guide referenced; no own alias in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "1273 stars, last push Mar26 2026; contribution guide referenced; no own alias in README.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R290",
+      "channel": "Open-Source Android Apps",
+      "channel_group": "github.com/pcqpcq/open-source-android-apps",
+      "intake_url": "https://github.com/pcqpcq/open-source-android-apps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "FOSS license and actual working source/release, current contribution rules, full catalog/PR duplicates.",
+      "source_evidence": "10,647 stars, pushed Dec9 2026; PR or Add App workflow, README no own aliases.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "10,647 stars, pushed Dec9 2026; PR or Add App workflow, README no own aliases.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R291",
+      "channel": "AndroidFossApps",
+      "channel_group": "github.com/F3FFO/AndroidFossApps",
+      "intake_url": "https://github.com/F3FFO/AndroidFossApps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual license and release, full JSON catalog and PR duplicate check, current rules.",
+      "source_evidence": "200 stars, pushed Dec2 2026; 1000+ curated apps, new app issue or recently-added.json PR; README no own aliases.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "200 stars, pushed Dec2 2026; 1000+ curated apps, new app issue or recently-added.json PR; README no own aliases.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R292",
+      "channel": "Awesome Jetpack Compose Android Apps",
+      "channel_group": "github.com/androiddevnotes/awesome-jetpack-compose-android-apps",
+      "intake_url": "https://github.com/androiddevnotes/awesome-jetpack-compose-android-apps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold; verify activity and Cat Caller open-source eligibility.",
+      "source_evidence": "1533 stars, last push Jul25 2024; open-source Compose list, contribution guide; no own alias in README.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "1533 stars, last push Jul25 2024; open-source Compose list, contribution guide; no own alias in README.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R293",
+      "channel": "FileZonic",
+      "channel_group": "filezonic.com",
+      "intake_url": "https://filezonic.com/submit-program/",
+      "intake_host": "filezonic.com",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify active review and cost, release integrity and distribution rights, peer links and duplicates.",
+      "source_evidence": "Official developer contact intake accepts open-source/freeware/demo/trial/paid programs for editorial review; fee not stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official developer contact intake accepts open-source/freeware/demo/trial/paid programs for editorial review; fee not stated.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R294",
+      "channel": "DEV Community",
+      "channel_group": "dev.to",
+      "intake_url": "https://dev.to/guidelines-for-ai-assisted-articles-on-dev/",
+      "intake_host": "dev.to",
+      "source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original first-hand useful article, accurate disclosures, canonical syndication only if permitted, no SEO-only or mass-generated posts.",
+      "source_evidence": "Official AI writing guideline requires disclosure and genuine human knowledge; publishing community, not a backlink submission directory.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official AI writing guideline requires disclosure and genuine human knowledge; publishing community, not a backlink submission directory.",
+      "latest_qualification_source": "docs/backlinks/batch-39-mobile-and-developer-ecosystems.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
