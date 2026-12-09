@@ -3,7 +3,32 @@ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const str=x=>typeof x==='string'&&x.trim().length>0;
 const norm=s=>s.normalize('NFC').replace(/\s+/gu,' ').trim();
 const date=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
-const weburl=s=>typeof s==='string'&&/^https:\/\/[a-z0-9.-]+(?::\d+)?(?:[/?#][^\s]*)?$/i.test(s);
+// Restrict this metadata preflight to ordinary HTTPS DNS URLs; no network requests.
+function urlKey(s){
+ if(typeof s!=='string'||/[\s\\\p{Cc}\p{Cf}]/u.test(s))return null;
+ const m=/^https:\/\/([a-z0-9.-]+)(?::(\d+))?([/?#].*)?$/i.exec(s);
+ if(!m)return null;
+ const host=m[1].toLowerCase().replace(/\.$/,'');
+ if(host.length>253||host.split('.').some(label=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)))return null;
+ const port=m[2]===undefined?443:Number(m[2]);
+ if(!Number.isInteger(port)||port<1||port>65535)return null;
+ const [path,query='']=((m[3]??'').split('#')[0]).split(/\?(.*)/s);
+ const kept=query.split('&').filter(v=>v&&!/^(?:utm_[^=]+|gh_src|lever-source|tracking|track|ref|source)=/i.test(v)).sort().join('&');
+ return 'https://'+host+(port===443?'':':'+port)+path.replace(/\/$/,'')+(kept?'?'+kept:'');
+}
+const weburl=s=>urlKey(s)!==null;
+const tokenChar=s=>!!s&&/[\p{L}\p{N}_+#]/u.test(s);
+function anchored(text,quote){
+ const body=norm(text),needle=norm(quote);
+ if(!needle)return false;
+ let i=body.indexOf(needle);
+ while(i!==-1){
+  const previous=Array.from(body.slice(0,i)).at(-1),next=Array.from(body.slice(i+needle.length))[0];
+  if(!(tokenChar(needle[0])&&tokenChar(previous))&&!(tokenChar(needle.at(-1))&&tokenChar(next)))return true;
+  i=body.indexOf(needle,i+1);
+ }
+ return false;
+}
 const id=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{1,80}$/.test(s);
 const arr=x=>Array.isArray(x)?x:[];
 const within=(v,asOf)=>date(v)&&v<=asOf;
@@ -19,11 +44,11 @@ export function inspectResearch(x){
  for(const j of x.jobs){
   if(!obj(j)||!id(j.id)||!str(j.employer)||!str(j.title)||!str(j.region)||!str(j.stage)||!['user-text','user-file','employer-page','employer-ats','aggregator','search-result'].includes(j.sourceKind)||!['full','excerpt','unavailable'].includes(j.access)||!['open','closed','unknown'].includes(j.availability)||!['exact','proxy','comparison'].includes(j.relation)||!within(j.checkedOn,x.asOf)){fail('invalid-job');continue;}
   if(jobs.has(j.id))fail('duplicate-job-id');jobs.set(j.id,j);
-  if(!manual.includes(j.sourceKind)&&!weburl(j.url))fail('invalid-job-url');
+  if((!manual.includes(j.sourceKind)||j.url!==undefined)&&!weburl(j.url))fail('invalid-job-url');
   if(j.sourceKind==='search-result'&&j.access==='full')fail('snippet-as-full-job');
   if(j.access==='full'&&(!str(j.text)||j.text.length>250000))fail('missing-full-job-text');
   if(j.access==='unavailable'&&str(j.text))fail('unavailable-job-has-text');
-  if(j.postedOn!==undefined&&!within(j.postedOn,x.asOf))fail('invalid-posting-date');
+  if(j.postedOn!==undefined&&!within(j.postedOn,j.checkedOn))fail('invalid-posting-date');
   if(j.availability==='open'&&(!primary.includes(j.sourceKind)||j.access!=='full'||j.checkedOn!==x.asOf))fail('unverified-open-job');
   if(j.relation==='exact'){
    exact++;
@@ -38,9 +63,7 @@ export function inspectResearch(x){
    if(requisitions.has(key))fail('duplicate-requisition');requisitions.add(key);
   }
   if(weburl(j.url)){
-   const [path,query='']=j.url.split('#')[0].split('?');
-   const kept=query.split('&').filter(v=>v&&!/^(?:utm_[^=]+|gh_src|lever-source|tracking|track|ref|source)=/i.test(v)).sort().join('&');
-   const key=path.replace(/\/$/,'')+(kept?'?'+kept:'');
+   const key=urlKey(j.url);
    if(urls.has(key))fail('duplicate-job-url');urls.add(key);
   }
   if(j.access==='full')fullJobs++;
@@ -56,15 +79,16 @@ export function inspectResearch(x){
   if(reqIds.has(r.id))fail('duplicate-requirement-id');reqIds.add(r.id);
   const j=jobs.get(r.jobId);
   if(!j){fail('unknown-requirement-job');continue;}
-  if(j.access!=='full'||!str(j.text)||!norm(j.text).includes(norm(r.quote)))fail('ungrounded-requirement');
+  if(j.access!=='full'||!str(j.text)||!anchored(j.text,r.quote))fail('ungrounded-requirement');
   else mapped++;
   if(r.category==='unclear')note('requirement-classification-review');
  }
  if(x.mode==='vacancy'&&!x.requirements.some(r=>r?.jobId===x.selectedJobId))note('no-exact-requirements');
- const resumeIds=new Set(),people=new Set(),fullPeople=new Set();let composites=0,templates=0,partial=0,fullRendered=0;
+ const resumeIds=new Set(),resumeUrls=new Set(),people=new Set(),fullPeople=new Set();let composites=0,templates=0,partial=0,fullRendered=0;
  for(const r of x.resumes){
   if(!obj(r)||!id(r.id)||!weburl(r.url)||!within(r.checkedOn,x.asOf)||!['original','redacted-original','composite','template','aggregate','excerpt'].includes(r.kind)||!['full-text','full-render','partial','unavailable'].includes(r.access)||!['unknown','interview','offer','hire'].includes(r.outcome)||!['none','self-report','publisher-report','documented'].includes(r.outcomeBasis)){fail('invalid-resume');continue;}
   if(resumeIds.has(r.id))fail('duplicate-resume-id');resumeIds.add(r.id);
+  const key=urlKey(r.url);if(resumeUrls.has(key))fail('duplicate-resume-url');resumeUrls.add(key);
   const individual=['original','redacted-original'].includes(r.kind);
   const full=['full-text','full-render'].includes(r.access);
   if(individual){
