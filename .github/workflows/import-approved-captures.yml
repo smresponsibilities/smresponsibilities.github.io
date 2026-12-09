@@ -1,0 +1,58 @@
+name: Import approved capture bytes
+on:
+  push:
+    branches: [audit/visual-capture-evidence-20261210]
+    paths: [.github/workflows/import-approved-captures.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/approved-fresh-project-captures-20261210
+          fetch-depth: 0
+      - name: Verify and import exact approved artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 465835521ee9544b77fae76288a2f3efe83b3b23
+          mkdir -p /tmp/approved-captures
+          gh run download 48385580083 --repo "$GITHUB_REPOSITORY" --name fresh-application-captures --dir /tmp/approved-captures
+          cd /tmp/approved-captures
+          sha256sum -c <<'HASHES'
+          e0142c73eda1ecfc0a0e11d7983d6cde1d45cf7076d3ada5a07f289de2c1c1ba  006-clickhouse-import.png
+          3e53b851ec226373136a62921749801123c37839364f82b7a52e58b2a8feb355  008-jobscraper-catalogue.png
+          68cc7ad60c9e4df0dcc2be3eadae56a18778a5edb57f95bc520b5c0dcadd4c30  010-postie-response.png
+          4f942854781a9c59d0af861e7ba02e8f642ff467c2557ac1fd32babdfa71f6fa  012-gamehub-hangman.png
+          121e9a5375efef5a2207969b3fc379df17ddbd7e1bc1095c177ef823c02e876f  014-wordle-wasm.png
+          HASHES
+          cd "$GITHUB_WORKSPACE"
+          dest=docs/project-card-review/fresh-captures
+          mkdir -p "$dest"
+          cp /tmp/approved-captures/{006-clickhouse-import,008-jobscraper-catalogue,010-postie-response,012-gamehub-hangman,014-wordle-wasm}.png "$dest/"
+          cp /tmp/approved-captures/{capture-manifest.json,source-commits.txt} "$dest/"
+          cat > "$dest/README.md" <<'EOF'
+          # Approved fresh project captures — 2026-12-10 IST
+
+          Original 2560 × 1700 lossless PNGs from [capture run 48385580083](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48385580083), artifact 16326961827, approved in chat. No crop, retouch, resampling or AI generation. SHA-256 checks are pinned in tests/project-card-visuals.test.mjs.
+
+          - 006: ClickHouse import setup, not successful ingestion or a connected database.
+          - 008: JobScraper public catalogue; no job applications sent.
+          - 010: Postie HTTP GET against a local test JSON endpoint, not production API data.
+          - 012: Gamehub browser arcade, actual local Hangman session.
+          - 014: Wordle C/Wasm browser simulator using test word APPLE and two guesses.
+
+          Source repository commits and the unedited capture manifest are included. Shopify timed out and is unchanged; Clickless is unchanged. Original seven review HTML files and legacy assets remain archived. The existing build generator copies these exact PNGs into public/projects/card-visuals and the cards link to those same original-resolution files.
+          EOF
+          node --test tests/project-card-visuals.test.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dest"
+          git commit -m "Import five approved byte-exact application screenshots and capture provenance"
+          git push origin HEAD:refs/heads/feat/approved-fresh-project-captures-20261210
