@@ -99,3 +99,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Peetal playbook](https://github.com/smresponsibilities/peetal/blob/main/docs/backlinks-playbook.md) and [BuyPeetal directory ledger](https://github.com/smresponsibilities/buypeetal/blob/master/docs/directory-guidance-ledger.md) are internal workflow references; their publication/access is not assumed.
 
 - [Batch 55: publisher overlap and specialist screening](batch-55-publisher-overlap-and-specialist-screening.md): 14 screened routes, explicit publisher grouping and editorial gates.
+
+- [Batch 56: marketplace and launch policy screening](batch-56-marketplace-and-launch-policy-screening.md): 29 routes, integration eligibility, reciprocal and queue gates.

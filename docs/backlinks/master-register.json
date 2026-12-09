@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "b748697b6a4f3de67e87ca336a6d7f37d4905f42",
+  "source_head": "6fbc940708325a2dacf5bc9305f136b91de30bcf",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 615,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added.",
-    "normalized_channel_groups": 592,
+    "extracted_route_records": 644,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56.",
+    "normalized_channel_groups": 621,
     "states": {
-      "qualification_pending": 218,
+      "qualification_pending": 223,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 61,
-      "excluded_current_route": 62,
-      "editorial_hold": 114,
-      "research_only": 132,
-      "execution_blocked": 12,
+      "distribution_or_low_seo_priority": 63,
+      "excluded_current_route": 77,
+      "editorial_hold": 116,
+      "research_only": 136,
+      "execution_blocked": 13,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1823,6 +1823,93 @@
     ],
     "codeornocode.com": [
       "R615"
+    ],
+    "slack.com": [
+      "R616"
+    ],
+    "make.com": [
+      "R617"
+    ],
+    "n8n.io": [
+      "R618"
+    ],
+    "pipedream.com": [
+      "R619"
+    ],
+    "notion.so": [
+      "R620"
+    ],
+    "shopify.com": [
+      "R621"
+    ],
+    "stripe.com": [
+      "R622"
+    ],
+    "airtable.com": [
+      "R623"
+    ],
+    "pipedrive.com": [
+      "R624"
+    ],
+    "rapidapi.com": [
+      "R625"
+    ],
+    "setapp.com": [
+      "R626"
+    ],
+    "indiestore.co": [
+      "R627"
+    ],
+    "devpost.com": [
+      "R628"
+    ],
+    "startupfa.me": [
+      "R629"
+    ],
+    "fazier.com": [
+      "R630"
+    ],
+    "nicklaunches.com": [
+      "R631"
+    ],
+    "smollaunch.com": [
+      "R632"
+    ],
+    "findly.tools": [
+      "R633"
+    ],
+    "launchigniter.com": [
+      "R634"
+    ],
+    "startupblink.com": [
+      "R635"
+    ],
+    "neeed.directory": [
+      "R636"
+    ],
+    "f6s.com": [
+      "R637"
+    ],
+    "peerpush.com": [
+      "R638"
+    ],
+    "lobste.rs": [
+      "R639"
+    ],
+    "kittylaunch.com": [
+      "R640"
+    ],
+    "startupranking.com": [
+      "R641"
+    ],
+    "launchtory.com": [
+      "R642"
+    ],
+    "saasgrow.app": [
+      "R643"
+    ],
+    "open-launch.com": [
+      "R644"
     ]
   },
   "records": [
@@ -12667,6 +12754,528 @@
       "latest_qualification_source": "docs/backlinks/batch-55-publisher-overlap-and-specialist-screening.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0161"
+    },
+    {
+      "id": "R616",
+      "channel": "Slack Marketplace",
+      "channel_group": "slack.com",
+      "intake_url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "intake_host": "docs.slack.dev",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual Slack app and security review required; current installation requirement 10 workspaces throughout review per https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/. No fee for inclusion per Slack 2025 changelog; no qualifying app demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual Slack app and security review required; current installation requirement 10 workspaces throughout review per https://docs.slack.dev/changelog/2026/09/01/slack-marketplace-install-requirement/. No fee for inclusion per Slack 2025 changelog; no qualifying app demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0230"
+    },
+    {
+      "id": "R617",
+      "channel": "Make App Directory",
+      "channel_group": "make.com",
+      "intake_url": "https://developers.make.com/custom-apps-documentation/app-review",
+      "intake_host": "developers.make.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual custom app and standards review required. No current integration verified. Community app route separately described at https://developers.make.com/custom-apps-documentation/community-apps/how-does-it-work.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual custom app and standards review required. No current integration verified. Community app route separately described at https://developers.make.com/custom-apps-documentation/community-apps/how-does-it-work.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0232"
+    },
+    {
+      "id": "R618",
+      "channel": "n8n community nodes",
+      "channel_group": "n8n.io",
+      "intake_url": "https://docs.n8n.io/connect/create-nodes/deploy-your-node/submit-community-nodes.md",
+      "intake_host": "docs.n8n.io",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual npm community node and verification guidelines; no compatible published node demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual npm community node and verification guidelines; no compatible published node demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0233"
+    },
+    {
+      "id": "R619",
+      "channel": "Pipedream Registry",
+      "channel_group": "pipedream.com",
+      "intake_url": "https://pipedream.com/docs/components/contributing",
+      "intake_host": "pipedream.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Open component contribution documentation; actual functional action/source needed, not project listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Open component contribution documentation; actual functional action/source needed, not project listing.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0234"
+    },
+    {
+      "id": "R620",
+      "channel": "Notion Marketplace",
+      "channel_group": "notion.so",
+      "intake_url": "https://www.notion.com/become-a-creator",
+      "intake_host": "www.notion.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Creator profile and actual Notion template submission; no qualifying template demonstrated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Creator profile and actual Notion template submission; no qualifying template demonstrated.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0239"
+    },
+    {
+      "id": "R621",
+      "channel": "Shopify App Store",
+      "channel_group": "shopify.com",
+      "intake_url": "https://shopify.dev/docs/apps/launch/distribution",
+      "intake_host": "shopify.dev",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual Shopify app and distribution requirements; website alone not an app. Fee not verified in this pass.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual Shopify app and distribution requirements; website alone not an app. Fee not verified in this pass.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0240"
+    },
+    {
+      "id": "R622",
+      "channel": "Stripe App Marketplace",
+      "channel_group": "stripe.com",
+      "intake_url": "https://docs.stripe.com/stripe-apps/publish-app",
+      "intake_host": "docs.stripe.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual Stripe app and marketplace approval; no qualifying integration established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual Stripe app and marketplace approval; no qualifying integration established.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0241"
+    },
+    {
+      "id": "R623",
+      "channel": "Airtable Marketplace",
+      "channel_group": "airtable.com",
+      "intake_url": "https://www.airtable.com/guides/scale/build-airtable-custom-extensions",
+      "intake_host": "www.airtable.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual Blocks SDK extension and submission process; no current extension established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual Blocks SDK extension and submission process; no current extension established.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0244"
+    },
+    {
+      "id": "R624",
+      "channel": "Pipedrive Marketplace",
+      "channel_group": "pipedrive.com",
+      "intake_url": "https://pipedrive.readme.io/docs/marketplace-app-approval-process",
+      "intake_host": "pipedrive.readme.io",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual public Pipedrive app and approval process; no current CRM integration established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual public Pipedrive app and approval process; no current CRM integration established.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0245"
+    },
+    {
+      "id": "R625",
+      "channel": "RapidAPI / Nokia API Hub",
+      "channel_group": "rapidapi.com",
+      "intake_url": "https://docs.rapidapi.com/docs/documenting-your-api",
+      "intake_host": "docs.rapidapi.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Actual consumable API and API documentation needed. No public supported API established; not generic software listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Actual consumable API and API documentation needed. No public supported API established; not generic software listing.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0247"
+    },
+    {
+      "id": "R626",
+      "channel": "Setapp",
+      "channel_group": "setapp.com",
+      "intake_url": "https://setapp.com/developers",
+      "intake_host": "setapp.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Developer agreement and real Mac app technical review. Conditional DIYPets/Clickless distribution fit; licensing, native release and commercial terms need review.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Developer agreement and real Mac app technical review. Conditional DIYPets/Clickless distribution fit; licensing, native release and commercial terms need review.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0248"
+    },
+    {
+      "id": "R627",
+      "channel": "IndieStore",
+      "channel_group": "indiestore.co",
+      "intake_url": "https://indiestore.co/submit",
+      "intake_host": "indiestore.co",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live launch form and weekly product catalog; free policy and ordinary anchor not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live launch form and weekly product catalog; free policy and ordinary anchor not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0261"
+    },
+    {
+      "id": "R628",
+      "channel": "Devpost",
+      "channel_group": "devpost.com",
+      "intake_url": "https://devpost.com/software",
+      "intake_host": "devpost.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine useful contribution and community rules, native duplicate and owner approval.",
+      "source_evidence": "Live project gallery focused on hackathon projects. Only genuine eligible hackathon participation or allowed standalone project; no fabrication.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live project gallery focused on hackathon projects. Only genuine eligible hackathon participation or allowed standalone project; no fabrication.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0326"
+    },
+    {
+      "id": "R629",
+      "channel": "Startup Fame",
+      "channel_group": "startupfa.me",
+      "intake_url": "https://startupfa.me/",
+      "intake_host": "startupfa.me",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Official FAQ free verified requires homepage badge, paid plans omit badge. No reciprocal SEO or payment.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ free verified requires homepage badge, paid plans omit badge. No reciprocal SEO or payment.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0327"
+    },
+    {
+      "id": "R630",
+      "channel": "Fazier",
+      "channel_group": "fazier.com",
+      "intake_url": "https://fazier.com/submit",
+      "intake_host": "fazier.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Free Basic explicitly requires homepage/footer backlink; paid tiers offered. Exclude reciprocal/paid ranking route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free Basic explicitly requires homepage/footer backlink; paid tiers offered. Exclude reciprocal/paid ranking route.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0330"
+    },
+    {
+      "id": "R631",
+      "channel": "Nick Launches",
+      "channel_group": "nicklaunches.com",
+      "intake_url": "https://nicklaunches.com/",
+      "intake_host": "nicklaunches.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live product launch portal, advertises permanent listing and DR backlink; free terms and ordinary peer anchor not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live product launch portal, advertises permanent listing and DR backlink; free terms and ordinary peer anchor not established.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0333"
+    },
+    {
+      "id": "R632",
+      "channel": "Smol Launch",
+      "channel_group": "smollaunch.com",
+      "intake_url": "https://smollaunch.com/",
+      "intake_host": "smollaunch.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Official FAQ 50 plain free launch spots weekly plus 50 separate badge spots; permanent listing, first launches only on free tier. Use plain queue only; raw link pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ 50 plain free launch spots weekly plus 50 separate badge spots; permanent listing, first launches only on free tier. Use plain queue only; raw link pending.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0335"
+    },
+    {
+      "id": "R633",
+      "channel": "Findly Tools",
+      "channel_group": "findly.tools",
+      "intake_url": "https://findly.tools/pricing",
+      "intake_host": "findly.tools",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Official $0 tier requires reciprocal badge, removed listing if badge removed; $29 paid followed links. No reciprocal or purchase.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official $0 tier requires reciprocal badge, removed listing if badge removed; $29 paid followed links. No reciprocal or purchase.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0336"
+    },
+    {
+      "id": "R634",
+      "channel": "LaunchIgniter",
+      "channel_group": "launchigniter.com",
+      "intake_url": "https://launchigniter.com/pricing",
+      "intake_host": "launchigniter.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Official pricing requires product homepage badge for free launch; exclude reciprocal/paid route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official pricing requires product homepage badge for free launch; exclude reciprocal/paid route.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0338"
+    },
+    {
+      "id": "R635",
+      "channel": "StartupBlink",
+      "channel_group": "startupblink.com",
+      "intake_url": "https://www.startupblink.com/",
+      "intake_host": "www.startupblink.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live ecosystem research and startup discovery publisher; actual startup eligibility and free submission not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live ecosystem research and startup discovery publisher; actual startup eligibility and free submission not verified.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0339"
+    },
+    {
+      "id": "R636",
+      "channel": "Neeed Directory",
+      "channel_group": "neeed.directory",
+      "intake_url": "https://neeed.directory/",
+      "intake_host": "neeed.directory",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Official FAQ free listing after automated check, followed status requires badge; premium $19. Free non-badge route only if confirmed and genuine audience fit; no badge.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ free listing after automated check, followed status requires badge; premium $19. Free non-badge route only if confirmed and genuine audience fit; no badge.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0341"
+    },
+    {
+      "id": "R637",
+      "channel": "F6S",
+      "channel_group": "f6s.com",
+      "intake_url": "https://www.f6s.com/",
+      "intake_host": "www.f6s.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live accelerator, grants, startup community; genuine company/program eligibility, public profile conditions unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live accelerator, grants, startup community; genuine company/program eligibility, public profile conditions unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0342"
+    },
+    {
+      "id": "R638",
+      "channel": "PeerPush",
+      "channel_group": "peerpush.com",
+      "intake_url": "https://peerpush.com/submit",
+      "intake_host": "peerpush.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Old peerpush.net redirects to peerpush.com; actual submission page, Android, developer, MCP categories. Fee, native duplicates and anchors pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Old peerpush.net redirects to peerpush.com; actual submission page, Android, developer, MCP categories. Fee, native duplicates and anchors pending.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0344"
+    },
+    {
+      "id": "R639",
+      "channel": "Lobsters",
+      "channel_group": "lobste.rs",
+      "intake_url": "https://lobste.rs/about",
+      "intake_host": "lobste.rs",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine useful contribution and community rules, native duplicate and owner approval.",
+      "source_evidence": "Live technical community with about page. Only genuine substantive engineering discussion under community rules; no promotional link posting.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live technical community with about page. Only genuine substantive engineering discussion under community rules; no promotional link posting.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0348"
+    },
+    {
+      "id": "R640",
+      "channel": "KittyLaunch",
+      "channel_group": "kittylaunch.com",
+      "intake_url": "https://kittylaunch.com/",
+      "intake_host": "kittylaunch.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Official homepage advertises free weekly launches and followed links; actual terms and raw peer anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official homepage advertises free weekly launches and followed links; actual terms and raw peer anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0353"
+    },
+    {
+      "id": "R641",
+      "channel": "Startup Ranking",
+      "channel_group": "startupranking.com",
+      "intake_url": "https://www.startupranking.com/",
+      "intake_host": "www.startupranking.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live startup ranking portal; no current public free intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live startup ranking portal; no current public free intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0354"
+    },
+    {
+      "id": "R642",
+      "channel": "Launchtory",
+      "channel_group": "launchtory.com",
+      "intake_url": "https://launchtory.com/",
+      "intake_host": "launchtory.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit without genuine compatible product and non-reciprocal terms; no paid ranking links.",
+      "source_evidence": "Current first-party homepage explicitly focuses on AI tools and niche software; named non-AI projects not yet established eligible; no false AI positioning.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current first-party homepage explicitly focuses on AI tools and niche software; named non-AI projects not yet established eligible; no false AI positioning.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0355"
+    },
+    {
+      "id": "R643",
+      "channel": "SaaSGrow",
+      "channel_group": "saasgrow.app",
+      "intake_url": "https://saasgrow.app/login?callbackUrl=/submit",
+      "intake_host": "saasgrow.app",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Live build-in-public startup portal; submission redirects to login. Fee, eligibility and raw anchors not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live build-in-public startup portal; submission redirects to login. Fee, eligibility and raw anchors not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0356"
+    },
+    {
+      "id": "R644",
+      "channel": "Open-Launch",
+      "channel_group": "open-launch.com",
+      "intake_url": "https://open-launch.com/pricing",
+      "intake_host": "open-launch.com",
+      "source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify product fit, ordinary raw peer href/rel, free no-reciprocal conditions, native duplicate and owner approval.",
+      "source_evidence": "Official free slots fully booked into 2027; followed link condition top-three ranking or badge; $12 paid guaranteed followed link. No paid link, badge or artificial votes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free slots fully booked into 2027; followed link condition top-three ranking or badge; $12 paid guaranteed followed link. No paid link, badge or artificial votes.",
+      "latest_qualification_source": "docs/backlinks/batch-56-marketplace-and-launch-policy-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0357"
     }
   ]
 }
