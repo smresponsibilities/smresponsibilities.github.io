@@ -21,5 +21,6 @@
   "metrics": "opaque vectors then grade then reveal; accuracy, precision, recall, specificity, FPR, FNR, F1, per genre, numeric subset, abstention and coverage by explicit decision; false demotion among V20 review rows changed to no flag; keep raw flags with pairIDs, not texts. No independent grader or general NLI claim.",
   "mask": "fixed opaque IDs assigned before execution, scoring before identity reveal; deterministic masking only, not independent human/model blindness.",
   "privacy": "public academic data only; do not commit source dataset or private candidate text.",
-  "runtime": "JS isolate if native fetch blocked; no native claims."
+  "runtime": "JS isolate if native fetch blocked; no native claims.",
+  "amendment": "First baseline execution aborted without scoring or persistence after finding 1 conflicting-label identical pair and 1 same-label repeat in 5382 source records. No texts or labels revealed. Exclude ALL occurrences of any conflicting pair from scored population, preserve pairIDs and counts as audit record. Deduplicate consistent pairs by first occurrence. This is a data-integrity amendment after baseline prediction attempt, before any scores or candidate implementation; not pristine pre-registration. No label modification."
 }
