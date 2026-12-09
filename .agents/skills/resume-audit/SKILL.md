@@ -30,6 +30,9 @@ Read [V6-EVIDENCE.md](V6-EVIDENCE.md) for the reference-informed contract compar
 ## Generated hyperlink integrity
 Read [V6-LINKS.md](V6-LINKS.md) and run `python scripts/test_link_parity.py` for swapped, missing and extra links with unchanged destination sets. Verify ordered labels/targets and inspect exact clickable areas manually.
 
+## Approved source binding
+Before optional structured generation, run `node source_gate_cli.mjs PRIVATE_LEDGER.json PRIVATE_SOURCE.json` and require PASS. See [V7-RESULTS.md](V7-RESULTS.md) for exact ledger mapping, scope and regression evidence. Independently verify candidate approval; never construct it merely from a proposed draft. This is a separate preflight command, not a Python generator integration.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

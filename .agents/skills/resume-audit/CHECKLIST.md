@@ -83,3 +83,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Scope fields correctly typed; no unconfirmed facts, stale approvals or wholly N/A check set used to authorize delivery.
 
 - [ ] Generated DOCX label/target pairs and PDF annotation label streams compared with approved source; ambiguous coverage inspected manually.
+
+- [ ] Every generated block binds to distinct independently approved claim text and exact ordered link labels/destinations; source gate PASS before render and source hash matches afterward.

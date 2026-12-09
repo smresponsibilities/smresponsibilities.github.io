@@ -34,3 +34,6 @@ For an explicitly estimated metric, set fact.metricStatus='estimated', fact.esti
 
 ## V6 generated link parity
 Verify the actual DOCX ordered label/target pairs and PDF annotation label streams as well as URI sets. Swapped links, lost repeated links and additional linked text can otherwise survive set-only checks. PDF whitespace is normalized and consecutive same-target fragments coalesced; manually inspect exact coverage and ambiguous labels. Generated single-column path only, not arbitrary PDF certification.
+
+## V7 approved source gate
+For new structured generation, bind every outward-facing block to a distinct approved claim using the exact ordered approvedBlocks array and claim approvedText/approvedLinks fields described in V7-RESULTS.md. Require the source gate PASS immediately before rendering; verify exact source hash after render. A source gate is a separate CLI and does not authenticate approval or establish truth. Do not create approval by echoing proposed output. Keep the ledger private.
