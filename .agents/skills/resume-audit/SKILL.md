@@ -24,6 +24,9 @@ Run `python scripts/layout_check.py PRIVATE.pdf` for visible margins, same-block
 ## Comparative testing
 Read [benchmarks/PROTOCOL.md](benchmarks/PROTOCOL.md) and [V5-RESULTS.md](V5-RESULTS.md) for the fixed-probe, identity-masked rule comparison. This is not an independent model evaluation. Use `python scripts/test_text_quality.py` for native corruption-rule and PDF integration regressions. Treat glyph and template cues as review findings, not proof of wrongdoing.
 
+## Evidence admission challenge
+Read [V6-EVIDENCE.md](V6-EVIDENCE.md) for the reference-informed contract comparison. Run `node benchmarks/run_evidence_challenge.mjs` from the skill directory. Numeric estimates require explicit approval and qualified output; unverified metrics are not publishable. Preserve metric context and review actual wording independently.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

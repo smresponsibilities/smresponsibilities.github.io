@@ -78,3 +78,6 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 ## V5 benchmark gates
 - [ ] Suspect extracted glyphs, placeholders, invisible separators and template artifacts compared with source; legitimate multilingual and technical text retained.
 - [ ] Comparative claims identify exact reference code, frozen rubric, tested scope, anonymous scoring, false alarms, missed defects and limitations; independent model trials never inferred from rule probes.
+
+- [ ] Numeric estimates explicitly approved and visibly qualified; unverified metrics withheld; optional baseline, denominator and population retained.
+- [ ] Scope fields correctly typed; no unconfirmed facts, stale approvals or wholly N/A check set used to authorize delivery.

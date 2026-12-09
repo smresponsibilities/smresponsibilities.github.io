@@ -3,6 +3,13 @@ const arr=x=>Array.isArray(x)?x:[];
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const str=x=>typeof x==='string'&&x.trim().length>0;
 const states=['verified','reported','unknown'];
+const metricFields=['value','unit','window','method','baseline','denominator','population'];
+const metricStates=['verified','estimated','unverified','not_applicable'];
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const matchingMetric=(a,b)=>metricFields.every(k=>a[k]===b[k]&&has(a,k)===has(b,k));
+const boolFields=['confidential','approved','pending','includeInResume','confirmed','estimateApproved'];
+const invalidScope=f=>['allowedSections','allowedProjectIds'].some(k=>has(f,k)&&(!Array.isArray(f[k])||f[k].some(v=>!str(v))));
+
 export function validate(x){
  const errors=new Set(),unknown=new Set(),fail=s=>errors.add(s),note=s=>unknown.add(s);
  if(!obj(x))return {status:'FAIL',issues:['invalid-input'],notTested:[]};
@@ -10,11 +17,15 @@ export function validate(x){
  if(!arr(x.facts).length)note('no-facts');
  if(!arr(x.claims).length)note('no-claims');
  if(!arr(x.checks).length)note('no-checks');
+ if(arr(x.checks).length&&arr(x.checks).every(c=>c?.status==='NOT APPLICABLE'))note('no-applicable-checks');
  const facts=new Map();
  for(const f of arr(x.facts)){
   if(!obj(f)||!str(f.id)||!str(f.source)||!states.includes(f.status)){fail('invalid-fact');continue}
   if(facts.has(f.id))fail('duplicate-fact');facts.set(f.id,f);
   if(f.status==='unknown')note('unknown-fact');
+  if(boolFields.some(k=>has(f,k)&&typeof f[k]!=='boolean')||invalidScope(f))fail('invalid-fact-policy');
+  if(has(f,'metricStatus')&&!metricStates.includes(f.metricStatus))fail('invalid-metric-status');
+  if(has(f,'confidence')&&!['high','medium','low'].includes(f.confidence))fail('invalid-confidence');
   if(f.metric&&(!Number.isFinite(f.metric.value)||!['unit','window','method'].every(k=>str(f.metric[k]))))fail('incomplete-metric');
  }
  const requirements=new Set();
@@ -31,18 +42,29 @@ export function validate(x){
   if(claims.has(c.id))fail('duplicate-claim');claims.add(c.id);
   const fs=c.factIds.map(id=>facts.get(id));
   if(fs.some(f=>!f))fail('unknown-fact-reference');
-  if(fs.some(f=>f?.confidential&&!f.approved))fail('confidentiality');
+  if(fs.some(f=>f?.confidential&&f.approved!==true))fail('confidentiality');
   if(fs.some(f=>f?.includeInResume===false))fail('excluded-fact');
   if(fs.some(f=>f?.pending===true))fail('pending-fact');
+  if(fs.some(f=>f?.confirmed===false||['medium','low'].includes(f?.confidence)))fail('unconfirmed-fact');
+  if(has(c,'metricStatus')&&!metricStates.includes(c.metricStatus))fail('invalid-metric-status');
+  if(has(c,'estimateQualified')&&typeof c.estimateQualified!=='boolean')fail('invalid-estimate-qualification');
   if(fs.some(f=>f&&Array.isArray(f.allowedProjectIds)&&!f.allowedProjectIds.includes(c.projectId)))fail('fact-project-scope');
   if(fs.some(f=>f&&Array.isArray(f.allowedSections)&&!f.allowedSections.includes(c.section)))fail('fact-section-scope');
-  if(fs.some(f=>f?.sourceKind==='job-description'||f?.sourceKind==='template'))fail('invalid-candidate-source');
+  if(fs.some(f=>['job-description','template','market-article'].includes(f?.sourceKind)))fail('invalid-candidate-source');
   if(c.status==='verified'&&fs.some(f=>f?.status!=='verified'))fail('evidence-upgrade');
   if(c.status==='unknown')note('unknown-claim');
   if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');
   if(c.metric&&(!obj(c.metric)||!Number.isFinite(c.metric.value)||!['unit','window','method'].every(k=>str(c.metric[k]))))fail('incomplete-claim-metric');
-  if(c.metric&&!fs.some(f=>f?.metric&&['value','unit','window','method'].every(k=>f.metric[k]===c.metric[k])))fail('metric-drift');
-  if(c.ownership==='individual'&&fs.some(f=>f?.ownership==='team'))fail('ownership-upgrade');
+  if(c.metric){
+   const matched=fs.filter(f=>f?.metric&&matchingMetric(f.metric,c.metric));
+   if(!matched.length)fail('metric-drift');
+   if(c.metricStatus==='unverified'||c.metricStatus==='not_applicable'||matched.some(f=>['unverified','not_applicable'].includes(f.metricStatus)))fail('unverified-metric');
+   const estimate=c.metricStatus==='estimated'||matched.some(f=>f.metricStatus==='estimated');
+   if(estimate){
+    if(c.metricStatus!=='estimated'||c.estimateQualified!==true||!matched.some(f=>f.metricStatus==='estimated'&&f.estimateApproved===true))fail('unapproved-estimate');
+   }else if(matched.length&&!matched.some(f=>f.status==='verified')&&matched.some(f=>f.status==='reported')&&c.status!=='unknown')fail('unverified-metric');
+  }
+  if(c.ownership==='individual'&&fs.some(f=>f?.ownership!=='individual'))fail('ownership-upgrade');
  }
  const locks=new Set(),ret=new Map(),changes=new Map();
  for(const a of arr(x.retained)){
@@ -57,6 +79,7 @@ export function validate(x){
   if(!obj(a)||!str(a.id)||typeof a.value!=='string'){fail('invalid-lock');continue}
   if(locks.has(a.id))fail('duplicate-lock');locks.add(a.id);
   const v=ret.get(a.id),c=changes.get(a.id);
+  if(c&&(c.from!==a.value||(c.to===null?v!==undefined:v!==c.to)))fail('stale-approval');
   if(v!==a.value&&!(c&&c.from===a.value&&(c.to===null?v===undefined:v===c.to)))fail('lock-drift');
  }
  for(const id of changes.keys())if(!locks.has(id))fail('unknown-approved-lock');
