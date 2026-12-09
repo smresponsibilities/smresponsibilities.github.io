@@ -1,0 +1,33 @@
+name: Import Clickless native QA screenshot
+on:
+  push:
+    branches: [audit/visual-capture-evidence-20261210]
+    paths: [.github/workflows/import-clickless-native-evidence.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feat/approved-fresh-project-captures-20261210
+      - name: Retrieve exact public native evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = cc0691cd5d2a4596ad42746bf95c207f209723b9
+          mkdir -p /tmp/clickless-native
+          gh run download 48317243676 --repo smresponsibilities/clickless --name clickless-desktop-macOS-X64 --dir /tmp/clickless-native
+          echo '6a6e50ce9c0958e50398601a8a966b04b2305a54f64895baf2f2a63062af1532  /tmp/clickless-native/clickless-settings-window.png' | sha256sum -c
+          mkdir -p docs/project-card-review/fresh-captures
+          cp /tmp/clickless-native/clickless-settings-window.png docs/project-card-review/fresh-captures/clickless-native-settings.png
+          cp /tmp/clickless-native/desktop-evidence.json docs/project-card-review/fresh-captures/clickless-native-evidence.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/project-card-review/fresh-captures/clickless-native-*
+          git commit -m "Archive exact Clickless native macOS QA screenshot"
+          git push origin HEAD:refs/heads/feat/approved-fresh-project-captures-20261210
