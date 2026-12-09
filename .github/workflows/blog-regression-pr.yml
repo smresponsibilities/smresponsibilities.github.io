@@ -39,6 +39,8 @@ jobs:
           python scripts/test_direct_ingestion.py
           python scripts/test_archive_daily_issues.py
           python scripts/test_reconcile_linkedin_export.py
+          python scripts/test_editorial_evidence.py
+          python scripts/editorial_evidence.py > /tmp/editorial-evidence.json
       - name: Read-only Day 1296 live validation diagnostic
         if: github.head_ref == 'fix/day1296-share-validation'
         run: |
