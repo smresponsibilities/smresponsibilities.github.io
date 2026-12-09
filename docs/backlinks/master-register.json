@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "1f8a5bb756a4050c75948a7439eb7ecee2eeef9d",
+  "source_head": "55561997d0cfd8200b8ba0035f5a1f827e3e432f",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 396,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45.",
-    "normalized_channel_groups": 387,
+    "extracted_route_records": 425,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46.",
+    "normalized_channel_groups": 416,
     "states": {
-      "qualification_pending": 177,
+      "qualification_pending": 186,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 48,
-      "excluded_current_route": 34,
-      "editorial_hold": 73,
-      "research_only": 46,
+      "distribution_or_low_seo_priority": 50,
+      "excluded_current_route": 35,
+      "editorial_hold": 84,
+      "research_only": 52,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1194,6 +1194,93 @@
     ],
     "freestuff.dev": [
       "R396"
+    ],
+    "slowden.com": [
+      "R397"
+    ],
+    "openplayer.one": [
+      "R398"
+    ],
+    "ilovewebgames.com": [
+      "R399"
+    ],
+    "fastplaygames.com": [
+      "R400"
+    ],
+    "noadsgames.org": [
+      "R401"
+    ],
+    "goplayfree.com": [
+      "R402"
+    ],
+    "guassia.com": [
+      "R403"
+    ],
+    "paizix.com": [
+      "R404"
+    ],
+    "tabatu.com": [
+      "R405"
+    ],
+    "plaxzy.com": [
+      "R406"
+    ],
+    "game9.ai": [
+      "R407"
+    ],
+    "foundplay.io": [
+      "R408"
+    ],
+    "opensourcegames.dev": [
+      "R409"
+    ],
+    "trilarion.github.io/opensourcegames": [
+      "R410"
+    ],
+    "github.com/OpenSourceVideoGames/list": [
+      "R411"
+    ],
+    "indiegamedev.org": [
+      "R412"
+    ],
+    "wordleverse.net": [
+      "R413"
+    ],
+    "wordlelike.games": [
+      "R414"
+    ],
+    "seekdle.com": [
+      "R415"
+    ],
+    "dleslist.com": [
+      "R416"
+    ],
+    "dledirectory.com": [
+      "R417"
+    ],
+    "dlehunt.com": [
+      "R418"
+    ],
+    "play.logicers.com": [
+      "R419"
+    ],
+    "gitlab.com/rwmpelstilzchen/wordles": [
+      "R420"
+    ],
+    "sitepoint.com": [
+      "R421"
+    ],
+    "playfulprogramming.com": [
+      "R422"
+    ],
+    "csestack.org": [
+      "R423"
+    ],
+    "github.com/EbookFoundation/free-programming-books": [
+      "R424"
+    ],
+    "libregamewiki.org": [
+      "R425"
     ]
   },
   "records": [
@@ -8124,6 +8211,521 @@
       "latest_qualification_source": "docs/backlinks/batch-45-seed-promotion.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0044"
+    },
+    {
+      "id": "R397",
+      "channel": "SlowDen",
+      "channel_group": "slowden.com",
+      "intake_url": "https://slowden.com/submit/",
+      "intake_host": "slowden.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual finished gameplay, ownership/dictionary/name rights, playable URL and privacy, owner email/consent, honest required usability feedback, native duplicate and raw peer rel. No submission.",
+      "source_evidence": "Live free no-account link-only form, updated Dec7 2026; 2400+ submissions claimed. Optional badge, immediate publication then checks. Dec1 Word Quest Daily peer has visible external GamePix play link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free no-account link-only form, updated Dec7 2026; 2400+ submissions claimed. Optional badge, immediate publication then checks. Dec1 Word Quest Daily peer has visible external GamePix play link.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R398",
+      "channel": "OpenPlayer.One",
+      "channel_group": "openplayer.one",
+      "intake_url": "https://openplayer.one/about/",
+      "intake_host": "openplayer.one",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify deployed browser gameplay and screenshot rights, no-login access, actual peer destination/rel and duplicates.",
+      "source_evidence": "Live free no-account moderated HTTPS link intake, Wasm expressly welcome, screenshot required, approved pages link to original game and included in sitemap.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free no-account moderated HTTPS link intake, Wasm expressly welcome, screenshot required, approved pages link to original game and included in sitemap.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R399",
+      "channel": "I Love Web Games",
+      "channel_group": "ilovewebgames.com",
+      "intake_url": "https://ilovewebgames.com/developers/",
+      "intake_host": "ilovewebgames.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Rights, cross-origin iframe runtime and keyboard/mobile checks, actual peer links and native duplicates.",
+      "source_evidence": "Official free nonexclusive human review, 92 indie games claimed; author credit and site link, actual indie catalog; iframe compatibility required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free nonexclusive human review, 92 indie games claimed; author credit and site link, actual indie catalog; iframe compatibility required.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R400",
+      "channel": "FastPlayGames",
+      "channel_group": "fastplaygames.com",
+      "intake_url": "https://fastplaygames.com/submit",
+      "intake_host": "fastplaygames.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify real published peer, raw link, actual form, gameplay, rights and duplicate; no traffic claims from publisher marketing.",
+      "source_evidence": "Live free form with game URL, developer name/email, manual review and claimed creator portfolio attribution.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free form with game URL, developer name/email, manual review and claimed creator portfolio attribution.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R401",
+      "channel": "NoAdsGames",
+      "channel_group": "noadsgames.org",
+      "intake_url": "https://noadsgames.org/en/publish-game",
+      "intake_host": "noadsgames.org",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual no-ad/third-party behavior and iframe test, rights, peer links, native duplicate, owner review.",
+      "source_evidence": "Live free HTTPS/ZIP human review; strict no ads, third-party services and anti-spam rules; optional purchases disclosed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free HTTPS/ZIP human review; strict no ads, third-party services and anti-spam rules; optional purchases disclosed.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R402",
+      "channel": "GoPlayFree",
+      "channel_group": "goplayfree.com",
+      "intake_url": "https://goplayfree.com/submit-game",
+      "intake_host": "goplayfree.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Actual iframe and thumbnail rights, terms/ads fit and peer home link; distribution not guaranteed backlink.",
+      "source_evidence": "Live free nonexclusive iframe publishing, manual review, 512x512 thumbnail, page surrounding game monetized. Publisher claims large audience unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free nonexclusive iframe publishing, manual review, 512x512 thumbnail, page surrounding game monetized. Publisher claims large audience unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R403",
+      "channel": "Guassia",
+      "channel_group": "guassia.com",
+      "intake_url": "https://guassia.com/games/submit/",
+      "intake_host": "guassia.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check live service, actual peers/terms and raw links, gameplay/rights, owner consent and duplicates.",
+      "source_evidence": "Live no-payment HTTPS listing form, explicit authorization and optional embed consent. JSON export is not a submission.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live no-payment HTTPS listing form, explicit authorization and optional embed consent. JSON export is not a submission.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R404",
+      "channel": "Paizix",
+      "channel_group": "paizix.com",
+      "intake_url": "https://paizix.com/submit-game/",
+      "intake_host": "paizix.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify live intake/free policy, peers, genuine active review, rights and runtime.",
+      "source_evidence": "Indexed first-party form promises free-play browser game developer credit and website links; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party form promises free-play browser game developer credit and website links; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R405",
+      "channel": "Tabatu",
+      "channel_group": "tabatu.com",
+      "intake_url": "https://tabatu.com/submit-game",
+      "intake_host": "tabatu.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Live intake, fee, Wasm compatibility, peer link, rights and runtime.",
+      "source_evidence": "Indexed first-party review route requires free/no-signup HTML5/JS; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party review route requires free/no-signup HTML5/JS; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R406",
+      "channel": "Plaxzy",
+      "channel_group": "plaxzy.com",
+      "intake_url": "https://plaxzy.com/submit/",
+      "intake_host": "plaxzy.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify live terms, cost, Wasm fit, peer link and account/rights/native duplicate gates.",
+      "source_evidence": "Indexed first-party form for hosted HTML5/JS game, free sign-in before publication; full form not opened.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party form for hosted HTML5/JS game, free sign-in before publication; full form not opened.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R407",
+      "channel": "game9",
+      "channel_group": "game9.ai",
+      "intake_url": "https://game9.ai/directory/",
+      "intake_host": "game9.ai",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No reciprocal/paid placement under current policy.",
+      "source_evidence": "Live free plan requires reciprocal badge/link on exact game page checked daily; paid $29 alternative promises multiple links; independent catalog empty in extraction.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free plan requires reciprocal badge/link on exact game page checked daily; paid $29 alternative promises multiple links; independent catalog empty in extraction.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R408",
+      "channel": "Foundplay",
+      "channel_group": "foundplay.io",
+      "intake_url": "https://foundplay.io/submit",
+      "intake_host": "foundplay.io",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual original play link raw attributes, gameplay, rights, account consent and native duplicates; no paid boost.",
+      "source_evidence": "Live free URL-only listing with email-code account, optional labelled paid boost; source play link and cover required; no SDK/exclusivity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free URL-only listing with email-code account, optional labelled paid boost; source play link and cover required; no SDK/exclusivity.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R409",
+      "channel": "Open Source Games directory",
+      "channel_group": "opensourcegames.dev",
+      "intake_url": "https://opensourcegames.dev/about",
+      "intake_host": "opensourcegames.dev",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual game code and all assets license, fee, actual peer link, native duplicate and owner rights.",
+      "source_evidence": "Live about page explicitly accepts own open-source games/claim existing pages; account/reporting workflow.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live about page explicitly accepts own open-source games/claim existing pages; account/reporting workflow.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R410",
+      "channel": "Open Source Games List OSGL",
+      "channel_group": "trilarion.github.io/opensourcegames",
+      "intake_url": "https://trilarion.github.io/opensourcegames/contribute.html",
+      "intake_host": "trilarion.github.io",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify game and assets FOSS rights, actual maintainer activity and native catalog/PR duplicates; no speculative PR.",
+      "source_evidence": "Official contribution page links GitHub guidelines; technical game descriptions, warns content may be outdated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contribution page links GitHub guidelines; technical game descriptions, warns content may be outdated.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R411",
+      "channel": "OpenSourceVideoGames list",
+      "channel_group": "github.com/OpenSourceVideoGames/list",
+      "intake_url": "https://github.com/OpenSourceVideoGames/list",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read current actual README/rules/maintainer activity and check upstream forks/duplicate; rights; no guaranteed portfolio link.",
+      "source_evidence": "Indexed upstream README explicitly welcomes issues and PRs, source-available games including browser and educational.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed upstream README explicitly welcomes issues and PRs, source-available games including browser and educational.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R412",
+      "channel": "IndieGameDev archive",
+      "channel_group": "indiegamedev.org",
+      "intake_url": "https://indiegamedev.org/contributing/",
+      "intake_host": "indiegamedev.org",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only genuine useful developer educational contribution, full author/asset rights, current rules and native duplicates; never SEO-only pitch.",
+      "source_evidence": "Live contribution guide accepts game/source/tool entries with meaningful development context and external_url; explicitly rejects backlink directories/exchanges.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live contribution guide accepts game/source/tool entries with meaningful development context and external_url; explicitly rejects backlink directories/exchanges.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R413",
+      "channel": "Wordleverse",
+      "channel_group": "wordleverse.net",
+      "intake_url": "https://wordleverse.net/submit",
+      "intake_host": "wordleverse.net",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Best thematic fit if actual simulator modes verified and rights/name clarified; confirm free terms, actual peer links and native duplicates.",
+      "source_evidence": "Live moderated form expressly supports Tools, Clones, Not Daily and Unlimited tags; no fee stated, optional account.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live moderated form expressly supports Tools, Clones, Not Daily and Unlimited tags; no fee stated, optional account.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R414",
+      "channel": "WordleLike.games",
+      "channel_group": "wordlelike.games",
+      "intake_url": "https://wordlelike.games/submit/",
+      "intake_host": "wordlelike.games",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Only legitimate referral if fit and rights; confirm actual daily/unlimited eligibility, duplicates; no followed-link claim.",
+      "source_evidence": "Live explicit free moderated form, optional badge does not affect approval; links expressly nofollow ugc; daily theme and Unlimited list.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live explicit free moderated form, optional badge does not affect approval; links expressly nofollow ugc; daily theme and Unlimited list.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R415",
+      "channel": "Seekdle",
+      "channel_group": "seekdle.com",
+      "intake_url": "https://seekdle.com/",
+      "intake_host": "seekdle.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Simulator daily mode not established; no false daily claim; current activity/intake, actual peer and rights.",
+      "source_evidence": "Live 1000 daily games, last updated July21 2026, requires shared daily round; claims direct external links. Intake not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 1000 daily games, last updated July21 2026, requires shared daily round; claims direct external links. Intake not verified.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R416",
+      "channel": "DlesList",
+      "channel_group": "dleslist.com",
+      "intake_url": "https://dleslist.com/",
+      "intake_host": "dleslist.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify daily game eligibility and exact submission terms; potential alias with other same-count directory; native peer/dedup and rights.",
+      "source_evidence": "Live 657 daily games, visible submit navigation, no account/paywall for players.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 657 daily games, visible submit navigation, no account/paywall for players.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R417",
+      "channel": "DLE Directory",
+      "channel_group": "dledirectory.com",
+      "intake_url": "https://dledirectory.com/",
+      "intake_host": "dledirectory.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Daily requirement and actual intake, fee, peer attributes and duplicates; no fabricated daily mode.",
+      "source_evidence": "Live 803 daily games and categories, no submission path verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 803 daily games and categories, no submission path verified.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R418",
+      "channel": "Dle Hunt",
+      "channel_group": "dlehunt.com",
+      "intake_url": "https://dlehunt.com/",
+      "intake_host": "dlehunt.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm actual free intake, daily eligibility and raw links; no paid skip, rights and duplicates.",
+      "source_evidence": "Live daily games directory; third-party Playdle comparison reports free queue and paid skip, not verified first-party.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live daily games directory; third-party Playdle comparison reports free queue and paid skip, not verified first-party.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R419",
+      "channel": "Play Logicers Playdle",
+      "channel_group": "play.logicers.com",
+      "intake_url": "https://play.logicers.com/playdle/",
+      "intake_host": "play.logicers.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify primary terms for each independently; own actual daily eligibility and intake before submission; no mass submissions.",
+      "source_evidence": "Live comparison of 18 external daily-game directories plus own catalog; secondary discovery source, own add-game button.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live comparison of 18 external daily-game directories plus own catalog; secondary discovery source, own add-game button.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R420",
+      "channel": "Wordles of the World",
+      "channel_group": "gitlab.com/rwmpelstilzchen/wordles",
+      "intake_url": "https://gitlab.com/rwmpelstilzchen/wordles",
+      "intake_host": "gitlab.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine language/variant fit and rights; direct project policy, full catalog duplicate and activity check.",
+      "source_evidence": "Live GitLab project landing; Playdle describes language list and issue/MR intake, actual contribution rules not retrieved.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live GitLab project landing; Playdle describes language list and issue/MR intake, actual contribution rules not retrieved.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
+    },
+    {
+      "id": "R421",
+      "channel": "SitePoint",
+      "channel_group": "sitepoint.com",
+      "intake_url": "https://www.sitepoint.com/write-for-us/",
+      "intake_host": "www.sitepoint.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Current editor rules, genuinely original tested tutorial, rights/disclosure; verify intake/author links and no duplicate pitch.",
+      "source_evidence": "Indexed first-party writing invitation explicitly covers Wasm/Rust/JS and original experience; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party writing invitation explicitly covers Wasm/Rust/JS and original experience; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R422",
+      "channel": "Playful Programming",
+      "channel_group": "playfulprogramming.com",
+      "intake_url": "https://playfulprogramming.com/join-us/",
+      "intake_host": "playfulprogramming.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original educational C99/Wasm explanation with real tests and compliant attribution; read editor rules; no SEO-only submission.",
+      "source_evidence": "Live nonprofit community invites CS articles via GitHub and permits reposts.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live nonprofit community invites CS articles via GitHub and permits reposts.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R423",
+      "channel": "CSEstack",
+      "channel_group": "csestack.org",
+      "intake_url": "https://www.csestack.org/submit-article/",
+      "intake_host": "www.csestack.org",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine author-written tutorial, actual code verification, current editorial policy and peer author website links; no generated bulk guest posts.",
+      "source_evidence": "Live owner-written unique CS/programming article guidelines and email submission with author bio; fee/link policy unstated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live owner-written unique CS/programming article guidelines and email submission with author bio; fee/link policy unstated.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R424",
+      "channel": "Free Programming Books",
+      "channel_group": "github.com/EbookFoundation/free-programming-books",
+      "intake_url": "https://github.com/EbookFoundation/free-programming-books",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Only if substantive freely accessible educational course/resource meets actual contribution rules; no superficial tutorial/listing, native history.",
+      "source_evidence": "Indexed upstream README contains interactive programming resources, not arbitrary game projects.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed upstream README contains interactive programming resources, not arbitrary game projects.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R425",
+      "channel": "LibreGameWiki",
+      "channel_group": "libregamewiki.org",
+      "intake_url": "https://libregamewiki.org/LibreGameWiki",
+      "intake_host": "libregamewiki.org",
+      "source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify all code/art/dictionary freedom, independent notability and conflict-of-interest policy; no self-promotional wiki edits.",
+      "source_evidence": "Official community wiki about libre games; open editing, not guaranteed self-promotion intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official community wiki about libre games; open editing, not guaranteed self-promotion intake.",
+      "latest_qualification_source": "docs/backlinks/batch-46-browser-games-and-programming-education.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/wordle-simulator/"
     }
   ]
 }
