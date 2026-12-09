@@ -19,3 +19,6 @@ PASS/FAIL/NOT TESTED/NOT APPLICABLE per check, cite evidence. Block release for 
 
 ## DOCX preflight
 For DOCX use `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` from this skill folder. It uses the standard library and emits only findings/counts. File size and direct OOXML body order, explicit links, hidden/white/tiny text, tables, text boxes, columns and header/footer text are inspected. A warning may be legitimate; review in context. Without expected manifest the preservation check is NOT TESTED. Inherited style formatting, hyperlink fields, page rendering and commercial ATS compatibility are not covered. Render and inspect separately. Minimal generated OOXML test packages exercise structural parsing, not Word rendering. Exit codes: 0 no flagged cues, 1 cues, 2 not tested.
+
+## Optional generation and source parity
+When the user requests a new single-column layout, use BUILD-RESUME.md and scripts/build_resume.py after evidence approval. Compare the complete approved text with DOCX and PDF extraction (plus a second PDF parser when available). Verify exact distinct external URI sets and inspect label-target associations manually. Do not silently shrink fonts or override requested page count. Keep generated artifacts private and review all pages separately.

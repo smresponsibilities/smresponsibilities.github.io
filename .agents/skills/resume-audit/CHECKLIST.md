@@ -64,3 +64,10 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Source, delivered artifact and reviewed page hashes bound in private manifest; re-export invalidates review.
 
 - [ ] DOCX direct structure, body reading order, explicit link relationships and concealment/formatting risks inspected, when applicable; render separately.
+
+## V4 generation
+- [ ] Generation uses approved facts and locked content; existing template preserved unless change requested.
+- [ ] Full normalized source text matches DOCX and PDF; distinct external destination sets match; labels checked manually.
+- [ ] Second parser agrees or remains NOT TESTED.
+- [ ] Page-limit failures block delivery without font shrinking; private output is not overwritten.
+- [ ] Artifact and preview hashes match the exact source; actual page images reviewed after every export.

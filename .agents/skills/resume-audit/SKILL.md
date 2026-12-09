@@ -15,6 +15,9 @@ Read [DISCOVERY.md](DISCOVERY.md) for targeted gap questions, plain-text/Markdow
 ## DOCX preflight
 Run `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` for direct OOXML structure, reading order, hyperlinks and formatting-risk cues. Reproduce with `python scripts/docx_check.py --selftest`. A successful XML check is not a rendered page or an ATS result; use the PDF and visual gates separately.
 
+## Optional local generation
+Read [BUILD-RESUME.md](BUILD-RESUME.md) for the approved structured-content to DOCX/PDF pipeline, source-to-artifact extraction parity, private previews and hash binding. It is opt-in for a new template, not a substitute for preserving a user's existing layout. Never mark visual review PASS from a successful build alone.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.
