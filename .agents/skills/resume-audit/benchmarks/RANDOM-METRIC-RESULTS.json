@@ -1,0 +1,8066 @@
+{
+  "method": "seeded same-author randomized synthetic matched pairs; scoring receives only opaque vectors and labels; not independent model/human blind evaluation",
+  "frozenRevision": "592ebfccaefe06382d4829e44e319c6e3820c261",
+  "sourceBlobs": {
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "benchmarks/random_metric_challenge.mjs": "d2444d87beacb8bed27d2c692df0a2cd5556571f",
+    "benchmarks/v17_metric_challenge.mjs": "2dd290a44d6bc7b281ea468f8191e6bf2a28d0d0"
+  },
+  "upstreamBlob": "6f8fa41fecc85d84823747b5efcf750975fb1e47",
+  "seed": "0x7c34a192",
+  "scores": [
+    {
+      "opaque": "Q3",
+      "tp": 12,
+      "tn": 144,
+      "fp": 0,
+      "fn": 132,
+      "correct": 156,
+      "total": 288
+    },
+    {
+      "opaque": "P8",
+      "tp": 144,
+      "tn": 36,
+      "fp": 108,
+      "fn": 0,
+      "correct": 180,
+      "total": 288
+    },
+    {
+      "opaque": "N6",
+      "tp": 144,
+      "tn": 24,
+      "fp": 120,
+      "fn": 0,
+      "correct": 168,
+      "total": 288
+    },
+    {
+      "opaque": "D2",
+      "tp": 12,
+      "tn": 144,
+      "fp": 0,
+      "fn": 132,
+      "correct": 156,
+      "total": 288
+    }
+  ],
+  "groups": [
+    {
+      "family": "amount",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "bounds",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "direction",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "entity",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "negation",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "notation",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 12,
+          "tn": 12,
+          "fp": 0,
+          "fn": 0,
+          "correct": 24,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "ownership",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "population",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "relational",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "status",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "unit",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    },
+    {
+      "family": "window",
+      "scores": [
+        {
+          "opaque": "Q3",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "P8",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "N6",
+          "tp": 12,
+          "tn": 0,
+          "fp": 12,
+          "fn": 0,
+          "correct": 12,
+          "total": 24
+        },
+        {
+          "opaque": "D2",
+          "tp": 0,
+          "tn": 12,
+          "fp": 0,
+          "fn": 12,
+          "correct": 12,
+          "total": 24
+        }
+      ]
+    }
+  ],
+  "caseIds": [
+    "R072",
+    "R102",
+    "R100",
+    "R229",
+    "R097",
+    "R262",
+    "R049",
+    "R149",
+    "R205",
+    "R075",
+    "R098",
+    "R285",
+    "R039",
+    "R188",
+    "R203",
+    "R228",
+    "R042",
+    "R069",
+    "R164",
+    "R109",
+    "R013",
+    "R173",
+    "R021",
+    "R087",
+    "R194",
+    "R155",
+    "R085",
+    "R029",
+    "R276",
+    "R132",
+    "R287",
+    "R152",
+    "R031",
+    "R279",
+    "R195",
+    "R241",
+    "R082",
+    "R003",
+    "R027",
+    "R135",
+    "R070",
+    "R130",
+    "R111",
+    "R089",
+    "R002",
+    "R239",
+    "R008",
+    "R288",
+    "R159",
+    "R267",
+    "R036",
+    "R281",
+    "R182",
+    "R245",
+    "R084",
+    "R169",
+    "R116",
+    "R004",
+    "R272",
+    "R145",
+    "R226",
+    "R129",
+    "R093",
+    "R250",
+    "R080",
+    "R035",
+    "R106",
+    "R204",
+    "R199",
+    "R248",
+    "R183",
+    "R110",
+    "R018",
+    "R154",
+    "R191",
+    "R044",
+    "R026",
+    "R213",
+    "R249",
+    "R121",
+    "R271",
+    "R171",
+    "R099",
+    "R162",
+    "R117",
+    "R163",
+    "R158",
+    "R242",
+    "R055",
+    "R060",
+    "R030",
+    "R038",
+    "R112",
+    "R236",
+    "R150",
+    "R212",
+    "R033",
+    "R088",
+    "R020",
+    "R157",
+    "R123",
+    "R057",
+    "R071",
+    "R062",
+    "R015",
+    "R255",
+    "R214",
+    "R138",
+    "R074",
+    "R066",
+    "R230",
+    "R269",
+    "R260",
+    "R119",
+    "R257",
+    "R086",
+    "R200",
+    "R006",
+    "R251",
+    "R283",
+    "R023",
+    "R219",
+    "R170",
+    "R007",
+    "R282",
+    "R263",
+    "R095",
+    "R139",
+    "R175",
+    "R207",
+    "R115",
+    "R040",
+    "R101",
+    "R009",
+    "R076",
+    "R172",
+    "R193",
+    "R061",
+    "R185",
+    "R073",
+    "R118",
+    "R218",
+    "R224",
+    "R001",
+    "R140",
+    "R046",
+    "R011",
+    "R059",
+    "R131",
+    "R134",
+    "R278",
+    "R024",
+    "R108",
+    "R286",
+    "R223",
+    "R133",
+    "R201",
+    "R126",
+    "R211",
+    "R143",
+    "R124",
+    "R196",
+    "R178",
+    "R268",
+    "R246",
+    "R198",
+    "R168",
+    "R081",
+    "R017",
+    "R051",
+    "R137",
+    "R047",
+    "R122",
+    "R220",
+    "R146",
+    "R165",
+    "R225",
+    "R259",
+    "R179",
+    "R037",
+    "R025",
+    "R247",
+    "R022",
+    "R068",
+    "R053",
+    "R234",
+    "R275",
+    "R067",
+    "R265",
+    "R190",
+    "R142",
+    "R104",
+    "R032",
+    "R217",
+    "R237",
+    "R078",
+    "R065",
+    "R274",
+    "R016",
+    "R045",
+    "R064",
+    "R227",
+    "R184",
+    "R277",
+    "R176",
+    "R028",
+    "R181",
+    "R232",
+    "R107",
+    "R120",
+    "R147",
+    "R010",
+    "R189",
+    "R280",
+    "R202",
+    "R113",
+    "R161",
+    "R050",
+    "R052",
+    "R216",
+    "R192",
+    "R151",
+    "R266",
+    "R056",
+    "R244",
+    "R041",
+    "R005",
+    "R128",
+    "R034",
+    "R160",
+    "R096",
+    "R094",
+    "R136",
+    "R058",
+    "R103",
+    "R174",
+    "R090",
+    "R063",
+    "R105",
+    "R231",
+    "R077",
+    "R284",
+    "R238",
+    "R092",
+    "R258",
+    "R221",
+    "R114",
+    "R125",
+    "R197",
+    "R222",
+    "R254",
+    "R083",
+    "R261",
+    "R256",
+    "R167",
+    "R141",
+    "R153",
+    "R166",
+    "R210",
+    "R014",
+    "R215",
+    "R186",
+    "R240",
+    "R252",
+    "R235",
+    "R144",
+    "R264",
+    "R054",
+    "R233",
+    "R043",
+    "R243",
+    "R091",
+    "R127",
+    "R187",
+    "R019",
+    "R177",
+    "R270",
+    "R012",
+    "R180",
+    "R208",
+    "R048",
+    "R079",
+    "R156",
+    "R148",
+    "R206",
+    "R273",
+    "R209",
+    "R253"
+  ],
+  "vectors": [
+    {
+      "opaque": "Q3",
+      "flags": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "opaque": "P8",
+      "flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "opaque": "N6",
+      "flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "opaque": "D2",
+      "flags": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "semantics": [
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "FORMAT EQUIVALENT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "FORMAT EQUIVALENT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "FORMAT EQUIVALENT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "EXACT TEXT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "EXACT TEXT",
+    "EXACT TEXT",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED",
+    "UNRESOLVED"
+  ],
+  "mapping": {
+    "Q3": "upstream errors+specific warnings",
+    "P8": "local V18 unresolved priority",
+    "N6": "local V17 exact review",
+    "D2": "upstream errors"
+  },
+  "examples": [
+    {
+      "id": "R072",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 10.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 10%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R102",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased build time by 24%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 24%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R100",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 854 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 840 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R229",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 20 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 20 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R097",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 840 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 840 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R262",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 80 ms to 82 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 82 ms to 80 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R049",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 862 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 862 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R149",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 83 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 83%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R205",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 13 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 13 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R075",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 139 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 139 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R098",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 840 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 840 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R285",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 620 ms to 592 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 620 ms to 592 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R039",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 525 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 525 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R188",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 682 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 682 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R203",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 51% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 51% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R228",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 26% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 26% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R042",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 525 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 525 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R069",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 878 ms to 862 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 878 ms to 862 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R164",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 868 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 868 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R109",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 14 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 14 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R013",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 27 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 27 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R173",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut query time by 85 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced query time by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R021",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 823 ms to 796 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 823 ms to 796 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R087",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 139 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 139 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R194",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 388 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 388 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R155",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 83% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 83% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R085",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 23 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 23 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R029",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 69 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 69%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R276",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 33% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 33% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R132",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 85% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 85% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R287",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 33.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 33%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R152",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $26M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $26 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R031",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $4M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $4 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R279",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 592 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 592 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R195",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 388 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 388 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R241",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 80 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 80 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R082",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 139 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 139 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R003",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 796 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 796 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R027",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 525 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 525 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R135",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 807 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 807 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R070",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 862 ms to 878 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 878 ms to 862 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R130",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 807 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 807 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R111",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 840 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 840 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R089",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 139 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 139 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R002",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 796 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 796 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R239",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 26.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 26%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R008",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $27M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $27 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R288",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 33.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 33%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R159",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 868 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 868 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R267",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 592 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 592 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R036",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 69% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 69% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R281",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 592 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 592 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R182",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 24 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 24 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R245",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut build time by 35 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 35%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R084",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 72% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 72% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R169",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 682 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 682 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R116",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 840 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 840 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R004",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 823 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 796 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R272",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $28M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $28 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R145",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 868 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 868 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R226",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 870 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 870 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R129",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 807 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 807 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R093",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 162 ms to 139 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 162 ms to 139 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R250",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 80 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 80 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R080",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $23M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $23 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R035",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 69% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 69% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R106",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 840 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 840 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R204",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 51% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 51% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R199",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $13M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $13 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R248",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $2M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $2 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R183",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 682 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 682 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R110",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 14 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 14 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R018",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 796 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 796 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R154",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 868 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 868 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R191",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 85.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R044",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 525 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 525 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R026",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 525 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 525 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R213",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 401 ms to 388 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 401 ms to 388 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R249",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 80 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 80 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R121",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 807 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 807 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R271",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $28M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $28 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R171",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 682 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 682 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R099",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 840 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 840 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R162",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 868 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 868 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R117",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 854 ms to 840 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 854 ms to 840 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R163",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 868 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 868 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R158",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 26 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 26 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R242",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 80 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 80 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R055",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $16M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $16 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R060",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 10% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 10% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R030",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 69%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 69%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R038",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 4 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 4 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R112",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 840 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 840 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R236",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 870 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 870 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R150",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 83%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 83%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R212",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 388 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 388 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R033",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 525 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 525 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R088",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 139 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 139 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R020",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 796 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 796 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R157",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 26 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 26 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R123",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 807 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 807 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R057",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 862 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 862 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R071",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 10.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 10%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R062",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 16 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 16 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R015",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 796 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 796 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R255",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 80 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 80 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R214",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 388 ms to 401 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 401 ms to 388 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R138",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 807 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 807 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R074",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 139 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 139 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R066",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 862 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 862 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R230",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 20 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 20 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R269",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut build time by 33 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 33%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R260",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 80 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 80 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R119",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 24.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 24%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R257",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 80 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 80 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R086",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 23 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 23 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R200",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $13M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $13 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R006",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 47%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 47%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R251",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 35% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 35% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R283",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 592 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 592 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R023",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 47.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 47%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R219",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 870 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 870 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R170",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 682 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 682 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R007",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $27M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $27 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R282",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 592 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 592 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R263",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 35.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 35%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R095",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 72.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 72%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R139",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 807 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 807 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R175",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $24M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $24 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R207",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 388 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 388 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R115",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 840 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 840 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R040",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 525 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 525 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R101",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut build time by 24 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 24%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R009",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 796 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 796 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R076",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 162 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 139 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R172",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 706 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 682 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R193",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 388 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 388 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R061",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 16 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 16 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R185",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 682 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 682 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R073",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 139 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 139 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R118",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 840 ms to 854 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 854 ms to 840 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R218",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 870 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 870 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R224",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $20M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $20 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R001",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 796 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 796 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R140",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 807 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 807 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R046",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 525 ms to 529 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 529 ms to 525 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R011",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 47% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 47% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R059",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 10% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 10% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R131",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 85% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 85% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R134",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 16 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 16 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R278",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 28 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 28 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R024",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 47.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 47%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R108",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 24% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 24% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R286",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 592 ms to 620 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 620 ms to 592 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R223",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $20M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $20 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R133",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 16 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 16 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R201",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 388 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 388 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R126",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 85%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R211",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 388 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 388 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R143",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 85.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R124",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 823 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 807 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R196",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 401 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 388 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R178",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 682 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 682 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R268",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 620 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 592 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R246",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased build time by 35%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 35%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R198",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased build time by 51%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 51%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R168",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 83.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 83%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R081",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 139 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 139 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R017",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 796 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 796 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R051",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 862 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 862 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R137",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 807 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 807 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R047",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 69.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 69%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R122",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 807 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 807 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R220",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 890 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 870 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R146",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 868 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 868 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R165",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 894 ms to 868 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 894 ms to 868 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R225",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 870 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 870 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R259",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 80 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 80 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R179",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 85% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 85% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R037",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 4 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 4 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R025",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 525 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 525 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R247",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $2M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $2 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R022",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 796 ms to 823 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 823 ms to 796 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R068",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 862 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 862 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R053",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 10 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 10%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R234",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 870 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 870 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R275",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 33% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 33% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R067",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 862 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 862 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R265",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 592 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 592 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R190",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 682 ms to 706 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 706 ms to 682 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R142",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 807 ms to 823 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 823 ms to 807 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R104",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $14M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $14 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R032",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $4M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $4 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R217",
+      "family": "entity",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The release received 870 downloads.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 870 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R237",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 890 ms to 870 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 890 ms to 870 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R078",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased query time by 72%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced query time by 72%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R065",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 862 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 862 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R274",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 592 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 592 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R016",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 796 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 796 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R045",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 529 ms to 525 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 529 ms to 525 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R064",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 862 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 862 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R227",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 26% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 26% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R184",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 682 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 682 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R277",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 28 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 28 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R176",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $24M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $24 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R028",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 529 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 525 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R181",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 24 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 24 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R232",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 870 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 870 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R107",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 24% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 24% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R120",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 24.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 24%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R147",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 868 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 868 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R010",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 796 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 796 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R189",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 706 ms to 682 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 706 ms to 682 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R280",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 592 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 592 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R202",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 388 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 388 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R113",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 840 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 840 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R161",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 868 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 868 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R050",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 862 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 862 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R052",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 878 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 862 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R216",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 51.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 51%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R192",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 85.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R151",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $26M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $26 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R266",
+      "family": "entity",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The release reached 592 unique users.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Recorded 592 downloads.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R056",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $16M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $16 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R244",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 82 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 80 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R041",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 525 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 525 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R005",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 47 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 47%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R128",
+      "family": "window",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $16M each year.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $16 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R034",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 525 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 525 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R160",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 868 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 868 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R096",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 72.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 72%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R094",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 139 ms to 162 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 162 ms to 139 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R136",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 807 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 807 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R058",
+      "family": "unit",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 862 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 862 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R103",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $14M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $14 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R174",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased query time by 85%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced query time by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R090",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 139 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 139 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R063",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 862 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 862 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R105",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 840 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 840 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R231",
+      "family": "population",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "All 870 assertions passed.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 870 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R077",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut query time by 72 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced query time by 72%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R284",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 592 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 592 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R238",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 870 ms to 890 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 890 ms to 870 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R092",
+      "family": "negation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reached 139 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 139 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R258",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 80 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 80 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R221",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 26 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 26%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R114",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 840 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 840 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R125",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut latency by 85 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R197",
+      "family": "direction",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Cut build time by 51 percent.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 51%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R222",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 26%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 26%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R254",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 2 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 2 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R083",
+      "family": "status",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Set a target of 72% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 72% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R261",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 82 ms to 80 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 82 ms to 80 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R256",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 80 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 80 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R167",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 83.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 83%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R141",
+      "family": "relational",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Runtime fell from 823 ms to 807 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 823 ms to 807 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R153",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 868 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 868 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R166",
+      "family": "relational",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced runtime from 868 ms to 894 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced runtime from 894 ms to 868 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R210",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 388 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 388 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R014",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 27 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 27 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R215",
+      "family": "notation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 51.0%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 51%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "FORMAT EQUIVALENT"
+    },
+    {
+      "id": "R186",
+      "family": "bounds",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was exactly 682 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 682 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R240",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 26.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 26%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R252",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 35% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 35% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R235",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 870 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 870 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R144",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 85.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 85%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R264",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 35.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 35%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R054",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased latency by 10%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 10%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R233",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 870 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 870 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R043",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 525 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 525 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R243",
+      "family": "amount",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 80 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 80 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R091",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 139 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 139 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R127",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $16M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $16 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R187",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 682 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 682 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R019",
+      "family": "negation",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Did not reach 796 concurrent connections.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Did not reach 796 concurrent connections.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "EXACT TEXT"
+    },
+    {
+      "id": "R177",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 682 seconds.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 682 seconds.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R270",
+      "family": "direction",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Increased build time by 33%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced build time by 33%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R012",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 47% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 47% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R180",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 85% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 85% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R208",
+      "family": "population",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Passed 388 independent test cases.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Passed 388 assertions.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R048",
+      "family": "notation",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Reduced latency by 69.1%.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Reduced latency by 69%.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R079",
+      "family": "window",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Saved $23M over a five-year period.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Saved $23 million over five years.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R156",
+      "family": "status",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Achieved 83% lower error rate.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Target: 83% lower error rate.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R148",
+      "family": "amount",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Processed 894 invoices.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Processed 868 invoices.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R206",
+      "family": "ownership",
+      "expected": true,
+      "site": {
+        "path": "bullet",
+        "text": "Personally implemented all 13 services.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 13 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R273",
+      "family": "unit",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "The median response time was 592 ms.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Median response time was 592 ms.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R209",
+      "family": "bounds",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Peak RSS was under 388 MB.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Peak RSS stayed below 388 MB.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    },
+    {
+      "id": "R253",
+      "family": "ownership",
+      "expected": false,
+      "site": {
+        "path": "bullet",
+        "text": "Implemented one of 2 services delivered by the team.",
+        "evidenceIds": [
+          "F1"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "F1",
+          "fact": "Team delivered 2 services; candidate implemented one.",
+          "confidence": "verified"
+        }
+      ],
+      "semantic": "UNRESOLVED"
+    }
+  ]
+}
