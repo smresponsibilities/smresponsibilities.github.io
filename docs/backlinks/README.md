@@ -50,6 +50,8 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 41: portfolio preflight and small web](batch-41-portfolio-pr-preflight-and-small-web.md): 9 new routes and R286 maintainer throughput/owner review.
 - [Batch 41 supplement: regional publishers and engineering media](batch-41-regional-publishers-and-engineering-media.md): European publishers, East Asian discovery, podcasts and design intake exclusions.
 - [Batch 42: performance and portfolio qualification](batch-42-performance-and-portfolio-qualification.md): 14 new routes, Devfolios PR sample and fork dedup.
+- [Batch 43: regional software and scale discovery](batch-43-regional-software-and-scale-discovery.md)
+- [1,000-channel discovery inventory (unverified seed pool)](discovery-pool-1000.md)
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
