@@ -6,4 +6,7 @@ Writing cases: specific, no number is allowed, filler, vague, repeated, distinct
 
 New structured checks: exclusion, pending facts, project scope missing/allowed/empty, section scope wrong/allowed, JD source, template source.
 
-Remaining: native CLI execution, independent agent eval, DOCX rendering/verification and controlled competitor execution. No private input committed.
+Remaining: native CLI execution, independent agent eval, DOCX rendering, inherited styling and full Word package validation and controlled competitor execution. No private input committed.
+
+## Native Python DOCX structural selftest
+12/12 minimal generated OOXML fixtures passed in the local Python runtime. Cases: clean, wrong order, hidden, explicit visible override, small font, white text, header content, table, columns, missing link, placeholder, broken relationship. These are minimal OOXML packages, not Word rendering fixtures. Tested script blob: a5647349fa62a87367d03d2358cc6f3e1c1db08c. No candidate data, native Word rendering or ATS tested.

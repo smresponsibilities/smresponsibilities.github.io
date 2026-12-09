@@ -16,3 +16,6 @@ Follow actual employer format/size constraints. Keep contact fields in document 
 
 ## Gates
 PASS/FAIL/NOT TESTED/NOT APPLICABLE per check, cite evidence. Block release for fabricated claims, unauthorized disclosure, lost required locks, corrupt output or mandatory portal constraints unmet. Clearly disclose missing checks. Independent reviewer with distinct context if available; otherwise same-agent review. No fictitious recruiter score. Use EVALS.md for paired baseline trials; do not claim skill lift from unit tests.
+
+## DOCX preflight
+For DOCX use `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` from this skill folder. It uses the standard library and emits only findings/counts. File size and direct OOXML body order, explicit links, hidden/white/tiny text, tables, text boxes, columns and header/footer text are inspected. A warning may be legitimate; review in context. Without expected manifest the preservation check is NOT TESTED. Inherited style formatting, hyperlink fields, page rendering and commercial ATS compatibility are not covered. Render and inspect separately. Minimal generated OOXML test packages exercise structural parsing, not Word rendering. Exit codes: 0 no flagged cues, 1 cues, 2 not tested.

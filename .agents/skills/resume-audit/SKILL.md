@@ -12,6 +12,9 @@ Choose audit, tailor, layout repair, research benchmark or final release. Read [
 ## Direct editorial and discovery mode
 Read [DISCOVERY.md](DISCOVERY.md) for targeted gap questions, plain-text/Markdown writing lint and delivery manifests. Run node writing_cli.mjs PRIVATE_EXTRACTED_RESUME.txt for editorial cues; node writing_tests.mjs for regression coverage. Read [SKILL-BENCHMARK.md](SKILL-BENCHMARK.md) for direct competing skill inspection. Do not use popularity as evidence of hiring performance.
 
+## DOCX preflight
+Run `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` for direct OOXML structure, reading order, hyperlinks and formatting-risk cues. Reproduce with `python scripts/docx_check.py --selftest`. A successful XML check is not a rendered page or an ATS result; use the PDF and visual gates separately.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

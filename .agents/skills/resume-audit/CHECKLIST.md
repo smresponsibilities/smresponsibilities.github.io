@@ -62,3 +62,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Discovery branches on actual experience, not leading questions or invented metrics; reuse shared facts.
 - [ ] Direct text editorial lint reviewed in context; no AI-authorship judgment or numeric quotas.
 - [ ] Source, delivered artifact and reviewed page hashes bound in private manifest; re-export invalidates review.
+
+- [ ] DOCX direct structure, body reading order, explicit link relationships and concealment/formatting risks inspected, when applicable; render separately.
