@@ -3,6 +3,7 @@ import {inspectMetricSafety} from './metric_safety.mjs';
 import {inspectMetricRelations} from './metric_relations.mjs';
 import {readFileSync} from 'node:fs';
 const fixture=JSON.parse(readFileSync(new URL('./benchmarks/V24-WONDER-DEVELOPMENT.json',import.meta.url),'utf8'));
+const refinement=JSON.parse(readFileSync(new URL('./benchmarks/V24-REFINEMENT-DEVELOPMENT.json',import.meta.url),'utf8'));
 let passed=0;
 const eq=(a,b)=>{assert.deepEqual(a,b);passed++;};
 const ok=x=>{assert.ok(x);passed++;};
@@ -67,4 +68,16 @@ const guarded=inspectMetricSafety([{...site,text:'Python 3.1 was used.'}],[{...f
 eq(guarded.guardCounts.guarded,1);
 eq(guarded.quantityCounts.notation,0);
 eq(guarded.legacyQuantityCounts.notation,1);
-console.log(JSON.stringify({passed,fixtureCases:fixture.cases.length}));
+for(const c of refinement.cases){
+ const e=[{id:'F1',fact:c.fact,confidence:'verified'}],s=[{path:'bullet',text:c.text,evidenceIds:['F1']}];
+ eq(inspectMetricSafety(s,e).rows[0].priority,c.expected);
+}
+eq(run({...site,text:'Measured 1 g of acceleration.'},[{...fact,fact:'Measured 1000 mg of acceleration.'}]).priority,'UNRESOLVED');
+eq(run({...site,text:'Measured 1 g of samples.'},[{...fact,fact:'Measured 1000 mg of samples.'}]).priority,'QUANTITY NOTATION REVIEW');
+bad([{...site,text:'Processed '+('1,000'.repeat(40))+' requests.'}],[fact],'numeric-token-budget-exceeded');
+bad([site],[{...fact,fact:'1'.repeat(128)}],'numeric-token-budget-exceeded');
+const long={...fact,fact:'Processed 10 requests. '+'x'.repeat(249000)};
+bad(Array.from({length:40},(_,i)=>({...site,path:'p'+i})),[long],'processing-budget-exceeded');
+bad(Array.from({length:40},(_,i)=>({...site,path:'p'+i,text:'Processed ten requests.',evidenceIds:[]})),[long],'processing-budget-exceeded');
+eq(inspectMetricSafety([site],[long]).status,'REVIEW');
+console.log(JSON.stringify({passed,fixtureCases:fixture.cases.length,refinementCases:refinement.cases.length}));
