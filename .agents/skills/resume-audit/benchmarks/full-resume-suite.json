@@ -8,9 +8,9 @@
       "repository": null
     },
     {
-      "id": "local-v12",
+      "id": "local-v13",
       "entry": ".agents/skills/resume-audit/SKILL.md",
-      "revision": "0346b8ef8cb077d0a518ad5c11d48b91ed72f492",
+      "revision": "a559839e8e494490ad68315ad648e8269a8160ad",
       "repository": "local portfolio checkout"
     },
     {
