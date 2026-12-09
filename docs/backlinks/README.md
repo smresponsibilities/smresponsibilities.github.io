@@ -9,6 +9,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 02: editorial and international channels](batch-02-editorial-international.md): free editorial intakes, exclusions, and Flight Sun Tracker accuracy blocker.
 - [Batch 03: international, extension and campus channels](batch-03-international-stores-campus.md): additional routes and repository homepage audit.
 - [Batch 04: specialist audiences and Agent reconciliation](batch-04-specialist-and-agent-reconciliation.md): SVG, privacy, accessibility and Rust submission changes.
+- [Batch 05: anchor verification](batch-05-anchor-verification.md): actual peer href/rel, priority gates and scoped historical dedup.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
