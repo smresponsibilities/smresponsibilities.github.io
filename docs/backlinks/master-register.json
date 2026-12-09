@@ -5,17 +5,17 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 576,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership.",
-    "normalized_channel_groups": 565,
+    "extracted_route_records": 585,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement.",
+    "normalized_channel_groups": 574,
     "states": {
       "qualification_pending": 216,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 57,
-      "excluded_current_route": 54,
-      "editorial_hold": 111,
-      "research_only": 114,
-      "execution_blocked": 8,
+      "distribution_or_low_seo_priority": 60,
+      "excluded_current_route": 55,
+      "editorial_hold": 112,
+      "research_only": 117,
+      "execution_blocked": 9,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1730,6 +1730,33 @@
     ],
     "hotools.com": [
       "R576"
+    ],
+    "behance.net": [
+      "R577"
+    ],
+    "google.com": [
+      "R578"
+    ],
+    "mobbin.com": [
+      "R579"
+    ],
+    "dribbble.com": [
+      "R580"
+    ],
+    "adfolio.design": [
+      "R581"
+    ],
+    "figmaplugins.design": [
+      "R582"
+    ],
+    "templatefame.com": [
+      "R583"
+    ],
+    "dailybranding.co": [
+      "R584"
+    ],
+    "stylelib.org": [
+      "R585"
     ]
   },
   "records": [
@@ -11872,6 +11899,168 @@
       "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0133"
+    },
+    {
+      "id": "R577",
+      "channel": "Behance",
+      "channel_group": "behance.net",
+      "intake_url": "https://help.behance.net/hc/en-us/articles/204483684-Guide-Create-Publish-A-Project",
+      "intake_host": "help.behance.net",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Official free participation and unlimited creative projects; profile Website URL field documented at https://help.behance.net/hc/en-us/articles/360034538213-Guide-Fill-Out-Your-Profile. Genuine original case study, no thin promotional project; actual peer anchor rel, rights and native duplicates unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free participation and unlimited creative projects; profile Website URL field documented at https://help.behance.net/hc/en-us/articles/360034538213-Guide-Fill-Out-Your-Profile. Genuine original case study, no thin promotional project; actual peer anchor rel, rights and native duplicates unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0185"
+    },
+    {
+      "id": "R578",
+      "channel": "Chrome Web Store",
+      "channel_group": "google.com",
+      "intake_url": "https://developer.chrome.com/docs/webstore/cws-dashboard-listing",
+      "intake_host": "developer.chrome.com",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Official Homepage URL appears in Details; developer registration requires one-time fee https://developer.chrome.com/docs/webstore/register/. Real extension release and owner account, privacy/security policy, 2FA, store review required. No duplicate extension or paid SEO route. Raw rel unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official Homepage URL appears in Details; developer registration requires one-time fee https://developer.chrome.com/docs/webstore/register/. Real extension release and owner account, privacy/security policy, 2FA, store review required. No duplicate extension or paid SEO route. Raw rel unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0229"
+    },
+    {
+      "id": "R579",
+      "channel": "Mobbin",
+      "channel_group": "mobbin.com",
+      "intake_url": "https://mobbin.com/changelog/2023-03-07-request-apps",
+      "intake_host": "mobbin.com",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Official changelog documents in-app new-app and update requests; current catalogue active. No guaranteed creator submission or direct website link. Genuine released mobile/web app and editorial discretion.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official changelog documents in-app new-app and update requests; current catalogue active. No guaranteed creator submission or direct website link. Genuine released mobile/web app and editorial discretion.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0208"
+    },
+    {
+      "id": "R580",
+      "channel": "Dribbble",
+      "channel_group": "dribbble.com",
+      "intake_url": "https://dribbble.com/guidelines",
+      "intake_host": "dribbble.com",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Official guidelines require original design work and prohibit sharing links to elsewhere for more project details. Feb 18 2026 official guide encourages substantive case-study shots. Profile/site link eligibility, fees and rel unverified. No SEO-driven shot or paid boost.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official guidelines require original design work and prohibit sharing links to elsewhere for more project details. Feb 18 2026 official guide encourages substantive case-study shots. Profile/site link eligibility, fees and rel unverified. No SEO-driven shot or paid boost.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0207"
+    },
+    {
+      "id": "R581",
+      "channel": "Adfolio",
+      "channel_group": "adfolio.design",
+      "intake_url": "https://www.adfolio.design/",
+      "intake_host": "www.adfolio.design",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Direct homepage retrieval failed; indexed first-party sample https://www.adfolio.design/landing-pages/jxfwnolhg01dp2t shows actual ad-associated landing page and outbound control. Dedicated intake, pricing and genuine advertising fit unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct homepage retrieval failed; indexed first-party sample https://www.adfolio.design/landing-pages/jxfwnolhg01dp2t shows actual ad-associated landing page and outbound control. Dedicated intake, pricing and genuine advertising fit unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0218"
+    },
+    {
+      "id": "R582",
+      "channel": "Figma Plugins",
+      "channel_group": "figmaplugins.design",
+      "intake_url": "https://figmaplugins.design/",
+      "intake_host": "figmaplugins.design",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Official homepage active, Submit control and Figma-hosted plugin links; sponsored item separate. Actual Figma plugin needed; no existing qualifying release established. Fee and intake terms unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official homepage active, Submit control and Figma-hosted plugin links; sponsored item separate. Actual Figma plugin needed; no existing qualifying release established. Fee and intake terms unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0228"
+    },
+    {
+      "id": "R583",
+      "channel": "TemplateFame",
+      "channel_group": "templatefame.com",
+      "intake_url": "https://templatefame.com/pricing",
+      "intake_host": "templatefame.com",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not purchase ranking links.",
+      "source_evidence": "Official pricing starts USD14.90 and explicitly sells followed links; no free submission tier shown. Exclude paid SEO listing, no purchase.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official pricing starts USD14.90 and explicitly sells followed links; no free submission tier shown. Exclude paid SEO listing, no purchase.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0203"
+    },
+    {
+      "id": "R584",
+      "channel": "Daily Branding seed",
+      "channel_group": "dailybranding.co",
+      "intake_url": "https://dailybranding.co/",
+      "intake_host": "dailybranding.co",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "Exact domain inaccessible in direct retrieval; search surfaced unrelated similarly named services. Current identity and intake unverified, not declared dead.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Exact domain inaccessible in direct retrieval; search surfaced unrelated similarly named services. Current identity and intake unverified, not declared dead.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0225"
+    },
+    {
+      "id": "R585",
+      "channel": "Stylelib",
+      "channel_group": "stylelib.org",
+      "intake_url": "https://stylelib.org/",
+      "intake_host": "stylelib.org",
+      "source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, real eligibility, actual terms, peer anchors and owner approval; no submission.",
+      "source_evidence": "First-party Russian catalogue describes Envato affiliate partnership and third-party template reviews; contact present but no dedicated creator intake verified. No released eligible template established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party Russian catalogue describes Envato affiliate partnership and third-party template reviews; contact present but no dedicated creator intake verified. No released eligible template established.",
+      "latest_qualification_source": "docs/backlinks/batch-54-design-platform-and-store-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0226"
     }
   ]
 }
