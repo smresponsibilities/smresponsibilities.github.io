@@ -22,6 +22,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 14: master register and action queue](batch-14-master-register.md): deduplication, accounting and execution priorities.
 - [Batch 15: priority product qualification](batch-15-product-qualification.md): actual SVG download CI evidence, live product targets and remaining gates.
 - [Batch 16: gallery qualification](batch-16-gallery-qualification.md): four new peer-link verifications, human-authorship and IP gates.
+- [Batch 17: international OSS qualification](batch-17-international-oss-qualification.md): verified peer links, release checks and age/AI policy gates.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
