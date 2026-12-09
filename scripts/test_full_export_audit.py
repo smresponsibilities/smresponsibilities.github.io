@@ -41,17 +41,27 @@ class ExportAuditTests(unittest.TestCase):
         self.assertIn('1,970',summary[0]['content'])
         self.assertEqual(len([p for p in self.posts if p['day']==1241 and p.get('contentStatus')=='editorial_note']),1)
 
+    def test_day_1300_public_source(self):
+        rows = [p for p in self.posts if p['day'] == 1300]
+        self.assertEqual(len(rows), 1)
+        post = rows[0]
+        self.assertEqual(post['date'], '2026-12-02')
+        self.assertEqual(post['activityId'], '7533932171028369409')
+        self.assertIn('1300th day (along with 2071 questions)', post['content'])
+        self.assertNotIn('?', post['url'])
+        self.assertIn('2,071', self.editorial['chapters'][-1]['recap'])
+
     def test_production_chapters_and_milestones(self):
         self.assertEqual(len(self.editorial['chapters']),13)
-        self.assertEqual(self.editorial['reviewedThrough'],1294)
+        self.assertEqual(self.editorial['reviewedThrough'],1300)
         for i,chapter in enumerate(self.editorial['chapters']):
             self.assertEqual(chapter['lo'], i*100+1)
-            self.assertEqual(chapter['reviewedThrough'],min((i+1)*100,1294))
+            self.assertEqual(chapter['reviewedThrough'],(i+1)*100)
             self.assertTrue(chapter['recap'].strip())
         for m in self.editorial['milestones']:
             self.assertTrue(any(p['day']==m['day'] and p['date']==m['date'] for p in self.posts),m)
         self.assertEqual(len({m['day'] for m in self.editorial['milestones']}),len(self.editorial['milestones']))
-        self.assertEqual([m['day'] for m in self.editorial['milestones'] if m['day']%100==0],list(range(100,1201,100)))
+        self.assertEqual([m['day'] for m in self.editorial['milestones'] if m['day']%100==0],list(range(100,1301,100)))
         self.assertNotIn(899,[m['day'] for m in self.editorial['milestones']])
         self.assertNotIn(964,[m['day'] for m in self.editorial['milestones']])
 

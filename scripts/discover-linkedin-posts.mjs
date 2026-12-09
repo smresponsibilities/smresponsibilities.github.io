@@ -64,8 +64,12 @@ function post(markup, url, day) {
   // OpenGraph may be a preview ending with an ellipsis, not full post text.
   // Do not silently archive that preview as an authoritative LinkedIn post.
   if (/(?:\.{3}|…)(?:\s*(?:see more|read more|more))?\s*$/i.test(text)) return null;
-  if (!new RegExp('(?:^|\\s)#day' + day + '\\b', 'i').test(text) ||
-      !/#(?:2002daysofcode|1001daysofcode)\b/i.test(text)) return null;
+  const normalized = text.normalize('NFKC');
+  const days = new Set([
+    ...Array.from(normalized.matchAll(/(?:^|\s)#day(\d{1,4})\b/gi), m => Number(m[1])),
+    ...Array.from(normalized.matchAll(/\b(?:finish(?:ed)?|complet(?:ed|e))\s+my\s+(\d{1,4})(?:st|nd|rd|th)\s+day\b/gi), m => Number(m[1]))
+  ].filter(value => value > 0));
+  if (days.size !== 1 || !days.has(day) || !/#(?:2002daysofcode|1001daysofcode)\b/i.test(normalized)) return null;
   const match = parsed.pathname.match(/-(activity|share|ugcPost)-(\d+)-[^/]+\/?$/);
   if (!match) return null;
   const [, sourceType, sourceId] = match;

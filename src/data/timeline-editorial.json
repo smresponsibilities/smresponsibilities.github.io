@@ -1,5 +1,5 @@
 {
-  "reviewedThrough": 1294,
+  "reviewedThrough": 1300,
   "exportEnd": "2026-11-26",
   "chapters": [
     {
@@ -136,13 +136,13 @@
     },
     {
       "lo": 1201,
-      "reviewedThrough": 1294,
+      "reviewedThrough": 1300,
       "title": "The Pokédex portfolio and app testing",
-      "recap": "Shared my Pokédex portfolio on day 1219, including the feature to add yourself as a Pokémon. Reached 2,000 LeetCode questions on day 1228. I started asking for Android app testers in October, and on day 1294 reported over 100 recorded active users during internal testing.",
+      "recap": "I shared my Pokédex portfolio on day 1219 and reached 2,000 LeetCode questions on day 1228. In October I asked for Android app testers; by day 1294 I reported 100+ recorded active users during internal testing. On day 1297 I shared my iOS shortcut for sending posts to the portfolio via GitHub Actions. Day 1300: 2,071 questions, and I was still looking for a job.",
       "tags": [
         "Pokédex",
         "Android testing",
-        "2,000 questions"
+        "2,071 questions"
       ]
     }
   ],
@@ -321,6 +321,11 @@
       "day": 1294,
       "label": "100+ recorded active users during internal app testing",
       "date": "2026-11-26"
+    },
+    {
+      "day": 1300,
+      "date": "2026-12-02",
+      "label": "1,300 days; 2,071 questions reported"
     }
   ]
 }

@@ -32,10 +32,11 @@ for (const p of posts) {
 const postUrl = typeof latest.url === 'string' && /^https:\/\//i.test(latest.url) ? latest.url : null;
 const embedUrl = linkedInEmbedUrl(postUrl);
 
-const pinnedDays = [1228, 1000, 500, 100, 1];
+const pinnedDays = [1300, 1228, 1000, 500, 100, 1];
 const pinnedMilestones = pinnedDays.map(d => {
   const p = allPosts.find(item => item.day === d);
   const titles: Record<number, string> = {
+    1300: 'Day 1300: 2,071 questions reported',
     1228: 'Day 1228: 2,000 Questions Solved on LeetCode',
     1000: 'Day 1000: Extended Challenge to #2002DaysOfCode',
     500: 'Day 500: 1,150 LeetCode questions',
@@ -288,7 +289,7 @@ const structuredData = {
 
   <section>
     <h2>About the day labels</h2>
-    <p>I started 1,001 Days of Code in May 2023 and extended the target to 2,002 in February 2026. The archive preserves repeated day labels and notes missing labels without claiming an uninterrupted submission streak. On day 1228 I reported 2,000 LeetCode questions.</p>
+    <p>I started 1,001 Days of Code in May 2023 and extended the target to 2,002 in February 2026. The archive preserves repeated day labels and notes missing labels without claiming an uninterrupted submission streak. On day 1228 I reported 2,000 LeetCode questions; on day 1300 I reported 2,071.</p>
     <p><a href="/blog/milestones/">See the dated milestones</a> · <a href="/blog/archive/">Read the 100-day recaps</a></p>
   </section>
 </EditorialShell>

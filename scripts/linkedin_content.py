@@ -5,6 +5,7 @@ posts. A failed extraction should leave the historical JSON unchanged.
 """
 import json
 import re
+import unicodedata
 from bs4 import BeautifulSoup
 
 
@@ -116,8 +117,14 @@ def verified_post(markup, requested_url):
     body = node.get('articleBody')
     if looks_truncated(body):
         raise ValueError('VALIDATION_FAILED: missing or truncated articleBody')
-    days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', body))
-    if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', body):
+    normalized = unicodedata.normalize('NFKC', body)
+    days = set(re.findall(r'(?i)(?:^|\s)#day(\d{1,4})\b', normalized))
+    # Century posts sometimes use prose instead of a day hashtag.
+    # Only explicit first-person completion of a numbered day qualifies.
+    days.update(re.findall(r'(?i)\b(?:finish(?:ed)?|complet(?:ed|e))\s+my\s+(\d{1,4})(?:st|nd|rd|th)\s+day\b', normalized))
+    days = {int(day) for day in days}
+    days = {day for day in days if day > 0}
+    if len(days) != 1 or not re.search(r'(?i)#(?:1001|2002)daysofcode\b', normalized):
         raise ValueError('VALIDATION_FAILED: challenge day or hashtag missing/ambiguous')
     stamp = node.get('datePublished')
     if not isinstance(stamp, str):

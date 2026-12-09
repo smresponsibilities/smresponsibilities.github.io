@@ -35,7 +35,7 @@ export async function getStaticPaths() {
     postsByTopic.get(p.topic)!.push(p);
   }
 
-  const pinnedDays = [1228, 1000, 500, 100, 1];
+  const pinnedDays = [1300, 1228, 1000, 500, 100, 1];
   const pinnedMilestones = pinnedDays
     .map(d => postsWithTopics.find(p => p.day === d))
     .filter((p): p is typeof postsWithTopics[0] => Boolean(p))
