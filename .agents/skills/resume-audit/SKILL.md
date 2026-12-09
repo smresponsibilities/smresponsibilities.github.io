@@ -45,6 +45,9 @@ Read [V9-RESULTS.md](V9-RESULTS.md). Derived facts must declare parentFactIds an
 ## Whole-resume comparison
 Use [benchmarks/FULL-EVAL.md](benchmarks/FULL-EVAL.md) for actual six-condition independent evaluation and masked grading. A prepared job or passing logistics test is not an executed agent evaluation. Keep the rubric separate from generation and never report results before complete independent grading.
 
+## Single-source improvement and comparative scoring
+Read [GAP-SCORECARD.md](GAP-SCORECARD.md) for candidate-specific measurable gaps, one-master draft/clean modes, and a transparent role-stage comparison rubric. Run `node scorecard_tests.mjs` for arithmetic and placeholder-cue regression. Never give credit for proposed achievements or claim a measured FAANG average without actual comparable scoring data.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

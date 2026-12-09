@@ -7,3 +7,6 @@ Run node writing_cli.mjs PRIVATE_EXTRACTED_RESUME.txt on plain text or Markdown 
 
 ## Delivery manifest
 After every edit or export, invalidate earlier visual approvals. Privately record SHA-256 for editable source, final artifact and each rendered page; renderer/version; format constraints; matching evidence manifest. Verify hashes before delivery, compare extraction and actual hyperlink annotations, open all page renders. Unavailable step is NOT TESTED. No private source, manifest, render or extraction belongs in public repo. No automatic application submission or data transmission.
+
+## Single master and quantified evidence gaps
+See GAP-SCORECARD.md. Keep unverified fill-ins in a marked private draft mode and omit them from clean submissions. Provide a measurement method and distinguish existing facts from future work.
