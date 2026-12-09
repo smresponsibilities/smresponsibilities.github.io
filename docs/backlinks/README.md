@@ -153,3 +153,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 73: travel-tool competitor citations](batch-73-travel-tool-competitor-citations.md): 21 screens, historical competitor citation evidence and explicit free community launch rules.
 
 - [Batch 74: accessibility and desktop competitor screening](batch-74-accessibility-and-desktop-competitor-screening.md): 18 opened pages, explicit editorial author-link policies, competitor and index distinctions.
+
+- [Batch 75: keyboard and desktop media citations](batch-75-keyboard-and-desktop-media-citations.md): 18 screens, verified historical peer links, editorial intake rules, one retrieval blocker and Future PLC grouping.
