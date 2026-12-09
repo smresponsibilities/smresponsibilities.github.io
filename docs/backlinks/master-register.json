@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "ae73af8c0db55a069e086a8e823f9ee1e41d0d2f",
+  "source_head": "6cb0b9079ea38a4872458079134dcc2202b386f4",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 172,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27.",
-    "normalized_channel_groups": 166,
+    "extracted_route_records": 178,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29.",
+    "normalized_channel_groups": 172,
     "states": {
-      "qualification_pending": 75,
+      "qualification_pending": 77,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 19,
+      "distribution_or_low_seo_priority": 22,
       "excluded_current_route": 17,
       "editorial_hold": 34,
-      "research_only": 11,
+      "research_only": 12,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -528,6 +528,24 @@
     ],
     "frontendfoc.us": [
       "R172"
+    ],
+    "github.com/alantriesagain/awesome-local-first": [
+      "R173"
+    ],
+    "github.com/ResourceChest/local-first-tools": [
+      "R174"
+    ],
+    "github.com/schickling/awesome-local-first": [
+      "R175"
+    ],
+    "lofi.so": [
+      "R176"
+    ],
+    "webstoreextensions.com": [
+      "R177"
+    ],
+    "extensionbazaar.com": [
+      "R178"
     ]
   },
   "records": [
@@ -3538,8 +3556,8 @@
       "source_evidence": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404. Batch 28: Root tools.json blob 4405913713fdbcf2d8962dc3716b549995d2d17b parsed: 272 tools, 10 categories, 44 design entries; no own alias matches. Two issue searches returned zero; about 1.2k open issues, latest five closed submission results Nov 5; closure is not acceptance.",
-      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
+      "qualification": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404. Batch 28: Root tools.json blob 4405913713fdbcf2d8962dc3716b549995d2d17b parsed: 272 tools, 10 categories, 44 design entries; no own alias matches. Two issue searches returned zero; about 1.2k open issues, latest five closed submission results Nov 5; closure is not acceptance. Additional native check: 100 most recent all-state issues and four targeted searches (domain, handle, animator, Bouquet) showed no candidate match.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
       "latest_qualification_date": "2026-12-09",
       "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
       "evidence_urls": [
@@ -3560,8 +3578,8 @@
       "source_evidence": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match. Batch 28: Ten most recently updated PR search results all open; scoped own-name search and merged search empty. Relevant image/media PRs #63 #57 #55. Image and Media Tools preferred over Design category.",
-      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
+      "qualification": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match. Batch 28: Ten most recently updated PR search results all open; scoped own-name search and merged search empty. Relevant image/media PRs #63 #57 #55. Image and Media Tools preferred over Design category. Additional native check: 46 returned all-state PRs and four targeted issue searches showed no candidate match; recent open PRs Dec 7.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
       "latest_qualification_date": "2026-12-09",
       "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
       "evidence_urls": [
@@ -3635,6 +3653,108 @@
       "new_acquisition": false,
       "qualification": "Issue 769 Dec 2 2026 includes original technical articles, tools, Canvas fallback and Astro demos; invites replies with relevant links. Cooperpress publisher shared with R090/R166.",
       "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R173",
+      "channel": "Awesome Local-First (Alan)",
+      "channel_group": "github.com/alantriesagain/awesome-local-first",
+      "intake_url": "https://github.com/alantriesagain/awesome-local-first",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Read contribution guidelines; demonstrate offline persistence/data ownership and category fit; native history and owner review.",
+      "source_evidence": "Upstream 96 stars, last push Dec 6 2026, README welcomes contributions, no own alias match.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Upstream 96 stars, last push Dec 6 2026, README welcomes contributions, no own alias match.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R174",
+      "channel": "ResourceChest Local-First Tools",
+      "channel_group": "github.com/ResourceChest/local-first-tools",
+      "intake_url": "https://github.com/ResourceChest/local-first-tools",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold until recent moderation and genuine offline data ownership verified.",
+      "source_evidence": "Three stars, last push Apr 10 2026, README accepts one tool per PR; no own alias match.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Three stars, last push Apr 10 2026, README accepts one tool per PR; no own alias match.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R175",
+      "channel": "Schickling Awesome Local-first",
+      "channel_group": "github.com/schickling/awesome-local-first",
+      "intake_url": "https://github.com/schickling/awesome-local-first",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Dormant hold until activity resumes; verify rules.",
+      "source_evidence": "155 stars, last push Jun 10 2024; external app links, no own alias match.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "155 stars, last push Jun 10 2024; external app links, no own alias match.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R176",
+      "channel": "LoFi software directory",
+      "channel_group": "lofi.so",
+      "intake_url": "https://lofi.so/directory",
+      "intake_host": "lofi.so",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Prove actual local-first persistence/offline behavior, legitimate intake and peer destinations.",
+      "source_evidence": "Current directory covers offline-first and user-controlled sync; Nov 24 2026 meetup; public intake not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current directory covers offline-first and user-controlled sync; Nov 24 2026 meetup; public intake not established.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R177",
+      "channel": "Web Store Extensions",
+      "channel_group": "webstoreextensions.com",
+      "intake_url": "https://webstoreextensions.com/pricing",
+      "intake_host": "webstoreextensions.com",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Published OmniScrobbler store URL, policy compliance, current free intake, native duplicate and own-homepage anchor check.",
+      "source_evidence": "Homepage advertises free moderated listing; indexed pricing free community review and paid upgrades; direct pricing retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage advertises free moderated listing; indexed pricing free community review and paid upgrades; direct pricing retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R178",
+      "channel": "Extension Bazaar",
+      "channel_group": "extensionbazaar.com",
+      "intake_url": "https://extensionbazaar.com/submit-extension/",
+      "intake_host": "extensionbazaar.com",
+      "source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Published store listing, actual activity and optional homepage anchor; no duplicate.",
+      "source_evidence": "Official intake free curated listing and developer credit; promised direct Chrome Web Store link, not own website; directory extraction no entries.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official intake free curated listing and developer credit; promised direct Chrome Web Store link, not own website; directory extraction no entries.",
+      "latest_qualification_source": "docs/backlinks/batch-29-local-first-and-extension-routes.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
