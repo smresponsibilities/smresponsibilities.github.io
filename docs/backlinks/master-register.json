@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 192,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32.",
-    "normalized_channel_groups": 186,
+    "extracted_route_records": 198,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33.",
+    "normalized_channel_groups": 191,
     "states": {
-      "qualification_pending": 88,
+      "qualification_pending": 91,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 24,
+      "distribution_or_low_seo_priority": 25,
       "excluded_current_route": 17,
-      "editorial_hold": 34,
-      "research_only": 13,
+      "editorial_hold": 35,
+      "research_only": 14,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -307,7 +307,8 @@
       "R096"
     ],
     "linuxlinks.com": [
-      "R097"
+      "R097",
+      "R193"
     ],
     "this-week-in-rust.org": [
       "R098"
@@ -588,6 +589,21 @@
     ],
     "github.com/kritagyadubey/awesome-tools": [
       "R192"
+    ],
+    "scrobble.dev": [
+      "R194"
+    ],
+    "musicbrainz.org": [
+      "R195"
+    ],
+    "bijou.fm": [
+      "R196"
+    ],
+    "reddit.com": [
+      "R197"
+    ],
+    "rainmeter.net": [
+      "R198"
     ]
   },
   "records": [
@@ -4035,6 +4051,108 @@
       "new_acquisition": false,
       "qualification": "1026 tools with accessibility category; contribution and peer anchors unverified.",
       "latest_qualification_source": "docs/backlinks/batch-32-accessibility-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R193",
+      "channel": "LinuxLinks scrobblers",
+      "channel_group": "linuxlinks.com",
+      "intake_url": "https://www.linuxlinks.com/useful-free-open-source-scrobbler-tools/",
+      "intake_host": "www.linuxlinks.com",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Editorial roundup dated 2026-09-29 lists 13 FOSS peers including Web Scrobbler; intake and raw anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Editorial roundup dated 2026-09-29 lists 13 FOSS peers including Web Scrobbler; intake and raw anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R194",
+      "channel": "Scrobble.dev",
+      "channel_group": "scrobble.dev",
+      "intake_url": "https://scrobble.dev/projects/",
+      "intake_host": "scrobble.dev",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Catalogue includes Web and Repo links and Contribute controls; verify contribution rules and duplicates.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Catalogue includes Web and Repo links and Contribute controls; verify contribution rules and duplicates.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R195",
+      "channel": "MusicBrainz external resources",
+      "channel_group": "musicbrainz.org",
+      "intake_url": "https://musicbrainz.org/doc/External_Resources",
+      "intake_host": "musicbrainz.org",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Lists ListenBrainz compatible projects with website links; verify actual compatibility and editing policy.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Lists ListenBrainz compatible projects with website links; verify actual compatibility and editing policy.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R196",
+      "channel": "Bijou.fm",
+      "channel_group": "bijou.fm",
+      "intake_url": "https://www.bijou.fm/tools/scrobbler",
+      "intake_host": "www.bijou.fm",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Eight scrobbler entries; submission mechanism and destination unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Eight scrobbler entries; submission mechanism and destination unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R197",
+      "channel": "Last.fm community tools list",
+      "channel_group": "reddit.com",
+      "intake_url": "https://www.reddit.com/r/lastfm/comments/1h8ec76/list_of_lastfm_stats_and_tools_sites_2024_updated/",
+      "intake_host": "www.reddit.com",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Maintainer invites missing tool suggestions; referral only, no followed-link claim.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Maintainer invites missing tool suggestions; referral only, no followed-link claim.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R198",
+      "channel": "Rainmeter community",
+      "channel_group": "rainmeter.net",
+      "intake_url": "https://www.rainmeter.net/discover/",
+      "intake_host": "www.rainmeter.net",
+      "source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual eligibility, native duplicates, raw peer anchors and intake before submission.",
+      "source_evidence": "Official showcase focuses on compatible skins; no DIYPets compatibility established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official showcase focuses on compatible skins; no DIYPets compatibility established.",
+      "latest_qualification_source": "docs/backlinks/batch-33-music-and-desktop-communities.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
