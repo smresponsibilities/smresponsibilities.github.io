@@ -38,9 +38,9 @@ const pinnedMilestones = pinnedDays.map(d => {
   const titles: Record<number, string> = {
     1228: 'Day 1228: 2,000 Questions Solved on LeetCode',
     1000: 'Day 1000: Extended Challenge to #2002DaysOfCode',
-    500: 'Day 500: 1,150 LeetCode Questions & DP Trees',
-    100: 'Day 100: First Century Completed',
-    1: 'Day 1: Where 2,002 Days of Code Began'
+    500: 'Day 500: 1,150 LeetCode questions',
+    100: 'Day 100: First 100 days',
+    1: 'Day 1: Started 1,001 Days of Code'
   };
   return {
     day: d,
@@ -71,42 +71,13 @@ const structuredData = {
         { '@type': 'ListItem', position: 2, name: 'Blog', item: currentUrl }
       ]
     },
-    {
-      '@type': 'FAQPage',
-      '@id': `${currentUrl}#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What is the Days of Code Journal?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The Days of Code Journal is Shivam Mahajan\'s daily technical archive documenting 1,250+ consecutive days of software engineering, algorithmic problem solving, system design, and open-source development.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How many algorithmic problems has Shivam Mahajan solved?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan has solved over 2,680 algorithmic problems across LeetCode and Codeforces, covering dynamic programming, graph traversal, monotonic stacks, and distributed consensus.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does the streak indexing work?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Each entry in the Days of Code Journal documents a specific calendar day\'s commit history, problem breakdowns with time/space complexities, architectural learnings, and direct links to GitHub repositories.'
-          }
-        }
-      ]
-    }
+
   ]
 };
 ---
 <EditorialShell 
   title="Days of Code Journal | Shivam Mahajan" 
-  description="Follow Shivam Mahajan's 2,002 Days of Code journey, software engineering notes, LeetCode problem walkthroughs, and technical project milestones." 
+  description="Follow Shivam Mahajan's 2,002 Days of Code journey, software engineering notes, LinkedIn coding notes, and technical project milestones." 
   eyebrow="Field notes / Days of Code" 
   heading="Days of Code" 
   intro="Shivam posts daily progress on LinkedIn. This journal connects selected updates to the projects and engineering notes on this site."
@@ -165,9 +136,9 @@ const structuredData = {
 
   <section class="search-section" aria-labelledby="search-heading">
     <div class="search-header">
-      <span class="eyebrow">Algorithmic Index · 1,500+ LeetCode Solutions</span>
+      <span class="eyebrow">Search the journal</span>
       <h2 id="search-heading">Search Days of Code & LeetCode Questions</h2>
-      <p>Search 1,246+ daily engineering logs by LeetCode problem name (e.g. <em>"Two Sum"</em>, <em>"Parentheses"</em>), problem number (e.g. <em>"1"</em>, <em>"1541"</em>), date, streak day, or topic.</p>
+      <p>Search {posts.length.toLocaleString('en-IN')} archived entries by LeetCode problem name (e.g. <em>"Two Sum"</em>, <em>"Parentheses"</em>), problem number (e.g. <em>"1"</em>, <em>"1541"</em>), date, day label, or topic.</p>
     </div>
     
     <ul class="tag-input-shell" id="tag-input-shell" role="list">
@@ -198,35 +169,35 @@ const structuredData = {
     <div class="filter-pills-bar" role="radiogroup" aria-label="Filter by problem category">
       <button type="button" class="filter-pill is-active" data-tag="all" role="radio" aria-checked="true">
         <span>All</span>
-        <span class="filter-pill-count">1,258</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="#1 Two Sum" role="radio" aria-checked="false">
         <span>#1 Two Sum</span>
-        <span class="filter-pill-count">3</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="Tree" role="radio" aria-checked="false">
         <span>Tree</span>
-        <span class="filter-pill-count">48</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="Binary Search" role="radio" aria-checked="false">
         <span>Binary Search</span>
-        <span class="filter-pill-count">21</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="Graph" role="radio" aria-checked="false">
         <span>Graph</span>
-        <span class="filter-pill-count">25</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="Parentheses" role="radio" aria-checked="false">
         <span>Parentheses</span>
-        <span class="filter-pill-count">17</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="Dynamic Programming" role="radio" aria-checked="false">
         <span>Dynamic Programming</span>
-        <span class="filter-pill-count">8</span>
+        
       </button>
       <button type="button" class="filter-pill" data-tag="#509 Fibonacci" role="radio" aria-checked="false">
         <span>#509 Fibonacci</span>
-        <span class="filter-pill-count">3</span>
+        
       </button>
     </div>
 
@@ -236,9 +207,9 @@ const structuredData = {
 
   <section class="pinned-milestones-index" aria-labelledby="pinned-milestones-heading">
     <div class="pinned-header">
-      <span class="eyebrow">Engineering Anchors · Key Benchmarks</span>
-      <h2 id="pinned-milestones-heading">Pinned Streak Milestones</h2>
-      <p>Pivotal checkpoints and algorithmic breakthroughs across the 2,002 Days of Code journey. <a href="/blog/milestones/">Browse all milestones →</a></p>
+      <span class="eyebrow">Selected posts</span>
+      <h2 id="pinned-milestones-heading">Selected milestones</h2>
+      <p>Milestones from the original journal. <a href="/blog/milestones/">Browse all milestones →</a></p>
     </div>
     <div class="pinned-index-grid">
       {pinnedMilestones.map(m => (
@@ -257,8 +228,8 @@ const structuredData = {
   <section aria-labelledby="recent-days"><h2 id="recent-days">Recent days</h2><DaysTimeline variant={1} limit={10} /><p><a href="/blog/timeline/">Full timeline</a></p></section>
 
   <section id="archive-section">
-    <h2>Streak History Heatmap</h2>
-    <p>Recent 100 days of the streak. <a href="/blog/timeline/">View full 1,250+ day streak on the Timeline →</a></p>
+    <h2>Archive heatmap</h2>
+    <p>Latest 100 archive entries. <a href="/blog/timeline/">View the full timeline</a></p>
     
     <div class="heatmap-container">
       <div class="heatmap" id="blog-heatmap">
@@ -272,7 +243,7 @@ const structuredData = {
       {remainingHeatmapPosts.length > 0 && (
         <div id="heatmap-load-more" style="margin-top: 1rem;">
           <button type="button" id="btn-load-all-heatmap" class="filter-pill" style="cursor: pointer; padding: 6px 14px; font-size: 13px; font-family: inherit;">
-            Show all {posts.length} days ({remainingHeatmapPosts.length} older)
+            Show all {posts.length} entries ({remainingHeatmapPosts.length} older)
           </button>
         </div>
       )}
@@ -292,7 +263,7 @@ const structuredData = {
         </article>
       ))}
     </div>
-    <p style="margin-top: 1.5rem;"><a href="/blog/month/2026-10/" style="color: var(--accent); font-weight: bold; border-bottom: 1px solid var(--accent); padding-bottom: 2px;">Browse Monthly Archives (October 2026 → May 2023) →</a></p>
+    <p style="margin-top: 1.5rem;"><a href="/blog/month/2026-10/" style="color: var(--accent); font-weight: bold; border-bottom: 1px solid var(--accent); padding-bottom: 2px;">Browse monthly archives</a></p>
   </section>
 
   <section><h2>Read on this site</h2><div class="grid">
@@ -305,7 +276,7 @@ const structuredData = {
       <img src="/peony-avatar.webp" alt="Shivam Mahajan - Antique Gold Peony LinkedIn Profile Photo" class="journal-author-avatar" width="68" height="68" loading="lazy" decoding="async" />
       <div class="journal-author-info">
         <h2 id="about-journal-heading">About this journal</h2>
-        <p>Written by <strong><a href="/blog/shivam-mahajan/">Shivam Mahajan</a></strong>, software developer documenting 2,002 consecutive days of engineering practice. Daily updates live on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. This journal connects daily algorithmic analysis and system architecture to projects across this site.</p>
+        <p>Written by <strong><a href="/blog/shivam-mahajan/">Shivam Mahajan</a></strong>, software developer working toward a 2,002-day coding challenge. Daily updates live on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. The archive keeps the original day labels and posts.</p>
         <div class="journal-author-actions">
           <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="journal-btn primary">Connect on LinkedIn ↗</a>
           <a href="/blog/shivam-mahajan/" class="journal-btn secondary">Author Profile →</a>
@@ -315,73 +286,10 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="faq-journal-section" aria-labelledby="faq-journal-heading">
-    <h2 id="faq-journal-heading">Frequently Asked Questions</h2>
-    
-    <div class="faq-card">
-      <h3>What is the Days of Code Journal?</h3>
-      <p>The Days of Code Journal is Shivam Mahajan's daily technical archive documenting 1,250+ consecutive days of software engineering, algorithmic problem solving, system design, and open-source development.</p>
-    </div>
-
-    <div class="faq-card">
-      <h3>How many algorithmic problems has Shivam Mahajan solved?</h3>
-      <p>Shivam Mahajan has solved over 2,680 algorithmic problems across LeetCode and Codeforces, covering dynamic programming, graph traversal, monotonic stacks, and distributed consensus.</p>
-    </div>
-
-    <div class="faq-card">
-      <h3>How does the streak indexing work?</h3>
-      <p>Each entry in the Days of Code Journal documents a specific calendar day's commit history, problem breakdowns with time/space complexities, architectural learnings, and direct links to GitHub repositories.</p>
-    </div>
-
-    <h3 class="table-subheading">Algorithmic Progression &amp; Streak Milestones</h3>
-    <table class="progression-table">
-      <thead>
-        <tr>
-          <th scope="col">Century Range</th>
-          <th scope="col">Focus Algorithms &amp; Concepts</th>
-          <th scope="col">Key Milestone</th>
-          <th scope="col">Cumulative Solved</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Days 1201–1300</th>
-          <td>Hard Dynamic Programming &amp; Tree Combinatorics</td>
-          <td>2,000+ LeetCode milestone reached (Day 1228)</td>
-          <td>2,680+ problems</td>
-        </tr>
-        <tr>
-          <th scope="row">Days 1001–1100</th>
-          <td>Graph Dijkstra, MST &amp; Union-Find Optimizations</td>
-          <td>Extended challenge to #2002DaysOfCode (Day 1000)</td>
-          <td>2,100+ problems</td>
-        </tr>
-        <tr>
-          <th scope="row">Days 501–600</th>
-          <td>Bit Manipulation &amp; Trie Data Structures</td>
-          <td>1,150+ LeetCode problems &amp; DP trees (Day 500)</td>
-          <td>1,200+ problems</td>
-        </tr>
-        <tr>
-          <th scope="row">Days 1–100</th>
-          <td>Two Pointers, Sliding Window &amp; Basic Recursion</td>
-          <td>First Century completed (Day 100)</td>
-          <td>250+ problems</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <dl class="journal-definitions">
-      <dt>Monotonic Stack</dt>
-      <dd>A stack that maintains elements in sorted order to solve next-greater-element queries in O(N) linear time.</dd>
-      <dt>Tree Combinatorics</dt>
-      <dd>Counting topological sorts and BST orderings using Pascal triangles and modular arithmetic.</dd>
-    </dl>
-
-    <blockquote class="journal-quote">
-      <p>"Discipline compounds when measured daily: 1,250+ uninterrupted days of problem solving build instinct that cannot be replicated in a crunch."</p>
-      <cite>— Shivam Mahajan, Software Developer</cite>
-    </blockquote>
+  <section>
+    <h2>About the day labels</h2>
+    <p>I started 1,001 Days of Code in May 2023 and extended the target to 2,002 in February 2026. The archive preserves repeated day labels and notes missing labels without claiming an uninterrupted submission streak. On day 1228 I reported 2,000 LeetCode questions.</p>
+    <p><a href="/blog/milestones/">See the dated milestones</a> · <a href="/blog/archive/">Read the 100-day recaps</a></p>
   </section>
 </EditorialShell>
 <script define:vars={{ embedUrl }}>
