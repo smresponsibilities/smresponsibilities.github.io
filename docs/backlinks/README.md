@@ -48,6 +48,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 39: mobile and developer ecosystems](batch-39-mobile-and-developer-ecosystems.md): 16 new routes, actual F-Droid dependency blocker and native portfolio checks.
 - [Batch 40: international software and independent web](batch-40-international-independent-web.md): Japanese publishers, RSS directories and native contribution policies.
 - [Batch 41: portfolio preflight and small web](batch-41-portfolio-pr-preflight-and-small-web.md): 9 new routes and R286 maintainer throughput/owner review.
+- [Batch 41 supplement: regional publishers and engineering media](batch-41-regional-publishers-and-engineering-media.md): European publishers, East Asian discovery, podcasts and design intake exclusions.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
