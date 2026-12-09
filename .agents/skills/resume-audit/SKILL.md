@@ -37,7 +37,7 @@ Before optional structured generation, run `node source_gate_cli.mjs PRIVATE_LED
 Run `node keyword_cli.mjs PRIVATE_KEYWORD_MANIFEST.json` when a job description and actual resume text are available. Read [V8-KEYWORDS.md](V8-KEYWORDS.md). Exact/explicit alias matches, skills-only placement and lost terms are review cues; verify evidence and context separately. Never treat keyword counts as hiring probability.
 
 ## Required generation approval
-The public generator requires `--ledger PRIVATE_LEDGER.json` for build and verify. Read [BUILD-RESUME.md](BUILD-RESUME.md) and [V8-DELIVERY.md](V8-DELIVERY.md). Never call low-level helpers to bypass the source gate. Review exact rendered pages after every generation.
+The public generator requires `--ledger PRIVATE_LEDGER.json --approval-pin REVIEWER_PRIVATE_PIN.json` for build and verify. The candidate or independent approving operator retains the exact approved-byte SHA-256 values separately; do not generate a replacement pin from your own draft. Read [BUILD-RESUME.md](BUILD-RESUME.md) and [V8-DELIVERY.md](V8-DELIVERY.md). Never call low-level helpers to bypass the source gate. Review exact rendered pages after every generation.
 
 ## Provenance, placement and chronology
 Read [V9-RESULTS.md](V9-RESULTS.md). Derived facts must declare parentFactIds and inherit every restriction. Bind scoped claims to actual section and approved project heading IDs. Use `node date_cli.mjs PRIVATE_DATES.json` for explicitly identified dates; review planned/expected dates independently.
