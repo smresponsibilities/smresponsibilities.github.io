@@ -1,0 +1,113 @@
+{
+  "protocol": "6709af5dc72c2b9f6990cd327944ddacd74b4345",
+  "candidate": "b8be0efa52b189bf6c3ec1a13e08eaafd188d3f4",
+  "source": {
+    "url": "https://career.d.umn.edu/students/resume-cover-letter/how-write-resume-or-cv",
+    "section": "Bullet Point Statements > Before & After Examples",
+    "retrieved": "2026-12-10",
+    "selection": "Second result; first used Basic/Bullet plus labels, not explicit Before/After or weak/strong. All four labeled bullets included.",
+    "hashes": [
+      "ed9785f6780b94fa5174156fe3fac8a4de39f16f230584ebb9625008122eb706",
+      "6bb7d2495fc585ecbf6896928389d87e2da5b1832eb26e95368ef80b64971418",
+      "fa3720e6f08d8d2b03107ac5a64a1533faeff252fa1763ce85c9c31845a78a26",
+      "84212304c244a51d22685d37078cd82fb3ba3598031b710f6eb4c71d77d233e5"
+    ]
+  },
+  "labels": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "vectors": [
+    {
+      "opaque": "P7",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "findings": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "execution": "JavaScript isolate"
+    },
+    {
+      "opaque": "L3",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "scores": [
+        70,
+        75,
+        100,
+        100
+      ],
+      "execution": "native Python; module exact blob 80f5b989a7743d22b6682933837809fd557c5c1f"
+    },
+    {
+      "opaque": "Q2",
+      "flags": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "findings": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "execution": "JavaScript isolate"
+    }
+  ],
+  "scoring": [
+    {
+      "opaque": "P7",
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.5,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1
+    },
+    {
+      "opaque": "L3",
+      "tp": 1,
+      "tn": 1,
+      "fp": 1,
+      "fn": 1,
+      "accuracy": 0.5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "specificity": 0.5
+    },
+    {
+      "opaque": "Q2",
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.5,
+      "precision": null,
+      "recall": 0,
+      "specificity": 1
+    }
+  ],
+  "mapping": {
+    "P7": "V21",
+    "Q2": "V22",
+    "L3": "ResumeMatch upstream"
+  },
+  "note": "Correct interpretation: competitor flagged first weak and first strong, missed second weak, correctly accepted second strong. All three accuracy 2/4; competitor recall 1/2 vs local 0/2, at cost of one false positive. No human/model independence. No source text committed."
+}
