@@ -1,19 +1,19 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "36f677a19383ab30bcd906939e578d06a8e07c17",
+  "source_head": "ae73af8c0db55a069e086a8e823f9ee1e41d0d2f",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 166,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group).",
-    "normalized_channel_groups": 160,
+    "extracted_route_records": 172,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27.",
+    "normalized_channel_groups": 166,
     "states": {
-      "qualification_pending": 73,
+      "qualification_pending": 75,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 19,
       "excluded_current_route": 17,
-      "editorial_hold": 30,
+      "editorial_hold": 34,
       "research_only": 11,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
@@ -510,6 +510,24 @@
     ],
     "javascriptweekly.com": [
       "R166"
+    ],
+    "nosignups.net": [
+      "R167"
+    ],
+    "github.com/ZihangDong/awesome-browser-based-tools": [
+      "R168"
+    ],
+    "stylestage.dev": [
+      "R169"
+    ],
+    "css-art.com": [
+      "R170"
+    ],
+    "modern-css.com": [
+      "R171"
+    ],
+    "frontendfoc.us": [
+      "R172"
     ]
   },
   "records": [
@@ -1892,10 +1910,13 @@
       "source": "docs/backlinks/batch-09-independent-editorial-and-galleries.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Original artwork, attribution and license/owner permission, current actual peer website links and native duplicate checks; not a browser-tool submission.",
       "source_evidence": "| [W3Canvas](https://w3canvas.org/call-to-artists) | Free rolling visual-art intake, optional membership, accepts AI-assisted work, 1920px-wide standalone image, artist portfolio URL requested, artist retains rights. Only a genuine standalone original artwork, not promotional screenshot. Actual published peer anchor and rights pending. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Official W3Canvas call to artists requests one standalone image; not generic Canvas API project showcase. Digital art including AI-assisted work may be eligible under applicable terms.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R077",
@@ -3496,6 +3517,108 @@
       "new_acquisition": false,
       "qualification": "Archive includes single-file JS tools issue 765; historical suggestions route only, current intake unverified; same Cooperpress publisher as R090.",
       "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R167",
+      "channel": "NoSignups",
+      "channel_group": "nosignups.net",
+      "intake_url": "https://nosignups.net/",
+      "intake_host": "nosignups.net",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Business Card Animator candidate; check actual full inventory, all issue states, runtime/no tracking, asset rights, moderation and peer raw attributes.",
+      "source_evidence": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R168",
+      "channel": "Awesome Browser-Based Tools",
+      "channel_group": "github.com/ZihangDong/awesome-browser-based-tools",
+      "intake_url": "https://github.com/ZihangDong/awesome-browser-based-tools",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Candidate Bouquet Studio or animator; confirm full upstream history, actual runtime and appropriate tags; owner review before PR.",
+      "source_evidence": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R169",
+      "channel": "Style Stage",
+      "channel_group": "stylestage.dev",
+      "intake_url": "https://stylestage.dev/",
+      "intake_host": "stylestage.dev",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Create genuinely original stylesheet, CC BY-NC-SA consent, no branding, responsive/accessibility/3s budget/reduced motion; verify maintainer activity, peer raw rel and duplicates.",
+      "source_evidence": "Official guide: original CSS on fixed HTML, unminified public CSS, attribution metadata includes websiteUrl; peer CSS CLI links to hexagoncircle.com. StylesIndex no own match.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official guide: original CSS on fixed HTML, unminified public CSS, attribution metadata includes websiteUrl; peer CSS CLI links to hexagoncircle.com. StylesIndex no own match.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R170",
+      "channel": "CSS Art Gallery",
+      "channel_group": "css-art.com",
+      "intake_url": "https://css-art.com/publish.html",
+      "intake_host": "css-art.com",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual pure CSS art and rights, verify current upstream repository and acceptance activity before PR; no review-form link placement.",
+      "source_evidence": "Official artwork package supports author.web and original/source URL; PR submission; gallery links to fossheim.io and lynnandtonic.com.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official artwork package supports author.web and original/source URL; PR submission; gallery links to fossheim.io and lynnandtonic.com.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R171",
+      "channel": "Modern CSS Atlas",
+      "channel_group": "modern-css.com",
+      "intake_url": "https://modern-css.com/atlas/submit/?type=pen",
+      "intake_host": "modern-css.com",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Qualifying original CSS-only demo or appropriate CSS resource, account/terms, peer destination/raw attributes and native duplicates.",
+      "source_evidence": "Official submission page explicitly free and maker credit, accepts CSS-only pen or useful resource/tool; 44 CSS showcases.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submission page explicitly free and maker credit, accepts CSS-only pen or useful resource/tool; 44 CSS showcases.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R172",
+      "channel": "Frontend Focus",
+      "channel_group": "frontendfoc.us",
+      "intake_url": "https://frontendfoc.us/",
+      "intake_host": "frontendfoc.us",
+      "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuine original tested SVG/Canvas/browser performance case study or independently useful tool; owner-led relevant suggestion, no repeated publisher pitches; raw rel/fee/duplicate gates.",
+      "source_evidence": "Issue 769 Dec 2 2026 includes original technical articles, tools, Canvas fallback and Astro demos; invites replies with relevant links. Cooperpress publisher shared with R090/R166.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Issue 769 Dec 2 2026 includes original technical articles, tools, Canvas fallback and Astro demos; invites replies with relevant links. Cooperpress publisher shared with R090/R166.",
+      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
