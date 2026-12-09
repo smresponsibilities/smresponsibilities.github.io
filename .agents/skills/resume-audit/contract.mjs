@@ -32,6 +32,11 @@ export function validate(x){
   const fs=c.factIds.map(id=>facts.get(id));
   if(fs.some(f=>!f))fail('unknown-fact-reference');
   if(fs.some(f=>f?.confidential&&!f.approved))fail('confidentiality');
+  if(fs.some(f=>f?.includeInResume===false))fail('excluded-fact');
+  if(fs.some(f=>f?.pending===true))fail('pending-fact');
+  if(fs.some(f=>f&&Array.isArray(f.allowedProjectIds)&&!f.allowedProjectIds.includes(c.projectId)))fail('fact-project-scope');
+  if(fs.some(f=>f&&Array.isArray(f.allowedSections)&&!f.allowedSections.includes(c.section)))fail('fact-section-scope');
+  if(fs.some(f=>f?.sourceKind==='job-description'||f?.sourceKind==='template'))fail('invalid-candidate-source');
   if(c.status==='verified'&&fs.some(f=>f?.status!=='verified'))fail('evidence-upgrade');
   if(c.status==='unknown')note('unknown-claim');
   if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');

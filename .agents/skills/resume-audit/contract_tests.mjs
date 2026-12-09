@@ -40,6 +40,15 @@ const cases=[
  ['empty evidence',x=>{for(const k of Object.keys(x))x[k]=[]},'NOT TESTED','no-facts'],
  ['unknown claim source',x=>{x.facts[0].status='unknown';x.claims[0].status='reported';x.requirements[0].fit='unknown'},'NOT TESTED','unknown-claim-source'],
  ['invalid claim metric',x=>x.claims[0].metric={},'FAIL','incomplete-claim-metric'],
+ ['excluded fact',x=>x.facts[0].includeInResume=false,'FAIL','excluded-fact'],
+ ['pending fact',x=>x.facts[0].pending=true,'FAIL','pending-fact'],
+ ['project scope missing',x=>x.facts[0].allowedProjectIds=['p1'],'FAIL','fact-project-scope'],
+ ['project scope allowed',x=>{x.facts[0].allowedProjectIds=['p1'];x.claims[0].projectId='p1'},'PASS'],
+ ['project scope empty',x=>x.facts[0].allowedProjectIds=[],'FAIL','fact-project-scope'],
+ ['section scope wrong',x=>{x.facts[0].allowedSections=['projects'];x.claims[0].section='skills'},'FAIL','fact-section-scope'],
+ ['section scope allowed',x=>{x.facts[0].allowedSections=['projects'];x.claims[0].section='projects'},'PASS'],
+ ['JD as candidate evidence',x=>x.facts[0].sourceKind='job-description','FAIL','invalid-candidate-source'],
+ ['template as evidence',x=>x.facts[0].sourceKind='template','FAIL','invalid-candidate-source'],
  ['public research only',x=>{for(const k of Object.keys(x))x[k]=[];x.public=true;x.research={claimedFull:0,sources:[]}},'FAIL','public-private-input']
 ];
 const results=[];

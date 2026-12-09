@@ -1,0 +1,42 @@
+// Offline editorial cues, not AI-authorship detection or ATS scoring.
+const heading = /^(?:#{1,6}\s*)?(?:\*\*)?(education|experience|work experience|professional experience|projects|technical projects|skills|technical skills|achievements|awards|certifications|summary|professional summary|publications|volunteer experience|leadership|open source)(?:\*\*)?:?$/i;
+const bullet = /^\s*(?:[-*•▪]|\d+[.)])\s+(.+)$/u;
+const filler = /\b(?:world[- ]class|cutting[- ]edge|enterprise[- ]grade|best[- ]in[- ]class|results[- ]driven|synerg(?:y|ies)|maximized ROI|proven track record|seamless(?:ly)?|game[- ]chang(?:er|ing))\b/i;
+const vague = /^(?:responsible for|duties included|worked on|helped with|involved in)\b/i;
+const number = /\d/u;
+const strip = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_\x60]/g,'').trim();
+export function inspectWriting(text, options={}){
+ if(typeof text!=='string'||!text.trim())return {status:'NOT TESTED',bulletCount:0,quantifiedCount:0,findings:[],reason:'empty-input'};
+ const maxWords=Number.isInteger(options.maxWords)&&options.maxWords>0?options.maxWords:38;
+ const bullets=[];let section='',active=null;
+ const lines=text.split(/\r?\n/);
+ for(let i=0;i<lines.length;i++){
+  const line=lines[i],h=line.trim().match(heading),b=line.match(bullet);
+  if(h){section=h[1].toLowerCase();active=null;continue}
+  if(b){active={line:i+1,section,text:strip(b[1])};if(!['skills','technical skills','education'].includes(section))bullets.push(active);continue}
+  if(!line.trim()||/^\s*#{1,6}\s|^\s*\*\*[^*]+\*\*\s*(?:\||$)/.test(line)){active=null;continue}
+  if(active&&/^\s{2,}\S/.test(line))active.text+=' '+strip(line);
+  else active=null;
+ }
+ const findings=[],opens=new Map(),seen=new Map();
+ const add=(code,line,relatedLine)=>findings.push({code,line,...(relatedLine?{relatedLine}:{})});
+ for(const b of bullets){
+  const t=b.text;
+  if(filler.test(t))add('promotional-language',b.line);
+  if(vague.test(t))add('vague-opener',b.line);
+  if(t.split(/\s+/).length>maxWords)add('long-bullet',b.line);
+  const opener=t.match(/^\p{L}[\p{L}-]*/u)?.[0].toLowerCase();
+  if(opener&&options.uniqueOpeners!==false){
+   if(opens.has(opener))add('repeated-opener',b.line,opens.get(opener));else opens.set(opener,b.line);
+  }
+  const normalized=t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+  if(normalized){
+   if(seen.has(normalized))add('duplicate-bullet',b.line,seen.get(normalized));else seen.set(normalized,b.line);
+  }
+ }
+ for(let i=0;i<lines.length;i++){
+  if(/[\u200b\u200c\u200d\u2060\ufeff]/u.test(lines[i]))add('invisible-character-review',i+1);
+  if(/\b(?:ignore (?:all |previous |prior )?instructions|disregard (?:all |previous |prior )?instructions|system prompt)\b/i.test(lines[i]))add('untrusted-instruction-review',i+1);
+ }
+ return {status:bullets.length?'REVIEW':'NOT TESTED',bulletCount:bullets.length,quantifiedCount:bullets.filter(b=>number.test(b.text)).length,findings,limitations:'Editorial heuristics only. Numeric tokens can be technology versions or dates. Ownership, layout and factual claims require evidence. No AI-authorship inference.'};
+}

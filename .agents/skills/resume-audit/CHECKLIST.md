@@ -54,3 +54,11 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Critical failures block release; missing evidence never marked PASS.
 - [ ] Independent review identified accurately; paired model lift measured only by live trials.
 - [ ] No candidate files or private manifests committed.
+
+## V3 direct skill benchmark
+- [ ] Pending and excluded facts absent from all outward-facing claims and summaries.
+- [ ] Project/section-specific facts stay within allowed scope.
+- [ ] JD/template data never treated as candidate evidence.
+- [ ] Discovery branches on actual experience, not leading questions or invented metrics; reuse shared facts.
+- [ ] Direct text editorial lint reviewed in context; no AI-authorship judgment or numeric quotas.
+- [ ] Source, delivered artifact and reviewed page hashes bound in private manifest; re-export invalidates review.
