@@ -9,15 +9,15 @@
     "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
     "normalized_channel_groups": 94,
     "states": {
-      "qualification_pending": 44,
+      "qualification_pending": 42,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 8,
+      "distribution_or_low_seo_priority": 10,
       "editorial_hold": 17,
       "research_only": 6,
       "excluded_current_route": 10,
       "execution_blocked": 1
     },
-    "preferred_peer_channels": 24,
+    "preferred_peer_channels": 28,
     "ready": 0,
     "new_acquisitions": 0
   },
@@ -485,12 +485,19 @@
       "intake_url": "https://opensourcealternative.dev/submit/",
       "intake_host": "opensourcealternative.dev",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Verify genuine released paid-product replacement, native duplicates and indexable ordinary peer if SEO priority is reconsidered.",
       "source_evidence": "| [Open Source Alternative](https://opensourcealternative.dev/submit/) | Clickless / OmniScrobbler | Free listing advertised, public source and legitimate proprietary alternative required. Confirm exact comparable software and released parity, peer website link. Distinct from openalternative.co. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Free, no account/backlink required; actual usable replacement of a paid product required. Sample Open-Higgsfield page self-canonical, noindex,follow; site and repo anchors nofollow noopener.",
+      "evidence_urls": [
+        "https://opensourcealternative.dev/submit/",
+        "https://opensourcealternative.dev/tools/open-higgsfield-synvia-corp/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R011",
@@ -500,11 +507,20 @@
       "intake_host": "enlisted.directory",
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "18",
+        "page": "https://enlisted.directory/tools/it-tools",
+        "href": "https://it-tools.tech",
+        "rel": "noopener",
+        "metadata": "self-canonical; index, follow"
+      },
+      "next_gate": "Confirm manual-maker eligibility below 200 stars, actual category, native duplicate and owner account/terms. Do not solicit artificial stars.",
       "source_evidence": "| [Enlisted](https://enlisted.directory/) | Clickless / DIYPets | Free reviewed listings, account required to submit/claim; software links to repo may not benefit portfolio domain. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Free human-reviewed maker submissions with account. Automated OSS discovery bar is 200 stars, project website and category; curated exceptions and maker submissions separate. DIYPets has 7 stars; Clickless and OmniScrobbler have 0 at this check. Do not treat auto-discovery bar as proven manual-submission rejection.",
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R012",
@@ -551,12 +567,18 @@
       "intake_url": "https://alternativeto.net/software/keynav/",
       "intake_host": "alternativeto.net",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Only genuine software alternatives, actual released capabilities, native duplicate and owner contribution. No fabricated votes or reviews.",
       "source_evidence": "| [AlternativeTo: keynav](https://alternativeto.net/software/keynav/) | Clickless | Relevant competitor category; native intake, eligibility, exact alternatives and duplicates pending. Carryover. | D |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Keynav actual official site anchor nofollow noopener on self-canonical index/follow peer; category and license labels may be inaccurate.",
+      "evidence_urls": [
+        "https://alternativeto.net/software/keynav/about/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R015",
@@ -896,11 +918,21 @@
       "intake_host": "webtoolsweekly.com",
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "editorial_hold",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "18",
+        "page": "https://webtoolsweekly.com/archives/issue-698/",
+        "href": "https://asc11.com/",
+        "rel": null,
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Owner checks genuine front-end/design usefulness, working app and duplicate coverage, then one relevant editorial suggestion if desired.",
       "source_evidence": "| [Web Tools Weekly](https://webtoolsweekly.com/submit) | Bouquet Studio / technical utilities / held | Accepts web apps, libraries, scripts, desktop apps etc.; no tutorials. Curator explicitly invites X DMs Mon/Tue or Bluesky chat. [Issue 592](https://webtoolsweekly.com/archives/issue-592/) includes image conversion and keyboard CLI tools. Owner-only invited channel; no automatic outreach. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "proposed_target": "https://shivammahajan.com/bouquet/",
+      "qualification": "Issue 698 dated Dec 3 features actual media/design tools; ASC11 and FaviconDL direct ordinary links. Submit page explicitly invites useful tools via X/Bluesky, not articles/tutorials.",
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R034",
@@ -910,11 +942,20 @@
       "intake_host": "techproductivity.co",
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "editorial_hold",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "18",
+        "page": "https://techproductivity.co/archives/issue-407/",
+        "href": "https://todowing.com/",
+        "rel": null,
+        "metadata": "self-canonical; robots unknown"
+      },
+      "next_gate": "Select actual released productivity workflow; verify public app, editorial fit, native/archive duplicate and owner-authored suggestion. Same curator as Web Tools Weekly; do not spam both.",
       "source_evidence": "| [Tech Productivity](https://techproductivity.co/) | Clickless / held | Web Tools Weekly redirects productivity suggestions to this separate newsletter; same invited curator channel. Verify current archive, peer link, rules and actual release. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Explicit productivity tool/article suggestions via X/Bluesky, not generic programming tutorials. Issue 407 contains ordinary links to Todowing and Anytxt Searcher.",
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R035",
@@ -938,11 +979,20 @@
       "intake_host": "console.dev",
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "editorial_hold",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "18",
+        "page": "https://console.dev/tools/atomic",
+        "href": "https://atomicapp.ai/?ref=console.dev",
+        "rel": "noopener noreferrer",
+        "metadata": "self-canonical; index,follow"
+      },
+      "next_gate": "Genuine DIYPets MCP developer workflow evidence and release maturity, native duplicate, owner editorial suggestion; do not invent beta status.",
       "source_evidence": "| [Console](https://console.dev/selection-criteria) | Genuine developer tools / held | Weekly editorial review; [about](https://console.dev/about) invites tool suggestions by email. Developer usefulness is essential, not general consumer productivity. Verify criteria for actual tool and archive destination; owner-only suggestion. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Independent reviews (not sponsored reviews), explicit email invitation, developer-first usefulness, self-service use, quality/privacy. Separate beta section requires pre-1.0 or clear beta/preview; stable releases excluded from beta section, not necessarily reviews. Atomic actual direct website link.",
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R037",
@@ -1301,10 +1351,17 @@
       "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Confirm actual Notion terms, fee, rights, genuine innovative creative fit, peer website links and duplicates. No owner form or account yet.",
       "source_evidence": "| [Creative.Tech](https://creative.tech/submit/) | Held; Bouquet Studio / interactive portfolio | Invites projects combining art and emerging technology including creative coding and generative design. Submission links to external Notion form; fee, fields, rights, actual published peer anchor and policy not established. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Creative.Tech invites creative art/technology projects; actual form links external Notion page. Homepage features procedural flowers and creative coding, but actual peer outbound anchor not extracted.",
+      "evidence_urls": [
+        "https://creative.tech/submit/",
+        "https://www.creative.tech/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-18-developer-newsletter-qualification.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R060",
