@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 364,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42.",
-    "normalized_channel_groups": 355,
+    "extracted_route_records": 375,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43.",
+    "normalized_channel_groups": 366,
     "states": {
-      "qualification_pending": 165,
+      "qualification_pending": 173,
       "owner_review": 13,
       "distribution_or_low_seo_priority": 43,
       "excluded_current_route": 28,
       "editorial_hold": 71,
-      "research_only": 39,
+      "research_only": 42,
       "execution_blocked": 2,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1098,6 +1098,39 @@
     ],
     "github.com/Gitstar-OC/Developer-Portfolio": [
       "R364"
+    ],
+    "softportal.com": [
+      "R365"
+    ],
+    "freesoft.ru": [
+      "R366"
+    ],
+    "xn----7sbdc0b6aujr.xn--p1ai": [
+      "R367"
+    ],
+    "lemon.com.br": [
+      "R368"
+    ],
+    "abcdatos.com": [
+      "R369"
+    ],
+    "kerodownload.com": [
+      "R370"
+    ],
+    "instaluj.cz": [
+      "R371"
+    ],
+    "quierosoftware.com": [
+      "R372"
+    ],
+    "softodrom.ru": [
+      "R373"
+    ],
+    "netdownloads.com.br": [
+      "R374"
+    ],
+    "yudum.net": [
+      "R375"
     ]
   },
   "records": [
@@ -7470,6 +7503,193 @@
       "new_acquisition": false,
       "qualification": "7 stars, last push Dec13 2025, public discover.iamoc.me homepage in repo metadata, list no own alias; intake not established.",
       "latest_qualification_source": "docs/backlinks/batch-42-performance-and-portfolio-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R365",
+      "channel": "SoftPortal",
+      "channel_group": "softportal.com",
+      "intake_url": "https://www.softportal.com/devjoin.html",
+      "intake_host": "www.softportal.com",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Owner-only developer account, duplicate check required; business software and some trial categories paid, editorial hosting and screenshot watermark rights. Free eligibility and raw peer links need checks.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Owner-only developer account, duplicate check required; business software and some trial categories paid, editorial hosting and screenshot watermark rights. Free eligibility and raw peer links need checks.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R366",
+      "channel": "FreeSoft Russia",
+      "channel_group": "freesoft.ru",
+      "intake_url": "https://freesoft.ru/page/add-app",
+      "intake_host": "freesoft.ru",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Developer registration and moderator approval, freesoft.net same publisher. Verify fee and raw anchors, native duplicate and binary handling.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Developer registration and moderator approval, freesoft.net same publisher. Verify fee and raw anchors, native duplicate and binary handling.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R367",
+      "channel": "Vibe-Soft",
+      "channel_group": "xn----7sbdc0b6aujr.xn--p1ai",
+      "intake_url": "https://xn----7sbdc0b6aujr.xn--p1ai/submit/",
+      "intake_host": "xn----7sbdc0b6aujr.xn--p1ai",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official free intake and clean-system installation and VirusTotal review claims. Check distribution and actual peer links.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free intake and clean-system installation and VirusTotal review claims. Check distribution and actual peer links.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R368",
+      "channel": "LEMON Brazil",
+      "channel_group": "lemon.com.br",
+      "intake_url": "https://www.lemon.com.br/envie-seu-software",
+      "intake_host": "www.lemon.com.br",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official developer portal accepts name, description and download or official site URL. Free terms, package rights and peer anchor need verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official developer portal accepts name, description and download or official site URL. Free terms, package rights and peer anchor need verification.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R369",
+      "channel": "ABCdatos",
+      "channel_group": "abcdatos.com",
+      "intake_url": "https://www.abcdatos.com/programas/formulario.html",
+      "intake_host": "www.abcdatos.com",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official software form permits shareware and freeware. Check Spanish language requirements, fee, current moderation and raw anchors.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official software form permits shareware and freeware. Check Spanish language requirements, fee, current moderation and raw anchors.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R370",
+      "channel": "KeroDownload",
+      "channel_group": "kerodownload.com",
+      "intake_url": "https://kerodownload.com/es/enviar-software/",
+      "intake_host": "kerodownload.com",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official moderated software proposals for developers/companies. Verify cost, hosting rights and peer anchors.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official moderated software proposals for developers/companies. Verify cost, hosting rights and peer anchors.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R371",
+      "channel": "Instaluj.cz",
+      "channel_group": "instaluj.cz",
+      "intake_url": "https://upload.instaluj.cz/?lang=en",
+      "intake_host": "upload.instaluj.cz",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official developer-managed catalogue with versions, descriptions, download URLs and screenshots. Verify cost and package rights.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official developer-managed catalogue with versions, descriptions, download URLs and screenshots. Verify cost and package rights.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R372",
+      "channel": "QuieroSoftware",
+      "channel_group": "quierosoftware.com",
+      "intake_url": "https://quierosoftware.com/publicar-mi-software",
+      "intake_host": "quierosoftware.com",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official vendor-managed software profiles, company articles and website links; business vendor eligibility and fees unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official vendor-managed software profiles, company articles and website links; business vendor eligibility and fees unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R373",
+      "channel": "Softodrom",
+      "channel_group": "softodrom.ru",
+      "intake_url": "https://www.softodrom.ru/",
+      "intake_host": "www.softodrom.ru",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Active Russian software catalogue; no current dedicated publisher intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active Russian software catalogue; no current dedicated publisher intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R374",
+      "channel": "Net Downloads Brazil",
+      "channel_group": "netdownloads.com.br",
+      "intake_url": "https://www.netdownloads.com.br/",
+      "intake_host": "www.netdownloads.com.br",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Official-source catalogue, no verified submission intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official-source catalogue, no verified submission intake.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R375",
+      "channel": "Yudum",
+      "channel_group": "yudum.net",
+      "intake_url": "https://www.yudum.net/programlar",
+      "intake_host": "www.yudum.net",
+      "source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, fee, genuine eligibility, raw peer anchors and owner approval.",
+      "source_evidence": "Turkish software catalogue with license and official source information; intake unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Turkish software catalogue with license and official source information; intake unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-43-regional-software-and-scale-discovery.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
