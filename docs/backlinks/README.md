@@ -105,3 +105,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 56: independent publisher discovery](batch-56-independent-publisher-discovery.md): 10 new routes; provisional publisher grouping.
 
 - [Batch 57: review-directory screening](batch-57-review-directory-screening.md): 22 routes, G2 ecosystem grouping and vendor gates.
+
+- [Batch 57 supplement: specialist open-source and editorial](batch-57-specialist-open-source-editorial.md): 12 screens, explicit free rules and two confirmed alias exclusions.
