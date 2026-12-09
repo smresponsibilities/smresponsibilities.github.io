@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "ac2bc4e60b2c1f22211f2c7475b796b9d612ff99",
+  "source_head": "0abbf36f93b4507f6145222a9599a12156a024be",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 146,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries.",
-    "normalized_channel_groups": 142,
+    "extracted_route_records": 155,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups).",
+    "normalized_channel_groups": 150,
     "states": {
       "qualification_pending": 72,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 18,
       "excluded_current_route": 15,
-      "editorial_hold": 19,
-      "research_only": 6,
+      "editorial_hold": 25,
+      "research_only": 9,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -454,6 +454,31 @@
     ],
     "sitesee.co": [
       "R146"
+    ],
+    "threejs.org": [
+      "R147",
+      "R148"
+    ],
+    "mesh3d.gallery": [
+      "R149"
+    ],
+    "threejsresources.com": [
+      "R150"
+    ],
+    "webgpu.com": [
+      "R151"
+    ],
+    "openprocessing.org": [
+      "R152"
+    ],
+    "creativecodeart.com": [
+      "R153"
+    ],
+    "tympanus.net/codrops": [
+      "R154"
+    ],
+    "gsap.com": [
+      "R155"
     ]
   },
   "records": [
@@ -2496,12 +2521,12 @@
       "source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Refresh exact historical blocker, current rules/fee, actual peer link, native duplicate and owner rights/consent; no automatic submission.",
+      "next_gate": "Verify free basic listing, exact native duplicates, peer link and account consent.",
       "source_evidence": "Historical Agent reconciliation; Dec 3 or earlier sweep, or previously verified receipt; see batch 22.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Portfolio URL, stack and bio via login; paid featured plans; basic fee not verified.",
-      "latest_qualification_source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
+      "qualification": "Live dev portfolio directory; GitHub/Google sign-in, URL/stack/bio. Featured tiers start USD1.90/month; basic free policy and raw peer rel not established.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
       "latest_qualification_date": "2026-12-09",
       "provenance": "historical_reconciliation_not_new_discovery",
       "historical_status": "prior_discovered_or_blocked"
@@ -2515,12 +2540,12 @@
       "source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Refresh exact historical blocker, current rules/fee, actual peer link, native duplicate and owner rights/consent; no automatic submission.",
+      "next_gate": "Confirm canonical/host relationship, free standard intake, terms/display license, native duplicates and actual peer anchor.",
       "source_evidence": "Historical Agent reconciliation; Dec 3 or earlier sweep, or previously verified receipt; see batch 22.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Earlier indexed directory; signup and display license noted in subsequent guide validation; live form and price unresolved.",
-      "latest_qualification_source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
+      "qualification": "Historical Vercel host and www.webportfolios.dev have matching branding/content; current public site reports 408 portfolios and dedicated pages. Terms retrieval failed; do not count separate domain.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
       "latest_qualification_date": "2026-12-09",
       "provenance": "historical_reconciliation_not_new_discovery",
       "historical_status": "prior_discovered_or_blocked"
@@ -2553,12 +2578,12 @@
       "source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Refresh exact historical blocker, current rules/fee, actual peer link, native duplicate and owner rights/consent; no automatic submission.",
+      "next_gate": "Verify working form, actual peer href/rel, moderation/category fit and native duplicates; generic directory lower priority until quality shown.",
       "source_evidence": "Historical Agent reconciliation; Dec 3 or earlier sweep, or previously verified receipt; see batch 22.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Historical free curated website/app/repo intake, login required; category and AI terms unresolved.",
-      "latest_qualification_source": "docs/backlinks/batch-22-earlier-agent-reconciliation.md",
+      "qualification": "Homepage explicitly free, reviewed listing for websites/apps/repos, reports 43,230 listings; submit endpoint retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
       "latest_qualification_date": "2026-12-09",
       "provenance": "historical_reconciliation_not_new_discovery",
       "historical_status": "prior_discovered_or_blocked"
@@ -3101,6 +3126,159 @@
       "latest_qualification_date": "2026-12-09",
       "provenance": "historical_reconciliation_not_new_discovery",
       "historical_status": "submitted_2026-10-07_review_outcome_unknown"
+    },
+    {
+      "id": "R147",
+      "channel": "Three.js forum showcase",
+      "channel_group": "threejs.org",
+      "intake_url": "https://discourse.threejs.org/c/showcase/7",
+      "intake_host": "discourse.threejs.org",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual qualifying Three.js demo, community rules/AI disclosure, account/native duplicate checks, genuine owner-led post.",
+      "source_evidence": "Official category for projects made with three.js; recent Dec 8–9 2026 topics; homepage selection possible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official category for projects made with three.js; recent Dec 8–9 2026 topics; homepage selection possible.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R148",
+      "channel": "Three.js homepage editorial",
+      "channel_group": "threejs.org",
+      "intake_url": "https://threejs.org/",
+      "intake_host": "threejs.org",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only via genuine showcase post and editorial selection; no unsolicited PR or guaranteed listing.",
+      "source_evidence": "Official forum category says posts considered for homepage periodically; same editorial funnel, not independent direct intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official forum category says posts considered for homepage periodically; same editorial funnel, not independent direct intake.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R149",
+      "channel": "Mesh3D",
+      "channel_group": "mesh3d.gallery",
+      "intake_url": "https://mesh3d.gallery/submit",
+      "intake_host": "mesh3d.gallery",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Qualifying interactive 3D demo, author rights, raw peer anchor/canonical and native duplicates; owner handles CAPTCHA.",
+      "source_evidence": "Explicitly free human reviewed; URL, creator and contributor website fields, CAPTCHA; latest newsletter Dec 8 2026.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Explicitly free human reviewed; URL, creator and contributor website fields, CAPTCHA; latest newsletter Dec 8 2026.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R150",
+      "channel": "ThreeJS Resources",
+      "channel_group": "threejsresources.com",
+      "intake_url": "https://threejsresources.com/showcase?page=1",
+      "intake_host": "threejsresources.com",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual Three.js demo, live form/fee/peer attributes and duplicate verification.",
+      "source_evidence": "Indexed showcase has submit website button and named interactive portfolio peer; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed showcase has submit website button and named interactive portfolio peer; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R151",
+      "channel": "WebGL / WebGPU community",
+      "channel_group": "webgpu.com",
+      "intake_url": "https://webgpu.com/submit/",
+      "intake_host": "webgpu.com",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual substantive GPU work with technique evidence, free policy, peer attributes, owner permission and duplicates.",
+      "source_evidence": "Shared WebGL.com/WebGPU.com editorial platform; live demo or video, source optional, contact and optional personal site; human review.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Shared WebGL.com/WebGPU.com editorial platform; live demo or video, source optional, contact and optional personal site; human review.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R152",
+      "channel": "OpenProcessing",
+      "channel_group": "openprocessing.org",
+      "intake_url": "https://openprocessing.org/sketch/create",
+      "intake_host": "openprocessing.org",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Real original sketch, license and profile-link policy; not a generic site directory.",
+      "source_evidence": "Creative coding sketch editor supports p5.js, HTML/CSS/JS; public sharing and license options.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Creative coding sketch editor supports p5.js, HTML/CSS/JS; public sharing and license options.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R153",
+      "channel": "Creative Code Art",
+      "channel_group": "creativecodeart.com",
+      "intake_url": "https://creativecodeart.com/",
+      "intake_host": "creativecodeart.com",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify intake, fee, licensing, outbound links and genuine original sketch before submission.",
+      "source_evidence": "Homepage supports p5.js, shaders, Three.js, Processing and Strudel; live work rather than videos.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Homepage supports p5.js, shaders, Three.js, Processing and Strudel; live work rather than videos.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R154",
+      "channel": "Codrops Webzibition / Creative Hub",
+      "channel_group": "tympanus.net/codrops",
+      "intake_url": "https://tympanus.net/codrops/contact/",
+      "intake_host": "tympanus.net",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Current portfolio or Bouquet Studio potentially relevant without Three.js; assess design quality, original technical story, free policy, peer anchors, editorial rights and native duplicate gate.",
+      "source_evidence": "First-party contact form invites websites, demos and case studies; creator site fields and ownership proof; active Webzibition and Creative Hub.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party contact form invites websites, demos and case studies; creator site fields and ownership proof; active Webzibition and Creative Hub.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R155",
+      "channel": "GSAP Showcase",
+      "channel_group": "gsap.com",
+      "intake_url": "https://gsap.com/showcase/",
+      "intake_host": "gsap.com",
+      "source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Actual GSAP use, official submission path, fee and peer link; no dependency added for SEO alone.",
+      "source_evidence": "Direct official retrieval returned verification challenge; no current intake established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct official retrieval returned verification challenge; no current intake established.",
+      "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
