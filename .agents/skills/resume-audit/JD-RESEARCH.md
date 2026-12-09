@@ -64,3 +64,18 @@ node research_intake_tests.mjs
 ```
 
 Exit 0 REVIEW (structural preflight only), 1 FAIL, 2 NOT TESTED. If no JD/resume access is available, report missing evidence rather than inventing. Do not store private manifests or search queries in this public repository. Continue with WORKFLOW.md and contract_cli.mjs for actual candidate claim validation. External job-description, benchmark-resume, recruiter-review, template and market-article facts cannot authorize candidate claims. The CLI is not a web scraper, job application service, ATS score or semantic verifier.
+
+
+## V16: reviewed requirement alternatives and stronger research identity
+
+Use `node jd_logic_cli.mjs /private/reviewed-jd-logic.json` after research intake when a qualification contains alternatives or conjunctions. This is an optional **reviewed logic model**, not a natural-language JD parser. Preserve the complete employer wording and original context; do not infer candidate qualifications from keyword presence. Use explicit `all` (AND) and `any` (OR) trees; each atom has a unique ID, requirementId, state, reviewed boolean and candidate factIds. States are supported, restricted, not-met, unknown and partial. Except unknown, states need reviewed=true and nonempty fact references; verify those references and their actual meaning against the private candidate evidence ledger before using the result. This logic helper does not verify the evidence itself. NOT MET means affirmative evidence of noncompliance, never merely missing documentation. Partial evidence remains unknown for Boolean satisfaction.
+
+Example (fictional, abbreviated manually reviewed input):
+
+```json
+{"schema":1,"requirements":[{"id":"R1","category":"eligibility"}],"atoms":[{"id":"A","requirementId":"R1","state":"supported","reviewed":true,"factIds":["F1"]},{"id":"B","requirementId":"R1","state":"unknown","reviewed":false,"factIds":[]}],"groups":[{"requirementId":"R1","reviewed":true,"tree":{"op":"any","children":[{"atomId":"A"},{"atomId":"B"}]}}]}
+```
+
+Use one manifest per vacancy. Copy the complete requirement inventory from the reviewed intake, including unresolved eligibility items; do not omit hard gates. An unmapped eligibility item remains unknown. Responsibility/preferred/required/unclear groups are reported separately from the explicitly classified eligibility inventory; a supported eligibility summary alone is not overall qualification, selection probability, or hiring advice. No candidate facts are generated. A maliciously or mistakenly classified input can yield a misleading result: manual source/fact checks remain mandatory.
+
+Research intake now uses boundary-aware literal anchors rather than substrings (case-sensitive, Unicode NFC, preserves C++, C#, numeric boundaries); this is not semantic grounding and does not prove the surrounding clause, negation, scope, measurement, alternatives or category. Inspect all of those manually. It rejects impossible posting-versus-check dates and duplicate canonical resume URLs even if person IDs differ. URL identity normalization is limited to conventional HTTPS DNS URLs, host case, default port, known tracking keys, trailing slash and fragments; preserve distinct query IDs. Manually resolve redirects, fragment-routed pages, site-specific query semantics and possible duplicates across hosts. Never use counts from a failing intake. Rerun `node research_intake_tests.mjs && node benchmarks/run_v16.mjs && node jd_logic_tests.mjs` from the skill directory. See V16-RESULTS.md for the executed comparison and research pilot.
