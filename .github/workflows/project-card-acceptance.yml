@@ -4,6 +4,7 @@ on:
     paths:
       - 'docs/project-card-review/**'
       - 'src/components/ProjectCard.astro'
+      - 'src/styles/card-finishes.css'
       - 'src/data/projectCardVisuals.mjs'
       - 'src/pages/index.astro'
       - 'src/pages/projects/**'
@@ -45,5 +46,6 @@ jobs:
           name: project-card-browser-screenshots
           path: |
             artifacts/project-cards/
+            public/projects/card-visuals/
             /tmp/project-preview.log
           if-no-files-found: warn
