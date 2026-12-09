@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "2e7f9278565892f12c6f3fd140a49f9c2c2157cb",
+  "source_head": "4a06fd851a580068126092a84baa36935ef092fd",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 456,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47.",
-    "normalized_channel_groups": 447,
+    "extracted_route_records": 473,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49.",
+    "normalized_channel_groups": 464,
     "states": {
-      "qualification_pending": 192,
+      "qualification_pending": 193,
       "owner_review": 13,
       "distribution_or_low_seo_priority": 51,
-      "excluded_current_route": 37,
-      "editorial_hold": 95,
-      "research_only": 62,
+      "excluded_current_route": 40,
+      "editorial_hold": 99,
+      "research_only": 71,
       "execution_blocked": 3,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1374,6 +1374,57 @@
     ],
     "alldle.net": [
       "R456"
+    ],
+    "internetisbeautiful.com": [
+      "R457"
+    ],
+    "saassurf.com": [
+      "R458"
+    ],
+    "vibeapps.dev": [
+      "R459"
+    ],
+    "madewithstack.com": [
+      "R460"
+    ],
+    "payonceapps.com": [
+      "R461"
+    ],
+    "appsytools.com": [
+      "R462"
+    ],
+    "huntfortools.com": [
+      "R463"
+    ],
+    "solvertools.com": [
+      "R464"
+    ],
+    "toolkitindex.com": [
+      "R465"
+    ],
+    "listyourtool.com": [
+      "R466"
+    ],
+    "opencollective.com": [
+      "R467"
+    ],
+    "betatesting.com": [
+      "R468"
+    ],
+    "apislist.com": [
+      "R469"
+    ],
+    "indieproducts.io": [
+      "R470"
+    ],
+    "theindiewall.net": [
+      "R471"
+    ],
+    "indiehacker.tools": [
+      "R472"
+    ],
+    "microsaas.directory": [
+      "R473"
     ]
   },
   "records": [
@@ -9357,6 +9408,313 @@
       "qualification": "Live 3771 daily-game catalog, external game destinations; includes endless variants, actual intake not established.",
       "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R457",
+      "channel": "Internet Is Beautiful",
+      "channel_group": "internetisbeautiful.com",
+      "intake_url": "https://tally.so/r/nGrXLj",
+      "intake_host": "tally.so",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Strong Flight Sun Tracker/Bouquet/animator candidate after actual runtime and accuracy/rights, complete form/free terms, native history and peer raw anchor checks; no SEO pitch.",
+      "source_evidence": "Publisher homepage links actual 4-page editorial suggestion form; asks website name, URL, description, email. Archive Dec9 2026 issue links directly to mechanisms.wiki, lostsoundmuseum.com and fingertipstype.com; 21400+ subscriber claim not independently audited. Fee not explicit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Publisher homepage links actual 4-page editorial suggestion form; asks website name, URL, description, email. Archive Dec9 2026 issue links directly to mechanisms.wiki, lostsoundmuseum.com and fingertipstype.com; 21400+ subscriber claim not independently audited. Fee not explicit.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0077",
+      "proposed_target": "https://shivammahajan.com/projects/flight-sun-tracker/"
+    },
+    {
+      "id": "R458",
+      "channel": "SaaS Surf",
+      "channel_group": "saassurf.com",
+      "intake_url": "https://saassurf.com/submit-a-product/",
+      "intake_host": "saassurf.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only genuine developer/designer resource; owner-led editorial contact, clarify no charge, no sponsored link, current peer anchors and duplicate.",
+      "source_evidence": "Live accepts useful tools/free resources; primary submit control leads to sponsorship section, separately invites free product/design freebie via email.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live accepts useful tools/free resources; primary submit control leads to sponsorship section, separately invites free product/design freebie via email.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0070"
+    },
+    {
+      "id": "R459",
+      "channel": "Vibe Apps",
+      "channel_group": "vibeapps.dev",
+      "intake_url": "https://vibeapps.dev/submit",
+      "intake_host": "vibeapps.dev",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Actual submission terms, meaningful fit and current form/peer activity.",
+      "source_evidence": "Indexed maker community submission interface; current direct fetch zero readable lines.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed maker community submission interface; current direct fetch zero readable lines.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0059"
+    },
+    {
+      "id": "R460",
+      "channel": "MadeWithStack",
+      "channel_group": "madewithstack.com",
+      "intake_url": "https://www.madewithstack.com/submit",
+      "intake_host": "www.madewithstack.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual free policy, fit, native duplicate, peer website and human review.",
+      "source_evidence": "Indexed submission page manual review and separate agent-native requirements; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed submission page manual review and separate agent-native requirements; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0069"
+    },
+    {
+      "id": "R461",
+      "channel": "PayOnceApps",
+      "channel_group": "payonceapps.com",
+      "intake_url": "https://payonceapps.com/submit",
+      "intake_host": "payonceapps.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify fully free OSS eligibility; do not invent price model, no account creation, actual fee/peer/native checks.",
+      "source_evidence": "Live one-time-price catalog, app categories include free entries, submit redirects to login.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live one-time-price catalog, app categories include free entries, submit redirects to login.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0074"
+    },
+    {
+      "id": "R462",
+      "channel": "Appsy Tools",
+      "channel_group": "appsytools.com",
+      "intake_url": "https://appsytools.com/submit",
+      "intake_host": "appsytools.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Resolve publisher relationship, genuine audience, free terms, raw peer link; no repeated submissions across potential network.",
+      "source_evidence": "Submit redirects to Google login; same category structure as Hunt for Tools, similar products and dates; source marketing says free to submit but actual gated fee unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Submit redirects to Google login; same category structure as Hunt for Tools, similar products and dates; source marketing says free to submit but actual gated fee unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0017"
+    },
+    {
+      "id": "R463",
+      "channel": "Hunt for Tools",
+      "channel_group": "huntfortools.com",
+      "intake_url": "https://huntfortools.com/submit",
+      "intake_host": "huntfortools.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Publisher and fee verification, rights, peer attributes and native duplicate; no network-wide submissions.",
+      "source_evidence": "Live directory claims review, Google login gate, terms grant license to submitted content. Same templates/products as Appsy Tools.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live directory claims review, Google login gate, terms grant license to submitted content. Same templates/products as Appsy Tools.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0018"
+    },
+    {
+      "id": "R464",
+      "channel": "Solver Tools",
+      "channel_group": "solvertools.com",
+      "intake_url": "https://solvertools.com/submit",
+      "intake_host": "solvertools.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Publisher and genuine editorial independence, actual free terms/peer/native checks.",
+      "source_evidence": "Live Google login gate, similar categories and intake template to Appsy/Hunt.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live Google login gate, similar categories and intake template to Appsy/Hunt.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0020"
+    },
+    {
+      "id": "R465",
+      "channel": "Toolkit Index",
+      "channel_group": "toolkitindex.com",
+      "intake_url": "https://toolkitindex.com/submit",
+      "intake_host": "toolkitindex.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Publisher independence/duplicate resolution, fee and current actual links.",
+      "source_evidence": "Live login-gated software directory; same category structure as other seed sites.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live login-gated software directory; same category structure as other seed sites.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0053"
+    },
+    {
+      "id": "R466",
+      "channel": "ListYourTool",
+      "channel_group": "listyourtool.com",
+      "intake_url": "https://www.listyourtool.com/submit-tool",
+      "intake_host": "www.listyourtool.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not label non-AI projects as AI; only future genuinely eligible product.",
+      "source_evidence": "Live explicitly free AI tool submission; current named non-AI browser/desktop tools not established as relevant.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live explicitly free AI tool submission; current named non-AI browser/desktop tools not established as relevant.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0078"
+    },
+    {
+      "id": "R467",
+      "channel": "Open Collective",
+      "channel_group": "opencollective.com",
+      "intake_url": "https://opencollective.com/opensource/apply/intro",
+      "intake_host": "opencollective.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Only pursue for real project financial governance/fundraising, owner-led; no account for backlinks.",
+      "source_evidence": "Official fiscal sponsorship application and financial infrastructure, not a general software directory.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official fiscal sponsorship application and financial infrastructure, not a general software directory.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0001"
+    },
+    {
+      "id": "R468",
+      "channel": "BetaTesting",
+      "channel_group": "betatesting.com",
+      "intake_url": "https://betatesting.com/pricing",
+      "intake_host": "betatesting.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Only if genuine testing budget and purpose independently requested.",
+      "source_evidence": "Official paid user testing recruitment, not a free backlink listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official paid user testing recruitment, not a free backlink listing.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0012"
+    },
+    {
+      "id": "R469",
+      "channel": "APIsList",
+      "channel_group": "apislist.com",
+      "intake_url": "https://api.apislist.com/api/add",
+      "intake_host": "api.apislist.com",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only actual publicly documented supported API; DIYPets local MCP not assumed public API. No premium link.",
+      "source_evidence": "Live reviewed public API form; free standard queue within 30 days, $29 priority offers followed docs link; no-login allowed but cannot edit later.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live reviewed public API form; free standard queue within 30 days, $29 priority offers followed docs link; no-login allowed but cannot edit later.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0075"
+    },
+    {
+      "id": "R470",
+      "channel": "IndieProducts",
+      "channel_group": "indieproducts.io",
+      "intake_url": "https://www.indieproducts.io/faq",
+      "intake_host": "www.indieproducts.io",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual free intake, legitimate product audience, peer and duplicate.",
+      "source_evidence": "Indexed first-party product listing FAQ; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party product listing FAQ; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0086"
+    },
+    {
+      "id": "R471",
+      "channel": "The Indie Wall",
+      "channel_group": "theindiewall.net",
+      "intake_url": "https://www.theindiewall.net/submit/",
+      "intake_host": "www.theindiewall.net",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Current form, free terms, peers and native duplicates; not certified.",
+      "source_evidence": "Indexed first-party quality-reviewed indie project intake; direct form retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party quality-reviewed indie project intake; direct form retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0062"
+    },
+    {
+      "id": "R472",
+      "channel": "IndieHacker Tools",
+      "channel_group": "indiehacker.tools",
+      "intake_url": "https://www.indiehacker.tools/list",
+      "intake_host": "www.indiehacker.tools",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Current free intake and real review policy, actual peer links, eligibility and duplicates.",
+      "source_evidence": "Indexed listing route, direct fetch zero readable lines.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed listing route, direct fetch zero readable lines.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0089"
+    },
+    {
+      "id": "R473",
+      "channel": "MicroSaaS Directory",
+      "channel_group": "microsaas.directory",
+      "intake_url": "https://microsaas.directory/contact.html",
+      "intake_host": "microsaas.directory",
+      "source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only genuine indie SaaS, not force-fit current free local apps; verify actual form, peer raw anchor, duplicates and terms.",
+      "source_evidence": "Live first-party FAQ free submission and automated 10-dimension score; 24–48h review claimed, operator Monocube LLC disclosed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live first-party FAQ free submission and automated 10-dimension score; 24–48h review claimed, operator Monocube LLC disclosed.",
+      "latest_qualification_source": "docs/backlinks/batch-49-seed-maker-and-editorial-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "seed_id": "S0060"
     }
   ]
 }
