@@ -48,6 +48,8 @@ const cases=[
  ['section scope wrong',x=>{x.facts[0].allowedSections=['projects'];x.claims[0].section='skills'},'FAIL','fact-section-scope'],
  ['section scope allowed',x=>{x.facts[0].allowedSections=['projects'];x.claims[0].section='projects'},'PASS'],
  ['JD as candidate evidence',x=>x.facts[0].sourceKind='job-description','FAIL','invalid-candidate-source'],
+ ['benchmark resume as evidence',x=>x.facts[0].sourceKind='benchmark-resume','FAIL','invalid-candidate-source'],
+ ['recruiter review as evidence',x=>x.facts[0].sourceKind='recruiter-review','FAIL','invalid-candidate-source'],
  ['template as evidence',x=>x.facts[0].sourceKind='template','FAIL','invalid-candidate-source'],
  ['public research only',x=>{for(const k of Object.keys(x))x[k]=[];x.public=true;x.research={claimedFull:0,sources:[]}},'FAIL','public-private-input']
 ];
