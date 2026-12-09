@@ -1,0 +1,4 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {buildProjectVisuals} from '../src/data/projectCardVisuals.mjs';
+test('all 15 approved cards resolve to local assets and complete visual markup',()=>{const {cards,images}=buildProjectVisuals();assert.equal(Object.keys(cards).length,15);assert.deepEqual(Object.values(cards).map(c=>c.number).sort(),Array.from({length:15},(_,i)=>String(i+1).padStart(3,'0')));for(const card of Object.values(cards)){assert.match(card.art,/<figure/);assert.doesNotMatch(card.art,/data-asset=|data-evidence=/);for(const m of card.art.matchAll(/src="\/projects\/card-visuals\/([^"]+)"/g)){assert.ok(images.get(m[1])?.length>0,m[1]);}}assert.match(cards.QuizDeck.art,/data-answer="true"/);assert.match(cards['TaskFlow & Daily Quotes'].art,/Oscar Wilde/);});
