@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "0abbf36f93b4507f6145222a9599a12156a024be",
+  "source_head": "36f677a19383ab30bcd906939e578d06a8e07c17",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 155,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups).",
-    "normalized_channel_groups": 150,
+    "extracted_route_records": 166,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group).",
+    "normalized_channel_groups": 160,
     "states": {
-      "qualification_pending": 72,
+      "qualification_pending": 73,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 18,
-      "excluded_current_route": 15,
-      "editorial_hold": 25,
-      "research_only": 9,
+      "distribution_or_low_seo_priority": 19,
+      "excluded_current_route": 17,
+      "editorial_hold": 30,
+      "research_only": 11,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -69,7 +69,8 @@
       "R014"
     ],
     "astro.build": [
-      "R015"
+      "R015",
+      "R156"
     ],
     "blogroll.org": [
       "R016"
@@ -479,6 +480,36 @@
     ],
     "gsap.com": [
       "R155"
+    ],
+    "androidweekly.net": [
+      "R157"
+    ],
+    "kotlinweekly.net": [
+      "R158"
+    ],
+    "justhtml.dev": [
+      "R159"
+    ],
+    "madewithwebassembly.com": [
+      "R160"
+    ],
+    "kotlinlang.org": [
+      "R161"
+    ],
+    "kotlinconf.com": [
+      "R162"
+    ],
+    "github.com/jaywcjlove/awesome-rust-apps": [
+      "R163"
+    ],
+    "unboilerplate.vercel.app": [
+      "R164"
+    ],
+    "codepen.io": [
+      "R165"
+    ],
+    "javascriptweekly.com": [
+      "R166"
     ]
   },
   "records": [
@@ -3278,6 +3309,193 @@
       "new_acquisition": false,
       "qualification": "Direct official retrieval returned verification challenge; no current intake established.",
       "latest_qualification_source": "docs/backlinks/batch-25-creative-development-showcases.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R156",
+      "channel": "Astro Themes",
+      "channel_group": "astro.build",
+      "intake_url": "https://astro.build/themes/submit/",
+      "intake_host": "astro.build",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Separate documented reusable theme, assets/rights and license, peer destination, fee and duplicate checks.",
+      "source_evidence": "Official theme intake redirects to GitHub sign-in. Existing Astro portfolio is not itself a reusable theme.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official theme intake redirects to GitHub sign-in. Existing Astro portfolio is not itself a reusable theme.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R157",
+      "channel": "Android Weekly",
+      "channel_group": "androidweekly.net",
+      "intake_url": "https://androidweekly.net/",
+      "intake_host": "androidweekly.net",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original Android engineering case study on portfolio; current form, fee/optional badge policy, raw anchor and owner editorial review.",
+      "source_evidence": "Issue 756 Dec 6 2026 links to independent technical articles including imayankkumar.com and chrisbanes.me; link suggestion distinct from ads.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Issue 756 Dec 6 2026 links to independent technical articles including imayankkumar.com and chrisbanes.me; link suggestion distinct from ads.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R158",
+      "channel": "Kotlin Weekly",
+      "channel_group": "kotlinweekly.net",
+      "intake_url": "https://kotlin-weekly.web.app/",
+      "intake_host": "kotlin-weekly.web.app",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original KMP case study, device validation, raw attributes, fee and native duplicate checks.",
+      "source_evidence": "Dec 6 issue 540, actual external article links including mimurarias.com and gilware.com. Explicit editorial link suggestion and article email; sponsored offers separate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Dec 6 issue 540, actual external article links including mimurarias.com and gilware.com. Explicit editorial link suggestion and article email; sponsored offers separate.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R159",
+      "channel": "JustHTML showcase",
+      "channel_group": "justhtml.dev",
+      "intake_url": "https://justhtml.dev/showcase.html",
+      "intake_host": "justhtml.dev",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify exact standalone tool source/build and runtime eligibility; Astro homepage not presumed eligible. Confirm free terms, raw anchors and duplicates.",
+      "source_evidence": "Recent December 2026 listings with external destinations including devtools.coderb.dev and bramp.coderb.dev. No npm/frameworks; login-gated intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Recent December 2026 listings with external destinations including devtools.coderb.dev and bramp.coderb.dev. No npm/frameworks; login-gated intake.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R160",
+      "channel": "Made with WebAssembly",
+      "channel_group": "madewithwebassembly.com",
+      "intake_url": "https://madewithwebassembly.com/about/",
+      "intake_host": "madewithwebassembly.com",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Prove substantive deployed Wasm workload, upstream activity and acceptance rules, raw peer link, duplicates and tests before any PR.",
+      "source_evidence": "134 listed projects; upstream README documents Markdown contribution; actual Wasm use required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "134 listed projects; upstream README documents Markdown contribution; actual Wasm use required.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R161",
+      "channel": "Kotlin official samples",
+      "channel_group": "kotlinlang.org",
+      "intake_url": "https://kotlinlang.org/docs/multiplatform/multiplatform-samples.html",
+      "intake_host": "kotlinlang.org",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No direct submission. Topic only if project genuinely qualifies as reproducible sample; not a portfolio backlink.",
+      "source_evidence": "Official documentation explicitly closed to direct contributions; recommends GitHub kotlin-multiplatform-sample topic instead.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official documentation explicitly closed to direct contributions; recommends GitHub kotlin-multiplatform-sample topic instead.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R162",
+      "channel": "KotlinConf 2027 contest",
+      "channel_group": "kotlinconf.com",
+      "intake_url": "https://kotlinconf.com/contest/",
+      "intake_host": "kotlinconf.com",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not submit preexisting app or bypass deadline; revisit next contest only on genuine eligibility.",
+      "source_evidence": "Official page says submissions closed Dec 7 2026; new project created specifically for contest, at least two platforms.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official page says submissions closed Dec 7 2026; new project created specifically for contest, at least two platforms.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R163",
+      "channel": "Awesome Rust Apps (existing listing)",
+      "channel_group": "github.com/jaywcjlove/awesome-rust-apps",
+      "intake_url": "https://github.com/jaywcjlove/awesome-rust-apps",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Preserve existing entries; do not submit duplicate or request link swap solely for SEO.",
+      "source_evidence": "Upstream README already contains both Clickless and DIYPets entries linking to their GitHub repositories, not portfolio. No new submission required.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Upstream README already contains both Clickless and DIYPets entries linking to their GitHub repositories, not portfolio. No new submission required.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R164",
+      "channel": "Unboilerplate showcase",
+      "channel_group": "unboilerplate.vercel.app",
+      "intake_url": "https://unboilerplate.vercel.app/showcase",
+      "intake_host": "unboilerplate.vercel.app",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine pure-CSS fit, current intake, publication activity and terms.",
+      "source_evidence": "Indexed showcase advertises pure CSS projects and author credit; no direct form/peer verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed showcase advertises pure CSS projects and author credit; no direct form/peer verification.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R165",
+      "channel": "CodePen creative demos",
+      "channel_group": "codepen.io",
+      "intake_url": "https://codepen.io/",
+      "intake_host": "codepen.io",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Genuine original useful demo and permitted attribution, not duplicate or SEO-only publishing.",
+      "source_evidence": "Existing creative-code publishing and staff picks ecosystem; no verified formal homepage nomination or current external-link rules.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Existing creative-code publishing and staff picks ecosystem; no verified formal homepage nomination or current external-link rules.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R166",
+      "channel": "JavaScript Weekly",
+      "channel_group": "javascriptweekly.com",
+      "intake_url": "https://javascriptweekly.com/",
+      "intake_host": "javascriptweekly.com",
+      "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original substantial browser-tool engineering article; confirm current route and avoid duplicate Cooperpress pitch.",
+      "source_evidence": "Archive includes single-file JS tools issue 765; historical suggestions route only, current intake unverified; same Cooperpress publisher as R090.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Archive includes single-file JS tools issue 765; historical suggestions route only, current intake unverified; same Cooperpress publisher as R090.",
+      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
