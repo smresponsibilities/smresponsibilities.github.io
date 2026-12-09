@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 183,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30.",
-    "normalized_channel_groups": 177,
+    "extracted_route_records": 188,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31.",
+    "normalized_channel_groups": 182,
     "states": {
-      "qualification_pending": 82,
+      "qualification_pending": 84,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 22,
+      "distribution_or_low_seo_priority": 24,
       "excluded_current_route": 17,
       "editorial_hold": 34,
-      "research_only": 12,
+      "research_only": 13,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -561,6 +561,21 @@
     ],
     "github.com/rahulcvwebsitehosting/open-source-tools": [
       "R183"
+    ],
+    "altftool.com": [
+      "R184"
+    ],
+    "opensrc.studio": [
+      "R185"
+    ],
+    "plainjs.com": [
+      "R186"
+    ],
+    "devhub.vercel.app": [
+      "R187"
+    ],
+    "echojs.com": [
+      "R188"
     ]
   },
   "records": [
@@ -3855,6 +3870,91 @@
       "new_acquisition": false,
       "qualification": "Earlier discovery; activity and intake unverified.",
       "latest_qualification_source": "docs/backlinks/batch-30-free-software-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R184",
+      "channel": "OpenListing",
+      "channel_group": "altftool.com",
+      "intake_url": "https://www.altftool.com/project-listing/submit",
+      "intake_host": "www.altftool.com",
+      "source": "docs/backlinks/batch-31-open-source-intake.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors and project eligibility; no submission authorized.",
+      "source_evidence": "Free form with optional website field; peer anchors unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free form with optional website field; peer anchors unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R185",
+      "channel": "OpenSrc",
+      "channel_group": "opensrc.studio",
+      "intake_url": "https://opensrc.studio/submit",
+      "intake_host": "opensrc.studio",
+      "source": "docs/backlinks/batch-31-open-source-intake.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors and project eligibility; no submission authorized.",
+      "source_evidence": "Contributor-friendly repo, two open contribution issues, manual exception to 30-star floor.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Contributor-friendly repo, two open contribution issues, manual exception to 30-star floor.",
+      "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R186",
+      "channel": "PlainJS",
+      "channel_group": "plainjs.com",
+      "intake_url": "https://plainjs.com/submit/",
+      "intake_host": "plainjs.com",
+      "source": "docs/backlinks/batch-31-open-source-intake.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors and project eligibility; no submission authorized.",
+      "source_evidence": "Free email intake for standalone browser libraries; app itself not necessarily eligible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free email intake for standalone browser libraries; app itself not necessarily eligible.",
+      "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R187",
+      "channel": "DevHub",
+      "channel_group": "devhub.vercel.app",
+      "intake_url": "https://devhub.vercel.app/pages/submit-project",
+      "intake_host": "devhub.vercel.app",
+      "source": "docs/backlinks/batch-31-open-source-intake.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors and project eligibility; no submission authorized.",
+      "source_evidence": "Discord suggestion, community review, repository link; no transfer needed for feature.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Discord suggestion, community review, repository link; no transfer needed for feature.",
+      "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R188",
+      "channel": "EchoJS",
+      "channel_group": "echojs.com",
+      "intake_url": "https://www.echojs.com/submit",
+      "intake_host": "www.echojs.com",
+      "source": "docs/backlinks/batch-31-open-source-intake.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Verify native duplicates, raw peer anchors and project eligibility; no submission authorized.",
+      "source_evidence": "Third-party report of nofollow links; account needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Third-party report of nofollow links; account needed.",
+      "latest_qualification_source": "docs/backlinks/batch-31-open-source-intake.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
