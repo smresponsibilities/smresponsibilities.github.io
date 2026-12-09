@@ -3,9 +3,9 @@
 Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLICABLE. Never precheck unknowns.
 
 ## Scope and research
-- [ ] Exact role, seniority and job description established or missing explicitly disclosed.
-- [ ] Research date, links, source type and distinct actual sample count recorded; no double counting.
-- [ ] Real resumes distinguished from templates, excerpts and aggregates; screening distinguished from offers.
+- [ ] Optional pasted/uploaded JD, exact employer vacancy, market proxy or general audit mode explicitly identified; exact role, stage, region, requisition and availability verified where possible or unknown disclosed.
+- [ ] Research date, primary posting links, source type, full-text/partial access and distinct actual sample count recorded; deduplicate requisitions and tracking variants; exact JD requirements anchored to actual source.
+- [ ] Original individual resumes distinguished from composites, templates, excerpts and aggregates; full-render page coverage and distinct people counted; screening/offer/hire and outcome basis distinguished.
 - [ ] Video claims backed by inspected transcript/timestamp or clearly labeled description-only.
 - [ ] External advice not presented as personal feedback or employer policy.
 
