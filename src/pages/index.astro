@@ -412,7 +412,7 @@ const projects = [
     <section class="projects-section content-section" aria-labelledby="projects-heading">
       <div class="section-index" aria-hidden="true">MOVES / 003</div>
       <div class="projects-content">
-        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects →</a></p>
+        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a></p>
         <div class="project-grid">
           {projects.map((project) => (
             <ProjectCard name={project.name} stack={project.stack} number={project.number}>
@@ -425,10 +425,10 @@ const projects = [
                 {project.isWordle ? (
                   <div class="project-action-row">
                     <button type="button" class="project-try-native-btn" id="open-wordle-native-btn">Try This (Play Here)</button>
-                    <a class="project-link" href={project.url}>Open Page&nbsp;<span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href={project.url}>Open Page</a>
                   </div>
                 ) : (
-                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}</a>
                 )}
             </ProjectCard>
           ))}
@@ -441,8 +441,8 @@ const projects = [
               <h2 id="wordle-dialog-title">Terminal Wordle Simulator</h2>
             </div>
             <div class="wordle-dialog-controls">
-              <a href="/wordle-simulator/" class="wordle-dialog-link" target="_blank" rel="noopener noreferrer">Open Full Page ↗</a>
-              <a href="/projects/wordle/" class="wordle-dialog-link">Case Study →</a>
+              <a href="/wordle-simulator/" class="wordle-dialog-link" target="_blank" rel="noopener noreferrer">Open Full Page</a>
+              <a href="/projects/wordle/" class="wordle-dialog-link">Case Study</a>
               <button type="button" id="close-wordle-dialog" class="wordle-dialog-close-btn" aria-label="Close Wordle simulator">Close</button>
             </div>
           </div>

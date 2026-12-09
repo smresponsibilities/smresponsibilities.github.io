@@ -40,7 +40,11 @@ test('approved DEX screenshot is local, branded and exclusive to the DEX card', 
         assert.ok(details.width > 0 && details.height > 0);
         assert.ok(details.src.includes('/_astro/') && details.src.includes('.webp'));
         assert.match(details.alt, /Pokédex/);
-        assert.equal(await image.getAttribute('loading'), 'lazy');
+        const raw = readFileSync(path.join(root, route === '/' ? 'index.html' : 'projects/index.html'), 'utf8');
+        const originalImage = raw.match(/<img\b[^>]*\balt="[^"]*Kanto Pokédex[^"]*"[^>]*>/)?.[0];
+        assert.ok(originalImage && /\bloading="lazy"/.test(originalImage), 'SSR screenshot must start lazy');
+        const mode = await image.getAttribute('loading');
+        assert.ok(mode === 'lazy' || (mode === 'eager' && ['loading', 'ready'].includes(await card.getAttribute('data-card-assets'))), 'unexpected runtime loading mode: ' + mode);
         assert.ok(Number(await image.getAttribute('width')) > 0);
         assert.ok(Number(await image.getAttribute('height')) > 0);
         assert.ok((await image.getAttribute('srcset')).split(',').length >= 3);
@@ -52,7 +56,14 @@ test('approved DEX screenshot is local, branded and exclusive to the DEX card', 
         const logo = card.locator('.dex-preview figcaption img');
         await logo.evaluate(img => img.decode());
         assert.equal(await logo.getAttribute('src'), '/favicon-sm-complete.svg');
-        if (width === 390) assert.equal(await card.locator('.printed-body').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 1);
+        const allCards = page.locator('.printed-project');
+        assert.equal(await allCards.count(), route === '/' ? 7 : 15, route);
+        const badLabels = await allCards.locator('.printed-details a, .printed-details button').evaluateAll(links => links.map(a => a.textContent || '').filter(label => /[↗→←↑↓↘➜➔➡]/u.test(label)));
+        assert.deepEqual(badLabels, [], 'project actions must not contain arrow glyphs');
+        if (width === 390) {
+          const columns = await allCards.locator('.printed-body').evaluateAll(bodies => bodies.map(e => getComputedStyle(e).gridTemplateColumns.split(' ').length));
+          assert.ok(columns.every(n => n === 1), 'all mobile project cards must stack');
+        }
         await card.screenshot({ path: '.scratch/dex-project/' + (route === '/' ? 'home' : 'projects') + '-' + width + '.png' });
         await page.close();
       }
