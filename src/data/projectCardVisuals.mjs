@@ -4,6 +4,8 @@ import { join } from 'node:path';
 const decode = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const logos = {"Productivity Caller":"catcaller.png","Chaincode":"chaincode.svg","Clickless":"clickless.svg","Flight Sun Tracker":"flight-sun.svg","Postie":"postie.png","JobScraper Hourly":"jobscraper.png","TaskFlow & Daily Quotes":"taskflow.jpg","SM'S DEX":null};
 export const projectLogo = name => name === "SM'S DEX" ? '/favicon-sm-complete.svg' : logos[name] ? '/projects/card-logos/'+logos[name] : null;
+// Approved, byte-exact browser captures; archived review artwork stays intact.
+import { freshCaptures } from './projectCaptureEvidence.mjs';
 let cache;
 export const getProjectVisuals = () => cache ??= buildProjectVisuals();
 export function buildProjectVisuals(root = process.cwd()) {
@@ -39,6 +41,12 @@ export function buildProjectVisuals(root = process.cwd()) {
         art = art.replace('src="/projects/card-visuals/v1b.png"', 'src="/projects/card-visuals/'+home+'"')
           .replace('Actual reminder creation form from December 2 QA', 'Actual CatCaller Today home screen, empty day, from December 2 QA');
       }
+      const fresh = freshCaptures[name];
+      if (fresh) {
+        images.set(fresh.file, readFileSync(join(root, 'docs/project-card-review/fresh-captures', fresh.file)));
+        const logo = projectLogo(name);
+        art = '<figure class="dex-preview"><img src="/projects/card-visuals/'+fresh.file+'" alt="'+fresh.alt+'" loading="lazy" decoding="async"><figcaption>'+(logo ? '<img src="'+logo+'" alt="" width="20" height="20">' : '')+'<span>'+fresh.caption+'</span></figcaption></figure>';
+      }
       // Link actual source images, not resampled card screenshots; the browser
       // can display the unchanged native-resolution file in a separate tab.
       art = art.replace(/<img\b[^>]*\bsrc="(\/projects\/card-visuals\/[^"]+)"[^>]*>/g, (img, src) =>
@@ -47,6 +55,9 @@ export function buildProjectVisuals(root = process.cwd()) {
       cards[name] = {number,art};
     }
   }
+  // Native QA evidence for the standalone Clickless simulator, not a card redesign.
+  const clicklessNative = 'clickless-native-settings.png';
+  images.set(clicklessNative, readFileSync(join(root, 'docs/project-card-review/fresh-captures', clicklessNative)));
   if (Object.keys(cards).length !== 15) throw new Error('Expected 15 project cards');
   return {cards,images};
 }

@@ -1,0 +1,3 @@
+# Clickless native settings screenshot
+
+Exact unmodified 960 × 788 PNG from [native macOS QA run 48317243676](https://github.com/smresponsibilities/clickless/actions/runs/48317243676), artifact 16296924382, source commit `dac62948525c12c4a16694490bd7de1ebafdb018`. SHA-256 `6a6e50ce9c0958e50398601a8a966b04b2305a54f64895baf2f2a63062af1532`. Verified on [artifact import run 48394767445](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48394767445). This shows the native settings window, not actual desktop grid targeting, and is intentionally placed below the live browser lab only.

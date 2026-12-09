@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
+import { projectCapture, freshCaptures } from '../src/data/projectCaptureEvidence.mjs';
 
 const base = process.env.PROJECT_CARD_BASE_URL || 'http://127.0.0.1:4321';
 const output = 'artifacts/project-cards';
@@ -23,6 +24,25 @@ try {
       assert.equal(await cards.locator('.site-card-glare').count(),count,'Glare effects');
       const catImages = await cards.filter({has:page.locator('h3',{hasText:'Productivity Caller'})}).locator('.native-pair img').evaluateAll(els=>els.map(el=>el.getAttribute('src')));
       assert.deepEqual(catImages,['/projects/card-visuals/v1.png','/projects/card-visuals/catcaller-home-original.png']);
+      const freshExpected = {
+        'ClickHouse Data Ingestion Tool':'006-clickhouse-import.png',
+        'JobScraper Hourly':'008-jobscraper-catalogue.png',
+        'Postie':'010-postie-response.png',
+        'Python Game Arcade':'012-gamehub-hangman.png',
+        'Terminal Wordle':'014-wordle-wasm.png',
+      };
+      for(const [canonical,file] of Object.entries(freshExpected)){
+        const aliases = canonical==='Terminal Wordle' ? ['Terminal Wordle','Terminal Wordle in C'] : canonical==='ClickHouse Data Ingestion Tool' ? [canonical,'ClickHouse Ingestion Tool'] : canonical==='Postie' ? [canonical,'Postie API Client'] : [canonical];
+        const target=cards.filter({has:page.locator('h3').filter({hasText:new RegExp('^(?:'+aliases.join('|')+')$')})});
+        if(route==='/projects/') assert.equal(await target.count(),1,canonical);
+        if(await target.count()) {
+          const image=target.locator('.project-image-original > img');
+          assert.equal(await image.count(),1,canonical+' approved capture count');
+          await image.scrollIntoViewIfNeeded();
+          const size=await image.evaluate(async img=>{await img.decode();return [img.naturalWidth,img.naturalHeight,img.getAttribute('src'),img.parentElement.getAttribute('href')];});
+          assert.deepEqual(size,[2560,1700,'/projects/card-visuals/'+file,'/projects/card-visuals/'+file],canonical+' approved capture');
+        }
+      }
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
       const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge"];
@@ -138,6 +158,50 @@ try {
           await card.screenshot({path:output+'/high-resolution/'+number+'-'+width+'-2x.png',scale:'device',animations:'disabled'});
         }
       }
+    }
+    for (const {slug} of Object.values(freshCaptures)) {
+      const capture=projectCapture(slug);
+      await page.goto(base+'/projects/'+slug+'/',{waitUntil:'domcontentloaded'});
+      const figure=page.locator('[data-project-capture="'+slug+'"]');
+      assert.equal(await figure.count(),1,slug+' case-study evidence');
+      const image=figure.locator('img');
+      await image.scrollIntoViewIfNeeded();
+      const info=await image.evaluate(async img=>{await img.decode();const rect=img.getBoundingClientRect();return {width:img.naturalWidth,height:img.naturalHeight,src:img.getAttribute('src'),alt:img.alt,href:img.parentElement.getAttribute('href'),left:rect.left,right:rect.right,ratio:rect.width/rect.height};});
+      assert.deepEqual([info.width,info.height,info.src,info.href,info.alt],[capture.width,capture.height,capture.src,capture.src,capture.alt],slug);
+      assert.ok(info.left>=-1 && info.right<=width+1 && Math.abs(info.ratio-capture.width/capture.height)<.02,slug+' image bounds');
+      assert.ok((await figure.locator('figcaption').textContent()).includes(capture.caption),slug+' provenance caption');
+      const absolute='https://shivammahajan.com'+capture.src;
+      assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),absolute,slug+' OG');
+      assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),absolute,slug+' Twitter');
+      const graph=await page.locator('script[type="application/ld+json"]').evaluateAll(nodes=>nodes.flatMap(n=>JSON.parse(n.textContent)['@graph']||[]));
+      assert.ok(graph.some(n=>n['@type']==='TechArticle'&&n.image===absolute),slug+' structured data');
+      await figure.screenshot({path:output+'/high-resolution/case-'+slug+'-'+width+'-2x.png',scale:'device',animations:'disabled'});
+    }
+    await page.goto(base+'/wordle-simulator/',{waitUntil:'domcontentloaded'});
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
+    assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
+    // Actual evidence follows the simulator, not the other way around.
+    const simulatorPages = [
+      {route:'/wordle-simulator/',anchor:'#grid-container',images:[['014-wordle-wasm.png',2560,1700]]},
+      {route:'/productivity-caller-simulator/',anchor:'#simulator',images:[['v1.png',1080,2340],['catcaller-home-original.png',1080,2340]]},
+      {route:'/clickless/',anchor:'#lab',images:[['clickless-native-settings.png',960,788]]}
+    ];
+    for(const entry of simulatorPages){
+      await page.goto(base+entry.route,{waitUntil:'domcontentloaded'});
+      const section=page.locator('#actual-application');
+      assert.equal(await section.count(),1,entry.route);
+      assert.ok(await page.locator(entry.anchor).evaluate(el=>Boolean(el.compareDocumentPosition(document.getElementById('actual-application'))&Node.DOCUMENT_POSITION_FOLLOWING)),entry.route+' simulator first');
+      const images=section.locator('img');
+      assert.equal(await images.count(),entry.images.length,entry.route);
+      for(let i=0;i<entry.images.length;i++){
+        const [file,w,h]=entry.images[i];const img=images.nth(i);
+        await img.scrollIntoViewIfNeeded();
+        const info=await img.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return [el.naturalWidth,el.naturalHeight,el.getAttribute('src'),el.parentElement.getAttribute('href'),r.left,r.right];});
+        const src='/projects/card-visuals/'+file;
+        assert.deepEqual(info.slice(0,4),[w,h,src,src],entry.route+' '+file);
+        assert.ok(info[4]>=-1&&info[5]<=width+1,entry.route+' image bounds');
+      }
+      await section.screenshot({path:output+'/high-resolution/simulator-'+entry.route.split('/')[1]+'-'+width+'-2x.png',scale:'device',animations:'disabled'});
     }
     await page.close();
   }
