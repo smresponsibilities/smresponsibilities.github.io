@@ -65,13 +65,30 @@ const timelineHtml = readFileSync(path.join(blogDir,'timeline','index.html'),'ut
 const chapterCount = [...timelineHtml.matchAll(/data-chapter="\d+"/g)].length;
 assert.equal(chapterCount,editorial.chapters.length,'Rendered chapter cards');
 const retiredEraLabels = ['Ultra Apex','Time Origin','Systems Core','Apex Era','Gen I · Kanto','Gen II · Johto','Gen III · Hoenn','Gen IV · Sinnoh','Gen V · Unova','Gen VI · Kalos','Gen VII · Alola','Gen VIII · Galar','Gen IX · Paldea'];
-for (const route of ['timeline','archive',...editorial.chapters.map(c=>'archive/'+c.lo+'-'+(c.lo+99))]) {
-  const rendered = readFileSync(path.join(blogDir,route,'index.html'),'utf8');
-  for (const label of retiredEraLabels) assert.ok(!rendered.includes(label),route+' contains retired era label: '+label);
-  for (const card of rendered.matchAll(/class="chapter-number"[^>]*>([^<]*)<\/p>/g)) {
-    assert.match(card[1].trim(),/^Chapter \d+$/);
+function* builtHtmlFiles(directory) {
+  for (const entry of readdirSync(directory, {withFileTypes:true})) {
+    const file = path.join(directory,entry.name);
+    if (entry.isDirectory()) yield* builtHtmlFiles(file);
+    else if (entry.isFile() && entry.name.endsWith('.html')) yield file;
   }
 }
+let scannedPages = 0;
+let scannedCards = 0;
+for (const file of builtHtmlFiles('dist')) {
+  const html = readFileSync(file,'utf8');
+  scannedPages++;
+  // Normalize HTML encodings and case without changing any original journal content.
+  const rendered = html.replace(/&middot;|&#183;|&#x0*b7;/gi,'·').replace(/&nbsp;|&#160;|&#x0*a0;/gi,' ').replace(/\s+/g,' ').toLowerCase();
+  for (const label of retiredEraLabels) assert.ok(!rendered.includes(label.toLowerCase()),file+' contains retired era label: '+label);
+  // Reject markup nested in the chapter-number element as well as incorrect plain text.
+  for (const card of html.matchAll(/<p\b[^>]*class="chapter-number"[^>]*>([\s\S]*?)<\/p>/g)) {
+    scannedCards++;
+    assert.match(card[1].trim(),/^Chapter \d+$/,file+' has a non-numeric chapter label');
+  }
+}
+assert.ok(scannedPages >= renderedDays.length,'Whole-site scan did not cover all day pages');
+assert.ok(scannedCards >= editorial.chapters.length*3,'Expected chapter labels across home, timeline and archives');
+console.log('Whole-site era-label regression passed: '+scannedPages+' HTML pages, '+scannedCards+' chapter labels.');
 for(const chapter of editorial.chapters) {
   const archive = path.join(blogDir,'archive',chapter.lo+'-'+(chapter.lo+99),'index.html');
   assert.ok(existsSync(archive),'Missing archive for day '+chapter.lo);
