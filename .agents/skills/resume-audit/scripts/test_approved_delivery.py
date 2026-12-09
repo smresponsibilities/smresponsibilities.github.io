@@ -36,26 +36,37 @@ def run():
             src.write_text(json.dumps(s), encoding='utf-8')
             led.write_text(json.dumps(l), encoding='utf-8')
         write()
+        pin = root/'approval-pin.json'
+        approved_pin = json.dumps({'schema': 1, 'source_sha256': digest(src.read_bytes()), 'ledger_sha256': digest(led.read_bytes())})
+        pin.write_text(approved_pin, encoding='utf-8')
+        def deliver(*args, **kwargs):
+            return approved_delivery(*args, **kwargs, pin_path=pin)
         cli = Path(__file__).with_name('build_resume.py')
         proc = subprocess.run([sys.executable, str(cli), str(src), str(out)], capture_output=True)
         assert proc.returncode != 0 and not out.exists(); count += 1
-        result = approved_delivery(src, led, out)
-        assert result['status'] == 'REVIEW REQUIRED' and result['approval_gate'] == 'PASS', result
+        proc = subprocess.run([sys.executable, str(cli), str(src), str(out), '--ledger', str(led)], capture_output=True)
+        assert proc.returncode != 0 and not out.exists(); count += 1
+        assert approved_delivery(src, led, out)['reason'] == 'approval-pin-missing'; count += 1
+        result = deliver(src, led, out)
+        assert result['status'] == 'REVIEW REQUIRED' and result['approval_gate'] == 'PASS' and result['approval_pin'] == 'HASH MATCH', result
         count += 1
-        assert approved_delivery(src, led, out, verify=True)['status'] == 'REVIEW REQUIRED'; count += 1
+        assert deliver(src, led, out, verify=True)['status'] == 'REVIEW REQUIRED'; count += 1
         changed = copy.deepcopy(data); changed['blocks'][-1]['runs'][0]['text'] += ' unapproved'
         write(changed)
-        assert approved_delivery(src, led, root/'bad')['status'] == 'FAIL' and not (root/'bad').exists(); count += 1
-        assert approved_delivery(src, led, out, verify=True)['status'] == 'FAIL'; count += 1
+        assert deliver(src, led, root/'bad')['status'] == 'FAIL' and not (root/'bad').exists(); count += 1
+        assert deliver(src, led, out, verify=True)['status'] == 'FAIL'; count += 1
         altered = copy.deepcopy(approved); altered['facts'][0]['source'] = 'different record'
         write(data, altered)
-        assert approved_delivery(src, led, out, verify=True)['reason'] == 'approval-hash-mismatch'; count += 1
+        assert deliver(src, led, out, verify=True)['reason'] == 'ledger-pin-mismatch'; count += 1
         altered['claims'][0]['approved'] = False
         write(data, altered)
-        assert approved_delivery(src, led, root/'denied')['status'] == 'FAIL'; count += 1
+        assert deliver(src, led, root/'denied')['status'] == 'FAIL'; count += 1
+        write(changed, ledger_for(changed))
+        assert deliver(src, led, root/'coordinated')['reason'] == 'source-pin-mismatch'; count += 1
+        assert not (root/'coordinated').exists()
         write()
         with patch('approved_delivery.shutil.which', return_value=None):
-            assert approved_delivery(src, led, root/'missing-node')['status'] == 'NOT TESTED'
+            assert deliver(src, led, root/'missing-node')['status'] == 'NOT TESTED'
         assert not (root/'missing-node').exists(); count += 1
         import approved_delivery as module
         real_build = module.build
@@ -64,11 +75,14 @@ def run():
             src.write_text(json.dumps(changed), encoding='utf-8')
             return result
         with patch('approved_delivery.build', side_effect=change_during_build):
-            assert approved_delivery(src, led, root/'race')['reason'] == 'input-changed-during-operation'
+            assert deliver(src, led, root/'race')['reason'] == 'input-changed-during-operation'
         assert not (root/'race').exists(); count += 1
         write()
+        pin.write_text(approved_pin+' ', encoding='utf-8')
+        assert deliver(src, led, out, verify=True)['reason'] == 'approval-hash-mismatch'; count += 1
+        pin.write_text(approved_pin, encoding='utf-8')
         (out/'page-1.png').write_bytes(b'changed')
-        assert approved_delivery(src, led, out, verify=True)['reason'] == 'bundle-hash-mismatch'; count += 1
+        assert deliver(src, led, out, verify=True)['reason'] == 'bundle-hash-mismatch'; count += 1
     print(f'{count}/{count} native approval integration cases passed')
 
 
