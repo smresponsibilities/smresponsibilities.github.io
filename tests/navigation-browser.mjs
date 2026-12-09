@@ -1,5 +1,5 @@
 import { chromium, firefox, webkit } from 'playwright-core';
-import { mkdir, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, writeFile, readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const engine = process.env.BROWSER || 'chromium';
 const baseline = process.env.BASELINE === '1';
@@ -12,7 +12,7 @@ const widths = [320,375,390,430,768,1024,1440,1920];
 const routes = ['/', '/projects/', '/blog/', '/blog/timeline/', '/blog/milestones/', '/blog/archive/', '/timelines/', '/resume/', '/wordle-simulator/', '/productivity-caller-simulator/', '/clickless/', '/linkedin-business-card-animation/', '/Postie/', '/FEETODOWEBSITE/', '/Gamehub/', '/Wordle/', '/bouquet/'];
 for (const prefix of ['projects','blog/archive','blog/month']) {
   for (const dir of await readdir('dist/'+prefix,{withFileTypes:true})) {
-    if (dir.isDirectory()) routes.push('/'+prefix+'/'+dir.name+'/');
+    if (dir.isDirectory() && await stat('dist/'+prefix+'/'+dir.name+'/index.html').then(x=>x.isFile(),()=>false)) routes.push('/'+prefix+'/'+dir.name+'/');
   }
 }
 const cases = widths.flatMap(width=>[1,2].map(dpr=>({route:'/projects/postie/',width,height:width<768?844:900,dpr,capture:true})));
@@ -23,6 +23,17 @@ try {
     const page = await browser.newPage({viewport:{width:c.width,height:c.height},deviceScaleFactor:c.dpr, reducedMotion:'reduce'});
     const row = {...c,issues:[]};
     try {
+      // Legacy routes are intentional external meta-refresh redirects, not app pages.
+      // Verify the actual built HTML before a browser can leave our origin.
+      if (['/Postie/','/FEETODOWEBSITE/','/Gamehub/','/Wordle/'].includes(c.route)) {
+        const html=await readFile('dist'+c.route+'index.html','utf8');
+        const expected='https://smresponsibilities.github.io'+c.route;
+        assert.ok(html.includes('content="0; url='+expected+'"'),'meta refresh destination');
+        assert.ok(html.includes('rel="canonical" href="'+expected+'"'),'canonical destination');
+        assert.ok(html.includes('href="'+expected+'"'),'fallback link');
+        row.redirectTarget=expected;
+        results.push(row); await page.close(); continue;
+      }
       const response=await page.goto(root+c.route,{waitUntil:'domcontentloaded',timeout:20000});
       if (!response?.ok()) throw Error('HTTP '+response?.status());
       if(c.enlarge) await page.addStyleTag({content:'html { font-size: 200% !important; }'});
