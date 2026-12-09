@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "b696c0b9e045c5de698c2803f82c11d0ab4d5c75",
+  "source_head": "d864a3ce01a14275a67d1f9125146dbe8b4454c4",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 559,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53.",
-    "normalized_channel_groups": 548,
+    "extracted_route_records": 576,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership.",
+    "normalized_channel_groups": 565,
     "states": {
-      "qualification_pending": 213,
+      "qualification_pending": 216,
       "owner_review": 13,
-      "distribution_or_low_seo_priority": 56,
-      "excluded_current_route": 52,
+      "distribution_or_low_seo_priority": 57,
+      "excluded_current_route": 54,
       "editorial_hold": 111,
-      "research_only": 103,
+      "research_only": 114,
       "execution_blocked": 8,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -1679,6 +1679,57 @@
     ],
     "bypeople.com": [
       "R559"
+    ],
+    "beamtools.com": [
+      "R560"
+    ],
+    "mystarttools.com": [
+      "R561"
+    ],
+    "saasfield.com": [
+      "R562"
+    ],
+    "softwarebolt.com": [
+      "R563"
+    ],
+    "productlistdir.com": [
+      "R564"
+    ],
+    "saasroots.com": [
+      "R565"
+    ],
+    "stackdirectory.com": [
+      "R566"
+    ],
+    "apphublist.com": [
+      "R567"
+    ],
+    "ashlist.com": [
+      "R568"
+    ],
+    "curateclick.com": [
+      "R569"
+    ],
+    "toolcosmos.com": [
+      "R570"
+    ],
+    "tinytoolhub.com": [
+      "R571"
+    ],
+    "productcool.com": [
+      "R572"
+    ],
+    "dodopayments.com": [
+      "R573"
+    ],
+    "grok-build.directory": [
+      "R574"
+    ],
+    "similarlabs.com": [
+      "R575"
+    ],
+    "hotools.com": [
+      "R576"
     ]
   },
   "records": [
@@ -11515,6 +11566,312 @@
       "latest_qualification_source": "docs/backlinks/batch-53-design-gallery-screening.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0209"
+    },
+    {
+      "id": "R560",
+      "channel": "Beam Tools",
+      "channel_group": "beamtools.com",
+      "intake_url": "https://beamtools.com/get-started",
+      "intake_host": "beamtools.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Live productivity/design/dev catalog; first-party Submit opens Google login. No fee or ordinary link confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live productivity/design/dev catalog; first-party Submit opens Google login. No fee or ordinary link confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0022"
+    },
+    {
+      "id": "R561",
+      "channel": "My Start Tools",
+      "channel_group": "mystarttools.com",
+      "intake_url": "https://mystarttools.com/get-started",
+      "intake_host": "mystarttools.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Public FAQ describes reviewed submissions; real intake opens Google login. Free browsing is not free submission.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Public FAQ describes reviewed submissions; real intake opens Google login. Free browsing is not free submission.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0024"
+    },
+    {
+      "id": "R562",
+      "channel": "SaaS Field",
+      "channel_group": "saasfield.com",
+      "intake_url": "https://saasfield.com/submit",
+      "intake_host": "saasfield.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid ranking link or misleading AI category claim; only reconsider on genuine policy/product change.",
+      "source_evidence": "First-party intake describes AI SaaS, subscription AI and automation; genuine non-AI eligibility not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party intake describes AI SaaS, subscription AI and automation; genuine non-AI eligibility not established.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0025"
+    },
+    {
+      "id": "R563",
+      "channel": "Software Bolt",
+      "channel_group": "softwarebolt.com",
+      "intake_url": "https://softwarebolt.com/submit",
+      "intake_host": "softwarebolt.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Google login required; catalog for SaaS and business software, terms exist; fee/anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Google login required; catalog for SaaS and business software, terms exist; fee/anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0026"
+    },
+    {
+      "id": "R564",
+      "channel": "Product List Dir",
+      "channel_group": "productlistdir.com",
+      "intake_url": "https://productlistdir.com/submit",
+      "intake_host": "productlistdir.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Real submit URL opens Google login; pricing, review and peer anchors not visible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Real submit URL opens Google login; pricing, review and peer anchors not visible.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0027"
+    },
+    {
+      "id": "R565",
+      "channel": "SaaS Roots",
+      "channel_group": "saasroots.com",
+      "intake_url": "https://saasroots.com/submit",
+      "intake_host": "saasroots.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Google login; scope foundational startup/team software; project-category fit and fee unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Google login; scope foundational startup/team software; project-category fit and fee unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0028"
+    },
+    {
+      "id": "R566",
+      "channel": "Stack Directory",
+      "channel_group": "stackdirectory.com",
+      "intake_url": "https://stackdirectory.com/submit",
+      "intake_host": "stackdirectory.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Google login; general apps and tools, actual peer https://stackdirectory.com/product/jomatter is a free developer toolkit. No fee or raw anchor verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Google login; general apps and tools, actual peer https://stackdirectory.com/product/jomatter is a free developer toolkit. No fee or raw anchor verified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0029"
+    },
+    {
+      "id": "R567",
+      "channel": "App Hub List",
+      "channel_group": "apphublist.com",
+      "intake_url": "https://apphublist.com/submit",
+      "intake_host": "apphublist.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Google login; site includes web apps, design, dev tools and browser extensions; terms behind login not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Google login; site includes web apps, design, dev tools and browser extensions; terms behind login not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0031"
+    },
+    {
+      "id": "R568",
+      "channel": "Ash List",
+      "channel_group": "ashlist.com",
+      "intake_url": "https://ashlist.com/get-started",
+      "intake_host": "ashlist.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Live software directory with extension/dev categories; linked intake opens login. Fee and links unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live software directory with extension/dev categories; linked intake opens login. Fee and links unknown.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0032"
+    },
+    {
+      "id": "R569",
+      "channel": "CurateClick",
+      "channel_group": "curateclick.com",
+      "intake_url": "https://curateclick.com/submit",
+      "intake_host": "curateclick.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Free nofollow only if actual audience fit and owner approval; no reciprocal badge or paid ranking link.",
+      "source_evidence": "Official https://curateclick.com/pricing states $0 standard listing, nofollow and no indexing guarantee; optional badge with DR > 2 or paid tiers for followed links. No badge or spend.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official https://curateclick.com/pricing states $0 standard listing, nofollow and no indexing guarantee; optional badge with DR > 2 or paid tiers for followed links. No badge or spend.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0033"
+    },
+    {
+      "id": "R570",
+      "channel": "Tool Cosmos",
+      "channel_group": "toolcosmos.com",
+      "intake_url": "https://toolcosmos.com/get-started",
+      "intake_host": "toolcosmos.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Official catalog includes Gradient Vault CSS tool; FAQ describes review; actual intake opens Google login. Fee unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official catalog includes Gradient Vault CSS tool; FAQ describes review; actual intake opens Google login. Fee unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0034"
+    },
+    {
+      "id": "R571",
+      "channel": "Tiny Tool Hub",
+      "channel_group": "tinytoolhub.com",
+      "intake_url": "https://tinytoolhub.com/submit",
+      "intake_host": "tinytoolhub.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Official login page includes lightweight design/dev/browser-extension categories; free terms and link attributes not checked.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official login page includes lightweight design/dev/browser-extension categories; free terms and link attributes not checked.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0043"
+    },
+    {
+      "id": "R572",
+      "channel": "ProductCool",
+      "channel_group": "productcool.com",
+      "intake_url": "https://www.productcool.com/submit",
+      "intake_host": "www.productcool.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Submit redirects to sign-in; indexed official form describes automatic URL extraction. Current free terms and raw anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Submit redirects to sign-in; indexed official form describes automatic URL extraction. Current free terms and raw anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0073"
+    },
+    {
+      "id": "R573",
+      "channel": "Index by Dodo Payments",
+      "channel_group": "dodopayments.com",
+      "intake_url": "https://index.dodopayments.com/submit",
+      "intake_host": "index.dodopayments.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Indexed official free submission page states useful-to-directory-owners focus; open failed. Official indexed open-source category includes local browser utilities and desktop CLI. Secondary source https://submit.co/sites/index.dodopayments.com reports nofollow; not raw verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official free submission page states useful-to-directory-owners focus; open failed. Official indexed open-source category includes local browser utilities and desktop CLI. Secondary source https://submit.co/sites/index.dodopayments.com reports nofollow; not raw verified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0102"
+    },
+    {
+      "id": "R574",
+      "channel": "Grok Build Directory (former Cursor Directory URL)",
+      "channel_group": "grok-build.directory",
+      "intake_url": "https://grok-build.directory/plugins/new",
+      "intake_host": "grok-build.directory",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Live https://cursor.directory redirected to grok-build.directory during check; submit page accepts GitHub detection or manual plugin under Open Plugins standard. Verify alias, genuine compatible MCP/plugin, terms and existing entry before use.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live https://cursor.directory redirected to grok-build.directory during check; submit page accepts GitHub detection or manual plugin under Open Plugins standard. Verify alias, genuine compatible MCP/plugin, terms and existing entry before use.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0107"
+    },
+    {
+      "id": "R575",
+      "channel": "SimilarLabs",
+      "channel_group": "similarlabs.com",
+      "intake_url": "https://similarlabs.com/submit",
+      "intake_host": "similarlabs.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No paid ranking link or misleading AI category claim; only reconsider on genuine policy/product change.",
+      "source_evidence": "Official pricing requires $30 minimum listing and explicitly advertises followed links; no free SEO route established. Do not purchase.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official pricing requires $30 minimum listing and explicitly advertises followed links; no free SEO route established. Do not purchase.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0109"
+    },
+    {
+      "id": "R576",
+      "channel": "HoTools",
+      "channel_group": "hotools.com",
+      "intake_url": "https://hotools.com/submit",
+      "intake_host": "hotools.com",
+      "source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check real product fit, independent publisher identity, free/no reciprocal conditions, native duplicate, raw peer href/rel and owner consent; do not bypass login.",
+      "source_evidence": "Active catalog includes native macOS utility Zipic; submit redirects to email/Google login. Fee and raw link unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active catalog includes native macOS utility Zipic; submit redirects to email/Google login. Fee and raw link unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-54-developer-directory-network-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0133"
     }
   ]
 }
