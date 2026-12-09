@@ -23,3 +23,6 @@ For claims containing numbers, create a private packet with `sites` (path, text,
 
 ## Numeric paraphrase triage (V18)
 Use `node metric_semantic_cli.mjs PRIVATE_PACKET.json` on the same V17 packet. The additional semantic field is for review prioritization only. FORMAT EQUIVALENT covers limited whole-phrase notation variants; ALIAS REVIEW requires checking the underlying definitions; UNRESOLVED requires contextual investigation. Do not interpret any as factual approval or drop required review. Preserve every existing review flag. Use `node metric_semantic_tests.mjs` and see [V18-RESULTS.md](V18-RESULTS.md) for limitations.
+
+## Optional quantity notation triage (V20)
+Use `node metric_quantity_cli.mjs PRIVATE_PACKET.json` for narrow candidate notation equivalence across bounded English integers, decimal formatting and explicit SI units. Original V17/V18 findings stay present; never automatically approve or demote a safety review based on the new priority field. See [V20-RESULTS.md](V20-RESULTS.md) for external benchmark findings, suspected dataset label anomalies and limitations. Do not use this as a general entailment model.
