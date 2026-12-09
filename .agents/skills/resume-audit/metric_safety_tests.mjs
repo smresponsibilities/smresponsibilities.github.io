@@ -16,7 +16,10 @@ for(const c of fixture.cases){
  const old=inspectMetricRelations(s,e).rows[0],r=inspectMetricSafety(s,e).rows[0];
  eq(r.priority,c.expected);
  eq(r.legacyPriority,old.priority);
- eq(r.state,old.state);
+ eq(r.legacyState,old.state);
+ eq(r.state,r.effectiveState);
+ eq(r.legacyCode,old.code);
+ eq(r.legacySemantic,old.semantic);
  ok(old.state!=='REVIEW'||r.effectiveState==='REVIEW');
 }
 eq(run({...site,text:'Processed ten requests.'}).effectiveState,'REVIEW');
@@ -68,6 +71,21 @@ const guarded=inspectMetricSafety([{...site,text:'Python 3.1 was used.'}],[{...f
 eq(guarded.guardCounts.guarded,1);
 eq(guarded.quantityCounts.notation,0);
 eq(guarded.legacyQuantityCounts.notation,1);
+eq(guarded.rows[0].state,'REVIEW');
+eq(guarded.rows[0].code,'metric-safety-review');
+eq(guarded.rows[0].semantic,'UNRESOLVED');
+eq(guarded.counts.review,1);
+eq(guarded.counts.exact,0);
+const conflicting=inspectMetricSafety([{...site,evidenceIds:['F1','F2']}],[fact,{...fact,id:'F2',fact:'Processed 9 requests.'}]);
+eq(conflicting.rows[0].legacyState,'EXACT MATCH');
+eq(conflicting.rows[0].state,'REVIEW');
+eq(conflicting.counts.exact,0);
+eq(conflicting.counts.review,1);
+eq(conflicting.legacyCounts.exact,1);
+const word=run({...site,text:'Processed ten requests.'});
+eq(word.state,'REVIEW');
+eq(word.legacyState,'NOT APPLICABLE');
+eq(word.code,'word-numeric-review');
 for(const c of refinement.cases){
  const e=[{id:'F1',fact:c.fact,confidence:'verified'}],s=[{path:'bullet',text:c.text,evidenceIds:['F1']}];
  eq(inspectMetricSafety(s,e).rows[0].priority,c.expected);
