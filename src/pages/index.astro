@@ -127,11 +127,11 @@ const structuredData = {
 const projects = [
   { number:'001', name:'Productivity Caller', stack:'Kotlin / Jetpack Compose', copy:'Uses phone calls for reminders. A pattern-based parser helps enter tasks in natural language.', stats:['Kotlin app','Demo available'], url:'https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing', action:'Demo Video' },
   { number:'002', name:"SM'S DEX", stack:'Astro / Web Audio / CI', copy:'Open-source Pokédex developer portfolio with synthesized chiptune audio and automated GitHub Actions community roster.', stats:['Zero-JS default','Automated PRs'], url:'/projects/sm-dex/', action:'Case Study' },
-  { number:'003', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
-  { number:'004', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'Imports CSV files into ClickHouse and exports selected columns.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
-  { number:'005', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'HackIndia project with code submission APIs and an ERC-721 minting workflow.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
-  { number:'006', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Estimates which side of the cabin faces the sun along a flight route.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
-  { number:'007', name:'QuizDeck', stack:'React / WebSockets', copy:'Runs multiplayer quizzes using Socket.IO rooms. The server tracks the active question and player scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
+  { number:'014', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
+  { number:'006', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'Imports CSV files into ClickHouse and exports selected columns.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
+  { number:'003', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'HackIndia project with code submission APIs and an ERC-721 minting workflow.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
+  { number:'009', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Estimates which side of the cabin faces the sun along a flight route.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
+  { number:'004', name:'QuizDeck', stack:'React / WebSockets', copy:'Runs multiplayer quizzes using Socket.IO rooms. The server tracks the active question and player scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
 ];
 ---
 
@@ -412,7 +412,7 @@ const projects = [
     <section class="projects-section content-section" aria-labelledby="projects-heading">
       <div class="section-index" aria-hidden="true">MOVES / 003</div>
       <div class="projects-content">
-        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects →</a></p>
+        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a></p>
         <div class="project-grid">
           {projects.map((project) => (
             <ProjectCard name={project.name} stack={project.stack} number={project.number}>
@@ -425,10 +425,10 @@ const projects = [
                 {project.isWordle ? (
                   <div class="project-action-row">
                     <button type="button" class="project-try-native-btn" id="open-wordle-native-btn">Try This (Play Here)</button>
-                    <a class="project-link" href={project.url}>Open Page&nbsp;<span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href={project.url}>Open Page</a>
                   </div>
                 ) : (
-                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}</a>
                 )}
             </ProjectCard>
           ))}

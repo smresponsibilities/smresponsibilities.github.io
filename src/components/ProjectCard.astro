@@ -1,25 +1,30 @@
 ---
 interface Props { name: string; stack: string; number: string; }
 const { name, stack, number } = Astro.props;
+import { getProjectVisuals, projectLogo } from '../data/projectCardVisuals.mjs';
+const aliases: Record<string,string> = {'ClickHouse Ingestion Tool':'ClickHouse Data Ingestion Tool','Terminal Wordle in C':'Terminal Wordle','Postie API Client':'Postie'};
+const canonicalName = aliases[name] ?? name;
+const visual = getProjectVisuals().cards[canonicalName];
+if (!visual) throw new Error(`Missing approved project visual for ${name} (resolved: ${canonicalName})`);
+if (visual.number !== number) throw new Error(`Project number mismatch for ${name}: ${number} vs ${visual.number}`);
+const logo = projectLogo(canonicalName);
 const caller = name.toLowerCase().includes('productivity caller');
 const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.max(0, Number(number) - 1) % 6];
 ---
 <article class="project-card printed-project" data-project-name={name}>
   <header class="printed-header">
-    <img src="/favicon-sm-complete.svg" alt="" width="32" height="32" />
+    {logo && <img class="project-identity" src={logo} alt="" width="32" height="32" loading="lazy" decoding="async" />}
     <h3>{name}</h3><span class="printed-number">PROJECT<strong>{number}</strong></span>
   </header>
   <div class="printed-body">
-    <div class:list={['printed-art', { 'caller-art': caller }]} aria-hidden="true">
-      <span class="printed-art-number">{number}</span>
-      {caller ? <><div class="printed-wave">▎▍▌▊▌▍▎</div><div class="printed-phone"><div class="printed-phone-bar">09:41 <span>5G · 100%</span></div><div class="printed-phone-screen"><span class="printed-focus">FOCUS OVERRIDE</span><span class="printed-call-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3 4 5c-2 5 10 17 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2Z"/></svg></span><strong>Deep Work Block</strong><small>Priority 1 · Ringing…</small><span class="printed-answer">ANSWER CALL</span></div></div></> : <div class="printed-console"><div class="printed-console-bar"><i></i><i></i><i></i></div><img src="/favicon-sm-complete.svg" alt="" width="64" height="64" /><strong>{name}</strong><span>{stack}</span><div class="printed-code-lines"><b></b><b></b><b></b><b></b></div></div>}
-      <span class="printed-art-caption">{name} / {stack.split('/')[0]}</span>
+    <div class:list={['printed-art', { 'caller-art': caller }]}  >
+      <span aria-hidden="true" class="printed-art-number">{number}</span>
+      <Fragment set:html={visual.art} />
+      
     </div>
     <div class="printed-paper">
       <p class="printed-meta">{stack}<span>SHIVAM MAHAJAN</span></p>
-      {caller && <p class="printed-headline">Reminders.<br/><em>With a ringtone.</em></p>}
       <div class="printed-details"><slot name="summary" />
-        {caller && <div class="printed-features"><div><span>01</span><p><strong>Scheduled to ring.</strong><br/>Task reminders use Android alarms and full-screen notifications.</p></div><div><span>02</span><p><strong>Built for Android.</strong><br/>A dedicated incoming-call screen for scheduled tasks.</p></div></div>}
         <slot />
       </div>
     </div>
@@ -35,4 +40,71 @@ const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.ma
 .editorial .grid:has(>.printed-project){grid-template-columns:minmax(0,1fr);gap:28px}.project-grid:has(>.printed-project){gap:28px}
 .printed-features{border-top:1px solid #c9c0b1;border-bottom:1px solid #c9c0b1;margin:18px 0}.printed-features>div{display:flex;gap:15px;padding:15px 0}.printed-features>div+div{border-top:1px solid #c9c0b1}.printed-features span{font:9px/1.8 monospace;color:#765a40}.printed-features p{font:12px/1.7 Arial,sans-serif!important;margin:0!important}.printed-features strong{color:#35413f}
 @media(max-width:620px){.printed-project.site-card,.printed-project{padding:8px!important;border-radius:12px}.printed-header{padding:9px 6px 14px!important;gap:9px;min-height:58px}.printed-header img{width:25px;height:25px}.printed-header h3{font-size:19px!important}.printed-number{padding-right:40px;font-size:7px}.printed-number strong{font-size:20px}.printed-body{grid-template-columns:35% 65%;min-height:320px}.printed-art{padding:24px 8px 40px}.printed-paper{padding:22px 14px}.printed-meta{font-size:8px!important;display:block;margin-bottom:15px!important}.printed-meta span{display:none}.printed-headline{font-size:27px!important;margin-bottom:18px!important}.printed-details{font-size:12px;line-height:1.65}.printed-details p{margin-bottom:14px!important}.printed-details a{font-size:11px!important}.printed-details .project-link{font-size:11px!important;padding:7px;gap:5px}.printed-phone{width:88px;height:185px;border-width:2px;border-radius:16px;padding:10px 4px}.printed-phone-bar{font-size:5px}.printed-phone-screen{height:150px}.printed-focus{font-size:4px;padding:2px}.printed-call-icon{width:27px;height:27px;margin:18px 0 8px;font-size:16px}.printed-phone-screen strong{font-size:7px}.printed-phone-screen small{font-size:5px}.printed-answer{font-size:5px;padding:7px 8px;margin-top:18px}.printed-wave{font-size:14px;left:8px;top:14px}.printed-art-number{font-size:48px;right:4px}.printed-art-caption{font-size:6px;left:7px;right:7px;bottom:12px}.printed-footer{font-size:6px;padding:15px 0 5px 76px}.printed-flowers img{width:110px;height:110px}.printed-flowers .flower-tr{top:-25px;right:-25px}.printed-flowers .flower-bl{bottom:-34px;left:-25px}.printed-console{padding:10px 7px;gap:12px}.printed-console img{width:38px;height:38px}.printed-console strong{font-size:16px}.printed-console>span{font-size:7px;overflow-wrap:anywhere}}
+
+.printed-art:has(.dex-preview){padding:32px 14px 46px}.dex-preview{width:100%;min-width:0;margin:0!important}.dex-preview>img,.project-image-original>img,.chain-pair img,.native-pair img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid #c5b29166;border-radius:5px;box-shadow:8px 12px 26px #08141688}.dex-preview figcaption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:#e2d3be;font:10px/1.5 monospace}.dex-preview figcaption img{width:20px;height:20px;flex:none}.native-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.chain-pair{display:grid;gap:8px}.evidence-frame{display:block;width:100%;min-width:0;overflow:hidden;border-radius:4px;background:#faf8f2;color:#242c30;text-align:left}.quiz-sample{background:white;color:#18181b;padding:14px;border-radius:8px;text-align:center;font:13px/1.4 Arial}.quiz-sample strong{font-size:19px}.quiz-sample small{display:block;margin:8px}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.quiz-options button{padding:12px 4px;color:white;background:#e21b3c;border:0;border-radius:4px;font:600 12px Arial;cursor:pointer}.quiz-options button:nth-child(2){background:#1368ce}.quiz-options button:nth-child(3){background:#ffa602;color:#18181b}.quiz-options button:nth-child(4){background:#26890c}.quiz-options button[aria-pressed=true]{outline:3px solid #18181b;outline-offset:2px}.quiz-options button:disabled{cursor:default;opacity:.75}.quiz-reset{color:#18181b;background:#fff;border:1px solid #555;border-radius:4px;padding:7px 12px;cursor:pointer}.printed-project{transition:box-shadow .2s,border-color .2s}.dex-preview img{transition:transform .2s}@media(hover:hover){.printed-project:hover{border-color:#d6b299!important;box-shadow:0 18px 38px #0007}.printed-project:hover .project-image-original>img{box-shadow:0 0 0 1px #d6b299,8px 12px 26px #08141688}}.printed-project:focus-within{outline:2px solid #d6b299;outline-offset:3px}.printed-project a:focus-visible,.quiz-sample button:focus-visible{outline:2px solid #1368ce;outline-offset:3px}@media(max-width:620px){.printed-project .printed-body{grid-template-columns:minmax(0,1fr)}.printed-project .printed-art{min-height:200px}.printed-art:has(.dex-preview){padding:20px 12px 36px}}@media(prefers-reduced-motion:reduce){.printed-project,.dex-preview img{transition:none!important;transform:none!important}}
+.project-identity{object-fit:contain;border-radius:5px}.printed-header h3{min-width:0;overflow-wrap:anywhere}.printed-number{flex-shrink:0}.dex-preview figcaption{overflow-wrap:anywhere}.printed-project .quiz-reset[hidden]{display:none!important}
+
+.task-canvas{background:#f2f2f2;border-radius:5px;padding:12px;color:#222;font:12px/1.4 Arial,sans-serif;text-align:center;min-width:0}
+.task-modal{padding:12px;background:white;border-radius:8px;box-shadow:0 2px 8px #0002;max-width:320px;margin:auto}
+.task-modal h4{font:600 19px/1.3 Arial;margin:0 0 10px;color:#222}
+.task-form{display:grid;gap:8px;min-width:0}
+.task-form input,.task-form textarea{box-sizing:border-box;min-width:0;width:100%;padding:6px;border:1px solid #aaa;border-radius:4px;background:white;color:#222;font:12px Arial}
+.task-form textarea{min-height:48px;resize:vertical}
+.task-form label{display:grid;grid-template-columns:36px minmax(0,1fr);align-items:center;text-align:left;gap:5px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;justify-items:center;padding:4px}
+.swatches button{width:26px;height:26px;border:1px solid #666;border-radius:50%;cursor:pointer}
+.swatches button[aria-pressed=true]{outline:2px solid #222;outline-offset:2px}
+.task-actions{display:flex;justify-content:center;gap:8px}
+.task-actions button{padding:7px 10px;border:1px solid #777;border-radius:4px;background:#fff;color:#222;font:12px Arial;cursor:pointer}
+.task-actions button[type=submit]{background:#293e42;color:#fff}
+.task-status{font-size:11px;color:#35413f;min-height:15px}
+.quote-sample{background:white;border-radius:4px;padding:8px;margin-top:12px;font:12px/1.4 Arial}
+.quote-sample p{margin:5px 0}.quote-sample small{font-size:10px;color:#555}
+.task-form :focus-visible{outline:2px solid #1368ce;outline-offset:2px}
+.printed-project .printed-art{min-width:0}.dex-preview{max-width:560px}
+@media(max-width:620px){.printed-number{padding-right:30px}.task-canvas{padding:8px}}
+.project-image-original{display:block;min-width:0;max-width:100%;width:100%;cursor:zoom-in;text-decoration:none!important;position:relative}
+.project-image-original>img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;filter:none;image-rendering:auto}
+.project-image-original:focus-visible{outline:2px solid #d6b299;outline-offset:3px}
+.printed-project .native-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.printed-project .chain-pair{grid-template-columns:minmax(0,1fr)}
+/* Keep the photographic pixels free of decorative glare and image scaling. */
+.printed-project .dex-preview{position:relative;isolation:isolate}
 </style>
+<script>
+  document.querySelectorAll('.quiz-sample').forEach(sample => {
+    const buttons = Array.from(sample.querySelectorAll<HTMLButtonElement>('[data-answer]'));
+    const score = sample.querySelector('.quiz-score');
+    const result = sample.querySelector('.quiz-result');
+    const reset = sample.querySelector<HTMLButtonElement>('.quiz-reset');
+    if (!score || !result || !reset) return;
+    buttons.forEach(button => button.addEventListener('click', () => {
+      const correct = button.dataset.answer === 'true';
+      score.textContent = correct ? '1' : '0';
+      result.textContent = correct ? 'Correct!' : 'The answer is WebSocket.';
+      buttons.forEach(option => { option.disabled = true; option.setAttribute('aria-pressed', String(option === button)); });
+      reset.hidden = false;
+      reset.focus();
+    }));
+    reset.addEventListener('click', () => {
+      buttons.forEach(option => { option.disabled = false; option.setAttribute('aria-pressed','false'); });
+      score.textContent = '0'; result.textContent = 'Choose an answer'; reset.hidden = true; buttons[0]?.focus();
+    });
+  });
+
+  document.querySelectorAll<HTMLFormElement>('.task-form').forEach(form => {
+    const status = form.querySelector('.task-status');
+    const swatches = Array.from(form.querySelectorAll<HTMLButtonElement>('.swatches button'));
+    const clear = () => swatches.forEach(button => button.setAttribute('aria-pressed','false'));
+    swatches.forEach(button => button.addEventListener('click', () => {
+      clear(); button.setAttribute('aria-pressed','true');
+    }));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (status) status.textContent = 'Local preview only — no task saved.';
+    });
+    form.addEventListener('reset', () => {
+      clear(); if (status) status.textContent = '';
+    });
+  });
+</script>
