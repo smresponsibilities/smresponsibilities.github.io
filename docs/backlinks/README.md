@@ -63,6 +63,7 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 51 supplement: framework and app directory screening](batch-51-framework-and-app-directory-screening.md): 11 new routes, related publisher family and paid-link exclusions.
 - [Batch 52: developer tools and PWA screening](batch-52-developer-tools-and-pwa-screening.md): 15 screened routes, first-party eligibility, reciprocal exclusions and retrieval blockers.
 - [Batch 53: PWA and developer-tool screening](batch-53-pwa-and-developer-tool-screening.md): 13 new routes, sister directory consolidation and eligibility evidence.
+- [Batch 53 supplement: design gallery screening](batch-53-design-gallery-screening.md): 16 new routes, portfolio and ecommerce scope, reciprocal-link exclusions.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
