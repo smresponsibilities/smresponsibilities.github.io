@@ -18,6 +18,8 @@ Read [DISCOVERY.md](DISCOVERY.md) for targeted gap questions, plain-text/Markdow
 ## Numeric prose source review
 When numeric claims require source review, use `node metric_text_cli.mjs PRIVATE_PACKET.json` after independent evidence collection; see [DISCOVERY.md](DISCOVERY.md). This is advisory and deliberately flags some valid paraphrases. It never substitutes for the source, fact contract, or approval pin. See [V17-RESULTS.md](V17-RESULTS.md) for the actual upstream module comparison and trade-offs.
 
+Optional: run `node metric_semantic_cli.mjs PRIVATE_PACKET.json` to distinguish narrow numeric notation equivalence, potential aliases and unresolved wording. Every V17 REVIEW remains REVIEW. Never use aliases or formatting similarity to approve a claim. See [V18-RESULTS.md](V18-RESULTS.md).
+
 ## DOCX preflight
 Run `python scripts/docx_check.py PRIVATE.docx --expected PRIVATE_MANIFEST.json` for direct OOXML structure, reading order, hyperlinks and formatting-risk cues. Reproduce with `python scripts/docx_check.py --selftest`. A successful XML check is not a rendered page or an ATS result; use the PDF and visual gates separately.
 
