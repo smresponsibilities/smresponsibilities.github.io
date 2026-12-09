@@ -135,3 +135,9 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 - [Batch 66: 1,000 research-route checkpoint](batch-66-thousand-route-checkpoint.md): 28 new screens; 963 provisional groups, no ready or acquired backlinks.
 
 - [Batch 67: owner-review qualification](batch-67-owner-review-qualification.md): all 13 gates rechecked; FindOpenSource objective star threshold exclusion; 12 remain conditional.
+
+## Expanded research goal — 10,000 routes
+
+Owner updated the goal after batch 67. Continue sequential IDs from the actual register. Separate individually screened routes, provisional channel groups, active secondary seeds, ready opportunities and acquired links. The historical 1,000-route milestone and original CSV remain intact. New seed sources must be separately logged with provenance and deduplication; no automatic promotion or count inflation.
+
+- [Batch 68: specialist editorial expansion](batch-68-specialist-editorial-expansion.md): 27 screens, shared publisher grouping and blocked access documented.

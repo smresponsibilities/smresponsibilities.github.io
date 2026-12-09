@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "c7bcca535c166d28e71ba460d3d8e6f0c8c831af",
+  "source_head": "783bfa76cd8904e0c149a2817f8e76bb140aa000",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1000,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups).",
-    "normalized_channel_groups": 963,
+    "extracted_route_records": 1027,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers).",
+    "normalized_channel_groups": 987,
     "states": {
       "qualification_pending": 292,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 95,
       "excluded_current_route": 156,
-      "editorial_hold": 172,
+      "editorial_hold": 192,
       "research_only": 240,
-      "execution_blocked": 30,
+      "execution_blocked": 37,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -2950,6 +2950,81 @@
     ],
     "launchit.site": [
       "R1000"
+    ],
+    "osnews.com": [
+      "R1001"
+    ],
+    "lwn.net": [
+      "R1002"
+    ],
+    "lxer.com": [
+      "R1003"
+    ],
+    "ubuntuhandbook.org": [
+      "R1004"
+    ],
+    "linuxhint.com": [
+      "R1005"
+    ],
+    "linuxjournal.com": [
+      "R1006"
+    ],
+    "opensourceforu.com": [
+      "R1007"
+    ],
+    "ghacks.net": [
+      "R1008"
+    ],
+    "betanews.com": [
+      "R1009"
+    ],
+    "neowin.net": [
+      "R1010"
+    ],
+    "futureplc.com": [
+      "R1011",
+      "R1014",
+      "R1015"
+    ],
+    "9to5-network": [
+      "R1012",
+      "R1018"
+    ],
+    "droid-life.com": [
+      "R1013"
+    ],
+    "macworld.com": [
+      "R1016"
+    ],
+    "macrumors.com": [
+      "R1017"
+    ],
+    "softwaresaga.com": [
+      "R1019"
+    ],
+    "windowsmode.com": [
+      "R1020"
+    ],
+    "distrowatch.com": [
+      "R1021"
+    ],
+    "9to5linux.com": [
+      "R1022"
+    ],
+    "linuxconfig.org": [
+      "R1023"
+    ],
+    "androidpolice.com": [
+      "R1024"
+    ],
+    "androidheadlines.com": [
+      "R1025"
+    ],
+    "howtogeek.com": [
+      "R1026"
+    ],
+    "xda-developers.com": [
+      "R1027"
     ]
   },
   "records": [
@@ -20689,6 +20764,465 @@
       "latest_qualification_source": "docs/backlinks/batch-66-thousand-route-checkpoint.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0610"
+    },
+    {
+      "id": "R1001",
+      "channel": "OSNews",
+      "channel_group": "osnews.com",
+      "intake_url": "https://www.osnews.com/submit/",
+      "intake_host": "osnews.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Live news submission form requests name, email, title, topic and article content. OS and development topics fit real Clickless engineering news; not a guaranteed listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live news submission form requests name, email, title, topic and article content. OS and development topics fit real Clickless engineering news; not a guaranteed listing.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1002",
+      "channel": "LWN",
+      "channel_group": "lwn.net",
+      "intake_url": "https://lwn.net/op/AuthorGuide.lwn",
+      "intake_host": "lwn.net",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Author guidelines invite timely free-software reporting and technical features with detailed pitch; not generic how-tos. Requires real news and expertise.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Author guidelines invite timely free-software reporting and technical features with detailed pitch; not generic how-tos. Requires real news and expertise.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1003",
+      "channel": "LXer",
+      "channel_group": "lxer.com",
+      "intake_url": "https://lxer.com/",
+      "intake_host": "lxer.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Live GNU/Linux and FOSS news aggregator with registration and dated external articles; exact submission rules not confirmed. Only genuine news.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live GNU/Linux and FOSS news aggregator with registration and dated external articles; exact submission rules not confirmed. Only genuine news.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1004",
+      "channel": "UbuntuHandbook",
+      "channel_group": "ubuntuhandbook.org",
+      "intake_url": "https://ubuntuhandbook.org/",
+      "intake_host": "ubuntuhandbook.org",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Live Ubuntu news and tutorials; potential DIYPets Linux installation coverage if tested on Ubuntu. Public submission terms not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live Ubuntu news and tutorials; potential DIYPets Linux installation coverage if tested on Ubuntu. Public submission terms not established.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1005",
+      "channel": "Linux Hint",
+      "channel_group": "linuxhint.com",
+      "intake_url": "https://linuxhint.com/",
+      "intake_host": "linuxhint.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Live programming and Linux tutorials, including Python, shell and Ubuntu installation. Original technical tutorial angle; no free guest intake established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live programming and Linux tutorials, including Python, shell and Ubuntu installation. Original technical tutorial angle; no free guest intake established.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1006",
+      "channel": "Linux Journal",
+      "channel_group": "linuxjournal.com",
+      "intake_url": "https://www.linuxjournal.com/aboutus/FAQ",
+      "intake_host": "linuxjournal.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official FAQ invites news items via contact; desktop, programming and privacy topics. Genuine Linux release evidence needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ invites news items via contact; desktop, programming and privacy topics. Genuine Linux release evidence needed.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1007",
+      "channel": "Open Source For You",
+      "channel_group": "opensourceforu.com",
+      "intake_url": "https://www.opensourceforu.com/write-for-open-source-for-you/",
+      "intake_host": "opensourceforu.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official contributor page invites subject experts to write original articles; potential India-focused Rust/accessibility engineering story; no guaranteed author backlink.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contributor page invites subject experts to write original articles; potential India-focused Rust/accessibility engineering story; no guaranteed author backlink.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1008",
+      "channel": "gHacks",
+      "channel_group": "ghacks.net",
+      "intake_url": "https://www.ghacks.net/contact-us/",
+      "intake_host": "ghacks.net",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official editorial contact page reviewed Nov 21 2026 explicitly accepts news tips and review requests with primary source, version and OS; publication discretionary. Potential Clickless or OmniScrobbler release.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editorial contact page reviewed Nov 21 2026 explicitly accepts news tips and review requests with primary source, version and OS; publication discretionary. Potential Clickless or OmniScrobbler release.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1009",
+      "channel": "BetaNews",
+      "channel_group": "betanews.com",
+      "intake_url": "https://betanews.com/",
+      "intake_host": "betanews.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active software and Linux/Windows news publication with contact navigation. No exact editorial intake or link policy confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active software and Linux/Windows news publication with contact navigation. No exact editorial intake or link policy confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1010",
+      "channel": "Neowin",
+      "channel_group": "neowin.net",
+      "intake_url": "https://www.neowin.net/contact/apply/",
+      "intake_host": "neowin.net",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official writer application links separate news-tip intake. Staff application is not a backlink submission; only pitch independently newsworthy release.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official writer application links separate news-tip intake. Staff application is not a backlink submission; only pitch independently newsworthy release.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1011",
+      "channel": "Windows Central",
+      "channel_group": "futureplc.com",
+      "intake_url": "https://www.windowscentral.com/",
+      "intake_host": "windowscentral.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Live Windows software publication; footer explicitly identifies Future US Inc. Consider tested Windows keyboard-accessibility feature, no verified open intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live Windows software publication; footer explicitly identifies Future US Inc. Consider tested Windows keyboard-accessibility feature, no verified open intake.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1012",
+      "channel": "9to5Google",
+      "channel_group": "9to5-network",
+      "intake_url": "https://9to5google.com/",
+      "intake_host": "9to5google.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active Android/Google publication; sister brand 9to5Mac and 9to5 network corroborated by publisher about and author page. Cat Caller only if genuine Android news.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active Android/Google publication; sister brand 9to5Mac and 9to5 network corroborated by publisher about and author page. Cat Caller only if genuine Android news.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1013",
+      "channel": "Droid Life",
+      "channel_group": "droid-life.com",
+      "intake_url": "https://www.droid-life.com/",
+      "intake_host": "droid-life.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active Android news and device guidance; genuine Android-specific story required, no free listing intake confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active Android news and device guidance; genuine Android-specific story required, no free listing intake confirmed.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1014",
+      "channel": "TechRadar",
+      "channel_group": "futureplc.com",
+      "intake_url": "https://www.techradar.com/",
+      "intake_host": "techradar.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active technology review publication; footer confirms Future US Inc. No generic directory intake; separate editorial from affiliate/commercial routes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active technology review publication; footer confirms Future US Inc. No generic directory intake; separate editorial from affiliate/commercial routes.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1015",
+      "channel": "Tom's Guide",
+      "channel_group": "futureplc.com",
+      "intake_url": "https://www.tomsguide.com/",
+      "intake_host": "tomsguide.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active technology guides/reviews; footer confirms Future US Inc. Genuine software utility editorial angle only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active technology guides/reviews; footer confirms Future US Inc. Genuine software utility editorial angle only.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1016",
+      "channel": "Macworld",
+      "channel_group": "macworld.com",
+      "intake_url": "https://www.macworld.com/",
+      "intake_host": "macworld.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Active macOS/iOS coverage; consider released native app only. Ownership reconciliation and editor intake pending.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active macOS/iOS coverage; consider released native app only. Ownership reconciliation and editor intake pending.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1017",
+      "channel": "MacRumors",
+      "channel_group": "macrumors.com",
+      "intake_url": "https://www.macrumors.com/",
+      "intake_host": "macrumors.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official site header explicitly offers email/anonymous news-tip form. Real Apple ecosystem news only; no directory.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official site header explicitly offers email/anonymous news-tip form. Real Apple ecosystem news only; no directory.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1018",
+      "channel": "9to5Mac",
+      "channel_group": "9to5-network",
+      "intake_url": "https://9to5mac.com/about/",
+      "intake_host": "9to5mac.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official about identifies 9to5 family and author page identifies shared publisher; macOS/iOS launch editorial angle only, partner posts not pursued.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official about identifies 9to5 family and author page identifies shared publisher; macOS/iOS launch editorial angle only, partner posts not pursued.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1019",
+      "channel": "SoftwareSaga",
+      "channel_group": "softwaresaga.com",
+      "intake_url": "https://softwaresaga.com/submit/",
+      "intake_host": "softwaresaga.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official submit page invites sourced software news tips and independently checks before publication; no publication guarantee. Potential verified OSS release.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official submit page invites sourced software news tips and independently checks before publication; no publication guarantee. Potential verified OSS release.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1020",
+      "channel": "Windows Mode",
+      "channel_group": "windowsmode.com",
+      "intake_url": "https://www.windowsmode.com/write-for-us/",
+      "intake_host": "windowsmode.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine editorial news hook, exact owned target, native/historical duplicate, peer link destination and attributes, and owner authorization; no paid or promotional pitch.",
+      "source_evidence": "Official contributor page invites Windows PC guides, app and software reviews; genuine tested technical article rather than promotional backlink.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contributor page invites Windows PC guides, app and software reviews; genuine tested technical article rather than promotional backlink.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1021",
+      "channel": "DistroWatch",
+      "channel_group": "distrowatch.com",
+      "intake_url": "https://distrowatch.com/",
+      "intake_host": "distrowatch.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; Fedora wiki lists historical contact but not current first-party intake. Do not assume distribution-only project fit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; Fedora wiki lists historical contact but not current first-party intake. Do not assume distribution-only project fit.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1022",
+      "channel": "9to5Linux",
+      "channel_group": "9to5linux.com",
+      "intake_url": "https://9to5linux.com/",
+      "intake_host": "9to5linux.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; LXer current news feed references this publication. No accessible first-party intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; LXer current news feed references this publication. No accessible first-party intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1023",
+      "channel": "LinuxConfig",
+      "channel_group": "linuxconfig.org",
+      "intake_url": "https://linuxconfig.org/",
+      "intake_host": "linuxconfig.org",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible. No current first-party editorial policy established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible. No current first-party editorial policy established.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1024",
+      "channel": "Android Police",
+      "channel_group": "androidpolice.com",
+      "intake_url": "https://www.androidpolice.com/",
+      "intake_host": "androidpolice.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; secondary feed references not evidence of current intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; secondary feed references not evidence of current intake.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1025",
+      "channel": "Android Headlines",
+      "channel_group": "androidheadlines.com",
+      "intake_url": "https://www.androidheadlines.com/",
+      "intake_host": "androidheadlines.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; no current first-party intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; no current first-party intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1026",
+      "channel": "How-To Geek",
+      "channel_group": "howtogeek.com",
+      "intake_url": "https://www.howtogeek.com/",
+      "intake_host": "howtogeek.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; no first-party editorial intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; no first-party editorial intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R1027",
+      "channel": "XDA",
+      "channel_group": "xda-developers.com",
+      "intake_url": "https://www.xda-developers.com/",
+      "intake_host": "xda-developers.com",
+      "source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Obtain accessible first-party page, verify scope and intake before any qualification.",
+      "source_evidence": "Direct retrieval inaccessible; no first-party editorial intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval inaccessible; no first-party editorial intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-68-specialist-editorial-expansion.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
