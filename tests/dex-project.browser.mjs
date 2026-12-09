@@ -1,0 +1,54 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync, mkdirSync } from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+
+test('approved DEX screenshot is local, branded and exclusive to the DEX card', async () => {
+  const root = path.resolve('dist');
+  const server = createServer((req, res) => {
+    const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    let file = path.resolve(root, '.' + pathname);
+    if (pathname.endsWith('/')) file = path.join(file, 'index.html');
+    if (!file.startsWith(root + path.sep) || !existsSync(file)) {
+      res.writeHead(404).end(); return;
+    }
+    const type = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.json': 'application/json', '.woff2': 'font/woff2' }[path.extname(file)] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': type }).end(readFileSync(file));
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined, headless: true });
+    mkdirSync('.scratch/dex-project', { recursive: true });
+    for (const route of ['/', '/projects/']) {
+      for (const width of [390, 1440]) {
+        const page = await browser.newPage({ viewport: { width, height: 1000 }, reducedMotion: 'reduce' });
+        await page.route('**/*', r => new URL(r.request().url()).hostname === '127.0.0.1' ? r.continue() : r.abort());
+        await page.goto('http://127.0.0.1:' + server.address().port + route, { waitUntil: 'domcontentloaded' });
+        const card = page.locator('.printed-project').filter({ has: page.locator('.dex-preview') });
+        assert.equal(await card.count(), 1, route);
+        assert.equal(await card.getAttribute('data-project-name'), "SM'S DEX");
+        assert.equal(await page.locator('.printed-project:not([data-project-name="SM\'S DEX"]) .dex-preview').count(), 0);
+        const image = card.locator('.dex-preview > img');
+        await card.scrollIntoViewIfNeeded();
+        await image.evaluate(img => img.decode());
+        const details = await image.evaluate(img => ({ width: img.naturalWidth, height: img.naturalHeight, src: img.currentSrc, alt: img.alt, box: img.getBoundingClientRect().width }));
+        assert.ok(details.width > 0 && details.height > 0);
+        assert.ok(details.src.includes('/_astro/') && details.src.includes('.webp'));
+        assert.match(details.alt, /Pokédex/);
+        assert.ok(details.box > 100 && details.box <= width);
+        const logo = card.locator('.dex-preview figcaption img');
+        await logo.evaluate(img => img.decode());
+        assert.equal(await logo.getAttribute('src'), '/favicon-sm-complete.svg');
+        if (width === 390) assert.equal(await card.locator('.printed-body').evaluate(e => getComputedStyle(e).gridTemplateColumns.split(' ').length), 1);
+        await card.screenshot({ path: '.scratch/dex-project/' + (route === '/' ? 'home' : 'projects') + '-' + width + '.png' });
+        await page.close();
+      }
+    }
+  } finally {
+    await browser?.close();
+    await new Promise(resolve => server.close(resolve));
+  }
+});
