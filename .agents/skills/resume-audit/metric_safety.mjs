@@ -65,11 +65,11 @@ export function inspectMetricSafety(sites,evidence){
   }
   const priority=reasons.length?'UNRESOLVED':row.priority;
   const relation=reasons.length?'ABSTAIN':row.relation;
-  return {...row,legacyPriority:row.priority,legacyRelation:row.relation,priority,relation,guardReasons:reasons,effectiveState:reasons.length?'REVIEW':row.state};
+  return {...row,legacyPriority:row.priority,legacyRelation:row.relation,priority,relation,guardReasons:reasons,effectiveState:reasons.length||row.wordReview?'REVIEW':row.state};
  });
  return {...base,rows,legacyQuantityCounts:base.quantityCounts,legacyRelationCounts:base.relationCounts,
   quantityCounts:{notation:rows.filter(r=>r.priority==='QUANTITY NOTATION REVIEW').length,unresolved:rows.filter(r=>r.priority==='UNRESOLVED').length,wordReview:rows.filter(r=>r.wordReview).length},
   relationCounts:{entailment:rows.filter(r=>r.relation==='ENTAILMENT').length,contradiction:rows.filter(r=>r.relation==='CONTRADICTION').length,abstain:rows.filter(r=>r.relation==='ABSTAIN').length},
   guardCounts:{guarded:rows.filter(r=>r.guardReasons.length>0).length,review:rows.filter(r=>r.effectiveState==='REVIEW').length},
-  safetyLimitations:'Narrow context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
+  safetyLimitations:'Narrow context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Word-only numeric cues also remain REVIEW. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
 }
