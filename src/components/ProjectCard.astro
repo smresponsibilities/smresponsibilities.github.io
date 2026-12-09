@@ -1,7 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import dexPreview from '../assets/project-previews/dex-preview.png';
+
 interface Props { name: string; stack: string; number: string; }
 const { name, stack, number } = Astro.props;
 const caller = name.toLowerCase().includes('productivity caller');
+const dex = name === "SM'S DEX";
 const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.max(0, Number(number) - 1) % 6];
 ---
 <article class="project-card printed-project" data-project-name={name}>
@@ -10,10 +14,10 @@ const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.ma
     <h3>{name}</h3><span class="printed-number">PROJECT<strong>{number}</strong></span>
   </header>
   <div class="printed-body">
-    <div class:list={['printed-art', { 'caller-art': caller }]} aria-hidden="true">
-      <span class="printed-art-number">{number}</span>
-      {caller ? <><div class="printed-wave">▎▍▌▊▌▍▎</div><div class="printed-phone"><div class="printed-phone-bar">09:41 <span>5G · 100%</span></div><div class="printed-phone-screen"><span class="printed-focus">FOCUS OVERRIDE</span><span class="printed-call-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3 4 5c-2 5 10 17 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2Z"/></svg></span><strong>Deep Work Block</strong><small>Priority 1 · Ringing…</small><span class="printed-answer">ANSWER CALL</span></div></div></> : <div class="printed-console"><div class="printed-console-bar"><i></i><i></i><i></i></div><img src="/favicon-sm-complete.svg" alt="" width="64" height="64" /><strong>{name}</strong><span>{stack}</span><div class="printed-code-lines"><b></b><b></b><b></b><b></b></div></div>}
-      <span class="printed-art-caption">{name} / {stack.split('/')[0]}</span>
+    <div class:list={['printed-art', { 'caller-art': caller, 'dex-art': dex }]} aria-hidden={dex ? undefined : 'true'}>
+      <span class="printed-art-number" aria-hidden="true">{number}</span>
+      {dex ? <figure class="dex-preview"><Image src={dexPreview} alt="SM’s DEX portfolio in its red Kanto Pokédex theme, showing the profile, moves and encounters menu" width={960} widths={[480, 960, 1440]} sizes="(max-width: 620px) 90vw, (max-width: 1100px) 44vw, 520px" format="webp" loading="lazy" decoding="async" /><figcaption><img src="/favicon-sm-complete.svg" alt="" width="20" height="20" /><span>SM'S DEX · KANTO THEME</span></figcaption></figure> : caller ? <><div class="printed-wave">▎▍▌▊▌▍▎</div><div class="printed-phone"><div class="printed-phone-bar">09:41 <span>5G · 100%</span></div><div class="printed-phone-screen"><span class="printed-focus">FOCUS OVERRIDE</span><span class="printed-call-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3 4 5c-2 5 10 17 15 15l2-3-5-3-2 2c-3-1-5-3-6-6l2-2Z"/></svg></span><strong>Deep Work Block</strong><small>Priority 1 · Ringing…</small><span class="printed-answer">ANSWER CALL</span></div></div></> : <div class="printed-console"><div class="printed-console-bar"><i></i><i></i><i></i></div><img src="/favicon-sm-complete.svg" alt="" width="64" height="64" /><strong>{name}</strong><span>{stack}</span><div class="printed-code-lines"><b></b><b></b><b></b><b></b></div></div>}
+      {!dex && <span class="printed-art-caption">{name} / {stack.split('/')[0]}</span>}
     </div>
     <div class="printed-paper">
       <p class="printed-meta">{stack}<span>SHIVAM MAHAJAN</span></p>
@@ -35,4 +39,10 @@ const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.ma
 .editorial .grid:has(>.printed-project){grid-template-columns:minmax(0,1fr);gap:28px}.project-grid:has(>.printed-project){gap:28px}
 .printed-features{border-top:1px solid #c9c0b1;border-bottom:1px solid #c9c0b1;margin:18px 0}.printed-features>div{display:flex;gap:15px;padding:15px 0}.printed-features>div+div{border-top:1px solid #c9c0b1}.printed-features span{font:9px/1.8 monospace;color:#765a40}.printed-features p{font:12px/1.7 Arial,sans-serif!important;margin:0!important}.printed-features strong{color:#35413f}
 @media(max-width:620px){.printed-project.site-card,.printed-project{padding:8px!important;border-radius:12px}.printed-header{padding:9px 6px 14px!important;gap:9px;min-height:58px}.printed-header img{width:25px;height:25px}.printed-header h3{font-size:19px!important}.printed-number{padding-right:40px;font-size:7px}.printed-number strong{font-size:20px}.printed-body{grid-template-columns:35% 65%;min-height:320px}.printed-art{padding:24px 8px 40px}.printed-paper{padding:22px 14px}.printed-meta{font-size:8px!important;display:block;margin-bottom:15px!important}.printed-meta span{display:none}.printed-headline{font-size:27px!important;margin-bottom:18px!important}.printed-details{font-size:12px;line-height:1.65}.printed-details p{margin-bottom:14px!important}.printed-details a{font-size:11px!important}.printed-details .project-link{font-size:11px!important;padding:7px;gap:5px}.printed-phone{width:88px;height:185px;border-width:2px;border-radius:16px;padding:10px 4px}.printed-phone-bar{font-size:5px}.printed-phone-screen{height:150px}.printed-focus{font-size:4px;padding:2px}.printed-call-icon{width:27px;height:27px;margin:18px 0 8px;font-size:16px}.printed-phone-screen strong{font-size:7px}.printed-phone-screen small{font-size:5px}.printed-answer{font-size:5px;padding:7px 8px;margin-top:18px}.printed-wave{font-size:14px;left:8px;top:14px}.printed-art-number{font-size:48px;right:4px}.printed-art-caption{font-size:6px;left:7px;right:7px;bottom:12px}.printed-footer{font-size:6px;padding:15px 0 5px 76px}.printed-flowers img{width:110px;height:110px}.printed-flowers .flower-tr{top:-25px;right:-25px}.printed-flowers .flower-bl{bottom:-34px;left:-25px}.printed-console{padding:10px 7px;gap:12px}.printed-console img{width:38px;height:38px}.printed-console strong{font-size:16px}.printed-console>span{font-size:7px;overflow-wrap:anywhere}}
+.printed-art.dex-art{padding:32px 14px 46px}
+.dex-preview{position:relative;width:100%;min-width:0;max-width:560px;margin:0!important}
+.dex-preview>img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid #c5b29166;border-radius:5px;box-shadow:8px 12px 26px #08141688}
+.dex-preview figcaption{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:#e2d3be;font:10px/1.5 monospace;letter-spacing:.04em}
+.dex-preview figcaption img{flex:none;width:20px;height:20px}
+@media(max-width:620px){.printed-project .printed-body{grid-template-columns:minmax(0,1fr)}.printed-project .printed-art{min-height:200px}.printed-project .printed-console{max-width:220px;padding:14px 18px 20px;gap:12px}.printed-project .printed-console strong{font-size:20px}.printed-project .printed-console>span{font-size:10px}.printed-project .printed-phone{width:130px;height:235px}.printed-project .printed-phone-screen{height:194px}.printed-art.dex-art{padding:20px 12px 36px}.dex-preview figcaption{font-size:9px}}
 </style>

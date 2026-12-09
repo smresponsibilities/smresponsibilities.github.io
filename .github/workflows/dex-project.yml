@@ -1,0 +1,35 @@
+name: DEX project card checks
+on:
+  pull_request:
+    paths:
+      - 'src/components/ProjectCard.astro'
+      - 'src/assets/project-previews/**'
+      - 'src/pages/index.astro'
+      - 'src/pages/projects/**'
+      - 'tests/dex-project.browser.mjs'
+      - '.github/workflows/dex-project.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify actual image and responsive cards
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome || command -v chromium)"
+          test -n "$CHROMIUM_PATH"
+          node --test tests/dex-project.browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dex-project-card-screenshots
+          path: .scratch/dex-project/*.png
+          if-no-files-found: ignore
