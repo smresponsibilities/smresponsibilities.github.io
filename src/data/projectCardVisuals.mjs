@@ -55,6 +55,9 @@ export function buildProjectVisuals(root = process.cwd()) {
       cards[name] = {number,art};
     }
   }
+  // Native QA evidence for the standalone Clickless simulator, not a card redesign.
+  const clicklessNative = 'clickless-native-settings.png';
+  images.set(clicklessNative, readFileSync(join(root, 'docs/project-card-review/fresh-captures', clicklessNative)));
   if (Object.keys(cards).length !== 15) throw new Error('Expected 15 project cards');
   return {cards,images};
 }

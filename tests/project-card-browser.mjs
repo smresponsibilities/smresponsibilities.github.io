@@ -183,7 +183,8 @@ try {
     // Actual evidence follows the simulator, not the other way around.
     const simulatorPages = [
       {route:'/wordle-simulator/',anchor:'#grid-container',images:[['014-wordle-wasm.png',2560,1700]]},
-      {route:'/productivity-caller-simulator/',anchor:'#simulator',images:[['v1.png',1080,2340],['catcaller-home-original.png',1080,2340]]}
+      {route:'/productivity-caller-simulator/',anchor:'#simulator',images:[['v1.png',1080,2340],['catcaller-home-original.png',1080,2340]]},
+      {route:'/clickless/',anchor:'#lab',images:[['clickless-native-settings.png',960,788]]}
     ];
     for(const entry of simulatorPages){
       await page.goto(base+entry.route,{waitUntil:'domcontentloaded'});

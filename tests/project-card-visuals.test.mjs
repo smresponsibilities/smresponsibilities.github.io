@@ -90,3 +90,13 @@ test('five approved fresh captures preserve source bytes, dimensions, original l
   assert.match(cards.Clickless.art,/v13\.gif/);
   assert.match(cards['Shopify Insights'].art,/v5\.svg/);
 });
+
+
+test('native Clickless simulator evidence is the exact macOS QA capture',async()=>{
+  const {createHash}=await import('node:crypto');
+  const {images}=buildProjectVisuals();
+  const bytes=images.get('clickless-native-settings.png');
+  assert.ok(bytes);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),'6a6e50ce9c0958e50398601a8a966b04b2305a54f64895baf2f2a63062af1532');
+  assert.equal(bytes.readUInt32BE(16),960);assert.equal(bytes.readUInt32BE(20),788);
+});
