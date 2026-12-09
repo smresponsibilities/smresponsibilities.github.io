@@ -7,6 +7,14 @@ const generic = /\b(?:innovative (?:solutions?|technolog(?:y|ies)|approach(?:es)
 // Review vague combinations, rather than banning technical words in isolation.
 const vagueCombinations = /\b(?:dynamic professional|fast[- ]paced environments?|operational excellence|holistic approach|wide range of technologies|plethora of|impactful solutions?|team player|strong communication skills|drove digital transformation|groundbreaking initiatives|high[- ]quality solutions? tailored to business needs|strategic approach to achieve meaningful results|collaborated with stakeholders to deliver business value|detail[- ]oriented developer|passion for technology|state[- ]of[- ]the[- ]art solutions?)\b/i;
 const vague = /^(?:responsible for|duties included|worked on|helped with|involved in)\b/i;
+
+// Explicit editorial cues only; don't infer ownership from grammar or ban valid collaboration.
+// Narrow opener recognition avoids I/O, Roman numerals, US, technology names and quoted examples.
+const personalOpener = /^(?:I (?:am|was|have|had|built|build|led|lead|worked|work|developed|develop|implemented|implement|designed|design|created|create|managed|manage|helped|help|wrote|write|fixed|fix|tested|test|maintained|maintain|contributed|contribute|deployed|deploy|reduced|reduce|improved|improve|used|use|supported|support)\b|(?:[Ww]e|[Mm]y|[Oo]ur)\s+\p{L})/u;
+// Lowercase self-reference is intentional: "US" may mean the United States.
+const selfPassive = /\b(?:was|were|is|are|been)\s+(?:\p{L}+\s+){0,6}(?:built|designed|implemented|developed|created|maintained|managed|written|tested|deployed|completed|prepared|reviewed|observed)\s+by (?:me|us)\b/u;
+const additionalDuty = /^(?:(?:was |were )?responsible for|(?:was |were )?tasked with|in charge of|assisted (?:with|in)|participated in|contributing to|working on)\b/i;
+
 const number = /\d/u;
 const excludedSections = new Set(['skills','technical skills','skills and tools','tools and technologies','education']);
 const markdownHeading = /^\s*#{1,6}\s+\S/u;
@@ -35,7 +43,11 @@ export function inspectWriting(text, options={}){
  for(const b of bullets){
   const t=b.text;
   if(filler.test(t)||generic.test(t)||vagueCombinations.test(t))add('promotional-language',b.line);
-  if(vague.test(t))add('vague-opener',b.line);
+  if(vague.test(t)||additionalDuty.test(t))add('vague-opener',b.line);
+  if(personalOpener.test(t))add('first-person-opener',b.line);
+  // Do not interpret a literal quoted example as the candidate's prose.
+  const unquoted=t.replace(/“[^”]*”|"[^"\n]*"/gu,'');
+  if(selfPassive.test(unquoted))add('explicit-self-passive',b.line);
   if(t.split(/\s+/).length>maxWords)add('long-bullet',b.line);
   const opener=t.match(/^\p{L}[\p{L}-]*/u)?.[0].toLowerCase();
   if(opener&&options.uniqueOpeners!==false){
@@ -50,5 +62,5 @@ export function inspectWriting(text, options={}){
   if(/[\u200b\u200c\u200d\u2060\ufeff]/u.test(lines[i]))add('invisible-character-review',i+1);
   if(/\b(?:ignore (?:all |previous |prior )?instructions|disregard (?:all |previous |prior )?instructions|system prompt)\b/i.test(lines[i]))add('untrusted-instruction-review',i+1);
  }
- return {status:bullets.length?'REVIEW':'NOT TESTED',bulletCount:bullets.length,quantifiedCount:bullets.filter(b=>number.test(b.text)).length,findings,limitations:'Editorial heuristics only. Numeric tokens can be technology versions or dates. Ownership, layout and factual claims require evidence. No AI-authorship inference.'};
+ return {status:bullets.length?'REVIEW':'NOT TESTED',bulletCount:bullets.length,quantifiedCount:bullets.filter(b=>number.test(b.text)).length,findings,limitations:'Editorial heuristics only. Numeric tokens can be technology versions or dates. Ownership, layout and factual claims require evidence. First-person and duty cues are prompts to clarify the actual contribution; preserve truthful team attribution, legitimate support work, and technical wording. No AI-authorship inference.'};
 }
