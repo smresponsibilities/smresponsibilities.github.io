@@ -546,19 +546,20 @@
         "rel": "noopener",
         "metadata": "canonical https://toolcommons.org; robots unknown"
       },
-      "next_gate": "Verify complete dependency/network runtime, actual export, applicable GPL and third-party asset rights, full issue history and maintainer responsiveness. Do not assert checklist or open issue yet.",
+      "next_gate": "Run existing test and deployed exact URL synthetic export/network trace, verify applicable license and rights, history and maintainer throughput.",
       "source_evidence": "| [Tool Commons](https://toolcommons.org/) | Flight Sun Tracker or card animator | Merview direct external link in parsed page. Requires OSI license, local-first, static hosting, no login, no ads/tracking except anonymous aggregate analytics, single purpose. Verify actual client/network behavior before GitHub intake. | H |",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Exact single-purpose candidate LinkedIn Business Card Animator. Live self-canonical editor, source uses browser object URLs, File and explicit native sharing; sampled studio/video/GIF/index files no fetch/sendBeacon/XHR/WebSocket calls found by keyword scan. Official GitHub issue checklist requires OSI license, no login, local-first, no ads/tracking, static hostable, single purpose. Repository one star, last push Dec 2 2025, 80 returned issues with no own alias match; recent submissions open. Maintainer throughput unproven.",
+      "qualification": "Exact single-purpose candidate LinkedIn Business Card Animator. Live self-canonical editor, source uses browser object URLs, File and explicit native sharing; sampled studio/video/GIF/index files no fetch/sendBeacon/XHR/WebSocket calls found by keyword scan. Official GitHub issue checklist requires OSI license, no login, local-first, no ads/tracking, static hostable, single purpose. Repository one star, last push Dec 2 2025, 80 returned issues with no own alias match; recent submissions open. Maintainer throughput unproven. Batch 28: Existing browser test blob 8bb938cd19b75208ac6e79bdc25fb3b84f6bf4a3 inspected: crop, GIF/video/PNG, request and WebSocket assertions, mobile. Not executed; frozen HEAD push workflow lookup empty.",
       "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
       "evidence_urls": [
         "https://toolcommons.org/",
         "https://github.com/ToolCommons/toolcommons.github.io/issues/new?template=submit-tool.md",
         "https://github.com/smresponsibilities/smresponsibilities.github.io/tree/main/public/linkedin-business-card-animation",
-        "https://shivammahajan.com/linkedin-business-card-animation/"
+        "https://shivammahajan.com/linkedin-business-card-animation/",
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/blob/f981d10bccb0f5ed284bf85ba869c9b2fb43b468/tests/card-animator.browser.mjs"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-20-browser-tool-qualification.md",
+      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
       "latest_qualification_date": "2026-12-09"
     },
     {
@@ -3392,13 +3393,18 @@
       "source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Verify exact standalone tool source/build and runtime eligibility; Astro homepage not presumed eligible. Confirm free terms, raw anchors and duplicates.",
+      "next_gate": "Confirm standalone runtime/build eligibility, actual deployed export, account/free intake, raw peer anchors and native duplicates.",
       "source_evidence": "Recent December 2026 listings with external destinations including devtools.coderb.dev and bramp.coderb.dev. No npm/frameworks; login-gated intake.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Recent December 2026 listings with external destinations including devtools.coderb.dev and bramp.coderb.dev. No npm/frameworks; login-gated intake.",
-      "latest_qualification_source": "docs/backlinks/batch-26-framework-ecosystem-qualification.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Recent December 2026 listings with external destinations including devtools.coderb.dev and bramp.coderb.dev. No npm/frameworks; login-gated intake. Batch 28: Static animator source uses local ES modules; existing test uses playwright-core for dev testing only. Official site emphasizes vanilla/no npm; direct live editor fetch failed.",
+      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
+      "evidence_urls": [
+        "https://justhtml.dev/",
+        "https://github.com/smresponsibilities/smresponsibilities.github.io/tree/main/public/linkedin-business-card-animation"
+      ]
     },
     {
       "id": "R160",
@@ -3528,13 +3534,18 @@
       "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Business Card Animator candidate; check actual full inventory, all issue states, runtime/no tracking, asset rights, moderation and peer raw attributes.",
+      "next_gate": "Verify deployed runtime/no tracking, actual existing browser test result, applicable license/asset rights, raw peer anchors and historical receipt aliases; do not submit.",
       "source_evidence": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404.",
-      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Upstream BraveOPotato/NoSignups README and issue template explicitly require open-source, no signup, in-browser. Design & Graphics category; tool URL and GitHub source requested. README no own match; attempted tools.json paths 404. Batch 28: Root tools.json blob 4405913713fdbcf2d8962dc3716b549995d2d17b parsed: 272 tools, 10 categories, 44 design entries; no own alias matches. Two issue searches returned zero; about 1.2k open issues, latest five closed submission results Nov 5; closure is not acceptance.",
+      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
+      "evidence_urls": [
+        "https://github.com/BraveOPotato/NoSignups/blob/main/tools.json",
+        "https://github.com/BraveOPotato/NoSignups/issues/2299"
+      ]
     },
     {
       "id": "R168",
@@ -3545,13 +3556,18 @@
       "source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Candidate Bouquet Studio or animator; confirm full upstream history, actual runtime and appropriate tags; owner review before PR.",
+      "next_gate": "Review actual acceptance throughput and all aliases, verify deployed test and rights, owner review before PR.",
       "source_evidence": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match.",
-      "latest_qualification_source": "docs/backlinks/batch-27-css-svg-browser-tools.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Upstream README and CONTRIBUTING.md explicitly welcome neutral factual PRs, direct HTTPS tool links, not paid; README no own match. Batch 28: Ten most recently updated PR search results all open; scoped own-name search and merged search empty. Relevant image/media PRs #63 #57 #55. Image and Media Tools preferred over Design category.",
+      "latest_qualification_source": "docs/backlinks/batch-28-browser-tool-native-preflight.md",
+      "latest_qualification_date": "2026-12-09",
+      "proposed_target": "https://shivammahajan.com/linkedin-business-card-animation/",
+      "evidence_urls": [
+        "https://github.com/ZihangDong/awesome-browser-based-tools/pull/63",
+        "https://github.com/ZihangDong/awesome-browser-based-tools/pull/57"
+      ]
     },
     {
       "id": "R169",
