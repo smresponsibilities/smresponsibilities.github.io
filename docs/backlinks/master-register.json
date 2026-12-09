@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "55561997d0cfd8200b8ba0035f5a1f827e3e432f",
+  "source_head": "2e7f9278565892f12c6f3fd140a49f9c2c2157cb",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 436,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48.",
-    "normalized_channel_groups": 427,
+    "extracted_route_records": 456,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47.",
+    "normalized_channel_groups": 447,
     "states": {
-      "qualification_pending": 188,
+      "qualification_pending": 192,
       "owner_review": 13,
       "distribution_or_low_seo_priority": 51,
-      "excluded_current_route": 36,
-      "editorial_hold": 85,
-      "research_only": 58,
-      "execution_blocked": 2,
+      "excluded_current_route": 37,
+      "editorial_hold": 95,
+      "research_only": 62,
+      "execution_blocked": 3,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1314,6 +1314,66 @@
     ],
     "saaswheel.com": [
       "R436"
+    ],
+    "tinytooltown.com": [
+      "R437"
+    ],
+    "tinytools.directory": [
+      "R438"
+    ],
+    "opensourcedesign.net": [
+      "R439"
+    ],
+    "thefreetoolsdirectory.com": [
+      "R440"
+    ],
+    "data-to-art.com": [
+      "R441"
+    ],
+    "tooldirs.com": [
+      "R442"
+    ],
+    "devtool.io": [
+      "R443"
+    ],
+    "supertools.design": [
+      "R444"
+    ],
+    "gooddesigntools.com": [
+      "R445"
+    ],
+    "hub.eduarc.ai": [
+      "R446"
+    ],
+    "iarepo.com": [
+      "R447"
+    ],
+    "oercommons.org": [
+      "R448"
+    ],
+    "media-and-learning.eu": [
+      "R449"
+    ],
+    "cleanet.org": [
+      "R450"
+    ],
+    "listdle.com": [
+      "R451"
+    ],
+    "playlin.io": [
+      "R452"
+    ],
+    "dailydle.org": [
+      "R453"
+    ],
+    "dailydles.com": [
+      "R454"
+    ],
+    "relaydle.com": [
+      "R455"
+    ],
+    "alldle.net": [
+      "R456"
     ]
   },
   "records": [
@@ -8957,6 +9017,346 @@
       "latest_qualification_source": "docs/backlinks/batch-48-seed-editorial-screening.md",
       "latest_qualification_date": "2026-12-09",
       "discovery_seed_id": "S0016"
+    },
+    {
+      "id": "R437",
+      "channel": "Tiny Tool Town",
+      "channel_group": "tinytooltown.com",
+      "intake_url": "https://www.tinytooltown.com/",
+      "intake_host": "www.tinytooltown.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "DIYPets/Clickless genuine small-tool fit, license and README, current issue template, existing project check, actual destination and link attributes.",
+      "source_evidence": "Live public community showcase of free, small, open-source tools with featured Rust and developer utilities; official submission issue template advertised.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live public community showcase of free, small, open-source tools with featured Rust and developer utilities; official submission issue template advertised.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R438",
+      "channel": "Tiny Tools Directory",
+      "channel_group": "tinytools.directory",
+      "intake_url": "https://tinytools.directory/",
+      "intake_host": "tinytools.directory",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Bouquet or creator tool actual workflow, license, native catalog duplicate, submission terms/fee and peer destination.",
+      "source_evidence": "Live curated artful experimental tools list; explicit form and Markdown catalog.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live curated artful experimental tools list; explicit form and Markdown catalog.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R439",
+      "channel": "Open Source Design",
+      "channel_group": "opensourcedesign.net",
+      "intake_url": "https://opensourcedesign.net/resources/links/",
+      "intake_host": "opensourcedesign.net",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify genuine open license of SVG design tool and actual design utility, intake rules and native duplicates, peer attributes.",
+      "source_evidence": "Live 136 openly licensed resources including 18 design tools; resource suggestion route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 136 openly licensed resources including 18 design tools; resource suggestion route.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R440",
+      "channel": "The Free Tools Directory",
+      "channel_group": "thefreetoolsdirectory.com",
+      "intake_url": "https://thefreetoolsdirectory.com/submit",
+      "intake_host": "thefreetoolsdirectory.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm cost, actual peer href, activity, runtime and ownership/duplicates.",
+      "source_evidence": "Live reviewed name, URL, description, category form with optional email; directory for free tools. Listing fee not explicitly stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live reviewed name, URL, description, category form with optional email; directory for free tools. Listing fee not explicitly stated.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R441",
+      "channel": "Data To Art",
+      "channel_group": "data-to-art.com",
+      "intake_url": "https://www.data-to-art.com/about",
+      "intake_host": "www.data-to-art.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual substantive original data art, not generic chart or ordinary flight utility; rights, editor fit, peer and duplicate.",
+      "source_evidence": "Live free curated data art gallery, work submission invitation and artist attribution.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free curated data art gallery, work submission invitation and artist attribution.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R442",
+      "channel": "ToolDirs",
+      "channel_group": "tooldirs.com",
+      "intake_url": "https://tooldirs.com/submit",
+      "intake_host": "tooldirs.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm actual free terms and no mandatory reciprocal, genuine product fit, peer link, rights, native duplicates.",
+      "source_evidence": "Live form requires URL, 500-character description, logo, up to three categories, optional screenshots/repository, second-step free/paid options.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live form requires URL, 500-character description, logo, up to three categories, optional screenshots/repository, second-step free/paid options.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R443",
+      "channel": "DevTool.io",
+      "channel_group": "devtool.io",
+      "intake_url": "https://devtool.io/submit-tool",
+      "intake_host": "devtool.io",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No payment or ranking-link purchase; reconsider only documented free option.",
+      "source_evidence": "Live developer-only form shows $5 basic and $29 premium with advertised followed backlink.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live developer-only form shows $5 basic and $29 premium with advertised followed backlink.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R444",
+      "channel": "Supertools Design",
+      "channel_group": "supertools.design",
+      "intake_url": "https://www.supertools.design/",
+      "intake_host": "www.supertools.design",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Find first-party submission and price, actual peer anchor, genuine design utility and duplicates.",
+      "source_evidence": "Live curated design resource articles; secondary directory reports maker submission and external website links; primary intake not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live curated design resource articles; secondary directory reports maker submission and external website links; primary intake not verified.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R445",
+      "channel": "Good Design Tools",
+      "channel_group": "gooddesigntools.com",
+      "intake_url": "https://gooddesigntools.com/",
+      "intake_host": "gooddesigntools.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual live primary form, terms, domain, peer and fit before qualification.",
+      "source_evidence": "Secondary directory reports design-specific free intake; direct first-party retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Secondary directory reports design-specific free intake; direct first-party retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R446",
+      "channel": "EduArc Hub",
+      "channel_group": "hub.eduarc.ai",
+      "intake_url": "https://hub.eduarc.ai/en",
+      "intake_host": "hub.eduarc.ai",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Actual standalone pedagogical visualization, rights, accessibility, primary intake and cost.",
+      "source_evidence": "Indexed platform accepts interactive single-file HTML educational visualizations; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed platform accepts interactive single-file HTML educational visualizations; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R447",
+      "channel": "iarepo",
+      "channel_group": "iarepo.com",
+      "intake_url": "https://iarepo.com/?lang=en",
+      "intake_host": "iarepo.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Genuine validated science learning resource, level and educational purpose, actual intake and rights.",
+      "source_evidence": "Live indexed science/maths simulation directory credits original authors; actual submission route unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live indexed science/maths simulation directory credits original authors; actual submission route unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R448",
+      "channel": "OER Commons",
+      "channel_group": "oercommons.org",
+      "intake_url": "https://help.oercommons.org/support/solutions/articles/42000046849-submit-oer",
+      "intake_host": "help.oercommons.org",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Real teaching resource with measurable learning objectives and accessible content, open rights including assets, no portfolio-only listing.",
+      "source_evidence": "Official existing web resource submission process, active account, review and open/educational reuse license policy.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official existing web resource submission process, active account, review and open/educational reuse license policy.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R449",
+      "channel": "Media & Learning Association",
+      "channel_group": "media-and-learning.eu",
+      "intake_url": "https://media-and-learning.eu/submit-resource-transaction/",
+      "intake_host": "media-and-learning.eu",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Genuinely relevant instructional multimedia, rights, specific hub scope and terms, duplicate check.",
+      "source_evidence": "Live education resource intake for TransACTION hub; interactive video and educational categories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live education resource intake for TransACTION hub; interactive video and educational categories.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R450",
+      "channel": "CLEAN educational collection",
+      "channel_group": "cleanet.org",
+      "intake_url": "https://cleanet.org/clean/participate/suggest_resource.html",
+      "intake_host": "cleanet.org",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Only genuine climate/energy education resource; flight sunlight tool not established as fit; wait for actual resumed review, no submission.",
+      "source_evidence": "Official form accepts nominations for future consideration but resource review process is currently not running.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official form accepts nominations for future consideration but resource review process is currently not running.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R451",
+      "channel": "Listdle",
+      "channel_group": "listdle.com",
+      "intake_url": "https://listdle.com/submit",
+      "intake_host": "listdle.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Shared daily mode and rights not established; actual peer attributes and native duplicate.",
+      "source_evidence": "Live URL form; free-to-play daily game without login, reviewed about one week.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live URL form; free-to-play daily game without login, reviewed about one week.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R452",
+      "channel": "Playlin",
+      "channel_group": "playlin.io",
+      "intake_url": "https://playlin.io/submit/",
+      "intake_host": "playlin.io",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Shared daily mode, rights and actual gameplay, peer/native checks.",
+      "source_evidence": "Live creator daily-game form; free browser access without account; December 2026 review backlog stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live creator daily-game form; free browser access without account; December 2026 review backlog stated.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R453",
+      "channel": "Dailydle",
+      "channel_group": "dailydle.org",
+      "intake_url": "https://www.dailydle.org/submit",
+      "intake_host": "www.dailydle.org",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual daily mode, playable URL and rights; verify free terms and native duplicates.",
+      "source_evidence": "Live manually reviewed daily-game form, creator email, optional rights-cleared cover.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live manually reviewed daily-game form, creator email, optional rights-cleared cover.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R454",
+      "channel": "Dailydles",
+      "channel_group": "dailydles.com",
+      "intake_url": "https://dailydles.com/about",
+      "intake_host": "dailydles.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual shared daily mode mandatory, rights, fee and peer/native duplicates.",
+      "source_evidence": "Live 159 games, human tests, shared daily reset, free and account-free.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 159 games, human tests, shared daily reset, free and account-free.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R455",
+      "channel": "Relaydle",
+      "channel_group": "relaydle.com",
+      "intake_url": "https://relaydle.com/submit",
+      "intake_host": "relaydle.com",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual daily mode, rights, destination/redirect attributes and native duplicates; no ranking manipulation.",
+      "source_evidence": "Live daily-game URL parsing and review queue; rankings use play counts.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live daily-game URL parsing and review queue; rankings use play counts.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R456",
+      "channel": "Alldle",
+      "channel_group": "alldle.net",
+      "intake_url": "https://www.alldle.net/",
+      "intake_host": "www.alldle.net",
+      "source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify whether standalone simulator eligible under actual submission policy; native duplicates and rights.",
+      "source_evidence": "Live 3771 daily-game catalog, external game destinations; includes endless variants, actual intake not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live 3771 daily-game catalog, external game destinations; includes endless variants, actual intake not established.",
+      "latest_qualification_source": "docs/backlinks/batch-47-creative-tools-and-open-education.md",
+      "latest_qualification_date": "2026-12-09"
     }
   ]
 }
