@@ -21,10 +21,11 @@ const tokenChar=s=>!!s&&/[\p{L}\p{N}_+#]/u.test(s);
 function anchored(text,quote){
  const body=norm(text),needle=norm(quote);
  if(!needle)return false;
+ const chars=Array.from(needle),first=chars[0],last=chars.at(-1);
  let i=body.indexOf(needle);
  while(i!==-1){
-  const previous=Array.from(body.slice(0,i)).at(-1),next=Array.from(body.slice(i+needle.length))[0];
-  if(!(tokenChar(needle[0])&&tokenChar(previous))&&!(tokenChar(needle.at(-1))&&tokenChar(next)))return true;
+  const previous=Array.from(body.slice(Math.max(0,i-2),i)).at(-1),next=Array.from(body.slice(i+needle.length,i+needle.length+2))[0];
+  if(!(tokenChar(first)&&tokenChar(previous))&&!(tokenChar(last)&&tokenChar(next)))return true;
   i=body.indexOf(needle,i+1);
  }
  return false;
