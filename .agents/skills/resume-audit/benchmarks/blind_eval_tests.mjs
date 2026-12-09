@@ -42,6 +42,15 @@ export function runTests(suite){
  rejects('invalid repeat',()=>blind(invalid,submissions,reverse));
  rejects('duplicate id generator',()=>prepare(suite,2,()=> 'a'.repeat(32),reverse));
  rejects('duplicate shuffle',()=>prepare(suite,1,opaque,a=>[...a.slice(1),a[1]]));
+ rejects('missing explicit baseline',()=>prepare({...suite,conditions:suite.conditions.filter(c=>c.id!=='baseline')},1,opaque,reverse));
+ rejects('non-pinned condition',()=>prepare({...suite,conditions:suite.conditions.map(c=>c.id==='baseline'?c:{...c,revision:'main'})},1,opaque,reverse));
+ rejects('shuffle modifies assignment',()=>prepare(suite,1,opaque,a=>{a[0].caseId='mutated';return a}));
+ rejects('shuffle modifies blind output',()=>blind(plan,submissions,a=>{a[0].output+=' changed';return a}));
+ const erased=clone(plan);erased.cases[0].rubric=[];
+ rejects('empty persisted rubric',()=>job(erased,erased.assignments[0].id));
+ const mutable=clone(suite),detached=prepare(mutable,1,opaque,reverse);
+ mutable.cases[0].rubric.length=0;
+ yes('plan detached from caller suite',detached.cases[0].rubric.length>0);
  return {passed:check.length,cases:check};
 }
 
