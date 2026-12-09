@@ -1,0 +1,75 @@
+// V24: conservative safety guard around the historical V21 advisory.
+// Keep historical signals visible; never promote a review or authenticate evidence.
+import {inspectMetricRelations} from './metric_relations.mjs';
+import {canonicalQuantity} from './metric_quantity.mjs';
+
+const maxChars=2_000_000,maxReferences=20_000,maxPerSite=100;
+const fields=['fact','snippet','quote'];
+const unsafe=/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u061c\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\uD800-\uDFFF]/u;
+const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+const nonempty=x=>typeof x==='string'&&x.trim().length>0;
+const normalized=x=>x.normalize('NFC').replace(/\s+/gu,' ').trim();
+const blocked=code=>({status:'NOT TESTED',issues:[code],rows:[]});
+const count='(?:0|[1-9][0-9]{0,2}(?:,[0-9]{3})+|[1-9][0-9]{0,14})';
+const number=count+'(?:\\.[0-9]{1,12})?';
+const nouns='(?:requests|jobs|tickets|tests|customers|clients|issues|users|records|events|files|documents|transactions|messages|samples|tasks|items|pipelines|services|components|reports)';
+const units='(?:mm|cm|km|millimeters?|millimetres?|centimeters?|centimetres?|meters?|metres?|kilometers?|kilometres?|mg|g|kg|milligrams?|grams?|kilograms?|ms|milliseconds?|seconds?|secs?|minutes?|mins?|hours?|hrs?)';
+const counts=new RegExp('^(?:Processed|Handled|Served|Completed|Resolved|Tested|Migrated|Validated|Reviewed|Generated|Imported|Exported|Analyzed|Analysed|Recorded|Measured) '+count+' '+nouns+'(?: per (?:run|day|hour|week|month|second))?\\.$');
+const measurements=new RegExp('^(?:Measured|Handled|Recorded) '+number+' '+units+'(?: of [A-Za-z]+(?: [A-Za-z]+){0,5})?\\.$');
+function clearQuantityContext(text){
+ const x=canonicalQuantity(text);
+ return !!x&&x.count===1&&(counts.test(x.digits)||measurements.test(x.digits));
+}
+function rawFields(e){
+ const raw=['snippet','quote'].filter(k=>nonempty(e[k]));
+ return (raw.length?raw:['fact']).map(k=>e[k]);
+}
+function preflight(sites,evidence){
+ if(!Array.isArray(sites)||!Array.isArray(evidence)||sites.length>2000||evidence.length>2000)return 'invalid-input';
+ let chars=0,refs=0;
+ for(const e of evidence){
+  if(!object(e))return 'invalid-evidence';
+  for(const k of [...fields,'id','scopeId','confidence','sourceKind']){
+   if(typeof e[k]==='string')chars+=e[k].length;
+   if(chars>maxChars)return 'input-budget-exceeded';
+  }
+ }
+ for(const s of sites){
+  if(!object(s)||!Array.isArray(s.evidenceIds))return 'invalid-site';
+  if(s.evidenceIds.length>maxPerSite)return 'reference-budget-exceeded';
+  refs+=s.evidenceIds.length;if(refs>maxReferences)return 'reference-budget-exceeded';
+  for(const k of ['path','text','scopeId'])if(typeof s[k]==='string')chars+=s[k].length;
+  for(const id of s.evidenceIds){if(typeof id!=='string')return 'invalid-site';chars+=id.length;}
+  if(chars>maxChars)return 'input-budget-exceeded';
+ }
+ return null;
+}
+export function inspectMetricSafety(sites,evidence){
+ const problem=preflight(sites,evidence);
+ if(problem)return blocked(problem);
+ const base=inspectMetricRelations(sites,evidence);
+ if(base.status==='NOT TESTED')return base;
+ const byId=new Map(evidence.map(e=>[e.id,e]));
+ const rows=base.rows.map((row,i)=>{
+  const s=sites[i],bound=s.evidenceIds.map(id=>byId.get(id)).filter(Boolean);
+  const reasons=[];
+  // Preserve the original state and expose a separate effective review state.
+  if(unsafe.test(s.text)||bound.some(e=>fields.some(k=>typeof e[k]==='string'&&unsafe.test(e[k]))))reasons.push('invisible-or-control-review');
+  if(row.priority==='QUANTITY NOTATION REVIEW'){
+   const excerpts=bound.flatMap(rawFields);
+   if(!clearQuantityContext(s.text)||!excerpts.length||!excerpts.every(clearQuantityContext))reasons.push('ambiguous-quantity-context');
+  }
+  if(row.state==='EXACT MATCH'&&bound.length>1){
+   const expected=normalized(s.text);
+   if(bound.some(e=>rawFields(e).some(x=>!nonempty(x)||normalized(x)!==expected)))reasons.push('conflicting-bound-evidence');
+  }
+  const priority=reasons.length?'UNRESOLVED':row.priority;
+  const relation=reasons.length?'ABSTAIN':row.relation;
+  return {...row,legacyPriority:row.priority,legacyRelation:row.relation,priority,relation,guardReasons:reasons,effectiveState:reasons.length?'REVIEW':row.state};
+ });
+ return {...base,rows,legacyQuantityCounts:base.quantityCounts,legacyRelationCounts:base.relationCounts,
+  quantityCounts:{notation:rows.filter(r=>r.priority==='QUANTITY NOTATION REVIEW').length,unresolved:rows.filter(r=>r.priority==='UNRESOLVED').length,wordReview:rows.filter(r=>r.wordReview).length},
+  relationCounts:{entailment:rows.filter(r=>r.relation==='ENTAILMENT').length,contradiction:rows.filter(r=>r.relation==='CONTRADICTION').length,abstain:rows.filter(r=>r.relation==='ABSTAIN').length},
+  guardCounts:{guarded:rows.filter(r=>r.guardReasons.length>0).length,review:rows.filter(r=>r.effectiveState==='REVIEW').length},
+  safetyLimitations:'Narrow context gate for notation equivalence, conflicting exact-source bindings, invisible/control characters and aggregate input/reference budgets. Legacy state is historical; use effectiveState and priority for advisory review. No cue or exact text is not factual approval. Unknown technical contexts and legitimate formatting may require manual review. Scope, policy, source truth and approval remain separate.'};
+}
