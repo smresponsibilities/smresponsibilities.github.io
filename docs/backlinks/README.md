@@ -18,6 +18,8 @@ Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. Th
 - [Batch 11: gallery rules and queue](batch-11-gallery-rules-and-queue.md): activity, owner-only intake and peer-link evidence.
 - [Batch 12: editorial and university routes](batch-12-editorial-and-university.md): author-link evidence, publication rules and realistic topic proposals.
 - [Batch 13: newsletters, podcasts and events](batch-13-newsletters-podcasts-and-events.md): actual guest-site links, topic-specific editorial intakes and exclusions.
+- [Master register (JSON)](master-register.json): consolidated routes, stable IDs and evidence.
+- [Batch 14: master register and action queue](batch-14-master-register.md): deduplication, accounting and execution priorities.
 - [Verification and measurement](verification.md): repeatable link audits and submission workflow.
 - [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
 
