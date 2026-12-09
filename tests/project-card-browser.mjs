@@ -61,6 +61,19 @@ try {
           catch { return {src:img.getAttribute('src'),ok:false}; }
         })));
         assert.ok(images.every(i=>i.ok),JSON.stringify(images.filter(i=>!i.ok)));
+        // Image decoding alone cannot detect a fixed-height parent cutting off content.
+        const clipping = await card.evaluate(el => {
+          const art = el.querySelector('.printed-art');
+          const figure = art?.querySelector('.dex-preview');
+          if (!art || !figure) return ['missing artwork'];
+          const bounds = art.getBoundingClientRect();
+          const nodes = [figure, ...figure.querySelectorAll('img, figcaption, .quiz-sample, .task-canvas, input, textarea, button:not([hidden])')];
+          return nodes.filter(node => {
+            const r = node.getBoundingClientRect();
+            return r.width > 0 && r.height > 0 && (r.top < bounds.top - 2 || r.bottom > bounds.bottom + 2 || r.left < bounds.left - 2 || r.right > bounds.right + 2);
+          }).map(node => node.tagName + '.' + node.className);
+        });
+        assert.deepEqual(clipping, [], name + ' artwork clipped at ' + width + 'px');
         const cardBounds = await card.boundingBox();
         assert.ok(cardBounds && cardBounds.x>=-1 && cardBounds.x+cardBounds.width<=width+1,'Card outside viewport');
         assert.ok(!(await card.locator('.project-link').allTextContents()).some(t=>/[↗→]/.test(t)));
