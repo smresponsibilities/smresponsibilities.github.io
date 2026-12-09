@@ -5,17 +5,17 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 515,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51.",
-    "normalized_channel_groups": 505,
+    "extracted_route_records": 530,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52.",
+    "normalized_channel_groups": 520,
     "states": {
-      "qualification_pending": 205,
+      "qualification_pending": 210,
       "owner_review": 13,
       "distribution_or_low_seo_priority": 55,
-      "excluded_current_route": 45,
+      "excluded_current_route": 46,
       "editorial_hold": 106,
-      "research_only": 84,
-      "execution_blocked": 4,
+      "research_only": 90,
+      "execution_blocked": 7,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1549,6 +1549,51 @@
     ],
     "websitevice.com": [
       "R515"
+    ],
+    "devtoolset.net": [
+      "R516"
+    ],
+    "pwa.directory": [
+      "R517"
+    ],
+    "early.tools": [
+      "R518"
+    ],
+    "toolatlas.io": [
+      "R519"
+    ],
+    "encryptedlist.xyz": [
+      "R520"
+    ],
+    "softwareontheweb.com": [
+      "R521"
+    ],
+    "finddev.tools": [
+      "R522"
+    ],
+    "openalternative.com": [
+      "R523"
+    ],
+    "openalternative.co": [
+      "R524"
+    ],
+    "progsoft.net": [
+      "R525"
+    ],
+    "freetoolsland.io": [
+      "R526"
+    ],
+    "devtooly.com": [
+      "R527"
+    ],
+    "nichetools.net": [
+      "R528"
+    ],
+    "stackreaction.com": [
+      "R529"
+    ],
+    "opensaas.directory": [
+      "R530"
     ]
   },
   "records": [
@@ -10595,6 +10640,275 @@
       "qualification": "First-party design inspiration catalogue and contact form, dedicated submission terms not verified. Genuine original design fit required.",
       "latest_qualification_source": "docs/backlinks/batch-51-framework-and-app-directory-screening.md",
       "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R516",
+      "channel": "DevToolset",
+      "channel_group": "devtoolset.net",
+      "intake_url": "https://devtoolset.net/article/add-new-developer-tools",
+      "intake_host": "devtoolset.net",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "First-party contribution guide specifies JSONC category data and GitHub PR, alphabetic order, URL, no affiliate links, genuine development-related tools. Upstream iAmCorey/devtoolset. Cline Auto-Resume potential; verify native repo history and existing entry.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party contribution guide specifies JSONC category data and GitHub PR, alphabetic order, URL, no affiliate links, genuine development-related tools. Upstream iAmCorey/devtoolset. Cline Auto-Resume potential; verify native repo history and existing entry.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0164"
+    },
+    {
+      "id": "R517",
+      "channel": "PWA Directory",
+      "channel_group": "pwa.directory",
+      "intake_url": "https://pwa.directory/submit",
+      "intake_host": "pwa.directory",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Free human review about 30 days, 772 in queue, 1347 catalogue entries as of Dec 9; HTTPS, manifest and registered service worker plus working core flow required. Real free example SEAL links seal.net. Sister webapps.directory already registered and boilerplates.directory related publisher. Raw rel unverified; no paid fast-track.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free human review about 30 days, 772 in queue, 1347 catalogue entries as of Dec 9; HTTPS, manifest and registered service worker plus working core flow required. Real free example SEAL links seal.net. Sister webapps.directory already registered and boilerplates.directory related publisher. Raw rel unverified; no paid fast-track.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0183"
+    },
+    {
+      "id": "R518",
+      "channel": "Early.tools",
+      "channel_group": "early.tools",
+      "intake_url": "https://www.early.tools/submit",
+      "intake_host": "www.early.tools",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Free discretionary editorial intake, separate founder website and product URLs. Early release with MVP/waitlist, founder social links, pre-revenue/not public yet; requires genuine visitor offer. Paid feature optional, no purchase. Existing projects not assumed eligible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free discretionary editorial intake, separate founder website and product URLs. Early release with MVP/waitlist, founder social links, pre-revenue/not public yet; requires genuine visitor offer. Paid feature optional, no purchase. Existing projects not assumed eligible.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0154"
+    },
+    {
+      "id": "R519",
+      "channel": "Tool Atlas",
+      "channel_group": "toolatlas.io",
+      "intake_url": "https://toolatlas.io/submit/new",
+      "intake_host": "toolatlas.io",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Live first-party form requests website, logo and screenshot, contact, categories; badge optional; homepage offers free submission. Actual free tier conditions and raw peer anchor unverified; no artificial votes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live first-party form requests website, logo and screenshot, contact, categories; badge optional; homepage offers free submission. Actual free tier conditions and raw peer anchor unverified; no artificial votes.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0165"
+    },
+    {
+      "id": "R520",
+      "channel": "EncryptedList",
+      "channel_group": "encryptedlist.xyz",
+      "intake_url": "https://encryptedlist.xyz/submit",
+      "intake_host": "encryptedlist.xyz",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Live intake, core zero-knowledge or end-to-end encryption required and privacy-first experience. Existing products not verified eligible; do not equate local browser processing with encryption.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live intake, core zero-knowledge or end-to-end encryption required and privacy-first experience. Existing products not verified eligible; do not equate local browser processing with encryption.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0171"
+    },
+    {
+      "id": "R521",
+      "channel": "Software on the Web",
+      "channel_group": "softwareontheweb.com",
+      "intake_url": "https://softwareontheweb.com/faq",
+      "intake_host": "softwareontheweb.com",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not use reciprocal or paid link routes.",
+      "source_evidence": "Current first-party FAQ and about page confirm free route requires permanent verified reciprocal badge; $9.99 alternative explicitly offers followed link. Exclude self-submission routes; independent unsolicited editorial discovery not controlled by owner.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Current first-party FAQ and about page confirm free route requires permanent verified reciprocal badge; $9.99 alternative explicitly offers followed link. Exclude self-submission routes; independent unsolicited editorial discovery not controlled by owner.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0153"
+    },
+    {
+      "id": "R522",
+      "channel": "FindDevTools",
+      "channel_group": "finddev.tools",
+      "intake_url": "https://finddev.tools/",
+      "intake_host": "finddev.tools",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Indexed developer-tool detail pages active, homepage requires JS; actual intake, fee and anchor unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed developer-tool detail pages active, homepage requires JS; actual intake, fee and anchor unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0163"
+    },
+    {
+      "id": "R523",
+      "channel": "OpenAlternative.com seed",
+      "channel_group": "openalternative.com",
+      "intake_url": "https://openalternative.com/",
+      "intake_host": "openalternative.com",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Direct retrieval failed. Do not conflate with independently reachable openalternative.co. Need actual domain/redirect verification.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval failed. Do not conflate with independently reachable openalternative.co. Need actual domain/redirect verification.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0179"
+    },
+    {
+      "id": "R524",
+      "channel": "OpenAlternative",
+      "channel_group": "openalternative.co",
+      "intake_url": "https://openalternative.co/submit",
+      "intake_host": "openalternative.co",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Official OSS catalogue includes Rust and Tauri categories; submission redirects to sign-in. Exact free terms, category, project fit and peer anchors unverified. Check prior Open Source Alternative record for publisher distinction.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official OSS catalogue includes Rust and Tauri categories; submission redirects to sign-in. Exact free terms, category, project fit and peer anchors unverified. Check prior Open Source Alternative record for publisher distinction.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R525",
+      "channel": "Progsoft",
+      "channel_group": "progsoft.net",
+      "intake_url": "https://progsoft.net/",
+      "intake_host": "progsoft.net",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Direct retrieval failed; no first-party submission evidence established in this pass. Not certified dead.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval failed; no first-party submission evidence established in this pass. Not certified dead.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0155"
+    },
+    {
+      "id": "R526",
+      "channel": "FreeToolsLand",
+      "channel_group": "freetoolsland.io",
+      "intake_url": "https://freetoolsland.io/",
+      "intake_host": "freetoolsland.io",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "First-party homepage offers 42 internally hosted tools and request-a-tool control. No third-party listing mechanism established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party homepage offers 42 internally hosted tools and request-a-tool control. No third-party listing mechanism established.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0157"
+    },
+    {
+      "id": "R527",
+      "channel": "Devtooly",
+      "channel_group": "devtooly.com",
+      "intake_url": "https://devtooly.com/",
+      "intake_host": "devtooly.com",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "Direct retrieval failed; no intake evidence established. Not certified dead.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct retrieval failed; no intake evidence established. Not certified dead.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0146"
+    },
+    {
+      "id": "R528",
+      "channel": "NicheTools",
+      "channel_group": "nichetools.net",
+      "intake_url": "https://nichetools.net/",
+      "intake_host": "nichetools.net",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "First-party site now part of ProvenTools idea library and internally hosted calculators; $99 library purchase unrelated to external product listings. No third-party intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party site now part of ProvenTools idea library and internally hosted calculators; $99 library purchase unrelated to external product listings. No third-party intake verified.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0137"
+    },
+    {
+      "id": "R529",
+      "channel": "Stackreaction",
+      "channel_group": "stackreaction.com",
+      "intake_url": "https://stackreaction.com/",
+      "intake_host": "stackreaction.com",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "First-party no-code integrations catalogue 2636 apps; contact and feedback available but no specific public publisher intake confirmed. Actual integration needed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party no-code integrations catalogue 2636 apps; contact and feedback available but no specific public publisher intake confirmed. Actual integration needed.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0145"
+    },
+    {
+      "id": "R530",
+      "channel": "Open SaaS Directory",
+      "channel_group": "opensaas.directory",
+      "intake_url": "https://opensaas.directory/",
+      "intake_host": "opensaas.directory",
+      "source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify actual intake, native duplicates, genuine project fit, peer attributes and owner approval; recheck unavailable pages independently.",
+      "source_evidence": "First-party active catalogue 146+ self-hostable open source alternatives and Submit button. Actual intake fee, genuine self-hosting fit and raw links unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party active catalogue 146+ self-hostable open source alternatives and Submit button. Actual intake fee, genuine self-hosting fit and raw links unverified.",
+      "latest_qualification_source": "docs/backlinks/batch-52-developer-tools-and-pwa-screening.md",
+      "latest_qualification_date": "2026-12-09",
+      "discovery_seed_id": "S0178"
     }
   ]
 }
