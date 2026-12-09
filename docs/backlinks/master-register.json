@@ -9,15 +9,15 @@
     "reason_for_delta": "BuildForPeople guest article route was a recheck excluded from the historical running discovery count, but retained here as a distinct editorial route.",
     "normalized_channel_groups": 94,
     "states": {
-      "qualification_pending": 42,
+      "qualification_pending": 40,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 10,
+      "distribution_or_low_seo_priority": 11,
+      "excluded_current_route": 11,
       "editorial_hold": 17,
       "research_only": 6,
-      "excluded_current_route": 10,
       "execution_blocked": 1
     },
-    "preferred_peer_channels": 28,
+    "preferred_peer_channels": 29,
     "ready": 0,
     "new_acquisitions": 0
   },
@@ -587,12 +587,20 @@
       "intake_url": "https://astro.build/showcase/11/",
       "intake_host": "astro.build",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "distribution_or_low_seo_priority",
       "peer_evidence": null,
-      "next_gate": "Preserve existing Agent checkpoint and prior rules; no duplicate submission.",
+      "next_gate": "Preserve prior owner-review checkpoint; resolve duplicate/rules/rights and unsupported originality claim before any owner post. Do not repeat discovery or submit solely for ordinary backlink.",
       "source_evidence": "| [Astro Showcase](https://astro.build/showcase/11/) | Portfolio | Official showcase invites submissions; existing held workflow, do not restart blindly. Full gallery duplicate search and rights/AI rules. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Official showcase submission redirects to existing GitHub discussion 521. Sampled Sasivarnan, SiteOne and Sangeeth links rel=noopener nofollow ugc. Prior owner-review artifact exists; no external post in recorded handoff.",
+      "evidence_urls": [
+        "https://astro.build/showcase/11/",
+        "https://astro.build/showcase/submit",
+        "https://github.com/withastro/roadmap/discussions/521"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R016",
@@ -602,11 +610,21 @@
       "intake_host": "blogroll.org",
       "source": "docs/backlinks/opportunities.md",
       "status": "qualification_pending",
-      "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "peer_evidence": {
+        "batch": "19",
+        "page": "https://blogroll.org/",
+        "href": "https://harper.blog",
+        "rel": null,
+        "metadata": "index, follow; canonical not returned"
+      },
+      "next_gate": "Confirm genuine human-authored journal content and curation fit, correct RSS URL, explicit free policy, native duplicate and owner submission.",
       "source_evidence": "| [Blogroll](https://blogroll.org/submit-a-blog) | Journal | Personal blog/site intake, technology category exists; verify feed/original content fit, fee and peer link. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Manually curated, regularly updated human-run blogs/personal sites; rejects SEO-only promotion. Live homepage index,follow with ordinary links including harper.blog and jasdev.me. Portfolio RSS reachable with coding journal entries; no own alias in sampled homepage.",
+      "proposed_target": "https://shivammahajan.com/blog/",
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R017",
@@ -682,12 +700,18 @@
       "intake_url": "https://gossipsweb.net/submit",
       "intake_host": "gossipsweb.net",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "excluded_current_route",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Reopen only if fee and relevant eligibility change; no payment.",
       "source_evidence": "| [Gossip's Web](https://gossipsweb.net/submit) | Portfolio | Handmade creative sites considered; coding-only blog explicitly disfavored. AI/IP rules and curation fit must be checked honestly. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "First-party submit page charges nonrefundable $3, rejects resume/business-card sites, coding-only blogs and heavy JS frameworks.",
+      "evidence_urls": [
+        "https://gossipsweb.net/submit"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R021",
@@ -1020,10 +1044,13 @@
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Successful public archive and detail extraction, rules/fee, duplicate and owner account checks.",
       "source_evidence": "| [DEV/STATION](https://www.dev-station.dev/about) | Portfolio / held | International archive with creator attribution, live links, Google/Discord/GitHub sign-in. [Portfolio archive](https://www.dev-station.dev/portfolios) shows relevant work. Existing Agent carryover possible; no duplicate submission. Free tier, rights, native duplicate and actual rel gates. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Portfolio archive fetch timed out; no new peer-link or fee evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R039",
@@ -1034,10 +1061,13 @@
       "source": "docs/backlinks/batch-02-editorial-international.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Successful official intake/peer extraction, fee/rights/native duplicates before account creation.",
       "source_evidence": "| [Sitefari](https://sitefari.com/) | Portfolio / discovered | International developer portfolio showcase invites account creation and URL submission. Fee, rules, actual peer anchor, approval and duplicate gates remain. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Homepage fetch timed out; no new peer-link or intake evidence.",
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R040",
@@ -1442,10 +1472,13 @@
       "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Verify actual assistive-tech relevance with evidence and user testing, real peer link, fee, publication mechanism and owner rights; do not label Clickless an accessibility audit tool.",
       "source_evidence": "| [beaccessible.online](https://beaccessible.online/criteria/) | Held | Tool submission route and assistive technology category. Clickless requires actual supported accessibility use case, independent functional evidence, and precise limitations. No medical claims, WCAG conformance or accessibility certification inferred. Check fees, listing peer, native duplicate and exact form. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Official indexed criteria require concrete tool evidence, pricing, platform, task and accessibility limitations; form saves draft. Direct selector extraction failed twice.",
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R066",
@@ -1456,10 +1489,16 @@
       "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Obtain actual successful peer detail page and link/metadata, privacy policy/data-flow evidence for released software, exact intake/fee/native duplicates.",
       "source_evidence": "| [Privacynex](https://privacynex.org/en/tools/dev/toolbox) | Held | First-party directory has Suggest a tool route, privacy evaluation criteria and peers Bruno/Hurl with local/low-telemetry claims. Possible OmniScrobbler only after verified release and actual privacy behavior; determine relevant category, fee, rights and peer destination. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Indexed category identifies privacy evaluation criteria and tool submission; one successful extraction returned noindex,nofollow with no anchors, other requests timed out. Possible incomplete response; not sitewide conclusion.",
+      "evidence_urls": [
+        "https://privacynex.org/en/tools/dev/toolbox"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R067",
@@ -1470,10 +1509,13 @@
       "source": "docs/backlinks/batch-04-specialist-and-agent-reconciliation.md",
       "status": "qualification_pending",
       "peer_evidence": null,
-      "next_gate": "Read cited source and complete relevant eligibility, rights, fee, native/history duplicate and link checks.",
+      "next_gate": "Only genuine privacy-specific released tool with evidence of protection; verify board/review rules, peer external website href and rights; no rebranding for backlinks.",
       "source_evidence": "| [ODIPA Community Privacy Tools](https://www.odipa.org/get-involved/contribute-code/) | Low fit / held | Free directory with code/security review and board approval, requires a real privacy problem solved, not merely a privacy-conscious product. Form includes name, tagline <=80, category, description and privacy problem. No candidate proven to meet this specialized purpose. Do not invent privacy function. |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Free Community Privacy Tools intake, actual listings focused on concrete privacy problems, sample anchors point to GitHub. No project-domain link demonstrated or fit established for current projects.",
+      "latest_qualification_source": "docs/backlinks/batch-19-independent-web-and-privacy.md",
+      "latest_qualification_date": "2026-12-09"
     },
     {
       "id": "R068",
