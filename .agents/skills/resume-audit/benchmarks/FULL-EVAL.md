@@ -33,3 +33,6 @@ Local condition pins 8cb3c0baa54a89e0c6ec28b9fa719f3065131ff1. Give every condit
 
 ## V16 pin and requirement logic
 Local condition pins 76f42d6464cbbd292767e26d760e233de0d9dd5e. Compound qualification truth-table cases and the frozen research challenge are development checks, not independent resume quality or role-fit judgments. Give each trial identical frozen job text, facts, and constraints; do not provide expected judgments to generation. Independent model runs remain 0/96.
+
+## V17 pin and executed module comparison
+Local condition pins 7eb1398e0c94d41da4b1558f4cecaf72b8f227d3. See ../V17-RESULTS.md and V17-RESULTS.json for actual upstream numeric audit function execution and local review cue comparison. The 30-case primary and 10-case paraphrase-burden tracks have different gold definitions; do not pool them. Identity-masked deterministic scoring is not independent grading. The separately planned 96 complete-resume generations and independent judgments remain unexecuted (0/96).
