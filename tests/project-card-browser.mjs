@@ -17,8 +17,31 @@ try {
       else assert.ok(count>0,'Homepage cards missing');
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
+      const expectedLogos = {
+        'Productivity Caller':'/projects/card-logos/catcaller.png',
+        "SM'S DEX":'/favicon-sm-complete.svg',
+        Chaincode:'/projects/card-logos/chaincode.svg',
+        'Flight Sun Tracker':'/projects/card-logos/flight-sun.svg',
+        'JobScraper Hourly':'/projects/card-logos/jobscraper.png',
+        Postie:'/projects/card-logos/postie.png',
+        'TaskFlow & Daily Quotes':'/projects/card-logos/taskflow.jpg',
+        Clickless:'/projects/card-logos/clickless.svg',
+      };
+      assert.ok(names.includes("SM'S DEX"),'Canonical DEX title missing');
+      if(route === '/projects/') {
+        assert.ok(names.includes('TaskFlow & Daily Quotes'),'Canonical TaskFlow title missing');
+        assert.equal(await cards.locator('.project-identity').count(),8,'Verified logo coverage');
+      }
       for (const card of await cards.all()) {
         await card.scrollIntoViewIfNeeded();
+        const name = await card.getAttribute('data-project-name');
+        const identity = card.locator('.project-identity');
+        if(expectedLogos[name]) {
+          assert.equal(await identity.count(),1,name+' logo missing');
+          assert.equal(await identity.getAttribute('src'),expectedLogos[name]);
+        } else {
+          assert.equal(await identity.count(),0,name+' unexpected logo');
+        }
         assert.equal(await card.locator('.dex-preview').count(),1,await card.getAttribute('data-project-name'));
         const images = await card.locator('img').evaluateAll(async els=>Promise.all(els.map(async img=>{
           img.loading='eager';
@@ -31,6 +54,7 @@ try {
         assert.ok(!(await card.locator('.project-link').allTextContents()).some(t=>/[↗→]/.test(t)));
       }
       const quiz=page.locator('.quiz-sample');
+      assert.equal(await quiz.count(),1,'QuizDeck interactive preview missing');
       if(await quiz.count()){
         await quiz.locator('button[data-answer="false"]').first().click();
         assert.equal(await quiz.locator('.quiz-score').textContent(),'0');
@@ -42,7 +66,11 @@ try {
         assert.equal(await quiz.locator('.quiz-score').textContent(),'0');
       }
       const form=page.locator('.task-form');
+      if(route === '/projects/') assert.equal(await form.count(),1,'TaskFlow interactive preview missing');
       if(await form.count()){
+        await form.getByRole('button',{name:'Add Task',exact:true}).click();
+        assert.equal(await form.evaluate(el=>el.checkValidity()),false);
+        assert.equal(await form.locator('.task-status').textContent(),'');
         await form.getByRole('textbox',{name:'Task Name',exact:true}).fill('Preview task');
         await form.getByRole('textbox',{name:'Task Description',exact:true}).fill('Browser acceptance');
         await form.locator('input[type=date]').fill('2026-12-10');
