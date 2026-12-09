@@ -1,0 +1,38 @@
+# Backlink acquisition playbook
+
+Updated 2026-12-09. Scope: shivammahajan.com and public project destinations. This is a research and execution guide, not a claim of acquired links.
+
+## Read in order
+
+- [Opportunity register](opportunities.md): dated first-party evidence, fee and eligibility gates.
+- [Competitor gaps and assets](competitor-gaps.md): project-specific discovery and editorial angles.
+- [Verification and measurement](verification.md): repeatable link audits and submission workflow.
+- [Earlier SEO review](../seo/gsc-review-2026-10-24.md): historical GSC evidence, not current backlink totals.
+
+## Transfer the useful Peetal / BuyPeetal patterns
+
+1. Peetal: useful source first, prospect second. Replace cookware pillars with technical case studies, working calculators, reproducible experiments and open-source documentation. Do not copy the old pitch's claims about ranking power, ideal anchor ratios or guaranteed results.
+2. BuyPeetal: public resources and reusable tools provide reasons to cite a site. Build assets only where genuine audience demand exists; no mandatory badge swaps.
+3. Verify the real listing mechanism, accepted peers, actual external destination, cost and editorial rules before considering a submission. A directory's marketing claim of a followed link is insufficient.
+4. Maintain independent queues for the portfolio, Flight Sun Tracker, Clickless, DIYPets, Bouquet Studio, business-card animator and other released projects. Target the URL that actually fulfills the listing's purpose; a project hosted elsewhere may earn links for that host, not shivammahajan.com.
+5. Start with reclamation of existing mentions, project registry homepage metadata and exact old destinations. Never overwrite a legitimate canonical or misrepresent a download page as a browser app.
+
+## Priorities
+
+| Phase | Work | Completion evidence |
+| --- | --- | --- |
+| P0 | Export GSC Links and Ahrefs referring domains; reconcile profile, repository and project links | Dated exports, live anchor checks, canonical destination |
+| P0 | Resolve existing gallery submissions and previously discovered candidates | Receipt or live listing; no duplicate |
+| P1 | Flight Sun Tracker travel editorial and relevant utility directories | Working application, actual peer and rule checks |
+| P1 | Public open-source project distribution | Genuine released software, permitted category, actual homepage link |
+| P2 | Creative engineering case studies, personal web directories, RSS/journal discovery | Original material, accurate policy/eligibility |
+| P2 | Linkable new assets only where competitor/audience evidence warrants them | Reproducible resource, stable URL and maintenance owner |
+
+Goal: 100 distinct qualified domain opportunities across workstreams, not 100 submissions or links. No numeric DR promise. Rank by relevance, editorial quality, likely real audience, evidence strength, effort and owner dependencies. Avoid paid ranking links, reciprocal requirements, link farms, mass pitches, fake engagement and repetitive submissions. No account creation, form submission, public comments or outreach in this documentation pass.
+
+## Source foundations
+
+- [Google link spam policy](https://developers.google.com/search/docs/essentials/spam-policies)
+- [Google crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+- [Google Search Console Links report](https://support.google.com/webmasters/answer/9049606)
+- [Peetal playbook](https://github.com/smresponsibilities/peetal/blob/main/docs/backlinks-playbook.md) and [BuyPeetal directory ledger](https://github.com/smresponsibilities/buypeetal/blob/master/docs/directory-guidance-ledger.md) are internal workflow references; their publication/access is not assumed.
