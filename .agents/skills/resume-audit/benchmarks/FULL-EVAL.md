@@ -27,3 +27,6 @@ Local condition pins a559839e8e494490ad68315ad648e8269a8160ad. The V13 text-lint
 
 ## V14 pin and approval tests
 Local condition pins 6d2af4ef336bca2d9599f818e819a89445658be6. For synthetic document generation, the approving operator must retain the exact source/ledger fingerprint separately after review, with identical authorization conditions across trials. Do not infer whole-resume quality from the 21 native unit/mock-boundary tests or 298 isolate regression cases. See ../V14-RESULTS.md. Independent runs remain 0/96.
+
+## V15 pin and external research parity
+Local condition pins 8cb3c0baa54a89e0c6ec28b9fa719f3065131ff1. Give every condition the same frozen synthetic candidate facts and JD text; disable live browsing during controlled comparison or provide the same dated public-source evidence packet to all conditions. Treat general, exact-vacancy and market-proxy modes separately. Intake tests are mechanical checks, not blind model results. Independent trials remain 0/96.
