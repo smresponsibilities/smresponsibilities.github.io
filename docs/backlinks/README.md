@@ -151,3 +151,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 72: Rust and extension ecosystems](batch-72-rust-and-extension-ecosystems.md): 13 screens, native contributor policies, genuine editorial peer destinations and distribution-index distinctions.
 
 - [Batch 73: travel-tool competitor citations](batch-73-travel-tool-competitor-citations.md): 21 screens, historical competitor citation evidence and explicit free community launch rules.
+
+- [Batch 74: accessibility and desktop competitor screening](batch-74-accessibility-and-desktop-competitor-screening.md): 18 opened pages, explicit editorial author-link policies, competitor and index distinctions.
