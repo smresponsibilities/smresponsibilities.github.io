@@ -37,11 +37,14 @@ export function validate(x){
   if(f.sourceKind==='derived'&&(!Array.isArray(f.parentFactIds)||!f.parentFactIds.length||f.parentFactIds.some(id=>!str(id))||new Set(f.parentFactIds).size!==f.parentFactIds.length))fail('invalid-derived-parents');
  }
  // Walk only declared parent references. Cycle/depth failures never certify a claim.
- const ancestry=new Map();
+ const ancestry=new Map(),depths=new Map();
  function lineage(id,stack=new Set()){
   if(stack.has(id)){fail('derived-cycle');return []}
   if(stack.size>=64){fail('derived-depth');return []}
-  if(ancestry.has(id))return ancestry.get(id);
+  if(ancestry.has(id)){
+   if(stack.size+depths.get(id)>64)fail('derived-depth');
+   return ancestry.get(id);
+  }
   const f=facts.get(id);if(!f){fail('unknown-fact-reference');return []}
   const next=new Set(stack);next.add(id);
   const parents=f.sourceKind==='derived'?arr(f.parentFactIds).flatMap(p=>lineage(p,next)):[];
@@ -51,13 +54,16 @@ export function validate(x){
    if(f.ownership==='individual'&&parents.some(p=>p.ownership!=='individual'))fail('ownership-upgrade');
    if(f.metric&&!parents.some(p=>p.sourceKind!=='derived'&&p.metric&&matchingMetric(p.metric,f.metric)))fail('derived-metric-drift');
   }
-  ancestry.set(id,result);return result;
+  const depth=1+Math.max(0,...(f.sourceKind==='derived'?arr(f.parentFactIds).map(p=>depths.get(p)??0):[]));
+  if(stack.size+depth>64)fail('derived-depth');
+  depths.set(id,depth);ancestry.set(id,result);return result;
  }
  for(const id of facts.keys())lineage(id);
  const requirements=new Set();
  for(const r of arr(x.requirements)){
   if(!obj(r)||!str(r.id)||!str(r.source)||!['required','preferred'].includes(r.importance)||!['supported','partial','missing','unknown','restricted'].includes(r.fit)||!Array.isArray(r.factIds)){fail('invalid-requirement');continue}
   if(requirements.has(r.id))fail('duplicate-requirement');requirements.add(r.id);
+  if(new Set(r.factIds).size!==r.factIds.length)fail('duplicate-requirement-fact-reference');
   if(r.factIds.some(id=>!facts.has(id)))fail('unknown-fact-reference');
   if(r.fit==='supported'&&!r.factIds.some(id=>facts.has(id)&&lineage(id).every(usableDisplay)))fail('unsupported-match');
   if(r.fit==='restricted'&&!r.factIds.some(id=>facts.has(id)&&lineage(id).every(usablePrivate)&&lineage(id).some(f=>!usableDisplay(f))))fail('unsupported-restricted-match');
@@ -67,6 +73,7 @@ export function validate(x){
  for(const c of arr(x.claims)){
   if(!obj(c)||!str(c.id)||!Array.isArray(c.factIds)||!c.factIds.length||!states.includes(c.status)){fail('invalid-claim');continue}
   if(claims.has(c.id))fail('duplicate-claim');claims.add(c.id);
+  if(new Set(c.factIds).size!==c.factIds.length)fail('duplicate-claim-fact-reference');
   if(c.factIds.some(id=>!facts.has(id)))fail('unknown-fact-reference');
   const fs=[...new Map(c.factIds.filter(id=>facts.has(id)).flatMap(id=>lineage(id)).map(f=>[f.id,f])).values()];
   if(fs.some(f=>f?.confidential&&f.approved!==true))fail('confidentiality');
@@ -82,11 +89,13 @@ export function validate(x){
   if(c.status==='unknown')note('unknown-claim');
   if(fs.some(f=>f?.status==='unknown'))note('unknown-claim-source');
   if(has(c,'metric')&&invalidMetric(c.metric))fail('incomplete-claim-metric');
+  if(!has(c,'metric')&&['verified','estimated','unverified'].includes(c.metricStatus))fail('missing-claim-metric');
   if(c.metric){
+   const allMatched=fs.filter(f=>f?.metric&&matchingMetric(f.metric,c.metric));
    const matched=fs.filter(f=>f?.sourceKind!=='derived'&&f?.metric&&matchingMetric(f.metric,c.metric));
    if(!matched.length)fail('metric-drift');
-   if(c.metricStatus==='unverified'||c.metricStatus==='not_applicable'||matched.some(f=>['unverified','not_applicable'].includes(f.metricStatus)))fail('unverified-metric');
-   const estimate=c.metricStatus==='estimated'||matched.some(f=>f.metricStatus==='estimated');
+   if(c.metricStatus==='unverified'||c.metricStatus==='not_applicable'||allMatched.some(f=>['unverified','not_applicable'].includes(f.metricStatus)))fail('unverified-metric');
+   const estimate=c.metricStatus==='estimated'||allMatched.some(f=>f.metricStatus==='estimated');
    if(estimate){
     if(c.metricStatus!=='estimated'||c.estimateQualified!==true||!matched.some(f=>f.metricStatus==='estimated'&&f.estimateApproved===true))fail('unapproved-estimate');
    }else if(matched.length&&!matched.some(f=>f.status==='verified')&&matched.some(f=>f.status==='reported')&&c.status!=='unknown')fail('unverified-metric');
