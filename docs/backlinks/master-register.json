@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-09",
-  "source_head": "6cb0b9079ea38a4872458079134dcc2202b386f4",
+  "source_head": "141c9dc555a6c00511a1d4bdf52ee7356d76a20d",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 205,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35.",
-    "normalized_channel_groups": 198,
+    "extracted_route_records": 234,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups).",
+    "normalized_channel_groups": 225,
     "states": {
-      "qualification_pending": 98,
+      "qualification_pending": 111,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 25,
-      "excluded_current_route": 17,
-      "editorial_hold": 35,
-      "research_only": 14,
+      "distribution_or_low_seo_priority": 30,
+      "excluded_current_route": 20,
+      "editorial_hold": 42,
+      "research_only": 15,
       "execution_blocked": 1,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -609,7 +609,9 @@
       "R199"
     ],
     "softonic.com": [
-      "R200"
+      "R200",
+      "R215",
+      "R216"
     ],
     "filehorse.com": [
       "R201"
@@ -625,6 +627,87 @@
     ],
     "globalsoftwareindex.com": [
       "R205"
+    ],
+    "nouploadtools.com": [
+      "R206"
+    ],
+    "peplio.com": [
+      "R207"
+    ],
+    "alltoolsdirectory.com": [
+      "R208"
+    ],
+    "nosignuptools.com": [
+      "R209"
+    ],
+    "applauncher.dev": [
+      "R210"
+    ],
+    "appzlr.com": [
+      "R211"
+    ],
+    "fosspace.io": [
+      "R212"
+    ],
+    "fossshelf.com": [
+      "R213"
+    ],
+    "opensourcedex.com": [
+      "R214"
+    ],
+    "sourceforge.net": [
+      "R217"
+    ],
+    "wordfolk.app": [
+      "R218"
+    ],
+    "blogosphere.app": [
+      "R219"
+    ],
+    "ooh.directory": [
+      "R220"
+    ],
+    "indiantopblogs.com": [
+      "R221"
+    ],
+    "toolbox.necipakgoz.dev": [
+      "R222"
+    ],
+    "saashub.com": [
+      "R223"
+    ],
+    "devhunt.org": [
+      "R224"
+    ],
+    "launchingnext.com": [
+      "R225"
+    ],
+    "uneed.best": [
+      "R226"
+    ],
+    "news.ycombinator.com": [
+      "R227"
+    ],
+    "gamedevjsweekly.com": [
+      "R228"
+    ],
+    "appsgit.com": [
+      "R229"
+    ],
+    "wp.gallery": [
+      "R230"
+    ],
+    "boringweb.gallery": [
+      "R231"
+    ],
+    "lisyourapp.site": [
+      "R232"
+    ],
+    "techgenerous.com": [
+      "R233"
+    ],
+    "nologin.tools": [
+      "R234"
     ]
   },
   "records": [
@@ -4293,6 +4376,499 @@
       "new_acquisition": false,
       "qualification": "Moderated form with author website field; fee and raw anchors unverified.",
       "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R206",
+      "channel": "NoUploadTools",
+      "channel_group": "nouploadtools.com",
+      "intake_url": "https://nouploadtools.com/submit",
+      "intake_host": "nouploadtools.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify live form, animator local runtime, rights, peers and duplicates.",
+      "source_evidence": "Indexed official free tested no-upload/no-login intake; direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official free tested no-upload/no-login intake; direct retrieval failed.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R207",
+      "channel": "PeplioHUB",
+      "channel_group": "peplio.com",
+      "intake_url": "https://peplio.com/pepliohub/",
+      "intake_host": "peplio.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Bouquet/animator; rights, actual peer link, duplicates; no vote solicitation.",
+      "source_evidence": "Live free no-login form, required 1200x675 image, web/mobile/desktop categories; upvotes affect visibility.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free no-login form, required 1200x675 image, web/mobile/desktop categories; upvotes affect visibility.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R208",
+      "channel": "AllToolsDirectory",
+      "channel_group": "alltoolsdirectory.com",
+      "intake_url": "https://www.alltoolsdirectory.com/submit",
+      "intake_host": "www.alltoolsdirectory.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm current free terms, rules and actual peer links; no account creation.",
+      "source_evidence": "Indexed free no-login claim conflicts with live login redirect.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed free no-login claim conflicts with live login redirect.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R209",
+      "channel": "NoSignupTools",
+      "channel_group": "nosignuptools.com",
+      "intake_url": "https://nosignuptools.com/submit",
+      "intake_host": "nosignuptools.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Animator/Bouquet runtime, fee, peer href/rel, rights, duplicates.",
+      "source_evidence": "Live creator intake for free publicly accessible no-signup tools; freemium core may qualify. Distinct from R167 NoSignups.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live creator intake for free publicly accessible no-signup tools; freemium core may qualify. Distinct from R167 NoSignups.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R210",
+      "channel": "AppLauncher",
+      "channel_group": "applauncher.dev",
+      "intake_url": "https://applauncher.dev/",
+      "intake_host": "applauncher.dev",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Release, actual badge rules, peer attributes, duplicates, rights.",
+      "source_evidence": "Official $0 standard human review within 30 days; optional paid upgrades; web/mobile/desktop/extension categories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official $0 standard human review within 30 days; optional paid upgrades; web/mobile/desktop/extension categories.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R211",
+      "channel": "Appzlr",
+      "channel_group": "appzlr.com",
+      "intake_url": "https://appzlr.com/list-your-app",
+      "intake_host": "appzlr.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Genuine alternatives, raw peer link, rules, native duplicate; no automated submission.",
+      "source_evidence": "Explicit free human-reviewed listing, sign-in, claimed normal website link; authorized API/MCP path, young registry.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Explicit free human-reviewed listing, sign-in, claimed normal website link; authorized API/MCP path, young registry.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R212",
+      "channel": "FOSSpace",
+      "channel_group": "fosspace.io",
+      "intake_url": "https://fosspace.io/",
+      "intake_host": "fosspace.io",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual project revenue/license, peer link and duplicates.",
+      "source_evidence": "Free if free/open source and donations only; paid tiers incur fee; account and review.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free if free/open source and donations only; paid tiers incur fee; account and review.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R213",
+      "channel": "FossShelf",
+      "channel_group": "fossshelf.com",
+      "intake_url": "https://fossshelf.com/submit",
+      "intake_host": "fossshelf.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Clickless if genuine alternative; peer link, activity, duplicates.",
+      "source_evidence": "Live free standard form, website/repo/email; optional $29 acceleration; paid-tool replacements.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live free standard form, website/repo/email; optional $29 acceleration; paid-tool replacements.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R214",
+      "channel": "Opensourcedex",
+      "channel_group": "opensourcedex.com",
+      "intake_url": "https://opensourcedex.com/submit",
+      "intake_host": "opensourcedex.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify cost, peer homepage, activity, native duplicates.",
+      "source_evidence": "Live repository URL/name/optional email form; fee unstated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live repository URL/name/optional email form; fee unstated.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R215",
+      "channel": "Softonic desktop publishing",
+      "channel_group": "softonic.com",
+      "intake_url": "https://developers.softonic.com/publish-windows-software/",
+      "intake_host": "developers.softonic.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Signed DIYPets/Clickless releases, integrity/update rights, existing listing and peer links.",
+      "source_evidence": "Official free Windows publishing, digitally signed exe/msi/msix under 1GB; no revenue share.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free Windows publishing, digitally signed exe/msi/msix under 1GB; no revenue share.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R216",
+      "channel": "Softonic web app publishing",
+      "channel_group": "softonic.com",
+      "intake_url": "https://developers.softonic.com/publish-web-app/",
+      "intake_host": "developers.softonic.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Bouquet/animator, terms, actual peer href and duplicate.",
+      "source_evidence": "Official free URL-based reviewed web-app intake, no file/revenue share; shared publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free URL-based reviewed web-app intake, no file/revenue share; shared publisher.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R217",
+      "channel": "SourceForge",
+      "channel_group": "sourceforge.net",
+      "intake_url": "https://sourceforge.net/create/",
+      "intake_host": "sourceforge.net",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Maintained mirror only if useful; integrity, owner approval, existing project.",
+      "source_evidence": "Official free OSS hosting and download mirrors with GitHub import; actual hosting not mere listing.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free OSS hosting and download mirrors with GitHub import; actual hosting not mere listing.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R218",
+      "channel": "Wordfolk",
+      "channel_group": "wordfolk.app",
+      "intake_url": "https://wordfolk.app/",
+      "intake_host": "wordfolk.app",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original journal, fee, peer link, native duplicates; guest-post directory only if applicable.",
+      "source_evidence": "Human-reviewed independent blog directory, account needed, optional labelled sponsorship; standard fee not explicit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Human-reviewed independent blog directory, account needed, optional labelled sponsorship; standard fee not explicit.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R219",
+      "channel": "Blogosphere",
+      "channel_group": "blogosphere.app",
+      "intake_url": "https://text.blogosphere.app/submit",
+      "intake_host": "text.blogosphere.app",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original journal, feed, fee, peer link and duplicates.",
+      "source_evidence": "Indexed official form and live software-engineering blog directory; two interfaces same publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official form and live software-engineering blog directory; two interfaces same publisher.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R220",
+      "channel": "ooh.directory",
+      "channel_group": "ooh.directory",
+      "intake_url": "https://ooh.directory/suggest/",
+      "intake_host": "ooh.directory",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Fresh first-party rules, fee and intake, original journal and duplicates.",
+      "source_evidence": "IndieWeb reference identifies suggestion route; first-party not yet retrieved, editorial backlog reported.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "IndieWeb reference identifies suggestion route; first-party not yet retrieved, editorial backlog reported.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R221",
+      "channel": "Indian Top Blogs",
+      "channel_group": "indiantopblogs.com",
+      "intake_url": "https://www.indiantopblogs.com/p/directory-submission-guidelines-for.html",
+      "intake_host": "www.indiantopblogs.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Current intake, eligibility, original writing, fee and actual link.",
+      "source_evidence": "Official blog selection guidelines emphasize worthwhile content and blogging craftsmanship.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official blog selection guidelines emphasize worthwhile content and blogging craftsmanship.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R222",
+      "channel": "DevToolbox",
+      "channel_group": "toolbox.necipakgoz.dev",
+      "intake_url": "https://toolbox.necipakgoz.dev/",
+      "intake_host": "toolbox.necipakgoz.dev",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Actual repo/schema, relevant utility, contribution rules/activity, peer href and duplicate.",
+      "source_evidence": "Official FAQ invites PRs; free/substantial-free resources, design/online tool categories.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ invites PRs; free/substantial-free resources, design/online tool categories.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R223",
+      "channel": "SaaSHub",
+      "channel_group": "saashub.com",
+      "intake_url": "https://www.saashub.com/services/submit",
+      "intake_host": "www.saashub.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Owner-only; verify free terms, alternatives, domain verification, peer link and duplicates.",
+      "source_evidence": "Official accepts released English apps, competitor list matters; explicitly requests human rather than AI submission.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official accepts released English apps, competitor list matters; explicitly requests human rather than AI submission.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R224",
+      "channel": "DevHunt",
+      "channel_group": "devhunt.org",
+      "intake_url": "https://devhunt.org/faq",
+      "intake_host": "devhunt.org",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Referral only for genuine fit; no paid backlink or vote manipulation.",
+      "source_evidence": "Official FAQ free listing nofollow; $49 paid launch gets followed link; dev tools only.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official FAQ free listing nofollow; $49 paid launch gets followed link; dev tools only.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R225",
+      "channel": "Launching Next",
+      "channel_group": "launchingnext.com",
+      "intake_url": "https://www.launchingnext.com/submit/",
+      "intake_host": "www.launchingnext.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Genuine startup/product fit, terms, peer links, duplicates.",
+      "source_evidence": "Official free startup intake; optional $99 expedited consideration; manual queue.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free startup intake; optional $99 expedited consideration; manual queue.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R226",
+      "channel": "Uneed",
+      "channel_group": "uneed.best",
+      "intake_url": "https://www.uneed.best/how-it-works/",
+      "intake_host": "www.uneed.best",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Genuine launch only; no vote solicitation; confirm queue dates.",
+      "source_evidence": "Official free waiting line with seasonal restrictions; help says score 10 for continued publication and 20 for followed link.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free waiting line with seasonal restrictions; help says score 10 for continued publication and 20 for followed link.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R227",
+      "channel": "Show HN",
+      "channel_group": "news.ycombinator.com",
+      "intake_url": "https://news.ycombinator.com/showhn.html",
+      "intake_host": "news.ycombinator.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Owner-led genuine novel tool and discussion, prior post check; not a backlink target.",
+      "source_evidence": "Official requires something users can try; community discussion, not promotional placement.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official requires something users can try; community discussion, not promotional placement.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R228",
+      "channel": "Gamedev.js Weekly",
+      "channel_group": "gamedevjsweekly.com",
+      "intake_url": "https://gamedevjsweekly.com/about",
+      "intake_host": "gamedevjsweekly.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Original browser animation/game development technique, relevant DIYPets demo, fee and link checks.",
+      "source_evidence": "Official weekly web game development newsletter invites submissions.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official weekly web game development newsletter invites submissions.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R229",
+      "channel": "appsgit",
+      "channel_group": "appsgit.com",
+      "intake_url": "https://www.appsgit.com/submit",
+      "intake_host": "www.appsgit.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Actual self-hostable app/install docs; desktop/static not presumed eligible.",
+      "source_evidence": "Official free open-source self-hostable apps with install path and recent activity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official free open-source self-hostable apps with install path and recent activity.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R230",
+      "channel": "WP Gallery",
+      "channel_group": "wp.gallery",
+      "intake_url": "https://wp.gallery/submit/",
+      "intake_host": "wp.gallery",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No current fit; no framework migration for link.",
+      "source_evidence": "Free showcase limited to WordPress block-editor sites; portfolio Astro.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free showcase limited to WordPress block-editor sites; portfolio Astro.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R231",
+      "channel": "boringweb.gallery",
+      "channel_group": "boringweb.gallery",
+      "intake_url": "https://boringweb.gallery/submit",
+      "intake_host": "boringweb.gallery",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Current personal portfolio not a service business; no misrepresentation.",
+      "source_evidence": "Free gallery restricted to service business websites.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free gallery restricted to service business websites.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R232",
+      "channel": "ListYourApp",
+      "channel_group": "lisyourapp.site",
+      "intake_url": "https://lisyourapp.site/",
+      "intake_host": "lisyourapp.site",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Genuine launch and user interest, rules, peer rel; no vote solicitation.",
+      "source_evidence": "First-party free weekly launch board; winners week Nov30.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "First-party free weekly launch board; winners week Nov30.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R233",
+      "channel": "TechGenerous",
+      "channel_group": "techgenerous.com",
+      "intake_url": "https://techgenerous.com/submit",
+      "intake_host": "techgenerous.com",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Current non-AI browser tools not eligible; no artificial AI labeling.",
+      "source_evidence": "Official intake specifically free AI tools with recency/free-tier rules.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official intake specifically free AI tools with recency/free-tier rules.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "latest_qualification_date": "2026-12-09"
+    },
+    {
+      "id": "R234",
+      "channel": "nologin.tools",
+      "channel_group": "nologin.tools",
+      "intake_url": "https://nologin.tools/finder",
+      "intake_host": "nologin.tools",
+      "source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Find genuine intake, free rules, peers and native duplicates.",
+      "source_evidence": "Official no-login tool finder; actual intake not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official no-login tool finder; actual intake not established.",
+      "latest_qualification_source": "docs/backlinks/batch-34-expanded-software-and-web-discovery.md",
       "latest_qualification_date": "2026-12-09"
     }
   ]
