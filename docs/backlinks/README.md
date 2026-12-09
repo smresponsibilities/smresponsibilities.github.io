@@ -169,3 +169,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 81: newsletter and accessibility resource intake](batch-81-newsletter-and-accessibility-resource-intake.md): 11 opened sources, scope and community eligibility, Lazarpress sister-publisher reconciliation.
 
 - [Batch 82: creative web and tool curation](batch-82-creative-web-and-tool-curation.md): 9 new screens, contributor hosting terms, real peer destinations, paid and artistic eligibility exclusions.
+
+- [Batch 83: aviation and accessibility editorial](batch-83-aviation-and-accessibility-editorial.md): 10 screens, editorial versus paid distinctions, two retrieval blockers and resource suggestion scope.
