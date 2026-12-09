@@ -165,3 +165,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 79: developer editorial policies](batch-79-developer-editorial-policies.md): 13 new screens, explicit free and reciprocal-link policies, author attribution, scope and rights gates.
 
 - [Batch 80: Linux editorial and curator intake](batch-80-linux-and-curator-intake.md): 14 new screens, Noted/FossFeed migration grouping, portfolio-link policy and testing newsletter intake.
+
+- [Batch 81: newsletter and accessibility resource intake](batch-81-newsletter-and-accessibility-resource-intake.md): 11 opened sources, scope and community eligibility, Lazarpress sister-publisher reconciliation.

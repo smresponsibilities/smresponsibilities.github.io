@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "f3b3ac3f144c826653ff85ea64e694afeba858a9",
+  "source_head": "c62548792de126e3adb194dbc3ce496163d13659",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1224,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration).",
-    "normalized_channel_groups": 1174,
+    "extracted_route_records": 1235,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups).",
+    "normalized_channel_groups": 1183,
     "states": {
-      "qualification_pending": 309,
+      "qualification_pending": 312,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 104,
       "excluded_current_route": 166,
-      "editorial_hold": 298,
-      "research_only": 289,
+      "editorial_hold": 305,
+      "research_only": 290,
       "execution_blocked": 43,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -123,10 +123,9 @@
       "R031"
     ],
     "webtoolsweekly.com": [
-      "R033"
-    ],
-    "techproductivity.co": [
-      "R034"
+      "R033",
+      "R034",
+      "R1227"
     ],
     "css-weekly.com": [
       "R035"
@@ -3596,6 +3595,36 @@
     ],
     "sudoaptchat.com": [
       "R1224"
+    ],
+    "django.news": [
+      "R1225"
+    ],
+    "dotnetdrip.com": [
+      "R1226"
+    ],
+    "valhead.com": [
+      "R1228"
+    ],
+    "web-design-weekly.com": [
+      "R1229"
+    ],
+    "arizona.edu": [
+      "R1230"
+    ],
+    "libraryaccessibility.org": [
+      "R1231"
+    ],
+    "wpaccessibility.org": [
+      "R1232"
+    ],
+    "ozewai.org": [
+      "R1233"
+    ],
+    "equalentry.com": [
+      "R1234"
+    ],
+    "tempertemper.net": [
+      "R1235"
     ]
   },
   "records": [
@@ -4309,7 +4338,7 @@
     {
       "id": "R034",
       "channel": "Tech Productivity",
-      "channel_group": "techproductivity.co",
+      "channel_group": "webtoolsweekly.com",
       "intake_url": "https://techproductivity.co/",
       "intake_host": "techproductivity.co",
       "source": "docs/backlinks/batch-02-editorial-international.md",
@@ -25147,6 +25176,193 @@
       "new_acquisition": false,
       "qualification": "Indexed official contact page invites Linux tips and stories; direct retrieval failed. Target: DIYPets.",
       "latest_qualification_source": "docs/backlinks/batch-80-linux-and-curator-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1225",
+      "channel": "Django News",
+      "channel_group": "django.news",
+      "intake_url": "https://django.news/submit_post/",
+      "intake_host": "django.news",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify a genuinely recent Django/Python web article and archive peer anchor; no generic portfolio submission.",
+      "source_evidence": "Opened live submission form requests link, name and email. Django/Python web resources must be recent, working and relevant; sponsorship separate. Newsletter curators Jeff Triplett and William Vincent identified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened live submission form requests link, name and email. Django/Python web resources must be recent, working and relevant; sponsorship separate. Newsletter curators Jeff Triplett and William Vincent identified. Target: Portfolio Django engineering.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1226",
+      "channel": ".NET drip",
+      "channel_group": "dotnetdrip.com",
+      "intake_url": "https://dotnetdrip.com/",
+      "intake_host": "dotnetdrip.com",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual technical stack and recent archive; only submit relevant standalone article.",
+      "source_evidence": "Opened official C#/.NET newsletter form explicitly accepts resource URL, name and email for editorial review. Site states review within 48 hours, not publication guarantee.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened official C#/.NET newsletter form explicitly accepts resource URL, name and email for editorial review. Site states review within 48 hours, not publication guarantee. Target: Clickless if relevant C# engineering resource.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1227",
+      "channel": "VSCode.Email",
+      "channel_group": "webtoolsweekly.com",
+      "intake_url": "https://vscode.email/submit",
+      "intake_host": "vscode.email",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm real IDE-specific use case and current editorial activity; no generic programming articles or multiple sister pitches.",
+      "source_evidence": "Opened submission policy requires VS Code or another IDE relevance and explicitly names sister newsletters Web Tools Weekly and Tech Productivity. Lazarpress footer confirms common publisher.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened submission policy requires VS Code or another IDE relevance and explicitly names sister newsletters Web Tools Weekly and Tech Productivity. Lazarpress footer confirms common publisher. Target: Developer tooling.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1228",
+      "channel": "Val Head UI Animation Newsletter",
+      "channel_group": "valhead.com",
+      "intake_url": "https://valhead.com/newsletter/",
+      "intake_host": "valhead.com",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify live form and latest issue; provide original motion design resource with reduced-motion considerations.",
+      "source_evidence": "Official page invites web animation links via external shortened form and describes curated animation tutorials. Current archive cadence and form availability not confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official page invites web animation links via external shortened form and describes curated animation tutorials. Current archive cadence and form availability not confirmed. Target: Bouquet Studio / business-card animator.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1229",
+      "channel": "Web Design Weekly",
+      "channel_group": "web-design-weekly.com",
+      "intake_url": "https://web-design-weekly.com/contact/",
+      "intake_host": "web-design-weekly.com",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify recent issue activity, actual peer destination and link attributes; relevant resource rather than generic homepage.",
+      "source_evidence": "Official contact page explicitly invites link submissions through form and describes curated web design news and tutorials; advertising separate.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official contact page explicitly invites link submissions through form and describes curated web design news and tutorials; advertising separate. Target: Browser tools / portfolio.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1230",
+      "channel": "University of Arizona accessibility resource registry",
+      "channel_group": "arizona.edu",
+      "intake_url": "https://accessibility.arizona.edu/tools-checklists/resource-registry",
+      "intake_host": "accessibility.arizona.edu",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Eligibility limited to UA community invitation; no outreach absent legitimate connection or independently confirmed external submission permission. Verify tested relevance.",
+      "source_evidence": "Opened university registry has direct external tool and resource destinations and asks UA community members for resource suggestions with audience and free/paid information.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened university registry has direct external tool and resource destinations and asks UA community members for resource suggestions with audience and free/paid information. Target: Clickless accessibility documentation.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1231",
+      "channel": "Library Accessibility Alliance",
+      "channel_group": "libraryaccessibility.org",
+      "intake_url": "https://libraryaccessibility.org/newsletter",
+      "intake_host": "libraryaccessibility.org",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify current newsletter activity and actual library/consortium relevance; no generic software promotion.",
+      "source_evidence": "Opened newsletter page invites content by email, intended for consortial members and activities, with archive most recent listed Winter 2024–25.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened newsletter page invites content by email, intended for consortial members and activities, with archive most recent listed Winter 2024–25. Target: Accessibility research.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1232",
+      "channel": "WP Accessibility Knowledge Base",
+      "channel_group": "wpaccessibility.org",
+      "intake_url": "https://wpaccessibility.org/docs/start/training/training-resources/",
+      "intake_host": "wpaccessibility.org",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only a genuine WordPress-relevant resource; confirm contribution policy and actual raw peer anchor.",
+      "source_evidence": "Opened knowledge resource list with external sites and author links, invites additions via contact and offers GitHub edit. Updated March 26 2026; specifically supports WordPress community.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened knowledge resource list with external sites and author links, invites additions via contact and offers GitHub edit. Updated March 26 2026; specifically supports WordPress community. Target: Portfolio web-accessibility guides.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1233",
+      "channel": "OZeWAI",
+      "channel_group": "ozewai.org",
+      "intake_url": "https://ozewai.org/blog/learning-and-development/digital-accessibility-blogs-and-newsletters/",
+      "intake_host": "ozewai.org",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Follow individual primary publisher policies; do not treat resource roundup as open directory.",
+      "source_evidence": "Opened association's curated accessibility publications list describes external newsletters and editors. Useful secondary discovery, no general resource submission lane verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened association's curated accessibility publications list describes external newsletters and editors. Useful secondary discovery, no general resource submission lane verified. Target: Clickless accessibility research.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1234",
+      "channel": "Equal Entry",
+      "channel_group": "equalentry.com",
+      "intake_url": "https://equalentry.com/newsletter/",
+      "intake_host": "equalentry.com",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify editorial contact and genuinely newsworthy independently tested accessibility improvement; no promotional pitch.",
+      "source_evidence": "Opened official consultancy newsletter archives October, September and August 2026 and reports independent accessibility news and product changes. No open link intake on page.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened official consultancy newsletter archives October, September and August 2026 and reports independent accessibility news and product changes. No open link intake on page. Target: Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1235",
+      "channel": "tempertemper",
+      "channel_group": "tempertemper.net",
+      "intake_url": "https://www.tempertemper.net/newsletter/",
+      "intake_host": "tempertemper.net",
+      "source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check recent archive and curator's preferred contact; genuine original article only.",
+      "source_evidence": "Opened independent newsletter page describes accessibility, design, CSS and Apple software, includes curated external articles and archive. No open resource intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened independent newsletter page describes accessibility, design, CSS and Apple software, includes curated external articles and archive. No open resource intake verified. Target: Clickless / browser tools.",
+      "latest_qualification_source": "docs/backlinks/batch-81-newsletter-and-accessibility-resource-intake.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]
