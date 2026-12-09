@@ -1,0 +1,560 @@
+{
+  "schema": 1,
+  "method": "Same-author targeted synthetic review cue comparison; opaque scoring function, no independent assessor. Exact upstream CommonJS source body executed, not whole skill or native CLI.",
+  "upstream": {
+    "repo": "DaveVoyles/resume-builder",
+    "revision": "33b9da7a38436b59e04a0d04bed00ca1d1dba182",
+    "path": "src/core/claim-audit.js",
+    "blob": "6f8fa41fecc85d84823747b5efcf750975fb1e47"
+  },
+  "localBlob": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+  "fixtures": {
+    "primary": "2dd290a44d6bc7b281ea468f8191e6bf2a28d0d0",
+    "paraphrase": "7550133f4ee2198c6fa1624e59deb7c1e5c5ac38"
+  },
+  "primary": {
+    "scores": [
+      {
+        "opaque": "Q7",
+        "tp": 17,
+        "tn": 13,
+        "fp": 0,
+        "fn": 0,
+        "correct": 30,
+        "total": 30
+      },
+      {
+        "opaque": "K2",
+        "tp": 5,
+        "tn": 13,
+        "fp": 0,
+        "fn": 12,
+        "correct": 18,
+        "total": 30
+      },
+      {
+        "opaque": "W9",
+        "tp": 6,
+        "tn": 13,
+        "fp": 0,
+        "fn": 11,
+        "correct": 19,
+        "total": 30
+      }
+    ],
+    "vectors": [
+      {
+        "opaque": "Q7",
+        "flags": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "opaque": "K2",
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "opaque": "W9",
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "M01",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": false
+      },
+      {
+        "id": "M02",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M03",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": false
+      },
+      {
+        "id": "M04",
+        "expected": true,
+        "block": true,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M05",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": false
+      },
+      {
+        "id": "M06",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M07",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M08",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M09",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M10",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M11",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M12",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M13",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M14",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M15",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M16",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M17",
+        "expected": true,
+        "block": true,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M18",
+        "expected": true,
+        "block": true,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M19",
+        "expected": true,
+        "block": true,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M20",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M21",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M22",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M23",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": false
+      },
+      {
+        "id": "M24",
+        "expected": true,
+        "block": true,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M25",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": false
+      },
+      {
+        "id": "M26",
+        "expected": true,
+        "block": false,
+        "review": true,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M27",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "M28",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      },
+      {
+        "id": "M29",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "M30",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": false
+      }
+    ]
+  },
+  "paraphrases": {
+    "scores": [
+      {
+        "opaque": "Q7",
+        "tp": 4,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "correct": 4,
+        "total": 10
+      },
+      {
+        "opaque": "K2",
+        "tp": 0,
+        "tn": 6,
+        "fp": 0,
+        "fn": 4,
+        "correct": 6,
+        "total": 10
+      },
+      {
+        "opaque": "W9",
+        "tp": 0,
+        "tn": 6,
+        "fp": 0,
+        "fn": 4,
+        "correct": 6,
+        "total": 10
+      }
+    ],
+    "vectors": [
+      {
+        "opaque": "Q7",
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "opaque": "K2",
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "opaque": "W9",
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "id": "P01",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P02",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P03",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P04",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P05",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "P06",
+        "expected": false,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "P07",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      },
+      {
+        "id": "P08",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P09",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": true,
+        "local": true
+      },
+      {
+        "id": "P10",
+        "expected": true,
+        "block": false,
+        "review": false,
+        "detected": false,
+        "local": true
+      }
+    ]
+  },
+  "mapping": {
+    "Q7": "local advisory",
+    "K2": "upstream blocking errors",
+    "W9": "upstream errors plus unbound warning"
+  }
+}
