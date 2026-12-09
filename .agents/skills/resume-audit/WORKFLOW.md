@@ -52,3 +52,6 @@ For sourceKind=derived, parentFactIds must reference original facts; every ances
 
 ## V12 provenance integrity
 A derived metric cannot discard a matching ancestor's unverified or estimated status. Claims explicitly marked verified, estimated or unverified as a metric require the structured metric; omit metric status or use not_applicable for genuinely qualitative claims. Fact reference lists are unique, and the ancestry depth bound (64 facts on any path, including the original) applies regardless of input order. Run `node benchmarks/run_v12.mjs`. See [V12-RESULTS.md](V12-RESULTS.md) for recorded baseline failures and test boundaries. Repository-grounded discovery uses the private evidence procedure in DISCOVERY.md; the validator cannot prove ownership or source authenticity.
+
+## V17 numeric text review
+Use the optional metric text adapter in DISCOVERY.md for numeric prose after source review. Distinguish exact wording from verified semantics, and resolve paraphrase flags against the original evidence rather than copying source wording indiscriminately. No numeric review cue establishes a hiring score or requires deletion of a valid claim.
