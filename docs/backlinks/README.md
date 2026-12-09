@@ -141,3 +141,5 @@ Goal: 100 distinct qualified domain opportunities across workstreams, not 100 su
 Owner updated the goal after batch 67. Continue sequential IDs from the actual register. Separate individually screened routes, provisional channel groups, active secondary seeds, ready opportunities and acquired links. The historical 1,000-route milestone and original CSV remain intact. New seed sources must be separately logged with provenance and deduplication; no automatic promotion or count inflation.
 
 - [Batch 68: specialist editorial expansion](batch-68-specialist-editorial-expansion.md): 27 screens, shared publisher grouping and blocked access documented.
+
+- [Batch 69: open-source and international publishers](batch-69-open-source-and-international-publishers.md): 15 individual screens, conservative shared-publisher grouping, 1,000 provisional groups.
