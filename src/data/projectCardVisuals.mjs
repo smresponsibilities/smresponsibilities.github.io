@@ -2,6 +2,10 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const decode = s => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const logos = {"Productivity Caller":"catcaller.png","Chaincode":"chaincode.svg","Clickless":"clickless.svg","Flight Sun Tracker":"flight-sun.svg","Postie":"postie.png","JobScraper Hourly":"jobscraper.png","TaskFlow & Daily Quotes":"taskflow.jpg","SM'S DEX":null};
+export const projectLogo = name => name === "SM'S DEX" ? '/favicon-sm-complete.svg' : logos[name] ? '/projects/card-logos/'+logos[name] : null;
+let cache;
+export const getProjectVisuals = () => cache ??= buildProjectVisuals();
 export function buildProjectVisuals(root = process.cwd()) {
   const cards = {}, images = new Map();
   for (let group = 1; group <= 7; group++) {
@@ -12,7 +16,7 @@ export function buildProjectVisuals(root = process.cwd()) {
       const number = article.match(/PROJECT<strong>(\d+)<\/strong>/)[1];
       let art = article.match(/<figure class="dex-preview">.*?<\/figure>/s)[0];
       art = art.replace(/data-asset="([^"]+)"/g, (_, key) => {
-        if (key === 'logo') return 'src="/favicon-sm-complete.svg"';
+        if (key === 'logo') return 'src="'+(projectLogo(name) || '/favicon-sm-complete.svg')+'"';
         const data = assets[key];
         const match = data.match(/^data:image\/([^;]+);(base64|charset=utf-8),(.*)$/s);
         if (!match) throw new Error('Unsupported review asset: '+key);
@@ -30,6 +34,7 @@ export function buildProjectVisuals(root = process.cwd()) {
         return '<div class="evidence-frame"><template shadowrootmode="open"><style>'+evidence.css+'\n:host{display:block;overflow:hidden}*{box-sizing:border-box}input,textarea{max-width:100%}</style>'+markup+'</template></div>';
       });
       if (name === 'QuizDeck') art = '<figure class="dex-preview"><div class="quiz-sample"><strong>Quiz App</strong><small>Score: <span class="quiz-score">0</span> · Example question</small><p>Which protocol supports bidirectional communication?</p><div class="quiz-options"><button type="button" data-answer="false">HTTP</button><button type="button" data-answer="true">WebSocket</button><button type="button" data-answer="false">FTP</button><button type="button" data-answer="false">SMTP</button></div><p class="quiz-result" aria-live="polite">Choose an answer</p><button type="button" class="quiz-reset" hidden>Try again</button></div><figcaption>Source-derived interface · illustrative question</figcaption></figure>';
+      if (!projectLogo(name)) art = art.replace(/<img src="\/favicon-sm-complete.svg" alt="" width="20" height="20">/g,'');
       if (cards[name]) throw new Error('Duplicate card '+name);
       cards[name] = {number,art};
     }

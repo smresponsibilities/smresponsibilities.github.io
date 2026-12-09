@@ -13,3 +13,6 @@ Thumbs.db
 .rea-seo/
 __pycache__/
 *.pyc
+
+# Generated from original review HTML at build time
+/public/projects/card-visuals/
