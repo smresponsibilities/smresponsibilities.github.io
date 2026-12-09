@@ -7,6 +7,15 @@ from pathlib import Path
 import fitz  # PyMuPDF
 
 
+def text_quality_flags(text):
+    """Review suspect extraction artifacts in context; not proof of corruption."""
+    flags = set()
+    text = text.casefold()
+    if re.search(r'\byour_[a-z_]+\b|[\ufffd\u200b\u2060\ue000-\uf8ff\u2e80-\u2eff\u2f00-\u2fdf]|demo\s*[·・.]\s*虚构示例内容|</>', text):
+        flags.add('placeholder-or-replacement-character')
+    return flags
+
+
 def inspect(path, expected=None, max_pages=1, min_font=10, margin=36):
     expected = expected or {}
     flags = set()
@@ -46,8 +55,7 @@ def inspect(path, expected=None, max_pages=1, min_font=10, margin=36):
     text = ' '.join(' '.join(texts).split()).casefold()
     if fonts and min(fonts) < min_font - 0.1:
         flags.add('small-text')
-    if re.search(r'\byour_[a-z_]+\b|\ufffd', text):
-        flags.add('placeholder-or-replacement-character')
+    flags.update(text_quality_flags(text))
     position = 0
     for value in expected.get('ordered_text', []):
         needle = ' '.join(value.split()).casefold()
@@ -62,7 +70,7 @@ def inspect(path, expected=None, max_pages=1, min_font=10, margin=36):
             'minimum_extracted_font_pt': round(min(fonts), 2) if fonts else None,
             'flags': sorted(flags), 'expected_text_count': len(expected.get('ordered_text', [])),
             'expected_link_count': len(expected.get('links', [])),
-            'limitations': 'Extraction heuristics only; visual review and portal field verification are separate.'}
+            'limitations': 'Extraction review cues only; legitimate radical/private-use glyphs or literal markup may require source comparison. Visual review and portal field verification are separate.'}
 
 
 def main():

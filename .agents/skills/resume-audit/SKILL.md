@@ -21,6 +21,9 @@ Read [BUILD-RESUME.md](BUILD-RESUME.md) for the approved structured-content to D
 ## PDF layout and spacing review
 Run `python scripts/layout_check.py PRIVATE.pdf` for visible margins, same-block line pitch, section/paragraph gaps, possible overlaps, short wrap tails, stranded section headings and white/invisible text cues. Use the exact PDF, not preview zoom. Compare with rendered pages and never interpret a heuristic as a universal hiring standard. See WORKFLOW.md.
 
+## Comparative testing
+Read [benchmarks/PROTOCOL.md](benchmarks/PROTOCOL.md) and [V5-RESULTS.md](V5-RESULTS.md) for the fixed-probe, identity-masked rule comparison. This is not an independent model evaluation. Use `python scripts/test_text_quality.py` for native corruption-rule and PDF integration regressions. Treat glyph and template cues as review findings, not proof of wrongdoing.
+
 ## Workflow
 1. Establish target role, location, seniority, exact job description if available, and constraints (page count, format, retained links, project bullet count). Distinguish a related department posting from the actual vacancy. Inspect the complete input, not merely an excerpt or filename.
 2. Build an evidence ledger for each accomplishment: original claim, source, date/window, numerator/denominator, baseline, units, ownership, status (verified, reported, inferred, unavailable), confidentiality, and approved wording. Keep meaningful numbers; never invent metrics or upgrade targets/tolerances into observed outcomes. Distinguish downloads from people, registered identities from genuine users, test files/assertions from passed tests, simulation from concurrency, roadmap from shipped features. Exclude suspect cohorts or mark the affected claim unresolved. Do not claim a historical count is current.

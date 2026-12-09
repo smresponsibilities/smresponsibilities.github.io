@@ -1,7 +1,9 @@
 // Offline editorial cues, not AI-authorship detection or ATS scoring.
 const heading = /^(?:#{1,6}\s*)?(?:\*\*)?(education|experience|work experience|professional experience|projects|technical projects|skills|technical skills|achievements|awards|certifications|summary|professional summary|publications|volunteer experience|leadership|open source)(?:\*\*)?:?$/i;
 const bullet = /^\s*(?:[-*•▪]|\d+[.)])\s+(.+)$/u;
-const filler = /\b(?:world[- ]class|cutting[- ]edge|enterprise[- ]grade|best[- ]in[- ]class|results[- ]driven|synerg(?:y|ies)|maximized ROI|proven track record|seamless(?:ly)?|game[- ]chang(?:er|ing))\b/i;
+const filler = /\b(?:world[- ]class|cutting[- ]edge|enterprise[- ]grade|best[- ]in[- ]class|results[- ](?:driven|oriented)|synerg(?:y|ies)|maximized ROI|proven track record|seamless(?:ly)?|game[- ]chang(?:er|ing))\b/i;
+// Contextual combinations, not a ban on normal technical adjectives or leadership verbs.
+const generic = /\b(?:innovative (?:solutions?|technolog(?:y|ies)|approach(?:es)?|strategies)|transformative (?:improvements?|solutions?|impact|changes?|initiatives?)|(?:drive|driving|drove) (?:impact|value|results|innovation)|(?:excellent|exceptional) (?:communication|interpersonal)(?: skills)?|strong work ethic|self[- ]starter|go[- ]getter|(?:bring|brings|brought) a wealth of|culture of excellence|visionary (?:leader|professional)|passionate about innovation|(?:scalable and robust|robust and scalable) solutions?)\b/i;
 const vague = /^(?:responsible for|duties included|worked on|helped with|involved in)\b/i;
 const number = /\d/u;
 const strip = s => s.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*_\x60]/g,'').trim();
@@ -22,7 +24,7 @@ export function inspectWriting(text, options={}){
  const add=(code,line,relatedLine)=>findings.push({code,line,...(relatedLine?{relatedLine}:{})});
  for(const b of bullets){
   const t=b.text;
-  if(filler.test(t))add('promotional-language',b.line);
+  if(filler.test(t)||generic.test(t))add('promotional-language',b.line);
   if(vague.test(t))add('vague-opener',b.line);
   if(t.split(/\s+/).length>maxWords)add('long-bullet',b.line);
   const opener=t.match(/^\p{L}[\p{L}-]*/u)?.[0].toLowerCase();

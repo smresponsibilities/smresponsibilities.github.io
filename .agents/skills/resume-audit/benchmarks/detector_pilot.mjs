@@ -21,16 +21,16 @@ export function chasenAdapter(source){
  const demo=new RegExp(watermark[1],'u');
  return text=>text.includes('\uFFFD')||[...text].some(c=>ranges.some(([a,b])=>c.codePointAt(0)>=a&&c.codePointAt(0)<=b))||text.includes('\u2212')||demo.test(text)||text.includes('</>');
 }
-export function pdfV4Adapter(source){
+export function pdfRuleAdapter(source){
  const match=source.match(/if re\.search\(r'([^']+)', text\):\s*\n\s*flags\.add\('placeholder-or-replacement-character'\)/);
- if(!match)throw Error('V4 rule missing');
+ if(!match)throw Error('Local PDF quality rule missing');
  const rule=new RegExp(match[1]);
  return t=>rule.test(t.toLowerCase().replace(/\s+/g,' '));
 }
 export function pilot(fixtures,inspectWriting,pdfSource,mzSource,chSource){
- const ref=mzupanAdapter(mzSource), oursPDF=pdfV4Adapter(pdfSource), refPDF=chasenAdapter(chSource);
+ const ref=mzupanAdapter(mzSource), oursPDF=pdfRuleAdapter(pdfSource), refPDF=chasenAdapter(chSource);
  const vectors={writing:{Q:fixtures.writing.map(p=>ref.test(p.input)),R:fixtures.writing.map(p=>inspectWriting('- '+p.input).findings.some(f=>['promotional-language','vague-opener'].includes(f.code)))},textQuality:{Q:fixtures.textQuality.map(p=>oursPDF(p.input)),R:fixtures.textQuality.map(p=>refPDF(p.input))}};
  const results={};
  for(const track of Object.keys(vectors))results[track]=Object.fromEntries(Object.entries(vectors[track]).map(([id,pred])=>[id,score(fixtures[track],pred)]));
- return {results,reveal:{writing:{Q:'mzupan regex-table adapter',R:'V4 writing module'},textQuality:{Q:'V4 PDF regex adapter',R:'chasen extracted-text adapter'}},referencePatternCount:ref.count,limitations:'Same-session fixture authorship; tool identities withheld from scorer only. No independent model or full upstream CLI.'};
+ return {results,reveal:{writing:{Q:'mzupan regex-table adapter',R:'local writing module'},textQuality:{Q:'local PDF regex adapter',R:'chasen extracted-text adapter'}},referencePatternCount:ref.count,limitations:'Same-session fixture authorship; tool identities withheld from scorer only. No independent model or full upstream CLI.'};
 }
