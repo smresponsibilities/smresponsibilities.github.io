@@ -887,6 +887,18 @@ body.is-embedded .workspace {
   justify-content: flex-end;
   gap: 10px;
 }
+/* Actual captured application evidence, after the interactive workspace. */
+.simulator-evidence{box-sizing:border-box;margin:2rem 0;padding:clamp(16px,3vw,28px);border:1px solid var(--line,var(--border,#7775));border-radius:8px;background:var(--paper,var(--panel,transparent));min-width:0}
+.simulator-evidence h2{margin:0 0 .65rem;font-size:clamp(20px,3vw,28px);line-height:1.25}
+.simulator-evidence p{margin:0 0 1rem;line-height:1.55}
+.simulator-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;align-items:start}
+.simulator-evidence figure{margin:0;min-width:0}
+.simulator-evidence a{display:block;max-width:100%;cursor:zoom-in}
+.simulator-evidence img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--line,var(--border,#7775));border-radius:5px;box-sizing:border-box}
+.simulator-evidence figcaption{margin-top:.65rem;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.simulator-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.simulator-evidence .phone-shot{max-width:360px;margin-inline:auto;width:100%}
+
 </style>
 </head>
 <body>
@@ -1128,6 +1140,12 @@ body.is-embedded .workspace {
       </div>
     </div>
   </div>
+
+  <section class="simulator-evidence" id="actual-application" aria-labelledby="actual-application-heading">
+    <h2 id="actual-application-heading">Captured Wordle session</h2>
+    <p>Actual browser execution of the C/WebAssembly simulator with the test word APPLE and guesses CRANE and SLATE. This is a recorded example, separate from your live game.</p>
+    <figure><a href="/projects/card-visuals/014-wordle-wasm.png" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution image: Actual Wordle C WebAssembly simulator with two guesses"><img src="/projects/card-visuals/014-wordle-wasm.png" width="2560" height="1700" alt="Actual Wordle C WebAssembly simulator with two guesses" loading="lazy" decoding="async"></a><figcaption>Browser capture · test word and guesses · December 10, 2026 IST · select image for full resolution.</figcaption></figure>
+  </section>
 
   <!-- BOTTOM SECTION: NATIVE C HOSTING ANALYSIS -->
   <section class="hosting-section">

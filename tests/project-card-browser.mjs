@@ -180,6 +180,28 @@ try {
     await page.goto(base+'/wordle-simulator/',{waitUntil:'domcontentloaded'});
     assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
     assert.equal(await page.locator('meta[name="twitter:image"]').getAttribute('content'),'https://shivammahajan.com'+projectCapture('wordle').src);
+    // Actual evidence follows the simulator, not the other way around.
+    const simulatorPages = [
+      {route:'/wordle-simulator/',anchor:'#grid-container',images:[['014-wordle-wasm.png',2560,1700]]},
+      {route:'/productivity-caller-simulator/',anchor:'#simulator',images:[['v1.png',1080,2340],['catcaller-home-original.png',1080,2340]]}
+    ];
+    for(const entry of simulatorPages){
+      await page.goto(base+entry.route,{waitUntil:'domcontentloaded'});
+      const section=page.locator('#actual-application');
+      assert.equal(await section.count(),1,entry.route);
+      assert.ok(await page.locator(entry.anchor).evaluate(el=>Boolean(el.compareDocumentPosition(document.getElementById('actual-application'))&Node.DOCUMENT_POSITION_FOLLOWING)),entry.route+' simulator first');
+      const images=section.locator('img');
+      assert.equal(await images.count(),entry.images.length,entry.route);
+      for(let i=0;i<entry.images.length;i++){
+        const [file,w,h]=entry.images[i];const img=images.nth(i);
+        await img.scrollIntoViewIfNeeded();
+        const info=await img.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return [el.naturalWidth,el.naturalHeight,el.getAttribute('src'),el.parentElement.getAttribute('href'),r.left,r.right];});
+        const src='/projects/card-visuals/'+file;
+        assert.deepEqual(info.slice(0,4),[w,h,src,src],entry.route+' '+file);
+        assert.ok(info[4]>=-1&&info[5]<=width+1,entry.route+' image bounds');
+      }
+      await section.screenshot({path:output+'/high-resolution/simulator-'+entry.route.split('/')[1]+'-'+width+'-2x.png',scale:'device',animations:'disabled'});
+    }
     await page.close();
   }
   const effects = await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});

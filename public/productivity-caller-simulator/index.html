@@ -804,6 +804,18 @@ footer a { color: var(--green); text-decoration: none; font-weight: 600; }
 footer a:hover { text-decoration: underline; }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html[data-paused] *,html[data-paused] *::before,html[data-paused] *::after{animation-play-state:paused!important}
+/* Actual captured application evidence, after the interactive workspace. */
+.simulator-evidence{box-sizing:border-box;margin:2rem 0;padding:clamp(16px,3vw,28px);border:1px solid var(--line,var(--border,#7775));border-radius:8px;background:var(--paper,var(--panel,transparent));min-width:0}
+.simulator-evidence h2{margin:0 0 .65rem;font-size:clamp(20px,3vw,28px);line-height:1.25}
+.simulator-evidence p{margin:0 0 1rem;line-height:1.55}
+.simulator-evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem;align-items:start}
+.simulator-evidence figure{margin:0;min-width:0}
+.simulator-evidence a{display:block;max-width:100%;cursor:zoom-in}
+.simulator-evidence img{display:block;width:100%;height:auto;object-fit:contain;border:1px solid var(--line,var(--border,#7775));border-radius:5px;box-sizing:border-box}
+.simulator-evidence figcaption{margin-top:.65rem;font-size:.875rem;line-height:1.5;overflow-wrap:anywhere}
+.simulator-evidence a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.simulator-evidence .phone-shot{max-width:360px;margin-inline:auto;width:100%}
+
 </style>
 </head>
 <body>
@@ -999,6 +1011,15 @@ html[data-paused] *,html[data-paused] *::before,html[data-paused] *::after{anima
       </div>
     </div>
   </div>
+
+  <section class="simulator-evidence" id="actual-application" aria-labelledby="actual-application-heading">
+    <h2 id="actual-application-heading">Actual Android application</h2>
+    <p>The browser interaction above is illustrative. These are the original Android screenshots used in the portfolio, showing the incoming reminder call and the Today screen.</p>
+    <div class="simulator-evidence-grid">
+      <figure class="phone-shot"><a href="/projects/card-visuals/v1.png" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution image: Productivity Caller incoming reminder call on Android"><img src="/projects/card-visuals/v1.png" width="1080" height="2340" alt="Productivity Caller incoming reminder call on Android" loading="lazy" decoding="async"></a><figcaption>Incoming reminder call · original Android application image.</figcaption></figure>
+      <figure class="phone-shot"><a href="/projects/card-visuals/catcaller-home-original.png" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution image: Productivity Caller Today screen with no scheduled tasks"><img src="/projects/card-visuals/catcaller-home-original.png" width="1080" height="2340" alt="Productivity Caller Today screen with no scheduled tasks" loading="lazy" decoding="async"></a><figcaption>Today screen, empty day · December 2 QA capture.</figcaption></figure>
+    </div>
+  </section>
 
   <h2 id="comparison">Feature Comparison Matrix</h2>
   <p class="sub">Select a priority to highlight relevant rows. Capabilities are based on architectural specifications and published platform documentation.</p>
