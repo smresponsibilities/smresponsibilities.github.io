@@ -1,0 +1,25 @@
+{
+  "version": 21,
+  "source": {
+    "repo": "verypluming/MED",
+    "revision": "860ba36ce95ecba9f1ebe348d3d8cf1b3cba435a",
+    "path": "MED.tsv",
+    "blob": "64da6b9de78c4aeed663d984169403a0aad19598",
+    "citation": "Yanaka et al., BlackboxNLP 2019, W19-4804, CC BY-SA 4.0"
+  },
+  "baseline": "9afb1498395f7a3ae824ef102e0a1bf40f8af1ac",
+  "upstream": {
+    "repo": "DaveVoyles/resume-builder",
+    "revision": "33b9da7a38436b59e04a0d04bed00ca1d1dba182",
+    "path": "src/core/claim-audit.js",
+    "blob": "6f8fa41fecc85d84823747b5efcf750975fb1e47"
+  },
+  "eligibility": "all nonempty records; deduplicate exact premise/hypothesis/label triples globally, retain first pairID; reject conflicting labels for identical pair rather than remove silently; report numeric-token hypothesis subset separately using Unicode N.",
+  "split": "Entire MED is external evaluation only; no MED row used for implementation tuning. Baseline first, suppress per-row texts and scores until candidate frozen; aggregate baseline scores can be disclosed only after freeze. Development uses authored interval unit tests and previously exposed V20 data only. Template overlap with previous academic corpora unknown.",
+  "positive": "review required: neutral (MED merges contradiction and neutral); negative: entailment",
+  "adapter": "site path bullet, raw hypothesis, evidenceIds F1; raw premise as verified fact F1, no labels in inputs. Upstream errors or specific unbound warnings. V17 REVIEW; V18 semantic UNRESOLVED; V20 priority UNRESOLVED. V21 may only change advisory priority on exact context bounded relation entailment, preserve all original review/approval. NOT APPLICABLE legacy proxy maps to no flag but is counted as abstention, not support.",
+  "metrics": "opaque vectors then grade then reveal; accuracy, precision, recall, specificity, FPR, FNR, F1, per genre, numeric subset, abstention and coverage by explicit decision; false demotion among V20 review rows changed to no flag; keep raw flags with pairIDs, not texts. No independent grader or general NLI claim.",
+  "mask": "fixed opaque IDs assigned before execution, scoring before identity reveal; deterministic masking only, not independent human/model blindness.",
+  "privacy": "public academic data only; do not commit source dataset or private candidate text.",
+  "runtime": "JS isolate if native fetch blocked; no native claims."
+}
