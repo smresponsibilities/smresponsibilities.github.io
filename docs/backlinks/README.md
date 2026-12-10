@@ -260,3 +260,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [Batch 126 — Developer publisher policy](batch-126-developer-publisher-policy.md)
 - [Batch 127 — Technical publisher screening](batch-127-technical-publisher-screening.md)
+
+- [Batch 128 — Open-source editorial programs](batch-128-open-source-editorial.md)
