@@ -5,7 +5,7 @@ import {readFile,mkdir} from 'node:fs/promises';
 import {extname,resolve,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium,firefox,webkit} from 'playwright-core';
-const root=new URL('../public/clickless/',import.meta.url);
+const root=new URL('../public/',import.meta.url);
 const mime={html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2'};
 const rootPath=fileURLToPath(root);
 const evidence=process.env.CLICKLESS_EVIDENCE_DIR;
@@ -19,7 +19,7 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   if(evidence)await mkdir(evidence,{recursive:true});
   const page=await browser.newPage({viewport:{width:1365,height:920}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
-  const url='http://127.0.0.1:'+server.address().port;
+  const url='http://127.0.0.1:'+server.address().port+'/clickless/';
   await page.goto(url);
   assert.equal(await page.locator('.hero a[href="#download"]').count(),1);
   assert.equal(await page.locator('.hero a[href="#lab"]').count(),1);
@@ -54,7 +54,7 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   assert.ok(await mobile.locator('#download a.primary').isVisible());
   await mobile.locator('.hero a[href="#lab"]').tap();
   await mobile.locator('#grid').tap();assert.equal(await mobile.locator('.cell').count(),300);
-  await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);assert.equal(await mobile.locator('#center-click').isEnabled(),true);await mobile.locator('#center-click').tap();assert.equal(await mobile.locator('.cell').count(),0);
+  await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);assert.equal(await mobile.locator('#center-click').isEnabled(),true);await mobile.locator('#center-click').tap();await mobile.waitForFunction(()=>document.querySelectorAll('.cell').length===0);assert.equal(await mobile.locator('.cell').count(),0);
   await mobile.locator('#exit').tap();assert.equal(await mobile.locator('.cell').count(),0);
   assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await mobile.close();
@@ -63,9 +63,10 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
    try{
     view.on('pageerror',e=>faults.push(e.message));
     await view.goto(url);
-    assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow at '+width);
-    assert.equal(await view.locator('link[rel=canonical]').getAttribute('href'),'https://shivammahajan.com/clickless/');
+    const overflow=await view.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&b.right>innerWidth+1&&getComputedStyle(e).position!=='absolute'}).slice(0,12).map(e=>[e.tagName,e.className,Math.round(e.getBoundingClientRect().right)])}));
     if(evidence)await view.screenshot({path:evidence+'/'+engine+'-'+width+'-hero.png'});
+    assert.ok(overflow.scroll<=overflow.width+1,'overflow at '+width+': '+JSON.stringify(overflow));
+    assert.equal(await view.locator('link[rel=canonical]').getAttribute('href'),'https://shivammahajan.com/clickless/');
     await view.locator('.hero a[href="#download"]').click();
     assert.equal(new URL(view.url()).hash,'#download');
     assert.ok(await view.locator('#download a.primary').isVisible());
@@ -77,7 +78,7 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   try{
    await noJS.goto(url);await noJS.locator('.hero a[href="#download"]').click();
    assert.ok(await noJS.locator('#download a.primary').isVisible());
-   await noJS.goto(url+'/how-to-control-mouse-with-keyboard-on-windows/');
+   await noJS.goto(url+'how-to-control-mouse-with-keyboard-on-windows/');
    assert.ok(await noJS.locator('h1').isVisible());
   }finally{await noJS.close()}
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
