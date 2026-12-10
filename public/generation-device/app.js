@@ -5,7 +5,7 @@ import {devices as rotom} from './assets/rotom.js?v=58.0';
 import {sections,initial,reduce} from './content.js?v=89.0';
 import {createDevice,exportAsset} from './renderer.js?v=64.0';
 import {createEffects} from './effects.js?v=59.0';
-import {profileEntry,selectionLink} from './profile-entry.js?v=2';
+import {profileEntry} from './profile-entry.js?v=1';
 
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
@@ -13,7 +13,7 @@ const catalog=[kanto,...classic,...middle,...rotom].filter(device=>device.genera
 const order=['I','II','III','IV','IV-r','V','VI','VII','VIII','IX'];
 catalog.sort((a,b)=>order.indexOf(a.generation)-order.indexOf(b.generation));
 let device=catalog.find(d=>d.id===(params.get('pokedexgen')||params.get('gen')))||(matchMedia('(max-width:700px)').matches?catalog.find(d=>d.id==='scarlet-violet'):kanto);
-const entry=profileEntry(params,device,initial,reduce,sections);
+const entry=profileEntry(params,device,initial,reduce);
 let state=entry.state,progress=params.get('open')==='0'?0:1,settled=progress,renderer,frame=0,drag=null,readerWanted=params.get('dexReader')==='1'||matchMedia('(max-width:700px)').matches,lastAction=entry.label,accepted=entry.action?1:0;
 let effects=null;
 let rosterSnapshot='';
@@ -77,7 +77,6 @@ function status(){
   document.body.dataset.open=String(isOpen());document.body.dataset.generation=device.id;
   $('stage').dataset.progress=String(progress);$('stage').dataset.actions=String(accepted);$('stage').dataset.lastAction=lastAction;
   $('stage').dataset.facing=effects?.isBack()?'rear':'front';
-  const share=$('share-view');if(share)share.href=selectionLink(device,state,sections,readerWanted);
   if(device.rear&&effects?.isBack()&&progress===1)$('status').textContent='Rear view. Flip to return to the portfolio screen.';
 }
 function stationary(){return !device.layers.some(l=>l.motion);}
@@ -131,7 +130,7 @@ $('slide-handle').addEventListener('click',e=>{if(e.detail===0)settle(settled?0:
 $('slide-handle').addEventListener('keydown',e=>{if(e.repeat)return;if(['ArrowRight','End','ArrowLeft','Home'].includes(e.key)){e.preventDefault();settle(['ArrowRight','End'].includes(e.key)?1:0);}});
 $('toggle').addEventListener('click',()=>{cancelDrag();settle(settled?0:1);});
 $('power').addEventListener('click',()=>dispatch('power'));
-$('reader-toggle').addEventListener('click',()=>{readerWanted=!readerWanted;syncAvailability();status();});
+$('reader-toggle').addEventListener('click',()=>{readerWanted=!readerWanted;syncAvailability();});
 $('reader-content').addEventListener('click',handleContent);
 $('reader-controls').innerHTML=Object.entries(actionLabels).map(([action,label])=>`<button data-action="${action}" data-tooltip="${label} portfolio selection">${label}</button>`).join('');
 $('reader-controls').addEventListener('click',handleContent);
@@ -216,7 +215,7 @@ function select(next){
     }
   }
   $('asset-grid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gen===device.id)));
-  const url=new URL(location.href);url.searchParams.set('pokedexgen',device.id);url.searchParams.delete('gen');if(changing){url.searchParams.delete('dexControl');url.searchParams.delete('dexAction');url.searchParams.delete('dexEffect');url.searchParams.delete('dexSection');url.searchParams.delete('dexItem');url.searchParams.delete('dexPage');}history.replaceState(null,'',url);
+  const url=new URL(location.href);url.searchParams.set('pokedexgen',device.id);url.searchParams.delete('gen');if(changing){url.searchParams.delete('dexControl');url.searchParams.delete('dexAction');url.searchParams.delete('dexEffect');}history.replaceState(null,'',url);
   lastStageWidth=0;renderContent(false);position(settled);resize();
 }
 $('generations').addEventListener('click',e=>{const id=e.target.closest('[data-gen]')?.dataset.gen;if(id){hideTooltip();select(catalog.find(d=>d.id===id));}});

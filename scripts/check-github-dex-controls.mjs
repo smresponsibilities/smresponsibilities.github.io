@@ -34,14 +34,6 @@ try{
       assert.equal(await page.locator('#stage').getAttribute('data-last-action'),c.label);
       links++;
     }
-    await go(d,{dexSection:'MOVES',dexItem:'PRODUCTIVITY CALLER',dexPage:'1',dexReader:'1'});
-    assert.equal(await page.locator('#reader-content h2').textContent(),'PRODUCTIVITY CALLER');
-    assert.match(await page.locator('#reader-content').textContent(),/25,000/);
-    const shared=new URL(await page.locator('#share-view').getAttribute('href'),base);
-    assert.equal(shared.searchParams.get('dexItem'),'PRODUCTIVITY CALLER');
-    assert.equal(shared.searchParams.get('dexPage'),'1');
-    await page.locator('#reader-controls [data-action="left"]').click();
-    assert.equal(new URL(await page.locator('#share-view').getAttribute('href'),base).searchParams.get('dexPage'),'0');
     await go(d,{dexAction:'section-1',dexReader:'1'});
     assert.equal(await page.locator('#stage').getAttribute('data-actions'),'1');
     await page.locator('#toggle').click();
