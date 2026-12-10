@@ -239,3 +239,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 116: student and engineering magazines](batch-116-student-and-engineering-magazines.md): ten screens, free student publishing, stale-intake redirect, editorial and attribution restrictions.
 
 - [Batch 117: student journals and editorial](batch-117-student-journals-and-editorial.md): six source screens, free student publishing and commercial placement exclusion.
+
+- [Batch 118: student and scientific publications](batch-118-student-and-scientific-publications.md): ten native policy screens, fee-free academic submission, external student intake, AI-authorship and eligibility exclusions.

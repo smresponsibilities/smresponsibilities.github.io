@@ -5,16 +5,16 @@
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1605,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117.",
-    "normalized_channel_groups": 1540,
+    "extracted_route_records": 1615,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117. Plus ten directly retrieved student and scientific publication screens in batch 118 (six editorial holds, three research-only routes and one eligibility exclusion).",
+    "normalized_channel_groups": 1550,
     "states": {
       "qualification_pending": 379,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 127,
-      "excluded_current_route": 208,
-      "editorial_hold": 453,
-      "research_only": 347,
+      "excluded_current_route": 209,
+      "editorial_hold": 459,
+      "research_only": 350,
       "execution_blocked": 76,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -4709,6 +4709,36 @@
     ],
     "digitalsoules.com": [
       "R1605"
+    ],
+    "penrosemagazine.org": [
+      "R1606"
+    ],
+    "sab.ac.lk": [
+      "R1607"
+    ],
+    "usc.edu": [
+      "R1608"
+    ],
+    "sakec.ac.in": [
+      "R1609"
+    ],
+    "nirmauni.ac.in": [
+      "R1610"
+    ],
+    "stemnasticsmag.com": [
+      "R1611"
+    ],
+    "berkeleysciencereview.com": [
+      "R1612"
+    ],
+    "sciencetranslated.org": [
+      "R1613"
+    ],
+    "uclsciencemagazine.com": [
+      "R1614"
+    ],
+    "scientiafoundation.in": [
+      "R1615"
     ]
   },
   "records": [
@@ -33587,6 +33617,206 @@
         "https://digitalsoules.com/write-for-us/technology/"
       ],
       "latest_qualification_source": "docs/backlinks/batch-117-student-journals-and-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1606",
+      "channel": "Penrose Magazine",
+      "channel_group": "penrosemagazine.org",
+      "intake_url": "https://penrosemagazine.org/writeforus.html",
+      "intake_host": "penrosemagazine.org",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm age eligibility, deadline year, fees, rights and published author links.",
+      "source_evidence": "Issue 13 invites global STEM articles of 750–1500 words; age 14–22 and December 31 7 PM GMT deadline, year not explicitly stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Issue 13 invites global STEM articles of 750–1500 words; age 14–22 and December 31 7 PM GMT deadline, year not explicitly stated.",
+      "evidence_urls": [
+        "https://penrosemagazine.org/writeforus.html"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1607",
+      "channel": "ComSpective",
+      "channel_group": "sab.ac.lk",
+      "intake_url": "https://www.sab.ac.lk/app/cis-comspective-callforarticles",
+      "intake_host": "sab.ac.lk",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm active issue, external eligibility, free editorial terms and author attribution.",
+      "source_evidence": "Sabaragamuwa University magazine lists software engineering, computing and student software-development projects; distinguishes paid promotional news from editorial content.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Sabaragamuwa University magazine lists software engineering, computing and student software-development projects; distinguishes paid promotional news from editorial content.",
+      "evidence_urls": [
+        "https://www.sab.ac.lk/app/cis-comspective-callforarticles"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1608",
+      "channel": "USC Illumin",
+      "channel_group": "usc.edu",
+      "intake_url": "https://illumin.usc.edu/submission/",
+      "intake_host": "illumin.usc.edu",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm external form, fee, rights and real author anchors; student must write own article.",
+      "source_evidence": "Engineering-in-everyday-life magazine has separate external submission form and brief author biography; explicitly prohibits AI-generated or substantially AI-altered text/images.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Engineering-in-everyday-life magazine has separate external submission form and brief author biography; explicitly prohibits AI-generated or substantially AI-altered text/images.",
+      "evidence_urls": [
+        "https://illumin.usc.edu/submission/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1609",
+      "channel": "CSI-SAKEC CACHE",
+      "channel_group": "sakec.ac.in",
+      "intake_url": "https://www.sakec.ac.in/csi-sakec/%F0%9F%8C%9F-ignite-your-creativity-csi-sakec-cache-magazine-calls-for-your-exceptional-contributions/",
+      "intake_host": "sakec.ac.in",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check whether issue intake remains open, next issue, external eligibility and actual publication links.",
+      "source_evidence": "College magazine CACHE 14.0 invites amateur and professional submissions on agentic AI and links a form; announcement is about ten months old.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "College magazine CACHE 14.0 invites amateur and professional submissions on agentic AI and links a form; announcement is about ten months old.",
+      "evidence_urls": [
+        "https://www.sakec.ac.in/csi-sakec/%F0%9F%8C%9F-ignite-your-creativity-csi-sakec-cache-magazine-calls-for-your-exceptional-contributions/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1610",
+      "channel": "Nirma University Journal of Engineering and Technology",
+      "channel_group": "nirmauni.ac.in",
+      "intake_url": "https://journals.nirmauni.ac.in/index.php/technology/announcement/view/13",
+      "intake_host": "journals.nirmauni.ac.in",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Require genuine scholarly contribution, check manuscript ethics, review, rights, and author website policy.",
+      "source_evidence": "June 30 2026 call accepts original engineering research, articles and case studies throughout the year with no publication fee; double-blind review stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "June 30 2026 call accepts original engineering research, articles and case studies throughout the year with no publication fee; double-blind review stated.",
+      "evidence_urls": [
+        "https://journals.nirmauni.ac.in/index.php/technology/announcement/view/13"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1611",
+      "channel": "STEM Nastics Magazine",
+      "channel_group": "stemnasticsmag.com",
+      "intake_url": "https://stemnasticsmag.com/contact/",
+      "intake_host": "stemnasticsmag.com",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify working editorial channel, fee-free terms and independent peer destinations; exclude sponsorship.",
+      "source_evidence": "Publisher invites STEM story proposals, student project examples and invention features; also has separate sponsorship inquiries; email listed and visible contact-form shortcode.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Publisher invites STEM story proposals, student project examples and invention features; also has separate sponsorship inquiries; email listed and visible contact-form shortcode.",
+      "evidence_urls": [
+        "https://stemnasticsmag.com/contact/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1612",
+      "channel": "Berkeley Science Review",
+      "channel_group": "berkeleysciencereview.com",
+      "intake_url": "https://berkeleysciencereview.com/write-for-us/",
+      "intake_host": "berkeleysciencereview.com",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Do not pitch as an unaffiliated undergraduate; reconsider only if eligibility changes.",
+      "source_evidence": "Author policy restricts writing to UC Berkeley graduate students, postdocs or affiliates; explicitly excludes undergraduates; magazine requires Berkeley connection.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Author policy restricts writing to UC Berkeley graduate students, postdocs or affiliates; explicitly excludes undergraduates; magazine requires Berkeley connection.",
+      "evidence_urls": [
+        "https://berkeleysciencereview.com/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1613",
+      "channel": "Science, Translated",
+      "channel_group": "sciencetranslated.org",
+      "intake_url": "https://sciencetranslated.org/join-us/",
+      "intake_host": "sciencetranslated.org",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify current activity, editorial-only submission policy, fees and external attribution; do not join merely for links.",
+      "source_evidence": "International student science journalism platform advertises rolling journalist applications and separate article submission navigation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "International student science journalism platform advertises rolling journalist applications and separate article submission navigation.",
+      "evidence_urls": [
+        "https://sciencetranslated.org/join-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1614",
+      "channel": "UCL Science Magazine",
+      "channel_group": "uclsciencemagazine.com",
+      "intake_url": "https://www.uclsciencemagazine.com/submit/",
+      "intake_host": "uclsciencemagazine.com",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify non-UCL eligibility, current form, fee and author link policy.",
+      "source_evidence": "Student publication uses a proposal form and editor-led drafting; describes contributions to UCL community.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Student publication uses a proposal form and editor-led drafting; describes contributions to UCL community.",
+      "evidence_urls": [
+        "https://www.uclsciencemagazine.com/submit/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1615",
+      "channel": "Scientia Review",
+      "channel_group": "scientiafoundation.in",
+      "intake_url": "https://scientiafoundation.in/",
+      "intake_host": "scientiafoundation.in",
+      "source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify fee schedule, computing relevance, rights and peer anchors; no submission without review.",
+      "source_evidence": "Open-access monthly magazine invites student case studies and science articles; author agreement transfers copyright on acceptance; recent issues visible.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Open-access monthly magazine invites student case studies and science articles; author agreement transfers copyright on acceptance; recent issues visible.",
+      "evidence_urls": [
+        "https://scientiafoundation.in/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-118-student-and-scientific-publications.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]
