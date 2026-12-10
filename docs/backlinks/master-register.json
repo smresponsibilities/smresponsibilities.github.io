@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "1fa0cc82009e415685f5bbdeca96409b29ac83f0",
+  "source_head": "ff262ff56e685327693652a15f28b025674603ca",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1356,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call).",
-    "normalized_channel_groups": 1298,
+    "extracted_route_records": 1366,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures).",
+    "normalized_channel_groups": 1308,
     "states": {
-      "qualification_pending": 332,
+      "qualification_pending": 334,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 112,
-      "excluded_current_route": 183,
-      "editorial_hold": 338,
-      "research_only": 315,
-      "execution_blocked": 61,
+      "excluded_current_route": 184,
+      "editorial_hold": 340,
+      "research_only": 317,
+      "execution_blocked": 64,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -3976,6 +3976,36 @@
     ],
     "research-software-directory.org": [
       "R1356"
+    ],
+    "stoprenting.dev": [
+      "R1357"
+    ],
+    "opensources.shop": [
+      "R1358"
+    ],
+    "bitbucket.org": [
+      "R1359"
+    ],
+    "technicalwritingmp.com": [
+      "R1360"
+    ],
+    "twilio.com": [
+      "R1361"
+    ],
+    "ioscodereview.com": [
+      "R1362"
+    ],
+    "getfoss.org": [
+      "R1363"
+    ],
+    "abyteofcoding.com": [
+      "R1364"
+    ],
+    "github.com/jackbridger/developer-newsletters": [
+      "R1365"
+    ],
+    "github.com/infrasity-labs/awesome-tech-newsletter": [
+      "R1366"
     ]
   },
   "records": [
@@ -27807,6 +27837,208 @@
         "https://www.research-software.dev/"
       ],
       "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1357",
+      "channel": "Stop Renting",
+      "channel_group": "stoprenting.dev",
+      "intake_url": "https://stoprenting.dev/submit/",
+      "intake_host": "stoprenting.dev",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Clickless or DIYPets only if genuine paid comparator and Linux distribution qualify; verify peer anchor rel and owner history.",
+      "source_evidence": "Free manual review checks license, maintained source, Linux package or self-host installation and substantive replacement of a paid app. Optional paid priority and potential affiliate links are disclosed. Native catalog contains 361 alternatives.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free manual review checks license, maintained source, Linux package or self-host installation and substantive replacement of a paid app. Optional paid priority and potential affiliate links are disclosed. Native catalog contains 361 alternatives.",
+      "evidence_urls": [
+        "https://stoprenting.dev/submit/",
+        "https://stoprenting.dev/alternatives/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1358",
+      "channel": "Open Sources",
+      "channel_group": "opensources.shop",
+      "intake_url": "https://opensources.shop/submit-app",
+      "intake_host": "opensources.shop",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify real paid competitor, current fee and peer external links before submitting.",
+      "source_evidence": "Live intake requires email, app URL, category, description and named paid alternative. Site supported by ads and optional donations; form displays no fee, but explicit fee policy not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live intake requires email, app URL, category, description and named paid alternative. Site supported by ads and optional donations; form displays no fee, but explicit fee policy not established.",
+      "evidence_urls": [
+        "https://opensources.shop/submit-app"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1359",
+      "channel": "Bitbucket Community Author Program",
+      "channel_group": "bitbucket.org",
+      "intake_url": "https://bitbucket.org/product/write",
+      "intake_host": "bitbucket.org",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check current application and community guidelines, Atlassian publisher overlap, peer bio rel and genuine Bitbucket-specific tutorial.",
+      "source_evidence": "Official program explicitly offers author bio links to blog/app/social profiles. Linked Atlassian Community author thread provides application with moderator approval; thread originates in 2019, current application form not tested.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official program explicitly offers author bio links to blog/app/social profiles. Linked Atlassian Community author thread provides application with moderator approval; thread originates in 2019, current application form not tested.",
+      "evidence_urls": [
+        "https://bitbucket.org/product/write",
+        "https://community.atlassian.com/forums/discussion/1001925/become-an-atlassian-author"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1360",
+      "channel": "Technical Writing Mentorship Program",
+      "channel_group": "technicalwritingmp.com",
+      "intake_url": "https://technicalwritingmp.com/write-for-us/",
+      "intake_host": "technicalwritingmp.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Human-written reproducible open-source contribution story; verify peer author attribution, fees and link terms.",
+      "source_evidence": "Live contributor policy accepts original open-source contribution stories, API docs and DevOps documentation lessons; pitch or draft via published email. No explicit website-link policy or fee statement.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live contributor policy accepts original open-source contribution stories, API docs and DevOps documentation lessons; pitch or draft via published email. No explicit website-link policy or fee statement.",
+      "evidence_urls": [
+        "https://technicalwritingmp.com/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1361",
+      "channel": "Twilio Developer Voices",
+      "channel_group": "twilio.com",
+      "intake_url": "https://www.twilio.com/en-us/voices",
+      "intake_host": "twilio.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Do not submit or draft for closed intake; only revisit when officially reopened and genuine platform usage exists.",
+      "source_evidence": "Official policy advertises $650 upon publication and author bios, but explicitly says new applications are closed. Requires original human-written Twilio Voice or SendGrid tutorial and PayPal eligibility.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official policy advertises $650 upon publication and author bios, but explicitly says new applications are closed. Requires original human-written Twilio Voice or SendGrid tutorial and PayPal eligibility.",
+      "evidence_urls": [
+        "https://www.twilio.com/en-us/voices"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1362",
+      "channel": "iOS Code Review",
+      "channel_group": "ioscodereview.com",
+      "intake_url": "https://ioscodereview.com/sponsor/",
+      "intake_host": "ioscodereview.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Exclude paid route; research editorial only if a genuine independent code improvement article fits.",
+      "source_evidence": "Native sponsor page quotes $300 per issue and $30 classified; paid advertising is distinct from hand-curated editorial links. No free submission intake verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native sponsor page quotes $300 per issue and $30 classified; paid advertising is distinct from hand-curated editorial links. No free submission intake verified.",
+      "evidence_urls": [
+        "https://ioscodereview.com/sponsor/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1363",
+      "channel": "GetFOSS.org",
+      "channel_group": "getfoss.org",
+      "intake_url": "https://www.getfoss.org/contact/",
+      "intake_host": "getfoss.org",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Reopen native contact, verify ownership and peer links; do not count getfoss.space separately until reconciled.",
+      "source_evidence": "Indexed native contact invites recommendations with official website, repository and platform details; direct contact retrieval failed. Similar getfoss.space brand separately surfaced but ownership relation unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed native contact invites recommendations with official website, repository and platform details; direct contact retrieval failed. Similar getfoss.space brand separately surfaced but ownership relation unknown.",
+      "evidence_urls": [
+        "https://www.getfoss.org/contact/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1364",
+      "channel": "A Byte of Coding",
+      "channel_group": "abyteofcoding.com",
+      "intake_url": "https://abyteofcoding.com/",
+      "intake_host": "abyteofcoding.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Check native current archive and genuine free editorial contact; no inferred audience or acceptance.",
+      "source_evidence": "Indexed homepage describes curated software deep dives; direct retrieval failed. Secondary newsletter directory links sponsor route, not free editorial intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed homepage describes curated software deep dives; direct retrieval failed. Secondary newsletter directory links sponsor route, not free editorial intake.",
+      "evidence_urls": [
+        "https://abyteofcoding.com/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1365",
+      "channel": "Developer Newsletters (jackbridger)",
+      "channel_group": "github.com/jackbridger/developer-newsletters",
+      "intake_url": "https://github.com/jackbridger/developer-newsletters",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Individually screen native destinations; do not count rows or sponsor links automatically.",
+      "source_evidence": "Opened upstream list contains newsletter destinations and sponsorship links; not direct project editorial intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened upstream list contains newsletter destinations and sponsorship links; not direct project editorial intake.",
+      "evidence_urls": [
+        "https://github.com/jackbridger/developer-newsletters"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1366",
+      "channel": "Awesome Tech Newsletter (Infrasity Labs)",
+      "channel_group": "github.com/infrasity-labs/awesome-tech-newsletter",
+      "intake_url": "https://github.com/Infrasity-Labs/awesome-tech-newsletter",
+      "intake_host": "github.com",
+      "source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Use as provenance for separately screened native publishers; no bulk counting or irrelevant app entry.",
+      "source_evidence": "Opened upstream community-curated newsletter directory, accepts newsletter submissions and PRs, not general app submissions. Maintained by Infrasity.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened upstream community-curated newsletter directory, accepts newsletter submissions and PRs, not general app submissions. Maintained by Infrasity.",
+      "evidence_urls": [
+        "https://github.com/Infrasity-Labs/awesome-tech-newsletter"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-92-free-alternatives-and-author-programs.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]

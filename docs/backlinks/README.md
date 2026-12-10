@@ -187,3 +187,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 90: open-source catalogs and contributor status](batch-90-open-source-catalogs-and-contributor-status.md): 10 screens, live peer website destination, explicit nofollow, internal and paused intake controls.
 
 - [Batch 91: testing and research software editorial](batch-91-testing-and-research-software-editorial.md): 11 screens, explicit nofollow and paid-link exclusions, expired call, member and research relevance gates.
+
+- [Batch 92: free alternatives and author programs](batch-92-free-alternatives-and-author-programs.md): 10 screens, free manual review, author bio policy, closed intake and secondary-source controls.
