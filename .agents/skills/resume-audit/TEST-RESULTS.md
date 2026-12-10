@@ -21,3 +21,7 @@ Built: reusable audit instructions, release checklist and regression fixtures. D
 ## V37 follow-up
 
 The original smoke test now has actual native execution evidence (20/20 assertions). See [V37-RESULTS.md](V37-RESULTS.md) and its per-script inventory for cumulative regression coverage across V36/V37. Native and isolate-only evidence remain separate; this is not a complete clean-checkout run or independent model comparison.
+
+## V38 follow-up
+
+All six remaining native script-level gaps were closed. The cumulative 37/37 coverage across V36–V38 is recorded in [V38-RESULTS.md](V38-RESULTS.md) and [V38-COVERAGE.json](benchmarks/V38-COVERAGE.json). Not a single clean-checkout run or independent model evaluation.
