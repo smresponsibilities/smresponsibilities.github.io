@@ -195,3 +195,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 94: desktop catalogs and conference intake](batch-94-desktop-catalogs-and-conference-intake.md): 11 screens, real author-domain example, open 2027 CFP and R263 paid-listing correction.
 
 - [Batch 95: Linux and Android ecosystem policies](batch-95-linux-and-android-ecosystem-policies.md): 9 new screens, R280 policy update, release tracking, ecosystem governance and aggregation controls.
+
+- [Batch 96: language editorial and podcast programs](batch-96-language-editorial-and-podcast-programs.md): 11 screens, personal website and original-blog attribution policies, shared publisher grouping and editorial restrictions.
