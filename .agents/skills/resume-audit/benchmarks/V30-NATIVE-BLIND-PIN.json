@@ -1,0 +1,694 @@
+{
+  "base": "0fd5ad5c6635d7ad6a579e26de1816da912adf71",
+  "protocol": "Native authored CLI logistics regression. Identical synthetic test script run against exact original and corrected CLI modules. Random opaque IDs, mock outputs/grades only. Initial 23-case challenge frozen before first fix; expanded 24-case challenge adds oversized prepare and was executed on original before final refinement.",
+  "initialBaseline": {
+    "count": 23,
+    "failed": 17,
+    "actualGenerations": 0,
+    "independentGrades": 0,
+    "results": [
+      {
+        "id": "prepare-reports-pin",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "valid-job",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-blind",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-score",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-compare",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "malformed-pin",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "byte-only-change",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "changed-revision-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "changed-revision-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "swapped-condition-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "swapped-condition-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "coordinated-rubric-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "coordinated-rubric-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "packet-tamper-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "identity-leak-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      }
+    ]
+  },
+  "initialFinal": {
+    "count": 23,
+    "failed": 0,
+    "actualGenerations": 0,
+    "independentGrades": 0,
+    "results": [
+      {
+        "id": "prepare-reports-pin",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-job",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-blind",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-score",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-compare",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "malformed-pin",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "byte-only-change",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "changed-revision-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "changed-revision-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "swapped-condition-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "swapped-condition-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "coordinated-rubric-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "coordinated-rubric-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "packet-tamper-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "identity-leak-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      }
+    ]
+  },
+  "baseline": {
+    "count": 24,
+    "failed": 18,
+    "actualGenerations": 0,
+    "independentGrades": 0,
+    "results": [
+      {
+        "id": "oversized-prepare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "prepare-reports-pin",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "valid-job",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-blind",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-score",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-compare",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "missing-pin-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "wrong-pin-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "malformed-pin",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "byte-only-change",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "changed-revision-job",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "changed-revision-blind",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "swapped-condition-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "swapped-condition-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "coordinated-rubric-score",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "coordinated-rubric-compare",
+        "expected": 2,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": false
+      },
+      {
+        "id": "packet-tamper-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "identity-leak-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      }
+    ]
+  },
+  "final": {
+    "count": 24,
+    "failed": 0,
+    "actualGenerations": 0,
+    "independentGrades": 0,
+    "results": [
+      {
+        "id": "oversized-prepare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "prepare-reports-pin",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-job",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-blind",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-score",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "valid-compare",
+        "expected": 0,
+        "actual": 0,
+        "outputCreated": true,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "missing-pin-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "wrong-pin-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "malformed-pin",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "byte-only-change",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "changed-revision-job",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "changed-revision-blind",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "swapped-condition-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "swapped-condition-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "coordinated-rubric-score",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "coordinated-rubric-compare",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "packet-tamper-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      },
+      {
+        "id": "identity-leak-still-rejected",
+        "expected": 2,
+        "actual": 2,
+        "outputCreated": false,
+        "pass": true
+      }
+    ]
+  }
+}

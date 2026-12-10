@@ -7,6 +7,8 @@ This offline harness prepares random opaque job IDs, separates agent tasks from 
 From skill root (private directory must exist outside any Git worktree):
 ```sh
 node benchmarks/blind_eval_cli.mjs prepare benchmarks/full-resume-suite.json 2 /private/plan.json
+# Retain the printed planSha256 independently after operator review.
+export RESUME_EVAL_PLAN_SHA256='RETAINED_SHA256'
 node benchmarks/blind_eval_cli.mjs job /private/plan.json OPAQUE_ID /private/job.json
 node benchmarks/blind_eval_cli.mjs blind /private/plan.json /private/submissions.json /private/review.json
 node benchmarks/blind_eval_cli.mjs score /private/plan.json /private/submissions.json /private/review.json /private/grades.json /private/results.json
@@ -36,3 +38,6 @@ Local condition pins 76f42d6464cbbd292767e26d760e233de0d9dd5e. Compound qualific
 
 ## V17 pin and executed module comparison
 Local condition pins 7eb1398e0c94d41da4b1558f4cecaf72b8f227d3. See ../V17-RESULTS.md and V17-RESULTS.json for actual upstream numeric audit function execution and local review cue comparison. The 30-case primary and 10-case paraphrase-burden tracks have different gold definitions; do not pool them. Identity-masked deterministic scoring is not independent grading. The separately planned 96 complete-resume generations and independent judgments remain unexecuted (0/96).
+
+
+**V30 plan pin (required):** The prepare command prints `planSha256`. A separate operator must review the intended suite, versions and assignment plan and retain that exact SHA-256 independently before generation. Set `RESUME_EVAL_PLAN_SHA256` to that retained lowercase 64-character hash in each runner/scoring environment (PowerShell: `$env:RESUME_EVAL_PLAN_SHA256 = 'RETAINED_SHA256'`). Never recompute the expected pin from the current plan at job or scoring time. Missing/mismatched pin blocks all four subsequent CLI operations. Plans exceeding 8,000,000 serialized UTF-8 bytes are rejected. Do not disclose assignment mapping or pin to graders; the hash is not authentication, and low-level APIs do not enforce this boundary. Existing unpinned runs cannot be retroactively certified. See [V30-RESULTS.md](../V30-RESULTS.md).

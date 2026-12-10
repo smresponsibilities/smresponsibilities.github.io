@@ -17,9 +17,14 @@ From skill root, create a private directory outside any Git worktree. Prepare ea
 ```sh
 node benchmarks/compare_ten_tests.mjs
 node benchmarks/blind_eval_cli.mjs prepare benchmarks/full-resume-ten-suite.json 2 /private/plan.json
+# Retain the printed planSha256 independently after operator review.
+export RESUME_EVAL_PLAN_SHA256='RETAINED_SHA256'
 node benchmarks/blind_eval_cli.mjs job /private/plan.json OPAQUE_ID /private/job.json
 node benchmarks/blind_eval_cli.mjs blind /private/plan.json /private/submissions.json /private/review.json
 node benchmarks/compare_ten_cli.mjs /private/plan.json /private/submissions.json /private/review.json /private/adjudicated-grades.json /private/paired-results.json
 ```
 
 13 deterministic logistics checks passed using JavaScript isolate assertion adapter and mock outputs/grades only. Native CLI not executed. Actual stage A runs 0/192; stage B 0/288 minimum; independent grades 0. The existing 96-run baseline plan also remains unexecuted. No winner can be reported. No production site change, no new resume data committed.
+
+
+**V30 plan pin (required):** The prepare command prints `planSha256`. A separate operator must review the intended suite, versions and assignment plan and retain that exact SHA-256 independently before generation. Set `RESUME_EVAL_PLAN_SHA256` to that retained lowercase 64-character hash in each runner/scoring environment (PowerShell: `$env:RESUME_EVAL_PLAN_SHA256 = 'RETAINED_SHA256'`). Never recompute the expected pin from the current plan at job or scoring time. Missing/mismatched pin blocks all four subsequent CLI operations. Plans exceeding 8,000,000 serialized UTF-8 bytes are rejected. Do not disclose assignment mapping or pin to graders; the hash is not authentication, and low-level APIs do not enforce this boundary. Existing unpinned runs cannot be retroactively certified. See [V30-RESULTS.md](../V30-RESULTS.md).
