@@ -255,3 +255,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 123: technical contributor programs](batch-123-technical-contributor-programs.md): 10 new policy screens, author-link evidence, free versus paid editorial distinction and one retrieval blocker.
 
 - [Batch 124 — Editorial revalidation](batch-124-editorial-revalidation.md)
+
+- [Batch 125 — Author attribution](batch-125-author-attribution.md)
