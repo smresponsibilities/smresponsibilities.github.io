@@ -20,3 +20,7 @@ Portfolio base: `161b14cc05537e2afa258dd4e8a02fa9c2e8fa71`. Original exported ma
 ## Rollout
 
 Merge this website PR first and verify deployment, then merge the profile PR. Preserve the existing 27-second animated preview and reduced-motion PNG. Roll back by reverting each PR, profile first. No changes to official game source art; hidden hardware mechanics remain authored interpretations documented in `assets/CONTRACT.md`.
+
+## Verified first implementation checkpoint
+
+Commit `bfed45a8e8bb06ed8363a3f9306af36e8df1d7e3`: [browser run 48665943890](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48665943890) passed 2 reducer tests, all 47 physical keyboard activations and 47 deep links, and all ten desktop and mobile views. [20 screenshot proofs](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48665943890/artifacts/16465536047). Profile asset integrity [run 48665960646](https://github.com/smresponsibilities/smresponsibilities/actions/runs/48665960646) passed. A follow-up browser test expands acceptance to pointer, touch, effect links and pointer cancellation; certify its exact HEAD separately.
