@@ -1,0 +1,38 @@
+{
+  "version": 40,
+  "base": "788446282915b7746f4fdd98fd54760655ff72f7",
+  "dataset": {
+    "repo": "tommccoy1/hans",
+    "revision": "7299f6f657089ce06a0f98e7e81f8d0f5b7741ce",
+    "blob": "e042af242b19708d9c0256c713e873415c0b58a1"
+  },
+  "publishedPredictions": {
+    "blob": "68ae09d247e721ea978aa83e3a0f477fd7b32a57",
+    "models": 100
+  },
+  "selection": [
+    "ex841",
+    "ex842",
+    "ex3841",
+    "ex3842",
+    "ex6841",
+    "ex6842",
+    "ex9841",
+    "ex9842",
+    "ex12841",
+    "ex12842",
+    "ex15841",
+    "ex15842",
+    "ex18841",
+    "ex18842",
+    "ex21841",
+    "ex21842",
+    "ex24841",
+    "ex24842",
+    "ex27841",
+    "ex27842"
+  ],
+  "shuffle": "FNV1a over v40/mask/ + ID; sort ascending unsigned hash",
+  "task": "Classify premise entails hypothesis E; otherwise N; unresolved A. Current assistant sees only opaque ID and premise/hypothesis, no gold or BERT predictions. Freeze predictions before retrieval for scoring.",
+  "limitations": "Disjoint V33/V34 pair IDs, same public benchmark and potentially familiar templates; not independent contexts, not full resume, not skill ablation or current SOTA."
+}

@@ -1,0 +1,87 @@
+{
+  "protocolBlob": "59d39237fb1e20109896ec232ff72354de81eb3f",
+  "model": "GPT-6.2 current conversation assistant",
+  "predictions": [
+    {
+      "id": "K01",
+      "label": "E"
+    },
+    {
+      "id": "K02",
+      "label": "N"
+    },
+    {
+      "id": "K03",
+      "label": "N"
+    },
+    {
+      "id": "K04",
+      "label": "N"
+    },
+    {
+      "id": "K05",
+      "label": "N"
+    },
+    {
+      "id": "K06",
+      "label": "N"
+    },
+    {
+      "id": "K07",
+      "label": "E"
+    },
+    {
+      "id": "K08",
+      "label": "E"
+    },
+    {
+      "id": "K09",
+      "label": "N"
+    },
+    {
+      "id": "K10",
+      "label": "E"
+    },
+    {
+      "id": "K11",
+      "label": "E"
+    },
+    {
+      "id": "K12",
+      "label": "E"
+    },
+    {
+      "id": "K13",
+      "label": "E"
+    },
+    {
+      "id": "K14",
+      "label": "E"
+    },
+    {
+      "id": "K15",
+      "label": "E"
+    },
+    {
+      "id": "K16",
+      "label": "N"
+    },
+    {
+      "id": "K17",
+      "label": "N"
+    },
+    {
+      "id": "K18",
+      "label": "N"
+    },
+    {
+      "id": "K19",
+      "label": "N"
+    },
+    {
+      "id": "K20",
+      "label": "E"
+    }
+  ],
+  "method": "Label-masked classification in this conversation, no gold labels or comparator predictions supplied to classifier before freeze. Passive voice, coordination, relative clause subject, epistemic modality, factive memory, conditionals and argument ordering."
+}
