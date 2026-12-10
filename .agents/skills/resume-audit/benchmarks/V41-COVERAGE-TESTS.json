@@ -1,0 +1,82 @@
+{
+  "base": "c63bf1ad54d652da9877573bd38bd3b481f0bcde",
+  "method": "JS isolate source execution with ESM/assertion adaptation; no native execution",
+  "results": {
+    "count": 14,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "complete",
+        "pass": true
+      },
+      {
+        "id": "legacy-parity",
+        "pass": true
+      },
+      {
+        "id": "unknown-fidelity",
+        "pass": true
+      },
+      {
+        "id": "unknown-all",
+        "pass": true
+      },
+      {
+        "id": "zero-is-assessed",
+        "pass": true
+      },
+      {
+        "id": "blocked-partial",
+        "pass": true
+      },
+      {
+        "id": "unknown-with-points",
+        "pass": true
+      },
+      {
+        "id": "unknown-with-inspected-basis",
+        "pass": true
+      },
+      {
+        "id": "unknown-not-applicable",
+        "pass": true
+      },
+      {
+        "id": "duplicate-domain",
+        "pass": true
+      },
+      {
+        "id": "missing-domain",
+        "pass": true
+      },
+      {
+        "id": "invalid-eligibility-with-unknown",
+        "pass": true
+      },
+      {
+        "id": "invalid-blocker-with-unknown",
+        "pass": true
+      },
+      {
+        "id": "no-assessment",
+        "pass": true
+      }
+    ]
+  },
+  "legacy": [
+    {
+      "blob": "a909e3495c354b093279ebe8798099a1d75d4587",
+      "pass": true,
+      "logs": [
+        "{\"passed\":50}"
+      ]
+    },
+    {
+      "blob": "b6bea4f58864ad033fc6cca7e4d074bd296ddff0",
+      "pass": true,
+      "logs": [
+        "{\"passed\":14,\"cases\":[\"sum\",\"not certified\",\"blocker\",\"missing stage\",\"overweight\",\"negative\",\"duplicate\",\"missing reason\",\"planned evidence\",\"draft X\",\"draft label\",\"placeholder URL\",\"clean technical X\",\"empty\"]}"
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
-    'tests.mjs', 'quality_tests.mjs', 'bullet_context_tests.mjs',
+    'tests.mjs', 'quality_tests.mjs', 'quality_coverage_tests.mjs', 'bullet_context_tests.mjs',
     'bullet_context_native_tests.mjs', 'contract_tests.mjs', 'ownership_contract_tests.mjs', 'jd_logic_tests.mjs',
     'keyword_tests.mjs', 'metric_quantity_tests.mjs', 'metric_relations_tests.mjs',
     'metric_safety_tests.mjs', 'metric_safety_native_tests.mjs',

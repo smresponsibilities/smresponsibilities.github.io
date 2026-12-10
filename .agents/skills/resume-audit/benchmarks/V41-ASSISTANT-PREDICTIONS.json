@@ -1,0 +1,87 @@
+{
+  "protocolBlob": "f8b5c737d6766e43cb880cdeef7f4a49130b4a34",
+  "model": "GPT-6.2 current conversation assistant",
+  "predictions": [
+    {
+      "id": "K01",
+      "label": "N"
+    },
+    {
+      "id": "K02",
+      "label": "E"
+    },
+    {
+      "id": "K03",
+      "label": "N"
+    },
+    {
+      "id": "K04",
+      "label": "N"
+    },
+    {
+      "id": "K05",
+      "label": "C"
+    },
+    {
+      "id": "K06",
+      "label": "E"
+    },
+    {
+      "id": "K07",
+      "label": "C"
+    },
+    {
+      "id": "K08",
+      "label": "E"
+    },
+    {
+      "id": "K09",
+      "label": "N"
+    },
+    {
+      "id": "K10",
+      "label": "N"
+    },
+    {
+      "id": "K11",
+      "label": "N"
+    },
+    {
+      "id": "K12",
+      "label": "N"
+    },
+    {
+      "id": "K13",
+      "label": "E"
+    },
+    {
+      "id": "K14",
+      "label": "E"
+    },
+    {
+      "id": "K15",
+      "label": "N"
+    },
+    {
+      "id": "K16",
+      "label": "C"
+    },
+    {
+      "id": "K17",
+      "label": "N"
+    },
+    {
+      "id": "K18",
+      "label": "E"
+    },
+    {
+      "id": "K19",
+      "label": "E"
+    },
+    {
+      "id": "K20",
+      "label": "C"
+    }
+  ],
+  "method": "Strict sentence A -> B inference; unknown toddler age, puddle specificity, and potentially simultaneous actions treated as neutral rather than inferring identity. No gold labels before freeze."
+}

@@ -115,3 +115,8 @@ A project metric or repository inventory does not establish that the candidate p
 ### V36 — structured ownership validation
 
 When `ownership` is supplied in a fact or claim, use exactly `individual`, `team`, `project`, or `unknown`. `project` is an artifact-level observation, not a personal contribution. Misspellings, aliases, null and non-string values are rejected; do not normalize them into a personal claim. Legacy records without this optional field remain structurally accepted; explicitly review ownership for every material factual claim, and do not treat missing/unknown/project ownership as evidence of individual action. The existing individual-upgrade check and independent semantic/source approval remain mandatory. This is schema validation, not inference of authorship or proof of claim truth. See [V36-RESULTS.md](V36-RESULTS.md) and run `node ownership_contract_tests.mjs`.
+
+
+### V41 — incomplete document review coverage
+
+When any of the six document-quality domains is uninspected, use `qualityCoverage` from `scorecard.mjs` rather than inventing points. Provide every domain with `assessment: 'assessed'` and its existing inspected-resume-and-source basis and integer points, or `assessment: 'unknown'`, `points: null`, `basis: 'not-inspected'` and an explicit reason. Unknown weight remains in the original 100-point denominator; report assessed weight/coverage and observed points, never rescale a partial review or give an overall number until all domains are assessed. Blockers and eligibility stay separate. This is descriptive editorial arithmetic, not an ATS or factual approval. See [V41-RESULTS.md](V41-RESULTS.md).
