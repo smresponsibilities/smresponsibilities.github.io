@@ -3,6 +3,7 @@ const arr=x=>Array.isArray(x)?x:[];
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const str=x=>typeof x==='string'&&x.trim().length>0;
 const states=['verified','reported','unknown'];
+const ownershipKinds=['individual','team','project','unknown'];
 const metricFields=['value','unit','window','method','baseline','denominator','population'];
 const metricStates=['verified','estimated','unverified','not_applicable'];
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
@@ -30,6 +31,7 @@ export function validate(x){
   if(facts.has(f.id))fail('duplicate-fact');facts.set(f.id,f);
   if(f.status==='unknown')note('unknown-fact');
   if(boolFields.some(k=>has(f,k)&&typeof f[k]!=='boolean')||invalidScope(f))fail('invalid-fact-policy');
+  if(has(f,'ownership')&&!ownershipKinds.includes(f.ownership))fail('invalid-fact-ownership');
   if(has(f,'metricStatus')&&!metricStates.includes(f.metricStatus))fail('invalid-metric-status');
   if(has(f,'confidence')&&!['high','medium','low'].includes(f.confidence))fail('invalid-confidence');
   if(has(f,'metric')&&invalidMetric(f.metric))fail('incomplete-metric');
@@ -80,6 +82,7 @@ export function validate(x){
   if(fs.some(f=>f?.includeInResume===false))fail('excluded-fact');
   if(fs.some(f=>f?.pending===true))fail('pending-fact');
   if(fs.some(f=>f?.confirmed===false||['medium','low'].includes(f?.confidence)))fail('unconfirmed-fact');
+  if(has(c,'ownership')&&!ownershipKinds.includes(c.ownership))fail('invalid-claim-ownership');
   if(has(c,'metricStatus')&&!metricStates.includes(c.metricStatus))fail('invalid-metric-status');
   if(has(c,'estimateQualified')&&typeof c.estimateQualified!=='boolean')fail('invalid-estimate-qualification');
   if(fs.some(f=>f&&Array.isArray(f.allowedProjectIds)&&!f.allowedProjectIds.includes(c.projectId)))fail('fact-project-scope');
