@@ -215,3 +215,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 104: contributor intake and embedded editorial](batch-104-contributor-intake-and-embedded-editorial.md): ten source screens, real author destination, contributor compensation versus paid placement, closed intake and scope controls.
 
 - [Batch 105: 1,500-record milestone and project intake](batch-105-1500-milestone-and-project-intake.md): thirteen source screens, free indie tool intake, author website field, scope/badge exclusions and secondary research controls.
+
+- [Batch 106: Indian OSS and technical editorial](batch-106-indian-oss-and-technical-editorial.md): ten native source screens, India-linked OSS index, article-only citation policy, editorial and ecosystem scope gates.
