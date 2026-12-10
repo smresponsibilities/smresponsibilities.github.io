@@ -14,7 +14,15 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   const page=await browser.newPage({viewport:{width:1365,height:920}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const url='http://127.0.0.1:'+server.address().port;
-  await page.goto(url);await page.locator('#grid').click();
+  await page.goto(url);
+  assert.equal(await page.locator('.hero a[href="#download"]').count(),1);
+  assert.equal(await page.locator('.hero a[href="#lab"]').count(),1);
+  const downloads=await page.locator('#download a').evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+  for(const name of ['Clickless-windows-x64.zip','Clickless-macos.zip','Clickless-linux-x64.tar.gz','clickless_0.1.3-1_amd64.deb','SHA256SUMS.txt']){
+   assert.ok(downloads.includes('https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/'+name),name);
+  }
+  assert.equal(await page.locator('#actual-application').count(),1);
+  await page.locator('#grid').click();
   assert.equal(await page.locator('.cell').count(),300);
   await page.keyboard.press('a');assert.equal(await page.locator('.cell').count(),30);
   await page.keyboard.press('Backspace');assert.equal(await page.locator('.cell').count(),300);
@@ -34,7 +42,12 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   await page.locator('#reset').click();assert.equal(await page.locator('#count').textContent(),'0/3');
   assert.deepEqual(errors,[]);
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
-  await mobile.goto(url);await mobile.locator('#grid').tap();assert.equal(await mobile.locator('.cell').count(),300);
+  await mobile.goto(url);
+  await mobile.locator('.hero a[href="#download"]').tap();
+  assert.equal(new URL(mobile.url()).hash,'#download');
+  assert.ok(await mobile.locator('#download a.primary').isVisible());
+  await mobile.locator('.hero a[href="#lab"]').tap();
+  await mobile.locator('#grid').tap();assert.equal(await mobile.locator('.cell').count(),300);
   await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);assert.equal(await mobile.locator('#center-click').isEnabled(),true);await mobile.locator('#center-click').tap();assert.equal(await mobile.locator('.cell').count(),0);
   await mobile.locator('#exit').tap();assert.equal(await mobile.locator('.cell').count(),0);
   assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
