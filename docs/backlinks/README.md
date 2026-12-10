@@ -201,3 +201,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 97: developer podcasts and author attribution](batch-97-developer-podcasts-and-author-attribution.md): 10 screens, explicit followed-link policies, guest applications and nonpromotional editorial controls.
 
 - [Batch 98: developer interviews and documentation editorial](batch-98-developer-interviews-and-documentation.md): ten native screens, free guest policy, followed-link editorial claim, documentation scope and recording-release controls.
+
+- [Batch 99: editorial policy and developer-tool interviews](batch-99-editorial-policy-and-devtool-interviews.md): ten screens, real peer destinations, free followed policy, paid and nofollow exclusions and secondary discovery controls.
