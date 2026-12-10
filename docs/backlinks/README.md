@@ -191,3 +191,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 92: free alternatives and author programs](batch-92-free-alternatives-and-author-programs.md): 10 screens, free manual review, author bio policy, closed intake and secondary-source controls.
 
 - [Batch 93: open technology and shared editorial intake](batch-93-open-technology-and-shared-editorial.md): 10 screens, global contributor policy, real student portfolio peer destination and Techstrong grouping.
+
+- [Batch 94: desktop catalogs and conference intake](batch-94-desktop-catalogs-and-conference-intake.md): 11 screens, real author-domain example, open 2027 CFP and R263 paid-listing correction.
