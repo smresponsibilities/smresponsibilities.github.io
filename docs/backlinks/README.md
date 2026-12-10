@@ -229,3 +229,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 111: UX and OSS contribution](batch-111-ux-and-oss-contribution.md): ten native screens, UX author attribution, nofollow and joint copyright restrictions, OSS directory eligibility.
 
 - [Batch 112: specialist technical editorial](batch-112-specialist-technical-editorial.md): ten native screens, free AI editorial route, technical author attribution and scope/quality gates.
+
+- [Batch 113: editorial reconciliation](batch-113-editorial-reconciliation.md)
