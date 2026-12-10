@@ -199,3 +199,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 96: language editorial and podcast programs](batch-96-language-editorial-and-podcast-programs.md): 11 screens, personal website and original-blog attribution policies, shared publisher grouping and editorial restrictions.
 
 - [Batch 97: developer podcasts and author attribution](batch-97-developer-podcasts-and-author-attribution.md): 10 screens, explicit followed-link policies, guest applications and nonpromotional editorial controls.
+
+- [Batch 98: developer interviews and documentation editorial](batch-98-developer-interviews-and-documentation.md): ten native screens, free guest policy, followed-link editorial claim, documentation scope and recording-release controls.
