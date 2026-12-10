@@ -105,6 +105,10 @@
 .printed-project.site-card{width:100%;max-width:390px;margin-inline:auto}
 .printed-project .printed-body{grid-template-columns:minmax(0,1fr);min-height:0}
 .printed-project .printed-art{height:190px;min-height:190px;padding:12px 20px}
+/* Approved artwork must retain its full intrinsic height, including interactive previews. */
+.printed-project .printed-art:has(.dex-preview){height:auto;min-height:190px;grid-template-rows:auto;align-content:center;padding:16px 12px 20px}
+.printed-project .dex-preview{height:auto;max-height:none;min-width:0;align-self:center}
+.printed-project .dex-preview img:not(figcaption img){height:auto;max-height:none;object-fit:contain}
 .printed-project .printed-phone{transform:rotate(-8deg);height:155px;width:92px}
 .printed-project .printed-console{max-width:230px;padding:12px;gap:8px}
 .printed-project .printed-paper{padding:18px}
@@ -123,6 +127,7 @@
 .card-focus-view .printed-details>p.printed-summary{display:block;-webkit-line-clamp:unset;overflow:visible}
 .card-focus-view .printed-details>p:last-child a:nth-of-type(n+3){display:inline-block}
 @media(max-width:620px){.card-focus-stage{width:88vw}.card-focus-view .printed-art{height:220px;min-height:220px}}
+@media(max-width:620px){.card-focus-view .printed-art:has(.dex-preview){height:auto;min-height:190px}}
 @media print{.card-focus-view{display:none}}
 
 .site-card-front>.site-card-flowers,.site-card-front>.site-card-foil,.site-card-front>.site-card-glare{position:absolute;inset:0}

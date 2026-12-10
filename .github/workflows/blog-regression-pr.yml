@@ -11,9 +11,12 @@ on:
       - '.github/workflows/ingest-linkedin.yml'
       - '.github/workflows/linkedin-discovery.yml'
       - 'src/data/linkedin-posts.json'
+      - 'src/data/timeline-editorial.json'
+      - 'src/components/PokemonCarouselTimeline.astro'
       - 'src/pages/blog/**'
       - 'src/utils/linkedin.mjs'
       - 'scripts/**'
+      - 'docs/timeline-review/**'
       - 'package.json'
       - 'package-lock.json'
 
@@ -39,6 +42,10 @@ jobs:
           python scripts/test_direct_ingestion.py
           python scripts/test_archive_daily_issues.py
           python scripts/test_reconcile_linkedin_export.py
+          python scripts/test_editorial_evidence.py
+          python scripts/test_timeline_recaps.py
+          python scripts/test_full_export_audit.py
+          python scripts/editorial_evidence.py > /tmp/editorial-evidence.json
       - name: Read-only Day 1296 live validation diagnostic
         if: github.head_ref == 'fix/day1296-share-validation'
         run: |

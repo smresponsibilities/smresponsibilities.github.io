@@ -8,7 +8,7 @@ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 export function bowMarkup(id){
  const c=palettes[id];if(!c)throw Error('Unknown bow '+id);
  const gid='ribbon-'+id,paint='url(#'+gid+')',light=c[2],dark=c[0];
- let defs='<linearGradient id="'+gid+'" x1=".1" y1="1" x2=".8" y2="0"><stop stop-color="'+dark+'"/><stop offset=".28" stop-color="'+c[1]+'"/><stop offset=".48" stop-color="'+light+'"/><stop offset=".72" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>';
+ let defs='<radialGradient id="'+gid+'-knot" cx=".28" cy=".21" r=".92"><stop stop-color="'+light+'"/><stop offset=".36" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+dark+'"/></radialGradient><linearGradient id="'+gid+'-fold" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="'+dark+'"/><stop offset=".35" stop-color="'+c[1]+'"/><stop offset=".52" stop-color="'+light+'"/><stop offset=".74" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient><linearGradient id="'+gid+'" x1=".1" y1="1" x2=".8" y2="0"><stop stop-color="'+dark+'"/><stop offset=".28" stop-color="'+c[1]+'"/><stop offset=".48" stop-color="'+light+'"/><stop offset=".72" stop-color="'+c[1]+'"/><stop offset="1" stop-color="'+dark+'"/></linearGradient>';
  if(id==='gingham')defs+='<pattern id="ribbon-gingham-check" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#ffece9"/><path d="M0 2.5H10M2.5 0V10" stroke="#c45d7a" stroke-opacity=".48" stroke-width="5"/></pattern>';
  const surface=id==='gingham'?'url(#ribbon-gingham-check)':paint;
  const edge='stroke="'+dark+'" stroke-width=".9" stroke-linejoin="round"';
@@ -29,7 +29,7 @@ export function bowMarkup(id){
   if(i%3===0)sheen+='M'+q(x+3)+' '+q(y+1.8)+'Q-38 '+q(y*.6+1)+' -9 0';
   if(i%2===0)stitch+='M'+q(-70+i*2.85)+' '+q(-29+Math.sin(t*Math.PI)*-7)+'l.5 1.1';
  }
- const loop=p(face,surface,edge)+p(fold,dark,'opacity="'+(id==='organza'?.37:.65)+'"')+
+ const loop=p(face,surface,edge)+p(fold,'url(#'+gid+'-fold)','opacity="'+(id==='organza'?.37:.84)+'"')+
  '<g clip-path="url(#'+loopClip+')">'+l(fibers,dark,id==='velvet'?.58:.42,id==='organza'?.22:.32)+l(sheen,light,.52,id==='velvet'?.27:.64)+
  (id==='gingham'?l(stitch,dark,.6,.65):'')+'</g>'+
  l('M-69 -26Q-64 -37 -51 -33C-32 -27 -16 -11 -6 -1',light,id==='velvet'?1.25:2.1,.78)+
@@ -39,9 +39,9 @@ export function bowMarkup(id){
   const shape=side===1?(long?'M-8 0C-17 30 -42 48 -31 100L-47 86 -64 94C-64 55 -38 18 -19 0Z':'M-7 0C-19 21 -40 44 -34 75L-49 65 -66 72C-60 38 -39 14 -18 0Z'):(long?'M-7 0C-16 25 -51 56 -45 106L-57 94 -70 102C-72 60 -44 17 -19 0Z':'M-7 0C-15 24 -46 36 -41 70L-54 60 -66 67C-63 40 -38 15 -18 0Z');
   const clip='ribbon-tail-'+id+'-'+(side===1?'l':'r');defs+='<clipPath id="'+clip+'">'+p(shape,'white')+'</clipPath>';
   let grain='';for(let i=0;i<18;i++){const t=i/17;grain+='M'+q(-7-13*t)+' 0C'+q(-19-16*t)+' 25 '+q(-35-20*t)+' 48 '+q(-30-36*t)+' '+(long?105:75);}
-  return group(p(shape,surface,edge)+p('M-18 0Q-44 23 -49 52Q-37 32 -10 0Z',dark,'opacity=".22"')+
+  return '<g data-ribbon-tail-side="'+side+'">'+group(p(shape,surface,edge)+p('M-18 0Q-44 23 -49 52Q-37 32 -10 0Z',dark,'opacity=".22"')+
   '<g clip-path="url(#'+clip+')">'+l(grain,dark,.4,.28)+l(long?'M-13 5C-23 39 -50 56 -43 89':'M-13 5C-23 27 -48 42 -44 65',light,1.8,.74)+'</g>'+
-  l(long?'M-19 8Q-35 31 -44 50':'M-19 8Q-37 26 -43 46',dark,.85,.54),'scale('+side+' 1)');
+  l(long?'M-19 8Q-35 31 -44 50':'M-19 8Q-37 26 -43 46',dark,.85,.54),'scale('+side+' 1)')+'</g>';
  };
  const shaped=(markup,t='')=>group(group(markup,'scale('+loopX+' '+loopY+')'),t);
  let art='';
@@ -63,8 +63,8 @@ export function bowMarkup(id){
   if(id==='lace')art+=repeat(17,i=>'<circle cx="'+(-64+i*8)+'" cy="'+(-18+Math.abs(i-8)*1.2)+'" r="3" fill="#fffdf1" stroke="'+dark+'" stroke-width=".5"/>')+l('M-61 -7Q-39 2 -13 1M13 1Q39 2 61 -7',light,2);
   if(id==='velvet')art+=l('M-65 -15Q-32 -10 -7 -1M65 -15Q32 -10 7 -1',c[1],4,.55);
  }
- art+=p('M-9 -8Q-2 -13 7 -9Q12 -2 8 10Q0 13 -9 7Q-13 0 -9 -8Z',paint,edge)+l('M-6 -7Q-3 0 -6 7M-2 -9Q1 -2 -1 9M3 -9Q6 -2 4 8',light,.95,.68)+l('M-8 7Q0 12 8 10',dark,.7,.8);
- if(id==='pearl')art+='<circle r="7" fill="#f6efe4" stroke="#b3a798" stroke-width=".8"/><circle cx="-2" cy="-2" r="2.5" fill="#fff"/>';
+ art+=p('M-15 3Q-7 0 0 4Q8 0 16 4Q12 17 1 18Q-11 17 -15 3Z',dark,'opacity=".28"')+p('M-10 -7Q0 -11 9 -7Q15 2 8 12Q0 16 -10 9Z',dark,'opacity=".4"')+p('M-9 -8Q-2 -13 7 -9Q12 -2 8 10Q0 13 -9 7Q-13 0 -9 -8Z','url(#'+gid+'-knot)',edge)+l('M-6 -7Q-3 0 -6 7M-2 -9Q1 -2 -1 9M3 -9Q6 -2 4 8',light,.95,.68)+l('M-8 7Q0 12 8 10',dark,.7,.8)+l('M-8 -6Q-4 -8 0 -7M4 -7Q8 -5 9 -1',light,1.4,.85)+l('M-7 2Q0 5 7 2',dark,.6,.55);
+ if(id==='pearl'){defs+='<radialGradient id="'+gid+'-pearl" cx=".3" cy=".25" r=".8"><stop stop-color="#fffef3"/><stop offset=".5" stop-color="#e8d9c8"/><stop offset="1" stop-color="#96869b"/></radialGradient>';art+='<circle r="7" fill="url(#'+gid+'-pearl)" stroke="#b3a798" stroke-width=".8"/><circle cx="-2" cy="-2" r="2.5" fill="#fff"/>';}
  if(id==='organza')art='<g opacity="'+materialOpacity+'">'+art+'</g>';
  return defs+'<g id="bow-art-'+id+'" transform="translate(238 492)">'+art+'</g>';
 }

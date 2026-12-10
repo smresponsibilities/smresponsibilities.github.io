@@ -5,6 +5,7 @@ on:
       - 'public/bouquet/**'
       - 'public/floral/**'
       - 'tests/bouquet-*.mjs'
+      - 'services/bouquet-hosted/**'
       - '.github/workflows/bouquet-browser.yml'
 permissions:
   contents: read
@@ -14,7 +15,7 @@ concurrency:
 jobs:
   chromium:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -23,15 +24,173 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright-core install --with-deps chromium
+      - name: Install system FFmpeg and FFprobe for independent export decoding
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version
+          ffprobe -version
       - name: SVG catalog and export regressions
-        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs
+        run: node --test tests/bouquet-catalog.test.mjs tests/bouquet-export.test.mjs tests/bouquet-living.test.mjs tests/bouquet-guide.test.mjs tests/bouquet-private.test.mjs tests/bouquet-hosted.test.mjs
+      - name: Checkout immediate pre-redraw animal source
+        uses: actions/checkout@v5
+        with:
+          ref: 7f9a90c14ef07a32ae93f20625aeb1d70ed263f3
+          path: .animal-before
+          sparse-checkout: public/bouquet
+      - name: Woodland geometry-only and colored before-after evidence
+        run: node --test tests/bouquet-animal-structure-browser.test.mjs
+      - name: Upload early woodland structure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-woodland-structure
+          path: artifacts/bouquet/woodland-structure/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Chromium editor and attachment regression
         run: node --test tests/bouquet-browser.test.mjs
+      - name: Competitor workflows and protected gift browser regression
+        run: node --test tests/bouquet-competitor-browser.test.mjs
+      - name: Hosted service browser journey with local fake transport
+        run: node --test tests/bouquet-hosted-browser.test.mjs
       - name: Living scene browser and export review
         run: node --test tests/bouquet-living-browser.test.mjs
+      - name: Checkout exact post-130 baseline for comparison
+        uses: actions/checkout@v5
+        with:
+          ref: fdde591eebbe39d181d45be1f9ba709c3d740a2a
+          path: .audit-baseline
+          sparse-checkout: |
+            public/bouquet
+            public/floral
+            public/fonts
+      - name: Enlarged creature before-after comparison
+        run: node --test tests/bouquet-creature-art-browser.test.mjs
+      - name: Baseline editor evidence
+        env:
+          BOUQUET_AUDIT_ROOT: .audit-baseline/public
+          BOUQUET_AUDIT_BASELINE: '1'
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Candidate exhaustive static contact sheets and motion samples
+        env:
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-audit-browser.test.mjs
+      - name: Inspect actual MP4 timing
+        if: always()
+        run: |
+          if test -f artifacts/bouquet/living/living.mp4 && command -v ffprobe >/dev/null; then
+            ffprobe -v error -count_frames -show_streams -show_format -of json artifacts/bouquet/living/living.mp4 > artifacts/bouquet/living/mp4-probe.json
+            ffmpeg -v error -i artifacts/bouquet/living/living.mp4 -f null -
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/living/mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/living/measurements.json'));if(m.mp4.mode==='24fps'){const s=p.streams.find(s=>s.codec_type==='video');assert.equal(s.avg_frame_rate,'24/1');assert.equal(Number(s.nb_read_frames),Math.round(Number(s.duration)*24));console.log('Decoded fixed-rate MP4:',s.nb_read_frames,s.duration,s.avg_frame_rate);}else console.log('Real-time fallback, not certified fixed rate');"
+          fi
+      - name: Decode cinematic reveal MP4 and verify opt-in photos
+        if: always()
+        run: |
+          if test -f artifacts/bouquet/competitor/reveal.mp4; then
+            ffprobe -v error -count_frames -show_streams -show_format -of json artifacts/bouquet/competitor/reveal.mp4 > artifacts/bouquet/competitor/reveal-mp4-probe.json
+            ffmpeg -v error -i artifacts/bouquet/competitor/reveal.mp4 -f null -
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=JSON.parse(fs.readFileSync('artifacts/bouquet/competitor/reveal-mp4-probe.json'));const m=JSON.parse(fs.readFileSync('artifacts/bouquet/competitor/result.json'));const v=p.streams.find(s=>s.codec_type==='video');assert.equal(v.width,1080);assert.equal(v.height,1080);if(m.revealMp4.mode==='24fps'){assert.equal(v.avg_frame_rate,'24/1');assert.equal(Number(v.nb_read_frames),168);assert.equal(Number(v.duration),7);}else assert.ok(Number(v.duration)>0);console.log('Decoded reveal video',v.nb_read_frames,v.duration,v.avg_frame_rate);"
+            ffmpeg -v error -ss 6 -i artifacts/bouquet/competitor/reveal.mp4 -frames:v 1 -vf crop=2:2:540:620 -f rawvideo -pix_fmt rgb24 artifacts/bouquet/competitor/reveal-photo.rgb
+            node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';const p=fs.readFileSync('artifacts/bouquet/competitor/reveal-photo.rgb');assert.equal(p.length,12);assert.ok(p[0]>170&&p[1]<100&&p[2]>130,'actual opted-in synthetic photo missing');"
+          fi
+      - name: Decode portrait and story cinematic media
+        if: success()
+        run: |
+          node --input-type=module -e "import fs from 'node:fs';import assert from 'node:assert/strict';import {execFileSync} from 'node:child_process';const root='artifacts/bouquet/competitor/';const m=JSON.parse(fs.readFileSync(root+'result.json'));assert.equal(m.aspectExports.length,2);for(const row of m.aspectExports){const a=row.aspect;const g=root+'reveal-'+a+'.gif';const gif=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',g],{encoding:'utf8'})).streams[0];assert.equal(gif.width,a==='portrait'?480:450);assert.equal(gif.height,a==='portrait'?600:800);assert.ok(Number(gif.nb_read_frames)>=80);execFileSync('ffmpeg',['-v','error','-i',g,'-f','null','-']);if(row.mp4){const v=root+'reveal-'+a+'.mp4';const p=JSON.parse(execFileSync('ffprobe',['-v','error','-count_frames','-show_streams','-of','json',v],{encoding:'utf8'})).streams[0];assert.equal(p.width,720);assert.equal(p.height,a==='portrait'?900:1280);if(row.mode==='24fps'){assert.equal(p.avg_frame_rate,'24/1');assert.equal(Number(p.nb_read_frames),168);assert.equal(Number(p.duration),7);}execFileSync('ffmpeg',['-v','error','-i',v,'-f','null','-']);}console.log('Decoded',a,row.style);}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: bouquet-browser-review
           path: artifacts/bouquet/
           if-no-files-found: ignore
+          retention-days: 7
+
+  cross-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Cross-browser gift and export smoke
+        env:
+          BOUQUET_ENGINE: ${{ matrix.engine }}
+        run: node --test tests/bouquet-cross-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-cross-browser-${{ matrix.engine }}
+          path: artifacts/bouquet/cross-browser/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  woodland-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Checkout exact previous illustration candidate
+        uses: actions/checkout@v5
+        with:
+          ref: 023c514d75b0ae145317e421ed01e7cbcd0ef3fd
+          path: .benchmark-prior
+          sparse-checkout: public/bouquet
+      - name: Source-hidden professional vector benchmark
+        run: node --test tests/bouquet-animal-benchmark.test.mjs tests/bouquet-woodland-motion-browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bouquet-woodland-benchmark
+          path: artifacts/bouquet/woodland-benchmark/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  blind-asset-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Capture complete source-hidden catalog
+        env:
+          BOUQUET_PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: node --test tests/bouquet-blind-browser.test.mjs
+      - name: Upload anonymous images only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-blind-sheets
+          path: artifacts/bouquet-blind/sheets/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Upload separate identity key and coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: bouquet-blind-key
+          path: artifacts/bouquet-blind/key/
+          if-no-files-found: error
+          retention-days: 7

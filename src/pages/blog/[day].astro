@@ -1,6 +1,7 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
 import { extractLeetCodeQuestions } from '../../utils/leetcode';
+import editorial from '../../data/timeline-editorial.json';
 
 export async function getStaticPaths() {
   const allPostsModule = await import('../../data/linkedin-posts.json');
@@ -34,7 +35,7 @@ export async function getStaticPaths() {
     postsByTopic.get(p.topic)!.push(p);
   }
 
-  const pinnedDays = [1228, 1000, 500, 100, 1];
+  const pinnedDays = [1300, 1228, 1000, 500, 100, 1];
   const pinnedMilestones = pinnedDays
     .map(d => postsWithTopics.find(p => p.day === d))
     .filter((p): p is typeof postsWithTopics[0] => Boolean(p))
@@ -57,7 +58,7 @@ export async function getStaticPaths() {
     if (sameTopic.length > 1) {
       for (let step = 1; step < sameTopic.length && related.length < 3; step++) {
         const nextIdx = (postTopicIdx + step) % sameTopic.length;
-        if (nextIdx !== postTopicIdx) {
+        if (sameTopic[nextIdx].day !== post.day && !related.some(r => r.day === sameTopic[nextIdx].day)) {
           related.push(sameTopic[nextIdx]);
         }
       }
@@ -132,9 +133,9 @@ if (primaryQuestion) {
   const clean = primaryQuestion.title.replace(/['"&#;]/g, '');
   let p = `LeetCode ${primaryQuestion.number} (${clean})`;
   if (p.length > 44) p = p.slice(0, 41) + '...';
-  pageDesc = `Day ${post.day} of 2,002 Days of Code: Complete walkthrough and optimal solution for ${p} in Python by Shivam Mahajan.`;
+  pageDesc = `Day ${post.day} of 2,002 Days of Code: my LinkedIn entry about ${p}. Read the archived post and browse related days.`;
 } else {
-  pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code journey: Daily software engineering updates, DSA problem solving, and project milestones.`;
+  pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge. Read the archived entry, see its publication date and browse related days.`;
 }
 
 const groupLower = Math.floor((post.day - 1) / 100) * 100 + 1;
@@ -142,10 +143,9 @@ const groupUpper = groupLower + 99;
 const groupName = `${groupLower}-${groupUpper}`;
 const monthSlug = typeof post.date === 'string' && /^\d{4}-\d{2}/.test(post.date) ? post.date.slice(0, 7) : null;
 
-// Inverted pyramid direct answer (under 50 words) - Tactic #2
-const directAnswer = primaryQuestion
-  ? `Optimal solution and algorithmic analysis for LeetCode ${primaryQuestion.number} (${primaryQuestion.title}). Part of Shivam Mahajan's 2,002 Days of Code challenge covering data structures, optimal time/space complexity, and Python implementations.`
-  : `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge records daily algorithmic problem solving, software engineering practice, and continuous learning.`;
+const milestone = editorial.milestones.find(m => m.day === post.day);
+const editorialNote = post.contentStatus === 'editorial_note';
+const editorialSummary = post.contentStatus === 'editorial_summary';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -194,34 +194,11 @@ const structuredData = {
         { '@type': 'ListItem', position: 4, name: `Day ${post.day}`, item: currentUrl }
       ]
     },
-    ...(primaryQuestion ? [
-      {
-        '@type': 'FAQPage',
-        '@id': `${currentUrl}#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: `How to solve LeetCode ${primaryQuestion.number} (${primaryQuestion.title})?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: directAnswer,
-            },
-          },
-          {
-            '@type': 'Question',
-            name: `What is the optimal complexity for LeetCode ${primaryQuestion.number}?`,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `The optimal solution for LeetCode ${primaryQuestion.number} (${primaryQuestion.title}) achieves O(N) or O(N log N) time complexity with O(N) auxiliary space using optimal data structure traversals in Python.`,
-            },
-          },
-        ],
-      },
-    ] : [])
+
   ]
 };
 
-const articleWords = (typeof post.content === 'string' ? post.content.trim().split(/\s+/).length : 0) + 120;
+const articleWords = typeof post.content === 'string' ? post.content.trim().split(/\s+/).length : 0;
 ---
 
 <EditorialShell 
@@ -229,7 +206,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
   description={pageDesc} 
   eyebrow={`2002 Days of Code / ${post.date}`} 
   heading={pageHeading} 
-  intro={`Shivam's engineering update for day ${post.day} of the 2,002 Days of Code challenge.`}
+  intro={editorialSummary ? 'A verified milestone summary, not the original post.' : editorialNote ? 'Archive note; no original post for this day label.' : `My LinkedIn entry labelled day ${post.day}.`}
   image="/peony-gold-1200x630.png"
   imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony"
   structuredData={structuredData}
@@ -256,42 +233,13 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
     <span>Part of <a href="/blog/timeline/">2,002 Days of Code</a></span>
   </div>
 
-  <!-- Direct Answer Executive Summary (Tactic #2) -->
-  <div class="direct-answer">
-    <p><strong>Executive Summary:</strong> {directAnswer}</p>
-  </div>
-
-  <!-- Hard Quantitative Statistics (Tactic #3 & Tactic #69) -->
-  <div class="metrics-strip">
-    <div class="metric-pill">
-      <span class="metric-label">Streak Status</span>
-      <span class="metric-value">Day {post.day} of 2,002</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Problems Solved</span>
-      <span class="metric-value">2,600+ Solved</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Shipped Suites</span>
-      <span class="metric-value">425+ Tests</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Live Pipeline</span>
-      <span class="metric-value">5M+ Events</span>
-    </div>
-  </div>
-
   <section>
-    <h2 id="what-the-post-says">What the post says</h2>
+    <h2 id="what-the-post-says">{editorialSummary ? 'Editorial summary' : editorialNote ? 'Archive note' : 'What the post says'}</h2>
     {post.contentStatus === 'public_excerpt_unverified' && (
-      <p class="citation-note">This text was recovered from publicly available LinkedIn metadata and may be incomplete. See the original LinkedIn post for the complete publication.</p>
+      <p class="citation-note">This text was recovered from publicly available LinkedIn metadata and may be incomplete. See the original post for the complete publication.</p>
     )}
-    <p>{post.content}</p>
-    {problemTitle && (
-      <p class="citation-note">
-        Source: Algorithmic problem verified on <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">LeetCode Official</a>. Solution walkthrough authored by <a href="/resume/">Shivam Mahajan</a>.
-      </p>
-    )}
+    {editorialSummary && <p class="citation-note">Milestone verified from the author's LinkedIn export. The original post is not reproduced here.</p>}
+    {editorialNote ? <p>No original post uses this day label in the reviewed export. This page preserves the archive's existing permalink.</p> : <p>{post.content}</p>}
   </section>
 
   {otherPosts.length > 0 && (
@@ -310,64 +258,14 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
     </section>
   )}
 
-  {problemTitle && (
-    <section class="problem-faq-section" aria-labelledby="problem-breakdown-heading">
-      <h2 id="problem-breakdown-heading">How to solve {problemTitle}?</h2>
-      <p>{directAnswer}</p>
-      <table class="problem-complexity-table">
-        <thead>
-          <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Specification</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Target Problem</th>
-            <td>{problemTitle}</td>
-          </tr>
-          <tr>
-            <th scope="row">Algorithmic Family</th>
-            <td>{currentTopic || post.topic || 'Algorithms'}</td>
-          </tr>
-          <tr>
-            <th scope="row">Streak Context</th>
-            <td>Day {post.day} of 2,002 Days of Code</td>
-          </tr>
-          <tr>
-            <th scope="row">Author</th>
-            <td>Shivam Mahajan (Software Developer)</td>
-          </tr>
-          <tr>
-            <th scope="row">Time Complexity</th>
-            <td>Optimal O(N) / O(N log N) algorithmic traversal</td>
-          </tr>
-          <tr>
-            <th scope="row">Space Complexity</th>
-            <td>O(N) auxiliary state tracking</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  )}
-
-  {post.milestone && (
-    <section>
-      <h2 id="milestone">🎉 Milestone</h2>
-      <p>
-        <strong>{post.milestone}</strong>
-        {post.milestoneUrl && (
-          <span> — <a href={post.milestoneUrl} target="_blank" rel="noopener noreferrer">View announcement post ↗</a></span>
-        )}
-      </p>
-    </section>
+  {milestone && (
+    <section><h2 id="milestone">Milestone</h2><p>{milestone.label}</p>{post.milestoneUrl && <p><a href={post.milestoneUrl} target="_blank" rel="noopener noreferrer">Original announcement</a></p>}</section>
   )}
 
   {post.easterEgg && (
     <section>
-      <h2>Wait a minute...</h2>
+      <h2>About this day label</h2>
       <p><em>{post.easterEgg}</em></p>
-      <p><small>Numbering drifts happen when you code for 3+ years straight!</small></p>
     </section>
   )}
 
@@ -381,7 +279,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
       </a>
     ) : (
       <div class="nav-placeholder">
-        <span class="nav-direction">Start of Streak</span>
+        <span class="nav-direction">First entry</span>
         <span class="nav-title">Day 1</span>
       </div>
     )}
@@ -401,7 +299,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
     ) : (
       <div class="nav-placeholder">
         <span class="nav-direction">Latest Day</span>
-        <span class="nav-title">Active Frontier</span>
+        <span class="nav-title">Latest entry</span>
       </div>
     )}
   </nav>
@@ -409,10 +307,10 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
   <!-- Smart Related Engineering Logs & Walkthroughs Engine -->
   <section class="related-logs-section">
     <div class="section-title-row">
-      <h2 id="related-walkthroughs">Related Problem Walkthroughs &amp; Logs</h2>
+      <h2 id="related-walkthroughs">Related journal entries</h2>
       <span class="topic-tag-pill">{currentTopic}</span>
     </div>
-    <p>Discover interconnected algorithmic solutions and engineering updates sharing the <strong>{currentTopic}</strong> cluster:</p>
+    <p>Other entries tagged <strong>{currentTopic}</strong>.</p>
     <div class="related-grid">
       {relatedPosts.map((r) => (
         <a class="related-card" href={`/blog/day-${r.day}/`}>
@@ -422,7 +320,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
             <time datetime={r.date}>{r.date}</time>
           </div>
           <p class="related-snippet">{r.snippet}</p>
-          <span class="related-card-cta">Read Walkthrough →</span>
+          <span class="related-card-cta">Read entry</span>
         </a>
       ))}
     </div>
@@ -430,8 +328,8 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
 
   <!-- Pinned Milestone Benchmarks -->
   <section class="pinned-milestones-section">
-    <h2 id="pinned-milestones">Pinned Engineering Milestones</h2>
-    <p>Anchor benchmarks and century markers across Shivam Mahajan's multi-year streak:</p>
+    <h2 id="pinned-milestones">Selected milestones</h2>
+    <p>Milestones from the journal.</p>
     <div class="pinned-grid">
       {pinnedMilestones.map((m) => (
         <a class="pinned-card" href={`/blog/day-${m.day}/`}>
@@ -452,63 +350,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
     </div>
   </section>
 
-  <!-- Interactive Project Feature Cards (Playbook 29) -->
-  <section class="featured-projects-section">
-    <h2 id="featured-systems">Featured Engineering Systems & Architecture</h2>
-    <p>Explore production architectures, distributed systems, and low-level engines built by Shivam Mahajan:</p>
-    <div class="project-feature-grid">
-      <div class="project-feature-card">
-        <div class="feature-card-header">
-          <span class="feature-badge">Native Wasm 2.4 KB</span>
-          <span class="feature-badge">Pure C99</span>
-        </div>
-        <h3 class="feature-title">Terminal Wordle in C &amp; WebAssembly</h3>
-        <p class="feature-desc">Zero-dependency Wordle engine compiled directly to standalone WebAssembly with custom polynomial hashing and zero JS runtime overhead.</p>
-        <div class="feature-actions">
-          <a class="feature-btn primary" href="/projects/wordle/">Explore Architecture Case Study →</a>
-          <a class="feature-btn secondary" href="/wordle-simulator/">Launch Simulator ↗</a>
-        </div>
-      </div>
-
-      <div class="project-feature-card">
-        <div class="feature-card-header">
-          <span class="feature-badge">Solved 2,600+ LeetCode</span>
-          <span class="feature-badge">Zero-JS Default</span>
-        </div>
-        <h3 class="feature-title">SM'S DEX: Pokédex Portfolio &amp; Open Roster</h3>
-        <p class="feature-desc">Open-source Pokédex portfolio with browser-native Web Audio chiptune synthesis and automated GitHub Actions roster validation.</p>
-        <div class="feature-actions">
-          <a class="feature-btn primary" href="/projects/sm-dex/">Explore Architecture Case Study →</a>
-          <a class="feature-btn secondary" href="/">Launch Pokédex ↗</a>
-        </div>
-      </div>
-
-      <div class="project-feature-card">
-        <div class="feature-card-header">
-          <span class="feature-badge">5M+ Events Kafka/Snowflake</span>
-          <span class="feature-badge">Zero Discrepancy</span>
-        </div>
-        <h3 class="feature-title">CIAM Streaming Data Platform</h3>
-        <p class="feature-desc">High-throughput Kafka, PySpark, and Snowflake enterprise data pipeline maintaining strict zero row-count discrepancy tolerance.</p>
-        <div class="feature-actions">
-          <a class="feature-btn primary" href="/resume/">Explore Experience &amp; Resume →</a>
-        </div>
-      </div>
-
-      <div class="project-feature-card">
-        <div class="feature-card-header">
-          <span class="feature-badge">Kotlin / Jetpack Compose</span>
-          <span class="feature-badge">100% Offline AlarmManager</span>
-        </div>
-        <h3 class="feature-title">Productivity Caller: Task Reminder App</h3>
-        <p class="feature-desc">Overcomes notification blindness by initiating simulated incoming phone calls for urgent tasks with on-device natural language parsing.</p>
-        <div class="feature-actions">
-          <a class="feature-btn primary" href="/projects/productivity-caller/">Explore Architecture Case Study →</a>
-          <a class="feature-btn secondary" href="/projects/productivity-caller-vs-alternatives/">Compare Alternatives →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section><h2>Projects</h2><p>For project details and demos, see <a href="/projects/">my project portfolio</a>.</p></section>
 
   <!-- Author Profile Card with LinkedIn Profile Photo -->
   <section class="author-profile-section" aria-labelledby="author-card-heading">
@@ -518,7 +360,7 @@ const articleWords = (typeof post.content === 'string' ? post.content.trim().spl
         <span class="eyebrow author-eyebrow">Author &amp; Engineer</span>
         <h2 id="author-card-heading" class="author-card-name">Shivam Mahajan</h2>
         <p class="author-card-title">Software Developer · Morgan Stanley · Distributed Systems &amp; Low-Level Engines</p>
-        <p class="author-card-bio">Author of the 2,002 Days of Code continuous engineering streak. Building high-throughput Kafka/Snowflake streaming systems, low-level WebAssembly engines, and algorithmic tooling.</p>
+        <p class="author-card-bio">I started the Days of Code challenge in May 2023 and post updates on LinkedIn.</p>
         <div class="author-card-links">
           <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="author-link-btn primary">Connect on LinkedIn ↗</a>
           <a href="/blog/shivam-mahajan/" class="author-link-btn secondary">Full Profile →</a>

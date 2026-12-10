@@ -1,16 +1,17 @@
 ---
 import posts from '../data/linkedin-posts.json';
+import editorial from '../data/timeline-editorial.json';
 interface Props { variant?: number; limit?: number }
 const { variant = 1, limit } = Astro.props;
 const all = [...posts].sort((a, b) => b.day - a.day);
 const items = (limit ? all.slice(0, limit) : all).map((p: any) => {
-  const t = String(p.content ?? p.text ?? '').replace(/\s+/g, ' ').trim();
+  const t = p.contentStatus === 'editorial_note' ? 'Archive note; no original post uses this label.' : String(p.content ?? p.text ?? '').replace(/\s+/g, ' ').trim();
   return {
     day: p.day,
     date: p.date ?? '',
     egg: !!p.easterEgg,
-    milestone: p.milestone ?? '',
-    ms: p.day % 100 === 0 || p.day === 1 || !!p.milestone,
+    milestone: editorial.milestones.find(m=>m.day===p.day)?.label ?? '',
+    ms: p.day % 100 === 0 || p.day === 1 || editorial.milestones.some(m=>m.day===p.day),
     ex: t.length > 140 ? t.slice(0, 140) + '…' : t,
   };
 });
@@ -49,7 +50,7 @@ const href = (d: number) => `/blog/day-${d}/`;
   )}
   {variant === 3 && chapters.map((c, n) => (
     <details open={n === 0}>
-      <summary>{c.name} <small>{c.items.length} days</small></summary>
+      <summary>{c.name} <small>{c.items.length} entries</small></summary>
       <ul>{c.items.map((i) => <li><a href={href(i.day)}>Day {i.day} <small>{i.date}</small></a></li>)}</ul>
     </details>
   ))}
@@ -80,7 +81,7 @@ const href = (d: number) => `/blog/day-${d}/`;
   )}
   {variant === 9 && years.map((y, n) => (
     <details open={n === 0}>
-      <summary>{y.name} <small>{y.items.length} days</small></summary>
+      <summary>{y.name} <small>{y.items.length} entries</small></summary>
       <ul>{y.items.map((i) => <li><a href={href(i.day)}>Day {i.day} <small>{i.date}</small></a></li>)}</ul>
     </details>
   ))}
@@ -91,7 +92,7 @@ const href = (d: number) => `/blog/day-${d}/`;
           <a href={href(i.day)}>
             <b>Day {i.day}</b> <small>{i.date}</small>
             {i.milestone ? <span class="ms-note">— {i.milestone}</span> : null}
-            {i.egg ? <em>glitch</em> : null}
+            {i.egg ? <em>archive note</em> : null}
           </a>
         </li>
       ))}

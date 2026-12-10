@@ -1,5 +1,9 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
+import ProjectCapture from '../../components/ProjectCapture.astro';
+import { projectCapture } from '../../data/projectCaptureEvidence.mjs';
+const capture = projectCapture('clickhouse-ingestion')!;
+const captureUrl = new URL(capture.src, Astro.site!).href;
 
 const heading = 'ClickHouse CSV import and export';
 const description = 'See how Shivam Mahajan’s ClickHouse tool imports CSV files, exports selected columns, and handles the boundary between files and database tables.';
@@ -9,6 +13,7 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   headline: heading,
+  image: captureUrl,
   description,
   url,
   author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href }
@@ -17,7 +22,7 @@ const structuredData = {
 <EditorialShell title="ClickHouse CSV Import & Export Tool | Shivam Mahajan"
   description={description} heading={heading} eyebrow="Case study / Data engineering"
   intro="The ClickHouse CSV tool moves data in both directions. Pick a file to import into ClickHouse, or choose table columns to export as CSV. The repository contains the React interface and Node.js service."
-  structuredData={structuredData}>
+  structuredData={structuredData} image={capture.src} imageAlt={capture.alt}>
   <a slot="actions" href={repository}>View source</a>
   <a slot="actions" href="/resume/">View résumé</a>
 
@@ -32,6 +37,7 @@ const structuredData = {
   </section>
   <section>
     <h2>Follow a CSV row into ClickHouse</h2>
+    <ProjectCapture capture={capture} />
     <p>The import path reads the file with a CSV parser and groups rows for insertion. When it creates a destination table from the headers, it declares those columns as <code>String</code>. That leaves typed fields, such as dates and amounts, for an explicit conversion step.</p>
     <p>Start with the <a href={`${repository}/blob/HEAD/server/src/services/clickhouseService.js`}>import and export service</a> to see the data flow. The current path reads the full query result first. My <a href="/blog/best-way-to-export-clickhouse-to-csv/">ClickHouse CSV export guide</a> explains how I’d stream a larger result and handle a partial file.</p>
   </section>

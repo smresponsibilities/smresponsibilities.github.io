@@ -1,13 +1,20 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PokemonTimeline from "../../components/PokemonTimeline.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
 
 const allPosts = await import("../../data/linkedin-posts.json");
-const posts = allPosts.default;
+const posts = [...allPosts.default].sort((a,b)=>b.day-a.day || b.date.localeCompare(a.date));
+const distinctDays = new Set(posts.filter(p=>p.contentStatus!=="editorial_note").map(p=>p.day)).size;
+const firstIndexByDay = new Map<number,number>();
+const entries = posts.map((p,index)=>{const first=!firstIndexByDay.has(p.day);if(first)firstIndexByDay.set(p.day,index);return {...p,entryId:first?`day-${p.day}`:`day-${p.day}-entry-${index}`};});
 
 const initialCount = 50;
-const initialPosts = posts.slice(0, initialCount);
-const remainingPosts = posts.slice(initialCount).map(post => ({
+const initialPosts = entries.slice(0, initialCount);
+const remainingPosts = entries.slice(initialCount).map(post => ({
+  entryId: post.entryId,
+  searchText: post.content || "",
+  contentStatus: post.contentStatus || "",
   day: post.day,
   date: post.date,
   month: post.date && post.date.length >= 7 ? post.date.slice(0, 7) : '',
@@ -41,13 +48,14 @@ const structuredData = {
 ---
 
 <Base title="Days of Code Timeline | Shivam Mahajan" description="Explore the complete interactive timeline of Shivam Mahajan's 2,002 Days of Code challenge, tracking daily engineering progress, LeetCode, and milestones." image="/peony-gold-1200x630.png" imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony" structuredData={structuredData}>
+  <SiteHeader />
   <main class="timeline-container">
     <header class="timeline-header">
-      <h1>Days of Code. One chapter at a time.</h1>
-      <p>A journey through algorithms, projects and systems. Explore each hundred-day chapter, or look up an individual day.</p>
+      <h1>Days of Code timeline</h1>
+      <p>The 100-day recaps and original LinkedIn entries. {distinctDays} recorded day labels, including a labelled milestone summary.</p>
       <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
         <a href="/blog/" class="back-link">← Back to Blog</a>
-        <a href="/blog/archive/" class="back-link">Century Archives Hub →</a>
+        <a href="/blog/archive/" class="back-link">100-day archives</a>
         <a href="/blog/milestones/" class="back-link">Milestones →</a>
       </div>
 
@@ -62,7 +70,7 @@ const structuredData = {
           aria-controls="view-panel-centuries"
         >
 
-          <span>Chapter journey</span>
+          <span>100-day chapters</span>
         </button>
         <button
           type="button"
@@ -70,10 +78,11 @@ const structuredData = {
           id="btn-view-daily"
           role="tab"
           aria-selected="false"
+          tabindex="-1"
           aria-controls="view-panel-daily"
         >
 
-          <span>Day-by-Day Feed ({posts.length} Days)</span>
+          <span>Daily posts ({posts.length} entries)</span>
         </button>
       </div>
     </header>
@@ -92,13 +101,13 @@ const structuredData = {
           placeholder="Filter timeline by LeetCode question (e.g. 'Two Sum', '1541') or day..."
           aria-label="Filter timeline by LeetCode question or day"
         />
-        <span id="timeline-filter-count" class="timeline-filter-count">Showing {initialPosts.length} of {posts.length} days</span>
+        <span id="timeline-filter-count" class="timeline-filter-count">Showing {initialPosts.length} of {posts.length} entries</span>
       </div>
 
       <div class="timeline-scroll">
         <div class="timeline" id="timeline-list">
           {initialPosts.map(post => (
-            <div class={`timeline-item ${post.easterEgg ? "has-egg" : ""}`} id={`day-${post.day}`}>
+            <div class={`timeline-item ${post.easterEgg ? "has-egg" : ""}`} id={post.entryId} data-day={post.day} data-search={post.content || ""}>
               <div class="timeline-marker"></div>
               <details class="timeline-content">
                 <summary>
@@ -108,12 +117,12 @@ const structuredData = {
                     ) : post.date}
                   </span>
                   <h3>Day {post.day}</h3>
-                  {post.easterEgg && <span class="egg-badge">?? Glitch</span>}
+                  {post.contentStatus === "editorial_summary" && <span class="egg-badge">Editorial summary</span>}{post.easterEgg && <span class="egg-badge">Archive note</span>}
                 </summary>
                 <div class="expanded">
                   <p class="post-text">{post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' ').slice(0, 150)}...</p>
                   <a href={`/blog/day-${post.day}/`} class="read-more">Read full page →</a>
-                  {post.easterEgg && <p class="egg">?? {post.easterEgg}</p>}
+                  {post.easterEgg && <p class="egg">{post.easterEgg}</p>}
                 </div>
               </details>
             </div>
@@ -122,12 +131,12 @@ const structuredData = {
         {remainingPosts.length > 0 && (
           <div id="timeline-load-more" style="text-align: center; padding: 1.5rem 0;">
             <button type="button" id="btn-load-all-posts" class="load-more-btn">
-              Load all {posts.length} days ({remainingPosts.length} more)
+              Load all {posts.length} entries ({remainingPosts.length} more)
             </button>
           </div>
         )}
       </div>
-      <script id="timeline-remaining-data" type="application/json" set:html={JSON.stringify(remainingPosts)}></script>
+      <script id="timeline-remaining-data" type="application/json" set:html={JSON.stringify(remainingPosts).replace(/</g, "\\u003c")}></script>
     </div>
   </main>
   <footer class="site-footer">Pokémon © Nintendo / Creatures / GAME FREAK · Tested by my friends.</footer>
@@ -342,7 +351,9 @@ const structuredData = {
       for (const post of items) {
         const itemEl = document.createElement('div');
         itemEl.className = `timeline-item ${post.easterEgg ? 'has-egg' : ''}`;
-        itemEl.id = `day-${post.day}`;
+        itemEl.id = post.entryId;
+        itemEl.dataset.day = String(post.day);
+        itemEl.dataset.search = post.searchText || "";
 
         const marker = document.createElement('div');
         marker.className = 'timeline-marker';
@@ -368,6 +379,12 @@ const structuredData = {
         h3.textContent = `Day ${post.day}`;
         summary.appendChild(h3);
 
+        if (post.contentStatus === 'editorial_summary') {
+          const summaryBadge = document.createElement('span');
+          summaryBadge.className = 'egg-badge';
+          summaryBadge.textContent = 'Editorial summary';
+          summary.appendChild(summaryBadge);
+        }
         if (post.easterEgg) {
           const eggBadge = document.createElement('span');
           eggBadge.className = 'egg-badge';
@@ -393,7 +410,7 @@ const structuredData = {
         if (post.easterEgg) {
           const eggP = document.createElement('p');
           eggP.className = 'egg';
-          eggP.textContent = `?? ${post.easterEgg}`;
+          eggP.textContent = post.easterEgg;
           expanded.appendChild(eggP);
         }
 
@@ -407,13 +424,17 @@ const structuredData = {
 
       const count = document.getElementById('timeline-filter-count');
       const allItems = container.querySelectorAll('.timeline-item');
-      if (count) count.textContent = `Showing all ${allItems.length} days`;
+      if (count) count.textContent = `Showing all ${allItems.length} entries`;
     } catch (e) {
       console.error('Failed to parse timeline remaining data', e);
     }
   }
 
   function initTimelineTabs() {
+    const root = document.getElementById("timeline-list");
+    if (!root || root.dataset.tabsReady) return;
+    root.dataset.tabsReady = "true";
+    isHydrated = false;
     const btnCenturies = document.getElementById('btn-view-centuries');
     const btnDaily = document.getElementById('btn-view-daily');
     const panelCenturies = document.getElementById('view-panel-centuries');
@@ -424,6 +445,8 @@ const structuredData = {
 
     function switchView(mode: 'centuries' | 'daily') {
       if (mode === 'centuries') {
+        if (btnCenturies) btnCenturies.tabIndex = 0;
+        if (btnDaily) btnDaily.tabIndex = -1;
         btnCenturies?.classList.add('is-active');
         btnCenturies?.setAttribute('aria-selected', 'true');
         btnDaily?.classList.remove('is-active');
@@ -431,6 +454,8 @@ const structuredData = {
         if (panelCenturies) panelCenturies.hidden = false;
         if (panelDaily) panelDaily.hidden = true;
       } else {
+        if (btnCenturies) btnCenturies.tabIndex = -1;
+        if (btnDaily) btnDaily.tabIndex = 0;
         btnDaily?.classList.add('is-active');
         btnDaily?.setAttribute('aria-selected', 'true');
         btnCenturies?.classList.remove('is-active');
@@ -444,16 +469,27 @@ const structuredData = {
     btnCenturies?.addEventListener('click', () => switchView('centuries'));
     btnDaily?.addEventListener('click', () => switchView('daily'));
 
+    for (const button of [btnCenturies, btnDaily]) button?.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const next = event.key === 'Home' ? 'centuries' : event.key === 'End' ? 'daily' : button === btnCenturies ? 'daily' : 'centuries';
+      switchView(next);
+      (next === 'centuries' ? btnCenturies : btnDaily)?.focus();
+    });
+
     // If direct link to specific day (e.g. #day-500), switch to daily view and hydrate
     if (window.location.hash && window.location.hash.startsWith('#day-')) {
       hydrateRemaining();
       switchView('daily');
-      const target = document.querySelector(window.location.hash);
+      const target = document.getElementById(window.location.hash.slice(1));
       target?.scrollIntoView({ behavior: 'smooth' });
     }
   }
 
   function initTimelineSearch() {
+    const root = document.getElementById("timeline-list");
+    if (!root || root.dataset.searchReady) return;
+    root.dataset.searchReady = "true";
     const search = document.getElementById('timeline-search');
     const count = document.getElementById('timeline-filter-count');
 
@@ -465,16 +501,17 @@ const structuredData = {
       search.addEventListener('input', (e) => {
         hydrateRemaining();
         const items = document.querySelectorAll('.timeline-item');
-        const q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+        const q = (e.target as HTMLInputElement).value.normalize('NFKC').trim().toLowerCase();
+        const exactDay = q.match(/^#?day[\s:-]*(\d+)$/i);
         let visible = 0;
         items.forEach(item => {
-          const text = item.textContent?.toLowerCase() || '';
-          const match = !q || text.includes(q);
+          const text = ((item.textContent || '') + ' ' + ((item as HTMLElement).dataset.search || '')).normalize('NFKC').toLowerCase();
+          const match = exactDay ? (item as HTMLElement).dataset.day === String(Number(exactDay[1])) : !q || text.includes(q);
           (item as HTMLElement).style.display = match ? '' : 'none';
           if (match) visible++;
         });
         if (count) {
-          count.textContent = q ? `Showing ${visible} of ${items.length} days matching "${q}"` : `Showing all ${items.length} days`;
+          count.textContent = q ? `Showing ${visible} of ${items.length} entries matching "${q}"` : `Showing all ${items.length} entries`;
         }
       });
     }
@@ -490,7 +527,6 @@ const structuredData = {
     initTimelineSearch();
   }
   document.addEventListener('astro:page-load', () => {
-    isHydrated = false;
     initTimelineTabs();
     initTimelineSearch();
   });

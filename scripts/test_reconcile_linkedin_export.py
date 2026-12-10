@@ -10,6 +10,12 @@ class Tests(unittest.TestCase):
         self.assertEqual(result[0]['content'],'#day1293 of #2002daysofcode\nhello')
         self.assertEqual(reconcile(old+result,[row]),[])
         self.assertEqual(old,[{'day':344,'content':'A'},{'day':344,'content':'B'}])
+    def test_distinct_posts_same_missing_day_require_review(self):
+        a={'Date':'2026-11-28 20:00:00','ShareLink':'https://www.linkedin.com/feed/update/urn:li:share:123','ShareCommentary':'#day1293 of #2002daysofcode first'}
+        b=dict(a,ShareLink='https://www.linkedin.com/feed/update/urn:li:share:124',ShareCommentary='#day1293 of #2002daysofcode second')
+        self.assertEqual(reconcile([], [a,b]), [])
+        self.assertEqual(reconcile([], [b,a]), [])
+        self.assertEqual(len(reconcile([], [a,a])), 1)
     def test_quotes(self):
         self.assertEqual(clean('a"\n""\n"b'),'a\n\nb')
 if __name__=='__main__': unittest.main()

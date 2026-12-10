@@ -55,7 +55,7 @@ test('garden anatomy and fourteen decorative studies are distinct and bounded',(
 
 test('ten woodland studies have unique SVG, bounded configuration and deterministic motion',()=>{assert.equal(woodlandSpecies.length,10);const kinds=[...species,...gardenSpecies,'firefly',...woodlandSpecies];assert.equal(normalizeConfig({types:kinds}).types.length,27);for(const k of woodlandSpecies){const art=creatureArt(k,'test-'+k);assert.ok(art.length>1500,k);assert.ok(art.includes('data-woodland-part'),k);assert.ok(!/NaN|undefined|<image|<script/.test(art),k);}const c=normalizeConfig({types:woodlandSpecies,count:10,preset:'woodland'});assert.deepEqual(evaluateScene(c,0),evaluateScene(c,1));assert.ok(evaluateScene(c,.3).creatures.every(a=>a.woodland&&a.crawler));});
 
-test('woodland pigment layers are local, deterministic and bounded',()=>{for(const k of woodlandSpecies){const a=creatureArt(k,'first'),b=creatureArt(k,'second');assert.equal(a,creatureArt(k,'first'));assert.ok(a.length>10000&&a.length<300000,k);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,k);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')),k);for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),k);assert.ok(a.includes('radialGradient'),k);}});
+test('woodland pigment layers are local, deterministic and bounded',()=>{for(const k of woodlandSpecies){const a=creatureArt(k,'first'),b=creatureArt(k,'second');assert.equal(a,creatureArt(k,'first'));assert.ok(a.length>1500&&a.length<300000,k);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,k);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')),k);for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),k);const gradients=[...a.matchAll(/<(linearGradient|radialGradient) id="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)];assert.ok(gradients.length>0,k+' missing pigment');for(const [,type,id,stops] of gradients){assert.ok(a.includes('fill="url(#'+id+')"'),k+' unused pigment '+id);assert.equal((stops.match(/<stop\b/g)||[]).length,3,k+' pigment stops '+id);if(id.endsWith('-p-g'))assert.equal(type,'linearGradient',k+' matte coat '+id);if(id.endsWith('-study-g'))assert.equal(type,'radialGradient',k+' anatomical study '+id);}}});
 
 test('all butterfly views include species-specific ventral pigment and local references',()=>{const a=species.map(k=>creatureArt(k,k));for(const svg of a){assert.equal((svg.match(/data-ventral=/g)||[]).length,2);const ids=[...svg.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);for(const ref of svg.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),ref[1]);}assert.equal(new Set(a.map(svg=>svg.split('data-ventral=')[1])).size,8);});
 
@@ -97,4 +97,71 @@ test('every creature has a continuous rendered position and rotation across the 
   for(let i=0;i<=240;i++){const a=evaluateScene(c,i/240).creatures[0],p=creaturePlacement(a,i/240,anchor);assert.ok(Number.isFinite(p.x+p.y+p.angle),kind);if(previous){assert.ok(Math.hypot(p.x-previous.x,p.y-previous.y)<8,kind+' position');assert.ok(Math.abs(p.angle-previous.angle)<10,kind+' angle');}if(a.wood)assert.ok(Math.abs(a.wood.facingScale)>.8,kind);previous=p;count++;}
   assert.deepEqual(creaturePlacement(evaluateScene(c,0).creatures[0],0,anchor),creaturePlacement(evaluateScene(c,1).creatures[0],1,anchor));
  }assert.equal(count,175689);
+});
+
+test('all 14 ornament material definitions are isolated by gallery/scene instance',()=>{for(const kind of Object.keys(ornamentNames)){const a=ornamentArt(kind,'gallery-'+kind),b=ornamentArt(kind,'scene-'+kind);const ids=[...a.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);assert.ok(ids.length>0,kind);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.every(id=>!b.includes('id="'+id+'"')));for(const ref of a.matchAll(/url\(#([^)]*)\)/g))assert.ok(ids.includes(ref[1]),kind);assert.ok(!/<image|<script|NaN|undefined/.test(a));}});
+
+import {ribbonTailPose} from '../public/bouquet/living-scene.js';
+test('independent ribbon tail sway closes exactly and has a stationary disabled state',()=>{for(const side of [-1,1]){assert.deepEqual(ribbonTailPose(0,1,side),ribbonTailPose(1,1,side));for(let i=0;i<240;i++){const p=ribbonTailPose(i/240,1,side);assert.ok(Math.abs(p.angle)<=3.7&&p.stretch>=.988&&p.stretch<=1.012);const off=ribbonTailPose(i/240,0,side);assert.equal(Math.abs(off.angle),0);assert.equal(off.stretch,1);}}assert.notDeepEqual(ribbonTailPose(.3,1,-1),ribbonTailPose(.3,1,1));});
+
+test('woodland anatomy uses distinct silhouettes and anatomically articulated limbs',()=>{
+ const a=kind=>creatureArt(kind,'structure');
+ assert.equal((a('fawn').match(/data-woodland-part="feet"/g)||[]).length,4);
+ assert.equal((a('hedgehog').match(/data-woodland-part="feet"/g)||[]).length,2);
+ for(const k of woodlandSpecies){const svg=a(k);assert.ok(svg.includes('data-origin='));const outline=svg.match(/<clipPath[^>]+><path d="([^"]+)"/g)||[];assert.equal(outline.length,({"bunny":13,"lopBunny":11,"squirrel":11,"hedgehog":5,"dormouse":9,"robin":7,"fawn":12,"fox":7,"frog":7,"duckling":4})[k],k);assert.ok(svg.length<300000,k);}
+});
+
+test('illustrated woodland coats do not regress to per-part glossy radial shadows',()=>{for(const kind of woodlandSpecies){const art=creatureArt(kind,'matte');assert.ok(art.length<100000,kind);assert.ok(!art.includes('stop offset=".38"'),kind);}});
+
+import {woodlandPartAngles} from '../public/bouquet/living-motion.js';
+test('woodland role-indexed limbs alternate independently and deer diagonals pair',()=>{
+ const p={...woodlandMotion('fawn',.3,0),walk:.8};
+ const mixed=['feet','tail','feet','head','ear','feet','feet'];
+ const feet=woodlandPartAngles('fawn',.3,0,p,mixed).filter((_,i)=>mixed[i]==='feet');
+ assert.deepEqual(feet,woodlandPartAngles('fawn',.3,0,p,['feet','feet','feet','feet']));
+ assert.equal(feet[0],feet[3]);assert.equal(feet[1],feet[2]);assert.equal(feet[0],-feet[1]);
+ const duck=woodlandPartAngles('duckling',.3,0,p,['feet','head','feet']);
+ assert.equal(duck[0],-duck[2]);
+ for(const kind of ['robin','duckling','hedgehog'])assert.equal((creatureArt(kind,'limbs').match(/data-woodland-part="feet"/g)||[]).length,2,kind);
+ for(const k of woodlandSpecies){const roles=[...creatureArt(k,'loop').matchAll(/data-woodland-part="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(woodlandPartAngles(k,0,0,woodlandMotion(k,0,0),roles),woodlandPartAngles(k,1,0,woodlandMotion(k,1,0),roles));}
+});
+
+test('focused wildlife studies have authored species-defining anatomical features',()=>{
+ const a=k=>creatureArt(k,'wildlife-detail');
+ assert.ok(a('hedgehog').includes('data-anatomy="banded-spines"'));
+ assert.ok(a('fox').includes('data-anatomy="cream-tail-tip"')&&a('fox').includes('data-anatomy="closed-eyelids"'));
+ assert.ok(a('dormouse').includes('data-anatomy="large-dark-eye"'));
+ const frog=a('frog');for(const detail of ['flank-stripe','horizontal-pupil','five-hind-toes','four-front-fingers'])assert.ok(frog.includes('data-anatomy="'+detail+'"'),detail);
+ assert.ok(!frog.includes('wood-wildlife-detail-head-p-g'), 'new frog must not use the old procedural coat');
+});
+
+test('forward-facing foot seams and digits have actual forward SVG geometry',()=>{
+ const counts={hedgehog:6,dormouse:12,frog:18,fawn:4,duckling:6};
+ for(const [kind,count] of Object.entries(counts)){
+  const svg=creatureArt(kind,'feet-direction');
+  const axes=[...svg.matchAll(/data-foot-axis="forward" d="M(-?[\d.]+) (-?[\d.]+)L(-?[\d.]+) (-?[\d.]+)"/g)].map(m=>m.slice(1).map(Number));
+  assert.equal(axes.length,count,kind);
+  for(const [sx,sy,tx,ty] of axes)assert.ok(tx<sx,kind+' reversed digit '+[sx,sy,tx,ty]);
+ }
+});
+
+import {woodlandFootPose,woodlandPartTransforms} from '../public/bouquet/living-motion.js';
+test('walking support toes hold world coordinates through each stance and hip transforms remain bounded',()=>{
+ const origins={hedgehog:[[-28,26],[37,27]],fawn:[[-19,-17],[34,-20],[-31,-23],[37,-24]],duckling:[[-6,23],[16,24]]};
+ for(const [kind,points] of Object.entries(origins))for(const scale of [.35,.7,1.3])for(const [i,origin] of points.entries()){
+  let prev=null,stance=0,swing=0;
+  for(let j=0;j<=960;j++){
+   const p=woodlandMotion(kind,j/960,0),q=woodlandFootPose(kind,i,p,origin,scale);
+   assert.ok(q&&q.scale>=.78&&q.scale<=1.22&&Math.abs(q.angle)<=25,kind);
+   const a=q.angle*Math.PI/180,dx=q.contact[0]-origin[0],dy=q.contact[1]-origin[1],fx=origin[0]+q.scale*(dx*Math.cos(a)-dy*Math.sin(a)),fy=origin[1]+q.scale*(dx*Math.sin(a)+dy*Math.cos(a)),v=42+(fy-42)*p.stretch,z=p.tilt*Math.PI/180;
+   const error=Math.hypot(fx*Math.cos(z)-v*Math.sin(z)-q.worldTarget[0],fx*Math.sin(z)+v*Math.cos(z)-q.worldTarget[1]);
+   if(!q.limited)assert.ok(error<1e-7,kind+' solved contact mismatch');else assert.ok(Number.isFinite(error),kind);
+   const x=p.x+q.worldTarget[0]*scale;
+   if(prev&&!prev.swing&&!q.swing)assert.ok(Math.abs(x-prev.x)<1e-7,kind+' stance target slipped');
+   if(q.swing)swing++;else stance++;
+   prev={x,swing:q.swing};
+  }
+  assert.ok(stance>0&&swing>0);
+  assert.equal(woodlandFootPose(kind,i,woodlandMotion(kind,0,0,'resting'),origin,scale),null);
+ }
 });

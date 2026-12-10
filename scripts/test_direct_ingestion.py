@@ -105,6 +105,19 @@ class Tests(unittest.TestCase):
         ambiguous=dict(n, **{'@id':n['@id']+'9'})
         self.assertEqual(ingest([], [share],lambda u:(html([n,ambiguous]),u))[0][1],'VALIDATION_FAILED')
 
+    def test_century_prose_and_conflicting_labels(self):
+        n = node()
+        n['articleBody'] = 'I finally finish my 1300th day (along with 2071 questions) of our #2002DaysOfCode challenge.'
+        self.assertEqual(verified_post(html(n), URL)['day'], 1300)
+        for suffix in (' #day1299', ' I completed my 1301st day.'):
+            conflicting = dict(n, articleBody=n['articleBody'] + suffix)
+            with self.assertRaises(ValueError):
+                verified_post(html(conflicting), URL)
+        for body in ('Looking forward to my 1300th day #2002DaysOfCode',
+                     'I finally finish my 1300th day', 'I finished my 0th day #2002DaysOfCode'):
+            with self.assertRaises(ValueError):
+                verified_post(html(dict(n, articleBody=body)), URL)
+
     def test_unsafe_port(self):
         self.assertIsNone(canonical_url('https://linkedin.com:8443/posts/x'))
         self.assertIsNone(canonical_url('https://linkedin.com:bad/posts/x'))

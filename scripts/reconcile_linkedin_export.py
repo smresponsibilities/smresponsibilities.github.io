@@ -19,6 +19,7 @@ def reconcile(existing, rows):
     days = {p['day'] for p in existing}
     ids = {post_identity(p.get('url')) for p in existing} - {None}
     additions = []
+    candidates = {}
     for row in rows:
         body = clean(row['ShareCommentary'])
         tags = set(map(int,re.findall(r'#day(\d+)\b',body,re.I)))
@@ -32,9 +33,18 @@ def reconcile(existing, rows):
         if not key or key in ids:
             continue
         stamp = datetime.strptime(row['Date'],'%Y-%m-%d %H:%M:%S').replace(tzinfo=timezone.utc)
-        additions.append(dict(day=day,date=stamp.date().isoformat(),url=url,content=body,
-                              publishedAt=stamp.isoformat().replace('+00:00','Z'),discoverySource='linkedin_export'))
-        days.add(day)
+        record = dict(day=day,date=stamp.date().isoformat(),url=url,content=body,
+                      publishedAt=stamp.isoformat().replace('+00:00','Z'),discoverySource='linkedin_export')
+        # Multiple distinct posts for one missing day are ambiguous. Never let CSV order
+        # decide which original record becomes the canonical journal entry.
+        candidates.setdefault(day, {}).setdefault(key, record)
+    for day, records in sorted(candidates.items()):
+        if len(records) != 1:
+            continue
+        key, record = next(iter(records.items()))
+        if key in ids:
+            continue
+        additions.append(record)
         ids.add(key)
     return sorted(additions,key=lambda p:p['day'])
 

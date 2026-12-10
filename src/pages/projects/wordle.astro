@@ -1,11 +1,16 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
+import ProjectCapture from '../../components/ProjectCapture.astro';
+import { projectCapture } from '../../data/projectCaptureEvidence.mjs';
+const capture = projectCapture('wordle')!;
+const captureUrl = new URL(capture.src, Astro.site!).href;
 
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'SoftwareApplication',
+      screenshot: captureUrl,
       '@id': 'https://shivammahajan.com/projects/wordle/#software',
       name: 'Terminal Wordle in Pure C',
       operatingSystem: 'Linux, macOS, Windows',
@@ -22,6 +27,7 @@ const structuredData = {
     },
     {
       '@type': 'TechArticle',
+      image: captureUrl,
       '@id': 'https://shivammahajan.com/projects/wordle/#article',
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
       headline: "Terminal Wordle in Pure C: Custom Hashing and Two-Pass Duplicate Tracking",
@@ -85,7 +91,7 @@ const structuredData = {
   eyebrow="Move 011 / Pure C Systems" 
   heading="Terminal Wordle in C" 
   intro="This C99 terminal project uses a dictionary lookup and two passes to score guesses with repeated letters. The simulator shows which counts change as a guess is scored."
-  structuredData={structuredData}
+  structuredData={structuredData} image={capture.src} imageAlt={capture.alt}
 >
   <a slot="actions" href="/wordle-simulator/">Launch Simulator ↗</a>
   <a slot="actions" href="https://github.com/smresponsibilities/Wordle" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
@@ -115,6 +121,7 @@ const structuredData = {
 
   <section>
     <h2>Interactive Simulation &amp; Live Call Pipeline</h2>
+    <ProjectCapture capture={capture} />
     <p>
       To demonstrate the internal mechanics of the C codebase in real time, an interactive browser-based simulator and call tree visualizer was engineered. The simulator allows developers to inspect input buffers, polynomial modulo hash lookups, two-pass frequency arrays, and stdout stream generation as keystrokes are processed.
     </p>

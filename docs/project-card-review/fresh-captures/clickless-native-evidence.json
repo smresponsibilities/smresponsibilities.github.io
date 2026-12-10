@@ -1,0 +1,24 @@
+{
+  "app": "clickless",
+  "platform": "Darwin",
+  "commit": "dac62948525c12c4a16694490bd7de1ebafdb018",
+  "status": "passed",
+  "captures": [
+    {
+      "binary": "clickless-settings",
+      "pid": 52883,
+      "title": "Clickless",
+      "window": 28,
+      "bounds": [
+        480,
+        130,
+        960,
+        788
+      ],
+      "changed_pixels": 756350
+    }
+  ],
+  "runtime_args": [
+    "--no-tray"
+  ]
+}

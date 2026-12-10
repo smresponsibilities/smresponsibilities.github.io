@@ -127,11 +127,11 @@ const structuredData = {
 const projects = [
   { number:'001', name:'Productivity Caller', stack:'Kotlin / Jetpack Compose', copy:'Uses phone calls for reminders. A pattern-based parser helps enter tasks in natural language.', stats:['Kotlin app','Demo available'], url:'https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing', action:'Demo Video' },
   { number:'002', name:"SM'S DEX", stack:'Astro / Web Audio / CI', copy:'Open-source Pokédex developer portfolio with synthesized chiptune audio and automated GitHub Actions community roster.', stats:['Zero-JS default','Automated PRs'], url:'/projects/sm-dex/', action:'Case Study' },
-  { number:'003', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
-  { number:'004', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'Imports CSV files into ClickHouse and exports selected columns.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
-  { number:'005', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'HackIndia project with code submission APIs and an ERC-721 minting workflow.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
-  { number:'006', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Estimates which side of the cabin faces the sun along a flight route.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
-  { number:'007', name:'QuizDeck', stack:'React / WebSockets', copy:'Runs multiplayer quizzes using Socket.IO rooms. The server tracks the active question and player scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
+  { number:'014', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
+  { number:'006', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'Imports CSV files into ClickHouse and exports selected columns.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
+  { number:'003', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'HackIndia project with code submission APIs and an ERC-721 minting workflow.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
+  { number:'009', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Estimates which side of the cabin faces the sun along a flight route.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
+  { number:'004', name:'QuizDeck', stack:'React / WebSockets', copy:'Runs multiplayer quizzes using Socket.IO rooms. The server tracks the active question and player scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
 ];
 ---
 
@@ -175,10 +175,9 @@ const projects = [
   <header class="portfolio-header">
     <a class="brand" href="#main" aria-label="Shivam Mahajan portfolio home">SM'S DEX</a>
     <p>Shivam Mahajan · Bengaluru software developer. Java APIs and data pipelines.</p>
-    <nav class="header-actions" aria-label="Portfolio actions"><button class="tooltip-switch" id="tooltip-switch" type="button" role="switch" aria-checked="true"><span class="tooltip-switch-label">Tips</span><span class="tooltip-switch-track" aria-hidden="true"><span></span></span></button><a class="resume-button" data-resume href="/resume/">Resume</a><button class="add-button" id="open-submission" type="button" data-tooltip="Open the form to join the public roster">Add Pokémon</button><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-label="Open navigation menu"><svg viewBox="0 0 256 256" width="13" height="13" fill="none" aria-hidden="true" class="menu-icon-svg"><path d="M40 72h176M40 128h176M40 184h176" stroke="currentColor" stroke-width="20" stroke-linecap="round"/></svg><span class="menu-text">Menu</span></button></nav>
+    <nav class="header-actions" aria-label="Portfolio actions"><button class="tooltip-switch" id="tooltip-switch" type="button" role="switch" aria-checked="true"><span class="tooltip-switch-label">Tips</span><span class="tooltip-switch-track" aria-hidden="true"><span></span></span></button><a class="resume-button" data-resume href="/resume/">Resume</a><button class="add-button" id="open-submission" type="button" data-tooltip="Open the form to join the public roster">Add Pokémon</button><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-haspopup="dialog" aria-label="Open navigation menu"><svg viewBox="0 0 256 256" width="13" height="13" fill="none" aria-hidden="true" class="menu-icon-svg"><path d="M40 72h176M40 128h176M40 184h176" stroke="currentColor" stroke-width="20" stroke-linecap="round"/></svg><span class="menu-text">Menu</span></button></nav>
   </header>
-  <div class="site-drawer-backdrop" id="site-drawer-backdrop" hidden></div>
-  <aside class="site-drawer" id="site-drawer" aria-label="Site menu" hidden>
+  <dialog class="site-drawer" id="site-drawer" aria-label="Site menu">
     <div class="drawer-header">
       <div class="drawer-branding">
         <span class="drawer-title">SM'S DEX</span>
@@ -352,7 +351,7 @@ const projects = [
         </div>
       </nav>
     </div>
-  </aside>
+  </dialog>
 
   <main id="main">
     <section class="device-section" aria-labelledby="device-heading">
@@ -361,9 +360,9 @@ const projects = [
         <p>Pick a generation to explore the interactive portfolio.</p>
       </div>
       <nav class="profile-links portfolio-start" aria-label="Hiring and project links">
-        <a href="/resume/">View résumé</a>
-        <a href="/projects/">See work samples</a>
-        <a href="mailto:shivammahajan.mail@gmail.com">Email Shivam</a>
+        <a href="/resume/">Resume</a>
+        <a href="/projects/">Projects</a>
+        <a href="mailto:shivammahajan.mail@gmail.com">Email me</a>
       </nav>
       <div class="device-native">
         <div id="generations" aria-label="Device generation"></div>
@@ -412,7 +411,7 @@ const projects = [
     <section class="projects-section content-section" aria-labelledby="projects-heading">
       <div class="section-index" aria-hidden="true">MOVES / 003</div>
       <div class="projects-content">
-        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects →</a></p>
+        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a></p>
         <div class="project-grid">
           {projects.map((project) => (
             <ProjectCard name={project.name} stack={project.stack} number={project.number}>
@@ -425,10 +424,10 @@ const projects = [
                 {project.isWordle ? (
                   <div class="project-action-row">
                     <button type="button" class="project-try-native-btn" id="open-wordle-native-btn">Try This (Play Here)</button>
-                    <a class="project-link" href={project.url}>Open Page&nbsp;<span aria-hidden="true">↗</span></a>
+                    <a class="project-link" href={project.url}>Open Page</a>
                   </div>
                 ) : (
-                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}</a>
                 )}
             </ProjectCard>
           ))}
@@ -702,142 +701,75 @@ const projects = [
     setWorldTime();window.setInterval(setWorldTime,60000);
   </script>
   <script>
+  function initDrawer() {
     const menuToggle = document.querySelector('#menu-toggle');
-    const siteDrawer = document.querySelector('#site-drawer');
-    const drawerBackdrop = document.querySelector('#site-drawer-backdrop');
-    const closeDrawer = document.querySelector('#close-drawer');
-    const drawerAddPokemon = document.querySelector('#drawer-add-pokemon');
+    const drawer = document.querySelector('#site-drawer');
+    const close = document.querySelector('#close-drawer');
+    if (!(menuToggle instanceof HTMLButtonElement) || !(drawer instanceof HTMLDialogElement) || !(close instanceof HTMLButtonElement)) return;
+    if (menuToggle.dataset.initialized === 'true') return;
+    menuToggle.dataset.initialized = 'true';
+    let previousOverflow = '';
+    let previousPadding = '';
+    let locked = false;
+    const root = document.documentElement;
+    const restore = () => {
+      if (!locked) return;
+      locked = false;
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPadding;
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    };
+    const dismiss = (returnFocus = true) => {
+      if (drawer.open) drawer.close();
+      restore();
+      if (returnFocus && menuToggle.isConnected) menuToggle.focus({ preventScroll: true });
+    };
+    menuToggle.addEventListener('click', () => {
+      if (drawer.open) { dismiss(); return; }
+      previousOverflow = root.style.overflow;
+      previousPadding = root.style.paddingRight;
+      const gutter = window.innerWidth - root.clientWidth;
+      drawer.showModal();
+      locked = true;
+      root.style.overflow = 'hidden';
+      if (gutter > 0) root.style.paddingRight = (parseFloat(getComputedStyle(root).paddingRight) + gutter) + 'px';
+      menuToggle.setAttribute('aria-expanded', 'true');
+      menuToggle.setAttribute('aria-label', 'Close navigation menu');
+      close.focus({ preventScroll: true });
+    });
+    close.addEventListener('click', () => dismiss());
+    drawer.addEventListener('cancel', event => { event.preventDefault(); dismiss(); });
+    drawer.addEventListener('close', () => { if (!drawer.open) restore(); });
+    drawer.addEventListener('click', event => {
+      if (event.target !== drawer) return;
+      const rect = drawer.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
+    });
+    drawer.querySelector('#drawer-add-pokemon')?.addEventListener('click', () => {
+      dismiss(false);
+      const submission = document.querySelector('#submission-dialog');
+      if (submission instanceof HTMLDialogElement && !submission.open) submission.showModal();
+    });
+    drawer.querySelectorAll('a').forEach(link => link.addEventListener('click', () => dismiss(false)));
+    window.addEventListener('pagehide', () => dismiss(false));
+    document.addEventListener('astro:before-swap', () => dismiss(false));
+    let startX = 0, startY = 0;
+    let tracking = false;
+    drawer.addEventListener('touchstart', event => {
+      tracking = event.touches.length === 1;
+      if (tracking) { startX = event.touches[0].clientX; startY = event.touches[0].clientY; }
+    }, { passive: true });
+    drawer.addEventListener('touchcancel', () => { tracking = false; });
+    drawer.addEventListener('touchend', event => {
+      if (!tracking) return;
+      tracking = false;
+      const touch = event.changedTouches[0];
+      if (touch && touch.clientX - startX > 80 && touch.clientX - startX > 1.5 * Math.abs(touch.clientY - startY)) dismiss();
+    }, { passive: true });
+  }
 
-    if (menuToggle instanceof HTMLButtonElement && siteDrawer instanceof HTMLElement && drawerBackdrop instanceof HTMLElement && closeDrawer instanceof HTMLButtonElement) {
-      let isTransitioning = false;
-
-      const openDrawer = () => {
-        if (isTransitioning) return;
-        isTransitioning = true;
-
-        siteDrawer.hidden = false;
-        siteDrawer.removeAttribute('hidden');
-        drawerBackdrop.hidden = false;
-        drawerBackdrop.removeAttribute('hidden');
-
-        const scrollBarWidth = window.innerWidth - document.documentElement.clientWidth;
-        document.documentElement.style.overflow = 'hidden';
-        if (scrollBarWidth > 0) {
-          document.documentElement.style.paddingRight = `${scrollBarWidth}px`;
-        }
-
-        void siteDrawer.offsetHeight;
-        siteDrawer.classList.remove('is-closing');
-        siteDrawer.classList.add('is-open');
-        drawerBackdrop.classList.remove('is-closing');
-        drawerBackdrop.classList.add('is-open');
-        menuToggle.setAttribute('aria-expanded', 'true');
-
-        setTimeout(() => {
-          closeDrawer.focus({ preventScroll: true });
-          isTransitioning = false;
-        }, 60);
-      };
-
-      const closeDrawerMenu = (e?: Event) => {
-        if (e) {
-          e.preventDefault();
-          e.stopPropagation();
-        }
-        if (isTransitioning) return;
-        if (!siteDrawer.classList.contains('is-open')) return;
-        isTransitioning = true;
-
-        siteDrawer.classList.add('is-closing');
-        siteDrawer.classList.remove('is-open');
-        drawerBackdrop.classList.add('is-closing');
-        drawerBackdrop.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-
-        document.documentElement.style.overflow = '';
-        document.documentElement.style.paddingRight = '';
-
-        setTimeout(() => {
-          siteDrawer.hidden = true;
-          siteDrawer.setAttribute('hidden', '');
-          siteDrawer.classList.remove('is-closing');
-
-          drawerBackdrop.hidden = true;
-          drawerBackdrop.setAttribute('hidden', '');
-          drawerBackdrop.classList.remove('is-closing');
-
-          isTransitioning = false;
-          menuToggle.focus({ preventScroll: true });
-        }, 200);
-      };
-
-      menuToggle.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = siteDrawer.classList.contains('is-open');
-        if (isOpen) {
-          closeDrawerMenu(e);
-        } else {
-          openDrawer();
-        }
-      });
-
-      closeDrawer.addEventListener('click', closeDrawerMenu);
-      drawerBackdrop.addEventListener('click', closeDrawerMenu);
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && siteDrawer.classList.contains('is-open')) {
-          closeDrawerMenu(e);
-        }
-      });
-
-      drawerAddPokemon?.addEventListener('click', () => {
-        closeDrawerMenu();
-        const dialog = document.querySelector('#submission-dialog');
-        if (dialog instanceof HTMLDialogElement) {
-          dialog.showModal();
-        }
-      });
-
-      siteDrawer.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          closeDrawerMenu();
-        });
-      });
-
-      // Swipe / Drag to dismiss gesture
-      let startX = 0;
-      let currentX = 0;
-      let isDragging = false;
-
-      siteDrawer.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        startX = e.touches[0].clientX;
-        currentX = startX;
-        isDragging = true;
-      }, { passive: true });
-
-      siteDrawer.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        currentX = e.touches[0].clientX;
-        const deltaX = currentX - startX;
-        if (deltaX > 0) {
-          siteDrawer.style.transform = `translateX(${deltaX}px)`;
-          const opacity = Math.max(0, 1 - deltaX / 300);
-          drawerBackdrop.style.opacity = String(opacity);
-        }
-      }, { passive: true });
-
-      siteDrawer.addEventListener('touchend', () => {
-        if (!isDragging) return;
-        isDragging = false;
-        const deltaX = currentX - startX;
-        siteDrawer.style.transform = '';
-        drawerBackdrop.style.opacity = '';
-        if (deltaX > 80) {
-          closeDrawerMenu();
-        }
-      });
-    }
+  initDrawer();
 
       const wordleBtn = document.querySelector('#open-wordle-native-btn');
       const wordleDialog = document.querySelector('#wordle-native-dialog');
@@ -1005,37 +937,14 @@ const projects = [
   }
 
   /* Site Drawer Panel & Backdrop - Interior.dev Drawer Component with SM's DEX tokens */
-  .site-drawer-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 99998;
-    background: rgba(5, 7, 11, 0.75);
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-
-  .site-drawer-backdrop.is-open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .site-drawer-backdrop.is-closing {
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.16s cubic-bezier(0.4, 0, 1, 1);
-  }
-
-  .site-drawer-backdrop[hidden] {
-    display: none !important;
-  }
-
   .site-drawer {
     position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0 0 0 auto;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    max-height: none;
+    border: 0;
     z-index: 99999;
     display: flex;
     flex-direction: column;
@@ -1048,36 +957,20 @@ const projects = [
     border-left: 2px solid var(--time-accent, #ffd75e);
     box-shadow: -8px 0 0 #05070b, -16px 0 32px rgba(0, 0, 0, 0.85);
     color: var(--ink, #e8eddf);
-    transform: translateX(calc(100% + 24px));
-    opacity: 0;
-    visibility: hidden;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
     transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, visibility 0.28s;
     outline: none;
     touch-action: pan-y;
   }
 
-  .site-drawer.is-open {
-    transform: translateX(0);
-    opacity: 1;
-    visibility: visible;
-  }
-
-  .site-drawer.is-closing {
-    transform: translateX(calc(100% + 24px));
-    opacity: 0;
-    transition: transform 0.18s cubic-bezier(0.4, 0, 1, 1), opacity 0.16s ease;
-  }
-
-  .site-drawer[hidden] {
-    display: none !important;
-  }
-
+  .site-drawer:not([open]) { display: none; }
+  .site-drawer::backdrop { background: rgba(5, 7, 11, .75); backdrop-filter: blur(2px); }
+  .drawer-header { padding-top: max(16px, env(safe-area-inset-top, 0px)); }
+  .drawer-body { padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
   @media (prefers-reduced-motion: reduce) {
-    .site-drawer,
-    .site-drawer-backdrop {
-      transition: none !important;
-      animation: none !important;
-    }
+    .portfolio-header *, .site-drawer * { transition: none !important; animation: none !important; }
   }
 
   .drawer-header {
@@ -1117,8 +1010,9 @@ const projects = [
   .drawer-close {
     display: grid;
     place-items: center;
-    width: 32px;
-    height: 32px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
     margin-right: -4px;
     padding: 0;
     border-radius: 2px;
@@ -1309,8 +1203,8 @@ const projects = [
 
   @media (max-width: 760px) {
     .site-drawer {
-      width: 100vw;
-      max-width: 100vw;
+      width: 100%;
+      max-width: 100%;
       border-radius: 0;
       border-left: none;
     }
@@ -1672,5 +1566,118 @@ const projects = [
     font-size: 13px;
     font-style: normal;
     color: var(--dim, #959ba8);
+  }
+
+  /* Mobile fold: keep the existing theme and actions, but leave room for the device. */
+  @media (max-width: 760px) {
+    .portfolio-header {
+      gap: 4px;
+      padding: 8px max(12px, env(safe-area-inset-right)) 12px max(12px, env(safe-area-inset-left));
+    }
+    .portfolio-header .brand {
+      font-size: 22px;
+      min-height: 44px;
+    }
+    .portfolio-header p {
+      font-size: 13px;
+      line-height: 1.45;
+      max-width: 60ch;
+    }
+    .header-actions {
+      grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr) minmax(0, .85fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .header-actions .resume-button {
+      display: none; /* The same résumé link remains directly below the hero. */
+    }
+    .header-actions .tooltip-switch {
+      grid-column: auto;
+      gap: 4px;
+      padding-inline: 0;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+    .header-actions .tooltip-switch-track {
+      flex: 0 0 38px;
+    }
+    .header-actions .add-button,
+    .header-actions .menu-toggle {
+      min-height: max(44px, var(--tap));
+      height: auto;
+      padding: 6px 4px;
+      font-size: 13px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .header-actions .menu-toggle {
+      gap: 4px;
+    }
+    .device-section {
+      padding-top: 18px;
+    }
+    .device-section .section-heading {
+      padding-inline: 12px;
+      margin-bottom: 0;
+    }
+    .device-section .eyebrow {
+      font-size: 12px;
+      letter-spacing: .04em;
+    }
+    #device-heading {
+      font-size: clamp(23px, 6.5vw, 32px);
+      line-height: 1.2;
+      margin-top: 4px;
+      text-shadow: 0 2px 4px #030711;
+    }
+    .device-section .section-heading p {
+      font-size: 14px;
+      line-height: 1.4;
+      margin-top: 8px;
+      text-shadow: 0 1px 3px #030711;
+    }
+    .portfolio-start {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 12px 8px;
+    }
+    .portfolio-start a {
+      min-width: 0;
+      min-height: 44px;
+      justify-content: center;
+      padding: 4px 2px;
+      font-size: 12px;
+      line-height: 1.2;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .world-backdrop::after,
+    .world-backdrop[data-time=night]::after {
+      background: #03071159;
+    }
+  }
+  /* Nine 44px-wide tabs cannot fit on a narrow phone. Use two rows and a
+     per-button selected state instead of the single-row sliding thumb. */
+  @media (max-width: 480px) {
+    .device-native #generations {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 3px;
+      margin: 6px auto 12px;
+      overflow: visible;
+    }
+    .device-native #generations :global(.segmented-thumb) {
+      display: none;
+    }
+    .device-native #generations :global(button[data-gen]) {
+      font-size: 12px !important;
+    }
+    .device-native #generations :global(button[aria-checked="true"]),
+    .device-native #generations :global(button[aria-checked="true"]:hover) {
+      color: var(--time-deep, #08101a) !important;
+      background: var(--ink, #e8eddf) !important;
+      box-shadow: inset 0 0 0 1px var(--time-accent, #ffd75e) !important;
+    }
   }
 </style>

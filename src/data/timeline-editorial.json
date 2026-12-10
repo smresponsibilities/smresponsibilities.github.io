@@ -1,0 +1,331 @@
+{
+  "reviewedThrough": 1300,
+  "exportEnd": "2026-11-26",
+  "chapters": [
+    {
+      "lo": 1,
+      "reviewedThrough": 100,
+      "title": "The first 100 days",
+      "recap": "We picked 1,001 days instead of 1,000 because of Arabian Nights. I reached 100 LeetCode questions on day 30 and 200 on day 46, then decided to slow down. I still hadn't solved Longest Common Prefix by day 100 and wanted to try C++ next.",
+      "tags": [
+        "Python",
+        "1001 days",
+        "LeetCode"
+      ]
+    },
+    {
+      "lo": 101,
+      "reviewedThrough": 200,
+      "title": "C++ and my first contest",
+      "recap": "I started learning C++ loops on day 101. In my first LeetCode contest I solved one question and used the wrong data structure for the second. I timed my 500th question for day 200, but lost my submission streak along the way by running a solution without submitting it.",
+      "tags": [
+        "C++",
+        "First contest",
+        "500 questions"
+      ]
+    },
+    {
+      "lo": 201,
+      "reviewedThrough": 300,
+      "title": "Three contest questions, finally",
+      "recap": "On day 201 I compared solutions with different time complexities. By day 296, prefix sums helped me solve three questions in a contest for the first time. I was still avoiding 2D prefix sums. Four days later I reached 700 questions.",
+      "tags": [
+        "Prefix sums",
+        "Contests",
+        "700 questions"
+      ]
+    },
+    {
+      "lo": 301,
+      "reviewedThrough": 400,
+      "title": "Learning heaps; 1,000 questions",
+      "recap": "Started this block with pandas and bit manipulation. Day 371 was my first heap problem where I actually used a heap; a few days later I used one unnecessarily on a tree problem. Then came Top K Frequent Words. Reached 1,000 questions on day 400.",
+      "tags": [
+        "Heaps",
+        "Pandas",
+        "1,000 questions"
+      ]
+    },
+    {
+      "lo": 401,
+      "reviewedThrough": 500,
+      "title": "Halfway there, more or less",
+      "recap": "I kept solving easy contest questions and trying other problems afterward. For Count Substrings That Satisfy K-Constraint I, I brute-forced it and guessed that sliding window would be better. I forgot to post once while busy with a project. I wanted 1,200 questions on day 500 but reached 1,150.",
+      "tags": [
+        "Contest practice",
+        "Sliding window",
+        "1,150 questions"
+      ]
+    },
+    {
+      "lo": 501,
+      "reviewedThrough": 600,
+      "title": "ChainCode and day 600",
+      "recap": "Our team won third prize at HackIndia Final Spark with ChainCode. We used AI to compare submitted solutions and minted an NFT on Holesky when the prototype judged one unique. I worked on the Web3 side. I wanted 1,300 LeetCode questions on day 600 but ended up with 1,288.",
+      "tags": [
+        "ChainCode",
+        "HackIndia",
+        "1,288 questions"
+      ]
+    },
+    {
+      "lo": 601,
+      "reviewedThrough": 700,
+      "title": "BFS, DFS and the two-question plateau",
+      "recap": "I used to prefer DFS because it was short, but started enjoying BFS on grid problems. Day 632 was one of my worst contest attempts. On day 666 I got past one question again, although two questions remained a plateau. I reached 1,400 on day 681 and 1,420 on day 700.",
+      "tags": [
+        "BFS / DFS",
+        "Contests",
+        "1,420 questions"
+      ]
+    },
+    {
+      "lo": 701,
+      "reviewedThrough": 800,
+      "title": "Backsolving contests and watching DP",
+      "recap": "Two questions in Weekly Contest 445, and I was still unhappy with my speed. I went back to missed contests, worked on DP and binary search, and reached 1,500 questions on day 764 by doing graphs, a topic I'd neglected. I spent the following days on topological sorting and reached 1,550 on day 800.",
+      "tags": [
+        "Graphs",
+        "DP",
+        "1,550 questions"
+      ]
+    },
+    {
+      "lo": 801,
+      "reviewedThrough": 900,
+      "title": "No more free Easy problems",
+      "recap": "By day 801 I had finished all the free Easy algorithm questions available to me on LeetCode. I'd been putting off Medium and Hard problems. Day 822 was my first day at the office, and I reached 1,600 questions on day 841 while busy with onboarding. Day 900 ended at 1,661, which I liked because it was a palindrome.",
+      "tags": [
+        "Free Easy problems",
+        "Onboarding",
+        "1,661 questions"
+      ]
+    },
+    {
+      "lo": 901,
+      "reviewedThrough": 1000,
+      "title": "Why stop at 1,001?",
+      "recap": "Reached 1,700 questions on day 939 and 1,500 questions in Python on day 989. I was still learning and making mistakes. On day 1000 I announced that we were extending the challenge to 2,002 days. That announcement was scheduled.",
+      "tags": [
+        "Python",
+        "1,700 questions",
+        "2,002 days"
+      ]
+    },
+    {
+      "lo": 1001,
+      "reviewedThrough": 1100,
+      "title": "Another 1,001 days",
+      "recap": "Reached 1,800 questions on day 1036. For problem 3872 I wrote an O(n) solution and liked the O(1)-space sliding-window approach. I used caching again for House Robber V. By day 1100 I had reported 1,865 questions.",
+      "tags": [
+        "Sliding window",
+        "Caching",
+        "1,865 questions"
+      ]
+    },
+    {
+      "lo": 1101,
+      "reviewedThrough": 1200,
+      "title": "Graphs and getting closer to 2,000",
+      "recap": "Used Dijkstra for Minimum Obstacle Removal to Reach Corner and read about 0-1 BFS afterward. I reached 1,900 questions on day 1141, worked through interval problems, and reported 1,950 on day 1184. On day 1200 I reported 1,970 questions.",
+      "tags": [
+        "Dijkstra",
+        "Intervals",
+        "1,970 questions"
+      ]
+    },
+    {
+      "lo": 1201,
+      "reviewedThrough": 1300,
+      "title": "The Pokédex portfolio and app testing",
+      "recap": "I shared my Pokédex portfolio on day 1219 and reached 2,000 LeetCode questions on day 1228. In October I asked for Android app testers; by day 1294 I reported 100+ recorded active users during internal testing. On day 1297 I shared my iOS shortcut for sending posts to the portfolio via GitHub Actions. Day 1300: 2,071 questions, and I was still looking for a job.",
+      "tags": [
+        "Pokédex",
+        "Android testing",
+        "2,071 questions"
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "day": 1,
+      "label": "Started 1,001 Days of Code",
+      "date": "2023-05-13"
+    },
+    {
+      "day": 30,
+      "label": "100 LeetCode questions",
+      "date": "2023-06-11"
+    },
+    {
+      "day": 46,
+      "label": "200 LeetCode questions",
+      "date": "2023-06-27"
+    },
+    {
+      "day": 100,
+      "label": "First 100 days",
+      "date": "2023-08-20"
+    },
+    {
+      "day": 101,
+      "label": "Started learning C++",
+      "date": "2023-08-21"
+    },
+    {
+      "day": 141,
+      "label": "First LeetCode contest; one question solved",
+      "date": "2023-09-30"
+    },
+    {
+      "day": 200,
+      "label": "500 LeetCode questions",
+      "date": "2023-11-28"
+    },
+    {
+      "day": 296,
+      "label": "First contest with three questions solved",
+      "date": "2024-03-03"
+    },
+    {
+      "day": 300,
+      "label": "700 LeetCode questions",
+      "date": "2024-03-07"
+    },
+    {
+      "day": 371,
+      "label": "First heap problem solved using a heap",
+      "date": "2024-05-17"
+    },
+    {
+      "day": 400,
+      "label": "1,000 LeetCode questions",
+      "date": "2024-06-15"
+    },
+    {
+      "day": 500,
+      "label": "1,150 LeetCode questions",
+      "date": "2024-09-23"
+    },
+    {
+      "day": 515,
+      "label": "Third prize at HackIndia Final Spark",
+      "date": "2024-10-08"
+    },
+    {
+      "day": 527,
+      "label": "ChainCode: reflected on my Web3 contribution",
+      "date": "2024-10-20"
+    },
+    {
+      "day": 600,
+      "label": "1,288 LeetCode questions",
+      "date": "2025-01-01"
+    },
+    {
+      "day": 666,
+      "label": "Two contest questions after a one-question plateau",
+      "date": "2025-03-09"
+    },
+    {
+      "day": 681,
+      "label": "1,400 LeetCode questions",
+      "date": "2025-03-24"
+    },
+    {
+      "day": 700,
+      "label": "1,420 LeetCode questions",
+      "date": "2025-04-12"
+    },
+    {
+      "day": 764,
+      "label": "1,500 LeetCode questions",
+      "date": "2025-06-15"
+    },
+    {
+      "day": 800,
+      "label": "1,550 LeetCode questions",
+      "date": "2025-07-20"
+    },
+    {
+      "day": 801,
+      "label": "Finished the free Easy algorithm questions then available",
+      "date": "2025-07-21"
+    },
+    {
+      "day": 822,
+      "label": "First day at the office; technology apprenticeship announced",
+      "date": "2025-08-11"
+    },
+    {
+      "day": 841,
+      "label": "1,600 LeetCode questions",
+      "date": "2025-08-30"
+    },
+    {
+      "day": 900,
+      "label": "1,661 LeetCode questions",
+      "date": "2025-10-28"
+    },
+    {
+      "day": 939,
+      "label": "1,700 LeetCode questions",
+      "date": "2025-12-06"
+    },
+    {
+      "day": 989,
+      "label": "1,500 LeetCode questions in Python",
+      "date": "2026-01-25"
+    },
+    {
+      "day": 1000,
+      "label": "Announced extension to 2,002 days",
+      "date": "2026-02-02"
+    },
+    {
+      "day": 1036,
+      "label": "1,800 LeetCode questions",
+      "date": "2026-03-13"
+    },
+    {
+      "day": 1100,
+      "label": "1,865 LeetCode questions",
+      "date": "2026-05-16"
+    },
+    {
+      "day": 1141,
+      "label": "1,900 LeetCode questions",
+      "date": "2026-06-27"
+    },
+    {
+      "day": 1184,
+      "label": "1,950 LeetCode questions",
+      "date": "2026-08-09"
+    },
+    {
+      "day": 1200,
+      "label": "1,970 LeetCode questions",
+      "date": "2026-08-25"
+    },
+    {
+      "day": 1219,
+      "label": "Shared the Pokédex portfolio",
+      "date": "2026-09-13"
+    },
+    {
+      "day": 1228,
+      "label": "2,000 LeetCode questions",
+      "date": "2026-09-22"
+    },
+    {
+      "day": 1294,
+      "label": "100+ recorded active users during internal app testing",
+      "date": "2026-11-26"
+    },
+    {
+      "day": 1300,
+      "date": "2026-12-02",
+      "label": "1,300 days; 2,071 questions reported"
+    }
+  ]
+}

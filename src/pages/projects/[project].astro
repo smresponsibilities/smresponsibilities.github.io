@@ -1,12 +1,15 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
 import { projectNotes } from '../../data/projectNotes';
+import ProjectCapture from '../../components/ProjectCapture.astro';
+import { projectCapture } from '../../data/projectCaptureEvidence.mjs';
 
 export function getStaticPaths() {
   return projectNotes.map(note => ({ params: { project: note.slug }, props: { note } }));
 }
 
 const { note } = Astro.props;
+const capture = projectCapture(note.slug);
 const repository = `https://github.com/smresponsibilities/${note.repository}`;
 const url = new URL(Astro.url.pathname, Astro.site!).href;
 const article = {
@@ -14,6 +17,7 @@ const article = {
   '@type': 'TechArticle',
   '@id': `${url}#article`,
   headline: note.title,
+  ...(capture ? {image: new URL(capture.src, Astro.site!).href} : {}),
   description: note.description,
   url,
   author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
@@ -21,12 +25,13 @@ const article = {
 };
 ---
 <EditorialShell title={`${note.title} | Shivam Mahajan`} description={note.description}
-  heading={note.name} eyebrow="Project case study" intro={note.intro} structuredData={article}>
+  heading={note.name} eyebrow="Project case study" intro={note.intro} structuredData={article} image={capture?.src} imageAlt={capture?.alt}>
   <a slot="actions" href={repository}>View repository</a>
   {note.slug === "clickless" && <p><a href="/clickless/">Try the interactive desktop demo →</a></p>}
   <a slot="actions" href="/projects/">All projects</a>
   <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
 
+  {capture && <ProjectCapture capture={capture} />}
   {note.sections.map(section => (
     <section>
       <h2>{section.heading}</h2>
