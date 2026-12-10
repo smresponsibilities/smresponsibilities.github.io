@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "5f7d8184d60bf2fe72a228e0fbb1d6361f756026",
+  "source_head": "e63213bb7230c39fc5835bb8fdbeec4cf567eda3",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1335,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings).",
-    "normalized_channel_groups": 1278,
+    "extracted_route_records": 1345,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice).",
+    "normalized_channel_groups": 1287,
     "states": {
-      "qualification_pending": 330,
+      "qualification_pending": 332,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 110,
-      "excluded_current_route": 180,
+      "distribution_or_low_seo_priority": 111,
+      "excluded_current_route": 182,
       "editorial_hold": 332,
-      "research_only": 311,
-      "execution_blocked": 57,
+      "research_only": 314,
+      "execution_blocked": 59,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -1737,7 +1737,8 @@
       "R577"
     ],
     "google.com": [
-      "R578"
+      "R578",
+      "R1342"
     ],
     "mobbin.com": [
       "R579"
@@ -3915,6 +3916,33 @@
     ],
     "icsoft.org": [
       "R1335"
+    ],
+    "pickopensource.com": [
+      "R1336"
+    ],
+    "saasisdead.si": [
+      "R1337"
+    ],
+    "topselfhost.com": [
+      "R1338"
+    ],
+    "dev-talk.com": [
+      "R1339"
+    ],
+    "faun.dev": [
+      "R1340"
+    ],
+    "digitalocean.com": [
+      "R1341"
+    ],
+    "crosswalk.to": [
+      "R1343"
+    ],
+    "weeklymatcha.com": [
+      "R1344"
+    ],
+    "bssw.io": [
+      "R1345"
     ]
   },
   "records": [
@@ -27353,6 +27381,176 @@
       "new_acquisition": false,
       "qualification": "Independent publication explicitly disclaims affiliation with ICSOFT conference, INSTICC and SCITEPRESS. Selective original evidence-based articles with disclosures, reproducibility and meaningful AI-assistance disclosure required. Target: Software reliability case study.",
       "latest_qualification_source": "docs/backlinks/batch-89-technical-societies-and-editorial-policies.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1336",
+      "channel": "PickOpenSource",
+      "channel_group": "pickopensource.com",
+      "intake_url": "https://pickopensource.com/submit",
+      "intake_host": "pickopensource.com",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Check actual release, prior submission history, category, publisher overlap and peer raw rel; maintainer must authorize sign-in.",
+      "source_evidence": "Free manually reviewed intake requires an active public GitHub repo, usable software, documentation and maintainer verification. No repeat pending submissions. Live FreeTube listing https://pickopensource.com/project/freetube links to freetubeapp.io and source repository; raw rel not checked. Catalog discloses shared ownership with whatisnew.today.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free manually reviewed intake requires an active public GitHub repo, usable software, documentation and maintainer verification. No repeat pending submissions. Live FreeTube listing https://pickopensource.com/project/freetube links to freetubeapp.io and source repository; raw rel not checked. Catalog discloses shared ownership with whatisnew.today. Target: DIYPets / Clickless.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1337",
+      "channel": "SaaS is dead",
+      "channel_group": "saasisdead.si",
+      "intake_url": "https://saasisdead.si/submit",
+      "intake_host": "saasisdead.si",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Identify genuine functional replacement and verify licensing, peer external link and current ownership; no forced comparator.",
+      "source_evidence": "Free no-account form for working open-source replacements for subscription software; public project URL required, contact optional and review discretionary. Catalog includes paid productivity and design tools.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Free no-account form for working open-source replacements for subscription software; public project URL required, contact optional and review discretionary. Catalog includes paid productivity and design tools. Target: Browser utilities / Cat Caller if open source.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1338",
+      "channel": "SelfHost",
+      "channel_group": "topselfhost.com",
+      "intake_url": "https://topselfhost.com/submit",
+      "intake_host": "topselfhost.com",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No established server deployment fit for current desktop utilities; avoid paid priority.",
+      "source_evidence": "Manual free review is available but scope is software deployable on one's own server. Paid submission passes receive queue priority.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Manual free review is available but scope is software deployable on one's own server. Paid submission passes receive queue priority. Target: Self-hosted software only.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1339",
+      "channel": "DEV Talk",
+      "channel_group": "dev-talk.com",
+      "intake_url": "https://dev-talk.com/write-for-us",
+      "intake_host": "dev-talk.com",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Only pursue for genuine readership; no followed-link expectation or AI-generated article.",
+      "source_evidence": "Unpaid original technical articles with tested code accepted after review; external links automatically marked nofollow ugc. Promotional and backlink-first articles explicitly rejected.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Unpaid original technical articles with tested code accepted after review; external links automatically marked nofollow ugc. Promotional and backlink-first articles explicitly rejected. Target: Original engineering article.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1340",
+      "channel": "FAUN",
+      "channel_group": "faun.dev",
+      "intake_url": "https://faun.dev/docs/publishing/posting-guidelines/",
+      "intake_host": "faun.dev",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Reopen policy and confirm account intake and link attributes.",
+      "source_evidence": "Indexed first-party posting guideline permits educational technical posts and cross-posting, prohibits raw AI-generated and promotional content. Direct retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed first-party posting guideline permits educational technical posts and cross-posting, prohibits raw AI-generated and promotional content. Direct retrieval failed. Target: Technical article.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1341",
+      "channel": "DigitalOcean Write for DOnations",
+      "channel_group": "digitalocean.com",
+      "intake_url": "https://www.digitalocean.com/community/pages/write-for-digitalocean",
+      "intake_host": "digitalocean.com",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Confirm current application status through official channel; no assumed author payment or acceptance.",
+      "source_evidence": "Official program describes paid original technical tutorials and editorial review, but application section still displays a pause until 2025. Reopening not established as of 2026-12-10.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official program describes paid original technical tutorials and editorial review, but application section still displays a pause until 2025. Reopening not established as of 2026-12-10. Target: Cloud / CI tutorial.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1342",
+      "channel": "Google Open Source",
+      "channel_group": "google.com",
+      "intake_url": "https://opensource.google/documentation/reference/comms/publish-with-us",
+      "intake_host": "opensource.google",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "No unsolicited pitch through internal process; only a genuine eligible collaboration.",
+      "source_evidence": "Official editorial process requires internal team approvals and Buganizer communication; reviewed policy does not establish public external submission access.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official editorial process requires internal team approvals and Buganizer communication; reviewed policy does not establish public external submission access. Target: Open-source engineering.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1343",
+      "channel": "Crosswalk",
+      "channel_group": "crosswalk.to",
+      "intake_url": "https://crosswalk.to/newsletters/best-frontend-and-web-development-newsletters",
+      "intake_host": "crosswalk.to",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Check native publishers individually; no aggregation claims treated as qualification.",
+      "source_evidence": "Opened newsletter bundle lists real publisher destinations including Web Weekly and Next.js Weekly; newsletter reader/aggregation service rather than direct project editorial intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened newsletter bundle lists real publisher destinations including Web Weekly and Next.js Weekly; newsletter reader/aggregation service rather than direct project editorial intake. Target: Publisher discovery.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1344",
+      "channel": "Shelf / Weekly Matcha",
+      "channel_group": "weeklymatcha.com",
+      "intake_url": "https://weeklymatcha.com/lists/zudochkin/awesome-newsletters",
+      "intake_host": "weeklymatcha.com",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Use upstream provenance and verify native sources; deduplicate against Awesomelist R1308 and other lists.",
+      "source_evidence": "Opened mirror identifies upstream GitHub list zudochkin/awesome-newsletters and 304 entries. It is a secondary directory, not 304 new verified routes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Opened mirror identifies upstream GitHub list zudochkin/awesome-newsletters and 304 entries. It is a secondary directory, not 304 new verified routes. Target: Newsletter discovery.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1345",
+      "channel": "Better Scientific Software",
+      "channel_group": "bssw.io",
+      "intake_url": "https://bssw.io/",
+      "intake_host": "bssw.io",
+      "source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Confirm current editorial status and genuine computational-science scope before considering contribution.",
+      "source_evidence": "Official scientific software resource hub covers CI, testing and reproducibility. Guessed contribute page was inaccessible; public homepage shows contact but no verified open editorial intake.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official scientific software resource hub covers CI, testing and reproducibility. Guessed contribute page was inaccessible; public homepage shows contact but no verified open editorial intake. Target: Research software only.",
+      "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]
