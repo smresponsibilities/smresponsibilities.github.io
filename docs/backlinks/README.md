@@ -211,3 +211,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 102: editorial quality and podcast verification](batch-102-editorial-quality-and-podcast-verification.md): ten native source screens, free editorial, real peer destinations, podcast integrity and scope gates.
 
 - [Batch 103: editorial policies and discovery quality](batch-103-editorial-policies-and-discovery-quality.md): ten screens, free editorial policy, mixed commercial routes, outbound-quality exclusion and secondary discovery controls.
+
+- [Batch 104: contributor intake and embedded editorial](batch-104-contributor-intake-and-embedded-editorial.md): ten source screens, real author destination, contributor compensation versus paid placement, closed intake and scope controls.
