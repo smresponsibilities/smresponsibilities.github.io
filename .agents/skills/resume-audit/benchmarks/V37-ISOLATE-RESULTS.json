@@ -1,0 +1,123 @@
+{
+  "base": "f72386147a7d1a40bb2e3c0b9eb9db0d3f3ccff1",
+  "runtime": "JavaScript isolate; exact retrieved source, adapted ESM import/export, local assertion adapter and in-memory reads of exact retrieved fixture JSON; not native Node or filesystem/CLI execution.",
+  "results": [
+    {
+      "test": "metric_safety_tests.mjs",
+      "status": "PASS",
+      "reported": {
+        "passed": 350,
+        "fixtureCases": 37,
+        "refinementCases": 20
+      }
+    },
+    {
+      "test": "metric_semantic_tests.mjs",
+      "status": "PASS",
+      "reported": {
+        "unitCases": 58,
+        "primary": {
+          "exact": {
+            "tp": 17,
+            "tn": 13,
+            "fp": 0,
+            "fn": 0,
+            "correct": 30,
+            "total": 30
+          },
+          "priority": {
+            "tp": 17,
+            "tn": 13,
+            "fp": 0,
+            "fn": 0,
+            "correct": 30,
+            "total": 30
+          }
+        },
+        "paraphrase": {
+          "exact": {
+            "tp": 4,
+            "tn": 0,
+            "fp": 6,
+            "fn": 0,
+            "correct": 4,
+            "total": 10
+          },
+          "priority": {
+            "tp": 4,
+            "tn": 6,
+            "fp": 0,
+            "fn": 0,
+            "correct": 10,
+            "total": 10
+          }
+        }
+      }
+    },
+    {
+      "test": "benchmarks/blind_eval_tests.mjs",
+      "status": "PASS",
+      "reported": {
+        "passed": 26,
+        "cases": [
+          "96 assignments",
+          "unique opaque ids",
+          "job has condition no rubric",
+          "packet metadata omitted",
+          "complete grade",
+          "paired ties",
+          "missing submission",
+          "duplicate submission",
+          "inconsistent model",
+          "unknown job",
+          "tampered packet",
+          "missing grade",
+          "missing criterion",
+          "nonboolean grade",
+          "identity disclosure",
+          "independence not asserted",
+          "critical override",
+          "invalid repeat",
+          "duplicate id generator",
+          "duplicate shuffle",
+          "missing explicit baseline",
+          "non-pinned condition",
+          "shuffle modifies assignment",
+          "shuffle modifies blind output",
+          "empty persisted rubric",
+          "plan detached from caller suite"
+        ]
+      }
+    },
+    {
+      "test": "benchmarks/compare_ten_tests.mjs",
+      "status": "PASS",
+      "reported": {
+        "logisticsChecks": 13,
+        "prepared": 192,
+        "actualGenerations": 0,
+        "actualGrades": 0
+      }
+    }
+  ],
+  "sourceBlobs": {
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "metric_quantity.mjs": "9e1c2a71467832bc27b89273a27a2a76702c1fc5",
+    "metric_relations.mjs": "404e3dc15880f6be3368e1452e43be2047535a37",
+    "metric_safety.mjs": "59df293b37938c72c42134f3d72b1102fa55652e",
+    "benchmarks/v17_metric_challenge.mjs": "2dd290a44d6bc7b281ea468f8191e6bf2a28d0d0",
+    "benchmarks/v17_paraphrase_burden.mjs": "7550133f4ee2198c6fa1624e59deb7c1e5c5ac38",
+    "benchmarks/V24-WONDER-DEVELOPMENT.json": "da8b67043ad3bbd54150071b96431e65c3d9bfda",
+    "benchmarks/V24-REFINEMENT-DEVELOPMENT.json": "a517871fe3a5473b73d4a77a8464472b3ee12804",
+    "metric_safety_tests.mjs": "880c94b10f60035f2fd219cfbae0d30f2d2cc08c",
+    "metric_semantic_tests.mjs": "ccfe693b92a0fcd9aeeb1e5d313e031a34feb6e5",
+    "benchmarks/blind_eval.mjs": "6d659cd75932b0fe2fb904508322927a199fabe9",
+    "benchmarks/compare_ten.mjs": "eb31f6d995c063922c1fdc293da7b04609af33dc",
+    "benchmarks/blind_eval_tests.mjs": "20415b006e4341a18577e624f69c6545b67fd66a",
+    "benchmarks/compare_ten_tests.mjs": "e826b820e25bbefc73c769b712286b33c4824cac",
+    "benchmarks/full-resume-suite.json": "60eb998835c3fbfeb1ba9406f4dadc05bd2853b2",
+    "benchmarks/full-resume-ten-suite.json": "3735b7e8d7967a64d3d1ea50a857447ea85a878f"
+  },
+  "limitations": "Published prior synthetic fixtures, not new hidden tests or independent grades. No model calls. The assertion adapter is not Node assert; native execution still pending."
+}

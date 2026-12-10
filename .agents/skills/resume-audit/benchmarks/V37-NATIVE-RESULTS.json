@@ -1,0 +1,97 @@
+{
+  "base": "f72386147a7d1a40bb2e3c0b9eb9db0d3f3ccff1",
+  "runtime": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "platform": "Linux",
+    "pymupdf": "1.26.7"
+  },
+  "verifiedSourceBlobs": {
+    "keyword_check.mjs": "3913637695ba9b388071fb5e1c73b26d60992c6b",
+    "keyword_tests.mjs": "abf680ad7daf86795faca76190f9ccae4015834b",
+    "scorecard.mjs": "b59b4172bca5a5c3da13642cff396a7faa6e0d89",
+    "scorecard_tests.mjs": "b6bea4f58864ad033fc6cca7e4d074bd296ddff0",
+    "quality_tests.mjs": "a909e3495c354b093279ebe8798099a1d75d4587",
+    "jd_logic.mjs": "8e6a3f9ef87fc41f2f574aa552c45873794f58e3",
+    "jd_logic_tests.mjs": "e9ca1e16ac2823326eca57d7217bab8d407384e6",
+    "scripts/layout_check.py": "54ce2c0f73e35c32c15861f7f95b498c05f247e7",
+    "scripts/test_layout_check.py": "42c23d04fd72a6966abb0117b1558d3a26cadc1a",
+    "tests.mjs": "3b64ffad0c0627a401bc55980fce668b60d7a8f8",
+    "research_intake.mjs": "89e302dc6a0040b02892886395eb8bbafba0932e",
+    "research_intake_tests.mjs": "7db58ec599df822e94e54a7a62d3b4122e0259b5"
+  },
+  "nativeScripts": 7,
+  "exitZero": 7,
+  "reportedChecks": 215,
+  "rows": [
+    {
+      "test": "keyword_tests.mjs",
+      "exit": 0,
+      "reportedChecks": 14,
+      "stdoutSha256": "4f06f16113d1410974299048c25de341e039da88c84d2ea87e17163edf791008",
+      "summary": {}
+    },
+    {
+      "test": "scorecard_tests.mjs",
+      "exit": 0,
+      "reportedChecks": 14,
+      "stdoutSha256": "23f5b63b4d42d1766dfa27881c691518d1808e4ff41a291480827493b7516130",
+      "summary": {}
+    },
+    {
+      "test": "quality_tests.mjs",
+      "exit": 0,
+      "reportedChecks": 50,
+      "stdoutSha256": "ef9ff019e0e65d6c4ea4698a57c19468d003ec6eeffe9dd0da1487c26ca7f75a",
+      "summary": {}
+    },
+    {
+      "test": "jd_logic_tests.mjs",
+      "exit": 0,
+      "reportedChecks": 68,
+      "stdoutSha256": "2b73a88a53c9b8d12ce6de22f0b525ed64e39fe402761eb8266339a339b208e5",
+      "summary": {
+        "truthTable": 50,
+        "edgeCases": 18
+      }
+    },
+    {
+      "test": "scripts/test_layout_check.py",
+      "exit": 0,
+      "reportedChecks": 10,
+      "stdoutSha256": "5faf6f35dd72c4c92f72cecd25c2755ac8612d21d57dcb2725e0e1af113b9cae",
+      "summary": {
+        "cases": [
+          "balanced: PASS",
+          "tight: PASS",
+          "overlap: PASS",
+          "stranded: PASS",
+          "heading-gap: PASS",
+          "empty: PASS",
+          "short-tail: PASS",
+          "dense: PASS",
+          "white: PASS",
+          "invisible: PASS",
+          "10/10 geometry cases passed"
+        ]
+      }
+    },
+    {
+      "test": "tests.mjs",
+      "exit": 0,
+      "reportedChecks": 20,
+      "stdoutSha256": "3c055e3350d639f54d2a79cab270aedf223952e44010983b5ec5f5daea1e054d",
+      "summary": {
+        "assertions": 20
+      }
+    },
+    {
+      "test": "research_intake_tests.mjs",
+      "exit": 0,
+      "reportedChecks": 39,
+      "stdoutSha256": "e2d9ed80e09247e47dfda94549b3941900bb501808e81eba91685c9c0448d61a",
+      "summary": {}
+    }
+  ],
+  "limitations": "Partial manually reconstructed native source tree; not a full checkout. Synthetic tests only; no independent model runs or grading."
+}

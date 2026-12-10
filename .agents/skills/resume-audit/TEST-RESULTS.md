@@ -17,3 +17,7 @@ Ten intentionally flawed synthetic resumes and ten repaired controls were evalua
 
 ## Handoff
 Built: reusable audit instructions, release checklist and regression fixtures. Deviated: no production site changes, no private resume, no personal data. Watch out: semantic and visual audits still require actual source inspection; never claim these smoke tests validate ATS behavior.
+
+## V37 follow-up
+
+The original smoke test now has actual native execution evidence (20/20 assertions). See [V37-RESULTS.md](V37-RESULTS.md) and its per-script inventory for cumulative regression coverage across V36/V37. Native and isolate-only evidence remain separate; this is not a complete clean-checkout run or independent model comparison.
