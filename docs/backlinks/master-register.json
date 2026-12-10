@@ -1,20 +1,20 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "8c4772a5dc9e5308cfb55b764c923da5005b45e1",
+  "source_head": "ccc411daaa1d3de84caf17905bec78579e85ec67",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1467,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion.",
-    "normalized_channel_groups": 1404,
+    "extracted_route_records": 1477,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources).",
+    "normalized_channel_groups": 1414,
     "states": {
-      "qualification_pending": 358,
+      "qualification_pending": 359,
       "owner_review": 12,
       "distribution_or_low_seo_priority": 116,
-      "excluded_current_route": 193,
-      "editorial_hold": 383,
-      "research_only": 328,
+      "excluded_current_route": 194,
+      "editorial_hold": 389,
+      "research_only": 330,
       "execution_blocked": 74,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
@@ -4299,6 +4299,36 @@
     ],
     "qscivilcalc.com": [
       "R1467"
+    ],
+    "a2zdevcenter.com": [
+      "R1468"
+    ],
+    "writeforustechnology.co.uk": [
+      "R1469"
+    ],
+    "flowstack.space": [
+      "R1470"
+    ],
+    "technologyic.com": [
+      "R1471"
+    ],
+    "portal99.in": [
+      "R1472"
+    ],
+    "riscv-linux.com": [
+      "R1473"
+    ],
+    "hoba.tech": [
+      "R1474"
+    ],
+    "dnspy.org": [
+      "R1475"
+    ],
+    "gettlwl.com": [
+      "R1476"
+    ],
+    "davidhodder.com": [
+      "R1477"
     ]
   },
   "records": [
@@ -30400,6 +30430,206 @@
         "https://qscivilcalc.com/engineering-contributors/"
       ],
       "latest_qualification_source": "docs/backlinks/batch-102-editorial-quality-and-podcast-verification.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1468",
+      "channel": "A2Z Dev Center",
+      "channel_group": "a2zdevcenter.com",
+      "intake_url": "https://a2zdevcenter.com/write-for-us/",
+      "intake_host": "a2zdevcenter.com",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify recent genuine contributor bylines, raw anchors, outbound-link quality and rights; only owner-authored substantive case study, not placement-driven content.",
+      "source_evidence": "Native FAQ explicitly states publication is free, sponsored placements are not sold, and relevant accepted articles can include contextual and followed author attribution. Requires original exclusive technical work of at least 1300 words; publisher is a development agency.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native FAQ explicitly states publication is free, sponsored placements are not sold, and relevant accepted articles can include contextual and followed author attribution. Requires original exclusive technical work of at least 1300 words; publisher is a development agency.",
+      "evidence_urls": [
+        "https://a2zdevcenter.com/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1469",
+      "channel": "Write For Us Technology",
+      "channel_group": "writeforustechnology.co.uk",
+      "intake_url": "https://www.writeforustechnology.co.uk/",
+      "intake_host": "writeforustechnology.co.uk",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify real recent technical authors, free editorial terms, raw rel, publisher ownership and outbound-link neighborhood; avoid paid or link-first placements.",
+      "source_evidence": "Native FAQ distinguishes free substantive editorial contributions from paid brand/client placements, permits relevant documentation or project references, and rejects unedited generated articles. Publisher name and contact emphasize guest posting; editorial independence unverified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native FAQ distinguishes free substantive editorial contributions from paid brand/client placements, permits relevant documentation or project references, and rejects unedited generated articles. Publisher name and contact emphasize guest posting; editorial independence unverified.",
+      "evidence_urls": [
+        "https://www.writeforustechnology.co.uk/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1470",
+      "channel": "FlowStack",
+      "channel_group": "flowstack.space",
+      "intake_url": "https://flowstack.space/write-for-us/",
+      "intake_host": "flowstack.space",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check editorial versus commercial terms, published contributor anchors and quality; no link insertion request primarily for SEO.",
+      "source_evidence": "Agency blog accepts original technical articles of at least 1000 words, up to two relevant self-site references, and suggestions for useful references in existing posts. Price and rel not stated; explicit link insertion policy warrants caution.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Agency blog accepts original technical articles of at least 1000 words, up to two relevant self-site references, and suggestions for useful references in existing posts. Price and rel not stated; explicit link insertion policy warrants caution.",
+      "evidence_urls": [
+        "https://flowstack.space/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1471",
+      "channel": "Technology IC",
+      "channel_group": "technologyic.com",
+      "intake_url": "https://www.technologyic.com/write-for-us/",
+      "intake_host": "technologyic.com",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm editorial fee, recent contributor examples, actual rel and relevance; only genuine reader-first article.",
+      "source_evidence": "Native contribution policy permits useful external references by editorial discretion, requires accurate credentials, original technical content, image rights and commercial disclosure. Explicitly rejects backlink-only articles and accepts appropriately disclosed sponsored content separately.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native contribution policy permits useful external references by editorial discretion, requires accurate credentials, original technical content, image rights and commercial disclosure. Explicitly rejects backlink-only articles and accepts appropriately disclosed sponsored content separately.",
+      "evidence_urls": [
+        "https://www.technologyic.com/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1472",
+      "channel": "Portal99",
+      "channel_group": "portal99.in",
+      "intake_url": "https://portal99.in/write-for-us",
+      "intake_host": "portal99.in",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify free status, contradictory byline rules, editorial and outbound-link quality and raw anchor evidence; no placement-first contribution.",
+      "source_evidence": "Native business directory blog markets backlinks, conditionally promises one followed self-site link but reserves right to remove it or use nofollow. Author-bio statements conflict across the page. Fee not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native business directory blog markets backlinks, conditionally promises one followed self-site link but reserves right to remove it or use nofollow. Author-bio statements conflict across the page. Fee not established.",
+      "evidence_urls": [
+        "https://portal99.in/write-for-us"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1473",
+      "channel": "RISC-V / Linux",
+      "channel_group": "riscv-linux.com",
+      "intake_url": "https://riscv-linux.com/contact/",
+      "intake_host": "riscv-linux.com",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Require substantive architecture-specific or Linux-relevant story and genuine project fit; confirm recent peer coverage, raw anchors and fees.",
+      "source_evidence": "Native contact page invites news tips, interviews and supporting sources from developers and researchers. Scope centers on RISC-V and Linux; no fee or author link guarantee stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native contact page invites news tips, interviews and supporting sources from developers and researchers. Scope centers on RISC-V and Linux; no fee or author link guarantee stated.",
+      "evidence_urls": [
+        "https://riscv-linux.com/contact/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1474",
+      "channel": "HOBA Business Transformation Podcast",
+      "channel_group": "hoba.tech",
+      "intake_url": "https://hoba.tech/podcast/suggest-a-guest/",
+      "intake_host": "hoba.tech",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Only consider confirmed free editorial invitation with genuine relevant experience; exclude paid features from backlink acquisition; owner consent before application.",
+      "source_evidence": "Official guest intake explicitly combines selective editorial interviews and paid sponsored packages; guest appearance is not automatically free. Targets leaders, founders and practitioners with business transformation expertise.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official guest intake explicitly combines selective editorial interviews and paid sponsored packages; guest appearance is not automatically free. Targets leaders, founders and practitioners with business transformation expertise.",
+      "evidence_urls": [
+        "https://hoba.tech/podcast/suggest-a-guest/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1475",
+      "channel": "dnSpy-branded contributor site",
+      "channel_group": "dnspy.org",
+      "intake_url": "https://dnspy.org/write-for-us/",
+      "intake_host": "dnspy.org",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Exclude on observed outbound-link quality and scope grounds; do not treat this site as the official upstream dnSpy project.",
+      "source_evidence": "Native contributor page offers website bio links for .NET reverse-engineering articles, but the retrieved footer contains numerous unrelated gambling-linked destinations on unrelated domains. Official upstream affiliation not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native contributor page offers website bio links for .NET reverse-engineering articles, but the retrieved footer contains numerous unrelated gambling-linked destinations on unrelated domains. Official upstream affiliation not established.",
+      "evidence_urls": [
+        "https://dnspy.org/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1476",
+      "channel": "TL;WL podcast guide",
+      "channel_group": "gettlwl.com",
+      "intake_url": "https://gettlwl.com/best-podcasts/software-engineers",
+      "intake_host": "gettlwl.com",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Deduplicate linked shows against register and inspect actual publisher guest policies; do not count a roundup mention as an earned backlink.",
+      "source_evidence": "Native 2026 roundup lists engineering podcast websites and source-specific podcast ratings, including Developer Voices and Changelog. Secondary discovery resource, not evidence of a guest intake on listed shows.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native 2026 roundup lists engineering podcast websites and source-specific podcast ratings, including Developer Voices and Changelog. Secondary discovery resource, not evidence of a guest intake on listed shows.",
+      "evidence_urls": [
+        "https://gettlwl.com/best-podcasts/software-engineers"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1477",
+      "channel": "David Hodder newsletter guide",
+      "channel_group": "davidhodder.com",
+      "intake_url": "https://www.davidhodder.com/emailnewslettersfordesignersdevelopers/",
+      "intake_host": "davidhodder.com",
+      "source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Use only as historical seed discovery; verify current domains, aliases, newsletter activity and native submission policies individually.",
+      "source_evidence": "Native historical curated article links design, frontend, UX and technology newsletters. Published approximately 2018; multiple legacy services and destinations may be inactive.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native historical curated article links design, frontend, UX and technology newsletters. Published approximately 2018; multiple legacy services and destinations may be inactive.",
+      "evidence_urls": [
+        "https://www.davidhodder.com/emailnewslettersfordesignersdevelopers/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-103-editorial-policies-and-discovery-quality.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]

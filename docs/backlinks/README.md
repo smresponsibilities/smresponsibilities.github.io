@@ -209,3 +209,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 101: technical editorial and showcase eligibility](batch-101-technical-editorial-and-showcase-eligibility.md): ten native screens, founder and contributor intake, stale search policy correction, framework-specific exclusion.
 
 - [Batch 102: editorial quality and podcast verification](batch-102-editorial-quality-and-podcast-verification.md): ten native source screens, free editorial, real peer destinations, podcast integrity and scope gates.
+
+- [Batch 103: editorial policies and discovery quality](batch-103-editorial-policies-and-discovery-quality.md): ten screens, free editorial policy, mixed commercial routes, outbound-quality exclusion and secondary discovery controls.
