@@ -251,3 +251,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 121: developer editorial](batch-121-developer-editorial.md): 5 distinct publisher routes, explicit author-link policy and access conflict.
 
 - [Batch 122: developer writing programs](batch-122-developer-writing-programs.md): 4 new indexed policy screens.
+
+- [Batch 123: technical contributor programs](batch-123-technical-contributor-programs.md): 10 new policy screens, author-link evidence, free versus paid editorial distinction and one retrieval blocker.
