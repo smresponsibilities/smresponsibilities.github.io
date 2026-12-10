@@ -245,3 +245,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 118: university editorial](batch-118-university-editorial.md): 1 first-party policy screens, human-authorship and membership gates.
 
 - [Batch 119: technical editorial screening](batch-119-technical-editorial-screening.md): 7 policy screens.
+
+- [Batch 120: engineering societies](batch-120-engineering-societies.md)
