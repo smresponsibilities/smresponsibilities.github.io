@@ -197,3 +197,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 95: Linux and Android ecosystem policies](batch-95-linux-and-android-ecosystem-policies.md): 9 new screens, R280 policy update, release tracking, ecosystem governance and aggregation controls.
 
 - [Batch 96: language editorial and podcast programs](batch-96-language-editorial-and-podcast-programs.md): 11 screens, personal website and original-blog attribution policies, shared publisher grouping and editorial restrictions.
+
+- [Batch 97: developer podcasts and author attribution](batch-97-developer-podcasts-and-author-attribution.md): 10 screens, explicit followed-link policies, guest applications and nonpromotional editorial controls.
