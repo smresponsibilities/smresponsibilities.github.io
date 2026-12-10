@@ -219,3 +219,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 106: Indian OSS and technical editorial](batch-106-indian-oss-and-technical-editorial.md): ten native source screens, India-linked OSS index, article-only citation policy, editorial and ecosystem scope gates.
 
 - [Batch 107: community and editorial screening](batch-107-community-and-editorial-screening.md): ten screens, FOSSRadar submission revalidation, shared showcase grouping and editorial-quality gates.
+
+- [Batch 108: community and security editorial](batch-108-community-and-security-editorial.md): ten native screens, free editorial attribution, Linux Foundation grouping, Indian community and scope gates.
