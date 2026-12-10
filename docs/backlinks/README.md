@@ -247,3 +247,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 119: technical editorial screening](batch-119-technical-editorial-screening.md): 7 policy screens.
 
 - [Batch 120: engineering societies](batch-120-engineering-societies.md)
+
+- [Batch 121: developer editorial](batch-121-developer-editorial.md): 5 distinct publisher routes, explicit author-link policy and access conflict.
