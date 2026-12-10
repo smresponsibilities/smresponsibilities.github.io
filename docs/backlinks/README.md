@@ -179,3 +179,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 86: desktop and extension review policies](batch-86-desktop-and-extension-review-policies.md): 21 screens, explicit free review routes, paid and badge exclusions, automated profile distinctions.
 
 - [Batch 87: newsletter and independent project curation](batch-87-newsletter-and-independent-project-curation.md): 13 screens, free project and contributor routes, scope distinctions and secondary-source controls.
+
+- [Batch 88: open-source and directory policy](batch-88-open-source-and-directory-policy.md): 13 screens, free ordinary-link policy, paid/nofollow and geographic exclusions, discovery-only catalogs.
