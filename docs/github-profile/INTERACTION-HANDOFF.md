@@ -24,3 +24,7 @@ Merge this website PR first and verify deployment, then merge the profile PR. Pr
 ## Verified first implementation checkpoint
 
 Commit `bfed45a8e8bb06ed8363a3f9306af36e8df1d7e3`: [browser run 48665943890](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48665943890) passed 2 reducer tests, all 47 physical keyboard activations and 47 deep links, and all ten desktop and mobile views. [20 screenshot proofs](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48665943890/artifacts/16465536047). Profile asset integrity [run 48665960646](https://github.com/smresponsibilities/smresponsibilities/actions/runs/48665960646) passed. A follow-up browser test expands acceptance to pointer, touch, effect links and pointer cancellation; certify its exact HEAD separately.
+
+## Pointer regression discovery and correction
+
+Expanded browser run [48666291231](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48666291231) uncovered a real standalone-page issue: the Kanto bezel key was intercepted by the main screen glass. The standalone document did not have the `device-native` scope, including its border-box sizing and contrast rules; screen padding expanded beyond the declared aperture. Apply the existing scope and a standalone shell theme, with no artwork or geometry changes. Re-run the full browser matrix on the corrected head; do not mark pointer/touch acceptance complete until it passes.
