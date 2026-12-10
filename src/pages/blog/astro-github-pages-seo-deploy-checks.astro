@@ -1,0 +1,21 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const title = "Why My Astro Build Passed Before GitHub Pages Could Deploy";
+const description = "Trace an Astro GitHub Pages release from local build to SEO audit and public verification, using a canonical and social metadata regression.";
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: title, description, url, datePublished: '2026-12-10',
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+};
+const example = "npm run build\ncurl -fsSL \"$PUBLIC_ARTICLE_URL\" -o /tmp/public-article.html";
+---
+<EditorialShell title={title} description={description} heading={title} intro={"The first version of my business-card tool lived under Astro\u2019s public directory. It could be served as HTML, but it still had to pass the repository\u2019s rules for canonical URLs and social previews."} eyebrow="Engineering notes" structuredData={structuredData}>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-10">December 10, 2026</time></p>
+  <section><h2>Run the same checks as CI</h2><p>A static public file does not inherit an Astro layout. Check the actual built HTML. In this case the audit caught canonical metadata and missing social tags. The publisher needs one canonical for the route, an Open Graph URL that agrees with it, and the required site and card fields.</p></section>
+<section><h2>Confirm that discovery works</h2><p>Follow the internal links from the homepage or a reachable hub. Confirm that the new route appears in the sitemap and the metadata uses the public origin. A relative link can work in a preview and still leave the public canonical wrong.</p></section>
+<section><h2>Verify the public response</h2><p>Tie the deploy check to the exact commit. Fetch the public route and check for a marker from the release, such as its canonical or unique heading. A 200 alone can be an older copy. In this project the workflow also checks the expected social image and representative tool assets.</p></section>
+  <pre><code>{example}</code></pre>
+  <p>Read the <a href="https://github.com/smresponsibilities/smresponsibilities.github.io/commit/d45da7f">Original metadata repair</a> and see <a href="/blog/test-browser-image-uploads-stay-local/">how I verify the browser file workflow</a>.</p>
+</EditorialShell>

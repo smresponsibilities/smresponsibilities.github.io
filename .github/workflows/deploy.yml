@@ -95,3 +95,5 @@ jobs:
           verify blog/how-to-animate-linkedin-business-card/ 'How to share both sides'
           verify blog/building-linkedin-business-card-animator/ 'Building a LinkedIn Business Card Animator'
           verify blog/test-browser-image-uploads-stay-local/ 'How I test that browser image files stay local'
+          verify blog/update-published-content-cloudflare-d1/ "How to Update Published Content Safely in Cloudflare D1"
+          verify blog/astro-github-pages-seo-deploy-checks/ "Why My Astro Build Passed Before GitHub Pages Could Deploy"
