@@ -53,3 +53,7 @@ From a clean skill checkout run `python scripts/run_native_suite.py --expected-h
 ## V29 byte snapshot hardening
 
 The Python approved-delivery input snapshot reader now opens once, rejects non-regular descriptors, and bounds reading to the existing 1,000,000-byte limit. It preserves exact input bytes for independent pin and later JSON checks. Symlinks to regular files remain allowed; trusted private directories and manual review remain necessary. See [V29-RESULTS.md](V29-RESULTS.md) for reader-only Linux evidence; actual artifact integration is a separate gate.
+
+## V31 exact PDF-to-preview binding
+
+Verification now additionally checks the real PDF page count and exact 2x RGB PNG pixel equality for every corresponding page. Omitted, substituted, swapped, blank, malformed or extra previews fail even if the unsigned manifest has matching file hashes. Reverify in a compatible PyMuPDF rendering environment; rendering differences may require rebuilding and renewed review. This does not authenticate the manifest or certify visual quality. Run `python scripts/test_preview_binding.py` for the actual synthetic end-to-end regression; see [V31-RESULTS.md](V31-RESULTS.md). Never edit a manifest to bypass verification.

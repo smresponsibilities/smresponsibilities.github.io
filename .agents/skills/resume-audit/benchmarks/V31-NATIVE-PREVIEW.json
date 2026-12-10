@@ -1,0 +1,156 @@
+{
+  "protocol": "Authored synthetic native end-to-end CLI challenge, frozen script before original execution and unchanged for candidate.",
+  "base": "dac801cf2e3ccad44ca7f7b7a3dc141fa78bf482",
+  "baseline": {
+    "count": 8,
+    "failed": 6,
+    "rows": [
+      {
+        "id": "clean",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "id": "omitted-page-preview",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "id": "duplicate-preview",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "id": "swapped-previews",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "id": "blank-preview",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "id": "invalid-preview-format",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "id": "ordinary-hash-mismatch",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "extra-preview",
+        "expectedExit": 1,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": false
+      }
+    ]
+  },
+  "final": {
+    "count": 8,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "clean",
+        "expectedExit": 0,
+        "actualExit": 0,
+        "status": "REVIEW REQUIRED",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "id": "omitted-page-preview",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "duplicate-preview",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "swapped-previews",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "blank-preview",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "invalid-preview-format",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "ordinary-hash-mismatch",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      },
+      {
+        "id": "extra-preview",
+        "expectedExit": 1,
+        "actualExit": 1,
+        "status": "FAIL",
+        "reason": "bundle-hash-mismatch",
+        "pass": true
+      }
+    ]
+  },
+  "historicalRegression": {
+    "before": {
+      "build": "14/14",
+      "approvedDelivery": "14/14",
+      "docxSelftest": "12/12"
+    },
+    "after": {
+      "build": "14/14",
+      "approvedDelivery": "14/14",
+      "docxSelftest": "12/12"
+    }
+  }
+}

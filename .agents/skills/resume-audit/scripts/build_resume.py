@@ -242,15 +242,47 @@ def build(source, output, max_pages=1, paper='letter'):
     return {'status': 'REVIEW REQUIRED', 'pages': pages, 'checks': checks, 'flags': [], 'visual_review': 'NOT TESTED'}
 
 
+def previews_match_pdf(output, pages):
+    # Bind every visual review image to the corresponding actual PDF page.
+    # Generated Letter/A4 pages and 2x RGB previews have bounded dimensions.
+    try:
+        with fitz.open(output / 'resume.pdf') as doc:
+            if not doc.is_pdf or doc.needs_pass or len(doc) != pages:
+                return False
+            for i, page in enumerate(doc, 1):
+                if not (0 < page.rect.width <= 1000 and 0 < page.rect.height <= 1000):
+                    return False
+                rendered = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
+                path = output / f'page-{i}.png'
+                if path.stat().st_size > 25_000_000:
+                    return False
+                with path.open('rb') as handle:
+                    header = handle.read(24)
+                if (len(header) != 24 or header[:8] != b'\x89PNG\r\n\x1a\n' or header[12:16] != b'IHDR'
+                        or int.from_bytes(header[16:20], 'big') != rendered.width
+                        or int.from_bytes(header[20:24], 'big') != rendered.height):
+                    return False
+                preview = fitz.Pixmap(str(path))
+                if (preview.width != rendered.width or preview.height != rendered.height
+                        or preview.n != 3 or preview.alpha or preview.samples != rendered.samples):
+                    return False
+        return True
+    except (OSError, RuntimeError, ValueError):
+        return False
+
+
 def verify_bundle(source, output):
     source, output = private(source), private(output)
     manifest = json.loads((output / 'delivery.json').read_text(encoding='utf-8'))
     pages = manifest['pages']
+    if type(pages) is not int or not 1 <= pages <= 10:
+        return {'status': 'FAIL', 'visual_review': 'NOT TESTED'}
     names = {'resume.docx', 'resume.pdf'} | {f'page-{i}.png' for i in range(1, pages + 1)}
-    ok = (manifest['schema'] == 1 and 1 <= pages <= 10 and set(manifest['files']) == names and
+    ok = (manifest['schema'] == 1 and set(manifest['files']) == names and
           {p.name for p in output.iterdir()} == names | {'delivery.json'} and
-          sha(source) == manifest['source_sha256'] and all(sha(output / name) == digest for name, digest in manifest['files'].items()))
-    return {'status': 'HASH MATCH' if ok else 'FAIL', 'visual_review': 'NOT TESTED', 'limitations': 'Hashes bind the bundle; they do not authenticate the manifest or certify visual quality.'}
+          sha(source) == manifest['source_sha256'] and all(sha(output / name) == digest for name, digest in manifest['files'].items())
+          and previews_match_pdf(output, pages))
+    return {'status': 'HASH MATCH' if ok else 'FAIL', 'visual_review': 'NOT TESTED', 'limitations': 'Hashes and exact PDF-to-preview pixels bind the bundle; they do not authenticate the manifest or certify visual quality. Reverify in a compatible render environment.'}
 
 
 def main():
