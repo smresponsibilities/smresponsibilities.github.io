@@ -203,3 +203,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 98: developer interviews and documentation editorial](batch-98-developer-interviews-and-documentation.md): ten native screens, free guest policy, followed-link editorial claim, documentation scope and recording-release controls.
 
 - [Batch 99: editorial policy and developer-tool interviews](batch-99-editorial-policy-and-devtool-interviews.md): ten screens, real peer destinations, free followed policy, paid and nofollow exclusions and secondary discovery controls.
+
+- [Batch 100: OSS discovery and guest policies](batch-100-oss-discovery-and-guest-policies.md): ten source screens, explicit free guest and editorial policies, dataset and secondary discovery controls.
