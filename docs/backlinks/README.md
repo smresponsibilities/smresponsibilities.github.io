@@ -221,3 +221,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 107: community and editorial screening](batch-107-community-and-editorial-screening.md): ten screens, FOSSRadar submission revalidation, shared showcase grouping and editorial-quality gates.
 
 - [Batch 108: community and security editorial](batch-108-community-and-security-editorial.md): ten native screens, free editorial attribution, Linux Foundation grouping, Indian community and scope gates.
+
+- [Batch 109: OSS and testing editorial](batch-109-oss-and-testing-editorial.md): ten native screens, 17-star OSS eligibility, author-link and copyright restrictions, paid placement exclusions.
