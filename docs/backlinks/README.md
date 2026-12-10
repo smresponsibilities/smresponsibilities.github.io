@@ -227,3 +227,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 110: technical editorial and repository discovery](batch-110-technical-editorial-and-repository-discovery.md): ten native screens, free author attribution policy, contributor rights and 100-star repository discovery gate.
 
 - [Batch 111: UX and OSS contribution](batch-111-ux-and-oss-contribution.md): ten native screens, UX author attribution, nofollow and joint copyright restrictions, OSS directory eligibility.
+
+- [Batch 112: specialist technical editorial](batch-112-specialist-technical-editorial.md): ten native screens, free AI editorial route, technical author attribution and scope/quality gates.
