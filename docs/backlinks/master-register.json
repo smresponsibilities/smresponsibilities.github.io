@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-10",
-  "source_head": "e63213bb7230c39fc5835bb8fdbeec4cf567eda3",
+  "source_head": "1fa0cc82009e415685f5bbdeca96409b29ac83f0",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1345,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice).",
-    "normalized_channel_groups": 1287,
+    "extracted_route_records": 1356,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call).",
+    "normalized_channel_groups": 1298,
     "states": {
       "qualification_pending": 332,
       "owner_review": 12,
-      "distribution_or_low_seo_priority": 111,
-      "excluded_current_route": 182,
-      "editorial_hold": 332,
-      "research_only": 314,
-      "execution_blocked": 59,
+      "distribution_or_low_seo_priority": 112,
+      "excluded_current_route": 183,
+      "editorial_hold": 338,
+      "research_only": 315,
+      "execution_blocked": 61,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -3943,6 +3943,39 @@
     ],
     "bssw.io": [
       "R1345"
+    ],
+    "software.ac.uk": [
+      "R1346"
+    ],
+    "society-rse.org": [
+      "R1347"
+    ],
+    "sq-mag.com": [
+      "R1348"
+    ],
+    "thetesttribe.com": [
+      "R1349"
+    ],
+    "softwaretestingportal.com": [
+      "R1350"
+    ],
+    "quality-matters.org": [
+      "R1351"
+    ],
+    "agilitest.com": [
+      "R1352"
+    ],
+    "tryqa.com": [
+      "R1353"
+    ],
+    "testmuai.com": [
+      "R1354"
+    ],
+    "testingexperience.media": [
+      "R1355"
+    ],
+    "research-software-directory.org": [
+      "R1356"
     ]
   },
   "records": [
@@ -27551,6 +27584,229 @@
       "new_acquisition": false,
       "qualification": "Official scientific software resource hub covers CI, testing and reproducibility. Guessed contribute page was inaccessible; public homepage shows contact but no verified open editorial intake. Target: Research software only.",
       "latest_qualification_source": "docs/backlinks/batch-90-open-source-catalogs-and-contributor-status.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1346",
+      "channel": "Institute for Research Software (formerly SSI)",
+      "channel_group": "software.ac.uk",
+      "intake_url": "https://www.software.ac.uk/news-events-blogs/write-blog-or-run-event",
+      "intake_host": "software.ac.uk",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Confirm current native intake after rebrand, genuine research software relevance and peer links.",
+      "source_evidence": "Indexed official contributor policy invites research-software blog posts and guides; direct retrieval failed. Society newsletter confirms institute rebrand.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed official contributor policy invites research-software blog posts and guides; direct retrieval failed. Society newsletter confirms institute rebrand. Target: Research software engineering.",
+      "evidence_urls": [
+        "https://www.software.ac.uk/news-events-blogs/write-blog-or-run-event"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1347",
+      "channel": "Society of Research Software Engineering",
+      "channel_group": "society-rse.org",
+      "intake_url": "https://society-rse.org/calling-for-newsletter-submissions/",
+      "intake_host": "society-rse.org",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Confirm member eligibility and a substantive research-software angle; inspect peer raw anchors.",
+      "source_evidence": "Official newsletter form solicits member content; November 2026 issue links externally to University of Manchester research IT and DisCouRSE. Membership and RSE scope matter; raw rel unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official newsletter form solicits member content; November 2026 issue links externally to University of Manchester research IT and DisCouRSE. Membership and RSE scope matter; raw rel unknown. Target: Research software engineering.",
+      "evidence_urls": [
+        "https://society-rse.org/calling-for-newsletter-submissions/",
+        "https://society-rse.org/november-2026-newsletter/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1348",
+      "channel": "SQ Mag",
+      "channel_group": "sq-mag.com",
+      "intake_url": "https://www.sq-mag.com/call-for-articles/",
+      "intake_host": "sq-mag.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Confirm a new deadline or rolling blog intake and link policy before proposing anything.",
+      "source_evidence": "Modern Software Quality March 2027 edition invites 6,000–10,000 character original articles and short author biography; stated deadline 30 November 2026 has passed despite open-call banner.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Modern Software Quality March 2027 edition invites 6,000–10,000 character original articles and short author biography; stated deadline 30 November 2026 has passed despite open-call banner. Target: Cross-platform testing case study.",
+      "evidence_urls": [
+        "https://www.sq-mag.com/call-for-articles/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1349",
+      "channel": "The Test Tribe",
+      "channel_group": "thetesttribe.com",
+      "intake_url": "https://www.thetesttribe.com/write-for-tribe/",
+      "intake_host": "thetesttribe.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "distribution_or_low_seo_priority",
+      "peer_evidence": null,
+      "next_gate": "Only human-authored genuine testing knowledge for readership, not followed-link acquisition.",
+      "source_evidence": "Editorial review of original practical testing articles (minimum 1,000 words); permits one nofollow backlink at discretion, disallows promotion and discourages AI-written posts.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Editorial review of original practical testing articles (minimum 1,000 words); permits one nofollow backlink at discretion, disallows promotion and discourages AI-written posts. Target: Native desktop testing lessons.",
+      "evidence_urls": [
+        "https://www.thetesttribe.com/write-for-tribe/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1350",
+      "channel": "Software Testing Portal",
+      "channel_group": "softwaretestingportal.com",
+      "intake_url": "https://www.softwaretestingportal.com/write-for-us/",
+      "intake_host": "softwaretestingportal.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Develop a reproducible nonpromotional case study; verify author attribution and peer link policy, fee not stated.",
+      "source_evidence": "Native policy invites practical CI/CD, regression and Playwright contributions via topic proposal; expressly rejects link-building and promotional articles. Existing Playwright tutorial establishes topical fit.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native policy invites practical CI/CD, regression and Playwright contributions via topic proposal; expressly rejects link-building and promotional articles. Existing Playwright tutorial establishes topical fit. Target: OmniScrobbler browser regression methodology.",
+      "evidence_urls": [
+        "https://www.softwaretestingportal.com/write-for-us/",
+        "https://www.softwaretestingportal.com/playwright-testing-agents-tutorial/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1351",
+      "channel": "Quality Matters",
+      "channel_group": "quality-matters.org",
+      "intake_url": "https://www.quality-matters.org/index.php?page=write-for-qm",
+      "intake_host": "quality-matters.org",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Read current editorial kit and issue archive; establish current intake and author links.",
+      "source_evidence": "SEETB-backed testing magazine invites proposals based on author's own testing experience; editorial kit linked. Fees, link attributes and current issue schedule not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "SEETB-backed testing magazine invites proposals based on author's own testing experience; editorial kit linked. Fees, link attributes and current issue schedule not established. Target: Cross-platform QA and accessibility validation.",
+      "evidence_urls": [
+        "https://www.quality-matters.org/index.php?page=write-for-qm"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1352",
+      "channel": "Agilitest",
+      "channel_group": "agilitest.com",
+      "intake_url": "https://www.agilitest.com/guest-author-program",
+      "intake_host": "agilitest.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check published guest profiles for actual portfolio anchors and fee policy; propose practical original work only.",
+      "source_evidence": "Original nonpromotional testing and automation articles invited; publisher creates author profile with social links, author retains copyright. No portfolio link or free intake guarantee stated.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Original nonpromotional testing and automation articles invited; publisher creates author profile with social links, author retains copyright. No portfolio link or free intake guarantee stated. Target: DIYPets native UI regression evidence.",
+      "evidence_urls": [
+        "https://www.agilitest.com/guest-author-program"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1353",
+      "channel": "Try QA",
+      "channel_group": "tryqa.com",
+      "intake_url": "https://tryqa.com/write-for-us/",
+      "intake_host": "tryqa.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Exclude as free backlink route; no payment or copyright transfer without separate owner decision.",
+      "source_evidence": "Ordinary paid-to-author tutorials forbid author/company website backlinks; links only in paid guest posts. Publisher requires full copyright transfer.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Ordinary paid-to-author tutorials forbid author/company website backlinks; links only in paid guest posts. Publisher requires full copyright transfer. Target: Testing tutorials.",
+      "evidence_urls": [
+        "https://tryqa.com/write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1354",
+      "channel": "TestMu AI (formerly LambdaTest)",
+      "channel_group": "testmuai.com",
+      "intake_url": "https://www.testmuai.com/testmu-write-for-us/",
+      "intake_host": "testmuai.com",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Dedup legacy LambdaTest brand, confirm current editorial terms and author/peer links; no promised rewards.",
+      "source_evidence": "Official guest blogger program accepts Playwright, Selenium, mobile testing and CI/CD topics; rewards and newsletter distribution described. Website-link terms not established.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Official guest blogger program accepts Playwright, Selenium, mobile testing and CI/CD topics; rewards and newsletter distribution described. Website-link terms not established. Target: OmniScrobbler cross-browser CI methodology.",
+      "evidence_urls": [
+        "https://www.testmuai.com/testmu-write-for-us/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1355",
+      "channel": "Testing Experience",
+      "channel_group": "testingexperience.media",
+      "intake_url": "https://www.testingexperience.media/submit",
+      "intake_host": "testingexperience.media",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Verify fee, rights, author website links and current issue before creating a minimal shared folder; no personal data shared.",
+      "source_evidence": "Live magazine submission form requires LinkedIn profile, description and shared article folder with photo and PDF/DOCX; publisher identified as trendig technology services GmbH.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Live magazine submission form requires LinkedIn profile, description and shared article folder with photo and PDF/DOCX; publisher identified as trendig technology services GmbH. Target: DIYPets Windows/macOS/Linux release validation.",
+      "evidence_urls": [
+        "https://www.testingexperience.media/submit"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "latest_qualification_date": "2026-12-10"
+    },
+    {
+      "id": "R1356",
+      "channel": "Research Software Directory",
+      "channel_group": "research-software-directory.org",
+      "intake_url": "https://research-software-directory.org/",
+      "intake_host": "research-software-directory.org",
+      "source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify specific registry eligibility and actual research use; do not claim ordinary consumer apps qualify.",
+      "source_evidence": "Research-focused registry from Netherlands eScience Center and Helmholtz promotes citations and research software reuse; not a general app listing. research-software.dev is a related project domain, not counted separately.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Research-focused registry from Netherlands eScience Center and Helmholtz promotes citations and research software reuse; not a general app listing. research-software.dev is a related project domain, not counted separately. Target: Research software only.",
+      "evidence_urls": [
+        "https://research-software-directory.org/",
+        "https://www.research-software.dev/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-91-testing-and-research-software-editorial.md",
       "latest_qualification_date": "2026-12-10"
     }
   ]
