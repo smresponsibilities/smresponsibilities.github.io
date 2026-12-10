@@ -175,3 +175,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 84: independent web and editorial ownership](batch-84-independent-web-and-editorial-ownership.md): 13 opened routes, strict editorial exclusions, community and aggregate distinctions, Condé Nast group consolidation.
 
 - [Batch 85: aviation trade and editorial policies](batch-85-aviation-trade-editorial-policies.md): 10 screens, free author bio policy, editorial nofollow and paid/scope exclusions.
+
+- [Batch 86: desktop and extension review policies](batch-86-desktop-and-extension-review-policies.md): 21 screens, explicit free review routes, paid and badge exclusions, automated profile distinctions.
