@@ -45,3 +45,7 @@ Reproduce native unit tests with `cd scripts && python -m unittest test_approval
 ## V27 native regression runner
 
 From a clean skill checkout run `python scripts/run_native_suite.py --expected-head FULL_EXPECTED_SHA` to execute the local 28-script minimum test set and discovered additional tests. Supply a separately retained SHA; `--only` is partial. Review individual script output for assertion counts or skips. See [V27-RESULTS.md](V27-RESULTS.md) for actual partial native execution and remaining gates; process exit-zero is not a release certificate.
+
+## V28 source approval input policy
+
+`source_gate_cli.mjs` now requires a regular UTF-8 JSON object file, at most 1,000,000 bytes per ledger/source; malformed input exits 2 (NOT TESTED), and invalid approved content exits 1 (FAIL). Lone surrogates and U+FFFE/U+FFFF are not allowed in approved source text. Both non-PASS states block public delivery. The mandatory native runner now includes 29 test scripts. See [V28-RESULTS.md](V28-RESULTS.md) for exact native gate results; full Python delivery and visual verification remain separate gates.

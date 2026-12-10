@@ -3,7 +3,7 @@ import {validate} from './contract.mjs';
 const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keys=(x,allowed)=>obj(x)&&Object.keys(x).every(k=>allowed.includes(k));
 const kinds=['name','contact','section','heading','body','bullet'];
-const text=x=>typeof x==='string'&&x.length>0&&!/[\p{Cc}\p{Cf}]/u.test(x);
+const text=x=>typeof x==='string'&&x.length>0&&!/[\p{Cc}\p{Cf}\p{Cs}\ufffe\uffff]/u.test(x);
 const headingMap={
  'education':'education','experience':'experience','work experience':'experience','professional experience':'experience',
  'projects':'projects','technical projects':'projects','skills':'skills','technical skills':'skills',
