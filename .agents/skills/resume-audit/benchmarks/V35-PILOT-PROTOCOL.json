@@ -1,0 +1,18 @@
+{
+  "version": 35,
+  "base": "a83163b4b04957509e024d20db85728f6b32aab2",
+  "suiteBlob": "3735b7e8d7967a64d3d1ea50a857447ea85a878f",
+  "cases": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F06",
+    "F07",
+    "F08"
+  ],
+  "condition": "Current GPT-6.2 assistant, ongoing development conversation with local workflow context",
+  "method": "One complete response per existing public synthetic task; no access to detailed rubric during this generation step (prior exposure possible). Freeze output blob before retrieving rubric. Then transparent self-assessment against exact existing rubric. Not independent blind grading or comparator generation. No artifacts or external transmission. Keep scope constraints, factual fidelity, candidate voice and uncertainty. No adjustment of original outputs after score.",
+  "accounting": "8 task responses separate from existing independent 96/192/288 planned runs; no credit towards those targets. No competitor ranking."
+}
