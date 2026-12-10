@@ -233,3 +233,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 113: editorial reconciliation](batch-113-editorial-reconciliation.md)
 
 - [Batch 114: engineering and student editorial](batch-114-engineering-and-student-editorial.md): ten native screens, human-authorship and copyright gates, paid-placement exclusion.
+
+- [Batch 115: engineering publisher policies](batch-115-engineering-publisher-policy.md): seven screens, contributor compensation versus paid placement, invitation restrictions and ownership grouping.
