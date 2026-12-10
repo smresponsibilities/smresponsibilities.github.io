@@ -28,3 +28,7 @@ Commit `bfed45a8e8bb06ed8363a3f9306af36e8df1d7e3`: [browser run 48665943890](htt
 ## Pointer regression discovery and correction
 
 Expanded browser run [48666291231](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/48666291231) uncovered a real standalone-page issue: the Kanto bezel key was intercepted by the main screen glass. The standalone document did not have the `device-native` scope, including its border-box sizing and contrast rules; screen padding expanded beyond the declared aperture. Apply the existing scope and a standalone shell theme, with no artwork or geometry changes. Re-run the full browser matrix on the corrected head; do not mark pointer/touch acceptance complete until it passes.
+
+## Direct-entry and share links
+
+Use `dexSection=MOVES&dexItem=PRODUCTIVITY+CALLER&dexPage=1` for a named entry and facts page; omit the item to open a section. Invalid names/pages fall back to menu. Action demos take precedence and closed devices ignore selection. The standalone share link tracks the current selection, generation and readable view, not power/lock or transient animations. Newly approved roster names absent from bundled content may not resolve before refresh. Tests cover all bundled entries and pages, invalid inputs and ten browser share-link checks. Original art untouched.
