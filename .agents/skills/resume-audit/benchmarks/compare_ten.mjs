@@ -1,9 +1,11 @@
 // Paired comparison after existing blind score verification; no generation or grading.
 import {score} from './blind_eval.mjs';
-export function compareTen(plan,submissions,packet,grades,local='local-v18'){
+export function compareTen(plan,submissions,packet,grades,local=undefined){
  const out=score(plan,submissions,packet,grades);
  const ids=plan.conditions.map(c=>c.id);
- if(ids.length!==12||!ids.includes(local)||local==='baseline')throw Error('expected-ten-competitors');
+ const candidates=plan.conditions.filter(c=>/^local-v[1-9][0-9]*$/.test(c.id)&&c.repository==='https://github.com/smresponsibilities/smresponsibilities.github.io'&&c.entry==='.agents/skills/resume-audit/SKILL.md');
+ if(ids.length!==12||candidates.length!==1||(local!==undefined&&local!==candidates[0].id))throw Error('expected-ten-competitors-and-one-local');
+ local=candidates[0].id;
  const key=r=>JSON.stringify([r.caseId,r.repeat]);
  const localRows=new Map(out.rows.filter(r=>r.condition===local).map(r=>[key(r),r]));
  const pairs=ids.filter(id=>id!==local).map(id=>{

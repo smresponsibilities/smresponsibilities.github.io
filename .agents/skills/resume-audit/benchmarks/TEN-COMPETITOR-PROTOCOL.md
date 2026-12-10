@@ -28,3 +28,7 @@ node benchmarks/compare_ten_cli.mjs /private/plan.json /private/submissions.json
 
 
 **V30 plan pin (required):** The prepare command prints `planSha256`. A separate operator must review the intended suite, versions and assignment plan and retain that exact SHA-256 independently before generation. Set `RESUME_EVAL_PLAN_SHA256` to that retained lowercase 64-character hash in each runner/scoring environment (PowerShell: `$env:RESUME_EVAL_PLAN_SHA256 = 'RETAINED_SHA256'`). Never recompute the expected pin from the current plan at job or scoring time. Missing/mismatched pin blocks all four subsequent CLI operations. Plans exceeding 8,000,000 serialized UTF-8 bytes are rejected. Do not disclose assignment mapping or pin to graders; the hash is not authentication, and low-level APIs do not enforce this boundary. Existing unpinned runs cannot be retroactively certified. See [V30-RESULTS.md](../V30-RESULTS.md).
+
+## V39 current-version comparison
+
+Use `benchmarks/full-resume-ten-v38-suite.json` for the current V38-pinned local condition, with `benchmarks/ten-entry-v38-pins.json`; preserve the historical suite. Same 192-run design, same ten external pins, no new generation. The comparator detects the exact local repository/entry and versioned condition. See [V39 results](../V39-RESULTS.md). All independent targets still unexecuted.

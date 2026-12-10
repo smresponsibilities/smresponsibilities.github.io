@@ -18,7 +18,7 @@ REQUIRED = {
     'metric_semantic_tests.mjs', 'metric_text_tests.mjs', 'private_packet_tests.mjs',
     'research_intake_tests.mjs', 'scorecard_tests.mjs', 'writing_tests.mjs',
     'writing_v22_tests.mjs', 'role_writing_tests.mjs', 'claim_review_tests.mjs', 'claim_review_native_tests.mjs', 'source_gate_native_tests.mjs', 'benchmarks/blind_eval_tests.mjs', 'benchmarks/blind_pin_native_tests.mjs',
-    'benchmarks/compare_ten_tests.mjs', 'scripts/test_approval_boundary.py',
+    'benchmarks/compare_ten_tests.mjs', 'benchmarks/compare_ten_selection_tests.mjs', 'scripts/test_approval_boundary.py',
     'scripts/test_approval_pin.py', 'scripts/test_approved_delivery.py',
     'scripts/test_build_resume.py', 'scripts/test_layout_check.py',
     'scripts/test_link_parity.py', 'scripts/test_pdf_check.py', 'scripts/test_text_quality.py', 'scripts/test_private_snapshot.py', 'scripts/test_preview_binding.py', 'scripts/test_offline_nli.py',

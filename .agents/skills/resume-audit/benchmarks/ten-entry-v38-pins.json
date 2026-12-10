@@ -1,0 +1,79 @@
+[
+  {
+    "id": "local-v38",
+    "revision": "49de14915aa26bf50059383330710445493dc23d",
+    "entry": ".agents/skills/resume-audit/SKILL.md",
+    "blob": "64b982d7c3be2648cd75ea9dd54f3156b85dfc0a",
+    "characters": 21176
+  },
+  {
+    "id": "mzupan",
+    "revision": "2aa97f88927d0ff32cb2f4605267f0c6942b08b6",
+    "entry": "SKILL.md",
+    "blob": "1c423a60207129d67e5056771fd635bdabfbb5fc",
+    "characters": 17182
+  },
+  {
+    "id": "chasen-liao",
+    "revision": "8a58c885960e72d0cb2086856eabc0a6c17a2584",
+    "entry": "skills/resume-workflow/SKILL.md",
+    "blob": "2fc393b2faa024b8c1c8b6188a1a23881b6d39b7",
+    "characters": 1011
+  },
+  {
+    "id": "varunr89",
+    "revision": "9a4a0f20f5983d1b533627b8c5191acd1ca0cd89",
+    "entry": "skills/resume-tailoring/SKILL.md",
+    "blob": "2e63c33369741ba6c832e34a88496ec1b732776d",
+    "characters": 36916
+  },
+  {
+    "id": "paramchoudhary",
+    "revision": "74ae19e7c62b0516d1c298328e5544976c12da5d",
+    "entry": "skills/tech-resume-optimizer/SKILL.md",
+    "blob": "3258f20bd0bf565d38af6964e32add1353b54728",
+    "characters": 10496
+  },
+  {
+    "id": "dannyvice",
+    "revision": "de5407f266c16adf8873625a7ae38b06cbd71b2b",
+    "entry": "SKILL.md",
+    "blob": "52a0519b39e1c692e2ca83bf02c34b3fe83c355c",
+    "characters": 7808
+  },
+  {
+    "id": "tribunal",
+    "revision": "55d830f613bdfe9fabf8bed3fa1befb7c2f6b083",
+    "entry": "skills/resume-tribunal/SKILL.md",
+    "blob": "8b8c13e75fafc1e3eccf6f2f897166b61322a044",
+    "characters": 29849
+  },
+  {
+    "id": "criblab",
+    "revision": "691ec728fd0ce362b07e355423fdb6aa98525202",
+    "entry": "SKILL.md",
+    "blob": "6e7d6037ff0dcc3792754342a5246564a4359c76",
+    "characters": 20384
+  },
+  {
+    "id": "yashovardhan",
+    "revision": "11532e8d506a7cb7de59b87188a6eb688a991a62",
+    "entry": "SKILL.md",
+    "blob": "b195cdb4577b1d014daf74f08372f8dcab19acd7",
+    "characters": 8907
+  },
+  {
+    "id": "gargraman",
+    "revision": "4fc05a6674a9b83d76b1d373daff15a72d18f0dc",
+    "entry": "skills/resume-builder/SKILL.md",
+    "blob": "38b5f074a15c4dd0f4db620673711995f0c19114",
+    "characters": 31016
+  },
+  {
+    "id": "nuin",
+    "revision": "0a4dd91543e2fbdb90285dc871818fe49ca3d0ce",
+    "entry": "skills/resume-tailor/SKILL.md",
+    "blob": "77dcb45e2a766ba67aee39ddb21a58a23d280853",
+    "characters": 14529
+  }
+]
