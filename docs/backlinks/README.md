@@ -173,3 +173,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 83: aviation and accessibility editorial](batch-83-aviation-and-accessibility-editorial.md): 10 screens, editorial versus paid distinctions, two retrieval blockers and resource suggestion scope.
 
 - [Batch 84: independent web and editorial ownership](batch-84-independent-web-and-editorial-ownership.md): 13 opened routes, strict editorial exclusions, community and aggregate distinctions, Condé Nast group consolidation.
+
+- [Batch 85: aviation trade and editorial policies](batch-85-aviation-trade-editorial-policies.md): 10 screens, free author bio policy, editorial nofollow and paid/scope exclusions.
