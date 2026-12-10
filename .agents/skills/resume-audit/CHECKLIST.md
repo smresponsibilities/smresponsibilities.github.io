@@ -99,3 +99,5 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Single editable private master; unfilled evidence and certificate slots omitted from clean output; draft markers blocked.
 - [ ] Each suggested metric has a practical evidence-collection method and is not presented as completed work.
 - [ ] Comparative score uses declared weights, role stage, inspected evidence and reasons; separate document quality from candidate experience and eligibility; no fabricated FAANG average, percentile or ATS probability.
+
+- [ ] Review applicable positive and negative decision examples; examples are not candidate facts, independent tests or automatic approval.

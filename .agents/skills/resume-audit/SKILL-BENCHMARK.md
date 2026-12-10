@@ -22,3 +22,7 @@ Actual GitHub content retrieved via contents API; IDs below are Git blobs, not c
 | mzupan/tech-resume: scripts/verify.py | d1f1927b399840528f27cf905a7a4b7e8e504d9d | Independent extraction, fields, keywords. |
 
 Design response: direct-text editorial cues; branching questions; scoped fact disclosure; source/artifact/preview binding. Retain evidence provenance and no-fake-research rules. Reject artificial numeric quotas, universal ATS scores, mandatory page fill ratios and blanket punctuation bans. Actual rendering and DOCX verification remain gaps. No superiority claim without controlled competitor execution.
+
+## V42 update
+
+[Worked examples](examples/WORKED-EXAMPLES.md) added. [V42 report](V42-RESULTS.md) records current comparator inspection and failed fresh-context reviewer launch. Earlier comparison statements are historical snapshots; V31–V38 executed actual document checks but single clean-checkout regression and independent comparator runs remain pending. No state-of-the-art claim.

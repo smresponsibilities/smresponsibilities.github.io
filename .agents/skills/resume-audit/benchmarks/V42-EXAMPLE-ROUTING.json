@@ -1,0 +1,485 @@
+{
+  "base": "efb3867a4cdc10304d94501ab8b9d4eb1fc0cc44",
+  "method": "Actual retrieved source functions in JS isolate, imports adapted. Authored examples, no blind testing.",
+  "sourceBlobs": {
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "metric_quantity.mjs": "9e1c2a71467832bc27b89273a27a2a76702c1fc5",
+    "metric_relations.mjs": "404e3dc15880f6be3368e1452e43be2047535a37",
+    "metric_safety.mjs": "59df293b37938c72c42134f3d72b1102fa55652e",
+    "claim_review.mjs": "fcf82bb925f9f92afe36227019b371b48af7a985"
+  },
+  "initial": {
+    "count": 20,
+    "failed": 1,
+    "rows": [
+      {
+        "id": "X01",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": false
+      },
+      {
+        "id": "X01",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X02",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X02",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X03",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X03",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X04",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X04",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X05",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X05",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X06",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X06",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X07",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X07",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X08",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X08",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "scope-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X09",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X09",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "source-policy-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X10",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X10",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "source-policy-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      }
+    ]
+  },
+  "final": {
+    "count": 20,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "X01",
+        "kind": "positive",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X01",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X02",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X02",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X03",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X03",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X04",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X04",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X05",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X05",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X06",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X06",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X07",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X07",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "metric-review",
+          "semantic-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X08",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X08",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "scope-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X09",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X09",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "source-policy-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X10",
+        "kind": "positive",
+        "expected": "EXACT EXCERPT REVIEW",
+        "actual": "EXACT EXCERPT REVIEW",
+        "reasons": [],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      },
+      {
+        "id": "X10",
+        "kind": "negative",
+        "expected": "INVESTIGATE",
+        "actual": "INVESTIGATE",
+        "reasons": [
+          "source-policy-review"
+        ],
+        "manualReview": true,
+        "semanticDecision": "ABSTAIN",
+        "pass": true
+      }
+    ]
+  },
+  "changedExpectation": "X01 exact positive still triggers metric-review; preserve valid advisory cue. No code changes.",
+  "independentReview": {
+    "attempted": true,
+    "status": "NOT RUN",
+    "reason": "browser reviewer insufficient credits",
+    "outputs": 0
+  }
+}

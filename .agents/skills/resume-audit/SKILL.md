@@ -15,6 +15,9 @@ Accept a resume alone, one or more pasted/uploaded JDs, employer job URLs, or a 
 ## Direct editorial and discovery mode
 Read [DISCOVERY.md](DISCOVERY.md) for targeted gap questions, plain-text/Markdown writing lint and delivery manifests. Run node writing_cli.mjs PRIVATE_EXTRACTED_RESUME.txt for editorial cues; node writing_tests.mjs for regression coverage. Read [SKILL-BENCHMARK.md](SKILL-BENCHMARK.md) for direct competing skill inspection. Do not use popularity as evidence of hiring performance.
 
+## Worked examples and negative examples
+Read [examples/WORKED-EXAMPLES.md](examples/WORKED-EXAMPLES.md) for paired evidence-preserving and incorrect outputs, including paraphrases, ownership, measurements, scope locks, privacy, dates, partial scoring and delivery. Use them as decision patterns only, never candidate facts or hidden benchmark cases. Run `node example_routing_tests.mjs` for ten paired routing examples; every route remains manual review.
+
 ## Numeric prose source review
 When numeric claims require source review, use the guarded `node metric_safety_cli.mjs PRIVATE_PACKET.json` after independent evidence collection; see [DISCOVERY.md](DISCOVERY.md). This is advisory and deliberately flags some valid paraphrases. It never substitutes for the source, fact contract, or approval pin. See [V17-RESULTS.md](V17-RESULTS.md) for the actual upstream module comparison and trade-offs.
 
