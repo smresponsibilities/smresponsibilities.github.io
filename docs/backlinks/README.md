@@ -181,3 +181,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 87: newsletter and independent project curation](batch-87-newsletter-and-independent-project-curation.md): 13 screens, free project and contributor routes, scope distinctions and secondary-source controls.
 
 - [Batch 88: open-source and directory policy](batch-88-open-source-and-directory-policy.md): 13 screens, free ordinary-link policy, paid/nofollow and geographic exclusions, discovery-only catalogs.
+
+- [Batch 89: technical societies and editorial policies](batch-89-technical-societies-and-editorial-policies.md): 11 screens, ACM/IEEE and In Plain English grouping, research relevance and editorial rights gates.
