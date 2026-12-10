@@ -101,3 +101,6 @@ Mark PASS only with inspected evidence; otherwise FAIL, NOT TESTED or NOT APPLIC
 - [ ] Comparative score uses declared weights, role stage, inspected evidence and reasons; separate document quality from candidate experience and eligibility; no fabricated FAANG average, percentile or ATS probability.
 
 - [ ] Review applicable positive and negative decision examples; examples are not candidate facts, independent tests or automatic approval.
+
+- [ ] Every relevant source-backed number accounted for in final review: retain, qualify, or explicitly justify and approve omission; no silent metric loss.
+- [ ] Quantified scope and observed measurements retained where truthful; unsupported interpretations corrected rather than deleting legitimate data; unresolved observations marked in review draft and not certified for release.

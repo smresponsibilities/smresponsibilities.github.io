@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = {
     'tests.mjs', 'quality_tests.mjs', 'quality_coverage_tests.mjs', 'bullet_context_tests.mjs',
     'bullet_context_native_tests.mjs', 'contract_tests.mjs', 'ownership_contract_tests.mjs', 'jd_logic_tests.mjs',
-    'keyword_tests.mjs', 'metric_quantity_tests.mjs', 'metric_relations_tests.mjs',
+    'keyword_tests.mjs', 'metric_quantity_tests.mjs', 'metric_retention_tests.mjs', 'metric_relations_tests.mjs',
     'metric_safety_tests.mjs', 'metric_safety_native_tests.mjs',
     'metric_semantic_tests.mjs', 'metric_text_tests.mjs', 'private_packet_tests.mjs',
     'research_intake_tests.mjs', 'scorecard_tests.mjs', 'writing_tests.mjs',

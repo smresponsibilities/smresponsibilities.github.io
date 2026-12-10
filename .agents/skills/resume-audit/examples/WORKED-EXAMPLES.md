@@ -163,3 +163,9 @@ All examples are synthetic. Never copy these achievements into a user's resume. 
 **Spacing-only without source:** State that wording and link associations are locked. Suggest targeted spacing changes, request editable source for actual editing, then compile, compare extracted text and annotations, inspect every page and verify any required approval pin. Return only the layout changes and actual checks. Do not replace the resume or claim an unperformed render.
 
 Run `node example_routing_tests.mjs` for the first ten pairs. The other ten are editorial demonstrations, not machine-scored cases. No automatic factual approval.
+
+## Quantification preservation — V44
+- Better: 300 recorded archive download events (traffic anomalies unresolved). Avoid: 300 unique users, or deleting the observed count entirely from a marked review draft.
+- Better: Local idle RSS observation: 18 MB (measurement context incomplete). Avoid: 18 MB production memory at all loads, or silently deleting the real measurement from the review draft.
+- Better: Test suite: 80 assertions across 12 cases. Avoid: Passed 80 tests or added all assertions without evidence. Keep the numbers, fix the attribution.
+- Clean submission still requires resolved material uncertainty, permissions and review. See [metric preservation](../METRIC-PRESERVATION.md).
