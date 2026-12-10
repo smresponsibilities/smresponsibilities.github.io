@@ -235,3 +235,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 114: engineering and student editorial](batch-114-engineering-and-student-editorial.md): ten native screens, human-authorship and copyright gates, paid-placement exclusion.
 
 - [Batch 115: engineering publisher policies](batch-115-engineering-publisher-policy.md): seven screens, contributor compensation versus paid placement, invitation restrictions and ownership grouping.
+
+- [Batch 116: student and engineering magazines](batch-116-student-and-engineering-magazines.md): ten screens, free student publishing, stale-intake redirect, editorial and attribution restrictions.
