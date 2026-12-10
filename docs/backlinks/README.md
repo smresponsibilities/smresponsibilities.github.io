@@ -237,3 +237,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 115: engineering publisher policies](batch-115-engineering-publisher-policy.md): seven screens, contributor compensation versus paid placement, invitation restrictions and ownership grouping.
 
 - [Batch 116: student and engineering magazines](batch-116-student-and-engineering-magazines.md): ten screens, free student publishing, stale-intake redirect, editorial and attribution restrictions.
+
+- [Batch 117: student journals and editorial](batch-117-student-journals-and-editorial.md): six source screens, free student publishing and commercial placement exclusion.

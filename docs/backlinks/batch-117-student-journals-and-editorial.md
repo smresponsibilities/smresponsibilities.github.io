@@ -1,0 +1,16 @@
+# Batch 117 — student journals and editorial
+
+2026-12-10. Frozen parent 363ea3fc77793adee79ab342457e47c8bab56854. Six native policy pages opened, exact domain checks against master and original seed CSV. No submissions.
+
+| ID | Source | State | Evidence and gate |
+|---|---|---|---|
+| R1600 | [VIVA NexTech Nexus](https://www.viva-technology.org/New/AIML-TechMagazine/) | editorial_hold | Institute AI/ML magazine advertises open 2026–27 issue intake, original case studies and technical reviews, no submission or publication fees; online form linked. Gate: Verify external student eligibility, actual form, author links and rights; no personal-domain backlink established. |
+| R1601 | [Adhikari Academy CS&IT magazine](https://www.adhikariacademy.com/Magazine.php) | research_only | Quarterly computing magazine lists April 2026 issue and email intake for original problems and solutions; submission eligibility emphasizes postgraduate students and professionals; registration required to access content. Gate: Verify eligibility, fees and public indexing; no personal website link claim. |
+| R1602 | [Tea4Tech News](https://www.tea4tech.com/write-for-us) | editorial_hold | Native contributor policy offers short author bio, disallows outbound or promotional article links, attribution at editorial discretion. Gate: Verify fee, actual bio external links, recent independent authors and editorial quality. |
+| R1603 | [TechExploria](https://techexploria.com/write-for-us-technology/) | qualification_pending | Contributor policy describes author profile and one relevant personal-site or portfolio link where useful; pitches and writing samples by email. Gate: Verify zero fee, independent author anchors and editorial quality; do not assume followed link from policy. |
+| R1604 | [Logic & Motion](https://journal.dpclub.org/) | editorial_hold | International student journal advertises free submissions, CC BY 4.0, project reports and tutorials; deadline 2026-12-31, planned publication 2027-03-03; no account required for file upload. Permanent article URL, not a promised external backlink. Gate: Verify submission form, prior publication record, eligibility, licensing consent and author link policy; only genuine student project evidence. |
+| R1605 | [Digital Soules](https://digitalsoules.com/write-for-us/technology/) | excluded_current_route | SEO service provider markets paid guest placement alongside followed author bio links; free editorial route not established. Gate: Exclude commercial placement; no purchase or pitch for ranking links. |
+
+Campus Chronicle returned a challenge page on direct retrieval; not counted. CodingHumans, Techwrix, Youth Incorporated and other already registered routes skipped. Digital Soules explicitly markets paid placement; excluded. No raw anchors, historical submission reconciliation or full ownership audit. Student journal dates are publisher claims, not submission confirmations. No ready or acquired links.
+
+Accounting: 1605 records, 1540 provisional groups, 8395 remaining. {"qualification_pending":379,"owner_review":12,"distribution_or_low_seo_priority":127,"excluded_current_route":208,"editorial_hold":453,"research_only":347,"execution_blocked":76,"historical_accepted_unverified":1,"historical_submitted_unverified":2}. Unique IDs, memberships and totals validated. Seed unchanged.
