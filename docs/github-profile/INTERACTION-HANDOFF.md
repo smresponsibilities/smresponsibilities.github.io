@@ -1,0 +1,22 @@
+# GitHub Pokédex: source and handoff
+
+## Source lock
+
+Portfolio base: `161b14cc05537e2afa258dd4e8a02fa9c2e8fa71`. Original exported manifest: `public/generation-device/assets/exported/manifest.json`. All geometry, artwork, hardware IDs, and reference URLs come from that manifest and the existing renderer. No new illustrations or fake controls. Generation IV remake is an opt-in `dexRemake=1` extension; the normal nine-generation selector is unchanged.
+
+## Contract
+
+- `/generation-device/?pokedexgen=red&open=1&dexControl=key-2` opens the original Kanto device with its Moves control demonstrated.
+- `dexControl` must match a physical control on the chosen device. `dexAction` accepts only the existing reducer actions (including five section shortcuts).
+- Links are one-shot initial state demonstrations, not remote clicks. Page/back/confirm demos begin in a meaningful context; ongoing interaction uses real DOM buttons and the same reducer.
+- `open=0` ignores action links. `dexReader=1` exposes the readable view; `dexRemake=1` adds the existing HGSS model.
+- `dexEffect` accepts the five allowlisted effect button IDs and is ignored if absent or disabled. Reduced-motion preferences remain authoritative.
+- No GitHub README scripts, image maps, SVG internal anchors, remote tracking, or shared visitor state. GitHub expands sections and follows links; full interactive hardware lives on the site.
+
+## Evidence and acceptance
+
+`node --test tests/github-dex-entry.test.mjs` checks the manifest/reducer contract. Run `python3 -m http.server 4173 --directory public` then `node scripts/check-github-dex-controls.mjs` with Chromium installed. The browser check attempts all 47 actual hardware keyboard activations and deep links, ten desktop and mobile views, and lock/unlock. Inspect screenshots under `.scratch/github-dex-proof/`. Pointer release/cancel, each effect, screen-row navigation, mobile touch, light/dark GitHub rendering and production URLs require additional acceptance; do not report them passed without evidence.
+
+## Rollout
+
+Merge this website PR first and verify deployment, then merge the profile PR. Preserve the existing 27-second animated preview and reduced-motion PNG. Roll back by reverting each PR, profile first. No changes to official game source art; hidden hardware mechanics remain authored interpretations documented in `assets/CONTRACT.md`.
