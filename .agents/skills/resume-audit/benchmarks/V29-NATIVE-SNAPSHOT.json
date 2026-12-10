@@ -1,0 +1,376 @@
+{
+  "protocol": "Same-author native reader regression; exact original snapshot function extracted via AST from verified original blob, candidate actual module imported. No complete delivery integration.",
+  "base": "4a31b17e7f0bd5c13eea9b08e288d4bd3856772f",
+  "baseline": {
+    "count": 15,
+    "failed": 3,
+    "skipped": [],
+    "results": [
+      {
+        "id": "regular",
+        "expected": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "pass": true
+      },
+      {
+        "id": "empty",
+        "expected": {
+          "status": "READ",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "pass": true
+      },
+      {
+        "id": "exact-cap",
+        "expected": {
+          "status": "READ",
+          "bytes": 1000000,
+          "sha256": "1b977e9f84f1b26b6ed7f68b0498faee2385ea4125bd29adce4a7d9106ba3134"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 1000000,
+          "sha256": "1b977e9f84f1b26b6ed7f68b0498faee2385ea4125bd29adce4a7d9106ba3134"
+        },
+        "pass": true
+      },
+      {
+        "id": "overflow",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "binary-preserved",
+        "expected": {
+          "status": "READ",
+          "bytes": 256,
+          "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 256,
+          "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+        },
+        "pass": true
+      },
+      {
+        "id": "multibyte-preserved",
+        "expected": {
+          "status": "READ",
+          "bytes": 20,
+          "sha256": "b574b93cb40591f1c8e00dcd24beae1226baa2ac820cf11aa9496e48bee69f2c"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 20,
+          "sha256": "b574b93cb40591f1c8e00dcd24beae1226baa2ac820cf11aa9496e48bee69f2c"
+        },
+        "pass": true
+      },
+      {
+        "id": "multi-chunk",
+        "expected": {
+          "status": "READ",
+          "bytes": 150000,
+          "sha256": "a228eb004c6c9d86eb2816e2ceee2e59e82da17288085d055898c6dc06eba088"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 150000,
+          "sha256": "a228eb004c6c9d86eb2816e2ceee2e59e82da17288085d055898c6dc06eba088"
+        },
+        "pass": true
+      },
+      {
+        "id": "directory",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "missing",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "sparse-overflow",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "symlink-regular",
+        "expected": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "pass": true
+      },
+      {
+        "id": "symlink-dangling",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "fifo-no-writer",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "TIMEOUT"
+        },
+        "pass": false
+      },
+      {
+        "id": "symlink-fifo",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "TIMEOUT"
+        },
+        "pass": false
+      },
+      {
+        "id": "character-device",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "pass": false
+      }
+    ]
+  },
+  "final": {
+    "count": 15,
+    "failed": 0,
+    "skipped": [],
+    "results": [
+      {
+        "id": "regular",
+        "expected": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "pass": true
+      },
+      {
+        "id": "empty",
+        "expected": {
+          "status": "READ",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "pass": true
+      },
+      {
+        "id": "exact-cap",
+        "expected": {
+          "status": "READ",
+          "bytes": 1000000,
+          "sha256": "1b977e9f84f1b26b6ed7f68b0498faee2385ea4125bd29adce4a7d9106ba3134"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 1000000,
+          "sha256": "1b977e9f84f1b26b6ed7f68b0498faee2385ea4125bd29adce4a7d9106ba3134"
+        },
+        "pass": true
+      },
+      {
+        "id": "overflow",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "binary-preserved",
+        "expected": {
+          "status": "READ",
+          "bytes": 256,
+          "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 256,
+          "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+        },
+        "pass": true
+      },
+      {
+        "id": "multibyte-preserved",
+        "expected": {
+          "status": "READ",
+          "bytes": 20,
+          "sha256": "b574b93cb40591f1c8e00dcd24beae1226baa2ac820cf11aa9496e48bee69f2c"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 20,
+          "sha256": "b574b93cb40591f1c8e00dcd24beae1226baa2ac820cf11aa9496e48bee69f2c"
+        },
+        "pass": true
+      },
+      {
+        "id": "multi-chunk",
+        "expected": {
+          "status": "READ",
+          "bytes": 150000,
+          "sha256": "a228eb004c6c9d86eb2816e2ceee2e59e82da17288085d055898c6dc06eba088"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 150000,
+          "sha256": "a228eb004c6c9d86eb2816e2ceee2e59e82da17288085d055898c6dc06eba088"
+        },
+        "pass": true
+      },
+      {
+        "id": "directory",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "missing",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "sparse-overflow",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "symlink-regular",
+        "expected": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "actual": {
+          "status": "READ",
+          "bytes": 13,
+          "sha256": "6b823fa123b900a4139de2101277275af8329f3a3d34c00ef3bf4fc6bf60287e"
+        },
+        "pass": true
+      },
+      {
+        "id": "symlink-dangling",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "fifo-no-writer",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "symlink-fifo",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      },
+      {
+        "id": "character-device",
+        "expected": {
+          "status": "REJECTED"
+        },
+        "actual": {
+          "status": "REJECTED"
+        },
+        "pass": true
+      }
+    ]
+  }
+}

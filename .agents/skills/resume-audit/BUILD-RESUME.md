@@ -49,3 +49,7 @@ From a clean skill checkout run `python scripts/run_native_suite.py --expected-h
 ## V28 source approval input policy
 
 `source_gate_cli.mjs` now requires a regular UTF-8 JSON object file, at most 1,000,000 bytes per ledger/source; malformed input exits 2 (NOT TESTED), and invalid approved content exits 1 (FAIL). Lone surrogates and U+FFFE/U+FFFF are not allowed in approved source text. Both non-PASS states block public delivery. The mandatory native runner now includes 29 test scripts. See [V28-RESULTS.md](V28-RESULTS.md) for exact native gate results; full Python delivery and visual verification remain separate gates.
+
+## V29 byte snapshot hardening
+
+The Python approved-delivery input snapshot reader now opens once, rejects non-regular descriptors, and bounds reading to the existing 1,000,000-byte limit. It preserves exact input bytes for independent pin and later JSON checks. Symlinks to regular files remain allowed; trusted private directories and manual review remain necessary. See [V29-RESULTS.md](V29-RESULTS.md) for reader-only Linux evidence; actual artifact integration is a separate gate.

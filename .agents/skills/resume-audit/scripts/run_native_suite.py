@@ -21,7 +21,7 @@ REQUIRED = {
     'benchmarks/compare_ten_tests.mjs', 'scripts/test_approval_boundary.py',
     'scripts/test_approval_pin.py', 'scripts/test_approved_delivery.py',
     'scripts/test_build_resume.py', 'scripts/test_layout_check.py',
-    'scripts/test_link_parity.py', 'scripts/test_pdf_check.py', 'scripts/test_text_quality.py',
+    'scripts/test_link_parity.py', 'scripts/test_pdf_check.py', 'scripts/test_text_quality.py', 'scripts/test_private_snapshot.py',
 }
 
 

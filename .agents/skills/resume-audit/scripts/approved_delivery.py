@@ -8,18 +8,11 @@ from pathlib import Path
 
 from build_resume import build, private, verify_bundle, verify_content, validate
 from approval_pin import check_pin
+from private_snapshot import snapshot
 
 
 def digest(raw):
     return hashlib.sha256(raw).hexdigest()
-
-
-def snapshot(path):
-    with path.open('rb') as handle:
-        raw = handle.read(1_000_001)
-    if len(raw) > 1_000_000:
-        raise ValueError('Input too large')
-    return raw
 
 
 def gate(ledger, source):
