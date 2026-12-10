@@ -257,3 +257,6 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 124 — Editorial revalidation](batch-124-editorial-revalidation.md)
 
 - [Batch 125 — Author attribution](batch-125-author-attribution.md)
+
+- [Batch 126 — Developer publisher policy](batch-126-developer-publisher-policy.md)
+- [Batch 127 — Technical publisher screening](batch-127-technical-publisher-screening.md)
