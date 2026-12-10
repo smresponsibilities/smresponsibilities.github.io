@@ -213,3 +213,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 103: editorial policies and discovery quality](batch-103-editorial-policies-and-discovery-quality.md): ten screens, free editorial policy, mixed commercial routes, outbound-quality exclusion and secondary discovery controls.
 
 - [Batch 104: contributor intake and embedded editorial](batch-104-contributor-intake-and-embedded-editorial.md): ten source screens, real author destination, contributor compensation versus paid placement, closed intake and scope controls.
+
+- [Batch 105: 1,500-record milestone and project intake](batch-105-1500-milestone-and-project-intake.md): thirteen source screens, free indie tool intake, author website field, scope/badge exclusions and secondary research controls.
