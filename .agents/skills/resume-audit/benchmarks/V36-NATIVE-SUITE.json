@@ -1,0 +1,173 @@
+{
+  "base": "ef22fefbc145f1131b35d6eb0b204bdd8edb8d83",
+  "environment": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "platform": "Linux"
+  },
+  "execution": "Manually reconstructed exact source tree from earlier verified native transfers plus newly transferred exact test scripts. All tested source blobs checked against current PR tree; no full Git checkout. 22 original scripts exit zero before contract change; contract_tests run after change; source_gate_native_tests and test_approved_delivery rerun after change. Other original tests not rerun after change. Counts are reported by individual test scripts, not statistically independent samples; do not sum as quality score.",
+  "required": 36,
+  "selected": 23,
+  "exitZero": 23,
+  "rows": [
+    {
+      "test": "benchmarks/blind_pin_native_tests.mjs",
+      "exit": 0,
+      "reportedCases": 24,
+      "phase": "before"
+    },
+    {
+      "test": "bullet_context_native_tests.mjs",
+      "exit": 0,
+      "reportedCases": 32,
+      "phase": "before"
+    },
+    {
+      "test": "bullet_context_tests.mjs",
+      "exit": 0,
+      "reportedCases": 34,
+      "phase": "before"
+    },
+    {
+      "test": "claim_review_native_tests.mjs",
+      "exit": 0,
+      "reportedCases": 15,
+      "phase": "before"
+    },
+    {
+      "test": "claim_review_tests.mjs",
+      "exit": 0,
+      "reportedCases": 31,
+      "phase": "before"
+    },
+    {
+      "test": "metric_safety_native_tests.mjs",
+      "exit": 0,
+      "reportedCases": 21,
+      "phase": "before"
+    },
+    {
+      "test": "role_writing_tests.mjs",
+      "exit": 0,
+      "reportedCases": 72,
+      "phase": "before"
+    },
+    {
+      "test": "source_gate_native_tests.mjs",
+      "exit": 0,
+      "reportedCases": 32,
+      "phase": "before-and-after"
+    },
+    {
+      "test": "metric_quantity_tests.mjs",
+      "exit": 0,
+      "reportedCases": 25,
+      "phase": "before"
+    },
+    {
+      "test": "metric_relations_tests.mjs",
+      "exit": 0,
+      "reportedCases": 48,
+      "phase": "before"
+    },
+    {
+      "test": "metric_text_tests.mjs",
+      "exit": 0,
+      "reportedCases": 30,
+      "phase": "before"
+    },
+    {
+      "test": "private_packet_tests.mjs",
+      "exit": 0,
+      "reportedCases": 32,
+      "phase": "before"
+    },
+    {
+      "test": "writing_tests.mjs",
+      "exit": 0,
+      "reportedCases": 22,
+      "phase": "before"
+    },
+    {
+      "test": "writing_v22_tests.mjs",
+      "exit": 0,
+      "reportedCases": 26,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_offline_nli.py",
+      "exit": 0,
+      "reportedCases": 48,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_private_snapshot.py",
+      "exit": 0,
+      "reportedCases": 15,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_approval_pin.py",
+      "exit": 0,
+      "reportedCases": 12,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_pdf_check.py",
+      "exit": 0,
+      "reportedCases": 8,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_text_quality.py",
+      "exit": 0,
+      "reportedCases": 19,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_build_resume.py",
+      "exit": 0,
+      "reportedCases": 14,
+      "phase": "before"
+    },
+    {
+      "test": "scripts/test_approved_delivery.py",
+      "exit": 0,
+      "reportedCases": 14,
+      "phase": "before-and-after"
+    },
+    {
+      "test": "scripts/test_preview_binding.py",
+      "exit": 0,
+      "reportedCases": 8,
+      "phase": "before"
+    },
+    {
+      "test": "contract_tests.mjs",
+      "exit": 0,
+      "reportedCases": 51,
+      "phase": "after"
+    }
+  ],
+  "notTested": [
+    "tests.mjs",
+    "quality_tests.mjs",
+    "jd_logic_tests.mjs",
+    "keyword_tests.mjs",
+    "metric_safety_tests.mjs",
+    "metric_semantic_tests.mjs",
+    "research_intake_tests.mjs",
+    "scorecard_tests.mjs",
+    "benchmarks/blind_eval_tests.mjs",
+    "benchmarks/compare_ten_tests.mjs",
+    "scripts/test_approval_boundary.py",
+    "scripts/test_layout_check.py",
+    "scripts/test_link_parity.py"
+  ],
+  "newTest": {
+    "test": "ownership_contract_tests.mjs",
+    "before": 8,
+    "after": 20,
+    "count": 20
+  }
+}

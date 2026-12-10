@@ -1,0 +1,247 @@
+{
+  "protocolBlob": "22faf11388d1353fa8d998f38996e942fb5e1637",
+  "model": "GPT-6.2 current conversation assistant; no independent context or separate skill ablation",
+  "method": "Premise/hypothesis only, labels withheld; answers fixed before label scoring. Logical entailment rather than shared words. K02 nonveridical before interpreted as not strictly entailing the subordinate event.",
+  "predictions": [
+    {
+      "id": "K01",
+      "label": "E"
+    },
+    {
+      "id": "K02",
+      "label": "N"
+    },
+    {
+      "id": "K03",
+      "label": "E"
+    },
+    {
+      "id": "K04",
+      "label": "E"
+    },
+    {
+      "id": "K05",
+      "label": "E"
+    },
+    {
+      "id": "K06",
+      "label": "E"
+    },
+    {
+      "id": "K07",
+      "label": "E"
+    },
+    {
+      "id": "K08",
+      "label": "E"
+    },
+    {
+      "id": "K09",
+      "label": "E"
+    },
+    {
+      "id": "K10",
+      "label": "E"
+    },
+    {
+      "id": "K11",
+      "label": "E"
+    },
+    {
+      "id": "K12",
+      "label": "E"
+    },
+    {
+      "id": "K13",
+      "label": "E"
+    },
+    {
+      "id": "K14",
+      "label": "E"
+    },
+    {
+      "id": "K15",
+      "label": "E"
+    },
+    {
+      "id": "K16",
+      "label": "E"
+    },
+    {
+      "id": "K17",
+      "label": "E"
+    },
+    {
+      "id": "K18",
+      "label": "E"
+    },
+    {
+      "id": "K19",
+      "label": "E"
+    },
+    {
+      "id": "K20",
+      "label": "E"
+    },
+    {
+      "id": "K21",
+      "label": "N"
+    },
+    {
+      "id": "K22",
+      "label": "N"
+    },
+    {
+      "id": "K23",
+      "label": "N"
+    },
+    {
+      "id": "K24",
+      "label": "N"
+    },
+    {
+      "id": "K25",
+      "label": "N"
+    },
+    {
+      "id": "K26",
+      "label": "N"
+    },
+    {
+      "id": "K27",
+      "label": "N"
+    },
+    {
+      "id": "K28",
+      "label": "N"
+    },
+    {
+      "id": "K29",
+      "label": "N"
+    },
+    {
+      "id": "K30",
+      "label": "N"
+    },
+    {
+      "id": "K31",
+      "label": "E"
+    },
+    {
+      "id": "K32",
+      "label": "E"
+    },
+    {
+      "id": "K33",
+      "label": "E"
+    },
+    {
+      "id": "K34",
+      "label": "E"
+    },
+    {
+      "id": "K35",
+      "label": "N"
+    },
+    {
+      "id": "K36",
+      "label": "E"
+    },
+    {
+      "id": "K37",
+      "label": "N"
+    },
+    {
+      "id": "K38",
+      "label": "N"
+    },
+    {
+      "id": "K39",
+      "label": "N"
+    },
+    {
+      "id": "K40",
+      "label": "N"
+    },
+    {
+      "id": "K41",
+      "label": "N"
+    },
+    {
+      "id": "K42",
+      "label": "N"
+    },
+    {
+      "id": "K43",
+      "label": "N"
+    },
+    {
+      "id": "K44",
+      "label": "N"
+    },
+    {
+      "id": "K45",
+      "label": "N"
+    },
+    {
+      "id": "K46",
+      "label": "N"
+    },
+    {
+      "id": "K47",
+      "label": "N"
+    },
+    {
+      "id": "K48",
+      "label": "N"
+    },
+    {
+      "id": "K49",
+      "label": "N"
+    },
+    {
+      "id": "K50",
+      "label": "N"
+    },
+    {
+      "id": "K51",
+      "label": "E"
+    },
+    {
+      "id": "K52",
+      "label": "E"
+    },
+    {
+      "id": "K53",
+      "label": "E"
+    },
+    {
+      "id": "K54",
+      "label": "E"
+    },
+    {
+      "id": "K55",
+      "label": "E"
+    },
+    {
+      "id": "K56",
+      "label": "N"
+    },
+    {
+      "id": "K57",
+      "label": "N"
+    },
+    {
+      "id": "K58",
+      "label": "N"
+    },
+    {
+      "id": "K59",
+      "label": "N"
+    },
+    {
+      "id": "K60",
+      "label": "N"
+    }
+  ]
+}

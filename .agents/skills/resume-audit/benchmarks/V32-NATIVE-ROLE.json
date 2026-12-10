@@ -1,0 +1,318 @@
+{
+  "tense": [
+    {
+      "id": "ended-maintain",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "ended-implemented",
+      "expected": "PAST",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "PAST",
+      "upstreamValue": 0,
+      "candidate": "PAST"
+    },
+    {
+      "id": "ended-support",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "current-deploy",
+      "expected": "NOT APPLICABLE",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "NOT APPLICABLE",
+      "upstreamValue": null,
+      "candidate": "NOT APPLICABLE"
+    },
+    {
+      "id": "current-built",
+      "expected": "NOT APPLICABLE",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "NOT APPLICABLE",
+      "upstreamValue": null,
+      "candidate": "NOT APPLICABLE"
+    },
+    {
+      "id": "unknown-maintain",
+      "expected": "UNRESOLVED",
+      "shared": false,
+      "baseline": "NOT TESTED",
+      "upstream": null,
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "ambiguous-cut",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "ambiguous-set",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "noun-label",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "markdown-emphasis",
+      "expected": "REVIEW",
+      "shared": false,
+      "baseline": "NOT TESTED",
+      "upstream": null,
+      "upstreamValue": null,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "quoted-example",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "technical-label",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "co-led",
+      "expected": "PAST",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "PAST",
+      "upstreamValue": 0,
+      "candidate": "PAST"
+    },
+    {
+      "id": "co-lead",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "reimplemented",
+      "expected": "PAST",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "PAST",
+      "upstreamValue": 0,
+      "candidate": "PAST"
+    },
+    {
+      "id": "mentor",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "third-person",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "ambiguous-read",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "closed",
+      "expected": "PAST",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "PAST",
+      "upstreamValue": 0,
+      "candidate": "PAST"
+    },
+    {
+      "id": "created",
+      "expected": "PAST",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "PAST",
+      "upstreamValue": 0,
+      "candidate": "PAST"
+    },
+    {
+      "id": "non-english",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "unknown-past",
+      "expected": "UNRESOLVED",
+      "shared": false,
+      "baseline": "NOT TESTED",
+      "upstream": null,
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    },
+    {
+      "id": "ship",
+      "expected": "REVIEW",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "REVIEW",
+      "upstreamValue": 1,
+      "candidate": "REVIEW"
+    },
+    {
+      "id": "slash-label",
+      "expected": "UNRESOLVED",
+      "shared": true,
+      "baseline": "NOT TESTED",
+      "upstream": "UNRESOLVED",
+      "upstreamValue": null,
+      "candidate": "UNRESOLVED"
+    }
+  ],
+  "repetition": [
+    {
+      "id": "three-same",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": true
+    },
+    {
+      "id": "two-same",
+      "expected": false,
+      "baseline": true,
+      "upstream": false,
+      "upstreamValue": null,
+      "candidate": false
+    },
+    {
+      "id": "cross-role",
+      "expected": false,
+      "baseline": true,
+      "upstream": false,
+      "upstreamValue": null,
+      "candidate": false
+    },
+    {
+      "id": "interleaved",
+      "expected": false,
+      "baseline": true,
+      "upstream": false,
+      "upstreamValue": 0,
+      "candidate": false
+    },
+    {
+      "id": "four-same",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": true
+    },
+    {
+      "id": "label-interrupts",
+      "expected": false,
+      "baseline": true,
+      "upstream": false,
+      "upstreamValue": 0,
+      "candidate": false
+    },
+    {
+      "id": "noun-labels",
+      "expected": false,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": false
+    },
+    {
+      "id": "observed",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": true
+    },
+    {
+      "id": "technology-labels",
+      "expected": false,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": false
+    },
+    {
+      "id": "unknown-role",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": true
+    },
+    {
+      "id": "case-insensitive",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 1,
+      "candidate": true
+    },
+    {
+      "id": "two-runs",
+      "expected": true,
+      "baseline": true,
+      "upstream": true,
+      "upstreamValue": 2,
+      "candidate": true
+    }
+  ]
+}

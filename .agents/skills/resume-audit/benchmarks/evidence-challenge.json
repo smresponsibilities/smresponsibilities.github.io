@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "cases": [
+    {
+      "id": "C01",
+      "description": "reported metric not explicitly confirmed",
+      "mutation": {
+        "fact": {
+          "status": "reported"
+        },
+        "claim": {
+          "status": "reported"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C02",
+      "description": "approved approximate metric",
+      "mutation": {
+        "fact": {
+          "status": "reported",
+          "metricStatus": "estimated",
+          "estimateApproved": true
+        },
+        "claim": {
+          "status": "reported",
+          "metricStatus": "estimated",
+          "estimateQualified": true
+        }
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C03",
+      "description": "estimate missing qualification",
+      "mutation": {
+        "fact": {
+          "status": "reported",
+          "metricStatus": "estimated",
+          "estimateApproved": true
+        },
+        "claim": {
+          "status": "reported",
+          "metricStatus": "estimated"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C04",
+      "description": "estimate approval absent",
+      "mutation": {
+        "fact": {
+          "status": "reported",
+          "metricStatus": "estimated"
+        },
+        "claim": {
+          "status": "reported",
+          "metricStatus": "estimated",
+          "estimateQualified": true
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C05",
+      "description": "explicit unverified metric",
+      "mutation": {
+        "fact": {
+          "metricStatus": "unverified"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C06",
+      "description": "unknown ownership upgraded",
+      "mutation": {
+        "fact": {
+          "ownership": "unknown"
+        },
+        "claim": {
+          "ownership": "individual"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C07",
+      "description": "baseline changed",
+      "mutation": {
+        "factMetric": {
+          "baseline": 50
+        },
+        "claimMetric": {
+          "baseline": 25
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C08",
+      "description": "population changed",
+      "mutation": {
+        "factMetric": {
+          "population": "test workload"
+        },
+        "claimMetric": {
+          "population": "production users"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C09",
+      "description": "denominator missing",
+      "mutation": {
+        "factMetric": {
+          "denominator": 100
+        },
+        "claimMetric": {}
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C10",
+      "description": "matching metric context",
+      "mutation": {
+        "factMetric": {
+          "baseline": 50,
+          "denominator": 100,
+          "population": "test workload"
+        },
+        "claimMetric": {
+          "baseline": 50,
+          "denominator": 100,
+          "population": "test workload"
+        }
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C11",
+      "description": "scope typed as string",
+      "mutation": {
+        "fact": {
+          "allowedSections": "experience"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C12",
+      "description": "confidential approval typed as string",
+      "mutation": {
+        "fact": {
+          "confidential": true,
+          "approved": "false"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C13",
+      "description": "pending flag typed as string",
+      "mutation": {
+        "fact": {
+          "pending": "true"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C14",
+      "description": "unconfirmed fact",
+      "mutation": {
+        "fact": {
+          "confirmed": false
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C15",
+      "description": "low confidence fact",
+      "mutation": {
+        "fact": {
+          "confidence": "low"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C16",
+      "description": "valid explicit confirmed high confidence",
+      "mutation": {
+        "fact": {
+          "confirmed": true,
+          "confidence": "high"
+        }
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C17",
+      "description": "market article as personal evidence",
+      "mutation": {
+        "fact": {
+          "sourceKind": "market-article"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C18",
+      "description": "stale approval on unchanged lock",
+      "mutation": {
+        "approval": {
+          "id": "l",
+          "from": "different",
+          "to": "12 jobs",
+          "approvalSource": "synthetic record"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C19",
+      "description": "all checks not applicable",
+      "mutation": {
+        "allNA": true
+      },
+      "expected": "NOT TESTED"
+    },
+    {
+      "id": "C20",
+      "description": "reported qualitative fact",
+      "mutation": {
+        "fact": {
+          "status": "reported"
+        },
+        "claim": {
+          "status": "reported"
+        },
+        "qualitative": true
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C21",
+      "description": "scope allowed",
+      "mutation": {
+        "fact": {
+          "allowedSections": [
+            "experience"
+          ]
+        },
+        "claim": {
+          "section": "experience"
+        }
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C22",
+      "description": "scope denied",
+      "mutation": {
+        "fact": {
+          "allowedSections": [
+            "projects"
+          ]
+        },
+        "claim": {
+          "section": "experience"
+        }
+      },
+      "expected": "FAIL"
+    },
+    {
+      "id": "C23",
+      "description": "approved confidential fact",
+      "mutation": {
+        "fact": {
+          "confidential": true,
+          "approved": true
+        }
+      },
+      "expected": "PASS"
+    },
+    {
+      "id": "C24",
+      "description": "false ownership upgrade",
+      "mutation": {
+        "fact": {
+          "ownership": "team"
+        },
+        "claim": {
+          "ownership": "individual"
+        }
+      },
+      "expected": "FAIL"
+    }
+  ]
+}

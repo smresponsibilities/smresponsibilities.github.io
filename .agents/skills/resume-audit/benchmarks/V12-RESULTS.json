@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "method": "Same-author synthetic development challenge; deterministic mechanical comparison with labels withheld from validator inputs; NOT an independent blind model evaluation or unseen holdout",
+  "frozenFixtureCommit": "69c920c29814d6958e43e5cef384e365c8a9461e",
+  "fixtureBlob": "bfd8b64813a36adbd22ee8d9365c95c055fbab13",
+  "baselineBlob": "636d2369fa231c36b2a8f6be3ab46634ee6ab963",
+  "revisedBlob": "3754fde0ca3d705f0af9b3521aee334d3d79d4d7",
+  "baseline": {
+    "correct": 12,
+    "total": 21,
+    "unsafePasses": 9,
+    "rows": [
+      {
+        "id": "clean",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-exact",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-unverified-metric",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-estimate-unqualified",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-not-applicable-metric",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "unverified-claim-without-metric",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "estimated-claim-without-metric",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "qualitative-claim-from-quantitative-fact",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "qualitative-explicit-na",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-short-chain",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "depth-boundary-63",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "depth-over-64-forward",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "depth-over-64-reverse",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "derived-depth"
+        ]
+      },
+      {
+        "id": "depth-over-64-long",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "duplicate-claim-reference",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "duplicate-requirement-reference",
+        "expected": "FAIL",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "valid-multiple-facts",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "confidential-ancestor",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "confidentiality",
+          "unsupported-match"
+        ]
+      },
+      {
+        "id": "approved-estimate-original",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-estimate-qualified",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "unknown-claim",
+        "expected": "NOT TESTED",
+        "actual": "NOT TESTED",
+        "issues": []
+      }
+    ]
+  },
+  "revised": {
+    "correct": 21,
+    "total": 21,
+    "unsafePasses": 0,
+    "rows": [
+      {
+        "id": "clean",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-exact",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-unverified-metric",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "unverified-metric"
+        ]
+      },
+      {
+        "id": "derived-estimate-unqualified",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "unapproved-estimate"
+        ]
+      },
+      {
+        "id": "derived-not-applicable-metric",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "unverified-metric"
+        ]
+      },
+      {
+        "id": "unverified-claim-without-metric",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "missing-claim-metric"
+        ]
+      },
+      {
+        "id": "estimated-claim-without-metric",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "missing-claim-metric"
+        ]
+      },
+      {
+        "id": "qualitative-claim-from-quantitative-fact",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "qualitative-explicit-na",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-short-chain",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "depth-boundary-63",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "depth-over-64-forward",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "derived-depth"
+        ]
+      },
+      {
+        "id": "depth-over-64-reverse",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "derived-depth"
+        ]
+      },
+      {
+        "id": "depth-over-64-long",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "derived-depth"
+        ]
+      },
+      {
+        "id": "duplicate-claim-reference",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "duplicate-claim-fact-reference"
+        ]
+      },
+      {
+        "id": "duplicate-requirement-reference",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "duplicate-requirement-fact-reference"
+        ]
+      },
+      {
+        "id": "valid-multiple-facts",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "confidential-ancestor",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "issues": [
+          "confidentiality",
+          "unsupported-match"
+        ]
+      },
+      {
+        "id": "approved-estimate-original",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "derived-estimate-qualified",
+        "expected": "PASS",
+        "actual": "PASS",
+        "issues": []
+      },
+      {
+        "id": "unknown-claim",
+        "expected": "NOT TESTED",
+        "actual": "NOT TESTED",
+        "issues": []
+      }
+    ]
+  },
+  "propertyTests": {
+    "seed": 20261210,
+    "passed": 160,
+    "total": 160
+  },
+  "regressions": {
+    "contract": 49,
+    "evidence": 24,
+    "v9Evidence": 30,
+    "v9Placement": 12
+  },
+  "execution": "JavaScript isolate, exact fetched module bodies, assertion adapter; no native CLI run"
+}

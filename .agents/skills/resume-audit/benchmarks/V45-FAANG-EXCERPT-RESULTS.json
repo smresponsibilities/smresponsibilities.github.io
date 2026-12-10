@@ -1,0 +1,409 @@
+{
+  "base": "9ccabc61d8cd9e9323fb9e9b70e1f91a315c3106",
+  "protocolBlob": "3eb0cd30c1881cd519c9cffda57d5d799253f228",
+  "outputBlob": "b667ed5233ca3b87a3f39b3ab590c890543b75e9",
+  "checkerBlob": "3f83ba3f1d3778c2344c1e6850c305e87e637b7a",
+  "method": "Actual V44 function executed in JS isolate with export adaptation. Exact reviewed token presence and deletion controls; not semantic accuracy or independent blind grading. All source claims treated as reported observations, not independently verified.",
+  "summary": {
+    "excerptCases": 20,
+    "profiles": 9,
+    "completeCases": 20,
+    "requiredTokens": 46,
+    "preservedTokens": 46,
+    "negativeControls": 46,
+    "negativeDetected": 46,
+    "arithmeticReview": {
+      "id": "M15",
+      "reportedRatio": 4.8,
+      "recomputedRatio": 4.484848484848484,
+      "classification": "inconsistent; needs confirmation"
+    },
+    "independentBlindFullResumeRuns": 0
+  },
+  "rows": [
+    {
+      "id": "M01",
+      "source": "S1",
+      "required": 4,
+      "preserved": 4,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M01-0",
+          "detected": true
+        },
+        {
+          "id": "M01-1",
+          "detected": true
+        },
+        {
+          "id": "M01-2",
+          "detected": true
+        },
+        {
+          "id": "M01-3",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "source": "S1",
+      "required": 1,
+      "preserved": 1,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M02-0",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "source": "S1",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M03-0",
+          "detected": true
+        },
+        {
+          "id": "M03-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M04",
+      "source": "S1",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M04-0",
+          "detected": true
+        },
+        {
+          "id": "M04-1",
+          "detected": true
+        },
+        {
+          "id": "M04-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M05",
+      "source": "S2",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M05-0",
+          "detected": true
+        },
+        {
+          "id": "M05-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "source": "S2",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M06-0",
+          "detected": true
+        },
+        {
+          "id": "M06-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "source": "S2",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M07-0",
+          "detected": true
+        },
+        {
+          "id": "M07-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "source": "S2",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M08-0",
+          "detected": true
+        },
+        {
+          "id": "M08-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "source": "S3",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M09-0",
+          "detected": true
+        },
+        {
+          "id": "M09-1",
+          "detected": true
+        },
+        {
+          "id": "M09-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "source": "S3",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M10-0",
+          "detected": true
+        },
+        {
+          "id": "M10-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M11",
+      "source": "S4",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M11-0",
+          "detected": true
+        },
+        {
+          "id": "M11-1",
+          "detected": true
+        },
+        {
+          "id": "M11-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M12",
+      "source": "S4",
+      "required": 1,
+      "preserved": 1,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M12-0",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M13",
+      "source": "S5",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M13-0",
+          "detected": true
+        },
+        {
+          "id": "M13-1",
+          "detected": true
+        },
+        {
+          "id": "M13-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M14",
+      "source": "S5",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M14-0",
+          "detected": true
+        },
+        {
+          "id": "M14-1",
+          "detected": true
+        },
+        {
+          "id": "M14-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M15",
+      "source": "S5",
+      "required": 4,
+      "preserved": 4,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M15-0",
+          "detected": true
+        },
+        {
+          "id": "M15-1",
+          "detected": true
+        },
+        {
+          "id": "M15-2",
+          "detected": true
+        },
+        {
+          "id": "M15-3",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M16",
+      "source": "S6",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M16-0",
+          "detected": true
+        },
+        {
+          "id": "M16-1",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M17",
+      "source": "S7",
+      "required": 1,
+      "preserved": 1,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M17-0",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M18",
+      "source": "S8",
+      "required": 1,
+      "preserved": 1,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M18-0",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M19",
+      "source": "S9",
+      "required": 3,
+      "preserved": 3,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M19-0",
+          "detected": true
+        },
+        {
+          "id": "M19-1",
+          "detected": true
+        },
+        {
+          "id": "M19-2",
+          "detected": true
+        }
+      ]
+    },
+    {
+      "id": "M20",
+      "source": "S5",
+      "required": 2,
+      "preserved": 2,
+      "positiveStatus": "RECONCILED — REVIEW REQUIRED",
+      "issues": [],
+      "controls": [
+        {
+          "id": "M20-0",
+          "detected": true
+        },
+        {
+          "id": "M20-1",
+          "detected": true
+        }
+      ]
+    }
+  ]
+}

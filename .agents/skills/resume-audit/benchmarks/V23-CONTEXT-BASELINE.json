@@ -1,0 +1,158 @@
+{
+  "fixtureCommit": "a7733debc76bf3e04893e24db17e0db92b471200",
+  "sourceBlob": "2abee378e72ef3feec754e80def992a5c2353af0",
+  "execution": "JS isolate, actual source with export declaration adapted",
+  "rows": [
+    {
+      "id": "D01",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D02",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D03",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D04",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D05",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D06",
+      "expected": true,
+      "flag": true
+    },
+    {
+      "id": "D07",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D08",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D09",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D10",
+      "expected": true,
+      "flag": false
+    },
+    {
+      "id": "D11",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D12",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D13",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D14",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D15",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D16",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D17",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D18",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D19",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D20",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D21",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D22",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D23",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D24",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D25",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D26",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D27",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D28",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D29",
+      "expected": false,
+      "flag": false
+    },
+    {
+      "id": "D30",
+      "expected": false,
+      "flag": false
+    }
+  ],
+  "correct": 21
+}

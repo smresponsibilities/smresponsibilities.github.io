@@ -1,0 +1,160 @@
+{
+  "base": "522d6a73624854c2eddd6553eb1f43f564ba02bf",
+  "required": 37,
+  "counts": {
+    "V36 recorded native": 24,
+    "V37 native": 7,
+    "V38 native": 6
+  },
+  "rows": [
+    {
+      "test": "tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "quality_tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "bullet_context_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "bullet_context_native_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "contract_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "ownership_contract_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "jd_logic_tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "keyword_tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "metric_quantity_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "metric_relations_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "metric_safety_tests.mjs",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "metric_safety_native_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "metric_semantic_tests.mjs",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "metric_text_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "private_packet_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "research_intake_tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "scorecard_tests.mjs",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "writing_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "writing_v22_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "role_writing_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "claim_review_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "claim_review_native_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "source_gate_native_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "benchmarks/blind_eval_tests.mjs",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "benchmarks/blind_pin_native_tests.mjs",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "benchmarks/compare_ten_tests.mjs",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "scripts/test_approval_boundary.py",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "scripts/test_approval_pin.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_approved_delivery.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_build_resume.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_layout_check.py",
+      "evidence": "V37 native"
+    },
+    {
+      "test": "scripts/test_link_parity.py",
+      "evidence": "V38 native"
+    },
+    {
+      "test": "scripts/test_pdf_check.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_text_quality.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_private_snapshot.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_preview_binding.py",
+      "evidence": "V36 recorded native"
+    },
+    {
+      "test": "scripts/test_offline_nli.py",
+      "evidence": "V36 recorded native"
+    }
+  ],
+  "limitations": "Cumulative native exit-zero records across V36–V38, not one clean-checkout test run. V36 includes prepatch tests and two integration reruns after the ownership patch. Some tests intentionally mock external components. No independent model outputs or grades."
+}

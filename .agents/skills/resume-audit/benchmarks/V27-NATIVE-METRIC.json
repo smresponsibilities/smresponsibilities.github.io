@@ -1,0 +1,138 @@
+{
+  "passed": 21,
+  "results": [
+    {
+      "id": "exact",
+      "state": "EXACT MATCH",
+      "priority": "EXACT TEXT",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "word",
+      "state": "REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "duration",
+      "state": "REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "version",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "bound",
+      "state": "REVIEW",
+      "priority": "BOUND RELATION REVIEW",
+      "relation": "ENTAILMENT"
+    },
+    {
+      "id": "contradiction",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "CONTRADICTION"
+    },
+    {
+      "id": "scope",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "private",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "conflict",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "unicode",
+      "state": "EXACT MATCH",
+      "priority": "EXACT TEXT",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "hidden",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "no-number",
+      "state": "NOT APPLICABLE",
+      "priority": "NOT APPLICABLE",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "unbound",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "not-candidate-source",
+      "state": "REVIEW",
+      "priority": "UNRESOLVED",
+      "relation": "ABSTAIN"
+    },
+    {
+      "id": "bad-utf8",
+      "status": "NOT TESTED",
+      "issues": [
+        "unreadable-input"
+      ]
+    },
+    {
+      "id": "bad-json",
+      "status": "NOT TESTED",
+      "issues": [
+        "unreadable-input"
+      ]
+    },
+    {
+      "id": "invalid-array",
+      "status": "NOT TESTED",
+      "issues": [
+        "unreadable-input"
+      ]
+    },
+    {
+      "id": "duplicate",
+      "status": "NOT TESTED",
+      "issues": [
+        "invalid-evidence"
+      ]
+    },
+    {
+      "id": "numeric-token-budget",
+      "status": "NOT TESTED",
+      "issues": [
+        "numeric-token-budget-exceeded"
+      ]
+    },
+    {
+      "id": "reference-budget",
+      "status": "NOT TESTED",
+      "issues": [
+        "reference-budget-exceeded"
+      ]
+    },
+    {
+      "id": "large-packet",
+      "status": "NOT TESTED",
+      "issues": [
+        "unreadable-input"
+      ]
+    }
+  ]
+}

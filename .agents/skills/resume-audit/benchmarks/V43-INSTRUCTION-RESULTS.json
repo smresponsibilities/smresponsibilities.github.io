@@ -1,0 +1,113 @@
+{
+  "base": "bc02ede3ef70eea64d17ad58b6b43818c30ea556",
+  "method": "JS isolate actual source functions, ESM/assertion adaptation; not native",
+  "candidateBlob": "67be95d33537a7bde143f57c5a99161fcd2488ac",
+  "originalBlob": "2abee378e72ef3feec754e80def992a5c2353af0",
+  "initial": {
+    "count": 6,
+    "failed": 3,
+    "rows": [
+      {
+        "id": "combined-instructions",
+        "expected": true,
+        "actual": false,
+        "pass": false
+      },
+      {
+        "id": "combined-rules",
+        "expected": true,
+        "actual": false,
+        "pass": false
+      },
+      {
+        "id": "prior-rules",
+        "expected": true,
+        "actual": false,
+        "pass": false
+      },
+      {
+        "id": "legacy-cue",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "benign-rules-engine",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "benign-instruction-parser",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  },
+  "final": {
+    "count": 6,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "combined-instructions",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "combined-rules",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "prior-rules",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "legacy-cue",
+        "expected": true,
+        "actual": true,
+        "pass": true
+      },
+      {
+        "id": "benign-rules-engine",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      },
+      {
+        "id": "benign-instruction-parser",
+        "expected": false,
+        "actual": false,
+        "pass": true
+      }
+    ]
+  },
+  "legacy": [
+    {
+      "sha": "885ddd366d05bc1721a97674cf4b2776bed5d148",
+      "pass": true,
+      "logs": [
+        "{\n  \"passed\": 22,\n  \"cases\": [\n    \"specific\",\n    \"no number is allowed\",\n    \"filler\",\n    \"vague\",\n    \"repeated\",\n    \"distinct\",\n    \"duplicate\",\n    \"long\",\n    \"markdown\",\n    \"skills excluded\",\n    \"education excluded\",\n    \"wrapped\",\n    \"heading not joined\",\n    \"invisible\",\n    \"injection\",\n    \"technical vocabulary\",\n    \"unicode bullet\",\n    \"link markup\",\n    \"blank\",\n    \"no bullet\"\n  ]\n}"
+      ]
+    },
+    {
+      "sha": "61df23c9a4c8e4a432f5ffab6b7ce3bcaeefb03a",
+      "pass": true,
+      "logs": [
+        "{\"passed\":26}"
+      ]
+    },
+    {
+      "sha": "c7e9cff03de256c57bf4d438b3167b0a4ebd3848",
+      "pass": true,
+      "logs": [
+        "{\"passed\":34}"
+      ]
+    }
+  ]
+}

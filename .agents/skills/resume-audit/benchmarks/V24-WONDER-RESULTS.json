@@ -1,0 +1,412 @@
+{
+  "candidate": "e310a3f3161377b7238031b771d0b2d2abec28ce",
+  "sourceBlob": "fa5103d5afd48d18d11dfa05d1e1f08067590bb6",
+  "fixture": "19d64026bbf868143060830a6d9f1b645a2d013c",
+  "execution": "JavaScript isolate; exact remote source, module declarations adapted",
+  "correct": 37,
+  "total": 37,
+  "rows": [
+    {
+      "id": "W01",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W02",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W03",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W04",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W05",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W06",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W07",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W08",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W09",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W10",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W11",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [
+        "ambiguous-quantity-context"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W12",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W13",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W14",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W15",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W16",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W17",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "NOT APPLICABLE",
+      "effectiveState": "NOT APPLICABLE",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W18",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "QUANTITY NOTATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W19",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W20",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W21",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W22",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W23",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "effectiveState": "EXACT MATCH",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W24",
+      "expected": "BOUND RELATION REVIEW",
+      "priority": "BOUND RELATION REVIEW",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "BOUND RELATION REVIEW",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W25",
+      "expected": "NOT APPLICABLE",
+      "priority": "NOT APPLICABLE",
+      "state": "NOT APPLICABLE",
+      "effectiveState": "NOT APPLICABLE",
+      "legacyPriority": "NOT APPLICABLE",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W26",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "EXACT MATCH",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [
+        "conflicting-bound-evidence"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W27",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "effectiveState": "EXACT MATCH",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W28",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "EXACT MATCH",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [
+        "conflicting-bound-evidence"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W29",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W30",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W31",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W32",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W33",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [],
+      "correct": true
+    },
+    {
+      "id": "W34",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "EXACT MATCH",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [
+        "invisible-or-control-review"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W35",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "EXACT MATCH",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [
+        "invisible-or-control-review"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W36",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "effectiveState": "REVIEW",
+      "legacyPriority": "UNRESOLVED",
+      "reasons": [
+        "invisible-or-control-review"
+      ],
+      "correct": true
+    },
+    {
+      "id": "W37",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "effectiveState": "EXACT MATCH",
+      "legacyPriority": "EXACT TEXT",
+      "reasons": [],
+      "correct": true
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "base": "522d6a73624854c2eddd6553eb1f43f564ba02bf",
+  "runtime": {
+    "node": "v22.16.0",
+    "python": "3.13.5",
+    "platform": "Linux",
+    "pymupdf": "1.26.7",
+    "pythonDocx": "1.2.0",
+    "libreoffice": "25.2.3.2",
+    "poppler": "25.06.0"
+  },
+  "execution": "Native subprocesses, actual original test and fixture bytes reconstructed from pinned repository content. No complete Git checkout. Approval boundary uses intentional mocks; link parity uses real document rendering. No independent model runs.",
+  "verifiedSourceBlobs": {
+    "benchmarks/blind_eval.mjs": "6d659cd75932b0fe2fb904508322927a199fabe9",
+    "benchmarks/compare_ten.mjs": "eb31f6d995c063922c1fdc293da7b04609af33dc",
+    "benchmarks/blind_eval_tests.mjs": "20415b006e4341a18577e624f69c6545b67fd66a",
+    "benchmarks/compare_ten_tests.mjs": "e826b820e25bbefc73c769b712286b33c4824cac",
+    "benchmarks/full-resume-suite.json": "60eb998835c3fbfeb1ba9406f4dadc05bd2853b2",
+    "benchmarks/full-resume-ten-suite.json": "3735b7e8d7967a64d3d1ea50a857447ea85a878f",
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "metric_quantity.mjs": "9e1c2a71467832bc27b89273a27a2a76702c1fc5",
+    "metric_relations.mjs": "404e3dc15880f6be3368e1452e43be2047535a37",
+    "metric_safety.mjs": "59df293b37938c72c42134f3d72b1102fa55652e",
+    "benchmarks/v17_metric_challenge.mjs": "2dd290a44d6bc7b281ea468f8191e6bf2a28d0d0",
+    "benchmarks/v17_paraphrase_burden.mjs": "7550133f4ee2198c6fa1624e59deb7c1e5c5ac38",
+    "benchmarks/V24-WONDER-DEVELOPMENT.json": "da8b67043ad3bbd54150071b96431e65c3d9bfda",
+    "benchmarks/V24-REFINEMENT-DEVELOPMENT.json": "a517871fe3a5473b73d4a77a8464472b3ee12804",
+    "metric_safety_tests.mjs": "880c94b10f60035f2fd219cfbae0d30f2d2cc08c",
+    "metric_semantic_tests.mjs": "ccfe693b92a0fcd9aeeb1e5d313e031a34feb6e5",
+    "scripts/build_resume.py": "24d863f9381b9587b415c53b15b9ea3574faf69d",
+    "scripts/docx_check.py": "a5647349fa62a87367d03d2358cc6f3e1c1db08c",
+    "scripts/pdf_check.py": "abe34724c77eba8c3481a688997cd9914be0686c",
+    "scripts/test_build_resume.py": "78a437659adba35ae9a8914aa7a0e469874946a3",
+    "scripts/test_link_parity.py": "92b45ab0b0dc741150dd53f836a8e435fc65f52f",
+    "scripts/approved_delivery.py": "d094a2578be590a3c4538d2c4d296072f1335bb7",
+    "scripts/approval_pin.py": "d2c47c4a2d19a48ab2df3b469e66d24ca517b440",
+    "scripts/private_snapshot.py": "77245e2f026ba397fd5047bd06a77431d2dfc505",
+    "scripts/test_approval_pin.py": "c66c5da958523592219ddf76b1496ad6e875960f",
+    "scripts/test_approval_boundary.py": "1d340e4252001d42cf68ea49e8fef14be3f79e9b"
+  },
+  "nativeScripts": 6,
+  "exitZero": 6,
+  "rows": [
+    {
+      "test": "benchmarks/blind_eval_tests.mjs",
+      "exit": 0,
+      "combinedOutputSha256": "222e10e50febe0d8e12fb6c2c03c563aef58faac64760b557e6413f9254d6d5d",
+      "reportedChecks": 26,
+      "summary": {
+        "passed": 26,
+        "cases": [
+          "96 assignments",
+          "unique opaque ids",
+          "job has condition no rubric",
+          "packet metadata omitted",
+          "complete grade",
+          "paired ties",
+          "missing submission",
+          "duplicate submission",
+          "inconsistent model",
+          "unknown job",
+          "tampered packet",
+          "missing grade",
+          "missing criterion",
+          "nonboolean grade",
+          "identity disclosure",
+          "independence not asserted",
+          "critical override",
+          "invalid repeat",
+          "duplicate id generator",
+          "duplicate shuffle",
+          "missing explicit baseline",
+          "non-pinned condition",
+          "shuffle modifies assignment",
+          "shuffle modifies blind output",
+          "empty persisted rubric",
+          "plan detached from caller suite"
+        ]
+      }
+    },
+    {
+      "test": "benchmarks/compare_ten_tests.mjs",
+      "exit": 0,
+      "combinedOutputSha256": "8abc4a86e2fda8644b999c7ae3b975486893cbed4979e4eca339c7f0fd619e23",
+      "reportedChecks": 13,
+      "summary": {
+        "logisticsChecks": 13,
+        "prepared": 192,
+        "actualGenerations": 0,
+        "actualGrades": 0
+      }
+    },
+    {
+      "test": "metric_safety_tests.mjs",
+      "exit": 0,
+      "combinedOutputSha256": "3492a3e0d39404a2c04752bacad9dc98c22a3df54b5766229f6b57e9c88cfbe7",
+      "reportedChecks": 350,
+      "summary": {
+        "passed": 350,
+        "fixtureCases": 37,
+        "refinementCases": 20
+      }
+    },
+    {
+      "test": "metric_semantic_tests.mjs",
+      "exit": 0,
+      "combinedOutputSha256": "fe5a1ecd53574b30c4562674e7343d7b7b7bb468f7388b6f3638797ffd6a6dea",
+      "reportedChecks": 58,
+      "summary": {
+        "primaryExact": {
+          "opaque": "exact",
+          "tp": 17,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "correct": 30,
+          "total": 30
+        },
+        "primaryPriority": {
+          "opaque": "unresolved-only",
+          "tp": 17,
+          "tn": 13,
+          "fp": 0,
+          "fn": 0,
+          "correct": 30,
+          "total": 30
+        },
+        "paraphraseExact": {
+          "opaque": "exact",
+          "tp": 4,
+          "tn": 0,
+          "fp": 6,
+          "fn": 0,
+          "correct": 4,
+          "total": 10
+        },
+        "paraphrasePriority": {
+          "opaque": "unresolved-only",
+          "tp": 4,
+          "tn": 6,
+          "fp": 0,
+          "fn": 0,
+          "correct": 10,
+          "total": 10
+        }
+      }
+    },
+    {
+      "test": "scripts/test_link_parity.py",
+      "exit": 0,
+      "combinedOutputSha256": "022c25c6ba70ee1c4589611b5c7a00121b02ed5c66a78bd959d0e2657fc836d2",
+      "reportedChecks": 9,
+      "summary": {
+        "cases": [
+          {
+            "id": "clean",
+            "expected": true,
+            "actual": true,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": true,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "swap-docx",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": false,
+              "pdf_label_streams_match": true,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "swap-pdf",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": false,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "unlink-docx",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": false,
+              "pdf_label_streams_match": true,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "unlink-pdf",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": false,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "extra-docx",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": false,
+              "pdf_label_streams_match": true,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "extra-pdf",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": false,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "inline-wrapped-clean",
+            "expected": true,
+            "actual": true,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": true,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          },
+          {
+            "id": "identical-label-swap",
+            "expected": false,
+            "actual": false,
+            "checks": {
+              "docx_label_targets_exact": true,
+              "pdf_label_streams_match": false,
+              "docx_text_exact": true,
+              "docx_links_exact": true,
+              "pdf_text_exact": true,
+              "pdf_links_exact": true,
+              "second_pdf_parser_exact": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "test": "scripts/test_approval_boundary.py",
+      "exit": 0,
+      "combinedOutputSha256": "419ca9f101f287312f284fae2601b1f0b0ca52f5f508dab8fe774f4702cebf00",
+      "reportedChecks": 9,
+      "summary": {
+        "tests": [
+          "test_bad_pin",
+          "test_coordinated_tampering",
+          "test_gate_failure",
+          "test_ledger_tampering",
+          "test_missing",
+          "test_pin_mutates_during_build",
+          "test_valid",
+          "test_verify_old_manifest",
+          "test_verify_pin_substitution"
+        ],
+        "testDoubles": [
+          "gate",
+          "build",
+          "verify_bundle in selected tests"
+        ]
+      }
+    }
+  ]
+}

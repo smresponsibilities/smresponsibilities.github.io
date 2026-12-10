@@ -1,0 +1,106 @@
+{
+  "protocolBlob": "3eb0cd30c1881cd519c9cffda57d5d799253f228",
+  "method": "Current conversation assistant, known source facts, excerpt rewrites not independent blind full-resume tests.",
+  "draft": [
+    {
+      "id": "M01",
+      "text": "Replaced a 34-branch API dispatcher with centralized routing and authentication, enabling 85% endpoint growth and 2 new features in 10 weeks.",
+      "note": "Reported outcome; confirm the endpoint baseline."
+    },
+    {
+      "id": "M02",
+      "text": "Reworked voice-note processing in Swift and Python on Lambda using direct S3 uploads and asynchronous execution to prevent lost notes and duplicate billing on retries (2K+ calls/day).",
+      "note": "The figure describes workload, not prevented failures."
+    },
+    {
+      "id": "M03",
+      "text": "Redesigned the relational/NoSQL data layer around 28 DynamoDB tables and 23 GSIs, removing Redis from core data paths.",
+      "note": "Architecture scope, not a fabricated latency gain."
+    },
+    {
+      "id": "M04",
+      "text": "Built a PostgreSQL cost ledger spanning 50 business modules; identified 34–50% cost underreporting on some calls.",
+      "note": "Preserve the limited population; do not extrapolate."
+    },
+    {
+      "id": "M05",
+      "text": "Automated parking-layout detection with OpenCV and FastAPI across 200+ campus lots, saving 10+ hours per design.",
+      "note": "Reported savings; verify timing method."
+    },
+    {
+      "id": "M06",
+      "text": "Developed a Spring Boot/Kafka recommendation and pricing service with reported lifts of 20% in booking completion and 18% in revenue.",
+      "note": "Confirm attribution, comparison window, and experiment design."
+    },
+    {
+      "id": "M07",
+      "text": "Rolled out booking features on a platform serving 8M+ monthly users across 110+ countries.",
+      "note": "Platform audience is not individually acquired users."
+    },
+    {
+      "id": "M08",
+      "text": "Developed a fault-tolerant booking pipeline processing 1M+ reservations/month with 90% less downtime, as reported.",
+      "note": "Confirm comparison interval and incident definition."
+    },
+    {
+      "id": "M09",
+      "text": "Redesigned creator onboarding with product and platform partners, using OAuth 2.0 SSO linking to reduce onboarding from 5 days to 12 hours.",
+      "note": "Keep collaborators and before/after measurements."
+    },
+    {
+      "id": "M10",
+      "text": "Built 15+ accessible React components using Storybook and WAI-ARIA, supporting a company-wide design system and a reported 30% reduction in frontend development time.",
+      "note": "Verify the timing basis."
+    },
+    {
+      "id": "M11",
+      "text": "Built an on-device LLM terminal using Llama 3.1, with a reported 30% productivity improvement for 100+ engineers.",
+      "note": "Productivity measure and attribution need confirmation."
+    },
+    {
+      "id": "M12",
+      "text": "Automated Java testing using JUnit and TDD; reported 30% test-process improvement (measurement definition unclear).",
+      "note": "Keep the reported figure in review draft; clarify whether time, throughput, or another metric."
+    },
+    {
+      "id": "M13",
+      "text": "Automated regional expansion for a RAG service handling 4000+ TPS, reducing launch time from 28 to 4 days (reported 86% reduction).",
+      "note": "Rounded percentage consistent with endpoints."
+    },
+    {
+      "id": "M14",
+      "text": "Led an IAM-based authentication/authorization migration spanning 5 teams and 12 engineers, with zero security incidents reported.",
+      "note": "Clarify incident scope and observation window; no universal security guarantee."
+    },
+    {
+      "id": "M15",
+      "text": "Removed a 12GB ECS sidecar bottleneck, cutting packaging duration from 2h28m to 33m; source also reports 4.8× speedup (ratio requires reconciliation).",
+      "note": "148/33 is about 4.48, not 4.8; preserve source claim in review draft, don't certify conflicting ratio."
+    },
+    {
+      "id": "M16",
+      "text": "Worked on a selling-partner platform comprising 5 user interfaces and 8 services connected by asynchronous workflows.",
+      "note": "Platform scope does not establish ownership of all components."
+    },
+    {
+      "id": "M17",
+      "text": "Presented a ~15-page RFC outlining a state-log data pipeline and predictive workflow controller.",
+      "note": "RFC is a design deliverable, not a shipped system."
+    },
+    {
+      "id": "M18",
+      "text": "Developed a WebAssembly interpreter with a reported 7% improvement in startup time and memory usage versus existing infrastructure.",
+      "note": "Confirm individual measurement definitions and workload."
+    },
+    {
+      "id": "M19",
+      "text": "Helped lead a SageMaker procurement-classification pipeline from prototype to production, processing millions of records with projected annual savings of roughly $500,000.",
+      "note": "Projected, approximate savings; not realized revenue or savings."
+    },
+    {
+      "id": "M20",
+      "text": "Mentored 3 engineers to promotion and interviewed 40+ candidates during interviewer training.",
+      "note": "Do not infer sole causation of promotions."
+    }
+  ]
+}

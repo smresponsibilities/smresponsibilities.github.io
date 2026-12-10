@@ -1,0 +1,347 @@
+{
+  "fixture": "19d64026bbf868143060830a6d9f1b645a2d013c",
+  "sourceBlobs": {
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "metric_quantity.mjs": "9e1c2a71467832bc27b89273a27a2a76702c1fc5",
+    "metric_relations.mjs": "404e3dc15880f6be3368e1452e43be2047535a37"
+  },
+  "execution": "JavaScript isolate, exact retrieved bodies with module imports and exports adapted",
+  "correct": 22,
+  "total": 37,
+  "rows": [
+    {
+      "id": "W01",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W02",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W03",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W04",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W05",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W06",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W07",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W08",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W09",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W10",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W11",
+      "expected": "UNRESOLVED",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W12",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W13",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W14",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W15",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W16",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W17",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "NOT APPLICABLE",
+      "code": "no-numeric-token",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W18",
+      "expected": "QUANTITY NOTATION REVIEW",
+      "priority": "QUANTITY NOTATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W19",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W20",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W21",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W22",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W23",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W24",
+      "expected": "BOUND RELATION REVIEW",
+      "priority": "BOUND RELATION REVIEW",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ENTAILMENT",
+      "correct": true
+    },
+    {
+      "id": "W25",
+      "expected": "NOT APPLICABLE",
+      "priority": "NOT APPLICABLE",
+      "state": "NOT APPLICABLE",
+      "code": "no-numeric-token",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W26",
+      "expected": "UNRESOLVED",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W27",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W28",
+      "expected": "UNRESOLVED",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W29",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "evidence-policy-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W30",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W31",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "scope-binding-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W32",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "evidence-policy-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W33",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "evidence-policy-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W34",
+      "expected": "UNRESOLVED",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W35",
+      "expected": "UNRESOLVED",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": false
+    },
+    {
+      "id": "W36",
+      "expected": "UNRESOLVED",
+      "priority": "UNRESOLVED",
+      "state": "REVIEW",
+      "code": "numeric-wording-review",
+      "relation": "ABSTAIN",
+      "correct": true
+    },
+    {
+      "id": "W37",
+      "expected": "EXACT TEXT",
+      "priority": "EXACT TEXT",
+      "state": "EXACT MATCH",
+      "code": "whole-source-text-match",
+      "relation": "ABSTAIN",
+      "correct": true
+    }
+  ]
+}

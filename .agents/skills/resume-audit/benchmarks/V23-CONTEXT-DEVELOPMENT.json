@@ -1,0 +1,159 @@
+{
+  "version": 23,
+  "base": "ac2b61b2237f705bf5eaa67d63aad952faf86210",
+  "purpose": "Narrow optional clarification cue for short generic task statements, not a quality score. Positive means generic task warrants one material detail question if evidence does not already answer it. Specific qualitative outcomes, tools, ownership, context and honest learning exempt; no numeric requirement. Development cases authored here, not independent.",
+  "baseline": "existing inspectWriting vague-opener/promotional-language/first-person-opener/explicit-self-passive flags",
+  "candidate": "baseline cue OR optional generic-task detail cue; preserve all original findings; raw inputs only",
+  "cases": [
+    {
+      "id": "D01",
+      "text": "Built an application.",
+      "expected": true
+    },
+    {
+      "id": "D02",
+      "text": "Managed a team.",
+      "expected": true
+    },
+    {
+      "id": "D03",
+      "text": "Developed a website.",
+      "expected": true
+    },
+    {
+      "id": "D04",
+      "text": "Maintained software.",
+      "expected": true
+    },
+    {
+      "id": "D05",
+      "text": "Handled customer requests.",
+      "expected": true
+    },
+    {
+      "id": "D06",
+      "text": "Worked on the backend.",
+      "expected": true
+    },
+    {
+      "id": "D07",
+      "text": "Implemented features.",
+      "expected": true
+    },
+    {
+      "id": "D08",
+      "text": "Fixed bugs.",
+      "expected": true
+    },
+    {
+      "id": "D09",
+      "text": "Tested the system.",
+      "expected": true
+    },
+    {
+      "id": "D10",
+      "text": "Created reports.",
+      "expected": true
+    },
+    {
+      "id": "D11",
+      "text": "Fixed a race condition in the worker pool.",
+      "expected": false
+    },
+    {
+      "id": "D12",
+      "text": "Built a CLI in Rust.",
+      "expected": false
+    },
+    {
+      "id": "D13",
+      "text": "Maintained a Python ingestion service.",
+      "expected": false
+    },
+    {
+      "id": "D14",
+      "text": "Implemented retry handling.",
+      "expected": false
+    },
+    {
+      "id": "D15",
+      "text": "Wrote regression tests for expired tokens.",
+      "expected": false
+    },
+    {
+      "id": "D16",
+      "text": "Managed a team of four volunteers.",
+      "expected": false
+    },
+    {
+      "id": "D17",
+      "text": "Published an open-source package.",
+      "expected": false
+    },
+    {
+      "id": "D18",
+      "text": "Built an application to track medication schedules.",
+      "expected": false
+    },
+    {
+      "id": "D19",
+      "text": "Resolved a deadlock.",
+      "expected": false
+    },
+    {
+      "id": "D20",
+      "text": "Implemented OAuth 2.0.",
+      "expected": false
+    },
+    {
+      "id": "D21",
+      "text": "Tested the system under packet loss.",
+      "expected": false
+    },
+    {
+      "id": "D22",
+      "text": "Contributed documentation for the SDK.",
+      "expected": false
+    },
+    {
+      "id": "D23",
+      "text": "Fixed bugs in the calendar import parser.",
+      "expected": false
+    },
+    {
+      "id": "D24",
+      "text": "Created reports using SQL.",
+      "expected": false
+    },
+    {
+      "id": "D25",
+      "text": "Completed a systems course.",
+      "expected": false
+    },
+    {
+      "id": "D26",
+      "text": "Built a website for the local library.",
+      "expected": false
+    },
+    {
+      "id": "D27",
+      "text": "Managed a team with two engineers.",
+      "expected": false
+    },
+    {
+      "id": "D28",
+      "text": "Built an application (prototype).",
+      "expected": false
+    },
+    {
+      "id": "D29",
+      "text": "Maintained software; monitored failed backups.",
+      "expected": false
+    },
+    {
+      "id": "D30",
+      "text": "Developed a website using a static generator.",
+      "expected": false
+    }
+  ]
+}

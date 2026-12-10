@@ -1,0 +1,18 @@
+{
+  "version": 22,
+  "baseline": "865d59da26b9716a406f04609987b5865638c25b",
+  "source": {
+    "repository": "ayushanand27/ats-checker",
+    "revision": "a2da5f2f3445fdf83a49de72c4a30ee0387057a6",
+    "module": "resume_scorer/scoring/content_quality.py",
+    "moduleBlob": "80f5b989a7743d22b6682933837809fd557c5c1f",
+    "fixture": "resume_scorer/tests/test_scoring.py",
+    "fixtureBlob": "f22d3fc6a85606d0854f7ee002a481c99d1be4b4",
+    "function": "test_content_quality_flags_weak_writing",
+    "license": "MIT"
+  },
+  "scope": "External known development fixture; 2 weak + 2 strong bullets; not blind, already inspected. Compare bullet-level review cue: local any of vague-opener, promotional-language, first-person-opener, explicit-self-passive; upstream per-bullet partial deductions in No weak duty phrases, No clichés, No first-person pronouns, or Bullets start with action verbs (score < weight). Also report upstream original group score and assertions, local group cue counts. Compare identical bullet text; no score equivalence claim. Preserve baseline before edits. Supplement with same-author adversarial tests for false positives including US, I/O, quoted text, group ownership, optional current-role verbs. Do not require unsupported verb substitutions.",
+  "holdout": "None in this cycle; no blind claim. Next fresh externally sourced benchmark must be frozen before inspection or tuning. University examples inspected as research, not independent grades.",
+  "privacy": "Only upstream synthetic fixtures; no private resume, no model upload",
+  "execution": "Native Python exact-byte copy of upstream if hash matches; local actual JS source isolate or native, label precisely."
+}

@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "method": "Same-author frozen synthetic development challenge; no independent grading or unseen holdout",
+  "baselineBlob": "44bbd4894b631050476d169b5738d0619cba1ea0",
+  "revisedBlob": "89e302dc6a0040b02892886395eb8bbafba0932e",
+  "fixtureBlob": "ea49966a0b9cedc19f51763ed399f9178f29aa42",
+  "frozenCommit": "0ced1079e56bf1cf9ff47b5427d54980609d4357",
+  "baseline": {
+    "correct": 8,
+    "total": 21,
+    "rows": [
+      {
+        "id": "clean",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "Go inside MongoDB",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "C inside C++",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "Java inside JavaScript",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "number inside larger number",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "technical whole token",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "genuine standalone number",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "posted after inspection",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "invalid-posting-date",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "posted on inspection",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "same resume URL two people",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "duplicate-resume-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "tracking resume duplicate",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "duplicate-resume-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "distinct resume query identity",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "host case duplicate job",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "duplicate-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "default port duplicate job",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "duplicate-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "invalid port",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "invalid-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "malformed domain",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "invalid-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "backslash URL",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "invalid-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "unsafe manual URL",
+        "expected": "FAIL",
+        "actual": "REVIEW",
+        "expectedCode": "invalid-job-url",
+        "issues": [],
+        "correct": false
+      },
+      {
+        "id": "manual without URL",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "full render count incomplete",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "incomplete-render-inspection",
+        "issues": [
+          "incomplete-render-inspection"
+        ],
+        "correct": true
+      },
+      {
+        "id": "same person distinct versions",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      }
+    ]
+  },
+  "revised": {
+    "correct": 21,
+    "total": 21,
+    "rows": [
+      {
+        "id": "clean",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "Go inside MongoDB",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [
+          "ungrounded-requirement"
+        ],
+        "correct": true
+      },
+      {
+        "id": "C inside C++",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [
+          "ungrounded-requirement"
+        ],
+        "correct": true
+      },
+      {
+        "id": "Java inside JavaScript",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [
+          "ungrounded-requirement"
+        ],
+        "correct": true
+      },
+      {
+        "id": "number inside larger number",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "ungrounded-requirement",
+        "issues": [
+          "ungrounded-requirement"
+        ],
+        "correct": true
+      },
+      {
+        "id": "technical whole token",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "genuine standalone number",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "posted after inspection",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "invalid-posting-date",
+        "issues": [
+          "invalid-posting-date"
+        ],
+        "correct": true
+      },
+      {
+        "id": "posted on inspection",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "same resume URL two people",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "duplicate-resume-url",
+        "issues": [
+          "duplicate-resume-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "tracking resume duplicate",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "duplicate-resume-url",
+        "issues": [
+          "duplicate-resume-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "distinct resume query identity",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "host case duplicate job",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "duplicate-job-url",
+        "issues": [
+          "duplicate-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "default port duplicate job",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "duplicate-job-url",
+        "issues": [
+          "duplicate-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "invalid port",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "invalid-job-url",
+        "issues": [
+          "invalid-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "malformed domain",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "invalid-job-url",
+        "issues": [
+          "invalid-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "backslash URL",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "invalid-job-url",
+        "issues": [
+          "invalid-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "unsafe manual URL",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "invalid-job-url",
+        "issues": [
+          "invalid-job-url"
+        ],
+        "correct": true
+      },
+      {
+        "id": "manual without URL",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      },
+      {
+        "id": "full render count incomplete",
+        "expected": "FAIL",
+        "actual": "FAIL",
+        "expectedCode": "incomplete-render-inspection",
+        "issues": [
+          "incomplete-render-inspection"
+        ],
+        "correct": true
+      },
+      {
+        "id": "same person distinct versions",
+        "expected": "REVIEW",
+        "actual": "REVIEW",
+        "expectedCode": null,
+        "issues": [],
+        "correct": true
+      }
+    ]
+  },
+  "execution": "JS isolate, exact fetched module bodies"
+}

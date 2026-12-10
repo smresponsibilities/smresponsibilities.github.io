@@ -1,0 +1,170 @@
+{
+  "count": 20,
+  "failed": 12,
+  "rows": [
+    {
+      "id": "team-valid",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "individual-valid",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "individual-upgrade",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "code": "ownership-upgrade",
+      "issues": [
+        "ownership-upgrade"
+      ],
+      "pass": true
+    },
+    {
+      "id": "unknown-valid",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "legacy-omitted",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "fact-null",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-fact-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "fact-boolean",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-fact-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "fact-array",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-fact-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "fact-unknown-spelling",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-fact-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-null",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-object",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-individual-capitalized",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-personal-alias",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-empty",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "claim-trailing-space",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-claim-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "derived-typo",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "invalid-fact-ownership",
+      "issues": [],
+      "pass": false
+    },
+    {
+      "id": "project-neutral",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "project-to-individual",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "code": "ownership-upgrade",
+      "issues": [
+        "ownership-upgrade"
+      ],
+      "pass": true
+    },
+    {
+      "id": "source-gate-valid",
+      "expected": "PASS",
+      "actual": "PASS",
+      "code": null,
+      "issues": [],
+      "pass": true
+    },
+    {
+      "id": "source-gate-alias",
+      "expected": "FAIL",
+      "actual": "PASS",
+      "code": "evidence-not-passed",
+      "issues": [],
+      "pass": false
+    }
+  ]
+}

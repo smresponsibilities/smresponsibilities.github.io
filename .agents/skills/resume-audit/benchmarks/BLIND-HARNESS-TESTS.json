@@ -1,0 +1,25 @@
+{
+  "passed": 20,
+  "cases": [
+    "96 assignments",
+    "unique opaque ids",
+    "job has condition no rubric",
+    "packet metadata omitted",
+    "complete grade",
+    "paired ties",
+    "missing submission",
+    "duplicate submission",
+    "inconsistent model",
+    "unknown job",
+    "tampered packet",
+    "missing grade",
+    "missing criterion",
+    "nonboolean grade",
+    "identity disclosure",
+    "independence not asserted",
+    "critical override",
+    "invalid repeat",
+    "duplicate id generator",
+    "duplicate shuffle"
+  ]
+}

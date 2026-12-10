@@ -1,0 +1,27 @@
+{
+  "version": 23,
+  "candidate": "572cec8a0a025c2404b7d5dbc89c9c9fde9d872a",
+  "baseline": "ac2b61b2237f705bf5eaa67d63aad952faf86210",
+  "selection": "Search for university career center resume bullet examples explicitly labelled weak/strong or before/after; exclude Minnesota Duluth and every source surfaced during V23 research before freeze. Select first accessible eligible result with at least 2 contrast pairs; use all paired examples in its labelled section. If no eligible source, report no execution. No post-reveal tuning.",
+  "labels": "before/weak = review, after/strong = no review; editorial contrast proxy only; labels not passed to detectors",
+  "metrics": "accuracy, precision, recall, specificity, F1, raw flags, confusion, cue coverage; candidate baseline OR detailCue with all sites kind project and detailEvidence unknown (synthetic assessment only). No cue is not evidence of quality. Comparison to unchanged V22 writing flags. External example source not secret, no independent grader; no source text redistribution.",
+  "priorResearchExcluded": [
+    "ucdavis.edu",
+    "uic.edu",
+    "umich.edu",
+    "jhu.edu",
+    "uta.edu",
+    "utdallas.edu",
+    "yale.edu",
+    "mit.edu",
+    "usfca.edu",
+    "osu.edu",
+    "princeton.edu",
+    "cmu.edu",
+    "dartmouth.edu",
+    "isu.edu",
+    "auburn.edu",
+    "umn.edu"
+  ],
+  "privacy": "Store source URL and example IDs with flags, not copied source text or candidate data."
+}

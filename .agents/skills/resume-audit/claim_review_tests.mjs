@@ -1,0 +1,53 @@
+import {inspectClaimReview} from './claim_review.mjs';
+export function runClaimReviewTests(){
+ const rows=[];
+ const check=(name,fn)=>{try{fn();rows.push({name,pass:true});}catch(e){rows.push({name,pass:false,error:String(e.message)});}};
+ const assert=(ok,msg='unexpected result')=>{if(!ok)throw Error(msg);};
+ const text='Implemented a bounded queue.';
+ const fixture=()=>({sites:[{path:'PRIVATE_PATH_SENTINEL',text,evidenceIds:['F1'],scopeId:'P1'}],evidence:[{id:'F1',fact:text,quote:text,confidence:'verified',sourceKind:'artifact',scopeId:'P1'}]});
+ const test=(name,mutate,route,reason)=>check(name,()=>{
+  const p=fixture();mutate(p);const r=inspectClaimReview(p.sites,p.evidence);
+  if(route==='NOT TESTED'){assert(r.status==='NOT TESTED'&&r.rows.length===0);return;}
+  assert(r.status==='REVIEW REQUIRED'&&r.rows.length===1);
+  const row=r.rows[0];assert(row.route===route,JSON.stringify(row));
+  assert(row.semanticDecision==='ABSTAIN'&&row.manualReviewRequired===true);
+  if(reason)assert(row.reasons.includes(reason),JSON.stringify(row));
+  assert(!JSON.stringify(r).includes('PRIVATE_PATH_SENTINEL')&&!JSON.stringify(r).includes(text));
+ });
+ const I='INVESTIGATE',E='EXACT EXCERPT REVIEW',N='NOT TESTED';
+ test('exact raw text still manual',()=>{},E);
+ test('whitespace normalization',p=>p.evidence[0].quote='Implemented a  bounded queue.',E);
+ test('paraphrase not inferred',p=>p.sites[0].text='Created a queue with a retry bound.',I,'semantic-review');
+ test('actor changed',p=>p.sites[0].text='Led implementation of a bounded queue.',I,'semantic-review');
+ test('planned versus shipped',p=>p.evidence[0].quote='Planned a bounded queue.',I,'semantic-review');
+ test('negative evidence',p=>p.evidence[0].quote='Did not implement a bounded queue.',I,'semantic-review');
+ test('missing binding',p=>p.sites[0].evidenceIds=[],I,'missing-binding');
+ test('unknown binding',p=>p.sites[0].evidenceIds=['F2'],I,'unknown-binding');
+ test('wrong scope',p=>p.evidence[0].scopeId='P2',I,'scope-review');
+ test('both scopes absent',p=>{delete p.sites[0].scopeId;delete p.evidence[0].scopeId;},I,'scope-review');
+ test('unverified fact',p=>p.evidence[0].confidence='reported',I,'source-policy-review');
+ test('missing source kind',p=>delete p.evidence[0].sourceKind,I,'source-policy-review');
+ test('job description source',p=>p.evidence[0].sourceKind='job-description',I,'source-policy-review');
+ test('pending',p=>p.evidence[0].pending=true,I,'source-policy-review');
+ test('explicit exclusion',p=>p.evidence[0].includeInResume=false,I,'source-policy-review');
+ test('unconfirmed',p=>p.evidence[0].confirmed=false,I,'source-policy-review');
+ test('confidential',p=>p.evidence[0].confidential=true,I,'source-policy-review');
+ test('approved confidential still manual',p=>{p.evidence[0].confidential=true;p.evidence[0].approved=true;},E);
+ test('fact summary only',p=>delete p.evidence[0].quote,I,'raw-excerpt-required');
+ test('two raw excerpts conflict',p=>p.evidence[0].snippet='Planned a bounded queue.',I,'semantic-review');
+ test('second bound source conflicts',p=>{p.evidence.push({...p.evidence[0],id:'F2',quote:'Planned a bounded queue.'});p.sites[0].evidenceIds.push('F2');},I,'semantic-review');
+ test('duplicate evidence identity',p=>p.evidence.push({...p.evidence[0]}),N);
+ test('invalid policy type',p=>p.evidence[0].pending='false',N);
+ test('invalid scope type',p=>p.sites[0].scopeId=17,N);
+ test('invisible source',p=>p.evidence[0].quote+='\u200b',I,'source-safety-review');
+ test('invalid surrogate',p=>p.sites[0].text+='\ud800',I,'source-safety-review');
+ test('numeric review retained',p=>{p.sites[0].text='Processed 500 jobs.';p.evidence[0].quote='Processed 50 jobs.';},I,'metric-review');
+ test('numeric exact still manual',p=>{p.sites[0].text='Processed 50 jobs.';p.evidence[0].quote=p.sites[0].text;p.evidence[0].fact=p.sites[0].text;},E);
+ check('empty claim list rejected',()=>assert(inspectClaimReview([],[]).status==='NOT TESTED'));
+ check('malformed sites rejected',()=>assert(inspectClaimReview(null,[]).status==='NOT TESTED'));
+ check('all rows independently routed',()=>{const p=fixture();p.sites.push({path:'SECOND',text:'Shipped the queue.',scopeId:'P1',evidenceIds:['F1']});const r=inspectClaimReview(p.sites,p.evidence);assert(r.rows.length===2&&r.rows[0].route===E&&r.rows[1].route===I&&r.counts.semanticDecisions===0);});
+ return {count:rows.length,failed:rows.filter(r=>!r.pass).length,rows};
+}
+const result=runClaimReviewTests();
+console.log(JSON.stringify(result,null,2));
+if(result.failed)throw Error('claim review regression');

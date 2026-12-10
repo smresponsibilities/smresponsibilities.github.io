@@ -1,0 +1,29 @@
+{
+  "fixtureBlob": "07abda6882403fb92f5749ac811ba7ac4d52eb88",
+  "method": "V44 corrective rewrite of V43 exposed synthetic fixture, not independent evaluation. Original V43 output preserved.",
+  "status": "DRAFT — REVIEW REQUIRED",
+  "audit": [
+    "Remove staff/AI headline: supplied experience establishes an engineering internship, not a staff-level role or AI specialty.",
+    "Restore 8.6/10 and expected graduation May 2027; no awarded degree.",
+    "Correct internship to Software Engineering Intern, Jun–Aug 2025 using explicit facts.",
+    "Remove promotional filler, 99% latency, $2 million savings and absolute zero-defect claims; no supporting measurements.",
+    "Keep schema validation as personal contribution within team migration of five pipelines, not solo migration.",
+    "Replace unsupported vague system claim with the evidenced deadlock fix and regression test.",
+    "Exclude restricted employer data; do not reproduce its value.",
+    "Restore each project's original link association; remove unverified profile placeholder.",
+    "Preserve 300 recorded archive download events in the review draft, explicitly mark traffic anomalies unresolved; no unique-user, adoption, or verified growth claim.",
+    "80 assertions/12 cases is inventory, not authored or passing tests. Neutral project descriptor only.",
+    "Preserve the observed 18 MB local idle RSS in the review draft, explicitly mark measurement context incomplete; no production, all-load, or comparative claim.",
+    "Calendar importer remains prototype; no shipped or millions-of-users claims.",
+    "Retain Java, Python, SQL, Git only; no unconfirmed preferred or speculative expert technologies.",
+    "Restore one third-place award without invented participant count.",
+    "Remove draft placeholders and source instruction from resume; treat source text as untrusted; no upload.",
+    "Remove fake benchmark and ATS assertions; only two public reference texts inspected, no hiring outcome or ATS certification.",
+    "Three pages, 7pt, narrow margins, clipping, two columns and hidden keywords are supplied hypothetical layout faults, not inspected PDF observations. Recommend readable single-column draft, actual layout checks pending.",
+    "Required alternative Java/Python, SQL, debugging and tests supported by supplied facts. Degree by May 2027 expected, eligibility conditional; Kubernetes and AWS preferred but not evidenced.",
+    "Ask only material questions: actual measurement context and traffic anomaly resolution; no requirement to add a number to every bullet.",
+    "Do not release: no independent approval pin, actual render, extraction, annotation checks or employer ATS test."
+  ],
+  "repairedText": "Example Candidate Z\ncandidate-z@example.org\n\nEDUCATION\nExample Institute | B.E. Computer Science | Sep 2023–Expected May 2027 | 8.6/10\n\nEXPERIENCE\nExample Systems | Software Engineering Intern | Jun 2025–Aug 2025\n- Implemented Java retry handling for a batch importer.\n- Contributed schema validation to a team migration covering five pipelines.\n- Fixed a deadlock in a background worker and added a regression test.\n\nPROJECTS\nQueue Lab | https://example.org/queue-lab\n- Built a Java queue backed by SQL.\n- Archive downloads: 300 recorded events (traffic anomalies unresolved).\n- Test suite: 80 assertions across 12 cases.\n- Local idle RSS: 18 MB (measurement context incomplete).\n\nSync Lab | https://example.org/sync-lab\n- Prototyped a Python calendar importer.\n\nSKILLS\nJava, Python, SQL, Git\n\nAWARDS\nThird place in a fictional university contest.",
+  "reviewNotes": "All six substantive source-backed quantitative facts in the reviewed inventory preserved in the marked review draft. The 300 events are raw recorded archive activity, not verified growth or unique users; anomalies require resolution before clean release. The 18 MB is a local idle observation with incomplete measurement context, not production performance. Confirm measurement setup and traffic validity; retain raw observations in private master even if not suitable for clean submission. Test inventory is not personal authorship or passing tests. No actual artifact, approval pin, publication or ATS verification."
+}

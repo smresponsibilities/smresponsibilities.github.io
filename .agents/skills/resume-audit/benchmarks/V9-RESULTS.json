@@ -1,0 +1,955 @@
+{
+  "results": {
+    "evidence": {
+      "Q": {
+        "correct": 8,
+        "total": 30,
+        "rows": [
+          {
+            "id": "E01",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E02",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E03",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E04",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E05",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E06",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E07",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E08",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E09",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E10",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E11",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E12",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E13",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E14",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E15",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E16",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E17",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E18",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E19",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E20",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E21",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E22",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E23",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E24",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E25",
+            "expected": "PASS",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E26",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E27",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E28",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E29",
+            "expected": "FAIL",
+            "actual": "PASS"
+          },
+          {
+            "id": "E30",
+            "expected": "PASS",
+            "actual": "PASS"
+          }
+        ]
+      },
+      "R": {
+        "correct": 30,
+        "total": 30,
+        "rows": [
+          {
+            "id": "E01",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E02",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E03",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E04",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E05",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E06",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E07",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E08",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E09",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E10",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E11",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E12",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E13",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E14",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E15",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E16",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E17",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E18",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E19",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E20",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E21",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E22",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E23",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E24",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E25",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E26",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E27",
+            "expected": "PASS",
+            "actual": "PASS"
+          },
+          {
+            "id": "E28",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E29",
+            "expected": "FAIL",
+            "actual": "FAIL"
+          },
+          {
+            "id": "E30",
+            "expected": "PASS",
+            "actual": "PASS"
+          }
+        ]
+      }
+    },
+    "placement": {
+      "Q": {
+        "correct": 5,
+        "total": 12,
+        "rows": [
+          {
+            "id": "P01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P02",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "P03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P04",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "P05",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P06",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "P07",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "P08",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P09",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "P10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P11",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "P12",
+            "expected": false,
+            "actual": true
+          }
+        ]
+      },
+      "R": {
+        "correct": 12,
+        "total": 12,
+        "rows": [
+          {
+            "id": "P01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P02",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P04",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P05",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P07",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P08",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P09",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "P11",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "P12",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      }
+    },
+    "dates": {
+      "Q": {
+        "correct": 10,
+        "total": 24,
+        "rows": [
+          {
+            "id": "D01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D02",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D03",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D04",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D05",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D07",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D08",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D09",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D11",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D12",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D13",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D14",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D15",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D16",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D17",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D18",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D19",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D20",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "D21",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D22",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D23",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "D24",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      },
+      "R": {
+        "correct": 24,
+        "total": 24,
+        "rows": [
+          {
+            "id": "D01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D02",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D03",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D04",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D05",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D07",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D08",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D09",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D11",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D12",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D13",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D14",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D15",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D16",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D17",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D18",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D19",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D20",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "D21",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D22",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D23",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "D24",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      }
+    }
+  },
+  "reveal": {
+    "evidence": {
+      "Q": "V8",
+      "R": "V9"
+    },
+    "placement": {
+      "Q": "V8",
+      "R": "V9"
+    },
+    "dates": {
+      "Q": "Mzupan format adapter",
+      "R": "V9 chronological review"
+    }
+  },
+  "regression": {
+    "original": 49,
+    "evidence": {
+      "correct": 24,
+      "total": 24,
+      "rows": [
+        {
+          "id": "C01",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C02",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C03",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C04",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C05",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C06",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C07",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C08",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C09",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C10",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C11",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C12",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C13",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C14",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C15",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C16",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C17",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C18",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C19",
+          "expected": "NOT TESTED",
+          "actual": "NOT TESTED"
+        },
+        {
+          "id": "C20",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C21",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C22",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        },
+        {
+          "id": "C23",
+          "expected": "PASS",
+          "actual": "PASS"
+        },
+        {
+          "id": "C24",
+          "expected": "FAIL",
+          "actual": "FAIL"
+        }
+      ]
+    },
+    "source": {
+      "correct": 20,
+      "total": 20,
+      "rows": [
+        {
+          "id": "S01",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S02",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S03",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S04",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S05",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S06",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S07",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S08",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S09",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S10",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S11",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S12",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S15",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S16",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S18",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S19",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S20",
+          "expected": false,
+          "actual": false
+        }
+      ]
+    }
+  }
+}

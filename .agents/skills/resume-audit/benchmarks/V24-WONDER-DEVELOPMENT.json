@@ -1,0 +1,291 @@
+{
+  "version": 24,
+  "baseline": "402394888d3fdbd6559723afe864d3909d41a697",
+  "method": "Wonder-Pill assumption inversion, authored development (not blind). Test advisory priority only; UNRESOLVED must never clear original REVIEW; exact-text is not factual approval. Preserve historic V17–V23 modules and outputs; guarded wrapper will be new recommended default. No external benchmark tuning.",
+  "wonderPill": {
+    "repository": "ara-mkr/Wonder-Pill",
+    "revision": "565315fe2e4b091944455bcbf9128187d889ad70",
+    "blob": "3c867f67d402e8d03c2c6c51aae89f01ad0c95e3",
+    "assumptions": [
+      "Numeric notation is interchangeable: invert with software versions, release IDs and ambiguous unit strings.",
+      "An exact excerpt means all supporting evidence agrees: invert with a second contradictory excerpt.",
+      "A small number of records means cheap processing: invert with huge reference arrays and total payload size.",
+      "Identical visible text is safe: invert with bidi/zero-width controls.",
+      "A lack of metric cue implies support: retain abstention, never approve."
+    ]
+  },
+  "cases": [
+    {
+      "id": "W01",
+      "text": "Python 3.1 was used.",
+      "fact": "Python 3.10 was used.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W02",
+      "text": "Used version 1.1.",
+      "fact": "Used version 1.10.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W03",
+      "text": "Targeted HTTP 1.1.",
+      "fact": "Targeted HTTP 1.10.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W04",
+      "text": "Release 2025.1 shipped.",
+      "fact": "Release 2025.10 shipped.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W05",
+      "text": "Ticket 1.1 closed.",
+      "fact": "Ticket 1.10 closed.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W06",
+      "text": "Used Team 1.",
+      "fact": "Used Team One.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W07",
+      "text": "Applied ISO 1.1.",
+      "fact": "Applied ISO 1.10.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W08",
+      "text": "Selected option 1.",
+      "fact": "Selected option one.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W09",
+      "text": "Used 1 g profile.",
+      "fact": "Used 1000 mg profile.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W10",
+      "text": "Configured 1 ms/s limit.",
+      "fact": "Configured 0.001 seconds/s limit.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W11",
+      "text": "Configured 1.0.",
+      "fact": "Configured 1.00.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W12",
+      "text": "Measured 500 ms.",
+      "fact": "Measured 0.5 seconds.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W13",
+      "text": "Measured 2000 grams of samples.",
+      "fact": "Measured 2 kg of samples.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W14",
+      "text": "Handled 23 cm of cable.",
+      "fact": "Handled 23 centimeters of cable.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W15",
+      "text": "Measured 1000 meters of cable.",
+      "fact": "Measured 1 kilometer of cable.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W16",
+      "text": "Processed 28 requests.",
+      "fact": "Processed twenty-eight requests.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W17",
+      "text": "Processed twenty eight requests.",
+      "fact": "Processed 28 requests.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W18",
+      "text": "Processed 1,200 requests.",
+      "fact": "Processed one thousand two hundred requests.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "W19",
+      "text": "Processed 28 jobs.",
+      "fact": "Processed 28 requests.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W20",
+      "text": "Measured -5 ms.",
+      "fact": "Measured 5 ms.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W21",
+      "text": "Measured 1.5 ms.",
+      "fact": "Measured 1,5 ms.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W22",
+      "text": "Processed 28 requests per day.",
+      "fact": "Processed twenty-eight requests per hour.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W23",
+      "text": "Processed 28 requests.",
+      "fact": "Processed 28 requests.",
+      "expected": "EXACT TEXT"
+    },
+    {
+      "id": "W24",
+      "text": "Processed at least 10 requests.",
+      "fact": "Processed exactly 10 requests.",
+      "expected": "BOUND RELATION REVIEW"
+    },
+    {
+      "id": "W25",
+      "text": "Built a queue.",
+      "fact": "Built a queue.",
+      "expected": "NOT APPLICABLE"
+    },
+    {
+      "id": "W26",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "extra": [
+        {
+          "id": "F2",
+          "fact": "Processed 9 requests.",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "W27",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "EXACT TEXT",
+      "extra": [
+        {
+          "id": "F2",
+          "fact": "Processed 10 requests.",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "W28",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "extra": [
+        {
+          "id": "F2",
+          "fact": "Processed 10 requests.",
+          "snippet": "Processed 9 requests.",
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "W29",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "extra": [
+        {
+          "id": "F2",
+          "fact": "Processed 10 requests.",
+          "pending": true,
+          "confidence": "verified"
+        }
+      ]
+    },
+    {
+      "id": "W30",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "evidencePatch": {
+        "snippet": "Processed 10 requests.",
+        "quote": "Processed 9 requests."
+      }
+    },
+    {
+      "id": "W31",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "sitePatch": {
+        "scopeId": "P1"
+      },
+      "evidencePatch": {
+        "scopeId": "P2"
+      }
+    },
+    {
+      "id": "W32",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "evidencePatch": {
+        "confidence": "reported"
+      }
+    },
+    {
+      "id": "W33",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "UNRESOLVED",
+      "evidencePatch": {
+        "sourceKind": "external"
+      }
+    },
+    {
+      "id": "W34",
+      "text": "Processed 10 requests.‮",
+      "fact": "Processed 10 requests.‮",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W35",
+      "text": "Processed 10 requests.​",
+      "fact": "Processed 10 requests.​",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W36",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.​",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "W37",
+      "text": "Processed 10 requests.",
+      "fact": "Processed 10 requests.",
+      "expected": "EXACT TEXT",
+      "evidencePatch": {
+        "confidential": true,
+        "approved": true
+      }
+    }
+  ]
+}

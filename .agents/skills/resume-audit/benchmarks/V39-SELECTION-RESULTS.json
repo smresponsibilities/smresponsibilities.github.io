@@ -1,0 +1,178 @@
+{
+  "base": "49de14915aa26bf50059383330710445493dc23d",
+  "method": "Same authored challenge against actual retrieved original and candidate comparator in JavaScript isolate; import/export and assertion adaptation; no native CLI, no model calls. Original test conditions and fixture retained.",
+  "sourceBlobs": {
+    "original": "eb31f6d995c063922c1fdc293da7b04609af33dc",
+    "blind": "6d659cd75932b0fe2fb904508322927a199fabe9",
+    "historicalSuite": "3735b7e8d7967a64d3d1ea50a857447ea85a878f",
+    "historicalPins": "aac48d1d7fce533170137f73006b3a5ce83b622d",
+    "currentEntry": "64b982d7c3be2648cd75ea9dd54f3156b85dfc0a",
+    "test": "069e7cd46573d8255cb301d4cb8317d173d71f7c"
+  },
+  "baseline": {
+    "count": 12,
+    "failed": 7,
+    "rows": [
+      {
+        "id": "historical-default",
+        "expected": "local-v18",
+        "actual": "local-v18",
+        "pass": true
+      },
+      {
+        "id": "historical-explicit",
+        "expected": "local-v18",
+        "actual": "local-v18",
+        "pass": true
+      },
+      {
+        "id": "current-default",
+        "expected": "local-v38",
+        "actual": "REJECT",
+        "pass": false
+      },
+      {
+        "id": "current-explicit",
+        "expected": "local-v38",
+        "actual": "local-v38",
+        "pass": true
+      },
+      {
+        "id": "stale-selection",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "external-as-local",
+        "expected": "REJECT",
+        "actual": "mzupan",
+        "pass": false
+      },
+      {
+        "id": "baseline-as-local",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "historical-external-as-local",
+        "expected": "REJECT",
+        "actual": "mzupan",
+        "pass": false
+      },
+      {
+        "id": "wrong-local-repo",
+        "expected": "REJECT",
+        "actual": "local-v38",
+        "pass": false
+      },
+      {
+        "id": "wrong-local-entry",
+        "expected": "REJECT",
+        "actual": "local-v38",
+        "pass": false
+      },
+      {
+        "id": "two-local-candidates",
+        "expected": "REJECT",
+        "actual": "local-v38",
+        "pass": false
+      },
+      {
+        "id": "unrecognized-local-id",
+        "expected": "REJECT",
+        "actual": "local-preview",
+        "pass": false
+      }
+    ],
+    "actualGenerations": 0,
+    "actualGrades": 0
+  },
+  "final": {
+    "count": 12,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "historical-default",
+        "expected": "local-v18",
+        "actual": "local-v18",
+        "pass": true
+      },
+      {
+        "id": "historical-explicit",
+        "expected": "local-v18",
+        "actual": "local-v18",
+        "pass": true
+      },
+      {
+        "id": "current-default",
+        "expected": "local-v38",
+        "actual": "local-v38",
+        "pass": true
+      },
+      {
+        "id": "current-explicit",
+        "expected": "local-v38",
+        "actual": "local-v38",
+        "pass": true
+      },
+      {
+        "id": "stale-selection",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "external-as-local",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "baseline-as-local",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "historical-external-as-local",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "wrong-local-repo",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "wrong-local-entry",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "two-local-candidates",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      },
+      {
+        "id": "unrecognized-local-id",
+        "expected": "REJECT",
+        "actual": "REJECT",
+        "pass": true
+      }
+    ],
+    "actualGenerations": 0,
+    "actualGrades": 0
+  },
+  "historicalLogistics": {
+    "logisticsChecks": 13,
+    "prepared": 192,
+    "actualGenerations": 0,
+    "actualGrades": 0
+  }
+}

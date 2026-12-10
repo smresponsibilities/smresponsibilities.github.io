@@ -1,0 +1,250 @@
+{
+  "version": 45,
+  "base": "9ccabc61d8cd9e9323fb9e9b70e1f91a315c3106",
+  "task": "20 externally sourced excerpt-level metric preservation probes. Freeze abstract fact inventory and exact required tokens before drafting. No underlying fact verification, no full resume or independent blind claim. Source identities omitted from rewrite packet; current assistant already inspected sources, so not genuinely blind. Each positive rewrite must preserve reviewed scope, numbers, uncertainty; negative control removes a required reviewed token. Execute actual V44 reconciliation and inspect arithmetic/semantic issues.",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.aced.io/blog/google-resume",
+      "kind": "redacted resume transcription excerpt",
+      "outcome": "publisher reports verified Google interview"
+    },
+    {
+      "id": "S2",
+      "url": "https://www.aced.io/blog/how-to-write-an-apple-resume",
+      "kind": "redacted backend resume transcription",
+      "outcome": "publisher reports verified Apple interview"
+    },
+    {
+      "id": "S3",
+      "url": "https://www.aced.io/blog/how-to-write-an-apple-resume",
+      "kind": "distinct frontend resume excerpt",
+      "outcome": "publisher reports verified Apple interview"
+    },
+    {
+      "id": "S4",
+      "url": "https://resumes.fyi/resume-examples/faang",
+      "kind": "first redacted resume transcription excerpt",
+      "outcome": "publisher reports Google/Meta screening; badge not established"
+    },
+    {
+      "id": "S5",
+      "url": "https://shail.dev/",
+      "kind": "public self-posted resume-style work history",
+      "outcome": "self-reported Amazon employment; hiring outcome unknown"
+    },
+    {
+      "id": "S6",
+      "url": "https://manishyadav.dev/resume/",
+      "kind": "public self-posted resume excerpt",
+      "outcome": "self-reported Amazon employment; hiring outcome unknown"
+    },
+    {
+      "id": "S7",
+      "url": "https://www.maxfierro.me/resume/",
+      "kind": "public self-posted resume excerpt",
+      "outcome": "self-reported Meta employment; hiring outcome unknown"
+    },
+    {
+      "id": "S8",
+      "url": "https://danlliu.github.io/",
+      "kind": "public self-posted portfolio work-history excerpt",
+      "outcome": "self-reported Apple internship; hiring outcome unknown"
+    },
+    {
+      "id": "S9",
+      "url": "https://github.com/jasmarc/Resume",
+      "kind": "public self-posted resume text excerpt",
+      "outcome": "self-reported Amazon/Apple employment; hiring outcome unknown"
+    }
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "source": "S1",
+      "fact": "API redesign: 85% growth in API endpoints; 2 new features; 10 weeks; replacing 34-branch dispatcher.",
+      "tokens": [
+        "85%",
+        "2 new features",
+        "10 weeks",
+        "34-branch"
+      ]
+    },
+    {
+      "id": "M02",
+      "source": "S1",
+      "fact": "Voice-note processing and duplicate billing mitigation; workload 2K+ calls/day; Swift/Python Lambda, direct S3 uploads, async processing.",
+      "tokens": [
+        "2K+ calls/day"
+      ]
+    },
+    {
+      "id": "M03",
+      "source": "S1",
+      "fact": "Hybrid relational/NoSQL redesign: 28 DynamoDB tables, 23 global secondary indexes; Redis removed from core paths.",
+      "tokens": [
+        "28 DynamoDB tables",
+        "23 GSIs"
+      ]
+    },
+    {
+      "id": "M04",
+      "source": "S1",
+      "fact": "Detected underreported LLM cost 34–50% on some calls; PostgreSQL ledger covering 50 business modules.",
+      "tokens": [
+        "34–50%",
+        "some calls",
+        "50 business modules"
+      ]
+    },
+    {
+      "id": "M05",
+      "source": "S2",
+      "fact": "Parking layout detection via OpenCV/FastAPI; 200+ campus lots, 10+ hours saved per design.",
+      "tokens": [
+        "200+ campus lots",
+        "10+ hours per design"
+      ]
+    },
+    {
+      "id": "M06",
+      "source": "S2",
+      "fact": "Recommendation/pricing microservice, Spring Boot and Kafka; reported 20% booking completion uplift and 18% revenue growth.",
+      "tokens": [
+        "20%",
+        "18%"
+      ]
+    },
+    {
+      "id": "M07",
+      "source": "S2",
+      "fact": "Booking platform feature rollout; platform scale 8M+ monthly users, 110+ countries; not personal acquisition.",
+      "tokens": [
+        "8M+ monthly users",
+        "110+ countries"
+      ]
+    },
+    {
+      "id": "M08",
+      "source": "S2",
+      "fact": "Fault-tolerant booking pipeline: 1M+ reservations/month; reported 90% less downtime.",
+      "tokens": [
+        "1M+ reservations/month",
+        "90%"
+      ]
+    },
+    {
+      "id": "M09",
+      "source": "S3",
+      "fact": "Creator onboarding redesign with partners, OAuth 2.0 SSO linking; 5 days to 12 hours.",
+      "tokens": [
+        "OAuth 2.0",
+        "5 days",
+        "12 hours"
+      ]
+    },
+    {
+      "id": "M10",
+      "source": "S3",
+      "fact": "15+ accessible React components using Storybook/WAI-ARIA; company-wide design system; reported 30% lower frontend development time.",
+      "tokens": [
+        "15+",
+        "30%"
+      ]
+    },
+    {
+      "id": "M11",
+      "source": "S4",
+      "fact": "On-device LLM terminal Llama 3.1; reported productivity increase 30%, 100+ engineers.",
+      "tokens": [
+        "Llama 3.1",
+        "30%",
+        "100+ engineers"
+      ]
+    },
+    {
+      "id": "M12",
+      "source": "S4",
+      "fact": "Java JUnit/TDD automation; reported 30% test-process improvement, unspecified measure.",
+      "tokens": [
+        "30%"
+      ]
+    },
+    {
+      "id": "M13",
+      "source": "S5",
+      "fact": "Region expansion automation for RAG service; 4000+ TPS, launch time 28 to 4 days, reported 86% reduction.",
+      "tokens": [
+        "4000+ TPS",
+        "28 to 4 days",
+        "86%"
+      ]
+    },
+    {
+      "id": "M14",
+      "source": "S5",
+      "fact": "Cross-org migration to IAM authorization/authentication; 5 teams, 12 engineers, zero security incidents as reported.",
+      "tokens": [
+        "5 teams",
+        "12 engineers",
+        "zero security incidents"
+      ]
+    },
+    {
+      "id": "M15",
+      "source": "S5",
+      "fact": "Packaging speedup reported 4.8×, duration 2h28m to 33m; 12GB sidecar bottleneck. Ratio appears inconsistent with duration, preserve source and flag.",
+      "tokens": [
+        "4.8×",
+        "2h28m",
+        "33m",
+        "12GB"
+      ]
+    },
+    {
+      "id": "M16",
+      "source": "S6",
+      "fact": "Selling partner platform scope: 5 user interfaces and 8 services with asynchronous workflows.",
+      "tokens": [
+        "5 user interfaces",
+        "8 services"
+      ]
+    },
+    {
+      "id": "M17",
+      "source": "S7",
+      "fact": "Presented approximately 15-page RFC detailing state-log data pipeline and predictive workflow controller.",
+      "tokens": [
+        "~15-page RFC"
+      ]
+    },
+    {
+      "id": "M18",
+      "source": "S8",
+      "fact": "WebAssembly interpreter; reported 7% startup-time and memory-usage improvement against existing infrastructure.",
+      "tokens": [
+        "7%"
+      ]
+    },
+    {
+      "id": "M19",
+      "source": "S9",
+      "fact": "Production procurement classification pipeline on SageMaker; processes millions of records, projected yearly savings roughly half a million dollars.",
+      "tokens": [
+        "millions of records",
+        "projected",
+        "roughly $500,000"
+      ]
+    },
+    {
+      "id": "M20",
+      "source": "S5",
+      "fact": "Mentored 3 engineers to promotion; interviewed 40+ candidates in training.",
+      "tokens": [
+        "3 engineers",
+        "40+ candidates"
+      ]
+    }
+  ],
+  "limitations": "20 excerpt cases across nine distinct profiles; eight URLs because two profiles in one article. Publisher-reported screening/verified interview not independently verified. Public employment claims not evidence of acceptance. No source PDF inspected this round; no whole-resume sample."
+}

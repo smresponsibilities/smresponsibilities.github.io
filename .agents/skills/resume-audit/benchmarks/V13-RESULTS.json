@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "method": "Frozen same-author synthetic text-lint challenge; input text only passed to validator; no independent grader or unseen holdout",
+  "frozenFixtureCommit": "93fad3e09641fbb9c47ff29a5ca19a1b04e8a149",
+  "fixtureBlob": "aa9d89a2788cb8f0672946b895f13d68e7038130",
+  "baselineBlob": "9289316554cffda65eb7beef343c3edbbecb53b3",
+  "revisedBlob": "a7c1155f409bf59df409699509d106778d3d177c",
+  "baseline": {
+    "correct": 10,
+    "total": 20,
+    "rows": [
+      {
+        "id": "T01",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T02",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T03",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T04",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T05",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T06",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T07",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T08",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T09",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": false
+      },
+      {
+        "id": "T10",
+        "expected": [],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 3,
+        "correct": false
+      },
+      {
+        "id": "T11",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 0,
+        "correct": false
+      },
+      {
+        "id": "T12",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 0,
+        "correct": false
+      },
+      {
+        "id": "T13",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T14",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T15",
+        "expected": [
+          "promotional-language"
+        ],
+        "actual": [
+          "promotional-language"
+        ],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T16",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T17",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T18",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T19",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T20",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      }
+    ]
+  },
+  "revised": {
+    "correct": 20,
+    "total": 20,
+    "rows": [
+      {
+        "id": "T01",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T02",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T03",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T04",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T05",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T06",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T07",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T08",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T09",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T10",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T11",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T12",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T13",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T14",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T15",
+        "expected": [
+          "promotional-language"
+        ],
+        "actual": [
+          "promotional-language"
+        ],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T16",
+        "expected": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "actual": [
+          "duplicate-bullet",
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      },
+      {
+        "id": "T17",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T18",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T19",
+        "expected": [],
+        "actual": [],
+        "expectedBulletCount": 1,
+        "actualBulletCount": 1,
+        "correct": true
+      },
+      {
+        "id": "T20",
+        "expected": [
+          "repeated-opener"
+        ],
+        "actual": [
+          "repeated-opener"
+        ],
+        "expectedBulletCount": 2,
+        "actualBulletCount": 2,
+        "correct": true
+      }
+    ]
+  },
+  "existingWritingCases": 22,
+  "execution": "JS isolate, exact fetched module bodies; native Node not rerun"
+}

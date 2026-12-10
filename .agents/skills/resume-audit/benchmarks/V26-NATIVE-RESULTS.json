@@ -1,0 +1,287 @@
+{
+  "protocol": "Same-author synthetic development checks frozen locally before baseline execution. Baseline executed before source edit; not a fresh external holdout.",
+  "base": "8fde6246c0ed7c1807cddf11aa3b5d8b15a831fd",
+  "baseline": {
+    "count": 32,
+    "failed": 8,
+    "results": [
+      {
+        "name": "real graph status",
+        "pass": true
+      },
+      {
+        "name": "plain",
+        "pass": true
+      },
+      {
+        "name": "generic",
+        "pass": true
+      },
+      {
+        "name": "zero-width",
+        "pass": false
+      },
+      {
+        "name": "joiner",
+        "pass": false
+      },
+      {
+        "name": "leading-bom",
+        "pass": false
+      },
+      {
+        "name": "trailing-bom",
+        "pass": false
+      },
+      {
+        "name": "bidi",
+        "pass": false
+      },
+      {
+        "name": "bidi-isolate",
+        "pass": false
+      },
+      {
+        "name": "injection",
+        "pass": false
+      },
+      {
+        "name": "system-prompt",
+        "pass": false
+      },
+      {
+        "name": "unicode",
+        "pass": true
+      },
+      {
+        "name": "team",
+        "pass": true
+      },
+      {
+        "name": "purpose",
+        "pass": true
+      },
+      {
+        "name": "negation",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:available",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:unavailable",
+        "pass": true
+      },
+      {
+        "name": "routing:project:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:project:available",
+        "pass": true
+      },
+      {
+        "name": "routing:project:unavailable",
+        "pass": true
+      },
+      {
+        "name": "routing:other:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:other:available",
+        "pass": true
+      },
+      {
+        "name": "routing:other:unavailable",
+        "pass": true
+      },
+      {
+        "name": "bad-utf8",
+        "pass": true
+      },
+      {
+        "name": "bad-json",
+        "pass": true
+      },
+      {
+        "name": "empty-sites",
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "pass": true
+      },
+      {
+        "name": "control",
+        "pass": true
+      },
+      {
+        "name": "long-site",
+        "pass": true
+      },
+      {
+        "name": "too-many",
+        "pass": true
+      },
+      {
+        "name": "large-packet",
+        "pass": true
+      }
+    ]
+  },
+  "final": {
+    "count": 32,
+    "failed": 0,
+    "results": [
+      {
+        "name": "real graph status",
+        "pass": true
+      },
+      {
+        "name": "plain",
+        "pass": true
+      },
+      {
+        "name": "generic",
+        "pass": true
+      },
+      {
+        "name": "zero-width",
+        "pass": true
+      },
+      {
+        "name": "joiner",
+        "pass": true
+      },
+      {
+        "name": "leading-bom",
+        "pass": true
+      },
+      {
+        "name": "trailing-bom",
+        "pass": true
+      },
+      {
+        "name": "bidi",
+        "pass": true
+      },
+      {
+        "name": "bidi-isolate",
+        "pass": true
+      },
+      {
+        "name": "injection",
+        "pass": true
+      },
+      {
+        "name": "system-prompt",
+        "pass": true
+      },
+      {
+        "name": "unicode",
+        "pass": true
+      },
+      {
+        "name": "team",
+        "pass": true
+      },
+      {
+        "name": "purpose",
+        "pass": true
+      },
+      {
+        "name": "negation",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:available",
+        "pass": true
+      },
+      {
+        "name": "routing:experience:unavailable",
+        "pass": true
+      },
+      {
+        "name": "routing:project:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:project:available",
+        "pass": true
+      },
+      {
+        "name": "routing:project:unavailable",
+        "pass": true
+      },
+      {
+        "name": "routing:other:unknown",
+        "pass": true
+      },
+      {
+        "name": "routing:other:available",
+        "pass": true
+      },
+      {
+        "name": "routing:other:unavailable",
+        "pass": true
+      },
+      {
+        "name": "bad-utf8",
+        "pass": true
+      },
+      {
+        "name": "bad-json",
+        "pass": true
+      },
+      {
+        "name": "empty-sites",
+        "pass": true
+      },
+      {
+        "name": "duplicate",
+        "pass": true
+      },
+      {
+        "name": "control",
+        "pass": true
+      },
+      {
+        "name": "long-site",
+        "pass": true
+      },
+      {
+        "name": "too-many",
+        "pass": true
+      },
+      {
+        "name": "large-packet",
+        "pass": true
+      }
+    ]
+  },
+  "binaryReview": {
+    "baseline": {
+      "tp": 1,
+      "tn": 5,
+      "fp": 0,
+      "fn": 8
+    },
+    "final": {
+      "tp": 9,
+      "tn": 5,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "note": "Binary counts derived from 14 exact Boolean assertions; other 18 checks not pooled. Review is not factual rejection."
+}
