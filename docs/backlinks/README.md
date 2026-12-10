@@ -177,3 +177,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 85: aviation trade and editorial policies](batch-85-aviation-trade-editorial-policies.md): 10 screens, free author bio policy, editorial nofollow and paid/scope exclusions.
 
 - [Batch 86: desktop and extension review policies](batch-86-desktop-and-extension-review-policies.md): 21 screens, explicit free review routes, paid and badge exclusions, automated profile distinctions.
+
+- [Batch 87: newsletter and independent project curation](batch-87-newsletter-and-independent-project-curation.md): 13 screens, free project and contributor routes, scope distinctions and secondary-source controls.
