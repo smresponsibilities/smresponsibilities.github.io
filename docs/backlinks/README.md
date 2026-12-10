@@ -231,3 +231,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 112: specialist technical editorial](batch-112-specialist-technical-editorial.md): ten native screens, free AI editorial route, technical author attribution and scope/quality gates.
 
 - [Batch 113: editorial reconciliation](batch-113-editorial-reconciliation.md)
+
+- [Batch 114: engineering and student editorial](batch-114-engineering-and-student-editorial.md): ten native screens, human-authorship and copyright gates, paid-placement exclusion.
