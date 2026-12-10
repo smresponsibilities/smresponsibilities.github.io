@@ -90,3 +90,8 @@ Verify access, dates and exact claims afresh. These links are starting points, n
 ## Tests
 Run from repo root: node .agents/skills/resume-audit/tests.mjs
 The script is a deterministic structured-fixture smoke test, not an ATS, PDF renderer or independent model evaluation. Semantic checks still require human or agent review.
+
+
+### V32 role-aware editorial review
+
+Use `node role_writing_cli.mjs PRIVATE_PACKET.json` only after separately checking role boundaries and dates. Packet: `{"roles":[{"id":"r1","status":"ended","bullets":[{"id":"b1","text":"Maintain a queue."}]}]}`. Supply opaque identifiers and exact ordered single-line bullet bodies; statuses are `ended`, `current`, `unknown`. Do not guess dates. `REVIEW` indicates a listed present-form opener in a verified ended role; `PAST` means a listed form, not evidence of completion; `UNRESOLVED` requires contextual judgment, not approval; `NOT APPLICABLE` means this tense check is skipped for current roles. A current role can include completed achievements. `repetitionCue` marks the third consecutive identical recognized English opener inside one role; do not impose a synonym quota. When role-aware results are available, use them for scoped repetition instead of the broader legacy repeated-opener cue. Keep the legacy writing CLI for other findings, and run source safety, evidence, chronology and approval checks independently. No automatic rewrites or ATS/quality score. Non-English and ambiguous words may be unsupported. Local private input/output only; no model or network. See [V32-RESULTS.md](V32-RESULTS.md); run `node role_writing_tests.mjs`.
