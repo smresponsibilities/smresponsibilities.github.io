@@ -1,16 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
-import {readFile} from 'node:fs/promises';
-import {chromium} from 'playwright-core';
+import {readFile,mkdir} from 'node:fs/promises';
+import {extname,resolve,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chromium,firefox,webkit} from 'playwright-core';
 const root=new URL('../public/clickless/',import.meta.url);
-const mime={html:'text/html',css:'text/css',mjs:'text/javascript',svg:'image/svg+xml'};
+const mime={html:'text/html',css:'text/css',mjs:'text/javascript',js:'text/javascript',svg:'image/svg+xml',png:'image/png',webp:'image/webp',jpg:'image/jpeg',woff2:'font/woff2'};
+const rootPath=fileURLToPath(root);
+const evidence=process.env.CLICKLESS_EVIDENCE_DIR;
+const engine=process.env.BROWSER || 'chromium';
 test('desktop keyboard challenge, focus release and mobile touch',async()=>{
- const server=createServer(async(req,res)=>{try{const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';if(!/^[a-z]+\.(html|css|mjs|svg)$/.test(path))throw Error('bad path');const bytes=await readFile(new URL(path,root));res.writeHead(200,{'Content-Type':mime[path.split('.').pop()]});res.end(bytes)}catch{res.writeHead(404);res.end()}});
+ const server=createServer(async(req,res)=>{try{let path=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/+/, '');if(!path||path.endsWith('/'))path+='index.html';const file=resolve(rootPath,path);if(!file.startsWith(resolve(rootPath)+sep))throw Error('bad path');const bytes=await readFile(file);res.writeHead(200,{'Content-Type':mime[extname(file).slice(1)]||'application/octet-stream'});res.end(bytes)}catch{res.writeHead(404);res.end()}});
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  let browser;
  try {
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox']});
+  browser=await ({chromium,firefox,webkit})[engine].launch(engine==='chromium'?{executablePath:process.env.CHROMIUM_PATH,headless:true,args:['--no-sandbox']}:{headless:true});
+  if(evidence)await mkdir(evidence,{recursive:true});
   const page=await browser.newPage({viewport:{width:1365,height:920}}),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   const url='http://127.0.0.1:'+server.address().port;
@@ -41,7 +47,7 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   await page.locator('#grid').click();await page.keyboard.press('Tab');assert.equal(await page.locator('.cell').count(),0);
   await page.locator('#reset').click();assert.equal(await page.locator('#count').textContent(),'0/3');
   assert.deepEqual(errors,[]);
-  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:engine!=='firefox',hasTouch:true});
   await mobile.goto(url);
   await mobile.locator('.hero a[href="#download"]').tap();
   assert.equal(new URL(mobile.url()).hash,'#download');
@@ -51,5 +57,28 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
   await mobile.locator('.cell').first().tap();assert.ok(await mobile.locator('.cell.inner').count()>0);assert.equal(await mobile.locator('#center-click').isEnabled(),true);await mobile.locator('#center-click').tap();assert.equal(await mobile.locator('.cell').count(),0);
   await mobile.locator('#exit').tap();assert.equal(await mobile.locator('.cell').count(),0);
   assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await mobile.close();
+  for(const [width,height] of [[320,720],[390,844],[430,932],[768,1024],[1440,900],[1920,1080]]){
+   const view=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'}), faults=[];
+   try{
+    view.on('pageerror',e=>faults.push(e.message));
+    await view.goto(url);
+    assert.ok(await view.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow at '+width);
+    assert.equal(await view.locator('link[rel=canonical]').getAttribute('href'),'https://shivammahajan.com/clickless/');
+    if(evidence)await view.screenshot({path:evidence+'/'+engine+'-'+width+'-hero.png'});
+    await view.locator('.hero a[href="#download"]').click();
+    assert.equal(new URL(view.url()).hash,'#download');
+    assert.ok(await view.locator('#download a.primary').isVisible());
+    if(evidence)await view.screenshot({path:evidence+'/'+engine+'-'+width+'-download.png'});
+    assert.deepEqual(faults,[]);
+   }finally{await view.close()}
+  }
+  const noJS=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try{
+   await noJS.goto(url);await noJS.locator('.hero a[href="#download"]').click();
+   assert.ok(await noJS.locator('#download a.primary').isVisible());
+   await noJS.goto(url+'/how-to-control-mouse-with-keyboard-on-windows/');
+   assert.ok(await noJS.locator('h1').isVisible());
+  }finally{await noJS.close()}
  }finally{if(browser)await browser.close();await new Promise(resolve=>server.close(resolve))}
 });
