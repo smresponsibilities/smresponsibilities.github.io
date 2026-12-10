@@ -1,0 +1,200 @@
+{
+  "count": 48,
+  "failed": 0,
+  "pretrainedInferenceRuns": 0,
+  "testDoubles": "tokenizer and tiny torch linear fixture only for infer_pair boundary tests",
+  "rows": [
+    {
+      "id": "valid-packet",
+      "pass": true
+    },
+    {
+      "id": "boolean-schema",
+      "pass": true
+    },
+    {
+      "id": "empty-pairs",
+      "pass": true
+    },
+    {
+      "id": "extra-packet-field",
+      "pass": true
+    },
+    {
+      "id": "duplicate-pair",
+      "pass": true
+    },
+    {
+      "id": "over-pair-cap",
+      "pass": true
+    },
+    {
+      "id": "empty-hypothesis",
+      "pass": true
+    },
+    {
+      "id": "over-char-cap",
+      "pass": true
+    },
+    {
+      "id": "id-leak-shape",
+      "pass": true
+    },
+    {
+      "id": "gold-label-in-input",
+      "pass": true
+    },
+    {
+      "id": "language-not-string",
+      "pass": true
+    },
+    {
+      "id": "duplicate-json-key",
+      "pass": true
+    },
+    {
+      "id": "json-nan",
+      "pass": true
+    },
+    {
+      "id": "malformed-utf8",
+      "pass": true
+    },
+    {
+      "id": "valid-manifest-schema-not-assets",
+      "pass": true
+    },
+    {
+      "id": "wrong-manifest-pin",
+      "pass": true
+    },
+    {
+      "id": "wrong-revision",
+      "pass": true
+    },
+    {
+      "id": "wrong-model-weight",
+      "pass": true
+    },
+    {
+      "id": "missing-tokenizer-pin",
+      "pass": true
+    },
+    {
+      "id": "unapproved-pickle",
+      "pass": true
+    },
+    {
+      "id": "path-traversal",
+      "pass": true
+    },
+    {
+      "id": "unsupported-language",
+      "pass": true
+    },
+    {
+      "id": "invisible",
+      "pass": true
+    },
+    {
+      "id": "lone-surrogate",
+      "pass": true
+    },
+    {
+      "id": "replacement",
+      "pass": true
+    },
+    {
+      "id": "contradiction-order",
+      "pass": true
+    },
+    {
+      "id": "entailment-order",
+      "pass": true
+    },
+    {
+      "id": "neutral-order",
+      "pass": true
+    },
+    {
+      "id": "low-confidence",
+      "pass": true
+    },
+    {
+      "id": "tie",
+      "pass": true
+    },
+    {
+      "id": "stable-large-logits",
+      "pass": true
+    },
+    {
+      "id": "non-finite",
+      "pass": true
+    },
+    {
+      "id": "infinite",
+      "pass": true
+    },
+    {
+      "id": "wrong-shape",
+      "pass": true
+    },
+    {
+      "id": "token-boundary-512",
+      "pass": true
+    },
+    {
+      "id": "token-boundary-513",
+      "pass": true
+    },
+    {
+      "id": "token-boundary-0",
+      "pass": true
+    },
+    {
+      "id": "safety-before-tokenizer",
+      "pass": true
+    },
+    {
+      "id": "file-hash-exact",
+      "pass": true
+    },
+    {
+      "id": "file-size-limit",
+      "pass": true
+    },
+    {
+      "id": "directory-file-rejected",
+      "pass": true
+    },
+    {
+      "id": "symlink-file-rejected",
+      "pass": true
+    },
+    {
+      "id": "fifo-nonblocking-rejected",
+      "pass": true
+    },
+    {
+      "id": "native-cli-missing-assets",
+      "pass": true
+    },
+    {
+      "id": "native-cli-wrong-asset-bytes",
+      "pass": true
+    },
+    {
+      "id": "native-cli-wrong-pin",
+      "pass": true
+    },
+    {
+      "id": "native-cli-malformed-input",
+      "pass": true
+    },
+    {
+      "id": "native-cli-repository-path",
+      "pass": true
+    }
+  ]
+}
