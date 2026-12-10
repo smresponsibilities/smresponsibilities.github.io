@@ -207,3 +207,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 100: OSS discovery and guest policies](batch-100-oss-discovery-and-guest-policies.md): ten source screens, explicit free guest and editorial policies, dataset and secondary discovery controls.
 
 - [Batch 101: technical editorial and showcase eligibility](batch-101-technical-editorial-and-showcase-eligibility.md): ten native screens, founder and contributor intake, stale search policy correction, framework-specific exclusion.
+
+- [Batch 102: editorial quality and podcast verification](batch-102-editorial-quality-and-podcast-verification.md): ten native source screens, free editorial, real peer destinations, podcast integrity and scope gates.
