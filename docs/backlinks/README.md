@@ -189,3 +189,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 91: testing and research software editorial](batch-91-testing-and-research-software-editorial.md): 11 screens, explicit nofollow and paid-link exclusions, expired call, member and research relevance gates.
 
 - [Batch 92: free alternatives and author programs](batch-92-free-alternatives-and-author-programs.md): 10 screens, free manual review, author bio policy, closed intake and secondary-source controls.
+
+- [Batch 93: open technology and shared editorial intake](batch-93-open-technology-and-shared-editorial.md): 10 screens, global contributor policy, real student portfolio peer destination and Techstrong grouping.
