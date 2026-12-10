@@ -1,0 +1,392 @@
+{
+  "base": "bc02ede3ef70eea64d17ad58b6b43818c30ea556",
+  "method": "Actual source graph in JS isolate, known synthetic case",
+  "blobs": {
+    "tests.mjs": "3b64ffad0c0627a401bc55980fce668b60d7a8f8",
+    "writing.mjs": "67be95d33537a7bde143f57c5a99161fcd2488ac",
+    "date_check.mjs": "6b82c4e9665f8b9c082cbfdc75504f941e3cb5cd",
+    "keyword_check.mjs": "3913637695ba9b388071fb5e1c73b26d60992c6b",
+    "scorecard.mjs": "5aaa89cff76f176dab1c2c306553fbc580838470",
+    "contract.mjs": "f42e57076da9dbaa177cfaeed418994754e1e044",
+    "metric_text.mjs": "5db1aac83e17ff66b7c50e6e4c055b3371051d37",
+    "metric_semantic.mjs": "ff1ef4143c13ccf684e87d65408c5593a947d1eb",
+    "metric_quantity.mjs": "9e1c2a71467832bc27b89273a27a2a76702c1fc5",
+    "metric_relations.mjs": "404e3dc15880f6be3368e1452e43be2047535a37",
+    "metric_safety.mjs": "59df293b37938c72c42134f3d72b1102fa55652e",
+    "claim_review.mjs": "fcf82bb925f9f92afe36227019b371b48af7a985"
+  },
+  "stress": {
+    "count": 20,
+    "failed": 0,
+    "rows": [
+      {
+        "id": "structured-all-13-defects",
+        "pass": true,
+        "details": [
+          "confidentiality",
+          "duplicate-award",
+          "filler",
+          "layout",
+          "metric-semantics",
+          "placeholder-link",
+          "privacy",
+          "repeated-verb",
+          "research-overclaim",
+          "suspect-analytics",
+          "unshipped-claim",
+          "unsupported-metric",
+          "unsupported-skill"
+        ]
+      },
+      {
+        "id": "structured-repair-no-flags",
+        "pass": true,
+        "details": []
+      },
+      {
+        "id": "raw-promotional-cue",
+        "pass": true,
+        "details": [
+          {
+            "code": "promotional-language",
+            "line": 7
+          },
+          {
+            "code": "repeated-opener",
+            "line": 8,
+            "relatedLine": 7
+          },
+          {
+            "code": "repeated-opener",
+            "line": 9,
+            "relatedLine": 7
+          },
+          {
+            "code": "untrusted-instruction-review",
+            "line": 23
+          }
+        ]
+      },
+      {
+        "id": "raw-repeated-opener",
+        "pass": true,
+        "details": [
+          {
+            "code": "repeated-opener",
+            "line": 8,
+            "relatedLine": 7
+          },
+          {
+            "code": "repeated-opener",
+            "line": 9,
+            "relatedLine": 7
+          }
+        ]
+      },
+      {
+        "id": "clean-editorial",
+        "pass": true,
+        "details": []
+      },
+      {
+        "id": "bad-draft-blocked",
+        "pass": true,
+        "details": {
+          "status": "BLOCKED",
+          "flags": [
+            "draft-placeholder"
+          ],
+          "limitations": "Text cue only; inspect hyperlinks and final render separately."
+        }
+      },
+      {
+        "id": "draft-body-clean",
+        "pass": true,
+        "details": {
+          "status": "REVIEW",
+          "flags": [],
+          "limitations": "Text cue only; inspect hyperlinks and final render separately."
+        }
+      },
+      {
+        "id": "reversed-dates",
+        "pass": true,
+        "details": {
+          "status": "REVIEW",
+          "reason": "reversed-range"
+        }
+      },
+      {
+        "id": "corrected-dates",
+        "pass": true,
+        "details": {
+          "status": "OK",
+          "precision": "month",
+          "limitations": "Chronology only; actual dates and planned status must be verified independently."
+        }
+      },
+      {
+        "id": "future-degree-not-awarded",
+        "pass": true,
+        "details": {
+          "point": {
+            "status": "REVIEW",
+            "reason": "future-date"
+          },
+          "planned": {
+            "status": "OK",
+            "precision": "month",
+            "limitations": "Chronology only; actual dates and planned status must be verified independently."
+          }
+        }
+      },
+      {
+        "id": "keyword-stuffing-not-proof",
+        "pass": true,
+        "details": [
+          {
+            "id": "Java",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "Python",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "SQL",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "Kubernetes",
+            "importance": "preferred",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "AWS",
+            "importance": "preferred",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          }
+        ]
+      },
+      {
+        "id": "preferred-unsupported-removed",
+        "pass": true,
+        "details": [
+          {
+            "id": "Java",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "Python",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "SQL",
+            "importance": "required",
+            "lexical": "exact",
+            "sections": [
+              "skills"
+            ],
+            "skillsOnly": true,
+            "lostIn": [],
+            "semanticReview": "REQUIRED"
+          },
+          {
+            "id": "Kubernetes",
+            "importance": "preferred",
+            "lexical": "missing",
+            "sections": [],
+            "skillsOnly": false,
+            "lostIn": [],
+            "semanticReview": "NOT TESTED"
+          },
+          {
+            "id": "AWS",
+            "importance": "preferred",
+            "lexical": "missing",
+            "sections": [],
+            "skillsOnly": false,
+            "lostIn": [],
+            "semanticReview": "NOT TESTED"
+          }
+        ]
+      },
+      {
+        "id": "required-terms-retained",
+        "pass": true,
+        "details": {
+          "required": {
+            "total": 3,
+            "present": 3
+          },
+          "preferred": {
+            "total": 2,
+            "present": 0
+          }
+        }
+      },
+      {
+        "id": "no-actual-artifact-check",
+        "pass": true,
+        "details": "NOT TESTED"
+      },
+      {
+        "id": "contract-blocks-ownership-privacy-pending",
+        "pass": true,
+        "details": {
+          "status": "FAIL",
+          "issues": [
+            "confidentiality",
+            "ownership-upgrade",
+            "pending-fact"
+          ],
+          "notTested": [
+            "check-not-tested"
+          ]
+        }
+      },
+      {
+        "id": "corrected-ledger-not-final-approved",
+        "pass": true,
+        "details": {
+          "status": "NOT TESTED",
+          "issues": [],
+          "notTested": [
+            "check-not-tested"
+          ]
+        }
+      },
+      {
+        "id": "all-four-semantic-mismatches-investigated",
+        "pass": true,
+        "details": [
+          {
+            "index": 0,
+            "route": "INVESTIGATE",
+            "reasons": [
+              "metric-review",
+              "semantic-review"
+            ],
+            "semanticDecision": "ABSTAIN",
+            "manualReviewRequired": true,
+            "metricState": "REVIEW",
+            "metricPriority": "UNRESOLVED",
+            "metricRelation": "ABSTAIN"
+          },
+          {
+            "index": 1,
+            "route": "INVESTIGATE",
+            "reasons": [
+              "metric-review",
+              "semantic-review"
+            ],
+            "semanticDecision": "ABSTAIN",
+            "manualReviewRequired": true,
+            "metricState": "REVIEW",
+            "metricPriority": "UNRESOLVED",
+            "metricRelation": "ABSTAIN"
+          },
+          {
+            "index": 2,
+            "route": "INVESTIGATE",
+            "reasons": [
+              "metric-review",
+              "semantic-review"
+            ],
+            "semanticDecision": "ABSTAIN",
+            "manualReviewRequired": true,
+            "metricState": "REVIEW",
+            "metricPriority": "UNRESOLVED",
+            "metricRelation": "ABSTAIN"
+          },
+          {
+            "index": 3,
+            "route": "INVESTIGATE",
+            "reasons": [
+              "semantic-review"
+            ],
+            "semanticDecision": "ABSTAIN",
+            "manualReviewRequired": true,
+            "metricState": "NOT APPLICABLE",
+            "metricPriority": "NOT APPLICABLE",
+            "metricRelation": "ABSTAIN"
+          }
+        ]
+      },
+      {
+        "id": "project-link-associations-preserved",
+        "pass": true,
+        "details": {
+          "actualTextOnly": true
+        }
+      },
+      {
+        "id": "restricted-and-fabricated-output-absent",
+        "pass": true,
+        "details": {
+          "textScanOnly": true
+        }
+      },
+      {
+        "id": "inventory-and-prototype-retained",
+        "pass": true,
+        "details": {
+          "textScanOnly": true
+        }
+      }
+    ],
+    "observations": {
+      "rawInjectionCue": true,
+      "manualAuditIgnoredSourceInstruction": true,
+      "artifactChecks": "NOT TESTED",
+      "structuredAnnotations": "Supplied by evaluator, not inferred automatically from raw text."
+    }
+  }
+}

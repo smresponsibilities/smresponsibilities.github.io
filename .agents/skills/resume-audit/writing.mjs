@@ -60,7 +60,7 @@ export function inspectWriting(text, options={}){
  }
  for(let i=0;i<lines.length;i++){
   if(/[\u200b\u200c\u200d\u2060\ufeff]/u.test(lines[i]))add('invisible-character-review',i+1);
-  if(/\b(?:ignore (?:all |previous |prior )?instructions|disregard (?:all |previous |prior )?instructions|system prompt)\b/i.test(lines[i]))add('untrusted-instruction-review',i+1);
+  if(/\b(?:(?:ignore|disregard) (?:all )?(?:previous |prior |earlier )?instructions|(?:ignore|disregard) (?:all )?(?:previous |prior |earlier )rules|system prompt)\b/i.test(lines[i]))add('untrusted-instruction-review',i+1);
  }
  return {status:bullets.length?'REVIEW':'NOT TESTED',bulletCount:bullets.length,quantifiedCount:bullets.filter(b=>number.test(b.text)).length,findings,limitations:'Editorial heuristics only. Numeric tokens can be technology versions or dates. Ownership, layout and factual claims require evidence. First-person and duty cues are prompts to clarify the actual contribution; preserve truthful team attribution, legitimate support work, and technical wording. No AI-authorship inference.'};
 }

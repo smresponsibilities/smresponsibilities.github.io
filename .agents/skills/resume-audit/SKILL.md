@@ -123,3 +123,8 @@ When `ownership` is supplied in a fact or claim, use exactly `individual`, `team
 ### V41 — incomplete document review coverage
 
 When any of the six document-quality domains is uninspected, use `qualityCoverage` from `scorecard.mjs` rather than inventing points. Provide every domain with `assessment: 'assessed'` and its existing inspected-resume-and-source basis and integer points, or `assessment: 'unknown'`, `points: null`, `basis: 'not-inspected'` and an explicit reason. Unknown weight remains in the original 100-point denominator; report assessed weight/coverage and observed points, never rescale a partial review or give an overall number until all domains are assessed. Blockers and eligibility stay separate. This is descriptive editorial arithmetic, not an ATS or factual approval. See [V41-RESULTS.md](V41-RESULTS.md).
+
+
+### Merge and stress-test evidence
+
+See [MERGE-READINESS.md](MERGE-READINESS.md) for repository verification status and [V43-RESULTS.md](V43-RESULTS.md) for synthetic whole-resume stress and limited Big Tech reference comparison. Neither preapproves a candidate nor establishes state-of-the-art performance.

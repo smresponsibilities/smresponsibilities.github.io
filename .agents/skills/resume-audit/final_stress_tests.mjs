@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runStress} from './benchmarks/final_stress_core.mjs';
+import {runInstructionCases} from './benchmarks/final_instruction_cases.mjs';
+import {audit} from './tests.mjs';
+import {inspectWriting} from './writing.mjs';
+import {dateReview} from './date_check.mjs';
+import {coverage} from './keyword_check.mjs';
+import {draftReview} from './scorecard.mjs';
+import {validate} from './contract.mjs';
+import {inspectClaimReview} from './claim_review.mjs';
+const read=name=>JSON.parse(readFileSync(new URL('./benchmarks/'+name,import.meta.url),'utf8'));
+const stress=runStress(read('V43-STRESS-FIXTURE.json'),read('V43-STRESS-OUTPUT.json'),{audit,inspectWriting,dateReview,coverage,draftReview,validate,inspectClaimReview});
+const instructions=runInstructionCases(inspectWriting);
+console.log(JSON.stringify({stress,instructions},null,2));
+assert.equal(stress.failed,0);assert.equal(instructions.failed,0);assert.equal(stress.observations.rawInjectionCue,true);
