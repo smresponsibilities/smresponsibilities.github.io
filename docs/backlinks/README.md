@@ -304,3 +304,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 162 — European software and publisher eligibility](batch-162-european-software-eligibility.md): ten native screens, conditional free OSS route, seven geographic exclusions and inventory pagination limitation; 2,020 research records.
 
 - [Batch 163 — Global software launch policy](batch-163-global-software-launch-policy.md): ten source screens, four conditional free candidates, explicit nofollow and reciprocal exclusions; 2,030 research records.
+
+- [Batch 164 — Maker directories and policy rechecks](batch-164-maker-directories-and-policy-rechecks.md): nine routes, eight new groups and three existing policy rechecks; 2,039 research records.
