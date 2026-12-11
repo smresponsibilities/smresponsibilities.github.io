@@ -1,0 +1,244 @@
+{
+  "batch": 177,
+  "as_of": "2026-12-11",
+  "prior_ledger_blob": "17672f04a0531591bfe0214749be93663c950a81",
+  "master_register_blob": "11d155b763956ecbd9a73a13e4b9dbd489fa83d8",
+  "counts": {
+    "pr_metadata_checked": 8,
+    "mergeable": 7,
+    "nonmergeable": 1,
+    "action_required_runs": 5,
+    "failed_runs": 1,
+    "external_pages_attempted": 8,
+    "pages_with_direct_anchors": 6,
+    "pages_without_nofollow_on_sampled_anchors": 2,
+    "anchors_with_no_rel": 4,
+    "existing_register_ids_matched": 3,
+    "remaining_prs_not_individually_checked": 35
+  },
+  "scope": "Eight prioritized external PRs and eight independent listing pages. HTML selector extraction, not full raw response headers. No new submissions or acquisitions. No job logs returned, and no new external PR branch changes. Register ID matches scoped to channel/intake URL, not complete alias resolution.",
+  "prs": [
+    {
+      "receipt": "https://github.com/guilyx/awesome-github-pages-portfolios/pull/37",
+      "head": "b18832884d16607638726bdf179b41dfc58af4ef",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/guilyx/awesome-github-pages-portfolios/actions/runs/48661174211",
+          "id": 48661174211,
+          "name": "Validate",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/JustInCache/awesome-mcp-collection/pull/124",
+      "head": "01f60eabd9e606fbd5dbaafbfd3df9e899471980",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/JustInCache/awesome-mcp-collection/actions/runs/48765513699",
+          "id": 48765513699,
+          "name": "CI",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "head": "751f132de4afb19bb351d0586ddace5534c2405e",
+      "mergeable": false,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "Inspect current base/head conflict or mergeability details before updating; no branch mutation attempted."
+    },
+    {
+      "receipt": "https://github.com/Kilo-Org/kilo-marketplace/pull/997",
+      "head": "bca1851fc625f636a47921c100d639d49daf6e42",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/Kilo-Org/kilo-marketplace/actions/runs/47680890573",
+          "id": 47680890573,
+          "name": "Generate Marketplace",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/StaryMoon/awesome-desktop-pets/pull/4",
+      "head": "8f8917552bba91920b93884e106e6247ede4a430",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/StaryMoon/awesome-desktop-pets/actions/runs/46887267573",
+          "id": 46887267573,
+          "name": "Validate catalog",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/punkpeye/awesome-mcp-servers/pull/21479",
+      "head": "d42ebbaa5c2f80dd9015eb6efa1762dd13813b22",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "No workflow or combined status returned; not proof of green CI."
+    },
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "head": "8ebaaaee40081504e3964346f6787fab193a9310",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/mcpHQ/awesome-mcp-servers/actions/runs/48766831521",
+          "id": 48766831521,
+          "name": "Validate catalog",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        },
+        {
+          "url": "https://github.com/mcpHQ/awesome-mcp-servers/actions/runs/48765947087",
+          "id": 48765947087,
+          "name": "Validate catalog",
+          "conclusion": "failure",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Failed and action_required runs; job endpoint empty; diagnose before changing code."
+    },
+    {
+      "receipt": "https://github.com/alterhq/awesome-codex-pets-projects/pull/6",
+      "head": "26a170e3f9e09f505b69693e17cb6c93a0e55d28",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "No workflow or combined status returned; not proof of green CI."
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mcprepository.com/smresponsibilities/diypets",
+      "canonical": "https://mcprepository.com/smresponsibilities/diypets",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": "nofollow noopener"
+        },
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": "nofollow"
+        }
+      ],
+      "register_ids": []
+    },
+    {
+      "url": "https://mcpservers.org/servers/smresponsibilities/diypets",
+      "canonical": "https://mcpservers.org/servers/smresponsibilities/diypets",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": "nofollow noopener noreferrer"
+        }
+      ],
+      "register_ids": [
+        "R245"
+      ]
+    },
+    {
+      "url": "https://glama.ai/mcp/servers/smresponsibilities/diypets",
+      "canonical": "https://glama.ai/mcp/servers/smresponsibilities/diypets",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": "ugc nofollow"
+        }
+      ],
+      "register_ids": [
+        "R242"
+      ]
+    },
+    {
+      "url": "https://rust.libhunt.com/diypets-alternatives",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": null,
+          "anchor": "shivammahajan.com"
+        }
+      ],
+      "register_ids": [
+        "R012"
+      ],
+      "qualification": "No rel attribute in extracted anchor; page-level robots and canonical not returned; no indexing/ranking claim."
+    },
+    {
+      "url": "https://docs.rs/crate/diypets/latest",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": null,
+          "anchor": "Homepage"
+        },
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": null,
+          "anchor": "shivammahajan.com/diypets"
+        },
+        {
+          "href": "https://shivammahajan.com/diypets/#playground",
+          "rel": null,
+          "anchor": "browser playground"
+        }
+      ],
+      "register_ids": [],
+      "qualification": "Package-generated references, not independent editorial endorsement. No rel attribute in extracted anchors; robots/canonical not returned."
+    },
+    {
+      "url": "https://mcp.aianytime.net/s/diypets/",
+      "canonical": "https://mcp.aianytime.net/s/diypets/",
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1",
+      "anchors": [
+        {
+          "href": "https://shivammahajan.com/diypets/",
+          "rel": "nofollow noopener"
+        }
+      ],
+      "register_ids": []
+    },
+    {
+      "url": "https://agentexplorio.com/agents/diypets",
+      "anchors": [],
+      "error": "selector_not_matched",
+      "qualification": "Public listing exists per search; direct website anchor not verified."
+    },
+    {
+      "url": "https://wingetly.io/apps/smresponsibilities/diypets",
+      "anchors": [],
+      "error": "HTTP 429",
+      "qualification": "Public listing discovered; direct website anchor not verified."
+    }
+  ]
+}
