@@ -28,6 +28,9 @@ for(const reducedMotion of ['reduce','no-preference']){
     for(let i=1;i<=8;i++){await touch('touchMove',x+(end-x)*i/8);await page.waitForTimeout(25);}
     await touch(kind==='cancel'?'touchCancel':'touchEnd');
     await settle(kind==='full'?open:!open);
+    // Separate gestures from subsequent taps; Chromium can suppress a tap
+    // immediately after a canceled gesture while touch scrolling settles.
+    await page.waitForTimeout(350);
   }
   try{
     for(const d of m.devices){
@@ -37,8 +40,13 @@ for(const reducedMotion of ['reduce','no-preference']){
       assert.equal(await page.locator('#reader').isVisible(),false);
       assert.equal(await page.locator('.hardware:not(:disabled)').count(),0);
       await drag(true,'short');await drag(true,'cancel');await drag(true);
-      await page.locator('#reader-content [data-row="1"]').tap();
-      await page.locator('#reader-content [data-row="0"]').tap();
+      await page.locator('#reader-content .screen-heading').getByText('MAIN MENU',{exact:true}).waitFor();
+      const moves=page.locator('#reader-content .screen-row').filter({hasText:'MOVES'});
+      await moves.scrollIntoViewIfNeeded();await moves.tap();
+      const project=page.locator('#reader-content .screen-row').filter({hasText:'PRODUCTIVITY CALLER'});
+      await project.waitFor({timeout:5000});
+      await project.scrollIntoViewIfNeeded();await project.tap();
+      await page.locator('#reader-content h2').filter({hasText:'PRODUCTIVITY CALLER'}).waitFor({timeout:5000});
       const before=await page.locator('#reader-content').textContent();
       assert.match(before,/PRODUCTIVITY CALLER/);
       await drag(false);
@@ -57,7 +65,7 @@ for(const reducedMotion of ['reduce','no-preference']){
       await writeFile(out+'/results.json',JSON.stringify(results,null,2));
     }
     assert.deepEqual(errors,[]);
-  }finally{await ctx.close();}
+  }catch(e){await page.screenshot({path:out+'/failure-'+reducedMotion+'.png',fullPage:true}).catch(()=>{});throw e;}finally{await ctx.close();}
 }
 await browser.close();
 assert.equal(results.length,20);
