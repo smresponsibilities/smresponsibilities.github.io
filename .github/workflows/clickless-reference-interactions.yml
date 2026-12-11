@@ -1,0 +1,38 @@
+name: Clickless reference interactions
+on:
+  push:
+    branches: [evidence/clickless-reference-retry-20261212]
+    paths: ['.github/workflows/clickless-reference-interactions.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 390]
+        shard: [0, 1, 2]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/probe playwright@1.51.1 && /tmp/probe/node_modules/.bin/playwright install --with-deps chromium
+      - name: Non-mutating browser probes
+        env:
+          WIDTH: ${{ matrix.width }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir evidence
+          cat >/tmp/probe/probe.cjs <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs');
+          const refs=[['R000','https://shivammahajan.com/clickless/'],['R006','https://mouseless.click/'],['R009','https://shortcat.app/'],['R010','https://www.homerow.app/'],['R007','https://github.com/rvaiya/warpd'],['R008','https://github.com/petoncle/mousemaster'],['R138','https://mouseless.click/docs/using_mouseless.html'],['R157','https://mouseless.click/docs/customizing_mouseless.html'],['R162','https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/'],['R001','https://www.raycast.com/'],['R603','https://nousresearch.com/'],['R583','https://www.gheehappy.com/test/ramayana-divine-loophole'],['R002','https://linear.app/'],['R011','https://rectangleapp.com/'],['R004','https://www.alfredapp.com/']];
+          (async()=>{let width=+process.env.WIDTH,b=await chromium.launch(),rows=[];await Promise.all(refs.filter((_,i)=>i%3===+process.env.SHARD).map(async([id,url])=>{let c=await b.newContext({viewport:{width,height:width===390?844:1000},reducedMotion:'no-preference'}),p=await c.newPage(),r={id,url,width,focus:[],errors:[]};p.on('pageerror',e=>r.errors.push(String(e)));try{let res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:35000});await p.waitForTimeout(1500);r.http=res?.status();r.final=p.url();r.title=await p.title();r.body=await p.locator('body').innerText({timeout:3000}).then(x=>x.slice(0,350));r.blocked=r.http>=400||/just a moment|access denied|verify you are human|captcha|attention required|request blocked/i.test(r.title+' '+r.body);await p.screenshot({path:'evidence/'+id+'-idle.png',timeout:10000});if(!r.blocked){for(let i=0;i<8;i++){await p.keyboard.press('Tab');await p.waitForTimeout(75);r.focus.push(await p.evaluate(()=>{let e=document.activeElement,s=getComputedStyle(e),q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=document.elementFromPoint(x,y);return {tag:e.tagName,text:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,100),visible:e.matches(':focus-visible'),outline:s.outline,boxShadow:s.boxShadow,rect:[q.x,q.y,q.width,q.height],centerInViewport:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,centerHit:!!t&&(e===t||e.contains(t)),scrollY:scrollY};}));if(i===0||i===3||i===7)await p.screenshot({path:'evidence/'+id+'-tab'+(i+1)+'.png',timeout:10000});}await p.keyboard.press('Escape');await p.evaluate(()=>window.scrollTo(0,0));await p.mouse.wheel(0,650);await p.waitForTimeout(450);r.scrollY=await p.evaluate(()=>scrollY);await p.screenshot({path:'evidence/'+id+'-scroll.png',timeout:10000});r.ok=true;}}catch(e){r.error=String(e)}finally{rows.push(r);await c.close();}}));fs.writeFileSync('evidence/manifest.json',JSON.stringify(rows,null,2));await b.close();})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/probe/probe.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interaction-${{ matrix.width }}-${{ matrix.shard }}
+          path: evidence
