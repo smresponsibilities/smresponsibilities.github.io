@@ -270,3 +270,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 145 — LotsDirectory native policy screening](batch-145-lotsdirectory-native-policy.md): ten screens, free editorial route, own-domain restriction, nofollow policy and reciprocal-link exclusion.
 
 - [Batch 146 — LotsDirectory policy reconciliation](batch-146-lotsdirectory-policy-reconciliation.md): ten routes, free repository and product intakes, six exclusions, Toolfolio redirect dedup.
+
+- [Batch 147 — Directory pricing and eligibility audit](batch-147-directory-pricing-eligibility.md): ten native screens, paid policy changes, reciprocal exclusions and scope-specific discovery.
