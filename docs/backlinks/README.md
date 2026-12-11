@@ -292,3 +292,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 156 — International software publisher intake](batch-156-international-software-publisher-intake.md): ten routes, five native intakes, Internet Info ownership grouping; 1,958 research records.
 
 - [Batch 157 — International editorial and catalog policy](batch-157-international-editorial-and-catalog-policy.md): ten new routes, Software Informer login-policy correction, Japanese intake exclusion; 1,968 research records.
+
+- [Batch 158 — International intake and policy revalidation](batch-158-international-intake-and-policy-revalidation.md): ten new routes, three revalidations, two existing publisher groups reused; 1,978 research records.

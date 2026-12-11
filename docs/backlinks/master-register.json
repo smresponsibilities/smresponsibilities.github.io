@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-11",
-  "source_head": "85968485a87d117b3ca09f432c2de4c6183b6295",
+  "source_head": "020931b5011c83784c6cc868f50b8c24b2caa1a0",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1968,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117. Plus ten directly retrieved student and scientific publication screens in batch 118 (six editorial holds, three research-only routes and one eligibility exclusion). Plus 1 first-party university editorial policy screens in batch 118. Plus 7 first-party policy search-result screens in batch 119. Plus 6 policy screens batch 120. Plus 5 first-party developer editorial policy screens in batch 121. Plus 4 first-party indexed developer writing policy screens in batch 122. Plus 10 technical contributor policy screens in batch 123 (nine directly opened, one indexed with direct retrieval blocked). Plus one new first-party indexed editorial route in batch 124; two existing routes revalidated. Plus three unique indexed policy screens and seven existing revalidations in batch 125. Plus two new screens and five revalidations in batch 126. Plus nine unique publisher screens in batch 127 (seven directly retrieved, two indexed retrieval blockers). Plus six new editorial screens and one existing revalidation in batch 128 (five readable primary policies, one unreadable homepage with indexed secondary evidence). Plus eight directly opened policy/discovery screens in batch 129 (six new provisional groups; CNCF and Kubernetes grouped under Linux Foundation). Plus twelve specialist engineering and publisher screens in batch 130 (ten directly retrieved pages including suspended host, two direct retrieval failures; twelve provisional new groups). Plus ten OSS distribution and editorial screens in batch 131 (nine directly retrieved sources, one direct retrieval failure; ten provisional groups). Plus six repository showcase and research screens in batch 132 (five directly retrieved routes, one indexed retrieval blocker; six provisional groups). Plus eleven publisher screens in batch 133 from Another Directory developer-tool mining (ten readable first-party sites, one challenge; eleven provisional groups). Plus fifteen publisher screens in batch 134 (thirteen readable first-party sites, two retrieval failures; fifteen provisional groups; cross-publisher ownership not certified). Plus 26 directory screens in batch 135 (24 readable first-party homepages or intake pages, two retrieval failures; 20 provisional groups, seven Outbid-panel sites conservatively grouped). Plus ten launch and discovery screens in batch 136 (nine readable routes, one intake retrieval blocker with readable peer evidence; ten provisional groups). Plus nine SubmitMap-derived screens in batch 137 (eight readable first-party policy routes, one native retrieval blocker; eight provisional groups, two paid cross-promotion peers grouped conservatively). Plus ten SubmitMap-derived screens in batch 138 (eight readable native sites, two native retrieval blockers; nine provisional new groups; AnyFP redirect counted once and App Networker grouped conservatively with existing family). Plus ten SubmitMap-derived screens in batch 139 (seven readable native routes, three retrieval blockers; eight newly represented groups before existing sister-product consolidation; net seven groups; DevPages revalidated without recounting). Plus ten SubmitMap-derived founder and tool catalog screens in batch 140 (eight readable native sites including one failed create route, two native retrieval blockers; ten provisional new groups). Plus ten SubmitMap policy screens in batch 141 (seven readable native sites, three blocked homepages, one additional blocked submission shortlink; eight net provisional groups). Plus ten SubmitMap launch-policy screens in batch 142 (nine readable native sites, one retrieval blocker; nine provisional new groups). Plus 10 SubmitMap/LaunchPanda cross-check routes in batch 143 (8 net provisional groups; MavTools native retrieval blocked; existing Launch Llama revalidated). Plus ten LotsDirectory native policy screens in batch 144 (nine provisional new groups; MarketingDB grouped with R778; two native retrieval blockers). Plus ten LotsDirectory-derived native policy screens in batch 145 (ten provisional groups; two native retrieval or content blockers; one mandatory backlink exclusion). Plus ten separately screened LotsDirectory routes in batch 146 (nine provisional new groups; ToolScout repo and product share one publisher; Toolfolio R762 redirect revalidated without new count; six current-route exclusions). Plus ten native directory pricing and eligibility screens in batch 147 (ten provisional groups; five paid or reciprocal exclusions, one unreadable form). Plus ten open-source and AI directory screens in batch 148 (eight net provisional groups, RankYourAI and Badtool grouped with existing publishers; three blocked intakes). Plus ten international software and AI catalog screens in batch 149 (ten provisional groups; two native retrieval blockers, one reciprocal-link exclusion, downloader and licensing holds). Plus ten individually screened inventory routes in batch 150 (nine provisional new groups; OSS Software grouped with DevHunt; two current scope exclusions and two native retrieval/content blockers). Plus nine specialist inventory screens in batch 151 (nine provisional groups; existing R713 revalidated without recounting; three native retrieval limitations). Plus four individually screened policy routes in batch 152 (four provisional groups; one editorial hold, one research-only, one eligibility exclusion and one low-priority root-domain listing). Plus ten individually screened software catalog routes in batch 153 (nine new provisional groups; FileForum grouped with BetaNews; three native retrieval/service blockers, two exclusions and five previous records rechecked without recounting). Plus nine individually screened routes in batch 154 (nine provisional groups, including three discovery inventories; two native retrieval blockers and one indexed-only discovery source). Plus ten individually screened legacy software catalog routes in batch 155 (ten provisional groups; four native retrieval blockers, three obsolete route exclusions, one editorial research-only route). Plus ten individually screened international software publisher routes in batch 156 (nine provisional new groups, Slunečnice and Stahuj grouped under Internet Info; five conditional intakes, two research-only, two retrieval blockers and one exclusion). Plus ten individually screened international editorial/catalog policy routes in batch 157 (ten provisional groups; one conditional publisher intake, two editorial holds, three research-only, two exclusions, two retrieval blockers; existing Software Informer R474 revalidated without recounting).",
-    "normalized_channel_groups": 1875,
+    "extracted_route_records": 1978,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117. Plus ten directly retrieved student and scientific publication screens in batch 118 (six editorial holds, three research-only routes and one eligibility exclusion). Plus 1 first-party university editorial policy screens in batch 118. Plus 7 first-party policy search-result screens in batch 119. Plus 6 policy screens batch 120. Plus 5 first-party developer editorial policy screens in batch 121. Plus 4 first-party indexed developer writing policy screens in batch 122. Plus 10 technical contributor policy screens in batch 123 (nine directly opened, one indexed with direct retrieval blocked). Plus one new first-party indexed editorial route in batch 124; two existing routes revalidated. Plus three unique indexed policy screens and seven existing revalidations in batch 125. Plus two new screens and five revalidations in batch 126. Plus nine unique publisher screens in batch 127 (seven directly retrieved, two indexed retrieval blockers). Plus six new editorial screens and one existing revalidation in batch 128 (five readable primary policies, one unreadable homepage with indexed secondary evidence). Plus eight directly opened policy/discovery screens in batch 129 (six new provisional groups; CNCF and Kubernetes grouped under Linux Foundation). Plus twelve specialist engineering and publisher screens in batch 130 (ten directly retrieved pages including suspended host, two direct retrieval failures; twelve provisional new groups). Plus ten OSS distribution and editorial screens in batch 131 (nine directly retrieved sources, one direct retrieval failure; ten provisional groups). Plus six repository showcase and research screens in batch 132 (five directly retrieved routes, one indexed retrieval blocker; six provisional groups). Plus eleven publisher screens in batch 133 from Another Directory developer-tool mining (ten readable first-party sites, one challenge; eleven provisional groups). Plus fifteen publisher screens in batch 134 (thirteen readable first-party sites, two retrieval failures; fifteen provisional groups; cross-publisher ownership not certified). Plus 26 directory screens in batch 135 (24 readable first-party homepages or intake pages, two retrieval failures; 20 provisional groups, seven Outbid-panel sites conservatively grouped). Plus ten launch and discovery screens in batch 136 (nine readable routes, one intake retrieval blocker with readable peer evidence; ten provisional groups). Plus nine SubmitMap-derived screens in batch 137 (eight readable first-party policy routes, one native retrieval blocker; eight provisional groups, two paid cross-promotion peers grouped conservatively). Plus ten SubmitMap-derived screens in batch 138 (eight readable native sites, two native retrieval blockers; nine provisional new groups; AnyFP redirect counted once and App Networker grouped conservatively with existing family). Plus ten SubmitMap-derived screens in batch 139 (seven readable native routes, three retrieval blockers; eight newly represented groups before existing sister-product consolidation; net seven groups; DevPages revalidated without recounting). Plus ten SubmitMap-derived founder and tool catalog screens in batch 140 (eight readable native sites including one failed create route, two native retrieval blockers; ten provisional new groups). Plus ten SubmitMap policy screens in batch 141 (seven readable native sites, three blocked homepages, one additional blocked submission shortlink; eight net provisional groups). Plus ten SubmitMap launch-policy screens in batch 142 (nine readable native sites, one retrieval blocker; nine provisional new groups). Plus 10 SubmitMap/LaunchPanda cross-check routes in batch 143 (8 net provisional groups; MavTools native retrieval blocked; existing Launch Llama revalidated). Plus ten LotsDirectory native policy screens in batch 144 (nine provisional new groups; MarketingDB grouped with R778; two native retrieval blockers). Plus ten LotsDirectory-derived native policy screens in batch 145 (ten provisional groups; two native retrieval or content blockers; one mandatory backlink exclusion). Plus ten separately screened LotsDirectory routes in batch 146 (nine provisional new groups; ToolScout repo and product share one publisher; Toolfolio R762 redirect revalidated without new count; six current-route exclusions). Plus ten native directory pricing and eligibility screens in batch 147 (ten provisional groups; five paid or reciprocal exclusions, one unreadable form). Plus ten open-source and AI directory screens in batch 148 (eight net provisional groups, RankYourAI and Badtool grouped with existing publishers; three blocked intakes). Plus ten international software and AI catalog screens in batch 149 (ten provisional groups; two native retrieval blockers, one reciprocal-link exclusion, downloader and licensing holds). Plus ten individually screened inventory routes in batch 150 (nine provisional new groups; OSS Software grouped with DevHunt; two current scope exclusions and two native retrieval/content blockers). Plus nine specialist inventory screens in batch 151 (nine provisional groups; existing R713 revalidated without recounting; three native retrieval limitations). Plus four individually screened policy routes in batch 152 (four provisional groups; one editorial hold, one research-only, one eligibility exclusion and one low-priority root-domain listing). Plus ten individually screened software catalog routes in batch 153 (nine new provisional groups; FileForum grouped with BetaNews; three native retrieval/service blockers, two exclusions and five previous records rechecked without recounting). Plus nine individually screened routes in batch 154 (nine provisional groups, including three discovery inventories; two native retrieval blockers and one indexed-only discovery source). Plus ten individually screened legacy software catalog routes in batch 155 (ten provisional groups; four native retrieval blockers, three obsolete route exclusions, one editorial research-only route). Plus ten individually screened international software publisher routes in batch 156 (nine provisional new groups, Slunečnice and Stahuj grouped under Internet Info; five conditional intakes, two research-only, two retrieval blockers and one exclusion). Plus ten individually screened international editorial/catalog policy routes in batch 157 (ten provisional groups; one conditional publisher intake, two editorial holds, three research-only, two exclusions, two retrieval blockers; existing Software Informer R474 revalidated without recounting). Plus ten international intake screens in batch 158 (eight new provisional groups; QuanTriMang grouped with Download.com.vn and Downloadsource.net with Download.net.pl; one conditional intake, two editorial holds, three research-only, four retrieval blockers; three existing records revalidated without recounting).",
+    "normalized_channel_groups": 1883,
     "states": {
-      "qualification_pending": 457,
+      "qualification_pending": 458,
       "owner_review": 53,
       "distribution_or_low_seo_priority": 153,
       "excluded_current_route": 262,
-      "editorial_hold": 522,
-      "research_only": 389,
-      "execution_blocked": 129,
+      "editorial_hold": 524,
+      "research_only": 392,
+      "execution_blocked": 133,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -5720,13 +5720,15 @@
       "R1960"
     ],
     "download.com.vn": [
-      "R1961"
+      "R1961",
+      "R1971"
     ],
     "netzwelt.de": [
       "R1962"
     ],
     "download.net.pl": [
-      "R1963"
+      "R1963",
+      "R1972"
     ],
     "gigafree.net": [
       "R1964"
@@ -5742,6 +5744,30 @@
     ],
     "all-freesoft.net": [
       "R1968"
+    ],
+    "taimienphi.vn": [
+      "R1969"
+    ],
+    "baixesoft.com": [
+      "R1970"
+    ],
+    "download-tipp.de": [
+      "R1973"
+    ],
+    "baixaki.com.br": [
+      "R1974"
+    ],
+    "windows7download.com": [
+      "R1975"
+    ],
+    "soft-ware.net": [
+      "R1976"
+    ],
+    "softlay.com": [
+      "R1977"
+    ],
+    "softmany.com": [
+      "R1978"
     ]
   },
   "records": [
@@ -6629,14 +6655,14 @@
         "rel": "noopener noreferrer",
         "metadata": "self-canonical; robots unknown; destination redirect unverified"
       },
-      "next_gate": "Confirm free OSS listing, native duplicate, current exact downloadable Windows asset, German owner-authored text and license/rights.",
+      "next_gate": "Verify free policy, license, actual peer links, duplicate history, release assets and owner approval; no trial software.",
       "source_evidence": "| [Freeware-base](https://www.freeware-base.de/software-eintragen) | Released desktop binaries / held | German descriptions only, webmaster approval, one entry per file, real download URL and OS description, category, screenshots and update notes; open source accepted. Reciprocal link mandatory for freemium/adware only; reject those categories in strict lane. [AutoHotkey peer](https://www.freeware-base.de/utilities-und-tools/desktop/autohotkey) exists; raw website href and fee not confirmed. Confirm license and actual binaries; owner form. |",
       "submission_ready": false,
       "new_acquisition": false,
       "proposed_target": "https://shivammahajan.com/diypets/",
-      "qualification": "Ordinary AutoHotkey website link; German descriptions, OSS admitted, reciprocal requirement only stated for freemium/adware; DIYPets v0.4.3 Windows ZIP and checksum published.\nBatch 67: Current German rules accept OSS, freeware and other named license types; reciprocal only for freemium/adware, German descriptions required and editor approves. DIYPets MIT verified on GitHub API. No explicit fee confirmation.",
-      "latest_qualification_source": "docs/backlinks/batch-67-owner-review-qualification.md",
-      "latest_qualification_date": "2026-12-09",
+      "qualification": "Readable native submission form accepts genuinely free software, rejects limited trial/licensed-use submissions, requires moderator approval and author, version, OS, license and direct download metadata. Optional PAD and author homepage. Fee and raw peer href/rel still unverified. Distinct hyphenless R1967 remains unresolved, no ownership equivalence established.",
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11",
       "evidence_urls": [
         "https://www.freeware-base.de/software-eintragen",
         "https://api.github.com/repos/smresponsibilities/diypets"
@@ -30193,16 +30219,16 @@
       "source": "docs/backlinks/batch-94-desktop-catalogs-and-conference-intake.md",
       "status": "execution_blocked",
       "peer_evidence": null,
-      "next_gate": "Verify current catalog operation and developer removal control; no new PAD infrastructure until warranted.",
+      "next_gate": "Keep execution blocked pending ordinary native verification; do not submit from index evidence alone.",
       "source_evidence": "Indexed native policy describes PAD submission and removal after PAD deletion from server. Direct retrieval failed.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Indexed native policy describes PAD submission and removal after PAD deletion from server. Direct retrieval failed.",
+      "qualification": "Indexed native PAD intake still visible in search, but direct retrieval failed again. Current operation cannot be confirmed.",
       "evidence_urls": [
         "https://www.download-by.net/submit.php"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-94-desktop-catalogs-and-conference-intake.md",
-      "latest_qualification_date": "2026-12-10"
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
     },
     {
       "id": "R1385",
@@ -40601,16 +40627,18 @@
       "source": "docs/backlinks/batch-149-international-software-catalogs.md",
       "status": "owner_review",
       "peer_evidence": null,
-      "next_gate": "Verify actual native intake, product fit, prior submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links. Require safe official distribution.",
+      "next_gate": "Hold until publisher confirms direct-only official delivery without bundled offers and free listing, current peer links and owner approval. No optional backlink exchange or paid ranking.",
       "source_evidence": "Native author form requires manufacturer homepage, email and descriptions; badge phrased as optional request. No listing charge shown, OS selector outdated (up to Windows 10). Terms allow downloader wrapper with optional additional components and removal of wrapper on publisher request. Require direct unmodified official download and written owner approval before submitting.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Native author form requires manufacturer homepage, email and descriptions; badge phrased as optional request. No listing charge shown, OS selector outdated (up to Windows 10). Terms allow downloader wrapper with optional additional components and removal of wrapper on publisher request. Require direct unmodified official download and written owner approval before submitting.",
+      "qualification": "Native form asks for a backlink optionally, but FAQ explicitly describes an optional download-guide executable which offers additional programs; direct downloads also described. Paid promotion exists separately.",
       "evidence_urls": [
         "https://www.winsoftware.de/meldung.php",
-        "https://www.winsoftware.de/agb.php"
+        "https://www.winsoftware.de/agb.php",
+        "https://www.winsoftware.de/download-faq.php",
+        "https://www.winsoftware.de/buchung.php"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-149-international-software-catalogs.md",
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
       "latest_qualification_date": "2026-12-11"
     },
     {
@@ -42175,6 +42203,214 @@
         "https://www.all-freesoft.net/"
       ],
       "latest_qualification_source": "docs/backlinks/batch-157-international-editorial-and-catalog-policy.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1969",
+      "channel": "TaiMienPhi",
+      "channel_group": "taimienphi.vn",
+      "intake_url": "https://taimienphi.vn/Uploadsoft.aspx",
+      "intake_host": "taimienphi.vn",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Confirm Vietnamese-language intake acceptance for foreign publishers, free policy, actual listing activity, peer href/rel, ownership and official unmodified downloads. Never bypass CAPTCHA.",
+      "source_evidence": "Vietnamese publisher submission form is readable with product website, download URL, license, OS and CAPTCHA fields. Linked English publisher form redirects to a 404. No submission attempted; fee and acceptance unknown.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Vietnamese publisher submission form is readable with product website, download URL, license, OS and CAPTCHA fields. Linked English publisher form redirects to a 404. No submission attempted; fee and acceptance unknown.",
+      "evidence_urls": [
+        "https://taimienphi.vn/Uploadsoft.aspx",
+        "https://taimienphi.vn/404.htm?aspxerrorpath=/uploadsoft_en.aspx"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1970",
+      "channel": "Baixesoft",
+      "channel_group": "baixesoft.com",
+      "intake_url": "https://www.baixesoft.com/contato",
+      "intake_host": "baixesoft.com",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Check Portuguese editorial interest, free policy, native duplicates, raw peer links and actual official download integrity before any outreach.",
+      "source_evidence": "Native Brazilian contact form explicitly invites suggestions; catalog describes direct download links and reviews, with an Upscayl peer listing linked on contact page. Not an explicit developer listing guarantee.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native Brazilian contact form explicitly invites suggestions; catalog describes direct download links and reviews, with an Upscayl peer listing linked on contact page. Not an explicit developer listing guarantee.",
+      "evidence_urls": [
+        "https://www.baixesoft.com/contato",
+        "https://www.baixesoft.com/download"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1971",
+      "channel": "QuanTriMang",
+      "channel_group": "download.com.vn",
+      "intake_url": "https://quantrimang.com/support/contact",
+      "intake_host": "quantrimang.com",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "editorial_hold",
+      "peer_evidence": null,
+      "next_gate": "Coordinate one publisher-level contact; verify original editorial fit, language, free policy and attribution; no duplicate pitch.",
+      "source_evidence": "Native contact page invites article contributions and identifies META Online Network as publisher. Same publisher as existing Download.com.vn R1961; shared group, separate editorial route.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native contact page invites article contributions and identifies META Online Network as publisher. Same publisher as existing Download.com.vn R1961; shared group, separate editorial route.",
+      "evidence_urls": [
+        "https://quantrimang.com/support/contact",
+        "https://quantrimang.com/support/terms",
+        "https://download.com.vn/support/contact"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1972",
+      "channel": "Downloadsource.net",
+      "channel_group": "download.net.pl",
+      "intake_url": "https://www.downloadsource.net/",
+      "intake_host": "downloadsource.net",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify current shared ownership, editorial intake, fee, peer link attributes and download provenance before promotion.",
+      "source_evidence": "Active English software and technical article catalog. Existing R1963 documented English/localized catalog connection; group provisionally shared rather than count twice. No explicit publisher intake verified here.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active English software and technical article catalog. Existing R1963 documented English/localized catalog connection; group provisionally shared rather than count twice. No explicit publisher intake verified here.",
+      "evidence_urls": [
+        "https://www.downloadsource.net/",
+        "https://www.download.net.pl/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1973",
+      "channel": "Download-Tipp",
+      "channel_group": "download-tipp.de",
+      "intake_url": "https://www.download-tipp.de/",
+      "intake_host": "download-tipp.de",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Verify current editorial activity, explicit intake, cost, real peer href/rel and original binary delivery before review.",
+      "source_evidence": "Readable German software catalog with homepage-link labels on category pages. Inspected homepage has no matching program-submission text and features legacy releases.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Readable German software catalog with homepage-link labels on category pages. Inspected homepage has no matching program-submission text and features legacy releases.",
+      "evidence_urls": [
+        "https://www.download-tipp.de/",
+        "https://www.download-tipp.de/shareware_und_freeware/index.shtml"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1974",
+      "channel": "Baixaki",
+      "channel_group": "baixaki.com.br",
+      "intake_url": "https://www.baixaki.com.br/",
+      "intake_host": "baixaki.com.br",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "research_only",
+      "peer_evidence": null,
+      "next_gate": "Find current authorized free editorial intake and peer anchors; verify official binary integrity; no paid ranking or modified app distribution.",
+      "source_evidence": "Active Brazilian catalog identifies No Zebra Network as operator and links TecMundo and corporate advertising. Historical indexed contact is not a verified current publisher intake; modified app listings and commercial promotion present.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Active Brazilian catalog identifies No Zebra Network as operator and links TecMundo and corporate advertising. Historical indexed contact is not a verified current publisher intake; modified app listings and commercial promotion present.",
+      "evidence_urls": [
+        "https://www.baixaki.com.br/",
+        "https://www.tecmundo.com.br/institucional/282-fale-conosco.htm"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1975",
+      "channel": "Windows 7 Download",
+      "channel_group": "windows7download.com",
+      "intake_url": "https://www.windows7download.com/",
+      "intake_host": "windows7download.com",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify native intake, ownership overlap, cost and actual Windows 7 compatibility; do not falsely claim compatibility.",
+      "source_evidence": "Indexed native homepage shows Submit Software navigation but direct retrieval failed. Catalog explicitly targets Windows 7; current relation to Windows 10 Download not verified.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Indexed native homepage shows Submit Software navigation but direct retrieval failed. Catalog explicitly targets Windows 7; current relation to Windows 10 Download not verified.",
+      "evidence_urls": [
+        "https://www.windows7download.com/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1976",
+      "channel": "Soft-ware.net",
+      "channel_group": "soft-ware.net",
+      "intake_url": "https://www.soft-ware.net/",
+      "intake_host": "soft-ware.net",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify operational status, ownership and authorized publisher route before review.",
+      "source_evidence": "Historical German ODP inventory lists this software catalog; native homepage retrieval failed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Historical German ODP inventory lists this software catalog; native homepage retrieval failed.",
+      "evidence_urls": [
+        "https://www.soft-ware.net/",
+        "https://www.odp.org/World/Deutsch/Computer/Software/Sammlungen/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1977",
+      "channel": "Softlay",
+      "channel_group": "softlay.com",
+      "intake_url": "https://www.softlay.com/",
+      "intake_host": "softlay.com",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify native service, legal distribution and publisher-controlled binaries before any use.",
+      "source_evidence": "Direct native homepage retrieval failed; no current publisher intake or policy confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct native homepage retrieval failed; no current publisher intake or policy confirmed.",
+      "evidence_urls": [
+        "https://www.softlay.com/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1978",
+      "channel": "Softmany",
+      "channel_group": "softmany.com",
+      "intake_url": "https://www.softmany.com/",
+      "intake_host": "softmany.com",
+      "source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify native service, legal distribution and publisher-controlled binaries before any use.",
+      "source_evidence": "Direct native homepage retrieval failed; no current publisher intake or policy confirmed.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Direct native homepage retrieval failed; no current publisher intake or policy confirmed.",
+      "evidence_urls": [
+        "https://www.softmany.com/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-158-international-intake-and-policy-revalidation.md",
       "latest_qualification_date": "2026-12-11"
     }
   ]
