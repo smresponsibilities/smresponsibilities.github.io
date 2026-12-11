@@ -264,3 +264,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 128 — Open-source editorial programs](batch-128-open-source-editorial.md)
 
 - [Batch 129 — Community engineering publications](batch-129-community-engineering.md)
+
+- [Batch 144 — LotsDirectory native policy screening](batch-144-lotsdirectory-native-screening.md): ten screens, two retrieval blockers, free-versus-paid and badge policy reconciliation.
