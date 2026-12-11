@@ -44,7 +44,7 @@ const showScrollSpy = scrollSpy ?? isArticlePath;
       <slot />
     </main>
   </div>
-  <footer class="site-footer">Pokémon © Nintendo / Creatures / GAME FREAK · Tested by my friends.</footer>
+  <footer class="site-footer">Pokémon © Nintendo / Creatures / GAME FREAK · Tested by my friends.{(pathname === '/projects' || pathname.startsWith('/projects/')) && <span> · <a href="https://github.com/smresponsibilities">Developer on GitHub</a></span>}</footer>
 </Base>
 
 <style>
