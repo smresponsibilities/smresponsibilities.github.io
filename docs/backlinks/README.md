@@ -320,3 +320,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 170 — FossTool publisher screening](batch-170-fosstool-publisher-screening.md): nine policy screens, eight new groups, closed and paid routes, package index limitations; 2,087 research records.
 
 - [Batch 171 — FossTool distribution and community policy](batch-171-fosstool-distribution-policy.md): seven screens, six new groups, package and community restrictions; 2,094 research records.
+
+- [Batch 172 — Design and audio catalog screening](batch-172-design-audio-catalogs.md): six native screens, five provisional new groups, three conditional qualification candidates and explicit AI-content restrictions; 2,100 research records.
