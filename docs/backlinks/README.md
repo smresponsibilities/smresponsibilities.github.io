@@ -308,3 +308,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 164 — Maker directories and policy rechecks](batch-164-maker-directories-and-policy-rechecks.md): nine routes, eight new groups and three existing policy rechecks; 2,039 research records.
 
 - [Batch 165 — Website.Show inventory screening](batch-165-website-show-inventory-screening.md): six screened routes, paid-route exclusions, alias checks and partial inventory coverage; 2,045 research records.
+
+- [Batch 166 — Inventory eligibility screening](batch-166-inventory-eligibility-screening.md): eight screens, business eligibility, explicit anti-marketing and paid award exclusions; 2,053 research records.
