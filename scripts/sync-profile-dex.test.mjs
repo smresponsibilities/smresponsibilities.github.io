@@ -10,7 +10,7 @@ test('exact roster and deterministic source hashes',()=>{
  assert.ok(sameInput(signal,makeSignal(files,'b'.repeat(40))));
  assert.ok(!sameInput(signal,makeSignal({...files,[paths[1]]:Buffer.from('changed')},sha)));
 });
-test('reject duplicate handles',()=>assert.throws(()=>makeSignal({...files,[paths[0]]:Buffer.from(JSON.stringify([entry,{...entry,dexNo:2}]))},sha),/duplicate/)));
+test('reject duplicate handles',()=>assert.throws(()=>makeSignal({...files,[paths[0]]:Buffer.from(JSON.stringify([entry,{...entry,dexNo:2}]))},sha),/duplicate/));
 test('new delivery is branch-scoped and carries exact payload',async()=>{
  const calls=[];const result=await deliver(signal,{token,request:async(url,options)=>{calls.push([url,options]);return calls.length===1?response(404,{}):response(201,{commit:{sha:'published'}});}});
  assert.equal(result.status,'delivered');assert.match(calls[0][0],new RegExp(marker));
