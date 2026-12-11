@@ -348,3 +348,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [Independent listing and PR check evidence](batch-177-independent-listings-and-pr-checks.json): eight prioritized open PRs inspected; seven mergeable, WinGet Clickless not mergeable; five action-required runs, one failed run, no jobs returned. No CI pass or fix claimed.
 - Six of eight independent pages expose direct DIYPets website anchors; LibHunt and Docs.rs have sampled anchors without rel attributes. Three channel IDs matched (R012, R242, R245); no new route counts. No indexing, ranking impact, or acquisition claims. Next: investigate WinGet mergeability and mcpHQ failed run, finish the other 35 PR checks, and reconcile independent listing aliases.
+
+
+## Batch 178 — external PR mergeability census (2026-12-11)
+
+- [External PR evidence](batch-178-external-pr-mergeability.json): 35 additional individual checks, bringing coverage to 43 open PRs; 42 reported mergeable and WinGet Clickless not mergeable. Remaining 35 still need individual workflow and inline review checks. WinGet upstream manifest paths absent; conflict cause unknown. mcpHQ generated Cargo install text incorrect; workflow root cause not proven. No external branch fixes claimed.
+- Recovered Clickless crate documentation pages; direct portfolio anchors unverified because HTML extraction timed out. No new acquisitions or submissions. Next: diagnose external CI, validate independent page anchors in smaller batches, and resolve remaining publisher aliases.
