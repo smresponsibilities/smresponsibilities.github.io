@@ -342,3 +342,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [Open PR and anchor evidence](batch-176-open-pr-and-anchor-audit.json): 43 open submissions screened, 11 nonzero-comment discussion timelines reviewed; Awesome Chrome formatting correction independently confirmed. No extra pings needed immediately.
 - Reconciled 56 repositories against strict master IDs and verified one additional gallery alias (R071); distinguish Chocolatey ecosystem from intake route and generic name collisions. Four existing direct website anchors verified in extracted HTML, all nofollow. Master remains unchanged. Next: inspect zero-comment PR checks/reviews, remaining repository aliases and independent listing pages; no acquisition or indexing claim.
+
+
+## Batch 177 — independent listings and PR checks (2026-12-11)
+
+- [Independent listing and PR check evidence](batch-177-independent-listings-and-pr-checks.json): eight prioritized open PRs inspected; seven mergeable, WinGet Clickless not mergeable; five action-required runs, one failed run, no jobs returned. No CI pass or fix claimed.
+- Six of eight independent pages expose direct DIYPets website anchors; LibHunt and Docs.rs have sampled anchors without rel attributes. Three channel IDs matched (R012, R242, R245); no new route counts. No indexing, ranking impact, or acquisition claims. Next: investigate WinGet mergeability and mcpHQ failed run, finish the other 35 PR checks, and reconcile independent listing aliases.
