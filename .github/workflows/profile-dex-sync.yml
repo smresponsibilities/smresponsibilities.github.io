@@ -1,0 +1,59 @@
+name: Sync approved portfolio entries to GitHub Dex
+on:
+  pull_request:
+    paths:
+      - 'src/data/roster.json'
+      - 'src/data/me.json'
+      - 'src/data/dsa-stats.json'
+      - 'src/pages/projects/index.astro'
+      - 'scripts/sync-profile-dex*.mjs'
+      - '.github/workflows/profile-dex-sync.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/roster.json'
+      - 'src/data/me.json'
+      - 'src/data/dsa-stats.json'
+      - 'src/pages/projects/index.astro'
+      - 'scripts/sync-profile-dex*.mjs'
+      - '.github/workflows/profile-dex-sync.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/sync-profile-dex.test.mjs
+      - run: node scripts/sync-profile-dex.mjs --check
+  send:
+    if: github.repository == 'smresponsibilities/smresponsibilities.github.io' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: approved-profile-dex-delivery
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Send approved source notification
+        env:
+          DEX_SYNC_TOKEN: ${{ secrets.DEX_SYNC_TOKEN }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            node scripts/sync-profile-dex.mjs --retry
+          else
+            node scripts/sync-profile-dex.mjs
+          fi
