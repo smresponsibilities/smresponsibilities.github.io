@@ -276,3 +276,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 148 — Open-source and AI directory screening](batch-148-oss-ai-directory-screening.md): ten screens, public OSS suggestion, AI infrastructure free route, paid and reciprocal exclusions.
 
 - [Batch 149 — International software catalog audit](batch-149-international-software-catalogs.md): ten screens, PAD intake, downloader and licensing gates, AI eligibility and reciprocal exclusion.
+
+- [Batch 150 — Inventory cross-screening](batch-150-inventory-cross-screening.md): ten routes, OSS Software/DevHunt grouping, independent editorial and scope exclusions; 1,906 research records.
