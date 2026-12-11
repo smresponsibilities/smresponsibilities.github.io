@@ -1,0 +1,50 @@
+name: Clickless expanded reference interactions
+on:
+  push:
+    branches: [evidence/clickless-reference-retry-20261212]
+    paths: ['.github/workflows/clickless-reference-interactions-expanded.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 390]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: references-${{ matrix.width }}-${{ matrix.shard }}
+          path: prior
+          run-id: 48870473384
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/probe playwright@1.51.1 && /tmp/probe/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture non-mutating public interactions
+        env:
+          WIDTH: ${{ matrix.width }}
+          PW_TEST_SCREENSHOT_NO_FONTS_READY: '1'
+        run: |
+          mkdir evidence
+          cat >/tmp/probe/probe.cjs <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs');
+          const width=+process.env.WIDTH,already=new Set(['R000','R002','R004','R006','R007','R008','R010','R011','R138','R157','R583','R603']);
+          const extra=new Set(['R109','R115','R116','R122','R123','R124','R137','R139','R162','R163','R165','R194','R199','R218','R232','R233','R251','R256','R287','R294','R298','R357','R358','R385','R386','R387','R388','R416','R418','R437','R492','R493']);
+          const refs=JSON.parse(fs.readFileSync('prior/manifest.json','utf8')).results.filter(r=>(+r.id.slice(1)<=100||extra.has(r.id))&&!already.has(r.id)&&!(r.id==='R001'&&width===390));
+          const blocked=/just a moment|access denied|verify you are human|captcha|attention required|request blocked|robot check|403 forbidden/i;
+          (async()=>{const b=await chromium.launch(),rows=[];let n=0;
+          await Promise.all(Array.from({length:3},async()=>{while(n<refs.length){const {id,url,name}=refs[n++],c=await b.newContext({viewport:{width,height:width===390?844:1000},reducedMotion:'no-preference'}),p=await c.newPage(),r={id,url,name,width,focus:[],errors:[],captures:[]};p.on('pageerror',e=>r.errors.push(String(e)));async function shot(state){try{await p.screenshot({path:'evidence/'+id+'-'+state+'.png',timeout:15000});r.captures.push(state)}catch(e){r.errors.push(state+': '+String(e))}}
+          try{const res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:30000});await p.locator('body').waitFor({state:'attached',timeout:15000});await p.waitForTimeout(1500);r.http=res?.status();r.final=p.url();r.title=await p.title();r.body=await p.evaluate(()=>document.body?.innerText?.slice(0,400)||'');r.blocked=r.http>=400||blocked.test(r.title+' '+r.body);r.fontStatus=await p.evaluate(()=>document.fonts.status);await shot('idle');if(!r.blocked&&r.body.trim()){for(let i=0;i<8;i++){await p.keyboard.press('Tab');await p.waitForTimeout(80);r.focus.push(await p.evaluate(()=>{let e=document.activeElement,s=getComputedStyle(e),q=e.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,t=document.elementFromPoint(x,y);return {tag:e.tagName,text:(e.getAttribute('aria-label')||e.innerText||'').trim().slice(0,100),visible:e.matches(':focus-visible'),outline:s.outline,boxShadow:s.boxShadow,rect:[q.x,q.y,q.width,q.height],centerInViewport:x>=0&&x<innerWidth&&y>=0&&y<innerHeight,centerHit:!!t&&(e===t||e.contains(t)),scrollY:scrollY};}));}await shot('tab8');await p.keyboard.press('Escape');await p.evaluate(()=>window.scrollTo(0,0));await p.mouse.wheel(0,650);await p.waitForTimeout(500);r.scrollY=await p.evaluate(()=>scrollY);await shot('scroll');r.ok=r.focus.length===8&&r.captures.length===3;}}catch(e){r.error=String(e)}finally{rows.push(r);await c.close();}}}));fs.writeFileSync('evidence/manifest.json',JSON.stringify(rows,null,2));await b.close();})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/probe/probe.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expanded-${{ matrix.width }}-${{ matrix.shard }}
+          path: evidence
