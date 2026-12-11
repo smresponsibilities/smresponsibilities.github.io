@@ -324,3 +324,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 172 — Design and audio catalog screening](batch-172-design-audio-catalogs.md): six native screens, five provisional new groups, three conditional qualification candidates and explicit AI-content restrictions; 2,100 research records.
 
 - [Batch 173 — Music and creative editorial screening](batch-173-music-creative-editorial.md): ten routes, eight provisional groups, existing Awesome Last.fm PR #31 recovered, Future ownership grouped and explicit guest-post restrictions; 2,110 research records.
+
+
+## Batch 174 — historical external PR reconciliation (2026-12-11)
+
+- [Receipt ledger](batch-174-external-submission-receipts.json): 73 existing external PRs, 23 merged, 43 open, seven closed unmerged. Five default-branch project/listing records checked across four repositories; only one direct portfolio website destination established by this sample. No rendered anchor attributes or indexing verified.
+- 12 receipts have strict repository URL candidate matches in the master register, one exact receipt already recorded. Other matches may exist under aliases; do not automatically create publisher records. Consult the receipt ledger before any submission or retry. Preserve all 2,110 master records and existing accounting; historical receipts are not new submissions or acquisitions. Next: verify remaining merged listings, resolve unmatched routes and review closure reasons.
