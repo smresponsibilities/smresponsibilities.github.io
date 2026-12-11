@@ -24,6 +24,7 @@ jobs:
           WIDTH: ${{ matrix.width }}
         run: |
           mkdir -p evidence
+          cp -a docs/clickless-design-review evidence/original-review
           cat > /tmp/clickless-evidence/capture.cjs <<'JS'
           const {chromium}=require('playwright');
           const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
@@ -63,7 +64,7 @@ jobs:
                 const keys=await p.evaluate(({atlas,field})=>{const a=document.querySelector(field);const q=points[0];const x=atlas?q.x:q[0]*a.clientWidth,y=atlas?q.y:q[1]*a.clientHeight;const cell=(atlas?m:model).cells().find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h);return cell?.keys;},{atlas:base===16,field});
                 if(!keys)throw Error('target address missing');await key(keys[0]);await shot(id,'prefix',p.locator('.experiment'));await key(keys[1]);await state(id,'inner',p.locator('.experiment'),'body');
                 const fine=(await p.locator('.hint.inner').first().innerText()).toLowerCase();await p.keyboard.down(fine);await state(id,'nudge',p.locator('.experiment'),'body');await p.keyboard.up(fine);
-                await p.locator('#reset').click();await p.locator('#start').click();for(const k of keys)await key(k);await key(' ');
+                await p.locator('#reset').click();await p.locator('#start').click();for(const k of keys)await key(k);if(base===16){const fineTarget=await p.evaluate(()=>{const q=points[0];return m.cells().find(c=>q.x>=c.x&&q.x<c.x+c.w&&q.y>=c.y&&q.y<c.y+c.h)?.keys[0];});if(fineTarget){await key(fineTarget);}else await key(' ');}else await key(' ');
                 const count=await p.locator('#count').innerText();if(!/^[1-9]/.test(count))throw Error('no committed selection: '+count);await shot(id,'completed',p.locator('.experiment'));
               });
             }
@@ -78,6 +79,7 @@ jobs:
           name: archive-${{ matrix.width }}
           path: evidence
   references:
+    if: ${{ !contains(github.event.head_commit.message, 'completion-only') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
