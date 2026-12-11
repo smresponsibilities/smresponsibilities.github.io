@@ -274,3 +274,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 147 — Directory pricing and eligibility audit](batch-147-directory-pricing-eligibility.md): ten native screens, paid policy changes, reciprocal exclusions and scope-specific discovery.
 
 - [Batch 148 — Open-source and AI directory screening](batch-148-oss-ai-directory-screening.md): ten screens, public OSS suggestion, AI infrastructure free route, paid and reciprocal exclusions.
+
+- [Batch 149 — International software catalog audit](batch-149-international-software-catalogs.md): ten screens, PAD intake, downloader and licensing gates, AI eligibility and reciprocal exclusion.
