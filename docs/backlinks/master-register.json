@@ -6333,7 +6333,7 @@
       "intake_url": "https://fossindex.org/submit/",
       "intake_host": "fossindex.org",
       "source": "docs/backlinks/opportunities.md",
-      "status": "qualification_pending",
+      "status": "execution_blocked",
       "peer_evidence": {
         "batch": "07",
         "page": "https://fossindex.org/tools/flameshot/",
@@ -6341,10 +6341,13 @@
         "rel": null,
         "metadata": "self-canonical; contextual docs not homepage"
       },
-      "next_gate": "Verify project release/license, website link type, native duplicate and exact issue rules.",
+      "next_gate": "No repeated issue attempt using same connector. Recheck native duplicates and user-authorized GitHub submission route; hold OmniScrobbler until age gate.",
       "source_evidence": "| [FOSS Index](https://fossindex.org/submit/) | Clickless / DIYPets | Human-reviewed open-source, maintained, useful tools; issue intake. Check actual current repository rules, accepted peer and link destination. Carryover. | H |",
       "submission_ready": false,
-      "new_acquisition": false
+      "new_acquisition": false,
+      "qualification": "Clickless passed 90-day age search, dual-license and released utility checks; upstream issue submission returned 403. OmniScrobbler did not pass age-filter search.",
+      "latest_qualification_source": "docs/backlinks/batch-185-clickless-softmola.md",
+      "latest_qualification_date": "2026-12-12"
     },
     {
       "id": "R010",
@@ -9840,15 +9843,21 @@
       "intake_url": "https://softmola.com/submit-software",
       "intake_host": "softmola.com",
       "source": "docs/backlinks/batch-35-software-download-directories.md",
-      "status": "qualification_pending",
+      "status": "submitted_pending_review",
       "peer_evidence": null,
-      "next_gate": "Verify native duplicates, actual peer destination and raw rel, fee, release readiness and unmodified installer policy.",
+      "next_gate": "Do not resubmit Clickless. Verify response, delivery and eventual official homepage anchor/rel before counting backlink.",
       "source_evidence": "Email reviewed submissions from authorized developers; fee unverified.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Email reviewed submissions from authorized developers; fee unverified.",
-      "latest_qualification_source": "docs/backlinks/batch-35-software-download-directories.md",
-      "latest_qualification_date": "2026-12-09"
+      "qualification": "Clickless v0.1.3 official free editorial email sent 2026-12-12; Gmail SENT ID 1a266c428edb234c. Native address obfuscated; independently published Authier submission documentation gives support@softmola.com. Indexed native search and both Gmail accounts showed no prior match; full native catalog and private queue not certified.",
+      "latest_qualification_source": "docs/backlinks/batch-185-clickless-softmola.md",
+      "latest_qualification_date": "2026-12-12",
+      "proposed_target": "https://shivammahajan.com/clickless/",
+      "evidence_urls": [
+        "https://softmola.com/submit-software",
+        "https://fossies.org/linux/authier/docs/editorial-pitches/catalogueSubmissionDrafts.md",
+        "https://github.com/smresponsibilities/clickless/releases/tag/v0.1.3"
+      ]
     },
     {
       "id": "R205",
@@ -28682,13 +28691,13 @@
       "source": "docs/backlinks/batch-86-desktop-and-extension-review-policies.md",
       "status": "execution_blocked",
       "peer_evidence": null,
-      "next_gate": "Reopen primary page; verify publisher and terms.",
+      "next_gate": "Verify native catalog duplicate, form and publication receipt using a free browser route.",
       "source_evidence": "Indexed free submission policy for multiple platforms; direct page retrieval failed.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Indexed free submission policy for multiple platforms; direct page retrieval failed. Target: DIYPets / Clickless.",
-      "latest_qualification_source": "docs/backlinks/batch-86-desktop-and-extension-review-policies.md",
-      "latest_qualification_date": "2026-12-10"
+      "qualification": "Native free submission page now indexed and retrieved; browser startup rejected for insufficient credits, no form sent.",
+      "latest_qualification_source": "docs/backlinks/batch-185-clickless-softmola.md",
+      "latest_qualification_date": "2026-12-12"
     },
     {
       "id": "R1279",
@@ -32716,20 +32725,20 @@
       "intake_url": "https://kipfound.com/submit/",
       "intake_host": "kipfound.com",
       "source": "docs/backlinks/batch-105-1500-milestone-and-project-intake.md",
-      "status": "qualification_pending",
+      "status": "execution_blocked",
       "peer_evidence": null,
-      "next_gate": "Check existing listings and raw rel, canonical and indexability; test live project and submission form, then submit only factual project information after approval.",
+      "next_gate": "Free working browser route, complete native duplicate checks, and verify response before marking submission.",
       "source_evidence": "Native intake explicitly free, no account, human reviewed, no paid features; usable public HTTPS tool required. Tiny SFO peer page links directly to tinysfo.com in rendered content. Directory discloses AI-assisted summaries and no hands-on testing.",
       "submission_ready": false,
       "new_acquisition": false,
-      "qualification": "Native intake explicitly free, no account, human reviewed, no paid features; usable public HTTPS tool required. Tiny SFO peer page links directly to tinysfo.com in rendered content. Directory discloses AI-assisted summaries and no hands-on testing.",
+      "qualification": "Free source-repository/extension form verified; attempted browser startup rejected for insufficient credits; no form submission. AI-assisted summaries.",
       "evidence_urls": [
         "https://kipfound.com/submit/",
         "https://kipfound.com/p/tiny-sfo/",
         "https://kipfound.com/"
       ],
-      "latest_qualification_source": "docs/backlinks/batch-105-1500-milestone-and-project-intake.md",
-      "latest_qualification_date": "2026-12-10"
+      "latest_qualification_source": "docs/backlinks/batch-185-clickless-softmola.md",
+      "latest_qualification_date": "2026-12-12"
     },
     {
       "id": "R1489",
