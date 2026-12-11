@@ -354,3 +354,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [External PR evidence](batch-178-external-pr-mergeability.json): 35 additional individual checks, bringing coverage to 43 open PRs; 42 reported mergeable and WinGet Clickless not mergeable. Remaining 35 still need individual workflow and inline review checks. WinGet upstream manifest paths absent; conflict cause unknown. mcpHQ generated Cargo install text incorrect; workflow root cause not proven. No external branch fixes claimed.
 - Recovered Clickless crate documentation pages; direct portfolio anchors unverified because HTML extraction timed out. No new acquisitions or submissions. Next: diagnose external CI, validate independent page anchors in smaller batches, and resolve remaining publisher aliases.
+
+
+## Batch 179 — external workflow audit (2026-12-11)
+
+- [Workflow evidence ledger](batch-179-external-workflow-audit.json): all 43 open PR heads checked for pull-request workflows and inline review threads. 19 action-required runs, one failure, no inline threads returned; empty workflow results are not green CI. No external branch changes, new submissions or backlink acquisitions.
+- Next: diagnose blocked workflows and independent website links, reconcile remaining publisher aliases.
