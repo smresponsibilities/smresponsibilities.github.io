@@ -28,6 +28,16 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
    assert.ok(downloads.includes('https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/'+name),name);
   }
   assert.equal(await page.locator('#actual-application').count(),1);
+  assert.equal(await page.locator('#completion-cta').isVisible(),false);
+  await page.locator('#hero-start').click();
+  assert.match(await page.locator('#lesson-hint').textContent(),/Target: Run command/);
+  assert.equal(await page.locator('.guide-target').count(),1);
+  await page.evaluate(()=>{window.firstCell=document.querySelector('.cell')});
+  await page.keyboard.press('z');
+  assert.equal(await page.evaluate(()=>window.firstCell===document.querySelector('.cell')),true);
+  await page.keyboard.press('Escape');
+  await page.locator('#reset').click();
+  assert.equal(await page.locator('.guide-target').count(),0);
   await page.locator('#grid').click();
   assert.equal(await page.locator('.cell').count(),300);
   await page.keyboard.press('a');assert.equal(await page.locator('.cell').count(),30);
@@ -43,9 +53,10 @@ test('desktop keyboard challenge, focus release and mobile touch',async()=>{
    await page.keyboard.press(cols[col]);await page.keyboard.press(rows[row]);await page.keyboard.press('Space');
    assert.equal(await page.locator('[data-check="'+task+'"]').evaluate(el=>el.classList.contains('done')),true);
   }
-  assert.equal(await page.locator('#count').textContent(),'3/3');assert.match(await page.locator('#best').textContent(),/Keyboard best: [0-9.]+s/);assert.equal(await page.locator('#misses').textContent(),'0');
+  assert.equal(await page.locator('#count').textContent(),'3/3');assert.match(await page.locator('#best').textContent(),/Keyboard best: [0-9.]+s/);assert.equal(await page.locator('#misses').textContent(),'0');assert.equal(await page.locator('#completion-cta').isVisible(),true);assert.equal(await page.locator('#completion-cta').getAttribute('href'),'#download');
   await page.locator('#grid').click();await page.keyboard.press('Tab');assert.equal(await page.locator('.cell').count(),0);
   await page.locator('#reset').click();assert.equal(await page.locator('#count').textContent(),'0/3');
+  assert.equal(await page.locator('#completion-cta').isVisible(),false);await page.locator('.region-picker summary').click();await page.locator('#pick-column').selectOption('a');await page.locator('#pick-row').selectOption('q');await page.locator('#pick-region').click();assert.ok(await page.locator('.cell.inner').count()>0);await page.keyboard.press('Escape');
   assert.deepEqual(errors,[]);
   const mobile=await browser.newPage({viewport:{width:390,height:844},isMobile:engine!=='firefox',hasTouch:true});
   await mobile.goto(url);
