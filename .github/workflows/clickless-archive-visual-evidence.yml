@@ -1,0 +1,116 @@
+name: Clickless archived visual evidence
+on:
+  push:
+    branches: [evidence/clickless-visual-review-20261212]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 390]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/clickless-evidence playwright@1.51.1 && /tmp/clickless-evidence/node_modules/.bin/playwright install --with-deps chromium
+      - name: Render unmodified archive
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          mkdir -p evidence
+          cat > /tmp/clickless-evidence/capture.cjs <<'JS'
+          const {chromium}=require('playwright');
+          const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url');
+          const width=Number(process.env.WIDTH),root=path.resolve('docs/clickless-design-review/archive/clickless-design-journey'),out=path.resolve('evidence');
+          const log=[];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const ctx=await browser.newContext({viewport:{width,height:width===390?844:1000},deviceScaleFactor:1,reducedMotion:'reduce'});
+            const p=await ctx.newPage();let errs=[];p.on('pageerror',e=>errs.push(String(e)));
+            const open=async f=>{errs=[];await p.goto(pathToFileURL(path.join(root,f)).href);await p.waitForTimeout(300);};
+            const shot=async(id,state,loc)=>{const fn=id+'-'+state+'.png';if(loc)await loc.screenshot({path:path.join(out,fn),animations:'disabled'});else await p.screenshot({path:path.join(out,fn),fullPage:true,animations:'disabled'});};
+            const state=async(id,mode,loc,selector)=>{const actual=await p.locator(selector).getAttribute('data-mode');if(actual!==mode)throw Error(id+' expected '+mode+' got '+actual);await shot(id,mode==='outer'?'active':mode,loc);};
+            const key=async k=>p.keyboard.press(k===' '?'Space':k);
+            const evidence=async(id,run)=>{try{await run();log.push({id,ok:true,errors:[...errs]});}catch(e){log.push({id,ok:false,error:String(e),errors:[...errs]});}};
+            await open('round-01.html');await shot('S01','original-sheet');
+            for(let i=0;i<6;i++)await evidence('A'+(i+1),async()=>{
+              await open('round-01.html');const id='A'+String(i+1).padStart(2,'0'),sel='#study-'+String(i+1).padStart(2,'0'),a=p.locator(sel),s=a.locator('.screen'),mode=sel+' .surface',target=['gt','jr','df','hs','hp','fy'][i];
+              await s.focus();await key('Escape');await state(id,'idle',a,mode);
+              await a.locator('.reset').click();await s.focus();await state(id,'outer',a,mode);
+              await key(target[0]);await shot(id,'prefix',a);await key(target[1]);await state(id,'inner',a,mode);
+              const fine=(await a.locator('.cell').first().innerText()).toLowerCase();await p.keyboard.down(fine);await state(id,'nudge',a,mode);await p.keyboard.up(fine);
+              await a.locator('.reset').click();await s.focus();await key(target[0]);await key(target[1]);await key(' ');
+              if(await a.locator('.surface').getAttribute('data-done')!=='true')throw Error('target not completed');await shot(id,'completed',a);
+            });
+            for(const [i,f] of ['explainer','gallery','poster'].entries())await evidence('A'+(i+7),async()=>{
+              const id='A'+String(i+7).padStart(2,'0');await open('round-02/'+f+'.html');await shot(id,'idle-full');const a=p.locator('.surface');
+              await a.locator('.start').click();await state(id,'outer',a,'.surface');let keys=await a.locator('.address button').evaluateAll(es=>es.map(e=>e.dataset.key));await key(keys[0]);await shot(id,'prefix',a);await key(keys[1]);await state(id,'inner',a,'.surface');
+              const fine=(await a.locator('.cell').first().innerText()).toLowerCase();await p.keyboard.down(fine);await state(id,'nudge',a,'.surface');await p.keyboard.up(fine);
+              await a.locator('.reset').click();for(let j=0;j<3;j++){await a.locator('.start').click();keys=await a.locator('.address button').evaluateAll(es=>es.map(e=>e.dataset.key));for(const k of keys)await key(k);await key(' ');}
+              if(await a.getAttribute('data-complete')!=='3')throw Error('not all three targets completed');await shot(id,'completed-full');
+            });
+            for(const [f,choose,total,base,field] of [['round-09/comparison.html','#choose',6,10,'#surface'],['round-10/atlas.html','#pick',45,16,'#field']]){
+              await open(f);await shot(base===10?'S05':'S06','original-sheet');
+              if(base===16){await p.locator('#index').click();await shot('S06','all-studies');}
+              for(let i=0;i<total;i++)await evidence('A'+(base+i),async()=>{
+                const id='A'+String(base+i).padStart(2,'0');await open(f);await p.locator(choose).selectOption(String(i));await p.waitForTimeout(100);await state(id,'idle',null,'body');await p.locator('#start').click();await state(id,'outer',p.locator('.experiment'),'body');
+                const keys=await p.evaluate(({atlas,field})=>{const a=document.querySelector(field);const q=points[0];const x=atlas?q.x:q[0]*a.clientWidth,y=atlas?q.y:q[1]*a.clientHeight;const cell=(atlas?m:model).cells().find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h);return cell?.keys;},{atlas:base===16,field});
+                if(!keys)throw Error('target address missing');await key(keys[0]);await shot(id,'prefix',p.locator('.experiment'));await key(keys[1]);await state(id,'inner',p.locator('.experiment'),'body');
+                const fine=(await p.locator('.hint.inner').first().innerText()).toLowerCase();await p.keyboard.down(fine);await state(id,'nudge',p.locator('.experiment'),'body');await p.keyboard.up(fine);
+                await p.locator('#reset').click();await p.locator('#start').click();for(const k of keys)await key(k);await key(' ');
+                const count=await p.locator('#count').innerText();if(!/^[1-9]/.test(count))throw Error('no committed selection: '+count);await shot(id,'completed',p.locator('.experiment'));
+              });
+            }
+            fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({width,log},null,2));await browser.close();
+            if(log.some(x=>!x.ok||x.errors.length))process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1;});
+          JS
+          node /tmp/clickless-evidence/capture.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archive-${{ matrix.width }}
+          path: evidence
+  references:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 390]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/clickless-evidence playwright@1.51.1 && /tmp/clickless-evidence/node_modules/.bin/playwright install --with-deps chromium
+      - name: Capture actual reference pages
+        env:
+          WIDTH: ${{ matrix.width }}
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p evidence
+          cat > /tmp/clickless-evidence/references.cjs <<'JS'
+          const {chromium}=require('playwright'),fs=require('node:fs'),path=require('node:path');
+          const root='docs/clickless-design-review/archive',width=Number(process.env.WIDTH),shard=Number(process.env.SHARD);
+          const ledger=JSON.parse(fs.readFileSync(root+'/seo/clickless-100-site-research.json','utf8'));
+          const urls=new Map([['https://shivammahajan.com/clickless/','Current live Clickless'],...ledger.entries.map(e=>[e.url,e.name])]);
+          for(const dir of [root,root+'/clickless-design-journey'])for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.md'))){const s=fs.readFileSync(path.join(dir,f),'utf8');for(const match of s.matchAll(/https:\/\/[^\s<>"\x60\])|]+/g)){const u=match[0].replace(/[.,;]+$/,'');try{new URL(u);if(!urls.has(u))urls.set(u,'Archive reference: '+f);}catch{}}}
+          const rows=[...urls.entries()].map(([url,name],i)=>({url,name,id:'R'+String(i).padStart(3,'0')})).filter((_,i)=>i%4===shard);
+          (async()=>{const browser=await chromium.launch();const results=[];let cursor=0;
+            await Promise.all(Array.from({length:4},async()=>{while(cursor<rows.length){const r=rows[cursor++];const ctx=await browser.newContext({viewport:{width,height:width===390?844:1000},reducedMotion:'reduce',deviceScaleFactor:1});const p=await ctx.newPage();try{const res=await p.goto(r.url,{waitUntil:'domcontentloaded',timeout:18000});await p.waitForTimeout(800);if(!res||res.status()>=400)throw Error('HTTP '+res?.status());await p.screenshot({path:'evidence/'+r.id+'.png',animations:'disabled',timeout:10000});const meta=await p.evaluate(()=>{const el=document.querySelector('h1')||document.body;const css=getComputedStyle(el);return {title:document.title,heading:el.innerText.slice(0,200),font:css.fontFamily,fontSize:css.fontSize,color:css.color,bodyBackground:getComputedStyle(document.body).backgroundColor};});results.push({...r,ok:true,finalUrl:p.url(),http:res.status(),...meta});}catch(e){results.push({...r,ok:false,error:String(e)});}finally{await ctx.close();}}}));
+            fs.writeFileSync('evidence/manifest.json',JSON.stringify({width,shard,results},null,2));await browser.close();})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/clickless-evidence/references.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: references-${{ matrix.width }}-${{ matrix.shard }}
+          path: evidence
