@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core';
 const manifest=JSON.parse(await readFile('public/generation-device/assets/exported/manifest.json','utf8'));
 const base=process.env.DEX_TEST_URL||'http://127.0.0.1:4173';
 const browser=await chromium.launch({headless:true});
-let controls=0,links=0,pointer=0,touch=0,effectLinks=0;
+let controls=0,links=0,pointer=0,touch=0,effectLinks=0,hoverHints=0;
 try{
   let page=await browser.newPage({viewport:{width:1280,height:1000},reducedMotion:'reduce'});
   const failures=[];page.on('pageerror',e=>failures.push(e.message));
@@ -22,6 +22,14 @@ try{
     for(const c of d.controls){
       await go(d);
       const button=page.locator('[data-control="'+c.id+'"]');
+      const hint=await button.getAttribute('data-tooltip-detail');
+      assert.ok(hint&&hint.length>15,'missing descriptive hint '+d.id+' '+c.id);
+      await button.hover();
+      const tooltip=page.locator('#button-tooltip');
+      await tooltip.waitFor({state:'visible',timeout:5000});
+      assert.ok((await tooltip.textContent()).includes(hint),'incorrect hover hint '+d.id+' '+c.id);
+      await page.keyboard.press('Escape');
+      hoverHints++;
       await button.press('Enter');
       assert.equal(await page.locator('#stage').getAttribute('data-actions'),'1',d.id+' '+c.id);
       controls++;
@@ -95,6 +103,6 @@ try{
   await page.mouse.move(rect.x+rect.width/2,rect.y+rect.height/2);
   await page.mouse.down();await page.mouse.move(1,1);await page.mouse.up();
   assert.equal(await page.locator('#stage').getAttribute('data-actions'),'0');
-  assert.equal(controls,47);assert.equal(links,47);assert.equal(pointer,47);assert.equal(touch,47);assert.equal(effectLinks,8);assert.deepEqual(failures,[]);
-  console.log('PASS: 47 keyboard, 47 pointer, 47 touch, 47 deep links, 8 effects, 10 desktop/mobile views, screen navigation and pointer cancellation');
+  assert.equal(hoverHints,47);assert.equal(controls,47);assert.equal(links,47);assert.equal(pointer,47);assert.equal(touch,47);assert.equal(effectLinks,8);assert.deepEqual(failures,[]);
+  console.log('PASS: 47 descriptive hover hints, 47 keyboard, 47 pointer, 47 touch, 47 deep links, 8 effects, 10 desktop/mobile views, screen navigation and pointer cancellation');
 }finally{await browser.close();}

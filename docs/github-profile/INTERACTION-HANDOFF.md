@@ -38,3 +38,7 @@ Removed the added direct-entry and share-selection UI. Profile links use the exi
 Added real Chromium CDP touch drags on all ten original devices, under both motion preferences. Tests cover short drag, touch cancellation, close/reopen, retained selection, power and native toggle. Existing 47 keyboard, pointer, touch and deep-link tests remain. No renderer artwork or interaction code changed by this test addition; GitHub's Markdown controls are still page navigation, not these live touch gestures.
 
 Touch slider run 48759829374 confirmed the original 47 keyboard, pointer, touch and deep-link tests and 8 effects still pass. The new touch sequence reached the wrong section after rapid positional row taps. Separate gestures, use named visible controls and assert each intermediate screen; a failure screenshot is retained. The new touch sequence is not certified until a successful run.
+
+## Descriptive hover hints
+
+All authored hardware actions now use explicit reducer-based explanations, including the five section keys and page key. Readable-view controls also use the same explanations. Native custom callouts show labels and details on pointer hover or keyboard focus. The acceptance suite hovers all 47 physical controls, checks rendered tooltip text and dismisses before testing activation. Original artwork and control geometry remain unchanged.
