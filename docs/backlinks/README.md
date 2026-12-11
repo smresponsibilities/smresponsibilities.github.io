@@ -284,3 +284,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 152 — Additional inventory qualification](batch-152-additional-inventory-qualification.md): four new policy screens, root-domain restriction, geographic eligibility and editorial scope; 1,919 research records.
 
 - [Batch 153 — PAD and software catalog screening](batch-153-pad-and-software-catalogs.md): ten new routes, five rechecks, BetaNews grouping and distribution safety; 1,929 research records.
+
+- [Batch 154 — Industrial and legacy software catalogs](batch-154-industrial-and-legacy-software.md): nine routes, free editorial and PAD forms, legacy inventory checks; 1,938 research records.
