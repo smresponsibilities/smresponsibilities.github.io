@@ -298,3 +298,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 159 — Central European catalogs and software provenance](batch-159-central-europe-and-software-provenance.md): ten routes, four conditional intakes, Internet Info grouping and Softonic free policy revalidation; 1,988 research records.
 
 - [Batch 160 — 2,000-record milestone and distribution policy](batch-160-2000-record-milestone-and-distribution-policy.md): twelve retrieved source screens, WinGet automatic import, three conditional forms and reciprocal/scope exclusions; 2,000 research records.
+
+- [Batch 161 — SaaS and French OSS inventory screening](batch-161-saas-and-french-oss-inventory.md): ten new screens, first-party eligibility, stale intake and dedup reconciliation; 2,010 research records.
