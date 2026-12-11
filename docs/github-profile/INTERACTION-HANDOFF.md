@@ -32,3 +32,7 @@ Expanded browser run [48666291231](https://github.com/smresponsibilities/smrespo
 ## Portfolio fidelity
 
 Removed the added direct-entry and share-selection UI. Profile links use the existing homepage device at `/#device-heading`; no separate navigation scheme. Existing hardware/action/effect query support and standalone aperture fix remain intact.
+
+## Touch-slider acceptance
+
+Added real Chromium CDP touch drags on all ten original devices, under both motion preferences. Tests cover short drag, touch cancellation, close/reopen, retained selection, power and native toggle. Existing 47 keyboard, pointer, touch and deep-link tests remain. No renderer artwork or interaction code changed by this test addition; GitHub's Markdown controls are still page navigation, not these live touch gestures.

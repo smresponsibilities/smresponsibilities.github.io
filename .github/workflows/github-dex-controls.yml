@@ -5,6 +5,7 @@ on:
       - 'public/generation-device/**'
       - 'tests/github-dex-entry.test.mjs'
       - 'scripts/check-github-dex-controls.mjs'
+      - 'scripts/check-dex-touch-slider.mjs'
       - '.github/workflows/github-dex-controls.yml'
 permissions:
   contents: read
@@ -24,6 +25,7 @@ jobs:
           python3 -m http.server 4173 --directory public > /tmp/dex-server.log 2>&1 &
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/generation-device/ >/dev/null && break; sleep 1; done
           node scripts/check-github-dex-controls.mjs
+          node scripts/check-dex-touch-slider.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
