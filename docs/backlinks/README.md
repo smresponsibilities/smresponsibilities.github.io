@@ -322,3 +322,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 171 — FossTool distribution and community policy](batch-171-fosstool-distribution-policy.md): seven screens, six new groups, package and community restrictions; 2,094 research records.
 
 - [Batch 172 — Design and audio catalog screening](batch-172-design-audio-catalogs.md): six native screens, five provisional new groups, three conditional qualification candidates and explicit AI-content restrictions; 2,100 research records.
+
+- [Batch 173 — Music and creative editorial screening](batch-173-music-creative-editorial.md): ten routes, eight provisional groups, existing Awesome Last.fm PR #31 recovered, Future ownership grouped and explicit guest-post restrictions; 2,110 research records.
