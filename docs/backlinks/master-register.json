@@ -1,21 +1,21 @@
 {
   "version": 1,
   "as_of": "2026-12-11",
-  "source_head": "0e592861735d6704a4105ffb86a275429845e1c5",
+  "source_head": "cd7adc81b2a26b34596ab180ae5a7f9e4c71084b",
   "scope": "Public documented research routes only; not full historical Agent/Gmail/native dedup or registrable-domain census. channel_group is manually normalized channel/publisher, with shared hosting project namespaces retained. Different route records for a shared group are preserved.",
   "accounting": {
     "historical_reported_research_records": 97,
-    "extracted_route_records": 1796,
-    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117. Plus ten directly retrieved student and scientific publication screens in batch 118 (six editorial holds, three research-only routes and one eligibility exclusion). Plus 1 first-party university editorial policy screens in batch 118. Plus 7 first-party policy search-result screens in batch 119. Plus 6 policy screens batch 120. Plus 5 first-party developer editorial policy screens in batch 121. Plus 4 first-party indexed developer writing policy screens in batch 122. Plus 10 technical contributor policy screens in batch 123 (nine directly opened, one indexed with direct retrieval blocked). Plus one new first-party indexed editorial route in batch 124; two existing routes revalidated. Plus three unique indexed policy screens and seven existing revalidations in batch 125. Plus two new screens and five revalidations in batch 126. Plus nine unique publisher screens in batch 127 (seven directly retrieved, two indexed retrieval blockers). Plus six new editorial screens and one existing revalidation in batch 128 (five readable primary policies, one unreadable homepage with indexed secondary evidence). Plus eight directly opened policy/discovery screens in batch 129 (six new provisional groups; CNCF and Kubernetes grouped under Linux Foundation). Plus twelve specialist engineering and publisher screens in batch 130 (ten directly retrieved pages including suspended host, two direct retrieval failures; twelve provisional new groups). Plus ten OSS distribution and editorial screens in batch 131 (nine directly retrieved sources, one direct retrieval failure; ten provisional groups). Plus six repository showcase and research screens in batch 132 (five directly retrieved routes, one indexed retrieval blocker; six provisional groups). Plus eleven publisher screens in batch 133 from Another Directory developer-tool mining (ten readable first-party sites, one challenge; eleven provisional groups). Plus fifteen publisher screens in batch 134 (thirteen readable first-party sites, two retrieval failures; fifteen provisional groups; cross-publisher ownership not certified). Plus 26 directory screens in batch 135 (24 readable first-party homepages or intake pages, two retrieval failures; 20 provisional groups, seven Outbid-panel sites conservatively grouped). Plus ten launch and discovery screens in batch 136 (nine readable routes, one intake retrieval blocker with readable peer evidence; ten provisional groups). Plus nine SubmitMap-derived screens in batch 137 (eight readable first-party policy routes, one native retrieval blocker; eight provisional groups, two paid cross-promotion peers grouped conservatively). Plus ten SubmitMap-derived screens in batch 138 (eight readable native sites, two native retrieval blockers; nine provisional new groups; AnyFP redirect counted once and App Networker grouped conservatively with existing family). Plus ten SubmitMap-derived screens in batch 139 (seven readable native routes, three retrieval blockers; eight newly represented groups before existing sister-product consolidation; net seven groups; DevPages revalidated without recounting).",
-    "normalized_channel_groups": 1715,
+    "extracted_route_records": 1806,
+    "reason_for_delta": "98 routes extracted from public research batches, plus 15 historical carryovers in batch 21 and 33 historical carryovers in batch 22. Not new discoveries. Plus nine newly discovered creative-development routes in batch 25 (eight channel groups). Plus eleven framework routes in batch 26 (ten new normalized channel groups; Astro theme shares existing group). Plus six new CSS/browser-tool routes in batch 27. Plus six local-first/extension routes in batch 29. Plus 5 free software directory routes in batch 30. Plus 5 open-source intake routes in batch 31. Plus 4 accessibility and independent software routes in batch 32. Plus 6 music and desktop community routes in batch 33. Plus 7 software directory routes in batch 35. Plus 29 new routes in batch 34 (27 new groups). Plus 6 native distribution routes in batch 36. Plus 24 specialist routes in batch 37. Plus 6 specialist software and personal-web routes in batch 37. Plus 8 developer publication and showcase routes in batch 38. Plus 16 mobile and developer routes in batch 39. Plus 22 international, indie-web and specialist routes in batch 40. Plus 9 small-web/portfolio routes in batch 41. Plus 25 regional publisher and engineering media routes in batch 41. Plus 14 performance and portfolio routes in batch 42. Plus 11 regional software routes in batch 43. Plus 9 creative-web and game routes in batch 44. Plus 12 individually checked seeds in batch 45. Plus 29 browser-game and programming-education routes in batch 46. Plus 11 individually screened discovery seeds in batch 48. Plus 20 creative-tool/open-education/daily-game routes in batch 47. Plus 17 individually screened secondary seeds in batch 49. Plus 13 established publisher screening routes in batch 50. Plus 18 screened design seeds in batch 51 (17 new groups). Plus 11 framework and app directory routes in batch 51. Plus 15 developer-tool and PWA screening routes in batch 52. Plus 13 PWA and developer tool routes in batch 53 (12 new groups). Plus 16 design gallery screening routes in batch 53. Plus 17 individually screened developer directory routes in batch 54; suspected shared catalog network not established as common legal ownership. Plus 9 design platform and store routes in batch 54 supplement. Plus 16 screened routes in batch 55, grouping 11 shared-contact Submitmatic sites as a single publisher family. Plus 14 publisher-overlap and specialist screenings in batch 55; Hosted Software/SaaS Software grouped with DevHunt where added. Plus 29 marketplace and launch-policy routes in batch 56. Plus 10 individually researched candidates in batch 56; groups provisional. Plus 22 review-directory screenings in batch 57; G2 ecosystem grouped. Plus 12 specialist open-source and editorial screening routes; aliases excluded. Plus 29 software review and publisher audit routes in batch 57 (including aliases grouped with existing publishers). Plus 20 Linux, aviation and discovery-source screens; not all eligible. Plus 26 launch and community policy audit routes in batch 58; three confirmed Submitmatic contacts and BetaPage alias grouped. Plus 26 curated tool and launch screenings in batch 59. Plus 14 developer publication/Linux news routes, two sister-publisher links grouped when present. Plus 22 editorial launch and eligibility routes in batch 60; AngelList seed redirect grouped with Wellfound. Plus 19 launch and editorial source screenings in batch 61. Plus 18 macOS and Rust newsletter screens; provisional groups, not qualified backlinks. Plus 27 specialist editorial and launch audit routes in batch 62; AppSpy grouped with Pocket Gamer. Plus 14 first-party free-policy and editorial screenings in batch 63. Plus 26 individually screened marketplace and directory routes in batch 64 (BitsForDigits redirects to Flippa; 25 new provisional groups). Plus 43 individually screened launch and editorial routes in batch 65 (43 provisional new groups). Plus 28 individually screened marketplace and editorial routes in batch 66 (28 provisional new groups). Plus 27 screened specialist media routes in batch 68 (24 new provisional groups; seven first-party retrieval blockers). Plus 15 first-party open source and international publisher screens in batch 69 (13 new provisional groups). Plus 14 individually screened editorial and indie-web routes in batch 70 (13 new provisional groups). Plus 19 individually screened international media and software routes in batch 71 (15 new provisional groups). Plus 13 individually screened Rust and extension ecosystem routes in batch 72 (13 new provisional groups). Plus 21 individually screened travel and competitor research routes in batch 73 (21 new provisional groups). Plus 18 individually opened accessibility and desktop competitor screens in batch 74 (18 provisional new groups). Plus 18 individually screened keyboard and desktop media routes in batch 75 (17 provisional new groups, Laptop Mag grouped with Future PLC; one direct retrieval blocker). Plus 14 technical editorial and access-news screens in batch 76 (13 provisional new groups; sister access-news publications grouped). Plus 23 directly opened aviation, photography and solar-tool screens in batch 77 (23 provisional new groups). Plus 15 music technology and scrobbling screens in batch 78 (15 provisional new groups; two primary retrieval blockers). Plus 13 individually screened developer editorial sources in batch 79 (13 provisional new groups). Plus 14 Linux editorial and curator screens in batch 80 (13 provisional new groups; verified Noted/FossFeed migration). Plus 11 opened newsletter and accessibility-resource screens in batch 81 (10 new groups, one existing Lazarpress group joined, one earlier sister group consolidated; net 9 groups). Plus 9 creative web and design-tool curation screens in batch 82 (9 provisional new groups). Plus 10 aviation and accessibility screens in batch 83 (10 provisional new groups; two direct retrieval blockers). Plus 13 opened independent-web, editorial and institutional research routes in batch 84; Condé Nast brands consolidated with R837 and R1133 (net 11 provisional groups). Plus 10 aviation trade/editorial screens in batch 85 (10 provisional groups; one direct retrieval blocker). Plus 21 desktop software and extension review screens in batch 86 (21 provisional groups; four primary retrieval blockers). Plus 13 newsletter, project-curation and secondary discovery screens in batch 87 (13 net provisional groups; one retrieval blocker). Plus 13 open-source and directory policy screens in batch 88 (13 net provisional groups; three retrieval blockers). Plus 11 technical society, editorial and secondary research screens in batch 89 (8 net provisional groups; shared In Plain English, ACM and IEEE groupings). Plus 10 open-source catalog and contributor-status screens in batch 90 (9 net provisional groups; one direct intake retrieval blocker and one stale pause notice). Plus 11 testing and research-software editorial screens in batch 91 (11 provisional groups; one retrieval blocker and one expired call). Plus 10 free-alternative, author and newsletter discovery screens in batch 92 (10 provisional groups, two native retrieval failures). Plus 10 open-technology and shared editorial routes in batch 93 (8 net provisional groups, Techstrong grouped; one direct retrieval blocker and one closed call). Plus 11 desktop catalog and conference routes in batch 94 (11 provisional groups; three direct retrieval blockers); R263 reclassified based on primary paid-listing terms. Plus 9 Linux and Android ecosystem policy screens in batch 95 (9 provisional groups, one unreadable native FAQ); R280 policy updated without duplicate counting. Plus 11 language editorial and podcast routes in batch 96 (8 net provisional groups; Java Code Geeks programs, Talk Python sister podcasts and existing PyCoder's Weekly grouped). Plus 10 developer podcast and author attribution screens in batch 97 (10 provisional groups, one native peer episode retrieval failure). Plus 10 native developer interview and documentation editorial screens in batch 98; publisher ownership provisional, one rejected direct retrieval not promoted. Plus 10 individually opened source screens in batch 99 (nine native editorial/guest routes, one secondary discovery guide; one paid exclusion and one explicit nofollow policy). Plus 10 individually opened publisher and discovery source screens in batch 100; three research-only routes, one dataset distribution route; no acquired links. Plus 10 individually opened native source screens in batch 101, including two eligibility/policy exclusions and one research-only guest archive. Plus 10 individually opened native source screens in batch 102, including two podcast integrity blockers, one scope exclusion and one research-only private link suggestion. Plus 10 individually opened native source screens in batch 103 (one qualification candidate, six editorial holds, one outbound-quality exclusion and two secondary discovery sources). Plus 10 individually opened publisher or secondary discovery pages in batch 104 (one qualification candidate, five editorial holds, one low-SEO contribution program, one closed intake, one paid exclusion and one secondary source). Plus 13 individually opened source screens in batch 105, reaching 1500 research records (two qualification candidates, six editorial holds, two research-only guides, three current-route exclusions). Plus 10 individually opened native source screens in batch 106 (three qualification candidates, three editorial holds, two research-only routes, one scope exclusion and one collaboration distribution route). Plus ten individually opened source screens in batch 107 (six editorial holds, two research-only screens, one community distribution route and one scope/quality exclusion); existing FOSSRadar R1501 enriched without duplicate counting. Plus ten individually opened native source screens in batch 108 (one qualification candidate, four editorial holds, one research-only route, two community distribution routes and two exclusions; OpenSSF grouped with Linux Foundation). Plus ten individually opened native source screens in batch 109 (two qualification candidates, five editorial holds, two distribution/low-SEO routes and one paid exclusion). Plus ten individually opened native source screens in batch 110 (one qualification candidate, seven editorial holds, one research-only source and one distribution route). Plus ten individually opened native source screens in batch 111 (two qualification candidates, five editorial holds, two distribution routes and one research-only source). Plus ten individually screened specialist technical editorial routes in batch 112 (ten provisional new publisher groups). Plus 2 screened routes in batch 113. Plus ten native engineering and student editorial screens in batch 114; publisher groups provisional pending parent ownership. Plus seven directly screened engineering publisher routes in batch 115, grouping SIGSOFT under ACM and All About Circuits under EETech. Plus ten native student and engineering magazine screens in batch 116; ShiftMag normalized under Infobip. Plus six directly retrieved student journal and editorial screens in batch 117. Plus ten directly retrieved student and scientific publication screens in batch 118 (six editorial holds, three research-only routes and one eligibility exclusion). Plus 1 first-party university editorial policy screens in batch 118. Plus 7 first-party policy search-result screens in batch 119. Plus 6 policy screens batch 120. Plus 5 first-party developer editorial policy screens in batch 121. Plus 4 first-party indexed developer writing policy screens in batch 122. Plus 10 technical contributor policy screens in batch 123 (nine directly opened, one indexed with direct retrieval blocked). Plus one new first-party indexed editorial route in batch 124; two existing routes revalidated. Plus three unique indexed policy screens and seven existing revalidations in batch 125. Plus two new screens and five revalidations in batch 126. Plus nine unique publisher screens in batch 127 (seven directly retrieved, two indexed retrieval blockers). Plus six new editorial screens and one existing revalidation in batch 128 (five readable primary policies, one unreadable homepage with indexed secondary evidence). Plus eight directly opened policy/discovery screens in batch 129 (six new provisional groups; CNCF and Kubernetes grouped under Linux Foundation). Plus twelve specialist engineering and publisher screens in batch 130 (ten directly retrieved pages including suspended host, two direct retrieval failures; twelve provisional new groups). Plus ten OSS distribution and editorial screens in batch 131 (nine directly retrieved sources, one direct retrieval failure; ten provisional groups). Plus six repository showcase and research screens in batch 132 (five directly retrieved routes, one indexed retrieval blocker; six provisional groups). Plus eleven publisher screens in batch 133 from Another Directory developer-tool mining (ten readable first-party sites, one challenge; eleven provisional groups). Plus fifteen publisher screens in batch 134 (thirteen readable first-party sites, two retrieval failures; fifteen provisional groups; cross-publisher ownership not certified). Plus 26 directory screens in batch 135 (24 readable first-party homepages or intake pages, two retrieval failures; 20 provisional groups, seven Outbid-panel sites conservatively grouped). Plus ten launch and discovery screens in batch 136 (nine readable routes, one intake retrieval blocker with readable peer evidence; ten provisional groups). Plus nine SubmitMap-derived screens in batch 137 (eight readable first-party policy routes, one native retrieval blocker; eight provisional groups, two paid cross-promotion peers grouped conservatively). Plus ten SubmitMap-derived screens in batch 138 (eight readable native sites, two native retrieval blockers; nine provisional new groups; AnyFP redirect counted once and App Networker grouped conservatively with existing family). Plus ten SubmitMap-derived screens in batch 139 (seven readable native routes, three retrieval blockers; eight newly represented groups before existing sister-product consolidation; net seven groups; DevPages revalidated without recounting). Plus ten SubmitMap-derived founder and tool catalog screens in batch 140 (eight readable native sites including one failed create route, two native retrieval blockers; ten provisional new groups).",
+    "normalized_channel_groups": 1725,
     "states": {
-      "qualification_pending": 420,
-      "owner_review": 34,
+      "qualification_pending": 425,
+      "owner_review": 35,
       "distribution_or_low_seo_priority": 140,
-      "excluded_current_route": 224,
+      "excluded_current_route": 226,
       "editorial_hold": 508,
       "research_only": 371,
-      "execution_blocked": 96,
+      "execution_blocked": 98,
       "historical_accepted_unverified": 1,
       "historical_submitted_unverified": 2
     },
@@ -5250,6 +5250,36 @@
     ],
     "direct2app.com": [
       "R1796"
+    ],
+    "digitool.co": [
+      "R1797"
+    ],
+    "rhyzz-web-directory-network": [
+      "R1798"
+    ],
+    "divvlaunches.com": [
+      "R1799"
+    ],
+    "findasaas.com": [
+      "R1800"
+    ],
+    "launchandloop.com": [
+      "R1801"
+    ],
+    "etooly.eu": [
+      "R1802"
+    ],
+    "hatchr.in": [
+      "R1803"
+    ],
+    "endors.me": [
+      "R1804"
+    ],
+    "go-publicly.com": [
+      "R1805"
+    ],
+    "indiemap.world": [
+      "R1806"
     ]
   },
   "records": [
@@ -38043,6 +38073,229 @@
         "https://submitmap.com/platform/direct2app/"
       ],
       "latest_qualification_source": "docs/backlinks/batch-139-submitmap-native-policy-audit.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1797",
+      "channel": "Digitool",
+      "channel_group": "digitool.co",
+      "intake_url": "https://digitool.co/submit/submit-tool/",
+      "intake_host": "digitool.co",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native intake requires login; native FAQ describes pay-what-you-wish featuring ranked by payment. Zero-cost submission minimum not established from logged-out form; verify before use, no paid placement.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native intake requires login; native FAQ describes pay-what-you-wish featuring ranked by payment. Zero-cost submission minimum not established from logged-out form; verify before use, no paid placement.",
+      "evidence_urls": [
+        "https://digitool.co/submit/submit-tool/",
+        "https://digitool.co/",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1798",
+      "channel": "dir.cx",
+      "channel_group": "rhyzz-web-directory-network",
+      "intake_url": "https://www.dir.cx/submit-a-listing",
+      "intake_host": "dir.cx",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native form quotes $19.99 review fee and 24-hour review; site identifies Rhyzz Web Directory Network. Exclude paid placement and group any future confirmed sister routes.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native form quotes $19.99 review fee and 24-hour review; site identifies Rhyzz Web Directory Network. Exclude paid placement and group any future confirmed sister routes.",
+      "evidence_urls": [
+        "https://www.dir.cx/submit-a-listing",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1799",
+      "channel": "DivvLaunches",
+      "channel_group": "divvlaunches.com",
+      "intake_url": "https://www.divvlaunches.com/pricing",
+      "intake_host": "divvlaunches.com",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "owner_review",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native pricing: free launch requires badge, earliest 14 days after booking, nofollow; paid tier advertises followed link. Exclude paid or reciprocal SEO placement; directory research list available separately.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native pricing: free launch requires badge, earliest 14 days after booking, nofollow; paid tier advertises followed link. Exclude paid or reciprocal SEO placement; directory research list available separately.",
+      "evidence_urls": [
+        "https://www.divvlaunches.com/pricing",
+        "https://www.divvlaunches.com/blog/startup-directories-list-2026",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1800",
+      "channel": "findasaas",
+      "channel_group": "findasaas.com",
+      "intake_url": "https://findasaas.com/submit",
+      "intake_host": "findasaas.com",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native about and developer pages confirm free self-service software listing with weekly launch queue; badge optional for immediate publication. Public API/MCP available; SaaS eligibility and actual anchor unverified. Operated by 9th Avenue.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native about and developer pages confirm free self-service software listing with weekly launch queue; badge optional for immediate publication. Public API/MCP available; SaaS eligibility and actual anchor unverified. Operated by 9th Avenue.",
+      "evidence_urls": [
+        "https://findasaas.com/about",
+        "https://findasaas.com/submit",
+        "https://findasaas.com/developers",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1801",
+      "channel": "Launch & Loop",
+      "channel_group": "launchandloop.com",
+      "intake_url": "https://launchandloop.com/pricing",
+      "intake_host": "launchandloop.com",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native $0 monthly founder plan includes dedicated startup page and one followed link as advertised; premium separate. Verify signup, genuine project fit and current publication conditions. No payment or analytics integration required by this research.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native $0 monthly founder plan includes dedicated startup page and one followed link as advertised; premium separate. Verify signup, genuine project fit and current publication conditions. No payment or analytics integration required by this research.",
+      "evidence_urls": [
+        "https://launchandloop.com/pricing",
+        "https://submitmap.com/platform/launch-and-loop/",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1802",
+      "channel": "etooly.eu",
+      "channel_group": "etooly.eu",
+      "intake_url": "https://etooly.eu/",
+      "intake_host": "etooly.eu",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "excluded_current_route",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native FAQ describes reviewed AI tool suggestions; no qualifying AI-native target established. Free browsing not proof of free submission; secondary reports no confirmation.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native FAQ describes reviewed AI tool suggestions; no qualifying AI-native target established. Free browsing not proof of free submission; secondary reports no confirmation.",
+      "evidence_urls": [
+        "https://etooly.eu/",
+        "https://submitmap.com/platform/etooly/",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1803",
+      "channel": "Hatchr",
+      "channel_group": "hatchr.in",
+      "intake_url": "https://hatchr.in/",
+      "intake_host": "hatchr.in",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native indexed homepage shows active project/startup catalog but direct retrieval yielded no readable lines. SubmitMap and Another Directory report free projects and startup review, separate paid profile features; verify native intake before use.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native indexed homepage shows active project/startup catalog but direct retrieval yielded no readable lines. SubmitMap and Another Directory report free projects and startup review, separate paid profile features; verify native intake before use.",
+      "evidence_urls": [
+        "https://hatchr.in/",
+        "https://submitmap.com/platform/hatchr/",
+        "https://another.directory/where-to-launch/hatchr",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1804",
+      "channel": "Endors",
+      "channel_group": "endors.me",
+      "intake_url": "https://endors.me/for-founders",
+      "intake_host": "endors.me",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native founder page explicitly invites free product trust profile and genuine testimonials. Developer tools/productivity categories exist; no fabricated endorsements or votes. Verify account and outbound anchor; homepage returned no products in text retrieval.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native founder page explicitly invites free product trust profile and genuine testimonials. Developer tools/productivity categories exist; no fabricated endorsements or votes. Verify account and outbound anchor; homepage returned no products in text retrieval.",
+      "evidence_urls": [
+        "https://endors.me/",
+        "https://endors.me/for-founders",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1805",
+      "channel": "Go Publicly",
+      "channel_group": "go-publicly.com",
+      "intake_url": "https://go-publicly.com/create",
+      "intake_host": "go-publicly.com",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "qualification_pending",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native homepage confirms free launches enter a multiweek queue; paid scheduling from $19. Create route failed direct retrieval. Secondary reports prior Google callback failure; verify native signup and actual link before use.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native homepage confirms free launches enter a multiweek queue; paid scheduling from $19. Create route failed direct retrieval. Secondary reports prior Google callback failure; verify native signup and actual link before use.",
+      "evidence_urls": [
+        "https://go-publicly.com/",
+        "https://go-publicly.com/create",
+        "https://submitmystartup.com/",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "latest_qualification_date": "2026-12-11"
+    },
+    {
+      "id": "R1806",
+      "channel": "IndieMap",
+      "channel_group": "indiemap.world",
+      "intake_url": "https://indiemap.world/",
+      "intake_host": "indiemap.world",
+      "source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
+      "status": "execution_blocked",
+      "peer_evidence": null,
+      "next_gate": "Verify actual native intake, project fit, previous submissions, fees, publisher ownership and published anchor; no paid or reciprocal SEO links.",
+      "source_evidence": "Native domain inaccessible; SubmitMap identifies $1 per founder location pin and account. Do not pursue paid link or disclose precise personal location. Separate same-name indiemap.co not counted or assumed related.",
+      "submission_ready": false,
+      "new_acquisition": false,
+      "qualification": "Native domain inaccessible; SubmitMap identifies $1 per founder location pin and account. Do not pursue paid link or disclose precise personal location. Separate same-name indiemap.co not counted or assumed related.",
+      "evidence_urls": [
+        "https://indiemap.world/",
+        "https://submitmap.com/platform/indiemap/",
+        "https://www.indiemap.co/about",
+        "https://submitmap.com/platforms/"
+      ],
+      "latest_qualification_source": "docs/backlinks/batch-140-submitmap-founder-and-tool-catalogs.md",
       "latest_qualification_date": "2026-12-11"
     }
   ]
