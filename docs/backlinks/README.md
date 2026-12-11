@@ -272,3 +272,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 146 — LotsDirectory policy reconciliation](batch-146-lotsdirectory-policy-reconciliation.md): ten routes, free repository and product intakes, six exclusions, Toolfolio redirect dedup.
 
 - [Batch 147 — Directory pricing and eligibility audit](batch-147-directory-pricing-eligibility.md): ten native screens, paid policy changes, reciprocal exclusions and scope-specific discovery.
+
+- [Batch 148 — Open-source and AI directory screening](batch-148-oss-ai-directory-screening.md): ten screens, public OSS suggestion, AI infrastructure free route, paid and reciprocal exclusions.
