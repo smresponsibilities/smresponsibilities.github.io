@@ -360,3 +360,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [Workflow evidence ledger](batch-179-external-workflow-audit.json): all 43 open PR heads checked for pull-request workflows and inline review threads. 19 action-required runs, one failure, no inline threads returned; empty workflow results are not green CI. No external branch changes, new submissions or backlink acquisitions.
 - Next: diagnose blocked workflows and independent website links, reconcile remaining publisher aliases.
+
+
+## Batch 180 — external blocker repair (2026-12-11)
+
+- [Repair evidence](batch-180-external-blocker-repair.json): corrected invalid Cargo setup metadata on existing mcpHQ #1329 author branch; 1,282 records preserved, exact five-line deletion, current CI action required. Full generator/test rerun not performed; upstream PR body update denied (403).
+- WinGet Clickless #502029 now reports mergeable at unchanged HEAD; no branch change necessary. No new submission or backlink acquisition. Next: independent backlink qualification and action-required workflow investigation.
