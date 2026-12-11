@@ -302,3 +302,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 161 — SaaS and French OSS inventory screening](batch-161-saas-and-french-oss-inventory.md): ten new screens, first-party eligibility, stale intake and dedup reconciliation; 2,010 research records.
 
 - [Batch 162 — European software and publisher eligibility](batch-162-european-software-eligibility.md): ten native screens, conditional free OSS route, seven geographic exclusions and inventory pagination limitation; 2,020 research records.
+
+- [Batch 163 — Global software launch policy](batch-163-global-software-launch-policy.md): ten source screens, four conditional free candidates, explicit nofollow and reciprocal exclusions; 2,030 research records.
