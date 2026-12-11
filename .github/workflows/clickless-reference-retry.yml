@@ -1,0 +1,47 @@
+name: Clickless reference capture retry
+on:
+  push:
+    branches: [evidence/clickless-reference-retry-20261212]
+    paths: ['.github/workflows/clickless-reference-retry.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  retry:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [1440, 390]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: references-${{ matrix.width }}-${{ matrix.shard }}
+          path: prior
+          run-id: 48870473384
+          github-token: ${{ github.token }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix /tmp/clickless-evidence playwright@1.51.1 && /tmp/clickless-evidence/node_modules/.bin/playwright install --with-deps chromium
+      - name: Retry only failed or suspicious captures
+        env:
+          WIDTH: ${{ matrix.width }}
+        run: |
+          mkdir -p evidence
+          cat >/tmp/clickless-evidence/retry.cjs <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs');
+          const width=+process.env.WIDTH;
+          const suspicious=/just a moment|access denied|verify you are human|captcha|attention required|request blocked|robot check|403 forbidden|security check|page not found|404 not found|404 error|site not found/i;
+          const rows=JSON.parse(fs.readFileSync('prior/manifest.json','utf8')).results.filter(r=>!r.ok||!r.heading?.trim()||suspicious.test((r.title||'')+' '+(r.heading||'')));
+          (async()=>{const browser=await chromium.launch();let cursor=0;const results=[];
+          await Promise.all(Array.from({length:4},async()=>{while(cursor<rows.length){const r=rows[cursor++],ctx=await browser.newContext({viewport:{width,height:width===390?844:1000},deviceScaleFactor:1,reducedMotion:'reduce'}),p=await ctx.newPage();let attempts=[];for(let i=0;i<2;i++){try{const res=await p.goto(r.url,{waitUntil:'domcontentloaded',timeout:25000});await p.waitForTimeout(i?2200:1100);let meta=await p.evaluate(()=>{let h=document.querySelector('h1'),el=h||document.body,css=getComputedStyle(el);return {title:document.title,heading:h?.innerText?.slice(0,200)||'',bodyText:document.body.innerText.slice(0,600),font:css.fontFamily,fontSize:css.fontSize,color:css.color,bodyBackground:getComputedStyle(document.body).backgroundColor};});const flags=[];if(suspicious.test(meta.title+' '+meta.heading+' '+meta.bodyText.slice(0,180)))flags.push('possible interstitial or error');if(!meta.heading.trim())flags.push('no heading');if(!res||res.status()>=400)throw Error('HTTP '+res?.status());await p.screenshot({path:'evidence/'+r.id+'.png',timeout:12000,animations:'disabled'});attempts.push({ok:true,http:res.status(),finalUrl:p.url(),...meta,flags});if(!flags.length)break;}catch(e){attempts.push({ok:false,error:String(e)});}}results.push({id:r.id,url:r.url,name:r.name,width,priorOk:r.ok,attempts});await ctx.close();}}));fs.writeFileSync('evidence/manifest.json',JSON.stringify({width,results},null,2));await browser.close();})().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node /tmp/clickless-evidence/retry.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retry-${{ matrix.width }}-${{ matrix.shard }}
+          path: evidence
