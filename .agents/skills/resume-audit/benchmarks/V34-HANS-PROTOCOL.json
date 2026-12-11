@@ -1,0 +1,9 @@
+{
+  "name": "V34 assistant label-masked HANS challenge",
+  "revision": "7299f6f657089ce06a0f98e7e81f8d0f5b7741ce",
+  "datasetBlob": "e042af242b19708d9c0256c713e873415c0b58a1",
+  "predictionsBlob": "68ae09d247e721ea978aa83e3a0f477fd7b32a57",
+  "selection": "ex(2500*k+313) through ex(2500*k+317), k=0..11. 60 fixed pairs, disjoint V33 IDs; template overlap possible.",
+  "shuffle": "FNV1a seeded 2166136261 over v34-label-mask/ + pairID, ascending unsigned hash then pairID; opaque K01..K60 assigned after sort",
+  "task": "Determine whether premise logically entails hypothesis. Entailment E, all other possibilities N, explicit abstention A. No external tools or gold labels while classifying. Published predictions compared after freezing. Existing assistant context, not independent generation or full resume task."
+}

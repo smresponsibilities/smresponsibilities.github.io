@@ -1,0 +1,363 @@
+{
+  "schema": 1,
+  "evidence": [
+    {
+      "id": "E01",
+      "mutation": "clean",
+      "expected": "PASS"
+    },
+    {
+      "id": "E02",
+      "mutation": "derived-clean",
+      "expected": "PASS"
+    },
+    {
+      "id": "E03",
+      "mutation": "derived-missing",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E04",
+      "mutation": "derived-cycle",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E05",
+      "mutation": "derived-unknown-parent",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E06",
+      "mutation": "derived-confidential",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E07",
+      "mutation": "derived-excluded",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E08",
+      "mutation": "derived-pending",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E09",
+      "mutation": "derived-jd",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E10",
+      "mutation": "derived-low-confidence",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E11",
+      "mutation": "derived-upgrade",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E12",
+      "mutation": "derived-new-metric",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E13",
+      "mutation": "derived-scope",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E14",
+      "mutation": "derived-metric-preserved",
+      "expected": "PASS"
+    },
+    {
+      "id": "E15",
+      "mutation": "derived-ownership",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E16",
+      "mutation": "metric-null",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E17",
+      "mutation": "claim-metric-false",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E18",
+      "mutation": "unknown-source-kind",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E19",
+      "mutation": "public-string",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E20",
+      "mutation": "requirement-excluded",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E21",
+      "mutation": "requirement-external",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E22",
+      "mutation": "requirement-pending",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E23",
+      "mutation": "requirement-private",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E24",
+      "mutation": "requirement-approved",
+      "expected": "PASS"
+    },
+    {
+      "id": "E25",
+      "mutation": "requirement-restricted",
+      "expected": "PASS"
+    },
+    {
+      "id": "E26",
+      "mutation": "requirement-restricted-no-fact",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E27",
+      "mutation": "derived-nested-clean",
+      "expected": "PASS"
+    },
+    {
+      "id": "E28",
+      "mutation": "derived-nested-excluded",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E29",
+      "mutation": "metric-denominator-zero",
+      "expected": "FAIL"
+    },
+    {
+      "id": "E30",
+      "mutation": "metric-context-valid",
+      "expected": "PASS"
+    }
+  ],
+  "placement": [
+    {
+      "id": "P01",
+      "mutation": "clean",
+      "expected": true
+    },
+    {
+      "id": "P02",
+      "mutation": "wrong-section",
+      "expected": false
+    },
+    {
+      "id": "P03",
+      "mutation": "correct-section",
+      "expected": true
+    },
+    {
+      "id": "P04",
+      "mutation": "unknown-heading",
+      "expected": false
+    },
+    {
+      "id": "P05",
+      "mutation": "wrong-project",
+      "expected": false
+    },
+    {
+      "id": "P06",
+      "mutation": "correct-project",
+      "expected": true
+    },
+    {
+      "id": "P07",
+      "mutation": "unbound-project",
+      "expected": false
+    },
+    {
+      "id": "P08",
+      "mutation": "project-outside-section",
+      "expected": false
+    },
+    {
+      "id": "P09",
+      "mutation": "scope-from-derived",
+      "expected": false
+    },
+    {
+      "id": "P10",
+      "mutation": "alias-heading",
+      "expected": true
+    },
+    {
+      "id": "P11",
+      "mutation": "blank-block",
+      "expected": false
+    },
+    {
+      "id": "P12",
+      "mutation": "too-long-run",
+      "expected": false
+    }
+  ],
+  "dates": [
+    {
+      "id": "D01",
+      "input": "Jan 2023 - Mar 2024",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D02",
+      "input": "Mar 2024 - Jan 2023",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D03",
+      "input": "2025 - 2024",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D04",
+      "input": "2021 – 2024",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D05",
+      "input": "August 2022 — August 2026",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D06",
+      "input": "Aug 2022 - Present",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D07",
+      "input": "Jan 2027 - Present",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D08",
+      "input": "Feb 2026 - Nov 2027",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D09",
+      "input": "May 2025",
+      "kind": "point",
+      "expected": true
+    },
+    {
+      "id": "D10",
+      "input": "2025",
+      "kind": "point",
+      "expected": true
+    },
+    {
+      "id": "D11",
+      "input": "2025",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D12",
+      "input": "May 2025",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D13",
+      "input": "May 2027",
+      "kind": "point",
+      "expected": false
+    },
+    {
+      "id": "D14",
+      "input": "Feb 2026 - May 2027",
+      "kind": "planned",
+      "expected": true
+    },
+    {
+      "id": "D15",
+      "input": "Sep 2027",
+      "kind": "planned",
+      "expected": true
+    },
+    {
+      "id": "D16",
+      "input": "Foo 2024 - Mar 2025",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D17",
+      "input": "Mar 2024 – mar 2024",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D18",
+      "input": "2020-2022",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D19",
+      "input": "2024 - Jan 2024",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D20",
+      "input": "Nov 2024 - 2024",
+      "kind": "range",
+      "expected": true
+    },
+    {
+      "id": "D21",
+      "input": "Jan 2025 - 2024",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D22",
+      "input": "Present - 2024",
+      "kind": "range",
+      "expected": false
+    },
+    {
+      "id": "D23",
+      "input": "2024 - Present",
+      "kind": "planned",
+      "expected": false
+    },
+    {
+      "id": "D24",
+      "input": "2024 - 2026 - 2027",
+      "kind": "range",
+      "expected": false
+    }
+  ]
+}

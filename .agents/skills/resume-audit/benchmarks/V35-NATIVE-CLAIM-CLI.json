@@ -1,0 +1,96 @@
+{
+  "count": 15,
+  "failed": 0,
+  "rows": [
+    {
+      "id": "exact-still-manual",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "id": "mixed-claims-actor-and-count",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "id": "missing-binding-nonnumeric",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "id": "wrong-scope-nonnumeric",
+      "expectedExit": 0,
+      "actualExit": 0,
+      "pass": true
+    },
+    {
+      "id": "bad-utf8",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "invalid-json",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "null-packet",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "array-packet",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "invalid-schema",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "over-packet-cap",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "bom-json",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "missing-path",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "missing-argument",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "directory",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    },
+    {
+      "id": "fifo",
+      "expectedExit": 2,
+      "actualExit": 2,
+      "pass": true
+    }
+  ]
+}

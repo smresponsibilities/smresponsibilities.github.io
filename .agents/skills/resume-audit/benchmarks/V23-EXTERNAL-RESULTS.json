@@ -1,0 +1,92 @@
+{
+  "protocol": "5e60cd79620139432afe5fa71bcbe3d5490f921e",
+  "candidate": "572cec8a0a025c2404b7d5dbc89c9c9fde9d872a",
+  "source": {
+    "url": "https://socialsciences.careers.mcmaster.ca/career-planning/job-search/applications/resumes/resume-bullets/",
+    "section": "Example Accomplishment Statements, Examples 1 and 2",
+    "retrieved": "2026-12-10",
+    "selection": "First eligible search result; all six explicit before/after bullets included, other unpaired exercises excluded."
+  },
+  "ids": [
+    "M1B1",
+    "M1B2",
+    "M1A1",
+    "M1A2",
+    "M2B1",
+    "M2A1"
+  ],
+  "labels": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false
+  ],
+  "vectors": [
+    {
+      "opaque": "Q7",
+      "flags": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "opaque": "L4",
+      "flags": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "opaque": "Q7",
+      "tp": 1,
+      "tn": 3,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.6666666666666666,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "specificity": 1,
+      "f1": 0.5,
+      "positiveCueRate": 0.16666666666666666
+    },
+    {
+      "opaque": "L4",
+      "tp": 1,
+      "tn": 3,
+      "fp": 0,
+      "fn": 2,
+      "accuracy": 0.6666666666666666,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "specificity": 1,
+      "f1": 0.5,
+      "positiveCueRate": 0.16666666666666666
+    }
+  ],
+  "mapping": {
+    "Q7": "V22",
+    "L4": "V23"
+  },
+  "detailCue": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "execution": "JS isolate, actual retrieved modules, adapted import/export declarations; no labels passed to detectors",
+  "limitations": "External nontechnical example set, small and mutable, no independent graders, no secret holdout, no fresh upstream execution. No source text committed."
+}

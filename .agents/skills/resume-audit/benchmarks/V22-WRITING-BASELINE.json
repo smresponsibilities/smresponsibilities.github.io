@@ -1,0 +1,48 @@
+{
+  "protocol": "8b9da9548ebf36b74278e3c0266594a63443aaf1",
+  "labels": [
+    true,
+    true,
+    false,
+    false
+  ],
+  "vectors": [
+    {
+      "opaque": "N4",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "execution": "JavaScript isolate",
+      "group": [
+        [
+          "vague-opener",
+          "promotional-language"
+        ],
+        []
+      ]
+    },
+    {
+      "opaque": "R8",
+      "flags": [
+        true,
+        true,
+        false,
+        false
+      ],
+      "execution": "native Python exact byte hash verified in container",
+      "groupScores": [
+        45,
+        100
+      ],
+      "upstreamAssertionsPassed": 2
+    }
+  ],
+  "mapping": {
+    "N4": "local V21",
+    "R8": "upstream"
+  },
+  "note": "Known external development fixture, not blind; group scores not comparable across tools."
+}

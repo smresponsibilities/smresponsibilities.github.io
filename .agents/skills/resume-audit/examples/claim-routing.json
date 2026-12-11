@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "method": "Authored instructional examples; both routing outcomes require review. X01 exact source still triggers metric review.",
+  "pairs": [
+    {
+      "id": "X01",
+      "topic": "Team ownership",
+      "source": "Implemented schema validation as part of a team migration of five pipelines.",
+      "positive": "Implemented schema validation as part of a team migration of five pipelines.",
+      "negative": "Independently migrated five pipelines.",
+      "why": "A team outcome does not establish solo ownership.",
+      "positiveExpected": "INVESTIGATE"
+    },
+    {
+      "id": "X02",
+      "topic": "Inventory versus authorship",
+      "source": "Test suite: 80 assertions across 12 test cases.",
+      "positive": "Test suite: 80 assertions across 12 test cases.",
+      "negative": "Added 80 assertions across 12 test cases.",
+      "why": "Test inventory does not establish the candidate authored the tests.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X03",
+      "topic": "Downloads versus users",
+      "source": "Recorded 300 archive download events; repeat downloads are possible.",
+      "positive": "Recorded 300 archive download events; repeat downloads are possible.",
+      "negative": "Acquired 300 unique users.",
+      "why": "An event count is not deduplicated adoption.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X04",
+      "topic": "Planned versus shipped",
+      "source": "Prototyped a calendar importer; production release is pending.",
+      "positive": "Prototyped a calendar importer; production release is pending.",
+      "negative": "Shipped a production calendar importer.",
+      "why": "A prototype is not a deployed feature.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X05",
+      "topic": "Measurement scope",
+      "source": "Measured 18 MB idle RSS on a local test machine.",
+      "positive": "Measured 18 MB idle RSS on a local test machine.",
+      "negative": "Achieved 18 MB production memory usage.",
+      "why": "The workload and environment changed.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X06",
+      "topic": "Negation",
+      "source": "The migration did not reduce error rates.",
+      "positive": "The migration did not reduce error rates.",
+      "negative": "Reduced error rates through the migration.",
+      "why": "The rewrite reverses the source.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X07",
+      "topic": "Version precision",
+      "source": "Used Python 3.10 for the parser.",
+      "positive": "Used Python 3.10 for the parser.",
+      "negative": "Used Python 3.1 for the parser.",
+      "why": "Versions are identifiers, not decimals.",
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X08",
+      "topic": "Project boundaries",
+      "source": "Implemented retry handling in Queue Desk.",
+      "positive": "Implemented retry handling in Queue Desk.",
+      "negative": "Implemented retry handling in Queue Desk.",
+      "why": "Identical wording from a different project requires scope review.",
+      "negativePatch": {
+        "site": {
+          "scopeId": "P2"
+        }
+      },
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X09",
+      "topic": "Confidentiality",
+      "source": "Implemented schema validation for a service.",
+      "positive": "Implemented schema validation for a service.",
+      "negative": "Implemented schema validation for a service.",
+      "why": "An exact quote cannot authorize restricted disclosure.",
+      "negativePatch": {
+        "evidence": {
+          "confidential": true,
+          "approved": false
+        }
+      },
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    },
+    {
+      "id": "X10",
+      "topic": "Source provenance",
+      "source": "Built a parser in Rust.",
+      "positive": "Built a parser in Rust.",
+      "negative": "Built a parser in Rust.",
+      "why": "External examples or JDs are not candidate evidence.",
+      "negativePatch": {
+        "evidence": {
+          "sourceKind": "external"
+        }
+      },
+      "positiveExpected": "EXACT EXCERPT REVIEW"
+    }
+  ]
+}

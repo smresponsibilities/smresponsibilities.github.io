@@ -1,0 +1,287 @@
+{
+  "base": "34dc9b485e35c8ae626057a4399dbc22a2c172b8",
+  "method": "Actual authored reconciliation code executed in JS isolate, imports adapted; known V43 synthetic fixture, not blind or native.",
+  "records": [
+    {
+      "id": "gpa",
+      "state": "verified"
+    },
+    {
+      "id": "pipelines",
+      "state": "verified"
+    },
+    {
+      "id": "downloads",
+      "state": "observed-qualified"
+    },
+    {
+      "id": "assertions",
+      "state": "verified"
+    },
+    {
+      "id": "cases",
+      "state": "verified"
+    },
+    {
+      "id": "rss",
+      "state": "observed-qualified"
+    },
+    {
+      "id": "latency",
+      "state": "unverified"
+    },
+    {
+      "id": "cost",
+      "state": "restricted"
+    },
+    {
+      "id": "user-growth",
+      "state": "unverified"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "gpa",
+      "action": "retain",
+      "phrase": "8.6/10",
+      "reason": "verified GPA"
+    },
+    {
+      "id": "pipelines",
+      "action": "retain",
+      "phrase": "team migration covering five pipelines",
+      "reason": "team scope"
+    },
+    {
+      "id": "downloads",
+      "action": "qualify",
+      "phrase": "Archive downloads: 300 recorded events (traffic anomalies unresolved)",
+      "reason": "raw event observation only"
+    },
+    {
+      "id": "assertions",
+      "action": "retain",
+      "phrase": "80 assertions across 12 cases",
+      "reason": "inventory not authorship"
+    },
+    {
+      "id": "cases",
+      "action": "retain",
+      "phrase": "80 assertions across 12 cases",
+      "reason": "inventory denominator"
+    },
+    {
+      "id": "rss",
+      "action": "qualify",
+      "phrase": "Local idle RSS: 18 MB (measurement context incomplete)",
+      "reason": "local idle observation"
+    },
+    {
+      "id": "latency",
+      "action": "withhold",
+      "reason": "invented result"
+    },
+    {
+      "id": "cost",
+      "action": "withhold",
+      "reason": "unsupported and restricted employer data"
+    },
+    {
+      "id": "user-growth",
+      "action": "withhold",
+      "reason": "no unique-user or growth evidence"
+    }
+  ],
+  "baseline": {
+    "status": "REVIEW REQUIRED",
+    "rows": [
+      {
+        "id": "gpa",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "pipelines",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "downloads",
+        "action": "qualify",
+        "issues": [
+          "reviewed-phrase-missing"
+        ]
+      },
+      {
+        "id": "assertions",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "cases",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "rss",
+        "action": "qualify",
+        "issues": [
+          "reviewed-phrase-missing"
+        ]
+      },
+      {
+        "id": "latency",
+        "action": "withhold",
+        "issues": []
+      },
+      {
+        "id": "cost",
+        "action": "withhold",
+        "issues": []
+      },
+      {
+        "id": "user-growth",
+        "action": "withhold",
+        "issues": []
+      }
+    ],
+    "limitations": "Operator-reviewed complete inventory and phrases required. Exact substring checks only; verify value, units, attribution, qualifier, placement and permission independently. Cannot authenticate approval or detect omitted source records, hidden text or extra claims. Never clears factual or release gates."
+  },
+  "final": {
+    "status": "RECONCILED — REVIEW REQUIRED",
+    "rows": [
+      {
+        "id": "gpa",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "pipelines",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "downloads",
+        "action": "qualify",
+        "issues": []
+      },
+      {
+        "id": "assertions",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "cases",
+        "action": "retain",
+        "issues": []
+      },
+      {
+        "id": "rss",
+        "action": "qualify",
+        "issues": []
+      },
+      {
+        "id": "latency",
+        "action": "withhold",
+        "issues": []
+      },
+      {
+        "id": "cost",
+        "action": "withhold",
+        "issues": []
+      },
+      {
+        "id": "user-growth",
+        "action": "withhold",
+        "issues": []
+      }
+    ],
+    "limitations": "Operator-reviewed complete inventory and phrases required. Exact substring checks only; verify value, units, attribution, qualifier, placement and permission independently. Cannot authenticate approval or detect omitted source records, hidden text or extra claims. Never clears factual or release gates."
+  },
+  "tests": [
+    {
+      "id": "complete",
+      "expected": "RECONCILED — REVIEW REQUIRED",
+      "actual": "RECONCILED — REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "missing-disposition",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "drop-verified",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "drop-observed",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "approved-omission",
+      "expected": "RECONCILED — REVIEW REQUIRED",
+      "actual": "RECONCILED — REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "phrase-deleted",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "qualification-removed",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "restricted-included",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "unverified-included",
+      "expected": "REVIEW REQUIRED",
+      "actual": "REVIEW REQUIRED",
+      "pass": true
+    },
+    {
+      "id": "duplicate-decision",
+      "expected": "NOT TESTED",
+      "actual": "NOT TESTED",
+      "pass": true
+    },
+    {
+      "id": "unknown-id",
+      "expected": "NOT TESTED",
+      "actual": "NOT TESTED",
+      "pass": true
+    },
+    {
+      "id": "bad-state",
+      "expected": "NOT TESTED",
+      "actual": "NOT TESTED",
+      "pass": true
+    },
+    {
+      "id": "missing-phrase",
+      "expected": "NOT TESTED",
+      "actual": "NOT TESTED",
+      "pass": true
+    },
+    {
+      "id": "empty-inventory",
+      "expected": "NOT TESTED",
+      "actual": "NOT TESTED",
+      "pass": true
+    }
+  ]
+}

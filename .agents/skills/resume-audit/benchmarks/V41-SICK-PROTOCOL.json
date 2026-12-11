@@ -1,0 +1,39 @@
+{
+  "version": 41,
+  "base": "c63bf1ad54d652da9877573bd38bd3b481f0bcde",
+  "dataset": {
+    "name": "SICK SemEval 2014 test mirror",
+    "repo": "pchampio/sentence-entailment",
+    "revision": "d9f10f1fbd7f17e1c1f316512464fb9efaa89541",
+    "path": "sick_test/SICK_test.txt",
+    "blob": "3a92546fc16a355408bb6d5d51a42f2404670178"
+  },
+  "selection": {
+    "oneBasedFileLines": [
+      173,
+      174,
+      175,
+      176,
+      1123,
+      1124,
+      1125,
+      1126,
+      2073,
+      2074,
+      2075,
+      2076,
+      3023,
+      3024,
+      3025,
+      3026,
+      3973,
+      3974,
+      3975,
+      3976
+    ],
+    "headerLine": 1
+  },
+  "ordering": "FNV1a hash v41/sick/ + file line, ascending",
+  "task": "Predict E entailment, C contradiction, N neutral, A abstain for sentence A as premise and B as hypothesis. Gold hidden until prediction blob frozen. Binary comparison maps C/N to unsupported; review cues from competing claim detectors are forced proxy only. Full competing skills not executed.",
+  "limitations": "Public test sample, possible prior training exposure, not independent contexts or resume-specific. Noncommercial dataset license; commit only source IDs, labels, predictions and metrics, not sentence text."
+}

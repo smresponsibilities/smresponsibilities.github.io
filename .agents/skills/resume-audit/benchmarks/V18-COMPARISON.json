@@ -1,0 +1,299 @@
+{
+  "method": "Exact remote source executed in JS isolate; existing targeted fixtures; priority only, all exact REVIEW cues retained. Same-author development; not blind.",
+  "localRevision": "3c58b35adbacb9fe5c2b2c332587afd0f805f0a8",
+  "upstreamBlob": "6f8fa41fecc85d84823747b5efcf750975fb1e47",
+  "mapping": {
+    "A": "V17 exact review retained",
+    "B": "V18 unresolved priority (not clearance)",
+    "C": "upstream blocking",
+    "D": "upstream blocking and specific warnings"
+  },
+  "v17Unit": {
+    "passed": 30
+  },
+  "v18Unit": 58,
+  "primary": {
+    "scores": [
+      {
+        "opaque": "A",
+        "tp": 17,
+        "tn": 13,
+        "fp": 0,
+        "fn": 0,
+        "correct": 30,
+        "total": 30
+      },
+      {
+        "opaque": "B",
+        "tp": 17,
+        "tn": 13,
+        "fp": 0,
+        "fn": 0,
+        "correct": 30,
+        "total": 30
+      },
+      {
+        "opaque": "C",
+        "tp": 5,
+        "tn": 13,
+        "fp": 0,
+        "fn": 12,
+        "correct": 18,
+        "total": 30
+      },
+      {
+        "opaque": "D",
+        "tp": 6,
+        "tn": 13,
+        "fp": 0,
+        "fn": 11,
+        "correct": 19,
+        "total": 30
+      }
+    ],
+    "vectors": [
+      {
+        "opaque": "A",
+        "flags": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "opaque": "B",
+        "flags": [
+          false,
+          true,
+          false,
+          true,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "opaque": "C",
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "opaque": "D",
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  },
+  "paraphrase": {
+    "scores": [
+      {
+        "opaque": "A",
+        "tp": 4,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "correct": 4,
+        "total": 10
+      },
+      {
+        "opaque": "B",
+        "tp": 4,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "correct": 10,
+        "total": 10
+      },
+      {
+        "opaque": "C",
+        "tp": 0,
+        "tn": 6,
+        "fp": 0,
+        "fn": 4,
+        "correct": 6,
+        "total": 10
+      },
+      {
+        "opaque": "D",
+        "tp": 0,
+        "tn": 6,
+        "fp": 0,
+        "fn": 4,
+        "correct": 6,
+        "total": 10
+      }
+    ],
+    "vectors": [
+      {
+        "opaque": "A",
+        "flags": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "opaque": "B",
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true
+        ]
+      },
+      {
+        "opaque": "C",
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "opaque": "D",
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}

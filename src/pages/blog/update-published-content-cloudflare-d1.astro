@@ -1,0 +1,21 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const title = "How to Update Published Content Safely in Cloudflare D1";
+const description = "Use a guarded SQLite migration to refresh published content in Cloudflare D1 while preserving editorial changes and original publication dates.";
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: title, description, url, datePublished: '2026-12-10',
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+};
+const example = "UPDATE blogs\nSET body = :new_body, updated_at = datetime('now')\nWHERE slug = :slug AND status = 'published'\n  AND body = :previous_body;";
+---
+<EditorialShell title={title} description={description} heading={title} intro={"A storefront article lives in a database row. If an editor has changed it since the seed copy was written, a release can overwrite that work unless the migration checks the prior state."} eyebrow="Engineering notes" structuredData={structuredData}>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-10">December 10, 2026</time></p>
+  <section><h2>Match the row and its previous content</h2><p>Use the slug to find the article, then match its status and the exact old content before updating it. Keep the original publication date. Use bound parameters when executing this pattern from application code.</p></section>
+<section><h2>Test an edited row and a rerun</h2><p>Seed three cases: the original published row, an edited published row and a draft. Only the first should change. Rerun the migration and verify that it changes zero rows. A skipped row goes back to editorial review.</p></section>
+<section><h2>Verify against the actual release</h2><p>Check the production migration ledger before release. Query the affected slugs afterward, then open the canonical URL and check its content and sitemap entry. The storefront case study used separate D1 and Sites migration streams, so both versions of the SQL were tested.</p></section>
+  <pre><code>{example}</code></pre>
+  <p>Read the <a href="https://developers.cloudflare.com/d1/reference/migrations/">Cloudflare D1 migration reference</a> and see <a href="/blog/test-browser-image-uploads-stay-local/">how I verify the browser file workflow</a>.</p>
+</EditorialShell>

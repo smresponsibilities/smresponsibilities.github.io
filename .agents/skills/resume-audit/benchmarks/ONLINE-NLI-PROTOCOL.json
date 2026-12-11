@@ -1,0 +1,33 @@
+{
+  "repository": "rmahendra/numeracyNLI",
+  "revision": "fa2aae9ea41de81dcaaf48e3776a0e685c159439",
+  "files": [
+    [
+      "measurement",
+      "data/numeracy_nli/number_normalization/measurement_unit.csv",
+      "c5f01a4ce17b608c57ab8e1fd552cd03f337d723"
+    ],
+    [
+      "numeration",
+      "data/numeracy_nli/number_normalization/numeration.csv",
+      "c48222ff74c14bfb0024228ab60fbdcc0983ff53"
+    ],
+    [
+      "comparison",
+      "data/numeracy_nli/number_comparison/comparison_reasoning.csv",
+      "909703197d8e06580d479d32d9dca851a0891a9b"
+    ],
+    [
+      "arithmetic",
+      "data/number_representation_variation/basic_arithmetic/awp_pnum_hnum.csv",
+      "9b279ac1a8fa4775f457823bcbb559c92398b257"
+    ]
+  ],
+  "split": "Entire files, group by exact premise, deterministic FNV1a of premise modulo 4: 0 development, 1-3 held-out. Deduplicate identical premise+hypothesis+label within file, conflicting labels retained and counted. All published labels retained; no label-based selection. Non-entailment (neutral or contradiction) = review needed. NOT APPLICABLE is no flag for binary proxy; separate applicability count. No flag from upstream is not factual approval. Evaluate baseline dev only, freeze revised implementation before reporting holdout results. No raw third-party corpus redistributed.",
+  "baseline": "d22e72e03076559116bf905d05b02ee01ce0459d",
+  "upstream": {
+    "revision": "33b9da7a38436b59e04a0d04bed00ca1d1dba182",
+    "blob": "6f8fa41fecc85d84823747b5efcf750975fb1e47"
+  },
+  "seed": "FNV1a default offset 2166136261"
+}

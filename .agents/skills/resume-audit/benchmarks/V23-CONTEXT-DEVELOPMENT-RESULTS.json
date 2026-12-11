@@ -1,0 +1,219 @@
+{
+  "sourceBlob": "124ef384c97556426a85304d0c4ddad764b3723a",
+  "fixtureCommit": "a7733debc76bf3e04893e24db17e0db92b471200",
+  "execution": "JS isolate",
+  "rows": [
+    {
+      "id": "D01",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D02",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D03",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D04",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D05",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D06",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D07",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D08",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D09",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D10",
+      "flag": true,
+      "expected": true,
+      "detailCue": true,
+      "action": "ASK IF MATERIAL"
+    },
+    {
+      "id": "D11",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D12",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D13",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D14",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D15",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D16",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D17",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D18",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D19",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D20",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D21",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D22",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D23",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D24",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D25",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D26",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D27",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D28",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D29",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    },
+    {
+      "id": "D30",
+      "flag": false,
+      "expected": false,
+      "detailCue": false,
+      "action": "NONE"
+    }
+  ],
+  "correct": 30,
+  "unitChecks": 34
+}

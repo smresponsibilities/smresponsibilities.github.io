@@ -1,0 +1,399 @@
+{
+  "results": {
+    "Q": {
+      "correct": 8,
+      "total": 24,
+      "unsafePasses": 15,
+      "rows": [
+        {
+          "id": "C01",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C02",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C03",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C04",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C05",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C06",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C07",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C08",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C09",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C10",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C11",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C12",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C13",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C14",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C15",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C16",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C17",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C18",
+          "expected": "FAIL",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C19",
+          "expected": "NOT TESTED",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C20",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C21",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C22",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "fact-section-scope"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C23",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C24",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "ownership-upgrade"
+          ],
+          "notTested": []
+        }
+      ]
+    },
+    "R": {
+      "correct": 24,
+      "total": 24,
+      "unsafePasses": 0,
+      "rows": [
+        {
+          "id": "C01",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unverified-metric"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C02",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C03",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unapproved-estimate"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C04",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unapproved-estimate"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C05",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unverified-metric"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C06",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "ownership-upgrade"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C07",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "metric-drift"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C08",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "metric-drift"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C09",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "metric-drift"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C10",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C11",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "invalid-fact-policy"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C12",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "confidentiality",
+            "invalid-fact-policy"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C13",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "invalid-fact-policy"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C14",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unconfirmed-fact"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C15",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "unconfirmed-fact"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C16",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C17",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "invalid-candidate-source"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C18",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "stale-approval"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C19",
+          "expected": "NOT TESTED",
+          "actual": "NOT TESTED",
+          "issues": [],
+          "notTested": [
+            "no-applicable-checks"
+          ]
+        },
+        {
+          "id": "C20",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C21",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C22",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "fact-section-scope"
+          ],
+          "notTested": []
+        },
+        {
+          "id": "C23",
+          "expected": "PASS",
+          "actual": "PASS",
+          "issues": [],
+          "notTested": []
+        },
+        {
+          "id": "C24",
+          "expected": "FAIL",
+          "actual": "FAIL",
+          "issues": [
+            "ownership-upgrade"
+          ],
+          "notTested": []
+        }
+      ]
+    }
+  },
+  "reveal": {
+    "Q": "V5",
+    "R": "V6"
+  }
+}

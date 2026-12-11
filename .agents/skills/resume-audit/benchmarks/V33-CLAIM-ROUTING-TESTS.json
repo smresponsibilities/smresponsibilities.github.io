@@ -1,0 +1,130 @@
+{
+  "count": 31,
+  "failed": 0,
+  "rows": [
+    {
+      "name": "exact raw text still manual",
+      "pass": true
+    },
+    {
+      "name": "whitespace normalization",
+      "pass": true
+    },
+    {
+      "name": "paraphrase not inferred",
+      "pass": true
+    },
+    {
+      "name": "actor changed",
+      "pass": true
+    },
+    {
+      "name": "planned versus shipped",
+      "pass": true
+    },
+    {
+      "name": "negative evidence",
+      "pass": true
+    },
+    {
+      "name": "missing binding",
+      "pass": true
+    },
+    {
+      "name": "unknown binding",
+      "pass": true
+    },
+    {
+      "name": "wrong scope",
+      "pass": true
+    },
+    {
+      "name": "both scopes absent",
+      "pass": true
+    },
+    {
+      "name": "unverified fact",
+      "pass": true
+    },
+    {
+      "name": "missing source kind",
+      "pass": true
+    },
+    {
+      "name": "job description source",
+      "pass": true
+    },
+    {
+      "name": "pending",
+      "pass": true
+    },
+    {
+      "name": "explicit exclusion",
+      "pass": true
+    },
+    {
+      "name": "unconfirmed",
+      "pass": true
+    },
+    {
+      "name": "confidential",
+      "pass": true
+    },
+    {
+      "name": "approved confidential still manual",
+      "pass": true
+    },
+    {
+      "name": "fact summary only",
+      "pass": true
+    },
+    {
+      "name": "two raw excerpts conflict",
+      "pass": true
+    },
+    {
+      "name": "second bound source conflicts",
+      "pass": true
+    },
+    {
+      "name": "duplicate evidence identity",
+      "pass": true
+    },
+    {
+      "name": "invalid policy type",
+      "pass": true
+    },
+    {
+      "name": "invalid scope type",
+      "pass": true
+    },
+    {
+      "name": "invisible source",
+      "pass": true
+    },
+    {
+      "name": "invalid surrogate",
+      "pass": true
+    },
+    {
+      "name": "numeric review retained",
+      "pass": true
+    },
+    {
+      "name": "numeric exact still manual",
+      "pass": true
+    },
+    {
+      "name": "empty claim list rejected",
+      "pass": true
+    },
+    {
+      "name": "malformed sites rejected",
+      "pass": true
+    },
+    {
+      "name": "all rows independently routed",
+      "pass": true
+    }
+  ]
+}

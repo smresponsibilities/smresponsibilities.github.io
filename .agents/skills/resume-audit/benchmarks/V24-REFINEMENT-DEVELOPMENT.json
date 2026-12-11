@@ -1,0 +1,127 @@
+{
+  "version": "V24B",
+  "parent": "6006733ca08b71e00a2dfb147cd75da07e2157e0",
+  "scope": "Authored challenge, after V24A exposed overly conservative grammar on known published corpus; broadens known quantity contexts with explicit ambiguity guards. No fresh holdout claim. Not a complete semantic solution.",
+  "cases": [
+    {
+      "id": "R01",
+      "text": "The queue handled 1,200 requests during the trial.",
+      "fact": "The queue handled one thousand two hundred requests during the trial.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R02",
+      "text": "A cable was 23 cm long.",
+      "fact": "A cable was 23 centimeters long.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R03",
+      "text": "The samples weighed 2 kg.",
+      "fact": "The samples weighed 2000 grams.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R04",
+      "text": "The worker completed 1 job and 2 tasks.",
+      "fact": "The worker completed one job and two tasks.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R05",
+      "text": "The test ran for 500 ms on a local device.",
+      "fact": "The test ran for 0.5 seconds on a local device.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R06",
+      "text": "The error rate was 1.0%.",
+      "fact": "The error rate was 1.00%.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R07",
+      "text": "The target was 1.0%.",
+      "fact": "The target was 1.00%.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R08",
+      "text": "The worker used Java 8 in production.",
+      "fact": "The worker used Java eight in production.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R09",
+      "text": "The project used Windows 11 users as a cohort.",
+      "fact": "The project used Windows eleven users as a cohort.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R10",
+      "text": "Issue 100 was closed.",
+      "fact": "Issue one hundred was closed.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R11",
+      "text": "Selected 1 of 2 options.",
+      "fact": "Selected one of two options.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R12",
+      "text": "Mode 1 was enabled.",
+      "fact": "Mode one was enabled.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R13",
+      "text": "The acceleration was 1 g.",
+      "fact": "The acceleration was 1000 mg.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R14",
+      "text": "The sensor sampled 1 ms/s.",
+      "fact": "The sensor sampled 0.001 seconds/s.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R15",
+      "text": "The build label was 1.0.",
+      "fact": "The build label was 1.00.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R16",
+      "text": "Implemented one-to-one mapping.",
+      "fact": "Implemented 1-to-1 mapping.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R17",
+      "text": "The team completed 10 tasks.",
+      "fact": "The team completed ten tasks.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R18",
+      "text": "The package used 1.10 as a build ID.",
+      "fact": "The package used 1.1 as a build ID.",
+      "expected": "UNRESOLVED"
+    },
+    {
+      "id": "R19",
+      "text": "The sample was 1.0 kg and the team handled 2 requests.",
+      "fact": "The sample was 1000 grams and the team handled two requests.",
+      "expected": "QUANTITY NOTATION REVIEW"
+    },
+    {
+      "id": "R20",
+      "text": "The task used a 1 g profile.",
+      "fact": "The task used a 1000 mg profile.",
+      "expected": "UNRESOLVED"
+    }
+  ]
+}

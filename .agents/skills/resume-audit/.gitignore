@@ -1,0 +1,7 @@
+private/
+output/
+*.pdf
+*.docx
+*.tex
+*.log
+__pycache__/

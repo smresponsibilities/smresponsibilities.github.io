@@ -1,0 +1,627 @@
+{
+  "protocol": "Same-author synthetic development; expected outcomes in unchanged test script fixed before baseline; exact original source graph executed first. Transcribed from actual native JSON output, preserving every case and issue.",
+  "baseline": {
+    "count": 32,
+    "failed": 10,
+    "results": [
+      {
+        "id": "valid",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "unicode",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "supplementary",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "literal-replacement",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "wording-drift",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "wording-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "link-drift",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "link-binding-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unapproved",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "missing-approval"
+        ],
+        "pass": true
+      },
+      {
+        "id": "private",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "external",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "pending",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unknown",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "wrong-project",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "claim-project-placement"
+        ],
+        "pass": true
+      },
+      {
+        "id": "wrong-section",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "claim-section-placement"
+        ],
+        "pass": true
+      },
+      {
+        "id": "duplicate-binding",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "duplicate-binding",
+          "link-binding-drift",
+          "unused-claim",
+          "wording-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unused-claim",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "hidden-format",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "lone-high",
+        "expected": 1,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "lone-low",
+        "expected": 1,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "xml-fffe",
+        "expected": 1,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "xml-ffff",
+        "expected": 1,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "malformed-source-utf8",
+        "expected": 2,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "malformed-ledger-utf8",
+        "expected": 2,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "exact-source-cap",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "exact-ledger-cap",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "oversized-source",
+        "expected": 2,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "oversized-ledger",
+        "expected": 2,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": false
+      },
+      {
+        "id": "bad-json",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bom-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "array-source",
+        "expected": 2,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-input"
+        ],
+        "pass": false
+      },
+      {
+        "id": "null-ledger",
+        "expected": 2,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-input"
+        ],
+        "pass": false
+      },
+      {
+        "id": "directory-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "missing-ledger",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "final": {
+    "count": 32,
+    "failed": 0,
+    "results": [
+      {
+        "id": "valid",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "unicode",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "supplementary",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "literal-replacement",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "wording-drift",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "wording-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "link-drift",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "link-binding-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unapproved",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "missing-approval"
+        ],
+        "pass": true
+      },
+      {
+        "id": "private",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "external",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "pending",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unknown",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "evidence-not-passed"
+        ],
+        "pass": true
+      },
+      {
+        "id": "wrong-project",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "claim-project-placement"
+        ],
+        "pass": true
+      },
+      {
+        "id": "wrong-section",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "claim-section-placement"
+        ],
+        "pass": true
+      },
+      {
+        "id": "duplicate-binding",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "duplicate-binding",
+          "link-binding-drift",
+          "unused-claim",
+          "wording-drift"
+        ],
+        "pass": true
+      },
+      {
+        "id": "unused-claim",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "hidden-format",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "lone-high",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "lone-low",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "xml-fffe",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "xml-ffff",
+        "expected": 1,
+        "actual": 1,
+        "actualStatus": "FAIL",
+        "issues": [
+          "invalid-run",
+          "unused-claim"
+        ],
+        "pass": true
+      },
+      {
+        "id": "malformed-source-utf8",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "malformed-ledger-utf8",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "exact-source-cap",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "exact-ledger-cap",
+        "expected": 0,
+        "actual": 0,
+        "actualStatus": "PASS",
+        "issues": [],
+        "pass": true
+      },
+      {
+        "id": "oversized-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "oversized-ledger",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bad-json",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bom-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "array-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "null-ledger",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "directory-source",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      },
+      {
+        "id": "missing-ledger",
+        "expected": 2,
+        "actual": 2,
+        "actualStatus": "NOT TESTED",
+        "issues": [
+          "unreadable-input"
+        ],
+        "pass": true
+      }
+    ]
+  }
+}

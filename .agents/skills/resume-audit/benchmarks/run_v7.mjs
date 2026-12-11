@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import {sourceGate} from '../source_gate.mjs';
+import {fixture} from './source_challenge.mjs';
+import {score} from './detector_pilot.mjs';
+import {inspectWriting} from '../writing.mjs';
+const suite=JSON.parse(readFileSync(new URL('./v7-challenge.json',import.meta.url),'utf8'));
+const source=score(suite.source,suite.source.map(c=>{const f=fixture(c.mutation);return sourceGate(f.ledger,f.source).status==='PASS'}));
+const writing=score(suite.writing,suite.writing.map(p=>inspectWriting('- '+p.input).findings.some(f=>['promotional-language','vague-opener'].includes(f.code))));
+console.log(JSON.stringify({source,writing},null,2));
+process.exitCode=source.accuracy===1&&writing.accuracy===1?0:1;

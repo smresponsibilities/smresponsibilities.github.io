@@ -1,0 +1,444 @@
+{
+  "results": {
+    "writing": {
+      "Q": {
+        "tp": 12,
+        "tn": 5,
+        "fp": 7,
+        "fn": 0,
+        "precision": 0.631578947368421,
+        "recall": 1,
+        "accuracy": 0.7083333333333334,
+        "rows": [
+          {
+            "id": "W01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W02",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W04",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W05",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W07",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W08",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W09",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W11",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W12",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W13",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W14",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W15",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W16",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W17",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W18",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W19",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W20",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W21",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W22",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "W23",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W24",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      },
+      "R": {
+        "tp": 9,
+        "tn": 12,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1,
+        "recall": 0.75,
+        "accuracy": 0.875,
+        "rows": [
+          {
+            "id": "W01",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W02",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "W03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W04",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W05",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W07",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "W08",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W09",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W10",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W11",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "W12",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "W13",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W14",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W15",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W16",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W17",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W18",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W19",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W20",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W21",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W22",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W23",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "W24",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      }
+    },
+    "textQuality": {
+      "Q": {
+        "tp": 2,
+        "tn": 6,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1,
+        "recall": 0.25,
+        "accuracy": 0.5714285714285714,
+        "rows": [
+          {
+            "id": "T01",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T02",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T04",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T05",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T06",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T07",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T08",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T09",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T10",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T11",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T12",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T13",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T14",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      },
+      "R": {
+        "tp": 6,
+        "tn": 5,
+        "fp": 1,
+        "fn": 2,
+        "precision": 0.8571428571428571,
+        "recall": 0.75,
+        "accuracy": 0.7857142857142857,
+        "rows": [
+          {
+            "id": "T01",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T02",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T03",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T04",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T05",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T06",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T07",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T08",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T09",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "T10",
+            "expected": false,
+            "actual": true
+          },
+          {
+            "id": "T11",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T12",
+            "expected": false,
+            "actual": false
+          },
+          {
+            "id": "T13",
+            "expected": true,
+            "actual": false
+          },
+          {
+            "id": "T14",
+            "expected": false,
+            "actual": false
+          }
+        ]
+      }
+    }
+  },
+  "reveal": {
+    "writing": {
+      "Q": "mzupan regex-table adapter",
+      "R": "V4 writing module"
+    },
+    "textQuality": {
+      "Q": "V4 PDF regex adapter",
+      "R": "chasen extracted-text adapter"
+    }
+  },
+  "referencePatternCount": 77,
+  "limitations": "Same-session fixture authorship; tool identities withheld from scorer only. No independent model or full upstream CLI."
+}

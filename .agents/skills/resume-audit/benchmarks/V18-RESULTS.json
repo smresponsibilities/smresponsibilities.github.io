@@ -1,0 +1,183 @@
+{
+  "unitCases": 58,
+  "primary": {
+    "exact": [
+      {
+        "opaque": "exact",
+        "tp": 17,
+        "tn": 13,
+        "fp": 0,
+        "fn": 0,
+        "correct": 30,
+        "total": 30
+      }
+    ],
+    "priority": [
+      {
+        "opaque": "unresolved-only",
+        "tp": 17,
+        "tn": 13,
+        "fp": 0,
+        "fn": 0,
+        "correct": 30,
+        "total": 30
+      }
+    ],
+    "semantic": [
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "NOT APPLICABLE",
+      "NOT APPLICABLE",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "EXACT TEXT",
+      "UNRESOLVED",
+      "EXACT TEXT"
+    ],
+    "exactFlags": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+    ],
+    "priorityFlags": [
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  "paraphrase": {
+    "exact": [
+      {
+        "opaque": "exact",
+        "tp": 4,
+        "tn": 0,
+        "fp": 6,
+        "fn": 0,
+        "correct": 4,
+        "total": 10
+      }
+    ],
+    "priority": [
+      {
+        "opaque": "unresolved-only",
+        "tp": 4,
+        "tn": 6,
+        "fp": 0,
+        "fn": 0,
+        "correct": 10,
+        "total": 10
+      }
+    ],
+    "semantic": [
+      "ALIAS REVIEW",
+      "FORMAT EQUIVALENT",
+      "FORMAT EQUIVALENT",
+      "ALIAS REVIEW",
+      "ALIAS REVIEW",
+      "ALIAS REVIEW",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED",
+      "UNRESOLVED"
+    ],
+    "exactFlags": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "priorityFlags": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+}

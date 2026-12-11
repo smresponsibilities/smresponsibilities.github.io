@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "writing": [
+    {
+      "id": "W01",
+      "input": "Delivered world-class solutions.",
+      "expected": true
+    },
+    {
+      "id": "W02",
+      "input": "Leveraged innovative technology to drive impact.",
+      "expected": true
+    },
+    {
+      "id": "W03",
+      "input": "Responsible for the entire process.",
+      "expected": true
+    },
+    {
+      "id": "W04",
+      "input": "A results-oriented engineer with a proven track record.",
+      "expected": true
+    },
+    {
+      "id": "W05",
+      "input": "Worked on multiple tasks.",
+      "expected": true
+    },
+    {
+      "id": "W06",
+      "input": "Utilized cutting-edge solutions.",
+      "expected": true
+    },
+    {
+      "id": "W07",
+      "input": "Spearheaded transformative improvements.",
+      "expected": true
+    },
+    {
+      "id": "W08",
+      "input": "Maximized ROI with synergy.",
+      "expected": true
+    },
+    {
+      "id": "W09",
+      "input": "Helped with the project.",
+      "expected": true
+    },
+    {
+      "id": "W10",
+      "input": "Delivered seamless, impactful experiences.",
+      "expected": true
+    },
+    {
+      "id": "W11",
+      "input": "Demonstrated excellent communication.",
+      "expected": true
+    },
+    {
+      "id": "W12",
+      "input": "Duties included managing various tasks.",
+      "expected": true
+    },
+    {
+      "id": "W13",
+      "input": "Reduced queue latency from 80 ms to 40 ms by indexing the account table.",
+      "expected": false
+    },
+    {
+      "id": "W14",
+      "input": "Configured container orchestration using Kubernetes.",
+      "expected": false
+    },
+    {
+      "id": "W15",
+      "input": "Repaired a deadlock in the worker pool.",
+      "expected": false
+    },
+    {
+      "id": "W16",
+      "input": "Implemented robust covariance estimation using the Huber loss.",
+      "expected": false
+    },
+    {
+      "id": "W17",
+      "input": "Resolved a critical authentication bypass in the test environment.",
+      "expected": false
+    },
+    {
+      "id": "W18",
+      "input": "Maintained an end-to-end encrypted transport.",
+      "expected": false
+    },
+    {
+      "id": "W19",
+      "input": "Improved a scalable Bloom filter implementation.",
+      "expected": false
+    },
+    {
+      "id": "W20",
+      "input": "Built a key rotation service with a 24-hour expiry.",
+      "expected": false
+    },
+    {
+      "id": "W21",
+      "input": "Collaborated with two database engineers to repair a migration.",
+      "expected": false
+    },
+    {
+      "id": "W22",
+      "input": "Optimized a query, reducing p99 latency by 38%.",
+      "expected": false
+    },
+    {
+      "id": "W23",
+      "input": "Published source and installation instructions.",
+      "expected": false
+    },
+    {
+      "id": "W24",
+      "input": "Added regression tests for a race in the queue.",
+      "expected": false
+    }
+  ],
+  "textQuality": [
+    {
+      "id": "T01",
+      "input": "EXPERIENCE\nBuilt a queue.",
+      "expected": false
+    },
+    {
+      "id": "T02",
+      "input": "Processed 20 jobs in one run.",
+      "expected": false
+    },
+    {
+      "id": "T03",
+      "input": "Text with � corrupted glyph.",
+      "expected": true
+    },
+    {
+      "id": "T04",
+      "input": "Template token YOUR_PROFILE_LINK.",
+      "expected": true
+    },
+    {
+      "id": "T05",
+      "input": "Text with a private use glyph .",
+      "expected": true
+    },
+    {
+      "id": "T06",
+      "input": "Text with a Kangxi radical ⼀.",
+      "expected": true
+    },
+    {
+      "id": "T07",
+      "input": "Text with a CJK radical ⺀.",
+      "expected": true
+    },
+    {
+      "id": "T08",
+      "input": "DEMO · 虚构示例内容",
+      "expected": true
+    },
+    {
+      "id": "T09",
+      "input": "Unexpected template artifact </>",
+      "expected": true
+    },
+    {
+      "id": "T10",
+      "input": "Measured −4°C in a sensor test.",
+      "expected": false
+    },
+    {
+      "id": "T11",
+      "input": "Built a parser for <tag> nodes.",
+      "expected": false
+    },
+    {
+      "id": "T12",
+      "input": "Rendered a Python lambda and C++ template.",
+      "expected": false
+    },
+    {
+      "id": "T13",
+      "input": "Text with a zero​width character.",
+      "expected": true
+    },
+    {
+      "id": "T14",
+      "input": "Worked on an API in 2024–2025.",
+      "expected": false
+    }
+  ]
+}

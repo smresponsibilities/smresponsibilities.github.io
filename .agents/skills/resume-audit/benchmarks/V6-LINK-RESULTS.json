@@ -1,0 +1,62 @@
+{
+  "baselineCorrect": 2,
+  "v6Correct": 9,
+  "baselineUnsafe": 7,
+  "v6Unsafe": 0,
+  "results": [
+    {
+      "id": "clean",
+      "expected": true,
+      "baseline": true,
+      "v6": true
+    },
+    {
+      "id": "swap-docx",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "swap-pdf",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "unlink-docx",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "unlink-pdf",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "extra-docx",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "extra-pdf",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    },
+    {
+      "id": "inline-wrapped-clean",
+      "expected": true,
+      "baseline": true,
+      "v6": true
+    },
+    {
+      "id": "identical-label-swap",
+      "expected": false,
+      "baseline": true,
+      "v6": false
+    }
+  ]
+}

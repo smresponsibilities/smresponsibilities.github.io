@@ -1,0 +1,844 @@
+{
+  "source": {
+    "Q": {
+      "tp": 3,
+      "tn": 2,
+      "fp": 15,
+      "fn": 0,
+      "precision": 0.16666666666666666,
+      "recall": 1,
+      "accuracy": 0.25,
+      "rows": [
+        {
+          "id": "S01",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S02",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S03",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S04",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S05",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S06",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S07",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S08",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S09",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S10",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S11",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S12",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S13",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S15",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S16",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S18",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S19",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "S20",
+          "expected": false,
+          "actual": true
+        }
+      ]
+    },
+    "R": {
+      "tp": 3,
+      "tn": 17,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "accuracy": 1,
+      "rows": [
+        {
+          "id": "S01",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S02",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S03",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S04",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S05",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S06",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S07",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S08",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S09",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S10",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S11",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S12",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S15",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S16",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "S17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S18",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S19",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "S20",
+          "expected": false,
+          "actual": false
+        }
+      ]
+    }
+  },
+  "writing": {
+    "Q": {
+      "tp": 0,
+      "tn": 12,
+      "fp": 0,
+      "fn": 12,
+      "precision": null,
+      "recall": 0,
+      "accuracy": 0.5,
+      "rows": [
+        {
+          "id": "N01",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N02",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N03",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N04",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N05",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N06",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N07",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N08",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N09",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N10",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N11",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N12",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N15",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N16",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N18",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N19",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N20",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N21",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N22",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N23",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N24",
+          "expected": false,
+          "actual": false
+        }
+      ]
+    },
+    "R": {
+      "tp": 10,
+      "tn": 3,
+      "fp": 9,
+      "fn": 2,
+      "precision": 0.5263157894736842,
+      "recall": 0.8333333333333334,
+      "accuracy": 0.5416666666666666,
+      "rows": [
+        {
+          "id": "N01",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N02",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N03",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N04",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N05",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N06",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N07",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N08",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N09",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N10",
+          "expected": true,
+          "actual": false
+        },
+        {
+          "id": "N11",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N12",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N15",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N16",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N17",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N18",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N19",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N20",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N21",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N22",
+          "expected": false,
+          "actual": true
+        },
+        {
+          "id": "N23",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N24",
+          "expected": false,
+          "actual": true
+        }
+      ]
+    },
+    "S": {
+      "tp": 12,
+      "tn": 12,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "accuracy": 1,
+      "rows": [
+        {
+          "id": "N01",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N02",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N03",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N04",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N05",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N06",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N07",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N08",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N09",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N10",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N11",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N12",
+          "expected": true,
+          "actual": true
+        },
+        {
+          "id": "N13",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N14",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N15",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N16",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N17",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N18",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N19",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N20",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N21",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N22",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N23",
+          "expected": false,
+          "actual": false
+        },
+        {
+          "id": "N24",
+          "expected": false,
+          "actual": false
+        }
+      ]
+    }
+  },
+  "reveal": {
+    "source": {
+      "Q": "V6 contract alone",
+      "R": "V7 source gate"
+    },
+    "writing": {
+      "Q": "V6",
+      "R": "Mzupan rule adapter",
+      "S": "V7"
+    }
+  },
+  "priorWriting": {
+    "tp": 20,
+    "tn": 20,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "accuracy": 1,
+    "rows": [
+      {
+        "id": "W01",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W02",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W03",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W04",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W05",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W06",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W07",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W08",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W09",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W10",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W11",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W12",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "W13",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W14",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W15",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W16",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W17",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W18",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W19",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W20",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W21",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W22",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W23",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "W24",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H01",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H02",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H03",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H04",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H05",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H06",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H07",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H08",
+        "expected": true,
+        "actual": true
+      },
+      {
+        "id": "H09",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H10",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H11",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H12",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H13",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H14",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H15",
+        "expected": false,
+        "actual": false
+      },
+      {
+        "id": "H16",
+        "expected": false,
+        "actual": false
+      }
+    ]
+  },
+  "originalWritingTests": 22
+}

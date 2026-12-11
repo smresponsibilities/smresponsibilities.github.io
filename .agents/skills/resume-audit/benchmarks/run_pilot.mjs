@@ -1,0 +1,11 @@
+import {readFileSync} from 'node:fs';
+import {pilot} from './detector_pilot.mjs';
+import {inspectWriting} from '../writing.mjs';
+import {createHash} from 'node:crypto';
+const [mz,ch,set='frozen-probes.json']=process.argv.slice(2);
+if(!mz||!ch||!['frozen-probes.json','holdout-probes.json'].includes(set))throw Error('Supply local pinned upstream lint.py and validate_resume.py and optional fixture name');
+const raw=p=>readFileSync(p);
+const gitBlob=b=>createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+const a=raw(mz),b=raw(ch);
+if(gitBlob(a)!=='de32bfc5c012ac62699f79be3c36f1ec13753194'||gitBlob(b)!=='31f66f3bdee28627832906c33b35dcabd871d208')throw Error('Reference blob mismatch');
+console.log(JSON.stringify(pilot(JSON.parse(raw(new URL('./'+set,import.meta.url))),inspectWriting,raw(new URL('../scripts/pdf_check.py',import.meta.url)).toString(),a.toString(),b.toString()),null,2));
