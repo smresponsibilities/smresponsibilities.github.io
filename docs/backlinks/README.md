@@ -300,3 +300,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 160 — 2,000-record milestone and distribution policy](batch-160-2000-record-milestone-and-distribution-policy.md): twelve retrieved source screens, WinGet automatic import, three conditional forms and reciprocal/scope exclusions; 2,000 research records.
 
 - [Batch 161 — SaaS and French OSS inventory screening](batch-161-saas-and-french-oss-inventory.md): ten new screens, first-party eligibility, stale intake and dedup reconciliation; 2,010 research records.
+
+- [Batch 162 — European software and publisher eligibility](batch-162-european-software-eligibility.md): ten native screens, conditional free OSS route, seven geographic exclusions and inventory pagination limitation; 2,020 research records.
