@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   archive:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -78,7 +78,7 @@ jobs:
           name: archive-${{ matrix.width }}
           path: evidence
   references:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     strategy:
       fail-fast: false
