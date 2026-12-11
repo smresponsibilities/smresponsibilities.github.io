@@ -280,3 +280,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 150 — Inventory cross-screening](batch-150-inventory-cross-screening.md): ten routes, OSS Software/DevHunt grouping, independent editorial and scope exclusions; 1,906 research records.
 
 - [Batch 151 — Specialist inventory policy screening](batch-151-specialist-inventory-policy.md): nine new routes, R713 dedup, genuine beta intake and paid/eligibility exclusions; 1,915 research records.
+
+- [Batch 152 — Additional inventory qualification](batch-152-additional-inventory-qualification.md): four new policy screens, root-domain restriction, geographic eligibility and editorial scope; 1,919 research records.
