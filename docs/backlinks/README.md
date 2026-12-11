@@ -336,3 +336,9 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 
 - [Updated evidence ledger](batch-175-listing-and-closure-verification.json): all 23 merged PRs have current default-branch source entries; MobinX manually accepted a closed PR, making 24 accepted project/receipt records. Seven closed unmerged PR discussions reviewed. Use this ledger with batch 174 for deduplication.
 - Direct website references recovered in Build with Claude and AIAnytime Markdown; WinGet includes homepage URLs in package metadata, not necessarily rendered anchors. No raw HTML rel/indexing verification or newly acquired backlink claimed. Next: reconcile publisher aliases and check rendered public links where available.
+
+
+## Batch 176 — open PR and rendered anchor audit (2026-12-11)
+
+- [Open PR and anchor evidence](batch-176-open-pr-and-anchor-audit.json): 43 open submissions screened, 11 nonzero-comment discussion timelines reviewed; Awesome Chrome formatting correction independently confirmed. No extra pings needed immediately.
+- Reconciled 56 repositories against strict master IDs and verified one additional gallery alias (R071); distinguish Chocolatey ecosystem from intake route and generic name collisions. Four existing direct website anchors verified in extracted HTML, all nofollow. Master remains unchanged. Next: inspect zero-comment PR checks/reviews, remaining repository aliases and independent listing pages; no acquisition or indexing claim.
