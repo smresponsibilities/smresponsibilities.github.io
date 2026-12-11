@@ -288,3 +288,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 154 — Industrial and legacy software catalogs](batch-154-industrial-and-legacy-software.md): nine routes, free editorial and PAD forms, legacy inventory checks; 1,938 research records.
 
 - [Batch 155 — Legacy PAD catalog reconciliation](batch-155-legacy-pad-catalog-reconciliation.md): ten routes, two live conditional forms, stale inventory exclusions and retrieval blockers; 1,948 research records.
+
+- [Batch 156 — International software publisher intake](batch-156-international-software-publisher-intake.md): ten routes, five native intakes, Internet Info ownership grouping; 1,958 research records.
