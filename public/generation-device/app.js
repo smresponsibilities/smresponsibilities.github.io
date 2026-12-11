@@ -3,16 +3,18 @@ import {devices as classic} from './assets/classic.js?v=58.0';
 import {devices as middle} from './assets/middle.js?v=58.0';
 import {devices as rotom} from './assets/rotom.js?v=58.0';
 import {sections,initial,reduce} from './content.js?v=89.0';
-import {createDevice,exportAsset} from './renderer.js?v=64.0';
+import {createDevice,exportAsset,controlDescriptions} from './renderer.js?v=65.0';
 import {createEffects} from './effects.js?v=59.0';
+import {profileEntry} from './profile-entry.js?v=1';
 
 const $=id=>document.getElementById(id);
-const catalog=[kanto,...classic,...middle,...rotom].filter(device=>device.generation!=='IV-r');
+const params=new URLSearchParams(location.search);
+const catalog=[kanto,...classic,...middle,...rotom].filter(device=>device.generation!=='IV-r'||params.get('dexRemake')==='1');
 const order=['I','II','III','IV','IV-r','V','VI','VII','VIII','IX'];
 catalog.sort((a,b)=>order.indexOf(a.generation)-order.indexOf(b.generation));
-const params=new URLSearchParams(location.search);
 let device=catalog.find(d=>d.id===(params.get('pokedexgen')||params.get('gen')))||(matchMedia('(max-width:700px)').matches?catalog.find(d=>d.id==='scarlet-violet'):kanto);
-let state=initial(),progress=params.get('open')==='0'?0:1,settled=progress,renderer,frame=0,drag=null,readerWanted=matchMedia('(max-width:700px)').matches,lastAction='Ready',accepted=0;
+const entry=profileEntry(params,device,initial,reduce);
+let state=entry.state,progress=params.get('open')==='0'?0:1,settled=progress,renderer,frame=0,drag=null,readerWanted=params.get('dexReader')==='1'||matchMedia('(max-width:700px)').matches,lastAction=entry.label,accepted=entry.action?1:0;
 let effects=null;
 let rosterSnapshot='';
 let slideTravel=0;
@@ -130,7 +132,7 @@ $('toggle').addEventListener('click',()=>{cancelDrag();settle(settled?0:1);});
 $('power').addEventListener('click',()=>dispatch('power'));
 $('reader-toggle').addEventListener('click',()=>{readerWanted=!readerWanted;syncAvailability();});
 $('reader-content').addEventListener('click',handleContent);
-$('reader-controls').innerHTML=Object.entries(actionLabels).map(([action,label])=>`<button data-action="${action}" data-tooltip="${label} portfolio selection">${label}</button>`).join('');
+$('reader-controls').innerHTML=Object.entries(actionLabels).map(([action,label])=>`<button data-action="${action}" data-tooltip="${label}" data-tooltip-detail="${esc(controlDescriptions[action])}">${label}</button>`).join('');
 $('reader-controls').addEventListener('click',handleContent);
 $('assets-toggle').addEventListener('click',()=>{const show=$('asset-panel').hidden;if(show)mountAssets();$('asset-panel').hidden=!show;$('assets-toggle').setAttribute('aria-expanded',String(show));if(show)$('asset-panel').scrollIntoView({behavior:reduced()?'instant':'smooth',block:'start'});});
 $('reduce-motion').addEventListener('change',()=>{cancelDrag();settle(settled,false);});
@@ -213,7 +215,7 @@ function select(next){
     }
   }
   $('asset-grid').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gen===device.id)));
-  const url=new URL(location.href);url.searchParams.set('pokedexgen',device.id);url.searchParams.delete('gen');history.replaceState(null,'',url);
+  const url=new URL(location.href);url.searchParams.set('pokedexgen',device.id);url.searchParams.delete('gen');if(changing){url.searchParams.delete('dexControl');url.searchParams.delete('dexAction');url.searchParams.delete('dexEffect');}history.replaceState(null,'',url);
   lastStageWidth=0;renderContent(false);position(settled);resize();
 }
 $('generations').addEventListener('click',e=>{const id=e.target.closest('[data-gen]')?.dataset.gen;if(id){hideTooltip();select(catalog.find(d=>d.id===id));}});
@@ -247,6 +249,13 @@ function mountAssets(){
 $('asset-grid').addEventListener('click',e=>{const id=e.target.closest('[data-gen]')?.dataset.gen;if(id){hideTooltip();select(catalog.find(d=>d.id===id));$('stage').scrollIntoView({behavior:'instant',block:'center'});}});
 $('download').addEventListener('click',()=>{const blob=new Blob([exportAsset(device)],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`${device.id}-open.svg`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 select(device);
+// Effect links are allowlisted and respect the renderer's disabled/reduced-motion state.
+const profileEffect=params.get('dexEffect');
+const allowedEffects=['device-effect','rotom-react','rotom-curious','rotom-surprised','pause-motion'];
+if(params.get('open')!=='0'&&allowedEffects.includes(profileEffect)){
+  const button=$('effect-controls').querySelector('#'+profileEffect);
+  if(button&&!button.disabled)button.click();
+}
 document.documentElement.classList.add('dex-ready');
 window.dispatchEvent(new CustomEvent('dex:ready'));
 refreshRoster();
