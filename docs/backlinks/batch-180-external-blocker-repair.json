@@ -1,0 +1,52 @@
+{
+  "batch": 180,
+  "as_of": "2026-12-11",
+  "prior_ledger_blob": "d70071edaae54a1232cdef11204d223dd086b55b",
+  "master_register_blob": "11d155b763956ecbd9a73a13e4b9dbd489fa83d8",
+  "scope": "Actual repair on existing author fork plus fresh WinGet mergeability check. No upstream merge, new submission, backlink acquisition or CI success claimed.",
+  "repairs": [
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "fork": "smresponsibilities/Mcp-hq-awesome-mcp-servers",
+      "branch": "add-diypets",
+      "old_head": "8ebaaaee40081504e3964346f6787fab193a9310",
+      "commits": [
+        "221b5d93d7df9911f038a60c6aeff5a7851fb50f",
+        "ab95b6b9321ed8791a26e423efc68d2c85df4758"
+      ],
+      "finding": "Optional install metadata cargo/diypets generated invalid cargo diypets launch command and local client config. Schema accepts single-token package and enumerated command, cannot express installed diypets binary with mcp argument. Removed optional metadata and one corresponding generated line. Upstream docs remain authoritative.",
+      "correct_install": "cargo install diypets --locked",
+      "correct_launch": "diypets mcp",
+      "files": [
+        "data/servers.json",
+        "llms-full.txt"
+      ],
+      "validation": {
+        "records_preserved": 1282,
+        "unrelated_records_changed": 0,
+        "remote_readback": true,
+        "compare_changes": "5 deletions across 2 files",
+        "mergeable": true,
+        "full_generator_and_tests_rerun": false
+      },
+      "workflow": {
+        "id": 48845091206,
+        "url": "https://github.com/mcpHQ/awesome-mcp-servers/actions/runs/48845091206",
+        "conclusion": "action_required"
+      },
+      "limitations": "Attempted to clarify PR body; upstream update returned 403. Original reported validation predates fix. New CI requires action; precise cause unverified."
+    }
+  ],
+  "rechecks": [
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "head": "751f132de4afb19bb351d0586ddace5534c2405e",
+      "previous_mergeable": false,
+      "current_mergeable": true,
+      "branch_modified": false,
+      "action": "Wait for moderator approval; no conflict repair warranted by current snapshot."
+    }
+  ],
+  "new_submissions": 0,
+  "new_acquisitions": 0
+}

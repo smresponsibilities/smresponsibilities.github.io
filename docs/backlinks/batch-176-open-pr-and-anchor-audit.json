@@ -1,0 +1,858 @@
+{
+  "batch": 176,
+  "as_of": "2026-12-11",
+  "prior_ledger_blob": "0771d91ad5443e5679543cf87d537470862638b6",
+  "master_register_blob": "11d155b763956ecbd9a73a13e4b9dbd489fa83d8",
+  "counts": {
+    "open": 43,
+    "discussions_inspected": 11,
+    "repository_count": 56,
+    "strict_repositories": 8,
+    "confirmed_additional_aliases": 1,
+    "rendered_anchors": 4,
+    "followed_anchors": 0
+  },
+  "scope": "Open PR search, all nonzero-comment discussions, strict repository matching plus limited alias checks, extracted HTML anchors. No new acquisitions or submissions. No claim of exhaustive inline review or CI checks, indexing, or full ownership dedup.",
+  "open_receipts": [
+    {
+      "receipt": "https://github.com/nikhilsbuilds/Cool-GitHub-Profile-README/pull/25",
+      "title": "Add Shivam Mahajan to Game Mode",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-10T22:25:03Z",
+      "discussion_inspected": true,
+      "finding": "Automated reviews no issues",
+      "evidence": "https://github.com/nikhilsbuilds/Cool-GitHub-Profile-README/pull/25#pullrequestreview-6289412744",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/guilyx/awesome-github-pages-portfolios/pull/37",
+      "title": "Add Shivam Mahajan's portfolio",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T22:19:41Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/guilyx/awesome-github-pages-portfolios/pull/37",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/MaxRohowsky/best-github-profile-readme/pull/36",
+      "title": "Add Shivam Mahajan's profile README",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T22:09:05Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/MaxRohowsky/best-github-profile-readme/pull/36",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1947",
+      "title": "Add Shivam Mahajan to Game Mode",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T22:07:58Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1947",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/xyNNN/awesome-chrome/pull/304",
+      "title": "Add OmniScrobbler to Productivity",
+      "reported_issue_comments": 2,
+      "updated_at": "2026-12-11T10:51:54Z",
+      "discussion_inspected": true,
+      "finding": "Maintainer requested URL text formatting; author replied; actual current patch verified corrected, mergeable at b2468025084df7b7f93e00f9383ad612597c2c40; await review.",
+      "evidence": "https://github.com/xyNNN/awesome-chrome/pull/304#issuecomment-7614061423",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/johnjago/awesome-free-software/pull/192",
+      "title": "Add OmniScrobbler to Utilities",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T18:25:39Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/johnjago/awesome-free-software/pull/192",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/jnguyen1098/awesome-lastfm/pull/31",
+      "title": "Add OmniScrobbler music pilot to Scrobblers",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T17:53:34Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/jnguyen1098/awesome-lastfm/pull/31",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/136",
+      "title": "Add OmniScrobbler to Utilities",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T16:32:58Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/cuongtk8/awesome-linux-apps/pull/136",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/153",
+      "title": "Add omniscrobbler",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T16:32:36Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/kritagyadubey/awesome-tools/pull/153",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1853",
+      "title": "Add OmniScrobbler project",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T16:27:44Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/opensource-observer/oss-directory/pull/1853",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/31",
+      "title": "Add Clickless to System Utility",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T00:26:47Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/wflixu/macOS-Apps/pull/31",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/33",
+      "title": "Add Clickless to Applications",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T00:26:29Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/sraodev/awesome-macOS/pull/33",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "title": "New package: smresponsibilities.clickless version 0.1.3",
+      "reported_issue_comments": 3,
+      "updated_at": "2026-12-11T11:32:28Z",
+      "discussion_inspected": true,
+      "finding": "Moderator approval required; wait.",
+      "evidence": "https://github.com/microsoft/winget-pkgs/pull/502029#issuecomment-7619024785",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/134",
+      "title": "Add Clickless to Utilities",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T00:10:53Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/cuongtk8/awesome-linux-apps/pull/134",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/4",
+      "title": "Add Clickless to Other Cool Apps",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-10T00:10:39Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ishandutta2007/Awesome-Rust/pull/4",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/awesome-rust-com/awesome-rust/pull/152",
+      "title": "Add smresponsibilities/clickless",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-09T17:31:14Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/awesome-rust-com/awesome-rust/pull/152",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Companions-AI-Avatars/pull/2",
+      "title": "Add DIYPets to Open-Source GitHub Projects",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T12:57:55Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ishandutta2007/Awesome-Desktop-Companions-AI-Avatars/pull/2",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/132",
+      "title": "Add Clickless pointer navigation to Windows utilities and regenerate catalog",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-10T14:47:59Z",
+      "discussion_inspected": true,
+      "finding": "Author already requested review; no maintainer response in returned discussion.",
+      "evidence": "https://github.com/kritagyadubey/awesome-tools/pull/132#issuecomment-7589889302",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ivishnuraj/awesome-mcp-servers/pull/35",
+      "title": "Add DIYPets to Developer Tools & Infrastructure",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T11:06:22Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ivishnuraj/awesome-mcp-servers/pull/35",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/Rohianon/awesome-mcp-servers/pull/55",
+      "title": "Add DIYPets to Developer Tools",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T11:05:17Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/Rohianon/awesome-mcp-servers/pull/55",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1851",
+      "title": "Add diypets project",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-08T12:33:35Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/opensource-observer/oss-directory/pull/1851",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1850",
+      "title": "Add Clickless (clickless-smresponsibilities)",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T10:07:42Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/opensource-observer/oss-directory/pull/1850",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/BrethofAI/awesome-mcp-servers/pull/169",
+      "title": "Add diypets to Specialised / Vertical",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T09:49:40Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/BrethofAI/awesome-mcp-servers/pull/169",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/3",
+      "title": "Add DIYPets to Other Cool Apps",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T09:49:57Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ishandutta2007/Awesome-Rust/pull/3",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/131",
+      "title": "Add DIYPets to Desktop Customization",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-07T09:50:14Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/cuongtk8/awesome-linux-apps/pull/131",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/guyzyl/awesome-macos-apps/pull/70",
+      "title": "Add DIYPets to Utilities",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-08T12:34:22Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/guyzyl/awesome-macos-apps/pull/70",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/30",
+      "title": "Add DIYPets to Applications",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-06T18:56:55Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/sraodev/awesome-macOS/pull/30",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/27",
+      "title": "Add DIYPets to System Utility",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-06T18:57:20Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/wflixu/macOS-Apps/pull/27",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/Kilo-Org/kilo-marketplace/pull/997",
+      "title": "Add diypets - local desktop pet MCP server (Rust)",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-09T21:52:10Z",
+      "discussion_inspected": true,
+      "finding": "Author already requested review and reported tests; no independent test rerun.",
+      "evidence": "https://github.com/Kilo-Org/kilo-marketplace/pull/997#issuecomment-7567002923",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/DhanushNehru/awesome-mcp-servers/pull/240",
+      "title": "Add DIYPets - local desktop pet MCP server (Rust)",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-06T18:58:32Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/DhanushNehru/awesome-mcp-servers/pull/240",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions/pull/1",
+      "title": "Add DIYPets - cross-platform Rust desktop pet with MCP agent control",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-06T18:59:03Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions/pull/1",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/JustInCache/awesome-mcp-collection/pull/124",
+      "title": "Add: DIYPets - Platform-Specific",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-11T10:38:01Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/JustInCache/awesome-mcp-collection/pull/124",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1577",
+      "title": "Add DIYPets to Developer Productivity Tools",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-06T19:00:06Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1577",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "title": "Add DIYPets (Rust desktop mascot engine with MCP server)",
+      "reported_issue_comments": 2,
+      "updated_at": "2026-12-11T10:47:21Z",
+      "discussion_inspected": true,
+      "finding": "Author requested review twice, latest Dec 11; reported release and acceptance tests; no additional ping.",
+      "evidence": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329#issuecomment-7617963172",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/639",
+      "title": "Add: Clickless",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-09T21:52:56Z",
+      "discussion_inspected": true,
+      "finding": "Author already requested review.",
+      "evidence": "https://github.com/Axorax/awesome-free-apps/pull/639#issuecomment-7567021368",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/206",
+      "title": "Add Clickless to Utilities",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-09T21:53:14Z",
+      "discussion_inspected": true,
+      "finding": "Author already requested review.",
+      "evidence": "https://github.com/thechampagne/awesome-windows/pull/206#issuecomment-7567029153",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/205",
+      "title": "Add DIYPets",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-03T21:37:46Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/thechampagne/awesome-windows/pull/205",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/638",
+      "title": "Add: DIYPets",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-03T21:37:11Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/Axorax/awesome-free-apps/pull/638",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/DasterProkio/awesome-ai-companion/pull/120",
+      "title": "Add DIYPets desktop mascot engine",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-09T11:45:23Z",
+      "discussion_inspected": true,
+      "finding": "Author already requested review.",
+      "evidence": "https://github.com/DasterProkio/awesome-ai-companion/pull/120#issuecomment-7549915153",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/RoggeOhta/awesome-codex-cli/pull/698",
+      "title": "Add diypets to GUI & Desktop Apps",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-02T13:38:26Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/RoggeOhta/awesome-codex-cli/pull/698",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/StaryMoon/awesome-desktop-pets/pull/4",
+      "title": "Add diypets to AI and Coding Pets",
+      "reported_issue_comments": 1,
+      "updated_at": "2026-12-05T20:08:36Z",
+      "discussion_inspected": true,
+      "finding": "Author requested workflow approval; no reply in returned discussion.",
+      "evidence": "https://github.com/StaryMoon/awesome-desktop-pets/pull/4#issuecomment-7444565536",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/alterhq/awesome-codex-pets-projects/pull/6",
+      "title": "Add DIYPets desktop companion",
+      "reported_issue_comments": 0,
+      "updated_at": "2026-12-04T21:14:28Z",
+      "discussion_inspected": false,
+      "finding": "Zero issue comments reported; inline reviews and checks not individually inspected.",
+      "evidence": "https://github.com/alterhq/awesome-codex-pets-projects/pull/6",
+      "action": "No immediate duplicate submission or ping."
+    },
+    {
+      "receipt": "https://github.com/punkpeye/awesome-mcp-servers/pull/21479",
+      "title": "Add diypets to Gaming section",
+      "reported_issue_comments": 2,
+      "updated_at": "2026-12-09T11:11:43Z",
+      "discussion_inspected": true,
+      "finding": "Glama bot requested evaluation; author reports completed evaluation, backlink and passing checks; current score/checks not independently rerun.",
+      "evidence": "https://github.com/punkpeye/awesome-mcp-servers/pull/21479#issuecomment-7458737183",
+      "action": "No immediate duplicate submission or ping."
+    }
+  ],
+  "repository_reconciliation": [
+    {
+      "repository": "nikhilsbuilds/Cool-GitHub-Profile-README",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "guilyx/awesome-github-pages-portfolios",
+      "strict_candidate_ids": [],
+      "additional": [
+        {
+          "id": "R071",
+          "relationship": "confirmed same project: site links repository and repository links site",
+          "evidence": "https://guilyx.github.io/awesome-github-pages-portfolios/"
+        }
+      ],
+      "classification": "confirmed_alias"
+    },
+    {
+      "repository": "emmabostian/developer-portfolios",
+      "strict_candidate_ids": [
+        "R286"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "MaxRohowsky/best-github-profile-readme",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "roypriyanshu02/awesome-github-profile-readme",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "abhisheknaiidu/awesome-github-profile-readme",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "xyNNN/awesome-chrome",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "johnjago/awesome-free-software",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "jnguyen1098/awesome-lastfm",
+      "strict_candidate_ids": [
+        "R2101"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "cuongtk8/awesome-linux-apps",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "kritagyadubey/awesome-tools",
+      "strict_candidate_ids": [
+        "R192"
+      ],
+      "additional": [
+        {
+          "id": "R1725",
+          "relationship": "name collision only; ownership not established"
+        }
+      ],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "opensource-observer/oss-directory",
+      "strict_candidate_ids": [
+        "R1442"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "wflixu/macOS-Apps",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "sraodev/awesome-macOS",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "abordage/awesome-mac",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "jaywcjlove/awesome-mac",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "microsoft/winget-pkgs",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ishandutta2007/Awesome-Rust",
+      "strict_candidate_ids": [],
+      "additional": [
+        {
+          "id": "R1079",
+          "relationship": "name collision only; do not merge distinct repositories"
+        }
+      ],
+      "classification": "unconfirmed_name_collision"
+    },
+    {
+      "repository": "awesome-rust-com/awesome-rust",
+      "strict_candidate_ids": [],
+      "additional": [
+        {
+          "id": "R1079",
+          "relationship": "name collision only; do not merge distinct repositories"
+        }
+      ],
+      "classification": "unconfirmed_name_collision"
+    },
+    {
+      "repository": "davepoon/buildwithclaude",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "tolkonepiu/best-of-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ishandutta2007/Awesome-Desktop-Companions-AI-Avatars",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ivishnuraj/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "Rohianon/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "fithisux/awesome-windows-foss",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "edo-zhou/awesome-gpui",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "BrethofAI/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "zed-industries/awesome-gpui",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "guyzyl/awesome-macos-apps",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "Kilo-Org/kilo-marketplace",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "DhanushNehru/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "JustInCache/awesome-mcp-collection",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ai-for-developers/awesome-ai-coding-tools",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "mcpHQ/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "erikw/vim-keybindings-everywhere-the-ultimate-list",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "Axorax/awesome-free-apps",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "thechampagne/awesome-windows",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "jaywcjlove/awesome-rust-apps",
+      "strict_candidate_ids": [
+        "R163"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "habitoai/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "asimawdah/awesome-rust-apps",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "DasterProkio/awesome-ai-companion",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "TensorBlock/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "MobinX/awesome-mcp-list",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "Sami-Uysal/awesome-open-ai-developer-tools",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "RoggeOhta/awesome-codex-cli",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "yzfly/Awesome-MCP-ZH",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "StaryMoon/awesome-desktop-pets",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "alterhq/awesome-codex-pets-projects",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "punkpeye/awesome-mcp-servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "chocolatey-community/chocolatey-packages",
+      "strict_candidate_ids": [],
+      "additional": [
+        {
+          "id": "R2090",
+          "relationship": "related ecosystem, distinct intake route; do not collapse",
+          "evidence": "https://github.com/chocolatey-community/chocolatey-packages/pull/2872#issuecomment-7349484182"
+        }
+      ],
+      "classification": "related_ecosystem"
+    },
+    {
+      "repository": "AIAnytime/Awesome-MCP-Servers",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "ScoopInstaller/Extras",
+      "strict_candidate_ids": [
+        "R2091"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "AZProductions/awesome-egui",
+      "strict_candidate_ids": [],
+      "additional": [],
+      "classification": "unmatched"
+    },
+    {
+      "repository": "rust-lang/this-week-in-rust",
+      "strict_candidate_ids": [
+        "R098"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    },
+    {
+      "repository": "rust-unofficial/awesome-rust",
+      "strict_candidate_ids": [
+        "R1079"
+      ],
+      "additional": [],
+      "classification": "strict_candidate"
+    }
+  ],
+  "rendered_anchors": [
+    {
+      "source": "https://github.com/emmabostian/developer-portfolios",
+      "href": "https://shivammahajan.com",
+      "rel": "nofollow",
+      "anchor": "Shivam Mahajan"
+    },
+    {
+      "source": "https://github.com/AIAnytime/Awesome-MCP-Servers",
+      "href": "https://shivammahajan.com/diypets/",
+      "rel": "nofollow",
+      "anchor": "Docs"
+    },
+    {
+      "source": "https://github.com/davepoon/buildwithclaude/tree/main/plugins/diypets",
+      "href": "https://shivammahajan.com/diypets/",
+      "rel": "nofollow",
+      "anchor": "Live sandbox"
+    },
+    {
+      "source": "https://mcp.aianytime.net",
+      "href": "https://shivammahajan.com/diypets/",
+      "rel": "nofollow noopener",
+      "anchor": "Docs",
+      "canonical": "https://mcp.aianytime.net/",
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1"
+    }
+  ],
+  "guilyx_current_own_anchor": "not found in sampled homepage; PR still open"
+}

@@ -1,0 +1,14 @@
+# Batch 38 — developer publications and showcases
+
+2026-12-09. First-party intake and examples checked. No submissions or acquisitions.
+
+- R271 [OMG! Ubuntu!](https://www.omgubuntu.co.uk/tip): Official news tip form invites Linux app coverage and project links; genuine new release/newsworthiness, native test and editorial discretion required. Status: editorial_hold.
+- R272 [It's FOSS](https://itsfoss.com/get-featured-on-its-foss/): Official feature intake; community submission explicitly prohibits link-building pitches (https://itsfoss.com/community-submission/). Only genuine reader-serving news or independent educational material; no SEO-driven pitch. Status: editorial_hold.
+- R273 [Rustacean Station](https://rustacean-station.org/): Official invitation for Rust podcast content; Feb 27 2026 Hopp episode links both founders' personal sites and gethopp.app; Oct 30 2026 migration episode links jonaskruckenberg.de. Raw rel unverified; no confirmed guest booking. Status: editorial_hold.
+- R274 [Rust Bytes](https://weeklyrust.substack.com/about): Project Spotlight active in Nov 2026 archive; published contact hello@rustbytes.com in July 20 issue; no dedicated project self-submission guarantee. https://weeklyrust.substack.com/p/rebuild-rust-in-milliseconds Status: editorial_hold.
+- R275 [LinuxCommunity.io](https://linuxcommunity.io/t/saturday-showcase-built-shared-by-members-this-week/8366): Community showcase explicitly invites member projects and desktop customization. Forum rules, account eligibility, raw rel and referral value unverified. Status: distribution_or_low_seo_priority.
+- R276 [Open App Scout (Open Apps)](https://github.com/tortuvshin/open-apps/blob/main/CONTRIBUTING.md): Official form or PR; app page links to upstream website with ref=openappscout.com. Optional badge offered; no mandatory reciprocity identified in excerpt. Need native catalog dedup, full rules, source homepage check and raw rel. Status: qualification_pending.
+- R277 [Web of Devs](https://webofdevs.com/about): Official login/Add Website; personal English site, HTTPS, mobile, under 2 seconds and iframe embeddability required. Actual direct anchor and existing own listing unverified. Status: qualification_pending.
+- R278 [ListOfWebsites](https://listofwebsites.net/submit/): Human-reviewed intake, permanent listing URL if accepted; payment cannot influence editorial verdict per policy, but exact fee and peer anchor unverified. Status: qualification_pending.
+
+Skipped existing channels: none. Already registered PersonalSit.es, One Person One Site, HN Personal Websites Directory and Blogscroll not counted again. Indie Hackers interview calls located were 4–7 years old; no current intake verified, not registered. Prioritize Open App Scout website destination and Web of Devs real portfolio gate. Editorial channels require real news, not link-building pitches. No raw rel verification. Accounting: 278 routes / 269 groups; zero READY.

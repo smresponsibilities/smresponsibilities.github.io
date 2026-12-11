@@ -1,0 +1,26 @@
+# Batch 63 — Free-policy and editorial screening
+
+Reviewed 2026-12-09 against frozen head 07e9c016b0cf1e6f4aa87c187da07e74826572d8. 14 newly screened research routes including exclusions and blocked candidates. No account creation, submissions, payments or acquired links.
+
+| Seed | ID | Channel / primary source | Findings | State |
+| --- | --- | --- | --- | --- |
+| S0582 | R890 | [Startup Stash](https://startupstash.com/get-listed/) | Official free application with editorial fit review over several weeks; paid tiers separate. Actual startup tool fit, free listing outbound attributes and native duplicate unverified. | qualification_pending |
+| S0553 | R891 | [Twelve Tools](https://twelve.tools/submit-your-tool) | Official free submission requires a homepage/footer backlink. Maker footer names Ramen Tools, Wired Business, FrogDR and 500.Tools; verify those links as publisher family evidence if already registered. | excluded_current_route |
+| S0592 | R892 | [Noonlaunch](https://noonlaunch.com/pricing) | Official free Standard launch no badge, reviewed queue, nofollow by default; only top three weekly earn followed link. Paid Premium $19 and Spotlight $49 guarantee followed links; no purchase or vote manipulation. | distribution_or_low_seo_priority |
+| S0581 | R893 | [EarlyHunt](https://earlyhunt.com/pricing) | Official $0 tier requires badge and nofollow by default, top three eligible for followed links. $29 paid guarantees followed link; do not pursue reciprocal or paid ranking route. | excluded_current_route |
+| S0614 | R894 | [ProductFame](https://productfame.com/products/submit) | Official four-step product submission; free account, genuine product assets and standard free queue, paid Basic guarantees followed link. Free rel and any badge requirements not established. | qualification_pending |
+| S0589 | R895 | [AgentHunter](https://www.agenthunter.io/pricing) | Official $0 AI agent listing requires backlink and is nofollow; paid listing advertises followed links. No reciprocal route and no false AI-agent eligibility. | excluded_current_route |
+| S0628 | R896 | [Saaspo](https://saaspo.com/launch) | Official gallery FAQ explicitly confirms free editorial website submissions and rejects paying solely to join feed. Real high-quality SaaS landing page needed; no guarantee of acceptance or followed link. | qualification_pending |
+| S0619 | R897 | [LaunchOnIt](https://launchon.it/pricing) | Official free tier permanent public product profile but outbound website backlink requires optional badge. Only genuine distribution benefit without reciprocal placement; no link claim. | distribution_or_low_seo_priority |
+| S0609 | R898 | [LaunchBoard](https://www.launchboard.dev/pricing) | Official free launches require badge; $19 paid single launch advertises permanent followed link. No purchase or reciprocal badge. | excluded_current_route |
+| S0608 | R899 | [Shipstry](https://shipstry.com/pricing) | Official Harbor plan free, one submission per month, nofollow link, best-effort review and scheduling from week +3; reciprocal badge unlocks followed link. Use no-badge path only if confirmed worthwhile. | distribution_or_low_seo_priority |
+| S0613 | R900 | [MakerHunt](https://makerhunt.io/pricing) | Official separate $0 nofollow plan without badge; other free plan requires badge, premium $29 guarantees followed link. Genuine AI/maker category eligibility still pending. | distribution_or_low_seo_priority |
+| S0564 | R901 | [TouchArcade](https://toucharcade.com/?p=328959) | Official closure announcement dated September 24, 2024, updated October 11; homepage still features closure notice. No active editorial intake established. | excluded_current_route |
+| S0607 | R902 | [TeachOnline](https://teachonline.ca/tools-trends/) | Official active online learning resources and teaching technology articles, including tools for learning; no public third-party software submission found. Genuine educational relevance only. | research_only |
+| S0624 | R903 | [JustHunt](https://justhunt.co/) | Direct retrieval only provides page title and external domain-rating badge; no actual form or terms available. Do not infer free submission from title. | execution_blocked |
+
+## Evidence limits
+
+Startup Stash's free application is selective, not guaranteed. Saaspo free gallery intake requires quality SaaS design. Twelve Tools footer explicitly identifies sibling maker sites; no ownership inference beyond the published wording. ProductFame standard free queue does not establish free followed status. Noonlaunch, Shipstry and MakerHunt explicitly distinguish nofollow tiers. EarlyHunt, AgentHunter and LaunchBoard require reciprocal placement on free plans. TouchArcade closure documented in 2024. JustHunt page unreadable; ArcticStartup, BetaKit and Tech.eu direct retrieval failed and remain unpromoted. No raw peer-anchor verification or submission actions. Skips: [].
+
+Accounting: 889 + 14 = 903 routes / 867 provisional groups / 242 active seeds. 29 preferred peer channels; 0 READY. States: {"qualification_pending":279,"owner_review":13,"distribution_or_low_seo_priority":87,"excluded_current_route":124,"editorial_hold":161,"research_only":215,"execution_blocked":21,"historical_accepted_unverified":1,"historical_submitted_unverified":2}.
