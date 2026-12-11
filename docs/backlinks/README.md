@@ -296,3 +296,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 158 — International intake and policy revalidation](batch-158-international-intake-and-policy-revalidation.md): ten new routes, three revalidations, two existing publisher groups reused; 1,978 research records.
 
 - [Batch 159 — Central European catalogs and software provenance](batch-159-central-europe-and-software-provenance.md): ten routes, four conditional intakes, Internet Info grouping and Softonic free policy revalidation; 1,988 research records.
+
+- [Batch 160 — 2,000-record milestone and distribution policy](batch-160-2000-record-milestone-and-distribution-policy.md): twelve retrieved source screens, WinGet automatic import, three conditional forms and reciprocal/scope exclusions; 2,000 research records.
