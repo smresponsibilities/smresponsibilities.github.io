@@ -306,3 +306,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 163 — Global software launch policy](batch-163-global-software-launch-policy.md): ten source screens, four conditional free candidates, explicit nofollow and reciprocal exclusions; 2,030 research records.
 
 - [Batch 164 — Maker directories and policy rechecks](batch-164-maker-directories-and-policy-rechecks.md): nine routes, eight new groups and three existing policy rechecks; 2,039 research records.
+
+- [Batch 165 — Website.Show inventory screening](batch-165-website-show-inventory-screening.md): six screened routes, paid-route exclusions, alias checks and partial inventory coverage; 2,045 research records.
