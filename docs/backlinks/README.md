@@ -294,3 +294,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 157 — International editorial and catalog policy](batch-157-international-editorial-and-catalog-policy.md): ten new routes, Software Informer login-policy correction, Japanese intake exclusion; 1,968 research records.
 
 - [Batch 158 — International intake and policy revalidation](batch-158-international-intake-and-policy-revalidation.md): ten new routes, three revalidations, two existing publisher groups reused; 1,978 research records.
+
+- [Batch 159 — Central European catalogs and software provenance](batch-159-central-europe-and-software-provenance.md): ten routes, four conditional intakes, Internet Info grouping and Softonic free policy revalidation; 1,988 research records.
