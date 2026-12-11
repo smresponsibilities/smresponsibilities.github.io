@@ -1,11 +1,7 @@
-# Sync approved portfolio entries to the native GitHub Dex
+# Sync approved portfolio entries to the original native GitHub Dex
 
-This workflow watches changes to the approved roster, identity, statistics, and project catalog on main. It sends the exact approved roster and source hashes to the profile repository's `feat/dex-optimized-review` branch. The profile repository validates the source snapshot against approved main and rebuilds both candidate variants. Pull request checks only validate; they never send unapproved content.
+Portfolio main changes to approved roster, identity, statistics and project catalog trigger validation and delivery of the exact roster and source hashes. The receiver on profile main verifies those inputs against approved history, then renders only the original layout and publishes only after graph and crop checks pass. No optimized layout is used.
 
-## One-time setup
+Merge profile [PR #7](https://github.com/smresponsibilities/smresponsibilities/pull/7) before this migration. The sender refuses to deliver unless the production receiver workflow exists. Keep the existing `DEX_SYNC_TOKEN` secret (Contents read/write on smresponsibilities/smresponsibilities); no new permission or token is needed. A manual workflow dispatch retries delivery; daily receiver reconciliation covers missed notifications. The previous PR #4 review branch is no longer a destination once this migration merges.
 
-Create a fine-grained personal access token restricted to `smresponsibilities/smresponsibilities`, with repository Contents read/write. In this portfolio repository, add an Actions repository secret named `DEX_SYNC_TOKEN`. No workflow, admin or broad account scope is necessary. Do not paste the token in issues or commits.
-
-Merge this PR after validation. The main push triggers the first notification. Use Actions → Sync approved portfolio entries to GitHub Dex → Run workflow on main to retry failed delivery. Identical source content is deduplicated except on explicit manual retries. The receiver checks approved source and refuses tampered notifications. Delivery success means the receiver was triggered, not that the 5,000-state build passed; inspect the profile repository's Expanded Dex source sync and review workflow.
-
-The destination is intentionally locked to PR #4's branch until the owner approves promotion. Coordinate receiver and sender migration before deleting that branch.
+Delivery success is not generation success: verify [profile receiver CI](https://github.com/smresponsibilities/smresponsibilities/actions/workflows/dex-portfolio-sync.yml) separately.
