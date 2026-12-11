@@ -318,3 +318,5 @@ Owner updated the goal after batch 67. Continue sequential IDs from the actual r
 - [Batch 169 — Free tool index policy screening](batch-169-free-tool-index-policy.md): eight screens, hosted-service scope, maintainer closure and FossTool discovery inventory; 2,078 research records.
 
 - [Batch 170 — FossTool publisher screening](batch-170-fosstool-publisher-screening.md): nine policy screens, eight new groups, closed and paid routes, package index limitations; 2,087 research records.
+
+- [Batch 171 — FossTool distribution and community policy](batch-171-fosstool-distribution-policy.md): seven screens, six new groups, package and community restrictions; 2,094 research records.
