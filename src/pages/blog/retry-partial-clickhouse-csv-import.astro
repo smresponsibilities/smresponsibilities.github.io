@@ -1,0 +1,37 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const title = 'How to Retry a Partial ClickHouse CSV Import';
+const description = 'Reproduce a lost acknowledgement after a CSV batch is committed, then compare a blind retry with replaying the same stable batch ID.';
+const example = `import assert from 'node:assert/strict';
+const rows = [];
+const committed = new Set();
+function insert(id, batch, loseAck = false) {
+  if (!committed.has(id)) {
+    rows.push(...batch);
+    committed.add(id);
+  }
+  if (loseAck) throw new Error('acknowledgement lost');
+}
+assert.throws(() => insert('file-a:1', [101, 102], true));
+insert('file-a:1', [101, 102]);
+insert('file-a:2', [103]);
+assert.deepEqual(rows, [101, 102, 103]);`;
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, url, datePublished: '2026-12-12', author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href } };
+---
+<EditorialShell title={title} heading={title} description={description} eyebrow="Engineering notes / Data pipelines" structuredData={article}
+  intro="If a CSV upload times out after sending a batch, the server may already have written the rows. Before restarting the import, check which batches are present and how the destination handles retries.">
+  <a slot="actions" href="/projects/clickhouse-ingestion/">View the CSV tool</a>
+  <a slot="actions" href="/resume/">View résumé</a>
+  <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-12">December 12, 2026</time></p>
+  <section>
+    <h2>Reproduce the lost acknowledgement</h2>
+    <p>In this Node.js fixture the first batch commits, but the caller sees an error. Retrying the identical batch ID leaves three rows after the second batch. Change the retry ID to <code>file-a:retry</code> and the assertion fails because the first two rows appear twice.</p>
+    <pre><code>{example}</code></pre>
+  </section>
+  <section>
+    <h2>Check how the real ClickHouse table retries</h2>
+    <p>The fixture uses an in-memory set to explain the failure. For a real import, check the destination table engine, deduplication settings and window, and whether the client resends the same data and boundaries. A timeout can leave the write outcome unknown. Test an interruption in a disposable table and reconcile by record key before trusting a replay.</p>
+    <p>The current <a href="/projects/clickhouse-ingestion/">CSV tool</a> groups rows for insertion. The fixture illustrates a possible retry contract for that path. See <a href="https://clickhouse.com/docs/concepts/features/operations/insert/deduplicating-inserts-on-retries">ClickHouse’s retry documentation</a> and the <a href="/blog/best-way-to-validate-data-pipeline/">pipeline reconciliation example</a>.</p>
+  </section>
+</EditorialShell>
