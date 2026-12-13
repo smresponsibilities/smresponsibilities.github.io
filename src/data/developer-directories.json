@@ -1,0 +1,159 @@
+[
+  {
+    "title": "Developer Portfolios",
+    "repo": "awesome-indian-developer-portfolios",
+    "description": "Personal websites worth studying for design and engineering.",
+    "tags": [
+      "portfolio",
+      "developer-portfolio",
+      "india",
+      "curated-list"
+    ],
+    "group": "Community and software",
+    "status": "In development"
+  },
+  {
+    "title": "Underrated Projects",
+    "repo": "awesome-underrated-indian-projects",
+    "description": "Licensed software from Indian developers, admitted below 100 stars.",
+    "tags": [
+      "open-source",
+      "india",
+      "developer-tools",
+      "curated-list"
+    ],
+    "group": "Community and software",
+    "status": "In development"
+  },
+  {
+    "title": "GitHub Profiles",
+    "repo": "awesome-indian-github-profiles",
+    "description": "Creative profile READMEs and presentation techniques.",
+    "tags": [
+      "github-profile",
+      "github-profile-readme",
+      "india",
+      "curated-list"
+    ],
+    "group": "Community and software",
+    "status": "In development"
+  },
+  {
+    "title": "Desktop Apps",
+    "repo": "awesome-indian-desktop-apps",
+    "description": "Installable desktop software, platforms and distribution.",
+    "tags": [
+      "desktop-app",
+      "desktop-apps",
+      "india",
+      "software-directory"
+    ],
+    "group": "Community and software",
+    "status": "In development"
+  },
+  {
+    "title": "Accessibility Tools",
+    "repo": "awesome-indian-accessibility-tools",
+    "description": "Assistive technology and accessibility tools with documented use and availability.",
+    "tags": [
+      "accessibility",
+      "assistive-technology",
+      "india",
+      "software-directory"
+    ],
+    "group": "Community and software",
+    "status": "In development"
+  },
+  {
+    "title": "Chitkara Projects",
+    "repo": "awesome-chitkara-projects",
+    "description": "Student, alumni and faculty projects from Chitkara University.",
+    "tags": [
+      "awesome",
+      "awesome-list",
+      "chitkara",
+      "hackathon",
+      "student-projects"
+    ],
+    "group": "Community and software",
+    "status": "Existing project · review underway"
+  },
+  {
+    "title": "Mouseless Navigation",
+    "repo": "awesome-mouseless",
+    "description": "System-wide keyboard-driven navigation tools across operating systems.",
+    "tags": [
+      "keyboard-navigation",
+      "mouseless",
+      "accessibility",
+      "productivity"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  },
+  {
+    "title": "Developer Billing",
+    "repo": "india-dev-billing-matrix",
+    "description": "Product-level payment, invoicing, tax and residency evidence for India.",
+    "tags": [
+      "india",
+      "cloud-computing",
+      "payments",
+      "developer-tools"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  },
+  {
+    "title": "Home Assistant India",
+    "repo": "india-home-assistant",
+    "description": "Smart-home compatibility by device model, firmware and integration.",
+    "tags": [
+      "home-assistant",
+      "india",
+      "smart-home",
+      "home-automation"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  },
+  {
+    "title": "ISP Networking India",
+    "repo": "india-isp-networking-matrix",
+    "description": "Dated evidence on broadband, IPv6, CGNAT and connectivity.",
+    "tags": [
+      "india",
+      "networking",
+      "ipv6",
+      "broadband"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  },
+  {
+    "title": "Developer Resumes",
+    "repo": "awesome-indian-developer-resumes",
+    "description": "Opt-in, redacted resume examples and editorial reviews.",
+    "tags": [
+      "india",
+      "resume",
+      "developer-career",
+      "curated-list"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  },
+  {
+    "title": "Browser Extensions",
+    "repo": "awesome-indian-browser-extensions",
+    "description": "Source-backed extension discovery with permissions and privacy evidence.",
+    "tags": [
+      "browser-extension",
+      "india",
+      "open-source",
+      "curated-list"
+    ],
+    "group": "Tools and technical reference",
+    "status": "In development"
+  }
+]

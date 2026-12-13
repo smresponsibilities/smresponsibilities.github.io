@@ -26,7 +26,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: node --test tests/project-card-visuals.test.mjs
+      - run: node --test tests/project-card-visuals.test.mjs tests/developer-directories.test.mjs
       - run: npm run build
       - run: npx playwright-core install --with-deps chromium
       - name: Verify rendered cards
@@ -39,6 +39,7 @@ jobs:
             sleep 1
           done
           curl -fsS http://127.0.0.1:4321/projects/ > /dev/null
+          node tests/developer-directories-browser.mjs
           node tests/project-card-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
@@ -46,6 +47,7 @@ jobs:
           name: project-card-browser-screenshots
           path: |
             artifacts/project-cards/
+            artifacts/developer-directories/
             public/projects/card-visuals/
             /tmp/project-preview.log
           if-no-files-found: warn

@@ -1,0 +1,57 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+import directories from '../../data/developer-directories.json';
+
+const groups = ['Community and software', 'Tools and technical reference'];
+const root = 'https://github.com/smresponsibilities/';
+---
+<EditorialShell
+  title="Developer Directories | Shivam Mahajan"
+  description="Explore twelve independent community and technical directory projects, including Indian developer portfolios, open-source software, accessibility and technical reference data."
+  eyebrow="Open source / Directories"
+  heading="Developer directories"
+  intro="A collection of small, source-backed reference projects for discovering developers, software and technical resources. The catalogs are under active review, not completed rankings."
+  readingProgress={false}
+  scrollSpy={false}
+>
+  <a slot="actions" href="/projects/">All projects</a>
+  <nav aria-label="Directory sections" class="directory-nav">
+    <a href="#community-and-software">Community and software</a>
+    <a href="#tools-and-reference">Tools and technical reference</a>
+  </nav>
+  {groups.map((group, i) => (
+    <section id={i === 0 ? 'community-and-software' : 'tools-and-reference'}>
+      <h2>{group}</h2>
+      <ul class="directory-list">
+        {directories.filter(d => d.group === group).map(d => (
+          <li class="directory-item">
+            <h3><a href={root + d.repo}>{d.title}</a></h3>
+            <p>{d.description}</p>
+            <span class="directory-status">{d.status}</span>
+            <ul class="directory-tags" aria-label="Directory categories">
+              {d.tags.map(tag => <li>{tag.replaceAll('-', ' ')}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <section class="directory-method">
+    <h2>How the catalogs are maintained</h2>
+    <p>Each repository documents its own inclusion criteria. Public evidence, explicit affiliation where required, and manual review come before admission. Resume examples require consent; technical claims distinguish documentation from hands-on testing.</p>
+    <p>Corrections and contributions can be proposed in the relevant repository. A directory may be empty while its research and infrastructure are being prepared.</p>
+  </section>
+</EditorialShell>
+<style>
+  .directory-nav { display:flex; flex-wrap:wrap; gap: .5rem 1.25rem; margin: 1.5rem 0; }
+  .directory-list { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .directory-item { min-width:0; border:1px solid var(--border, #718092); border-radius:.5rem; padding:1rem; overflow-wrap:anywhere; }
+  .directory-item h3 { margin:0 0 .5rem; font-size:1.1rem; }
+  .directory-item p { margin:0 0 .65rem; line-height:1.55; }
+  .directory-status { font-size:.8rem; font-weight:600; }
+  .directory-tags { display:flex; flex-wrap:wrap; list-style:none; padding:0; margin:.65rem 0 0; gap:.3rem; }
+  .directory-tags li { font-size:.75rem; padding:.15rem .4rem; border:1px solid var(--border, #718092); border-radius:.25rem; }
+  .directory-item a:focus-visible, .directory-nav a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+  .directory-method { max-width:70ch; }
+  @media(max-width:650px) { .directory-list {grid-template-columns:minmax(0,1fr);} }
+</style>
