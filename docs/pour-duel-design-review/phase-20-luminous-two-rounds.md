@@ -1,0 +1,2 @@
+# Phase 20 — Luminous liquid and two-round matches
+Two rounds, four turns, alternating starting player; equal round wins are a draw. Existing five-round development checkpoints restart the match with the selected vessels/mode and a new ticket generation rather than truncating results. Metadata and browser/stress expectations updated. Stronger dark pigment, cyan/amber cores, clipped advected glints, impact halos. Paper rendered from seeded irregular stains and pigment pooling, no scenery. Visual effects do not modify simulated volume. Full CI remains required.

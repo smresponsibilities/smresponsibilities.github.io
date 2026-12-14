@@ -4,7 +4,7 @@ export class Room {
  constructor(saved,now=Date.now()){
   this.players=saved?.players??[null,null];
   this.game=createPhysics(saved?.game);
-  this.revision=saved?.revision??0;this.generation=saved?.generation??0;
+  this.revision=saved?.revision??0;this.generation=(saved?.generation??0)+(saved?.game&&saved.game.roundResults?.length!==this.game.state.roundResults.length?1:0);
   this.expires=saved?.expires??now+ROOM_TTL;
   // An interrupted process never continues pouring without a connected player.
   this.game.setPour(false);

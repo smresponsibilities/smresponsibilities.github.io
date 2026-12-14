@@ -31,9 +31,9 @@ test('reject missing opponent, wrong turn, malformed inputs and forged scores',(
  assert.throws(()=>r.command(0,{type:'score',caught:160},both,1002),/Unsupported/);
  assert.throws(()=>r.command(0,{type:'next'},both,1002),/turn/);
 });
-test('ten authoritative turns conserve water, both players receive identical paths',()=>{
+test('four authoritative turns conserve water, both players receive identical paths',()=>{
  const r=setup(),rows=[];
- for(let i=0;i<10;i++){
+ for(let i=0;i<4;i++){
   const t=r.game.state.turn;r.command(t.player,{type:'next'},both,1001);
   for(let j=0;j<900;j++){
    if(j%6===0&&t.phase==='playing'){
@@ -45,7 +45,7 @@ test('ten authoritative turns conserve water, both players receive identical pat
   assert.equal(t.phase,'result');assert.equal(t.water+t.caught+t.missed,160);assert.equal(t.inside.length,0);
   rows.push(t.caught);r.command(t.player,{type:'next'},both,2000+i);
  }
- assert.equal(r.game.state.finished,true);assert.equal(rows.length,10);for(let i=0;i<10;i+=2){assert.equal(rows[i],rows[i+1]);assert.ok(rows[i]>0);}assert.deepEqual(r.game.state.wins,[0,0]);
+ assert.equal(r.game.state.finished,true);assert.equal(rows.length,4);for(let i=0;i<4;i+=2){assert.equal(rows[i],rows[i+1]);assert.ok(rows[i]>0);}assert.deepEqual(r.game.state.wins,[0,0]);
  assert.throws(()=>r.command(1,{type:'next'},both,3000),/Host/);r.command(0,{type:'next'},both,3000);assert.equal(r.game.state.finished,false);
 });
 test('stored session resumes with pouring off and no score duplication',()=>{
@@ -64,7 +64,7 @@ test('stale and duplicate network actions cannot cross phase or rematch boundari
  r.acceptCommand(0,{type:'input',ticket:play,aim:300,pour:true},both,1003);
  r.tick(900);assert.notEqual(r.ticket(),play);
  assert.throws(()=>r.acceptCommand(0,{type:'input',ticket:play,aim:300,pour:true},both,1004),/Stale/);
- for(let i=0;i<10;i++){const g=r.game.state;if(g.finished)break;if(g.turn.phase==='result')r.command(g.turn.player,{type:'next'},both,2000);if(g.turn.phase==='ready'){r.command(g.turn.player,{type:'next'},both,2001);r.tick(900);}}
+ for(let i=0;i<4;i++){const g=r.game.state;if(g.finished)break;if(g.turn.phase==='result')r.command(g.turn.player,{type:'next'},both,2000);if(g.turn.phase==='ready'){r.command(g.turn.player,{type:'next'},both,2001);r.tick(900);}}
  if(!r.game.state.finished)r.command(r.game.state.turn.player,{type:'next'},both,2002);
  assert.equal(r.game.state.finished,true);
  r.acceptCommand(0,{type:'next',ticket:r.ticket()},both,2003);
@@ -79,7 +79,7 @@ test('host chooses moving mode, joiner cannot change it, rematch retains it',()=
  r.hello({action:'join',token:tokens[1],moving:false},1001);
  assert.equal(r.snapshot(both).game.moving,true);
  assert.throws(()=>r.command(1,{type:'mode',moving:false},both,1002),/Unsupported/);
- for(let i=0;i<10;i++){const t=r.game.state.turn;r.command(t.player,{type:'next'},both,1003);r.tick(900);r.command(t.player,{type:'next'},both,1004);}
+ for(let i=0;i<4;i++){const t=r.game.state.turn;r.command(t.player,{type:'next'},both,1003);r.tick(900);r.command(t.player,{type:'next'},both,1004);}
  assert.equal(r.game.state.finished,true);r.command(0,{type:'next'},both,1005);assert.equal(r.game.state.moving,true);
  assert.equal(new Room(structuredClone(r.save()),1006).game.state.moving,true);
  const other=new Room(undefined,1000);assert.throws(()=>other.hello({action:'create',token:tokens[0],moving:'yes'},1000),/Invalid game mode/);
@@ -102,3 +102,5 @@ test('host bottle selection is authoritative, valid and retained on reconnect',(
  assert.throws(()=>r.command(1,{type:'bottleStyle',bottleStyle:'flask'},both,1003),/Unsupported/);
  const other=new Room(undefined,1000);assert.throws(()=>other.hello({action:'create',token:tokens[0],bottleStyle:'__proto__'},1000),/Invalid bottle style/);
 });
+
+test('legacy five-round room restarts as a two-round match with a new ticket',()=>{const old=setup(),saved=structuredClone(old.save());saved.game.roundResults=Array.from({length:5},()=>[null,null]);const restored=new Room(saved,1001);assert.equal(restored.game.state.roundResults.length,2);assert.notEqual(restored.ticket(),old.ticket());assert.equal(restored.game.state.turn.phase,'ready');});

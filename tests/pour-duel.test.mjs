@@ -22,13 +22,13 @@ test('both players get identical trajectories and results for equal inputs',()=>
   assert.equal(a.caught,b.caught);assert.equal(a.missed,b.missed);assert.equal(a.phase,'result');
   assert.ok(a.caught>0);assert.equal(a.water+a.caught+a.missed,160);
 });
-test('no pouring yields zero score; all ten turns alternate first player',()=>{
+test('no pouring yields zero score; all four turns alternate first player',()=>{
   const run=harness(), order=[];
-  for(let i=0;i<10;i++){
+  for(let i=0;i<4;i++){
     order.push(run('state.turn.player'));run('start();for(let i=0;i<600;i++)step(STEP)');
     assert.equal(run('state.turn.phase'),'result');assert.equal(run('state.turn.caught'),0);run('next()');
   }
-  assert.deepEqual(order,[0,1,1,0,0,1,1,0,0,1]);assert.equal(run('state.finished'),true);
+  assert.deepEqual(order,[0,1,1,0]);assert.equal(run('state.finished'),true);
   assert.equal(run('JSON.stringify(state.scores)'),'[0,0]');
   run('next()');assert.equal(run('state.finished'),false);
 });
@@ -40,7 +40,7 @@ test('scoring cannot double count and no water is created',()=>{
 
 test('all rounds conserve volume and matching inputs tie',()=>{
   const run=harness();
-  for(let round=0;round<5;round++){
+  for(let round=0;round<2;round++){
     const a=JSON.parse(play(run));run('next()');const b=JSON.parse(play(run));
     assert.equal(a.caught,b.caught);assert.equal(a.missed,b.missed);
     for(const t of [a,b]){assert.equal(t.water+t.caught+t.missed,160);assert.equal(t.drops.length,0);}
@@ -122,27 +122,27 @@ test('captured water travels inside the glass before the turn completes',()=>{
  assert.equal(run('state.scores[0]'),1);
 });
 
-test('round wins decide match even when cumulative volume favors the loser',()=>{
+test('round wins decide match without cumulative volume tiebreak',()=>{
  const run=harness();
- // P1 wins by 1 mL twice, then loses by 160 mL.
- const pairs=[[2,1],[2,1],[0,160],[0,0],[0,0]];
- for(let r=0;r<5;r++)for(let k=0;k<2;k++){
+ // Each wins one round; larger cumulative volume must not break the tie.
+ const pairs=[[2,1],[0,160]];
+ for(let r=0;r<2;r++)for(let k=0;k<2;k++){
   run('start();state.turn.caught='+pairs[r][run('state.turn.player')]+';state.turn.phase="settling";complete()');
   run('next()');
  }
  assert.equal(run('state.finished'),true);
- assert.equal(run('JSON.stringify(state.wins)'),'[2,1]');
- assert.equal(run('JSON.stringify(state.scores)'),'[4,162]');
- assert.equal(run('winner(state.wins)'),0);
- assert.match(run("$('message').textContent"),/Player 1 wins the match/);
+ assert.equal(run('JSON.stringify(state.wins)'),'[1,1]');
+ assert.equal(run('JSON.stringify(state.scores)'),'[2,161]');
+ assert.equal(run('winner(state.wins)'),null);
+ assert.match(run("$('message').textContent"),/Match drawn/);
 });
 test('equal per-round water gives neither player a win, no double booking',()=>{
  const run=harness();
- for(let i=0;i<10;i++){run('start();state.turn.caught=40;state.turn.phase="settling";complete();complete();next()');}
+ for(let i=0;i<4;i++){run('start();state.turn.caught=40;state.turn.phase="settling";complete();complete();next()');}
  assert.equal(run('JSON.stringify(state.wins)'),'[0,0]');
- assert.equal(run('JSON.stringify(state.roundResults)'),'[[40,40],[40,40],[40,40],[40,40],[40,40]]');
+ assert.equal(run('JSON.stringify(state.roundResults)'),'[[40,40],[40,40]]');
  assert.match(run("$('message').textContent"),/Match drawn/);
- run('next()');assert.equal(run('JSON.stringify(state.roundResults)'),'[[null,null],[null,null],[null,null],[null,null],[null,null]]');
+ run('next()');assert.equal(run('JSON.stringify(state.roundResults)'),'[[null,null],[null,null]]');
 });
 test('page is game-first, indexable, canonical and has truthful structured data, no breadcrumbs',()=>{
  const metadata=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -287,12 +287,12 @@ test('art-first layout places play before explanatory copy and keeps one context
  assert.match(html,/id="play" data-phase="ready"/);
 });
 
-test('classic glass is stationary across all five rounds; moving challenge is optional',()=>{
+test('classic glass is stationary across both rounds; moving challenge is optional',()=>{
  const run=harness();assert.equal(run('state.moving'),false);
  assert.equal(run("JSON.stringify([glass(0),glass(1),glass(4)])"),'[{"x":300,"width":110,"style":"tapered"},{"x":300,"width":110,"style":"tapered"},{"x":300,"width":110,"style":"tapered"}]');
  run('fresh(true)');assert.equal(run('state.moving'),true);assert.notEqual(run('glass(0).x'),run('glass(1).x'));
  run('start();sync()');assert.equal(run("$('moving-glass').disabled"),true);
- run('fresh()');assert.equal(run('state.moving'),true);assert.equal(run('state.roundResults.length'),5);
+ run('fresh()');assert.equal(run('state.moving'),true);assert.equal(run('state.roundResults.length'),2);
 });
 
 test('paper rendering preserves aspect ratio and caches a single wash',()=>{

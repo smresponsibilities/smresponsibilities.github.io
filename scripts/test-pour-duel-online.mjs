@@ -36,7 +36,7 @@ try{
  assert.equal(await p2.locator('#action').isDisabled(),true);
  assert.equal(await p2.locator('#glass-style').inputValue(),'faceted');assert.equal(await p2.locator('#glass-style').isDisabled(),true);assert.equal(await p2.locator('#bottle-style').inputValue(),'prism');assert.equal(await p2.locator('#bottle-style').isDisabled(),true);
  assert.equal(await p2.locator('#moving-glass').isChecked(),true);assert.equal(await p2.locator('#moving-glass').isDisabled(),true);
- assert.match(await p2.locator('#round').textContent(),/1 \/ 5/);
+ assert.match(await p2.locator('#round').textContent(),/1 \/ 2/);
  // Collapse lobby during play on smaller screens.
  await p1.locator('#online-lobby summary').click();await p2.locator('#online-lobby summary').click();
  await p1.locator('#action').click();await p1.waitForFunction(()=>!document.getElementById('pour').disabled);
@@ -65,20 +65,20 @@ try{
  await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
  assert.equal(await p2.locator('#volume1').textContent(),b);
  await p2.screenshot({path:folder+'/05-reconnected.png',fullPage:true});
- // Complete the remaining four rounds through the real server and visible controls.
+ // Complete the remaining round through the real server and visible controls.
  const pages=[p1,p2],roundScores=[[m1,m2]],wins=[Number(m1>m2),Number(m2>m1)];
  await p2.locator('#action').click();
- for(let round=1;round<5;round++){
+ for(let round=1;round<2;round++){
   const scores=[null,null];
   for(let order=0;order<2;order++){
    const seat=order===0?round%2:1-round%2,player=pages[seat],other=pages[1-seat];
-   await player.waitForFunction(({round,seat})=>document.getElementById('round').textContent==='ROUND '+(round+1)+' / 5'&&document.getElementById('action').textContent==='Start Player '+(seat+1)&&!document.getElementById('action').disabled,{round,seat});
+   await player.waitForFunction(({round,seat})=>document.getElementById('round').textContent==='ROUND '+(round+1)+' / 2'&&document.getElementById('action').textContent==='Start Player '+(seat+1)&&!document.getElementById('action').disabled,{round,seat});
    assert.equal(await other.locator('#action').isDisabled(),true);
    await player.locator('#action').click();
    await player.waitForFunction(()=>!document.getElementById('pour').disabled);
    await player.locator('#pour').click();
    await player.waitForFunction(()=>Number(document.getElementById('remaining').textContent)<140);
-   const label=order===0?'Next player':round===4?'Show winner':'Next round';
+   const label=order===0?'Next player':round===1?'Show winner':'Next round';
    await player.waitForFunction(label=>document.getElementById('action').textContent===label,label,{timeout:12000});
    const v=await player.locator('#volume'+seat).textContent();scores[seat]=Number(v.match(/(\d+) mL/)[1]);
    await other.waitForFunction(({seat,v})=>document.getElementById('volume'+seat).textContent===v,{seat,v});
@@ -91,10 +91,10 @@ try{
   await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
   assert.equal(Number(await page.locator('#score0').textContent()),wins[0]);
   assert.equal(Number(await page.locator('#score1').textContent()),wins[1]);
-  for(let round=0;round<5;round++)assert.equal(await page.locator('#round-pair'+round).textContent(),roundScores[round].map(v=>v+' mL').join(' / '));
+  for(let round=0;round<2;round++)assert.equal(await page.locator('#round-pair'+round).textContent(),roundScores[round].map(v=>v+' mL').join(' / '));
  }
- await p1.screenshot({path:folder+'/06-five-round-result.png',fullPage:true});
- await p2.screenshot({path:folder+'/07-five-round-mobile.png',fullPage:true});
+ await p1.screenshot({path:folder+'/06-two-round-result.png',fullPage:true});
+ await p2.screenshot({path:folder+'/07-two-round-mobile.png',fullPage:true});
  assert.equal(await p2.locator('#action').isDisabled(),true);
  await p1.locator('#action').click();
  await p1.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');

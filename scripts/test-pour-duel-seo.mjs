@@ -29,9 +29,9 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
   }
 });
 
-test('search metadata accurately describes the five-round local game',()=>{
+test('search metadata accurately describes the two-round local game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
- assert.match(d,/five rounds/);
+ assert.match(d,/two rounds/);
  assert.match(d,/still or moving glass/);
  assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
  assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
@@ -39,7 +39,7 @@ test('search metadata accurately describes the five-round local game',()=>{
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
  assert.equal(game.description,d);
  assert.ok(game.featureList.includes('Stationary glass'));
- assert.ok(game.featureList.includes('Five-round two-player matches'));
+ assert.ok(game.featureList.includes('Two-round two-player matches'));
  assert.ok(!game.aggregateRating);
 });
 

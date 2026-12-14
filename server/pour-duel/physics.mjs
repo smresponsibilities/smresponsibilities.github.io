@@ -1,5 +1,5 @@
 // Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.
-const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=5, W=600,H=450, RIM=298, FLOOR=433;
+const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=2, W=600,H=450, RIM=298, FLOOR=433;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const STEP_SECONDS=STEP;
 function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
@@ -60,6 +60,6 @@ function step(dt){
  if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
 }
 
-fresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";state.bottleStyle=["slender","bulb","angular","teardrop","prism","flask"].includes(state.bottleStyle)?state.bottleStyle:"slender";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
+fresh();if(initial&&initial.roundResults?.length!==TOTAL_ROUNDS){fresh(initial.moving,initial.glassStyle,initial.bottleStyle);}else if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";state.bottleStyle=["slender","bulb","angular","teardrop","prism","flask"].includes(state.bottleStyle)?state.bottleStyle:"slender";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
 return {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};
 }
