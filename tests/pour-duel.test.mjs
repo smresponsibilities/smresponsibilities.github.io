@@ -278,3 +278,11 @@ test('pointer aims the bottle opening and clamps to legal bounds',()=>{
  const run=harness();assert.equal(run('pointerAim(300)+mouth({x:0,tilt:1}).x'),300);
  assert.equal(run('pointerAim(0)'),60);assert.equal(run('pointerAim(600)'),540);
 });
+
+test('art-first layout places play before explanatory copy and keeps one contextual action',()=>{
+ assert.ok(html.indexOf('id="scene"')<html.indexOf('id="action"'));
+ assert.ok(html.indexOf('id="action"')<html.indexOf('<h1>'));
+ assert.match(html,/class="wordmark">pour duel\./);
+ assert.match(html,/data-phase="playing"\] #action/);
+ assert.match(html,/id="play" data-phase="ready"/);
+});
