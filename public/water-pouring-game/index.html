@@ -224,6 +224,13 @@ header .wordmark img{width:58px;height:58px;object-fit:contain}@media(max-width:
 @keyframes reveal-fade{from{opacity:.2;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @keyframes final-bloom{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.blind-reveal,.blind-reveal>div{animation:none!important}}
+.blind-reveal #reveal-player1[data-result="win"]{color:#a34c36;background:radial-gradient(ellipse,#ffd3a070,transparent 72%)}
+.blind-reveal[data-final="true"]{position:relative;isolation:isolate;overflow:hidden}
+.blind-reveal[data-final="true"]::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 75%,#c3fff3a0,transparent 55%);animation:final-wave 1.6s ease-out both}
+.blind-reveal[data-final="true"][data-effect="coral"]::before{background:radial-gradient(ellipse at 50% 75%,#ffcda5b0,transparent 55%)}
+.blind-reveal[data-final="true"][data-effect="draw"]::before{background:radial-gradient(ellipse at 50% 75%,#e5d6edaa,transparent 55%)}
+@keyframes final-wave{from{transform:scale(.25);opacity:.3}to{transform:scale(1.5);opacity:1}}
+@media(prefers-reduced-motion:reduce){.blind-reveal[data-final="true"]::before{animation:none}}
 </style>
 </head>
 <body>
@@ -244,7 +251,7 @@ header .wordmark img{width:58px;height:58px;object-fit:contain}@media(max-width:
 <div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-bottle-slender" src="/pour-duel/assets/bottle-slender.webp" alt=""><img id="asset-bottle-bulb" src="/pour-duel/assets/bottle-bulb.webp" alt=""><img id="asset-bottle-angular" src="/pour-duel/assets/bottle-angular.webp" alt=""><img id="asset-bottle-teardrop" src="/pour-duel/assets/bottle-teardrop.webp" alt=""><img id="asset-bottle-prism" src="/pour-duel/assets/bottle-prism.webp" alt=""><img id="asset-bottle-flask" src="/pour-duel/assets/bottle-flask.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-glass-cylinder" src="/pour-duel/assets/glass-cylinder.webp" alt=""><img id="asset-glass-tapered" src="/pour-duel/assets/glass-tapered.webp" alt=""><img id="asset-glass-faceted" src="/pour-duel/assets/glass-faceted.webp" alt=""><img id="asset-glass-fluted" src="/pour-duel/assets/glass-fluted.webp" alt=""><img id="asset-glass-coupe" src="/pour-duel/assets/glass-coupe.webp" alt=""><img id="asset-glass-round" src="/pour-duel/assets/glass-round.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
 <div class="target-strip" id="target-strip" hidden><span id="target-text"></span><span id="target-gap"></span></div><div class="stage"><canvas id="scene" width="600" height="450" aria-label="Blind pour. Hold to add water; release to pause. Confirm using the button below."></canvas></div>
 <div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Add water</button></div></div>
-<div id="reveal" class="blind-reveal" hidden><div id="reveal-player0"><span>Blue</span><strong id="reveal-amount0"></strong></div><div id="reveal-player1"><span>Coral</span><strong id="reveal-amount1"></strong></div></div><div class="controls">
+<div id="reveal" class="blind-reveal" hidden aria-label="Revealed round results"><div id="reveal-player0"><span>Blue</span><strong id="reveal-amount0"></strong></div><div id="reveal-player1"><span>Coral</span><strong id="reveal-amount1"></strong></div></div><div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div><div class="flight-note" id="flight-note" hidden><span id="flight-count">0</span> mL in flight</div>
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p><div id="handoff" class="handoff" hidden><strong id="handoff-title"></strong><span id="handoff-detail"></span></div>
 
@@ -604,7 +611,11 @@ function draw(){
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  drawGlassSprite(g);
  if(revealed){
-  const amount=state.pours[t.round][t.player],view={...t,caught:Math.round(Math.min(amount,CAPACITY)*VOLUME/CAPACITY),splashes:[]};liquidInGlass(view,g,p);paintGlassFront(g);
+  // Show both filled vessels only after both commits. The two colors use identical scale.
+  ctx.clearRect(0,0,W,H);drawPaper();
+  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,CAPACITY)*VOLUME/CAPACITY),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
+   if(amount>CAPACITY){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  }
  }else if(t.pouring&&t.phase==='playing'){
   const m=shape.m,path=new Path2D();path.moveTo(m.x,m.y);path.quadraticCurveTo(m.x+8,(m.y+RIM)/2,g.x,RIM+8);
   ctx.save();ctx.lineCap='round';ctx.strokeStyle=p.base;ctx.lineWidth=11;ctx.shadowBlur=14;ctx.shadowColor=p.light;ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=p.glaze;ctx.lineWidth=3;ctx.stroke(path);ctx.restore();

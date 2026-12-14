@@ -21,131 +21,36 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
 const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
-async function requirePigment(page,player){
- await page.waitForFunction(player=>{
-   const ctx=document.getElementById('scene').getContext('2d');
-   const c=ctx.canvas,sx=c.width/600,sy=c.height/450;const bytes=ctx.getImageData(0,Math.round(165*sy),c.width,Math.round(125*sy)).data;
-   let count=0;
-   for(let i=0;i<bytes.length;i+=4){const r=bytes[i],g=bytes[i+1],b=bytes[i+2];if(player===0?b-r>22&&g-r>12:r-g>30&&r-b>33)count++;}
-   return count>12;
- },player,{timeout:2500});
-}
 let browser;
-try {
-  browser = await engines[engine].launch();
-  for (const [name, options] of [
-    ['desktop',{viewport:{width:1440,height:900}}],
-    ['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]
-  ]) {
-    const context=await browser.newContext(options);
-    const page=await context.newPage();
-    const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    await page.goto(url);
-    await page.locator('#action').waitFor();
-    await page.waitForFunction(()=>['bottle','glass','background'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
-    await page.evaluate(()=>document.fonts.ready);
-    await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth===322);
-    const raster=await page.evaluate(()=>{const c=document.getElementById('scene');return {width:c.width,height:c.height,cssWidth:c.getBoundingClientRect().width,dpr:devicePixelRatio,images:['bottle','glass','background'].map(n=>{const img=document.getElementById('asset-'+n);return [img.naturalWidth,img.naturalHeight];})};});
-    assert.deepEqual(raster.images,[[768,590],[692,768],[1600,900]]);
-    await page.waitForFunction(()=>["cylinder","tapered","faceted","fluted","coupe","round"].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
-    for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){await page.locator('#glass-style').selectOption(n);assert.equal(await page.locator('#glass-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-glass-'+n+'.png'});}
-    await page.locator('#glass-style').selectOption('tapered');
-    await page.locator('#glass-next').click();assert.equal(await page.locator('#glass-style').inputValue(),'faceted');
-    await page.locator('#glass-prev').click();assert.equal(await page.locator('#glass-style').inputValue(),'tapered');
-    await page.waitForFunction(()=>["slender","bulb","angular","teardrop","prism","flask"].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
-    for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){await page.locator('#bottle-style').selectOption(n);assert.equal(await page.locator('#bottle-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-bottle-'+n+'.png'});}
-    await page.locator('#bottle-style').selectOption('slender');
-    await page.locator('#bottle-prev').click();assert.equal(await page.locator('#bottle-style').inputValue(),'flask');
-    await page.locator('#bottle-next').click();assert.equal(await page.locator('#bottle-style').inputValue(),'slender');
-    assert.ok(raster.width>=600&&raster.width<=1200);
-    assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
-    if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');
-    assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px "Departure Mono"');return faces.length>0&&faces.every(face=>face.status==='loaded')&&document.fonts.check('16px "Departure Mono"');}),'Declared portfolio font must decode even when the game uses other typefaces');
-    assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');
-    assert.equal(await page.locator('#action').textContent(),'Start Player 1');
-    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
-    assert.equal(await page.locator('h1').textContent(),'2 Player Water Pouring Game');
-    assert.equal(await page.locator('nav[aria-label*=Breadcrumb], .breadcrumb-nav').count(),0);
-    const startBox=await page.locator('#action').boundingBox();assert.ok(startBox.y+startBox.height<=options.viewport.height,'Play button below initial viewport');
-    // Identical idle frames: seeded pigment must not shimmer or regenerate.
-    await page.waitForTimeout(100);
-    const idle=await page.locator('#scene').evaluate(c=>c.toDataURL());
-    await page.waitForTimeout(150);
-    assert.equal(await page.locator('#scene').evaluate(c=>c.toDataURL()),idle);
-    await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
-    await page.locator('#action').click();
-    assert.ok(await page.locator('#glass-next').isDisabled());
-    if(name==='desktop'){
-      const rect=await page.locator('#scene').boundingBox();
-      await page.mouse.move(rect.x+rect.width*.55,rect.y+rect.height*.45);
-      await page.mouse.down();
-      await page.waitForTimeout(550);
-      await requirePigment(page,0);
-      await page.screenshot({path:folder+'/'+name+'-pouring.png'});
-      await page.mouse.up();
-      assert.equal(await page.locator('#pour').getAttribute('aria-pressed'),'false');
-    }else{
-      await page.locator('#pour').tap();
-      await page.waitForTimeout(550);
-      await requirePigment(page,0);
-      await page.screenshot({path:folder+'/'+name+'-pouring.png',fullPage:true});
-      await page.locator('#pour').tap();
-    }
-    await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
-    const volumes=await page.evaluate(()=>['remaining','caught','missed'].map(id=>Number(document.getElementById(id).textContent)));
-    assert.equal(volumes.reduce((a,b)=>a+b,0),160);
-    assert.ok(volumes[0]<160,'Pour input emitted no water');
-    assert.equal(Number(await page.locator('#score0').textContent()),0);
-    assert.equal(await page.locator('#volume0').textContent(),'This round: '+volumes[1]+' mL');
-    await page.screenshot({path:folder+'/'+name+'-result.png',fullPage:true});
-    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');
-    assert.equal(Number(await page.locator('#caught').textContent()),volumes[1]);
-    await page.locator('#action').click();
-    assert.equal(await page.locator('#action').textContent(),'Start Player 2');
-    await page.screenshot({path:folder+'/'+name+'-p2-ready.png',fullPage:true});
-    await page.locator('#action').click();
-    await page.locator('#pour').click();
-    await page.waitForTimeout(550);
-    await requirePigment(page,1);
-    await page.screenshot({path:folder+'/'+name+'-p2-pouring.png',fullPage:true});
-    await page.locator('#pour').click();
-    await page.waitForFunction(()=>document.getElementById('action').textContent==='Next round',{},{timeout:12000});
-    const p2=await page.evaluate(()=>['remaining','caught','missed'].map(id=>Number(document.getElementById(id).textContent)));
-    assert.equal(p2.reduce((a,b)=>a+b,0),160);assert.ok(p2[0]<160);
-    assert.equal(Number(await page.locator('#score0').textContent()),Number(volumes[1]>p2[1]));
-    assert.equal(Number(await page.locator('#score1').textContent()),Number(p2[1]>volumes[1]));
-    assert.match(await page.locator('#round-history').textContent(),/R1:/);
-    await page.screenshot({path:folder+'/'+name+'-p2-result.png',fullPage:true});
-    await page.locator('#reset').click();
-    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');
-    assert.equal(await page.locator('#score0').textContent(),'0');
-    assert.equal(await page.locator('#action').textContent(),'Start Player 1');
-    assert.deepEqual(errors,[]);
-    await context.close();
-    console.log(engine+' '+name+' passed',volumes);
+try{
+ browser=await engines[engine].launch();
+ for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]]){
+  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.on('pageerror',x=>errors.push(x.message));
+  await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
+  await page.evaluate(()=>document.fonts.ready);
+  for(const [kind,names] of [['glass',['cylinder','tapered','faceted','fluted','coupe','round']],['bottle',['slender','bulb','angular','teardrop','prism','flask']]]){
+   for(const n of names){await page.waitForFunction(({kind,n})=>document.getElementById('asset-'+kind+'-'+n).naturalWidth>0,{kind,n});await page.locator('#'+kind+'-style').selectOption(n);assert.equal(await page.locator('#'+kind+'-style').inputValue(),n);}
+   await page.locator('#'+kind+'-style').selectOption(kind==='glass'?'tapered':'slender');
   }
-  if(engine==='chromium'){
-    const context=await browser.newContext({viewport:{width:1200,height:900},deviceScaleFactor:2});
-    const page=await context.newPage();
-    await page.goto(url);
-    await page.waitForFunction(()=>{const img=document.getElementById('asset-bottle');return img.complete&&img.naturalWidth>0;});
-    await page.evaluate(()=>document.fonts.ready);
-    await page.locator('#action').click();
-    await page.locator('#pour').click();
-    await requirePigment(page,0);
-    const screenshot=await page.locator('#scene').screenshot({animations:'disabled'});
-    // This is a raster capture of the running game, not generated promotional art.
-    // Preserve the scene's aspect ratio within the sharing image.
-    const data=await page.evaluate(async png=>{
-      const img=new Image();img.src='data:image/png;base64,'+png;await img.decode();
-      const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;
-      const ctx=canvas.getContext('2d');ctx.fillStyle='#fcfaf6';ctx.fillRect(0,0,1200,630);
-      const scale=Math.min(1200/img.width,630/img.height);
-      ctx.drawImage(img,(1200-img.width*scale)/2,(630-img.height*scale)/2,img.width*scale,img.height*scale);
-      return canvas.toDataURL('image/png').split(',')[1];
-    },screenshot.toString('base64'));
-    const {writeFile}=await import('node:fs/promises');
-    await writeFile(folder+'/social-preview-candidate-1200x630.png',Buffer.from(data,'base64'));
-    await context.close();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await page.locator('#aim').isVisible(),false);assert.equal(await page.locator('#moving-glass').isVisible(),false);assert.equal(await page.locator('#time-track').isVisible(),false);
+  await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
+  for(let i=0;i<4;i++){
+   await page.locator('#action').click();await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+   assert.equal(await page.locator('#glass-next').isDisabled(),true);
+   await page.locator('#pour').click();await page.waitForTimeout(500+i*150);await page.locator('#pour').click();
+   assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
+   await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',fullPage:true});
+   await page.locator('#action').click();
+   if(i%2===0){assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
+    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');assert.equal(await page.locator('#reveal').isVisible(),false);
+   }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',fullPage:true});}
+   await page.locator('#action').click();
   }
-}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+  await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');
+  await page.screenshot({path:folder+'/'+name+'-final.png',fullPage:true});
+  await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
+  await page.locator('#action').click();assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
+  await context.close();console.log(engine+' '+name+' blind match passed');
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r));}

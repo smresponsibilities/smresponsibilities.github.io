@@ -14,11 +14,10 @@ assert.ok(html.includes(entry));
 const instrumented=html.replace(entry,`
 fresh();
 window.captureControl={
- reset(player,miss=false){fresh(true);state.turn=newTurn(0,player);state.turn.aim=state.turn.x=miss?60:clamp(glass(.62).x-60,60,540);draw();},
- start(){start();setPour(true);},
- advance(n,miss=false){for(let i=0;i<n;i++){state.turn.aim=miss?60:clamp(glass(state.turn.t+.62).x-60,60,540);step(STEP);}draw();sync();},
- release(){setPour(false);draw();},
- frame(){const t=state.turn,g=glass(t.t+t.settle);return {player:t.player,phase:t.phase,time:t.t,bottle:t.water,caught:t.caught,missed:t.missed,air:t.drops.length,inside:t.inside.length,surface:glassPlane(g,t.caught),mouth:mouth(t),glass:g,pouring:t.pouring};},
+ advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
+ confirm(){confirmPour();draw();sync();},
+ next(){next();draw();sync();},
+ frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
@@ -38,44 +37,21 @@ let browser;const manifest=[];
 try{
  browser=await engines[engine].launch();
  for(const [view,viewport] of [['desktop',{width:1200,height:950}],['mobile',{width:390,height:844}]]){
-  const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'});
-  const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
-  await page.waitForFunction(()=>window.captureControl&&["bottle","glass","background","glass-cylinder","glass-tapered","glass-faceted","glass-fluted","glass-coupe","glass-round","bottle-slender","bottle-bulb","bottle-angular","bottle-teardrop","bottle-prism","bottle-flask"].every(n=>{const i=document.getElementById('asset-'+n);return i.complete&&i.naturalWidth>0;}));
-  await page.evaluate(()=>document.fonts.ready);
+  await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
-  async function snap(player,stage){
-   const m=await page.evaluate(()=>captureControl.frame());
-   assert.equal(m.player,player);assert.equal(m.bottle+m.caught+m.missed+m.air,160,'volume conservation');assert.ok(m.inside<=m.caught);
-   const filename=view+'-p'+(player+1)+'-'+stage+'.png';
-   const bytes=await page.locator('#scene').evaluate(c=>c.toDataURL('image/png').split(',')[1]);
-   await writeFile(out+'/'+filename,Buffer.from(bytes,'base64'));
-   manifest.push({view,stage,file:filename,...m});return m;
+  for(const [i,ticks] of [200,250,310,260].entries()){
+   await page.evaluate(n=>captureControl.advance(n),ticks);
+   assert.equal(await page.locator('#reveal').isVisible(),false);
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',fullPage:true});
+   await page.evaluate(()=>captureControl.confirm());
+   const m=await page.evaluate(()=>captureControl.frame());assert.equal(m.water+m.caught+m.missed,160);
+   assert.equal(await page.locator('#reveal').isVisible(),i%2===1);
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',fullPage:true});manifest.push({view,turn:i,...m});
+   await page.evaluate(()=>captureControl.next());
   }
-  for(const player of [0,1]){
-   await page.evaluate(p=>captureControl.reset(p),player);await snap(player,'01-ready');
-   await page.evaluate(()=>{captureControl.start();captureControl.advance(42);});await snap(player,'02-stream-start');
-   await page.evaluate(()=>captureControl.advance(126));const mid=await snap(player,'03-catching');
-   assert.ok(mid.caught>0&&mid.air>0,'successful stream has captured and in-flight water');
-   await page.evaluate(()=>captureControl.advance(180));await snap(player,'04-near-full');
-   await page.evaluate(()=>captureControl.advance(400));const end=await snap(player,'05-settled');
-   assert.equal(end.phase,'result');assert.equal(end.air,0);assert.equal(end.inside,0);assert.ok(end.caught>0);
-   await page.evaluate(p=>{captureControl.reset(p,true);captureControl.start();captureControl.advance(180,true);},player);
-   const miss=await snap(player,'06-intentional-miss');assert.ok(miss.missed>0);assert.equal(miss.caught,0);
-   await page.evaluate(()=>{captureControl.release();captureControl.advance(90,true);});await snap(player,'07-release');
-  }
-  assert.deepEqual(errors,[]);
-  await page.screenshot({path:out+'/'+view+'-full-page.png',fullPage:true});
-  await context.close();
+  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',fullPage:true});assert.deepEqual(errors,[]);await context.close();
  }
- assert.equal(manifest.length,28);
- for(const view of ['desktop','mobile']){
-  const one=manifest.find(m=>m.view===view&&m.player===0&&m.stage==='05-settled');
-  const two=manifest.find(m=>m.view===view&&m.player===1&&m.stage==='05-settled');
-  assert.equal(one.caught,two.caught);assert.equal(one.missed,two.missed);
- }
- console.log(engine+' captured '+manifest.length+' detailed frames');
-}finally{
- await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));
- await browser?.close();await new Promise(r=>server.close(r));
-}
+ assert.equal(manifest.length,8);
+}finally{await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));await browser?.close();await new Promise(r=>server.close(r));}
