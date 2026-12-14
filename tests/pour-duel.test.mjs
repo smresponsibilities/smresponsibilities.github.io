@@ -196,3 +196,12 @@ test('mouth anchor and sprite geometry share the same world coordinate',()=>{
   assert.equal(run('bottleShape(state.turn).m.y'),run('mouth(state.turn).y'));
  }
 });
+
+test('continuous captured stream crosses the rim but never joins a missed particle',()=>{
+ const run=harness();
+ const g='{x:300,width:110}';
+ assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:300,y:RIM+8},{id:2,burst:1,x:301,y:RIM-8}],${g}).length`),1);
+ assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:300,y:RIM+18},{id:2,burst:1,x:301,y:RIM+4}],${g}).length`),2);
+ assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:350,y:RIM+6},{id:2,burst:1,x:355,y:RIM-4}],${g}).length`),2);
+ assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:300,y:RIM+8},{id:3,burst:1,x:301,y:RIM-8}],${g}).length`),2);
+});
