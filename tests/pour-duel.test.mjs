@@ -75,3 +75,5 @@ test('blind controls, result effects and reduced motion are present',()=>{
 test('share uses public code; canonical game URL retained',()=>{
  assert.match(html,/searchParams.set\('room',code\)/);assert.match(html,/navigator.share\(/);assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\/"/);
 });
+
+test('selectable match length, checkpoint and final effects use match winner',()=>{const run=harness();run('fresh(false,"tapered","slender",3)');for(const ticks of [250,200,200,250,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run('state.finished'),true);assert.equal(run('state.totalRounds'),3);assert.equal(run('winner(state.wins)'),0);assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).totalRounds'),3);assert.equal(run("$('reveal-amount0').textContent"),'2 rounds won');assert.equal(run("$('reveal-amount1').textContent"),'1 rounds won');});

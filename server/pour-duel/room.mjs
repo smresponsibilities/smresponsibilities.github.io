@@ -16,7 +16,7 @@ export class Room {
   let seat=this.players.indexOf(msg.token);
   if(seat!==-1){this.expires=now+ROOM_TTL;this.revision++;return seat;}
   if(msg.action==='resume')throw Error('Session expired');
-  if(msg.action==='create'){if(this.players[0])throw Error('Room already exists');if(msg.moving!==undefined&&typeof msg.moving!=='boolean')throw Error('Invalid game mode');if(msg.glassStyle!==undefined&&!["cylinder","tapered","faceted","fluted","coupe","round"].includes(msg.glassStyle))throw Error('Invalid glass style');if(msg.bottleStyle!==undefined&&!["slender","bulb","angular","teardrop","prism","flask"].includes(msg.bottleStyle))throw Error('Invalid bottle style');this.game.fresh(msg.moving??false,msg.glassStyle??'tapered',msg.bottleStyle??'slender');seat=0;}
+  if(msg.action==='create'){if(this.players[0])throw Error('Room already exists');if(msg.moving!==undefined&&typeof msg.moving!=='boolean')throw Error('Invalid game mode');if(msg.glassStyle!==undefined&&!["cylinder","tapered","faceted","fluted","coupe","round"].includes(msg.glassStyle))throw Error('Invalid glass style');if(msg.bottleStyle!==undefined&&!["slender","bulb","angular","teardrop","prism","flask"].includes(msg.bottleStyle))throw Error('Invalid bottle style');if(msg.totalRounds!==undefined&&![2,3,5,7,9].includes(msg.totalRounds))throw Error('Invalid round count');this.game.fresh(msg.moving??false,msg.glassStyle??'tapered',msg.bottleStyle??'slender',msg.totalRounds??2);seat=0;}
   else{if(!this.players[0])throw Error('Room not found');if(this.players[1])throw Error('Room full');seat=1;}
   this.players[seat]=msg.token;this.expires=now+ROOM_TTL;this.revision++;return seat;
  }

@@ -35,13 +35,14 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.equal(await page.locator('#aim').isVisible(),false);assert.equal(await page.locator('#moving-glass').isVisible(),false);assert.equal(await page.locator('#time-track').isVisible(),false);
   await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
-  for(let i=0;i<4;i++){
+  const rounds=name==='mobile'?3:2;await page.locator('#round-count').selectOption(String(rounds));
+  for(let i=0;i<2*rounds;i++){
    await page.locator('#action').click();await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
    assert.equal(await page.locator('#glass-next').isDisabled(),true);
    await page.locator('#pour').click();await page.waitForTimeout(500+i*150);await page.locator('#pour').click();
    assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
    await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',fullPage:true});
-   await page.locator('#action').click();
+   await page.locator('#action').click();await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
    if(i%2===0){assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
     await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');assert.equal(await page.locator('#reveal').isVisible(),false);
    }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',fullPage:true});}
