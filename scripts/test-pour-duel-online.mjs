@@ -62,6 +62,62 @@ try{
  await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
  assert.equal(await p2.locator('#volume1').textContent(),b);
  await p2.screenshot({path:folder+'/05-reconnected.png',fullPage:true});
+ // Complete the remaining four rounds through the real server and visible controls.
+ const pages=[p1,p2],roundScores=[[m1,m2]],wins=[Number(m1>m2),Number(m2>m1)];
+ await p2.locator('#action').click();
+ for(let round=1;round<5;round++){
+  const scores=[null,null];
+  for(let order=0;order<2;order++){
+   const seat=order===0?round%2:1-round%2,player=pages[seat],other=pages[1-seat];
+   await player.waitForFunction(({round,seat})=>document.getElementById('round').textContent==='ROUND '+(round+1)+' / 5'&&document.getElementById('action').textContent==='Start Player '+(seat+1)&&!document.getElementById('action').disabled,{round,seat});
+   assert.equal(await other.locator('#action').isDisabled(),true);
+   await player.locator('#action').click();
+   await player.waitForFunction(()=>!document.getElementById('pour').disabled);
+   await player.locator('#pour').click();
+   await player.waitForFunction(()=>Number(document.getElementById('remaining').textContent)<140);
+   const label=order===0?'Next player':round===4?'Show winner':'Next round';
+   await player.waitForFunction(label=>document.getElementById('action').textContent===label,label,{timeout:12000});
+   const v=await player.locator('#volume'+seat).textContent();scores[seat]=Number(v.match(/(\d+) mL/)[1]);
+   await other.waitForFunction(({seat,v})=>document.getElementById('volume'+seat).textContent===v,{seat,v});
+   assert.equal(await other.locator('#action').isDisabled(),true);
+   await player.locator('#action').click();
+  }
+  roundScores.push(scores);if(scores[0]!==scores[1])wins[scores[0]>scores[1]?0:1]++;
+ }
+ for(const page of pages){
+  await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
+  assert.equal(Number(await page.locator('#score0').textContent()),wins[0]);
+  assert.equal(Number(await page.locator('#score1').textContent()),wins[1]);
+  for(let round=0;round<5;round++)assert.equal(await page.locator('#round-pair'+round).textContent(),roundScores[round].map(v=>v+' mL').join(' / '));
+ }
+ await p1.screenshot({path:folder+'/06-five-round-result.png',fullPage:true});
+ await p2.screenshot({path:folder+'/07-five-round-mobile.png',fullPage:true});
+ assert.equal(await p2.locator('#action').isDisabled(),true);
+ await p1.locator('#action').click();
+ await p1.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');
+ assert.equal(await p1.locator('#moving-glass').isChecked(),true);
+ // Independent fresh browser contexts: default classic mode, separate room.
+ const classic1=await browser.newContext({viewport:{width:1100,height:950}}),classic2=await browser.newContext({viewport:{width:390,height:844}});
+ const c1=await classic1.newPage(),c2=await classic2.newPage();
+ for(const page of [c1,c2]){page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.locator('#online-lobby summary').click();assert.equal(await page.locator('#moving-glass').isChecked(),false);}
+ await c1.locator('#room-create').click();
+ await c1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
+ const classicCode=await c1.locator('#room-code').inputValue();assert.notEqual(classicCode,code);
+ await c2.locator('#room-code').fill(classicCode);await c2.locator('#room-join').click();
+ for(const page of [c1,c2]){
+  await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
+  assert.equal(await page.locator('#moving-glass').isChecked(),false);assert.equal(await page.locator('#moving-glass').isDisabled(),true);
+ }
+ await c1.screenshot({path:folder+'/08-classic-room.png',fullPage:true});
+ await c1.locator('#online-lobby summary').click();await c1.locator('#action').click();
+ await c1.waitForFunction(()=>!document.getElementById('pour').disabled);
+ await c1.locator('#aim').fill('240');await c1.locator('#pour').click();
+ await c1.waitForFunction(()=>Number(document.getElementById('caught').textContent)>20);
+ await c1.screenshot({path:folder+'/09-classic-pour.png',fullPage:true});
+ await c1.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
+ const classicVolume=await c1.locator('#volume0').textContent();
+ await c2.waitForFunction(v=>document.getElementById('volume0').textContent===v,classicVolume);
+ await classic1.close();await classic2.close();
  assert.deepEqual(errors,[]);
- await writeFile(folder+'/result.json',JSON.stringify({player1:m1,player2:m2,roundWinner:m1===m2?null:m1>m2?1:2,reconnected:true},null,2));
+ await writeFile(folder+'/result.json',JSON.stringify({movingRoom:{roundScores,wins,reconnected:true,rematch:true},classicRoom:{separate:true,firstTurn:classicVolume,modeLocked:true}},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
