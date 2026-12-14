@@ -73,3 +73,21 @@ test('in-flight drops are resolved before score is booked',()=>{
   assert.equal(run('state.turn.phase'),'result');assert.equal(run('state.turn.drops.length'),0);
   assert.equal(run('state.scores[0]'),run('state.turn.caught'));
 });
+
+test('standalone game retains the portfolio design tokens and font',()=>{
+  const tokens=readFileSync(new URL('../src/styles/tokens.css',import.meta.url),'utf8');
+  for(const key of ['bg','panel','border','ink','dim','screen','radius','border-w','gap','tap','t-water','t-fire','fs-label','fs-body','fs-head','fs-name','fs-mega','dur-fast']){
+    const source=tokens.match(new RegExp('--'+key+':\\s*([^;]+);'))[1].trim();
+    const game=html.match(new RegExp('--'+key+':\\s*([^;}]+)'))[1].trim();
+    assert.equal(game,source,'Token drift: '+key);
+  }
+  assert.ok(html.includes('/fonts/departure-mono-latin.woff2'));
+});
+test('all original vector assets exist and the game uses its three gameplay sprites',()=>{
+  for(const name of ['bottle','glass','arena','icon','cover']){
+    const svg=readFileSync(new URL('../public/pour-duel/assets/'+name+'.svg',import.meta.url),'utf8');
+    assert.match(svg,/<svg\b/);assert.match(svg,/<title>/);
+    assert.ok(html.includes('/pour-duel/assets/'+name+'.svg'));
+    assert.doesNotMatch(svg,/<script\b|<image\b/);
+  }
+});
