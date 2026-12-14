@@ -240,3 +240,23 @@ test('online status is computed before live-region update',()=>{
  assert.match(html,/msg=syncOnlineControls\(msg\);\s*if\(\$\('message'\).textContent!==msg\)/);
  assert.match(html,/online.active\?'Next player is up.':'Pass the device.'/);
 });
+
+test('handoff target respects maximum water and match ties',()=>{
+ const run=harness();
+ assert.equal(run('handoffInfo(state)'),null);
+ run("state.turn=newTurn(0,1);state.roundResults[0]=[160,null];sync()");
+ assert.match(run("$('handoff-detail').textContent"),/160 mL to tie/);
+ run("state.roundResults[0]=[39,null];sync()");
+ assert.match(run("$('handoff-detail').textContent"),/40 mL to win/);
+ run("state.roundResults[0]=[39,39];state.turn.phase='result';sync()");
+ assert.equal(run("$('round-outcome0').textContent"),'Tie');
+ assert.equal(run("$('handoff-title').textContent"),'Round tied');
+});
+test('room field accepts a code or invitation link and rejects invalid input',()=>{
+ const run=harness();
+ assert.equal(run("normalizeRoomCode(' abcdef2345 ')"),'ABCDEF2345');
+ assert.equal(run("normalizeRoomCode('https://shivammahajan.com/water-pouring-game/?room=abcdef2345')"),'ABCDEF2345');
+ assert.equal(run("normalizeRoomCode('https://example.com/?room=bad')"),'');
+ assert.equal(run("normalizeRoomCode('ABCDEF23456')"),'');
+ assert.equal(run("$('room-create').disabled"),true);
+});
