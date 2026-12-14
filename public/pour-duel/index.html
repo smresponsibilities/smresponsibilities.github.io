@@ -3,8 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pour Duel — SM'S DEX</title>
-<meta name="description" content="A two-player precision pouring game. Aim a bottle at a moving glass and collect more water than your opponent.">
+<title>Pour Duel — Two-Player Water Pouring Game | SM'S DEX</title>
+<meta name="description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<meta property="og:site_name" content="SM'S DEX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pour Duel — Two-Player Water Pouring Game | SM'S DEX">
+<meta property="og:description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
+<meta property="og:url" content="https://shivammahajan.com/pour-duel/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pour Duel — Two-Player Water Pouring Game | SM'S DEX">
+<meta name="twitter:description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <link rel="canonical" href="https://shivammahajan.com/pour-duel/">
 <style>
 :root{color-scheme:light;--ink:#183336;--muted:#4f6968;--paper:#f9f6ea;--line:#c8d2c6;--p1:#087d88;--p2:#a74427;--white:#fffdf5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px clamp(12px,4vw,32px) 48px}a{color:inherit;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.6rem,9vw,5rem);letter-spacing:-.085em;line-height:.92;margin:24px 0 10px}p{margin:8px 0;color:var(--muted)}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 12px}.score{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--white)}.score.active{outline:2px solid currentColor;outline-offset:-2px}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.score strong{font-size:clamp(1.5rem,5vw,2.3rem);font-variant-numeric:tabular-nums}.score span{font-size:.9rem}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}.topline{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:.84rem;font-weight:700}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:#e9efe5;cursor:crosshair}.controls{padding:16px;display:grid;gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:12px 16px;min-height:48px;background:transparent;color:var(--ink);cursor:pointer}button.primary{background:var(--ink);color:var(--white);flex:1}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a74427;outline-offset:4px}.aim{display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:700}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:28px}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.86rem;font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;font-weight:600}.hint{font-size:.86rem}details{margin-top:20px}summary{cursor:pointer;font-weight:700}footer{font-size:.8rem;margin-top:26px;color:var(--muted)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -88,10 +98,14 @@ function draw(){
  ctx.strokeStyle='#a2b5a9';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,205);ctx.stroke();ctx.setLineDash([]);
  ctx.save();ctx.translate(t.x,58);ctx.rotate(-t.tilt*.9);ctx.fillStyle='#d4e5df';ctx.strokeStyle='#183336';ctx.lineWidth=2.5;
  ctx.beginPath();ctx.roundRect(-22,-42,44,68,9);ctx.fill();ctx.stroke();
- ctx.save();ctx.beginPath();ctx.roundRect(-20,-40,40,64,7);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.68;const level=64*t.water/VOLUME;ctx.fillRect(-22,24-level,44,level);ctx.restore();
+ ctx.save();ctx.beginPath();ctx.roundRect(-20,-40,40,64,7);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.68;const bottleLevel=64*t.water/VOLUME;ctx.fillRect(-22,24-bottleLevel,44,bottleLevel);ctx.restore();
  ctx.fillStyle='#fffdf5';ctx.fillRect(-12,-28,24,18);ctx.fillStyle='#183336';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('H₂O',0,-16);
  ctx.fillStyle='#183336';ctx.fillRect(-10,25,20,12);ctx.restore();
- ctx.fillStyle=col;ctx.globalAlpha=.8;for(const p of t.drops){ctx.beginPath();ctx.ellipse(p.x,p.y,2.4,5,0,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ // Render close neighboring droplets as a cohesive stream. No visual effect changes score.
+ ctx.fillStyle=col;ctx.strokeStyle=col;ctx.globalAlpha=.85;ctx.lineCap='round';ctx.lineWidth=4.8;
+ for(let i=1;i<t.drops.length;i++){const p=t.drops[i-1],q=t.drops[i];if(Math.hypot(p.x-q.x,p.y-q.y)<13){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
+ for(const p of t.drops){ctx.beginPath();ctx.ellipse(p.x,p.y,2.5,5,Math.atan2(-p.vx,p.vy),0,Math.PI*2);ctx.fill();}
+ ctx.globalAlpha=1;
  const left=g.x-g.width/2,right=g.x+g.width/2,bottom=294,level=t.caught/VOLUME*65;
  ctx.save();ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.closePath();ctx.clip();ctx.fillStyle='#fffdf5';ctx.fillRect(left,RIM,g.width,72);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.beginPath();const y=bottom-level;const wave=reduced.matches||!level?0:1.6;ctx.moveTo(left,y);for(let x=left;x<=right;x+=3)ctx.lineTo(x,y+Math.sin(x*.09+t.t*7)*wave);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();ctx.restore();
  ctx.strokeStyle='#183336';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.stroke();
