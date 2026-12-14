@@ -228,6 +228,9 @@ test('UX shows active player, phase, countdown and separates secondary controls'
  assert.equal(run("$('turn-tag0').hidden"),false);
  assert.equal(run("$('turn-tag1').hidden"),true);
  run('start();for(let i=0;i<120;i++)step(STEP);sync()');
+ assert.equal(run("$('turn-name').textContent"),'Blue · Aiming');
+ assert.equal(run("$('action').textContent"),'Turn in progress');
+ run('setPour(true);sync()');
  assert.equal(run("$('turn-name').textContent"),'Blue · Pouring');
  assert.ok(Math.abs(run("$('time-track').value")-3)<.0001);
  assert.ok(html.indexOf('class="utility-bar"')>html.indexOf('id="scene"'));

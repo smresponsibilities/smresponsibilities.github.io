@@ -57,13 +57,13 @@ p{color:#625c6d}.intro{font-family:system-ui,sans-serif;font-size:14px;line-heig
 .scoreboard{gap:10px;margin:12px 0 10px}
 .score{color:#38323f!important;background:#fffdf9;border:1px solid #dcd5d0;border-radius:12px;padding:10px 12px;box-shadow:none}
 .score.active{border-color:var(--team);box-shadow:inset 0 3px var(--team)}
-.score:first-child{--team:#467ca1}.score:last-child{--team:#a95750}
+.score:first-child{--team:#37688c}.score:last-child{--team:#a95750}
 .score small{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--team)}
 .score strong{font:600 27px/1.3 system-ui,sans-serif;color:var(--team)}
 .score span,.round-volume{font:12px system-ui,sans-serif;color:#625c6d}
 .score span{display:inline}.round-volume{margin-top:3px}
 .turn-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--team)}
-.panel{--team:#467ca1;background:#fffdf9;border:1px solid #dcd5d0;border-radius:14px;box-shadow:0 6px 24px #483e4910}
+.panel{--team:#37688c;background:#fffdf9;border:1px solid #dcd5d0;border-radius:14px;box-shadow:0 6px 24px #483e4910}
 .panel[data-player="1"]{--team:#a95750}
 .topline{padding:9px 14px;border:0;font:600 12px system-ui,sans-serif;letter-spacing:.06em;color:#625c6d}
 #turn-name{color:var(--team);font-weight:700;letter-spacing:0}
@@ -110,7 +110,7 @@ a{color:#405e78}.room-actions input{background:#fff;color:#3d3545;border:1px sol
 <p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p>
 </details>
 <section class="scoreboard" aria-label="Match scores">
-<div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Your turn</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
+<div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
 <section class="panel" id="play" aria-label="Play Pour Duel">
@@ -306,7 +306,7 @@ function sync(){
  $('card'+i).classList.toggle('active',current);
  const tag=$('turn-tag'+i);tag.hidden=!current;tag.textContent=online.active?(online.seat===i?'Your turn':'Their turn'):'Current';
  }
- $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+({ready:'Ready',playing:'Pouring',settling:'Settling',result:'Done'}[t.phase]||'');
+ $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+({ready:'Ready',playing:t.pouring?'Pouring':'Aiming',settling:'Settling',result:'Done'}[t.phase]||'');
  $('time-track').value=Math.max(0,DURATION-t.t);
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
@@ -315,7 +315,7 @@ function sync(){
  $('aim').value=String(t.aim);$('aim').disabled=!active;
  $('pour').disabled=!active;$('pour').textContent=t.pouring?'Pour: on':'Pour: off';$('pour').setAttribute('aria-pressed',String(t.pouring));
  $('action').disabled=active||t.phase==='settling';
- $('action').textContent=state.finished?'Play again':result?(state.order===1?(t.round===2?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
+ $('action').textContent=state.finished?'Play again':active?'Turn in progress':t.phase==='settling'?'Finishing…':result?(state.order===1?(t.round===2?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
  let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. '+(online.active?'Next player is up.':'Pass the device.')):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
  msg=syncOnlineControls(msg);
  if($('message').textContent!==msg)$('message').textContent=msg;
@@ -453,7 +453,7 @@ function syncOnlineControls(msg){
  $('pour').setAttribute('aria-pressed',String(can?online.pour:t.pouring));
  $('action').disabled=!connected||(state.finished?online.seat!==0:online.seat!==t.player||!['ready','result'].includes(t.phase));
  if(!connected)msg=online.seat===null?'Connecting to room…':'Waiting for both players to connect.';
- else if(!state.finished&&online.seat!==t.player&&t.phase!=='result')msg='Watching Player '+(t.player+1)+' · '+(t.phase==='playing'?'Pouring':t.phase==='settling'?'Settling':'Ready');
+ else if(!state.finished&&online.seat!==t.player&&t.phase!=='result')msg='Watching Player '+(t.player+1)+' · '+(t.phase==='playing'?(t.pouring?'Pouring':'Aiming'):t.phase==='settling'?'Settling':'Ready');
  $('room-copy').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
 }
 function leaveRoom(notice='Local play ready.'){
