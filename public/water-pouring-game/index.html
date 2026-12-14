@@ -90,9 +90,49 @@ function grain(){
  for(let i=0;i<26;i++){const x=rnd()*128,y=rnd()*128;const r=8+rnd()*17;const wash=g.createRadialGradient(x,y,0,x,y,r);wash.addColorStop(0,'rgba(89,65,62,.10)');wash.addColorStop(1,'rgba(89,65,62,0)');g.fillStyle=wash;g.fillRect(x-r,y-r,r*2,r*2);}
  grainPattern=ctx.createPattern(grainCanvas,'repeat');return grainPattern;
 }
-function paint(path,p,top,bottom){
- ctx.save();ctx.clip(path);const gradient=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));gradient.addColorStop(0,p.light);gradient.addColorStop(.32,p.base);gradient.addColorStop(1,p.dark);ctx.fillStyle=gradient;ctx.globalAlpha=.86;ctx.fillRect(0,0,W,H);
- ctx.globalAlpha=.85;ctx.fillStyle=grain();ctx.fillRect(0,0,W,H);ctx.restore();
+// Procedural watercolor: periodic pigment density at multiple spatial scales.
+const WASH_SIZE=256, washPatterns=new Map();
+function hash01(x,y,seed){
+ let n=Math.imul(x+1,374761393)^Math.imul(y+1,668265263)^Math.imul(seed+1,1274126177);
+ n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;
+}
+function periodicNoise(u,v,nx,ny,seed){
+ const x=u*nx,y=v*ny,ix=Math.floor(x),iy=Math.floor(y);
+ const wrap=(k,n)=>((k%n)+n)%n, smooth=t=>t*t*(3-2*t),a=smooth(x-ix),b=smooth(y-iy);
+ const value=(i,j)=>hash01(wrap(i,nx),wrap(j,ny),seed);
+ const p=value(ix,iy)*(1-a)+value(ix+1,iy)*a,q=value(ix,iy+1)*(1-a)+value(ix+1,iy+1)*a;
+ return p*(1-b)+q*b;
+}
+function pigmentDensity(u,v,seed=73){
+ const wx=(periodicNoise(u,v,5,7,seed+2)-.5)*.09,wy=(periodicNoise(u,v,7,5,seed+3)-.5)*.07;
+ const a=periodicNoise(u+wx,v+wy,5,8,seed),b=periodicNoise(u+wx,v+wy,14,23,seed+1);
+ const c=periodicNoise(u,v,48,64,seed+4),d=periodicNoise(u,v,128,128,seed+5);
+ return clamp(.5+(a-.5)*.72+(b-.5)*.44+(c-.5)*.21+(d-.5)*.16,0,1);
+}
+function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));}
+function washPixel(u,v,p){
+ const density=pigmentDensity(u,v),dark=density>=.5,col=rgb(dark?p.dark:p.glaze);
+ return [...col,Math.round(Math.min(.40,Math.abs(density-.5)*(dark?.86:.72))*255)];
+}
+function washPattern(p){
+ if(washPatterns.has(p.base))return washPatterns.get(p.base);
+ const tile=document.createElement('canvas');tile.width=tile.height=WASH_SIZE;
+ const g=tile.getContext('2d'),image=g.createImageData(WASH_SIZE,WASH_SIZE);
+ for(let y=0;y<WASH_SIZE;y++)for(let x=0;x<WASH_SIZE;x++)image.data.set(washPixel(x/WASH_SIZE,y/WASH_SIZE,p),(y*WASH_SIZE+x)*4);
+ g.putImageData(image,0,0);const pattern=ctx.createPattern(tile,'repeat');washPatterns.set(p.base,pattern);return pattern;
+}
+function paint(path,p,top,bottom,anchor={x:0,y:0},edge=1){
+ ctx.save();ctx.clip(path);
+ ctx.fillStyle=p.base;ctx.globalAlpha=.76;ctx.fillRect(0,0,W,H);
+ const glaze=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));
+ glaze.addColorStop(0,p.glaze);glaze.addColorStop(.28,p.light);glaze.addColorStop(.60,p.base);glaze.addColorStop(1,p.dark);
+ ctx.globalAlpha=.38;ctx.fillStyle=glaze;ctx.fillRect(0,0,W,H);
+ // Stable cached pigment field, translated with each vessel.
+ ctx.save();ctx.translate(anchor.x,anchor.y);ctx.globalAlpha=1;ctx.fillStyle=washPattern(p);ctx.fillRect(-anchor.x,-anchor.y,W,H);ctx.restore();
+ // Layered interior wet edge, rather than an external vector outline.
+ ctx.strokeStyle=p.dark;ctx.lineJoin='round';ctx.globalAlpha=.11;ctx.lineWidth=5*edge;ctx.stroke(path);
+ ctx.globalAlpha=.16;ctx.lineWidth=2.2*edge;ctx.stroke(path);
+ ctx.globalAlpha=.19;ctx.lineWidth=.9*edge;ctx.stroke(path);ctx.restore();
 }
 function mouth(t){return {x:t.x+Math.sin(t.tilt*.9)*37,y:58+Math.cos(t.tilt*.9)*37};}
 function clipBelow(poly,y){
@@ -108,20 +148,24 @@ function bottleShape(t){
  return {m,angle,poly:local.map(([x,y])=>({x:m.x+x*c-y*s,y:m.y+x*s+y*c}))};
 }
 function glassShape(g){const l=g.x-g.width/2,r=g.x+g.width/2;return [{x:l+4,y:RIM+4},{x:r-4,y:RIM+4},{x:r-12,y:290},{x:l+12,y:290}];}
-function waterSurface(poly,ratio,t,p){
- if(ratio<=0)return;const y=fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
+const glassPlanes=new Map();
+function glassPlane(g,caught){const key=g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width}),caught/VOLUME));return glassPlanes.get(key);}
+function waterSurface(poly,ratio,t,p,anchor,surface){
+ if(ratio<=0)return;const y=surface??fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
  ctx.save();ctx.clip(polygon(poly));const path=new Path2D(),wave=reduced.matches?0:Math.min(1.8,ratio*8,(1-ratio)*8);
- path.moveTo(min-2,y);for(let x=min-2;x<=max+3;x+=2)path.lineTo(x,y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3));path.lineTo(max+4,bottom+3);path.lineTo(min-4,bottom+3);path.closePath();paint(path,p,y,bottom);
+ path.moveTo(min-2,y);for(let x=min-2;x<=max+3;x+=2)path.lineTo(x,y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3));path.lineTo(max+4,bottom+3);path.lineTo(min-4,bottom+3);path.closePath();paint(path,p,y,bottom,anchor);
  ctx.strokeStyle=p.dark;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.beginPath();for(let x=min-2;x<=max+3;x+=2){const yy=y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3);if(x===min-2)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();
  ctx.strokeStyle=p.glaze;ctx.globalAlpha=.7;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(min+7,y+2);ctx.quadraticCurveTo((min+max)/2,y+4,max-8,y+2);ctx.stroke();ctx.restore();
 }
+function smoothRibbon(points){const path=new Path2D();path.moveTo((points.at(-1).x+points[0].x)/2,(points.at(-1).y+points[0].y)/2);for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];path.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);}path.closePath();return path;}
+function streamGroups(drops){const groups=[];for(const d of drops){const last=groups.at(-1),prev=last?.at(-1);if(prev&&d.burst===prev.burst&&(d.id==null||prev.id==null||d.id===prev.id+1)&&Math.hypot(d.x-prev.x,d.y-prev.y)<19)last.push(d);else groups.push([d]);}return groups;}
 function stream(drops,p){
  if(!drops.length)return;
- const groups=[];for(const d of drops){const last=groups.at(-1);if(last&&Math.hypot(d.x-last.at(-1).x,d.y-last.at(-1).y)<19)last.push(d);else groups.push([d]);}
+ const groups=streamGroups(drops);
  for(const group of groups){const path=new Path2D();if(group.length===1){const d=group[0];path.ellipse(d.x,d.y,2.7,4.5,Math.atan2(-d.vx,d.vy),0,Math.PI*2);}
- else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const w=2.7+.8*Math.sin(i*1.8+d.x*.035);return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=polygon(outline);path.addPath(q);}
+ else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const w=2.8+.65*Math.sin((d.id??i)*1.7);return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=smoothRibbon(outline);path.addPath(q);}
  const top=Math.min(...group.map(d=>d.y))-5,bottom=Math.max(...group.map(d=>d.y))+5;
- paint(path,p,top,bottom);ctx.strokeStyle=p.dark;ctx.globalAlpha=.38;ctx.lineWidth=.8;ctx.stroke(path);ctx.globalAlpha=1;
+ paint(path,p,top,bottom,{x:0,y:0},.55);
  if(group.length>1){ctx.save();ctx.clip(path);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.65;ctx.lineWidth=1.1;ctx.beginPath();group.forEach((d,i)=>{if(i)ctx.lineTo(d.x-1,d.y);else ctx.moveTo(d.x-1,d.y);});ctx.stroke();ctx.restore();}
  }
 }
@@ -130,11 +174,11 @@ function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes)
 
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
-function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
+function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
 function fresh(){state={scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
-function setPour(v){const t=state.turn;t.pouring=t.phase==='playing'&&v;sync();}
+function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
 function winner(values){return values[0]===values[1]?null:values[0]>values[1]?0:1;}
 function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;const pair=state.roundResults[t.round];pair[t.player]=t.caught;if(pair.every(v=>v!==null)){const w=winner(pair);if(w!==null)state.wins[w]++;}t.pouring=false;keys.clear();sync();}
@@ -145,7 +189,7 @@ function step(dt){
   if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
   t.x+=(t.aim-t.x)*Math.min(1,dt*13);
   t.t=Math.min(DURATION,t.t+dt);
-  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({x:m.x,y:m.y,vx:22+Math.sin(n*2.4)*15,vy:70});}}
+  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({id:n,burst:t.burst,x:m.x,y:m.y,vx:22+Math.sin(n*2.4)*15,vy:70});}}
   else t.credit=0;
   if(t.t>=DURATION-1e-8||t.water===0){t.phase='settling';t.pouring=false;t.settle=0;}
  }else t.settle+=dt;
@@ -153,11 +197,11 @@ function step(dt){
  const g=glass(t.t+t.settle);
  for(let i=t.drops.length-1;i>=0;i--){
   const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({u:(hitX-g.x)/g.width,y:RIM+3,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
+  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({id:p.id,burst:p.burst,u:(hitX-g.x)/g.width,y:RIM+3,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
   if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;splash(t,clamp(p.x,0,W),FLOOR,'miss');t.drops.splice(i,1);}
  }
  if(t.inside.length){
-  const surface=fillPlane(glassShape(g),t.caught/VOLUME);
+  const surface=glassPlane(g,t.caught);
   for(let i=t.inside.length-1;i>=0;i--){const d=t.inside[i];d.vy+=620*dt;d.y+=d.vy*dt;if(d.y>=surface){splash(t,g.x+d.u*g.width,surface,'catch');t.inside.splice(i,1);}}
  }
  for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
@@ -189,14 +233,14 @@ function draw(){
  ctx.strokeStyle='#b7a18d';ctx.globalAlpha=.45;ctx.setLineDash([3,8]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,RIM-12);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  if(!sprite('bottle',-130,-46,132,61.2)){ctx.strokeStyle='#8c7880';ctx.strokeRect(-119,-30,105,45);}
- ctx.restore();waterSurface(shape.poly,t.water/VOLUME,t.t,p);
+ ctx.restore();waterSurface(shape.poly,t.water/VOLUME,t.t,p,shape.m);
  // Highlights follow the raster pose, not the liquid surface.
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);ctx.strokeStyle='#fff4dd';ctx.globalAlpha=.62;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-112,-31);ctx.lineTo(-89,-29);ctx.moveTo(-104,7);ctx.lineTo(-82,12);ctx.stroke();ctx.restore();
  stream(t.drops,p);
  const poly=glassShape(g),l=g.x-g.width/2,r=g.x+g.width/2;
  ctx.save();ctx.fillStyle='#b99fa1';ctx.globalAlpha=.16;ctx.fill(polygon(poly));ctx.restore();
- waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p);
- ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})),p);ctx.restore();
+ waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p,{x:g.x,y:RIM},glassPlane(g,t.caught));
+ ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({id:d.id,burst:d.burst,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).reverse(),p);ctx.restore();
  // Provisional painted canvas vessel; replace when empty glass raster is approved.
  ctx.strokeStyle='#8e7882';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(l,RIM);ctx.lineTo(l+9,290);ctx.quadraticCurveTo(g.x,300,r-9,290);ctx.lineTo(r,RIM);ctx.stroke();
  ctx.beginPath();ctx.ellipse(g.x,RIM,g.width/2,7,0,0,Math.PI*2);ctx.stroke();

@@ -159,3 +159,22 @@ test('page is game-first, indexable, canonical and has truthful structured data,
  assert.match(readFileSync(new URL('../astro.config.mjs',import.meta.url),'utf8'),/https:\/\/shivammahajan\.com\/water-pouring-game\//);
  for(const file of ['../src/pages/index.astro','../src/pages/projects/index.astro'])assert.match(readFileSync(new URL(file,import.meta.url),'utf8'),/href="\/water-pouring-game\/"/);
 });
+
+test('multiscale pigment is deterministic, periodic and nonuniform',()=>{
+ const run=harness();
+ const data=JSON.parse(run('JSON.stringify(Array.from({length:64},(_,i)=>pigmentDensity(i/64,.31)))'));
+ assert.ok(data.every(x=>x>=0&&x<=1));
+ assert.ok(Math.max(...data)-Math.min(...data)>.12);
+ assert.ok(run('Math.abs(pigmentDensity(.32,.17)-pigmentDensity(1.32,.17))')<1e-10);
+ assert.ok(run('Math.abs(pigmentDensity(.32,.17)-pigmentDensity(.32,1.17))')<1e-10);
+ assert.equal(run('JSON.stringify(washPixel(.2,.3,pigments[0]))'),run('JSON.stringify(washPixel(.2,.3,pigments[0]))'));
+ assert.notEqual(run('JSON.stringify(washPixel(.2,.3,pigments[0]))'),run('JSON.stringify(washPixel(.2,.3,pigments[1]))'));
+});
+test('ribbon never bridges separate pours or missing captured particles',()=>{
+ const run=harness();
+ assert.equal(run('streamGroups([{id:1,burst:1,x:0,y:0},{id:2,burst:1,x:0,y:4},{id:3,burst:2,x:0,y:8},{id:5,burst:2,x:0,y:12}]).length'),3);
+});
+test('cached glass surface equals direct area inversion at every round and fill',()=>{
+ const run=harness();
+ assert.ok(run('(()=>{for(const width of [110,96,82])for(let caught=0;caught<=160;caught++){const g={x:327,width};if(Math.abs(glassPlane(g,caught)-fillPlane(glassShape(g),caught/160))>1e-7)return false;}return glassPlanes.size===483;})()'));
+});

@@ -1,0 +1,12 @@
+# Phase 08 — Procedural watercolor renderer
+
+Previous renderer was a simple gradient and generic grain. This original Canvas implementation uses a periodic domain-warped value noise field at four scales, two cached 256×256 RGBA pigment tiles, translucent overlapping glazes, and three clipped wet-edge passes. Vessel texture follows local translation; stream texture remains anchored to the scene, with width variation keyed by emission ID. Rounded ribbon geometry replaces angular outlines. Pour bursts and missing IDs split ribbons so distinct releases cannot bridge. Glass fill planes are cached per width and integer volume (at most 483 normal gameplay entries); physics, round scoring, color palettes and approved bottle unchanged. Rejected table stays out. No new image generation, SVG or dependencies.
+
+## Research and trade-offs
+- Curtis et al., SIGGRAPH 1997, https://www.npcglib.org/paper.php?entryid=95 — shallow-water glazes and optical compositing. This implementation approximates the appearance; it does not solve paint diffusion or Kubelka–Munk optics.
+- Tyler Hobbs, https://www.tylerxhobbs.com/words/a-guide-to-simulating-watercolor-paint-with-generative-art — transparent layered washes and irregular geometry. Adapted principle, no borrowed code.
+- Montesdeoca et al., https://artineering.io/publications/edge-and-substrate-based-effects-for-watercolor-stylization and https://artineering.io/publications/art-directed-watercolor-stylization-of-3d-animations-in-real-time — coherent animated pigment, wet edges, granulation.
+- https://github.com/lambentLogic/wet-edge — full WebGPU painting simulator; not adopted because of compatibility and unnecessary physical paint computation. No external code imported.
+- https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas — cache repeated work; https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/createPattern — raster patterns.
+
+Regression tests exercise deterministic periodic field, distinct pigments, discontinuity splitting, cached fill equivalence and existing game rules. Browser CI adds idle pixel stability, retains both-color pouring captures. Earlier research-only revision run 49363937883 had rule/Chromium/Firefox success, WebKit still running; newer runs were queued at inspection. No current visual acceptance or frame-rate benchmark claimed. Final artwork requires review of actual screenshots. No merge.

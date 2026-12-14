@@ -48,6 +48,11 @@ try {
     assert.equal(await page.locator('h1').textContent(),'2 Player Water Pouring Game');
     assert.equal(await page.locator('nav[aria-label*=Breadcrumb], .breadcrumb-nav').count(),0);
     const startBox=await page.locator('#action').boundingBox();assert.ok(startBox.y+startBox.height<=options.viewport.height,'Play button below initial viewport');
+    // Identical idle frames: seeded pigment must not shimmer or regenerate.
+    await page.waitForTimeout(100);
+    const idle=await page.locator('#scene').evaluate(c=>c.toDataURL());
+    await page.waitForTimeout(150);
+    assert.equal(await page.locator('#scene').evaluate(c=>c.toDataURL()),idle);
     await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
     await page.locator('#action').click();
     if(name==='desktop'){
