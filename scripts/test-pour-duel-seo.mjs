@@ -28,3 +28,17 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
     assert.match(readFileSync(path,'utf8'),/href="\/water-pouring-game\/"/);
   }
 });
+
+test('search metadata accurately describes the five-round local game',()=>{
+ const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
+ assert.match(d,/five rounds/);
+ assert.match(d,/still or moving glass/);
+ assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
+ assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
+ assert.equal(game.description,d);
+ assert.ok(game.featureList.includes('Stationary glass'));
+ assert.ok(game.featureList.includes('Five-round two-player matches'));
+ assert.ok(!game.aggregateRating);
+});
