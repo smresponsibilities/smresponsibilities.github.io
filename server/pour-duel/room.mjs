@@ -11,7 +11,7 @@ export class Room {
  }
  save(){return {players:this.players,game:this.game.state,revision:this.revision,expires:this.expires};}
  hello(msg,now){
-  if(!msg||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^\w{43}$/.test(msg.token))throw Error('Invalid room credentials');
+  if(!msg||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(msg.token))throw Error('Invalid room credentials');
   if(now>=this.expires)throw Error('Room expired');
   let seat=this.players.indexOf(msg.token);
   if(seat!==-1)return seat;

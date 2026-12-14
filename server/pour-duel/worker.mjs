@@ -30,7 +30,7 @@ export class PourRoom extends DurableObject {
   return new Response(null,{status:101,webSocket:client});
  }
  async schedule(){
-  const deadlines=this.ctx.getWebSockets().map(s=>s.deserializeAttachment()).filter(a=>a&&a.seat===null).map(a=>a.deadline);
+  const deadlines=this.ctx.getWebSockets().filter(s=>s.readyState===1).map(s=>s.deserializeAttachment()).filter(a=>a&&a.seat===null).map(a=>a.deadline);
   await this.ctx.storage.setAlarm(Math.min(this.room.expires,...deadlines));
  }
  async webSocketMessage(ws,raw){
