@@ -4,12 +4,12 @@ export class Room {
  constructor(saved,now=Date.now()){
   this.players=saved?.players??[null,null];
   this.game=createPhysics(saved?.game);
-  this.revision=saved?.revision??0;
+  this.revision=saved?.revision??0;this.generation=saved?.generation??0;
   this.expires=saved?.expires??now+ROOM_TTL;
   // An interrupted process never continues pouring without a connected player.
   this.game.setPour(false);
  }
- save(){return {players:this.players,game:this.game.state,revision:this.revision,expires:this.expires};}
+ save(){return {players:this.players,game:this.game.state,revision:this.revision,generation:this.generation,expires:this.expires};}
  hello(msg,now){
   if(!msg||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(msg.token))throw Error('Invalid room credentials');
   if(now>=this.expires)throw Error('Room expired');
@@ -25,7 +25,7 @@ export class Room {
   const g=this.game.state,t=g.turn;
   if(!m||typeof m!=='object')throw Error('Invalid message');
   if(m.type==='next'){
-   if(g.finished){if(seat!==0)throw Error('Host starts rematch');this.game.fresh();}
+   if(g.finished){if(seat!==0)throw Error('Host starts rematch');this.generation++;this.game.fresh();}
    else{if(seat!==t.player||!['ready','result'].includes(t.phase))throw Error('Not your turn');this.game.next();}
   }else if(m.type==='input'){
    if(seat!==t.player||t.phase!=='playing')throw Error('Not your turn');
@@ -38,5 +38,7 @@ export class Room {
   for(let i=0;i<steps;i++)this.game.step(STEP_SECONDS);
   this.revision++;
  }
- snapshot(connected){return {type:'state',revision:this.revision,connected,game:this.game.state};}
+ ticket(){const g=this.game.state;return [this.generation,g.round,g.order,g.turn.player,g.finished?'finished':g.turn.phase].join(':');}
+ acceptCommand(seat,m,connected,now){if(m?.ticket!==this.ticket())throw Error('Stale turn');this.command(seat,m,connected,now);}
+ snapshot(connected){return {type:'state',revision:this.revision,ticket:this.ticket(),connected,game:this.game.state};}
 }

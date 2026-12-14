@@ -55,3 +55,20 @@ test('stored session resumes with pouring off and no score duplication',()=>{
  assert.equal(hello(restored,'resume',0,1004),0);assert.equal(restored.expires,1004+ROOM_TTL);
  assert.equal(restored.game.state.turn.caught,r.game.state.turn.caught);
 });
+
+test('stale and duplicate network actions cannot cross phase or rematch boundaries',()=>{
+ const r=setup();const ready=r.ticket();
+ r.acceptCommand(0,{type:'next',ticket:ready},both,1001);
+ assert.throws(()=>r.acceptCommand(0,{type:'next',ticket:ready},both,1002),/Stale/);
+ const play=r.ticket();
+ r.acceptCommand(0,{type:'input',ticket:play,aim:300,pour:true},both,1003);
+ r.tick(900);assert.notEqual(r.ticket(),play);
+ assert.throws(()=>r.acceptCommand(0,{type:'input',ticket:play,aim:300,pour:true},both,1004),/Stale/);
+ for(let i=0;i<6;i++){const g=r.game.state;if(g.finished)break;if(g.turn.phase==='result')r.command(g.turn.player,{type:'next'},both,2000);if(g.turn.phase==='ready'){r.command(g.turn.player,{type:'next'},both,2001);r.tick(900);}}
+ if(!r.game.state.finished)r.command(r.game.state.turn.player,{type:'next'},both,2002);
+ assert.equal(r.game.state.finished,true);
+ r.acceptCommand(0,{type:'next',ticket:r.ticket()},both,2003);
+ assert.notEqual(r.ticket(),ready);
+ assert.throws(()=>r.acceptCommand(0,{type:'next',ticket:ready},both,2004),/Stale/);
+ const saved=new Room(structuredClone(r.save()),2005);assert.equal(saved.ticket(),r.ticket());
+});

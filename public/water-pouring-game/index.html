@@ -350,7 +350,7 @@ window.addEventListener('blur',clearInput);document.addEventListener('visibility
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d',' '].includes(k)){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))controlPour(false);});
 // Online mode is opt-in. The server owns time, trajectories, captures and round wins.
-const online={active:false,socket:null,code:'',token:'',seat:null,connected:[false,false],revision:-1,aim:300,pour:false,lastSent:0,lastInput:'',attempt:0,retry:null,epoch:0,action:'create'};
+const online={active:false,socket:null,code:'',token:'',seat:null,connected:[false,false],revision:-1,ticket:'',rtt:null,pingAt:0,aim:300,pour:false,lastSent:0,lastInput:'',attempt:0,retry:null,epoch:0,action:'create'};
 const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function randomCode(){return Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>roomAlphabet[n%32]).join('');}
 function sessionToken(){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
@@ -366,7 +366,7 @@ function rememberToken(code,token){try{sessionStorage.setItem('pour-duel:'+code,
 function sendRoom(message){
  const s=online.socket;
  if(!s||s.readyState!==1||s.bufferedAmount>32768)return false;
- try{s.send(JSON.stringify(message));return true;}catch{return false;}
+ try{if(message.type==='next'||message.type==='input'){if(!online.ticket)return false;message={...message,ticket:online.ticket};}s.send(JSON.stringify(message));return true;}catch{return false;}
 }
 function canControl(){return state.turn.phase==='playing'&&(!online.active||(online.seat===state.turn.player&&online.connected.every(Boolean)&&online.socket?.readyState===1));}
 function controlAim(value){if(online.active){if(!canControl())return;online.aim=clamp(value,60,540);$('aim').value=String(online.aim);}else{state.turn.aim=clamp(value,60,540);$('aim').value=String(state.turn.aim);}}
@@ -378,6 +378,7 @@ function transmitInput(now,force=false){
 }
 function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),!value);sync();}
 function onlineFrame(now,elapsed){
+ if(online.seat!==null&&['playing','settling'].includes(state.turn.phase)&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
  if(keys.has('ArrowLeft')||keys.has('a'))online.aim=clamp(online.aim-260*elapsed,60,540);
  if(keys.has('ArrowRight')||keys.has('d'))online.aim=clamp(online.aim+260*elapsed,60,540);
@@ -398,7 +399,7 @@ function syncOnlineControls(){
 }
 function leaveRoom(notice='Local play ready.'){
  visualPrevious=null;online.epoch++;clearTimeout(online.retry);online.retry=null;
- const s=online.socket;online.active=false;online.socket=null;online.seat=null;online.connected=[false,false];online.revision=-1;online.pour=false;online.lastInput='';
+ const s=online.socket;online.active=false;online.socket=null;online.seat=null;online.connected=[false,false];online.revision=-1;online.ticket='';online.rtt=null;online.pour=false;online.lastInput='';
  try{s?.close(1000,'Left room');}catch{}
  $('room-copy').disabled=true;$('room-leave').disabled=true;$('reset').disabled=false;roomStatus(notice);fresh();
 }
@@ -409,7 +410,7 @@ function connectRoom(action,code){
  if(online.active)leaveRoom();
  online.active=true;online.code=code;online.action=action;online.token=action==='create'?sessionToken():roomToken(code)||sessionToken();
  if(action!=='create'&&roomToken(code))online.action='resume';
- online.seat=null;online.connected=[false,false];online.revision=-1;online.attempt=0;online.pour=false;online.aim=300;online.lastInput='';
+ online.seat=null;online.connected=[false,false];online.revision=-1;online.ticket='';online.rtt=null;online.pingAt=0;online.attempt=0;online.pour=false;online.aim=300;online.lastInput='';
  $('room-code').value=code;$('room-leave').disabled=false;
  fresh();const epoch=++online.epoch;
  function open(){
@@ -420,16 +421,17 @@ function connectRoom(action,code){
    if(online.socket!==socket||online.epoch!==epoch)return;
    let m;try{m=JSON.parse(e.data);}catch{return;}
    if(m.type==='welcome'&&(m.seat===0||m.seat===1)){
-    online.seat=m.seat;online.action='resume';online.attempt=0;online.revision=-1;rememberToken(code,online.token);sync();return;
+    online.seat=m.seat;online.action='resume';online.attempt=0;online.revision=-1;online.ticket='';rememberToken(code,online.token);sync();return;
    }
+   if(m.type==='pong'&&Number.isFinite(m.sent)){online.rtt=Math.round(Math.max(0,performance.now()-m.sent));return;}
    if(m.type==='error'){roomStatus(String(m.message));if(online.seat===null){leaveRoom(String(m.message));}return;}
    if(m.type!=='state'||!m.game?.turn||!Array.isArray(m.connected)||!Number.isInteger(m.revision)||m.revision<online.revision)return;
    const old=state.turn,turn=m.game.turn;
    if(old.player!==turn.player||old.round!==turn.round||old.phase!==turn.phase||!online.connected.every(Boolean)||!m.connected.every(Boolean)){
     keys.clear();dragging=null;online.aim=turn.aim;online.pour=false;online.lastInput='';
    }
-   visualPrevious=online.revision<0?null:state.turn;visualAt=performance.now();online.revision=m.revision;online.connected=m.connected;state=m.game;
-   roomStatus('Room '+code+' · You are Player '+(online.seat+1)+' · '+(m.connected.every(Boolean)?'Both players connected':'Waiting for friend'));
+   visualPrevious=online.revision<0?null:state.turn;visualAt=performance.now();online.revision=m.revision;online.ticket=typeof m.ticket==='string'?m.ticket:'';online.connected=m.connected;state=m.game;
+   roomStatus('Room '+code+' · You are Player '+(online.seat+1)+' · '+(m.connected.every(Boolean)?'Both players connected':'Waiting for friend')+(online.rtt===null?'':' · '+online.rtt+' ms'));
    sync();
   });
   socket.addEventListener('close',e=>{
