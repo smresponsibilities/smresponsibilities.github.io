@@ -234,23 +234,23 @@ header .wordmark img{width:58px;height:58px;object-fit:contain}@media(max-width:
 @media(prefers-reduced-motion:reduce){.blind-reveal[data-final="true"]::before{animation:none}}
 
 /* P0: loose pigment washes, no dashboard framing. */
-body{background:radial-gradient(ellipse at 6% 12%,#8bd6c58c,transparent 49%),radial-gradient(ellipse at 94% 36%,#ec9d8f83,transparent 51%),radial-gradient(ellipse at 48% 92%,#efd3989c,transparent 58%),#faf4e8;background-attachment:fixed}
+body{background:#fcf1df url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20840%201200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22wet%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.009%20.017%22%20numOctaves%3D%224%22%20seed%3D%2217%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%22100%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22fiber%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.58%22%20numOctaves%3D%223%22%20seed%3D%2212%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22840%22%20height%3D%221200%22%20fill%3D%22%23fcf1df%22%2F%3E%3Cg%20filter%3D%22url(%23wet)%22%3E%3Cpath%20d%3D%22M-190%203%20Q4%20-110%20234%2019%20T433%20184%20Q292%20250%20274%20358%20T69%20539%20Q-98%20405%20-180%20311Z%22%20fill%3D%22%234cb8a3%22%20opacity%3D%22.38%22%2F%3E%3Cpath%20d%3D%22M-97%2052%20Q89%2010%20244%2091%20T260%20245%20Q93%20333%20-46%20439Z%22%20fill%3D%22%232b9e98%22%20opacity%3D%22.17%22%2F%3E%3Cpath%20d%3D%22M787%20160%20Q1020%20102%201063%20377%20L913%20731%20Q777%20735%20625%20631%20T534%20394%20Q634%20247%20787%20160Z%22%20fill%3D%22%23e78073%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M826%20288%20Q721%20302%20676%20419%20T747%20596%20L925%20521Z%22%20fill%3D%22%23bb5e74%22%20opacity%3D%22.13%22%2F%3E%3Cpath%20d%3D%22M-142%201095%20Q22%20836%20196%20897%20T474%20834%20Q693%20879%20854%201097%20L950%201325%20-130%201340Z%22%20fill%3D%22%23e8b66b%22%20opacity%3D%22.36%22%2F%3E%3Cpath%20d%3D%22M-40%20943%20Q174%20811%20303%20954%20T579%201038%20Q389%201174%20107%201223Z%22%20fill%3D%22%23ce9563%22%20opacity%3D%22.12%22%2F%3E%3Cpath%20d%3D%22M62%20608%20Q156%20570%20228%20643%20T328%20791%20Q183%20810%20101%20731Z%22%20fill%3D%22%2386b6aa%22%20opacity%3D%22.12%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22840%22%20height%3D%221200%22%20filter%3D%22url(%23fiber)%22%20opacity%3D%22.055%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E") center top/cover fixed}
 main,.stage,.stage canvas,.panel,.scoreboard,.score,.atelier,.match-recap,.online-lobby,.handoff{background-color:transparent;border:0;box-shadow:none}
 header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 .start-bar{position:relative;min-height:60px;touch-action:manipulation}
 .actions button{touch-action:manipulation;min-height:52px}
 #round-count{font:inherit;padding:8px 12px;border:0;border-radius:8px;background:#fff9;color:#413d41;min-height:44px}
 #reveal[data-effect]:not([data-effect="hidden"]) strong{animation:amount-in .45s .65s both}
-#reveal [data-result="win"]>span::before{content:"♛ ";color:#9b6c28}
-#reveal [data-result="lose"]>span::before{content:"✧ "}
-#reveal [data-result="spill"]>span::before{content:"≈ "}
+#reveal [data-result="win"]>span{position:relative;padding-top:44px;display:block}#reveal [data-result="win"]>span::before{content:"";position:absolute;width:66px;height:44px;left:50%;top:0;transform:translateX(-50%) rotate(-6deg);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20110%2072%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22rough%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.07%22%20numOctaves%3D%223%22%20seed%3D%2231%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20scale%3D%223.5%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Cg%20filter%3D%22url(%23rough)%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2020%20Q18%2027%2035%2037%20L49%208%20Q55%203%2061%2012%20L76%2037%20Q92%2029%20101%2017%20L88%2058%20Q53%2068%2023%2059Z%22%20fill%3D%22%23d7a74f%22%20opacity%3D%22.88%22%2F%3E%3Cpath%20d%3D%22M15%2022%20L35%2039%2051%2012%2075%2040%2099%2020%20M25%2057%20Q51%2064%2086%2055%22%20fill%3D%22none%22%20stroke%3D%22%23956027%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.72%22%2F%3E%3Cpath%20d%3D%22M26%2047%20Q51%2043%2083%2046%20M32%2053%20L72%2050%22%20fill%3D%22none%22%20stroke%3D%22%23ffecb1%22%20stroke-width%3D%224%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M7%208%20l5%205%20M104%206%20l-3%207%20M55%201%20l-1%203%22%20stroke%3D%22%23d19c47%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/contain no-repeat;animation:painted-crown .68s ease-out both}@keyframes painted-crown{from{opacity:0;transform:translate(-50%,-9px) rotate(-13deg) scale(.7)}to{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}}
+#reveal [data-result="lose"]>span::before{content:"";display:block;height:44px;background:radial-gradient(ellipse at 48% 67%,#b97d9666 0%,transparent 57%)}
+#reveal [data-result="spill"]>span::before{content:"";display:block;height:44px;background:radial-gradient(ellipse at 45% 74%,#bd735c80,transparent 60%)}
 #reveal [data-result="spill"]{background:radial-gradient(ellipse at bottom,#e6a49988,transparent 75%)}
 @keyframes amount-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 #match-share{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
 #match-share button,#replay-close,#replay-toggle{padding:10px 16px;border:0;border-radius:24px;background:#fff9;color:#3c3b40}
 #replay-dialog{border:0;padding:0;background:transparent;color:#303038;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px)}
 #replay-dialog::backdrop{background:#312c36a8}
-#replay-sheet{width:min(360px,calc((100dvh - 90px)*9/16),calc(100vw - 24px));aspect-ratio:9/16;background:radial-gradient(ellipse at top left,#86d8c7,transparent 65%),radial-gradient(ellipse at bottom right,#f0a38f,transparent 70%),#f9e9ce;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:18px;text-align:center}
+#replay-sheet{width:min(360px,calc((100dvh - 90px)*9/16),calc(100vw - 24px));aspect-ratio:9/16;background:#fcf1df url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20840%201200%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%3Cdefs%3E%3Cfilter%20id%3D%22wet%22%20x%3D%22-30%25%22%20y%3D%22-30%25%22%20width%3D%22160%25%22%20height%3D%22160%25%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.009%20.017%22%20numOctaves%3D%224%22%20seed%3D%2217%22%20result%3D%22n%22%2F%3E%3CfeDisplacementMap%20in%3D%22SourceGraphic%22%20in2%3D%22n%22%20scale%3D%22100%22%20xChannelSelector%3D%22R%22%20yChannelSelector%3D%22G%22%2F%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%22fiber%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.58%22%20numOctaves%3D%223%22%20seed%3D%2212%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%22840%22%20height%3D%221200%22%20fill%3D%22%23fcf1df%22%2F%3E%3Cg%20filter%3D%22url(%23wet)%22%3E%3Cpath%20d%3D%22M-190%203%20Q4%20-110%20234%2019%20T433%20184%20Q292%20250%20274%20358%20T69%20539%20Q-98%20405%20-180%20311Z%22%20fill%3D%22%234cb8a3%22%20opacity%3D%22.38%22%2F%3E%3Cpath%20d%3D%22M-97%2052%20Q89%2010%20244%2091%20T260%20245%20Q93%20333%20-46%20439Z%22%20fill%3D%22%232b9e98%22%20opacity%3D%22.17%22%2F%3E%3Cpath%20d%3D%22M787%20160%20Q1020%20102%201063%20377%20L913%20731%20Q777%20735%20625%20631%20T534%20394%20Q634%20247%20787%20160Z%22%20fill%3D%22%23e78073%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M826%20288%20Q721%20302%20676%20419%20T747%20596%20L925%20521Z%22%20fill%3D%22%23bb5e74%22%20opacity%3D%22.13%22%2F%3E%3Cpath%20d%3D%22M-142%201095%20Q22%20836%20196%20897%20T474%20834%20Q693%20879%20854%201097%20L950%201325%20-130%201340Z%22%20fill%3D%22%23e8b66b%22%20opacity%3D%22.36%22%2F%3E%3Cpath%20d%3D%22M-40%20943%20Q174%20811%20303%20954%20T579%201038%20Q389%201174%20107%201223Z%22%20fill%3D%22%23ce9563%22%20opacity%3D%22.12%22%2F%3E%3Cpath%20d%3D%22M62%20608%20Q156%20570%20228%20643%20T328%20791%20Q183%20810%20101%20731Z%22%20fill%3D%22%2386b6aa%22%20opacity%3D%22.12%22%2F%3E%3C%2Fg%3E%3Crect%20width%3D%22840%22%20height%3D%221200%22%20filter%3D%22url(%23fiber)%22%20opacity%3D%22.055%22%20style%3D%22mix-blend-mode%3Amultiply%22%2F%3E%3C%2Fsvg%3E") center/cover;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:18px;text-align:center}
 #replay-sheet strong{font:600 clamp(26px,7vw,48px) Georgia,serif}
 #replay-bars{width:100%;display:flex;align-items:end;justify-content:center;gap:20px;height:32%}
 .replay-cup{height:100%;width:32%;border:2px solid #fff9;border-radius:8px 8px 20px 20px;overflow:hidden;display:flex;align-items:end;background:#fff4}
@@ -258,7 +258,9 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 .replay-cup:nth-child(2) .replay-liquid{background:linear-gradient(#ffca94,#c86a5b)}
 .replay-controls{display:flex;justify-content:center;gap:10px;padding:8px}
 @media(max-width:760px){main{padding:env(safe-area-inset-top,0px) 12px calc(24px + env(safe-area-inset-bottom,0px));min-height:100dvh;max-width:100%;width:100%}header{padding:4px 0}.stage{margin-inline:-12px}.stage canvas{width:100%;max-height:48svh;object-fit:contain}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{font-size:15px;min-height:56px}.start-bar{padding:4px 0;min-height:64px}.round-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.scoreboard{margin:4px 0}.utility-bar{padding:4px 0}}
-@media(prefers-reduced-motion:reduce){#reveal strong,.replay-liquid{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){#reveal strong,#reveal [data-result="win"]>span::before,.replay-liquid{animation:none!important;transition:none!important}}
+/* Let the paper bleed through the scene; no hard rectangular backdrop. */
+.stage,.stage canvas{background:transparent!important;border-radius:0!important}.round-tile,.round-tile.current,.blind-reveal>div{background-color:transparent;border:0;box-shadow:none}.score.active{border:0}.scoreboard .score.active small{font-weight:700}.start-bar .actions button{border:0;border-radius:20px}.start-bar .actions button:not(.primary){background:#fff8}.game-guide details,.online-lobby{background:transparent!important;border:0!important}.blind-reveal[data-final="true"]{background:none}
 </style>
 </head>
 <body>
@@ -599,14 +601,18 @@ function drawPaper(){
  const key=canvas.width+':'+canvas.height;
  if(!paperCache||paperCacheKey!==key){
   const layer=document.createElement('canvas');layer.width=Math.min(600,canvas.width);layer.height=Math.min(450,canvas.height);const c=layer.getContext('2d'),d=c.createImageData(layer.width,layer.height),a=d.data;
-  // Uneven wet edges, pigment pooling and fibrous paper, without any landscape or geometry.
+  // Transparent, directional dry-brush washes. Feather all four edges into the page paper.
   for(let j=0;j<layer.height;j++)for(let i=0;i<layer.width;i++){
-   const x=i/layer.width,y=j/layer.height,n=periodicNoise(x,y,7,6,81),fine=periodicNoise(x,y,23,27,90),warp=(n-.5)*.32+(fine-.5)*.09;
-   const r1=Math.hypot((x+.02)*1.25,(y-.16)*1.45),r2=Math.hypot((x-1.02)*1.35,(y-.86)*1.4);
-   const f1=1-r1*2.25+warp,f2=1-r2*2.15-warp;
-   const pigment=v=>v>0?Math.min(.62,Math.pow(v,.72)*.42+Math.exp(-(((v-.07)*22)**2))*.085):0;
-   const q=pigment(f1),z=pigment(f2),fiber=(hash01(i,j,22)-.5)*4.2+(fine-.5)*5;
-   const k=(j*layer.width+i)*4;const amber=pigment(1-Math.hypot((x-.52)*1.1,(y-1.08)*1.6)*1.9+warp*.7);a[k]=250-q*100-z*4-amber*8+fiber;a[k+1]=246-q*22-z*82-amber*35+fiber;a[k+2]=236-q*26-z*91-amber*105+fiber;a[k+3]=255;
+   const x=i/layer.width,y=j/layer.height,n=periodicNoise(x,y,5,7,81),fine=periodicNoise(x,y,31,41,90);
+   const drag=periodicNoise(x+y*.48,y,13,53,201),warp=(n-.5)*.56+(fine-.5)*.13;
+   const q=clamp(1-Math.hypot((x-.13-y*.23)*1.35,(y-.24)*1.65)*2.2+warp,0,1);
+   const z=clamp(1-Math.hypot((x-.85+y*.13)*1.7,(y-.63)*1.35)*2.05-warp,0,1);
+   const gold=clamp(1-Math.hypot((x-.53)*1.25,(y-.87)*2)*2.5+warp*.6,0,1);
+   const f=v=>v>0?Math.min(.72,Math.pow(v,.8)*.55+Math.exp(-(((v-.065)*24)**2))*.12):0;
+   const a1=f(q),a2=f(z),a3=f(gold),sum=a1+a2+a3,edge=clamp(Math.min(x,1-x,y,1-y)*10,0,1);
+   const tooth=clamp(.67+drag*.45+(hash01(i,j,22)-.5)*.24,0,1);
+   const k=(j*layer.width+i)*4,den=Math.max(sum,.001);
+   a[k]=(49*a1+204*a2+216*a3)/den;a[k+1]=(158*a1+112*a2+156*a3)/den;a[k+2]=(151*a1+126*a2+79*a3)/den;a[k+3]=Math.round(155*Math.min(1,sum)*edge*tooth);
   }
   c.putImageData(d,0,0);paperCache=layer;paperCacheKey=key;
  }
@@ -847,10 +853,14 @@ for(const kind of ['glass','bottle']){ $(kind+'-prev').addEventListener('click',
 // Share only completed match data. No room credential or invite code in result images.
 function resultCanvas(g){
  const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d');
- const bg=x.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#9ee0ce');bg.addColorStop(.48,'#fff4da');bg.addColorStop(1,'#e9a097');x.fillStyle=bg;x.fillRect(0,0,1080,1920);
+ x.fillStyle='#fcf1df';x.fillRect(0,0,1080,1920);
+ // Layered irregular translucent brush strokes rather than a flat gradient.
+ for(let i=0;i<85;i++){const n=hash01(i,7,38),side=i%3,xx=side===0?100+n*390:side===1?740+n*280:220+n*680,yy=side===0?60+hash01(i,1,17)*620:side===1?430+hash01(i,1,17)*840:1310+hash01(i,1,17)*620;x.save();x.translate(xx,yy);x.rotate((hash01(i,3,21)-.5)*1.7);x.fillStyle=['rgba(49,158,151,.045)','rgba(204,112,126,.045)','rgba(216,156,79,.045)'][side];x.beginPath();x.moveTo(-240,-35);x.bezierCurveTo(-140,-180,110,-110,240,-20);x.bezierCurveTo(200,95,-110,145,-240,-35);x.fill();x.restore();}
  const label=(s,y,size,color='#352e3a')=>{x.fillStyle=color;x.font='600 '+size+'px system-ui';x.textAlign='center';x.fillText(s,540,y);};
  label('POUR DUEL',230,82);label('FILL THE CUP GAME',330,42);
- const w=winner(g.wins);label(w===null?'MATCH DRAWN':w===0?'BLUE WINS':'CORAL WINS',575,76);
+ const w=winner(g.wins);
+ if(w!==null){x.save();x.translate(540,435);x.rotate(-.09);x.scale(2.4,2.4);x.fillStyle='#d5a24e';x.strokeStyle='#a26b30';x.lineWidth=2;x.lineJoin='round';x.beginPath();x.moveTo(-46,-24);x.lineTo(-21,-2);x.quadraticCurveTo(-4,-35,0,-38);x.lineTo(22,-1);x.lineTo(46,-25);x.lineTo(34,22);x.quadraticCurveTo(0,32,-34,22);x.closePath();x.fill();x.stroke();x.strokeStyle='#f9deb0';x.beginPath();x.moveTo(-30,15);x.quadraticCurveTo(0,23,30,15);x.stroke();x.restore();}
+ label(w===null?'MATCH DRAWN':w===0?'BLUE WINS':'CORAL WINS',575,76);
  label(g.wins.join(' — '),830,180);label(g.totalRounds+' rounds · blind pouring',955,44);
  for(let i=0;i<g.totalRounds;i++){const pair=g.pours[i];label('Round '+(i+1)+'  ·  '+pair.map(formatPour).join(' / '),1090+i*62,39);}
  label('shivammahajan.com/water-pouring-game/',1840,35);return c;
