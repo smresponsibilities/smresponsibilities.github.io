@@ -29,6 +29,7 @@ for(const n of ['bottle','glass','background']){
 }
 for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){const p='/pour-duel/assets/glass-'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
 files.set('/fonts/departure-mono-latin.woff2',{bytes:await readFile(new URL('../public/fonts/departure-mono-latin.woff2',import.meta.url)),type:'font/woff2'});
+for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p='/pour-duel/assets/bottle-'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
 const server=createServer((req,res)=>{const f=files.get(req.url);res.writeHead(f?200:404,{'Content-Type':f?.type||'text/plain'});res.end(f?.bytes||'Not found');});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const manifest=[];
@@ -38,7 +39,7 @@ try{
   const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
-  await page.waitForFunction(()=>window.captureControl&&["bottle","glass","background","glass-cylinder","glass-tapered","glass-faceted","glass-fluted","glass-coupe","glass-round"].every(n=>{const i=document.getElementById('asset-'+n);return i.complete&&i.naturalWidth>0;}));
+  await page.waitForFunction(()=>window.captureControl&&["bottle","glass","background","glass-cylinder","glass-tapered","glass-faceted","glass-fluted","glass-coupe","glass-round","bottle-slender","bottle-bulb","bottle-angular","bottle-teardrop","bottle-prism","bottle-flask"].every(n=>{const i=document.getElementById('asset-'+n);return i.complete&&i.naturalWidth>0;}));
   await page.evaluate(()=>document.fonts.ready);
   await page.evaluate(()=>captureControl.highRes());
   async function snap(player,stage){

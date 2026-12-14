@@ -321,3 +321,17 @@ test('bioluminescence is display-only, clipped, seeded and reduced-motion aware'
  assert.match(html,/luminousPaint\(path,p,top,bottom,anchor,opacity\)/);
  assert.doesNotMatch(html,/<img[^>]*src="[^"]*bioluminescent/i);
 });
+
+test('six selectable bottles have their own mouth anchors and liquid silhouettes',()=>{
+ const run=harness();
+ for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){
+  run("fresh(false,'tapered',"+JSON.stringify(n)+")");
+  assert.equal(run('state.bottleStyle'),n);
+  assert.ok(run('bottleShape(state.turn).poly.length>=8'));
+  assert.ok(run('(()=>{const s=bottleShape(state.turn);return s.m.x===mouth(state.turn).x&&s.m.y===mouth(state.turn).y&&area(s.poly)>1000})()'));
+  const b=readFileSync(new URL('../public/pour-duel/assets/bottle-'+n+'.webp',import.meta.url));
+  assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
+  run('start();sync()');assert.equal(run("$('bottle-style').disabled"),true);
+ }
+ run("fresh(false,'tapered','__proto__')");assert.equal(run('state.bottleStyle'),'slender');
+});

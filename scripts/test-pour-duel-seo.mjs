@@ -44,3 +44,5 @@ test('search metadata accurately describes the five-round local game',()=>{
 });
 
 test('six glass sprites are included in the built playable route',()=>{for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"])assert.ok(existsSync('dist/pour-duel/assets/glass-'+n+'.webp'));});
+
+test('six bottle sprites are present in build',()=>{for(const n of ["slender","bulb","angular","teardrop","prism","flask"])assert.ok(existsSync('dist/pour-duel/assets/bottle-'+n+'.webp'));});

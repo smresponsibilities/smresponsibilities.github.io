@@ -11,6 +11,7 @@ const files = new Map();
 for(const [route,file,mime] of [
   ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
   ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
+  ...["slender","bulb","angular","teardrop","prism","flask"].map(n=>['/pour-duel/assets/bottle-'+n+'.webp','pour-duel/assets/bottle-'+n+'.webp','image/webp']),
   ...["cylinder","tapered","faceted","fluted","coupe","round"].map(n=>['/pour-duel/assets/glass-'+n+'.webp','pour-duel/assets/glass-'+n+'.webp','image/webp']),
   ['/fonts/departure-mono-latin.woff2','fonts/departure-mono-latin.woff2','font/woff2']
 ]) files.set(route,{bytes:await readFile(new URL('../public/'+file,import.meta.url)),mime});
@@ -47,6 +48,9 @@ try {
     await page.waitForFunction(()=>["cylinder","tapered","faceted","fluted","coupe","round"].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
     for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){await page.locator('#glass-style').selectOption(n);assert.equal(await page.locator('#glass-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-glass-'+n+'.png'});}
     await page.locator('#glass-style').selectOption('tapered');
+    await page.waitForFunction(()=>["slender","bulb","angular","teardrop","prism","flask"].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
+    for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){await page.locator('#bottle-style').selectOption(n);assert.equal(await page.locator('#bottle-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-bottle-'+n+'.png'});}
+    await page.locator('#bottle-style').selectOption('slender');
     assert.ok(raster.width>=600&&raster.width<=1200);
     assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
     if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');

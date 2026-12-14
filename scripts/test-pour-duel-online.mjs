@@ -12,6 +12,7 @@ for(const n of ['bottle','glass','background']){
  const p='pour-duel/assets/wash-'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});
 }
 for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){const p='pour-duel/assets/glass-'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});}
+for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p='pour-duel/assets/bottle-'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});}
 assets.set('/fonts/departure-mono-latin.woff2',{body:await readFile(new URL('fonts/departure-mono-latin.woff2',root)),mime:'font/woff2'});
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname,asset=assets.get(path);
@@ -25,7 +26,7 @@ try{
  browser=await chromium.launch();const ctx1=await browser.newContext({viewport:{width:1100,height:950}}),ctx2=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
  const p1=await ctx1.newPage(),p2=await ctx2.newPage(),url='http://127.0.0.1:8890/water-pouring-game/';
  for(const page of [p1,p2]){page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.locator('#online-lobby summary').click();}
- await p1.locator('#moving-glass').check();await p1.locator('#glass-style').selectOption('faceted');
+ await p1.locator('#moving-glass').check();await p1.locator('#glass-style').selectOption('faceted');await p1.locator('#bottle-style').selectOption('prism');
  await p1.locator('#room-create').click();
  await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
  const code=await p1.locator('#room-code').inputValue();assert.match(code,/^[A-Z2-9]{10}$/);
@@ -33,7 +34,7 @@ try{
  await p2.locator('#room-code').fill(code);await p2.locator('#room-join').click();
  for(const page of [p1,p2])await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
  assert.equal(await p2.locator('#action').isDisabled(),true);
- assert.equal(await p2.locator('#glass-style').inputValue(),'faceted');assert.equal(await p2.locator('#glass-style').isDisabled(),true);
+ assert.equal(await p2.locator('#glass-style').inputValue(),'faceted');assert.equal(await p2.locator('#glass-style').isDisabled(),true);assert.equal(await p2.locator('#bottle-style').inputValue(),'prism');assert.equal(await p2.locator('#bottle-style').isDisabled(),true);
  assert.equal(await p2.locator('#moving-glass').isChecked(),true);assert.equal(await p2.locator('#moving-glass').isDisabled(),true);
  assert.match(await p2.locator('#round').textContent(),/1 \/ 5/);
  // Collapse lobby during play on smaller screens.

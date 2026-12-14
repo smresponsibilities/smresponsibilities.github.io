@@ -95,3 +95,10 @@ test('host-selected glass profile is shared and locked across room recovery',()=
  const other=new Room(undefined,1000);
  assert.throws(()=>other.hello({action:'create',token:tokens[0],glassStyle:'__proto__'},1000),/Invalid glass style/);
 });
+
+test('host bottle selection is authoritative, valid and retained on reconnect',()=>{
+ const r=new Room(undefined,1000);r.hello({action:'create',token:tokens[0],bottleStyle:'prism'},1000);r.hello({action:'join',token:tokens[1],bottleStyle:'flask'},1001);
+ assert.equal(r.snapshot(both).game.bottleStyle,'prism');assert.equal(new Room(structuredClone(r.save()),1002).game.state.bottleStyle,'prism');
+ assert.throws(()=>r.command(1,{type:'bottleStyle',bottleStyle:'flask'},both,1003),/Unsupported/);
+ const other=new Room(undefined,1000);assert.throws(()=>other.hello({action:'create',token:tokens[0],bottleStyle:'__proto__'},1000),/Invalid bottle style/);
+});
