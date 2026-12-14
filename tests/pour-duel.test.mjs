@@ -294,3 +294,11 @@ test('classic glass is stationary across all five rounds; moving challenge is op
  run('start();sync()');assert.equal(run("$('moving-glass').disabled"),true);
  run('fresh()');assert.equal(run('state.moving'),true);assert.equal(run('state.roundResults.length'),5);
 });
+
+test('paper rendering preserves aspect ratio and caches a single wash',()=>{
+ assert.match(html,/Math.max\(W\/img.naturalWidth,H\/img.naturalHeight\)/);
+ assert.match(html,/paperCache=layer;paperCacheKey=key/);
+ assert.match(html,/configureCanvas\(\);/);
+ assert.match(html,/ctx.setTransform\(w\/W,0,0,h\/H,0,0\)/);
+ assert.match(html,/glassContactWash\(g\)/);
+});

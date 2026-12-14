@@ -140,7 +140,7 @@ header .edition{justify-self:end;color:#746862;font:11px system-ui,sans-serif;te
 .time-track{height:2px;background:#e3dcd4}.time-track::-webkit-progress-bar{background:#e3dcd4}.time-track::-webkit-progress-value{background:var(--team)}.time-track::-moz-progress-bar{background:var(--team)}
 .target-strip{background:none;border:0;padding:7px 0;font:500 12px/1.4 system-ui,sans-serif;color:#5c514e}
 .stage{background:#fffdfb;position:relative;border:0;overflow:hidden}
-.stage canvas{width:100%;height:auto;max-height:none;aspect-ratio:4/3;display:block}
+.stage canvas{width:100%;height:auto;max-height:none;aspect-ratio:4/3;display:block;background:#fcfaf6}
 .start-bar{padding:12px 0 4px;border:0}.actions{display:grid;grid-template-columns:1fr;gap:0}
 button{font:600 14px system-ui,sans-serif;border-radius:3px;min-height:44px;box-shadow:none;background:none;color:#4a403d;border:1px solid #bfb4a9}
 button.primary,.panel[data-player="1"] button.primary,.panel[data-phase="playing"] #pour{background:var(--team);border-color:var(--team);color:white}
@@ -224,7 +224,7 @@ const pigments=[
  {base:'#579cbe',dark:'#3c769b',light:'#a8d3e0',glaze:'#d9edf0'},
  {base:'#cb786b',dark:'#a95356',light:'#edb1a0',glaze:'#f9e0c8'}
 ];
-const paper='#fffdfb';
+const paper='#fcfaf6';
 let grainCanvas=null, grainPattern=null;
 function grain(){
  if(grainPattern)return grainPattern;
@@ -465,10 +465,45 @@ function joinedStreamPoints(t,g){
 }
 // Small deterministic impact waves, clipped to the actual glass interior.
 function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(s=>s.kind==='catch').reduce((v,s)=>v+Math.exp(-s.age*9)*Math.sin(s.age*32)*.65,0));}
+// Preserve the approved wash's aspect ratio, fade its edges into the page,
+// and cache the paper layer so no background noise changes from frame to frame.
+let paperCache=null,paperCacheKey='';
+function drawPaper(){
+ const img=$('asset-background');
+ if(!img?.complete||!img.naturalWidth){ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);return;}
+ const key=[img.naturalWidth,img.naturalHeight,canvas.width,canvas.height].join(':');
+ if(!paperCache||key!==paperCacheKey){
+  const layer=document.createElement('canvas');layer.width=canvas.width;layer.height=canvas.height;
+  const c=layer.getContext('2d');c.setTransform(layer.width/W,0,0,layer.height/H,0,0);
+  c.fillStyle=paper;c.fillRect(0,0,W,H);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;
+  c.globalAlpha=.48;c.drawImage(img,(W-w)/2,(H-h)/2,w,h);c.globalAlpha=1;
+  // Feather only the outer paper edges, leaving a quiet clear arena.
+  for(const [x1,y1,x2,y2,x,y,w,h] of [[0,0,32,0,0,0,32,H],[W,0,W-32,0,W-32,0,32,H],[0,0,0,24,0,0,W,24],[0,H,0,H-24,0,H-24,W,24]]){
+   const fade=c.createLinearGradient(x1,y1,x2,y2);fade.addColorStop(0,paper);fade.addColorStop(1,'rgba(252,250,246,0)');c.fillStyle=fade;c.fillRect(x,y,w,h);
+  }
+  paperCache=layer;paperCacheKey=key;
+ }
+ ctx.drawImage(paperCache,0,0,W,H);
+}
+function glassContactWash(g){
+ // A restrained wet-paper grounding mark, not a tabletop or a hard drop shadow.
+ ctx.save();ctx.translate(g.x,RIM+106);ctx.scale(g.width*.45,5);
+ const wash=ctx.createRadialGradient(0,0,0,0,0,1);wash.addColorStop(0,'rgba(113,93,116,.12)');wash.addColorStop(.55,'rgba(113,93,116,.055)');wash.addColorStop(1,'rgba(113,93,116,0)');
+ ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function configureCanvas(){
+ if(typeof canvas.getBoundingClientRect!=='function'||typeof ctx.setTransform!=='function')return;
+ const cssWidth=canvas.getBoundingClientRect().width;
+ if(!cssWidth)return;
+ const scale=clamp(cssWidth/W*(window.devicePixelRatio||1),1,2),w=Math.round(W*scale),h=Math.round(H*scale);
+ if(canvas.width===w&&canvas.height===h)return;
+ canvas.width=w;canvas.height=h;ctx.setTransform(w/W,0,0,h/H,0,0);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';
+}
 function draw(){
  const t=state.turn,g=glass(t.t+t.settle),p=pigments[t.player],shape=bottleShape(t);
- ctx.clearRect(0,0,W,H);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
- ctx.save();ctx.globalAlpha=.77;sprite('background',0,0,W,H);ctx.restore();
+ ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  if(!sprite('bottle',-BOTTLE_AX*BOTTLE_W,-BOTTLE_AY*BOTTLE_H,BOTTLE_W,BOTTLE_H)){ctx.strokeStyle='#8c7880';ctx.strokeRect(-150,-100,145,100);}
  ctx.restore();
@@ -667,6 +702,8 @@ function feedback(now){
  else if(t.missed>feedbackMissed){tone(145,.08,.016);feedbackAt=now;}
  feedbackCaught=t.caught;feedbackMissed=t.missed;
 }
+configureCanvas();
+if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>configureCanvas());observer.observe(canvas);}
 fresh();requestAnimationFrame(frame);
 </script>
 </body></html>

@@ -19,7 +19,7 @@ window.captureControl={
  advance(n,miss=false){for(let i=0;i<n;i++){state.turn.aim=miss?60:clamp(glass(state.turn.t+.62).x-60,60,540);step(STEP);}draw();sync();},
  release(){setPour(false);draw();},
  frame(){const t=state.turn,g=glass(t.t+t.settle);return {player:t.player,phase:t.phase,time:t.t,bottle:t.water,caught:t.caught,missed:t.missed,air:t.drops.length,inside:t.inside.length,surface:glassPlane(g,t.caught),mouth:mouth(t),glass:g,pouring:t.pouring};},
- highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);draw();}
+ highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
 const files=new Map([[route,{bytes:instrumented,type:'text/html; charset=utf-8'}]]);

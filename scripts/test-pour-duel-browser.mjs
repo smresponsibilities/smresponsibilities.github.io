@@ -21,7 +21,7 @@ await mkdir(folder,{recursive:true});
 async function requirePigment(page,player){
  await page.waitForFunction(player=>{
    const ctx=document.getElementById('scene').getContext('2d');
-   const bytes=ctx.getImageData(0,165,600,125).data;
+   const c=ctx.canvas,sx=c.width/600,sy=c.height/450;const bytes=ctx.getImageData(0,Math.round(165*sy),c.width,Math.round(125*sy)).data;
    let count=0;
    for(let i=0;i<bytes.length;i+=4){const r=bytes[i],g=bytes[i+1],b=bytes[i+2];if(player===0?b-r>22&&g-r>12:r-g>30&&r-b>33)count++;}
    return count>12;
@@ -41,6 +41,11 @@ try {
     await page.locator('#action').waitFor();
     await page.waitForFunction(()=>['bottle','glass','background'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
     await page.evaluate(()=>document.fonts.ready);
+    const raster=await page.evaluate(()=>{const c=document.getElementById('scene');return {width:c.width,height:c.height,cssWidth:c.getBoundingClientRect().width,dpr:devicePixelRatio,images:['bottle','glass','background'].map(n=>{const img=document.getElementById('asset-'+n);return [img.naturalWidth,img.naturalHeight];})};});
+    assert.deepEqual(raster.images,[[768,590],[692,768],[1600,900]]);
+    assert.ok(raster.width>=600&&raster.width<=1200);
+    assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
+    if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');
     assert.ok(await page.evaluate(()=>document.fonts.check('16px "Departure Mono"')));
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');
     assert.equal(await page.locator('#action').textContent(),'Start Player 1');
@@ -116,7 +121,7 @@ try {
     const data=await page.evaluate(async png=>{
       const img=new Image();img.src='data:image/png;base64,'+png;await img.decode();
       const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;
-      const ctx=canvas.getContext('2d');ctx.fillStyle='#f5e8d5';ctx.fillRect(0,0,1200,630);
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fcfaf6';ctx.fillRect(0,0,1200,630);
       const scale=Math.min(1200/img.width,630/img.height);
       ctx.drawImage(img,(1200-img.width*scale)/2,(630-img.height*scale)/2,img.width*scale,img.height*scale);
       return canvas.toDataURL('image/png').split(',')[1];
