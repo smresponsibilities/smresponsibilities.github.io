@@ -19,3 +19,11 @@ Each player gets the same 160 mL reservoir, four-second pouring window and cup t
 Built: standalone game, projects link and Node regression tests for fair conditions, turn order, conservation and duplicate scoring.
 Deviated: none from the standalone prototype's design; no online multiplayer or full fluid simulation.
 Watch out: browser rendering and touch testing, CI execution, balancing, reduced-motion audit and performance profiling must be verified before release. No merge authorized.
+
+## Checkpoint 2 — CI and rendering
+
+Initial CI found a duplicate lexical declaration in the renderer and missing title/social metadata against the portfolio's existing SEO checks. Both were patched without weakening the checks. The visible stream connects nearby emitted particles using rounded segments; collision and volume calculations remain independent. This is a rendering approximation, not a metaball or SPH solver.
+
+Research: [Clavet et al., Particle-based Viscoelastic Fluid Simulation](https://diglib.eg.org/items/7cad7994-b781-40ce-ad04-0bf61dc94279), [MDN Canvas optimization](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas), [MDN Pointer Events](https://developer.mozilla.org/en-US/docs/Web/API/Pointer_events), and [SPH implementation reference](https://github.com/hjalgra/sph-fluid-sim). A full pressure solver is deferred until visual and gameplay validation of the small deterministic model is complete.
+
+Validation: seven Node tests cover equal conditions across every round, volume accounting, reset, disabled pouring and settling. Dedicated Playwright smoke checks exercise desktop pointer controls and mobile touch-button controls on Chromium, Firefox and WebKit, with screenshots for ready, pouring and result states. Results must be checked on the latest revision; emulated touch is not a physical device test. Social images currently reuse the existing portfolio image rather than a bespoke game screenshot.
