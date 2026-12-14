@@ -1,0 +1,5 @@
+# Phase 18 — Release-resolution artwork and paper composition
+
+Recovered the previously approved high-resolution WebP assets from the actual earlier gameplay preview. Verified the Git object hashes against the local source bytes before uploading. The game now uses 768×590 bottle (84,078 B), 692×768 glass (113,862 B), 1600×900 wash (102,428 B), 300,368 bytes total; former 192×147 / 160×178 / 400×225 placeholders replaced at the existing paths. No new baked water or table.
+
+Background now preserves source aspect ratio, uses a muted 48% wash over the page-matched paper color, feathers the perimeter, and caches the result at canvas backing resolution. A very subtle glass contact wash grounds the vessel without furniture. Canvas backs responsive CSS dimensions at device resolution up to 2× world resolution. Geometry remains in 600×450 logical units; pointer mapping and shared physics unchanged. Browser pigment detection now scales its sampling region to the actual backing resolution. Added native browser assertions for the exact source image dimensions and high-DPI sizing, plus source checks. CI visual evidence remains required. No merge or deployment.

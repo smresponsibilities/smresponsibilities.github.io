@@ -1,0 +1,59 @@
+import { chromium, firefox, webkit } from 'playwright-core';
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { readFile } from 'node:fs/promises';
+
+const engine = process.argv[2] || 'chromium';
+const engines = { chromium, firefox, webkit };
+assert.ok(engines[engine], 'Unknown browser');
+const files = new Map();
+for(const [route,file,mime] of [
+  ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
+  ['/pour-duel/assets/painted-paper.webp','pour-duel/assets/painted-paper.webp','image/webp'],
+  ['/pour-duel/assets/painted-crown.webp','pour-duel/assets/painted-crown.webp','image/webp'],
+  ['/pour-duel/assets/pour-duel-symbol.webp','pour-duel/assets/pour-duel-symbol.webp','image/webp'],
+  ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
+  ...["slender","bulb","angular","teardrop","prism","flask"].map(n=>['/pour-duel/assets/bottle-'+n+'.webp','pour-duel/assets/bottle-'+n+'.webp','image/webp']),
+  ...["cylinder","tapered","faceted","fluted","coupe","round"].map(n=>['/pour-duel/assets/glass-'+n+'.webp','pour-duel/assets/glass-'+n+'.webp','image/webp']),
+  ['/fonts/departure-mono-latin.woff2','fonts/departure-mono-latin.woff2','font/woff2']
+]) files.set(route,{bytes:await readFile(new URL('../public/'+file,import.meta.url)),mime});
+const server = createServer((req,res)=>{const file=files.get(req.url);res.writeHead(file?200:404,{'Content-Type':file?.mime||'text/plain'});res.end(file?.bytes||'Not found');});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
+const folder = 'artifacts/pour-duel/'+engine;
+await mkdir(folder,{recursive:true});
+let browser;
+try{
+ browser=await engines[engine].launch();
+ for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]]){
+  const context=await browser.newContext(options),page=await context.newPage(),errors=[];const press=async id=>{const el=page.locator(id);if(name==='mobile')await el.tap();else await el.click();};page.on('pageerror',x=>errors.push(x.message));
+  await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
+  await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>['asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id).naturalWidth>0));
+  for(const [kind,names] of [['glass',['cylinder','tapered','faceted','fluted','coupe','round']],['bottle',['slender','bulb','angular','teardrop','prism','flask']]]){
+   for(const n of names){await page.waitForFunction(({kind,n})=>document.getElementById('asset-'+kind+'-'+n).naturalWidth>0,{kind,n});await page.locator('#'+kind+'-style').selectOption(n);assert.equal(await page.locator('#'+kind+'-style').inputValue(),n);}
+   await page.locator('#'+kind+'-style').selectOption(kind==='glass'?'tapered':'slender');
+  }
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert.equal(await page.locator('#aim').isVisible(),false);assert.equal(await page.locator('#moving-glass').isVisible(),false);assert.equal(await page.locator('#time-track').isVisible(),false);
+  await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
+  const rounds=name==='mobile'?3:2;await page.locator('#round-count').selectOption(String(rounds));
+  for(let i=0;i<2*rounds;i++){
+   await press('#action');await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+   assert.equal(await page.locator('#glass-next').isDisabled(),true);
+   await press('#pour');await page.waitForTimeout(500+i*150);await press('#pour');
+   assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
+   await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',fullPage:true});
+   await press('#action');await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
+   if(i%2===0){assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
+    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');assert.equal(await page.locator('#reveal').isVisible(),false);
+   }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.waitForTimeout(850);await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',fullPage:true,animations:'disabled'});}
+   await press('#action');
+  }
+  await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');
+  await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-final.png',fullPage:true,animations:'disabled'});await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/'+name+'-result-viewport.png',animations:'disabled'});await press('#open-replay');assert.equal(await page.locator('#replay-dialog').isVisible(),true);const size=await page.locator('#replay-sheet').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.02);await press('#replay-close');await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:async ({files})=>{window.sharedResult={name:files[0].name,size:files[0].size,type:files[0].type};}});});await press('#share-result');await page.waitForFunction(()=>window.sharedResult?.size>1000);assert.equal(await page.evaluate(()=>window.sharedResult.type),'image/png');
+  await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
+  await press('#action');assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
+  await context.close();console.log(engine+' '+name+' blind match passed');
+ }
+}finally{await browser?.close();await new Promise(r=>server.close(r));}

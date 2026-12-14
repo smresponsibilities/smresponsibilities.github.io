@@ -1,0 +1,50 @@
+name: Pour Duel Cloudflare preflight
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/pour-duel-cloudflare-preflight.yml'
+      - 'server/pour-duel/**'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify-credentials:
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-portfolio')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify both secrets and read-only Workers API access
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, urllib.error
+          token = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+          account = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+          if not token:
+              raise SystemExit("Cloudflare token missing (CLOUDFLARE_API_TOKEN or CLOUDFARE_API_TOKEN or CLOUDFARE_TOKEN)")
+          if not re.fullmatch(r"[a-fA-F0-9]{32}", account):
+              raise SystemExit("Cloudflare account ID missing or malformed (CLOUDFLARE_ACCOUNT_ID or CLOUDFARE_ACCOUNT_ID)")
+          print("Both repository secrets present; account ID format valid")
+          def check(path, label):
+              req = urllib.request.Request("https://api.cloudflare.com/client/v4/" + path,
+                  headers={"Authorization": "Bearer " + token})
+              try:
+                  with urllib.request.urlopen(req, timeout=20) as response:
+                      data = json.load(response)
+              except urllib.error.HTTPError as exc:
+                  print(label + ": HTTP " + str(exc.code))
+                  return False
+              except (urllib.error.URLError, ValueError):
+                  print(label + ": request failed")
+                  return False
+              return data.get("success") is True and (not label.startswith("Token") or data.get("result", {}).get("status") == "active")
+          if not (check("user/tokens/verify", "Token verification") or check("accounts/" + account + "/tokens/verify", "Token verification")):
+              raise SystemExit("Token verification failed")
+          print("Cloudflare token active")
+          if not check("accounts/" + account + "/workers/workers", "Workers API"):
+              raise SystemExit("Workers API access failed")
+          print("Cloudflare account and Workers read access verified")
+          PY

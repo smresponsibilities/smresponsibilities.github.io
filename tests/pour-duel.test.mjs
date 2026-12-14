@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const html = readFileSync(new URL('../public/water-pouring-game/index.html', import.meta.url), 'utf8');
+const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+function harness() {
+  const elements = new Map();
+  const node = () => ({ textContent:'', value:'', disabled:false, classList:{toggle(){}}, setAttribute(){}, addEventListener(){}, getContext(){return {};} });
+  const document = { getElementById(id){if(!elements.has(id))elements.set(id,node());return elements.get(id);}, addEventListener(){}, hidden:false };
+  const context = vm.createContext({document,window:{addEventListener(){}},matchMedia:()=>({matches:false}),requestAnimationFrame(){}});
+  vm.runInContext(script,context);
+  return code => vm.runInContext(code,context);
+}
+
+const runTurn=(run,ticks)=>run('start();setPour(true);for(let i=0;i<'+ticks+';i++)step(STEP);setPour(false);confirmPour()');
+test('only confirmed pours book a result; no auto-confirm',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<900;i++)step(STEP)');
+ assert.equal(run('state.turn.phase'),'playing');assert.equal(run('state.pours[0][0]'),null);assert.equal(run('state.turn.water'),0);
+ run('confirmPour()');assert.equal(run('state.pours[0][0]'),160);assert.equal(run('state.roundResults[0][0]'),0);
+});
+test('pause preserves quantity; restart pouring can only increase it',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<100;i++)step(STEP);setPour(false)');
+ const before=run('VOLUME-state.turn.water');assert.equal(before,40);
+ run('for(let i=0;i<1000;i++)step(STEP)');assert.equal(run('VOLUME-state.turn.water'),before);
+ run('setPour(true);for(let i=0;i<25;i++)step(STEP)');assert.equal(run('VOLUME-state.turn.water'),50);
+});
+test('exact capacity wins against an overflow, and zero is a valid pour',()=>{
+ const run=harness();assert.equal(run('blindWinner([120,121])'),0);assert.equal(run('blindWinner([121,0])'),1);
+ assert.equal(run('blindWinner([160,121])'),null);assert.equal(run('blindWinner([80,80])'),null);assert.equal(run('blindWinner([80,81])'),1);
+});
+test('hidden state contains no actual amounts, timer or overflow, even after first confirmation',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<300;i++)step(STEP);sync()');
+ assert.equal(run("$('caught').textContent"),'—');assert.equal(run("$('clock').textContent"),'');
+ assert.equal(run('publicGame(state).turn.water'),160);assert.equal(run('publicGame(state).turn.t'),0);
+ run('confirmPour()');assert.equal(run('publicGame(state).pours[0][0]'),null);assert.equal(run('publicGame(state).scores[0]'),0);
+ assert.equal(run("$('reveal').hidden"),true);assert.equal(run("$('volume0').textContent"),'Hidden until reveal');
+ run('next()');assert.equal(run("$('volume0').textContent"),'Hidden until reveal');
+});
+test('both results reveal together, and a confirmed result cannot be changed',()=>{
+ const run=harness();runTurn(run,200);run('setPour(true);for(let i=0;i<300;i++)step(STEP);confirmPour()');
+ assert.equal(run('state.pours[0][0]'),80);run('next()');runTurn(run,250);
+ assert.equal(run("$('reveal').hidden"),false);assert.equal(run("$('reveal-amount0').textContent"),'80 mL');assert.equal(run("$('reveal-amount1').textContent"),'100 mL');
+ assert.equal(run('state.wins[1]'),1);
+});
+test('four turns alternate starting player, and final winner depends on rounds not sum',()=>{
+ const run=harness();const order=[];for(const ticks of [200,250,275,300]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
+ assert.deepEqual(order,[0,1,1,0]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),null);
+ assert.equal(run("$('handoff-title').textContent"),'Match drawn');
+});
+test('checkpoint validates sealed prior result, rejects malformed amount and restores finished match',()=>{
+ const run=harness();runTurn(run,200);assert.ok(run('decodeCheckpoint(makeCheckpoint(state))!==null'));
+ assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][1]=77;return decodeCheckpoint(c)})()'),null);
+ assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][0]=161;return decodeCheckpoint(c)})()'),null);
+ run('next()');runTurn(run,250);run('next()');runTurn(run,250);run('next()');runTurn(run,200);run('next()');
+ assert.ok(run('decodeCheckpoint(makeCheckpoint(state)).finished'));
+});
+test('glass mode is fixed and all 36 vessel combinations preserve blind scores',()=>{
+ const run=harness();const n=run('Object.keys(GLASS_PROFILES).length*Object.keys(BOTTLE_PROFILES).length');assert.equal(n,36);
+ for(const g of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const b of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(true,'+JSON.stringify(g)+','+JSON.stringify(b)+')');assert.equal(run('state.moving'),false);runTurn(run,250);assert.equal(run('state.pours[0][0]'),100);
+  assert.equal(run('state.turn.water+state.turn.caught+state.turn.missed'),160);
+ }
+});
+test('all approved sprites are real WebPs',()=>{
+ for(const path of ['pour-duel-symbol',...['slender','bulb','angular','teardrop','prism','flask'].map(n=>'bottle-'+n),...['cylinder','tapered','faceted','fluted','coupe','round'].map(n=>'glass-'+n)]){
+ const bytes=readFileSync(new URL('../public/pour-duel/assets/'+path+'.webp',import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+ }
+});
+test('blind controls, result effects and reduced motion are present',()=>{
+ assert.match(html,/Confirm pour/);assert.match(html,/data-result="win"/);assert.match(html,/data-result="lose"/);assert.match(html,/final-bloom/);assert.match(html,/prefers-reduced-motion:reduce/);
+ assert.match(html,/\.motion-switch,\.aim,\.stats/);assert.match(html,/function publicGame/);
+});
+test('share uses public code; canonical game URL retained',()=>{
+ assert.match(html,/searchParams.set\('room',code\)/);assert.match(html,/navigator.share\(/);assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\/"/);
+});
+
+test('selectable match length, checkpoint and final effects use match winner',()=>{const run=harness();run('fresh(false,"tapered","slender",3)');for(const ticks of [250,200,200,250,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run('state.finished'),true);assert.equal(run('state.totalRounds'),3);assert.equal(run('winner(state.wins)'),0);assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).totalRounds'),3);assert.equal(run("$('reveal-amount0').textContent"),'2 rounds won');assert.equal(run("$('reveal-amount1').textContent"),'1 rounds won');});
+
+test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
+
+test('real painted raster assets replace generated SVG and procedural backgrounds',()=>{assert.doesNotMatch(html,/content:"♛/);assert.doesNotMatch(html,/data:image\/svg\+xml/);for(const name of ['painted-paper','painted-crown']){assert.ok(html.includes('/pour-duel/assets/'+name+'.webp'));const bytes=readFileSync(new URL('../public/pour-duel/assets/'+name+'.webp',import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');}});

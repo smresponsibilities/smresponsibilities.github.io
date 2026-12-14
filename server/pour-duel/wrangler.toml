@@ -1,0 +1,21 @@
+name = "pour-duel-rooms"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+[vars]
+ALLOWED_ORIGINS = "https://shivammahajan.com"
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "PourRoom"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PourRoom"]
+
+# Verify namespace uniqueness in the target Cloudflare account before deployment.
+[[ratelimits]]
+name = "ROOM_CONNECT_LIMIT"
+namespace_id = "812161"
+[ratelimits.simple]
+limit = 60
+period = 60

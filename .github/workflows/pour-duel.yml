@@ -1,0 +1,149 @@
+name: Pour Duel validation
+on:
+  pull_request:
+    paths:
+      - 'public/pour-duel/**'
+      - 'public/water-pouring-game/**'
+      - 'tests/pour-duel.test.mjs'
+      - 'scripts/test-pour-duel-browser.mjs'
+      - 'scripts/capture-pour-duel.mjs'
+      - 'server/pour-duel/**'
+      - 'tests/pour-duel-rooms.test.mjs'
+      - 'tests/pour-duel-stress.test.mjs'
+      - 'scripts/test-pour-duel-online.mjs'
+      - 'scripts/deploy-pour-duel-worker.mjs'
+      - 'scripts/configure-pour-duel-endpoint.mjs'
+      - '.github/workflows/deploy.yml'
+      - 'scripts/test-pour-duel-seo.mjs'
+      - 'astro.config.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/styles/tokens.css'
+      - 'public/fonts/departure-mono-latin.woff2'
+      - 'src/pages/index.astro'
+      - 'src/pages/projects/index.astro'
+      - '.github/workflows/pour-duel.yml'
+  workflow_dispatch:
+concurrency:
+  group: pour-duel-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  game-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs tests/pour-duel-stress.test.mjs
+  built-seo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: node --test scripts/test-pour-duel-seo.mjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - run: node scripts/capture-pour-duel.mjs ${{ matrix.engine }}
+      - run: node scripts/test-pour-duel-browser.mjs ${{ matrix.engine }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-${{ matrix.engine }}-screenshots
+          path: artifacts/pour-duel/
+          if-no-files-found: warn
+  online-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Start local Durable Objects runtime and test two browsers
+        shell: bash
+        run: |
+          mkdir -p artifacts/pour-duel/online
+          npx --yes wrangler@4.172.0 dev --config server/pour-duel/wrangler.toml --local --ip 127.0.0.1 --port 8787 --var ALLOWED_ORIGINS:http://127.0.0.1:8890 >artifacts/pour-duel/online/wrangler.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:8787/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8787/health
+          node scripts/test-pour-duel-online.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-online-room
+          path: artifacts/pour-duel/online/
+          if-no-files-found: warn
+
+  deploy-preview-worker:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-portfolio'
+    needs: [game-rules, built-seo, browser, online-room]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: pour-duel-preview-worker
+      cancel-in-progress: false
+    outputs:
+      socket: ${{ steps.worker.outputs.socket }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - id: worker
+        name: Deploy isolated preview Worker and verify release
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
+        run: node scripts/deploy-pour-duel-worker.mjs preview
+  public-wss-two-players:
+    needs: deploy-preview-worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium firefox
+      - name: Play complete match and rematch over public WSS
+        env:
+          POUR_DUEL_SOCKET: ${{ needs.deploy-preview-worker.outputs.socket }}
+        run: test -n "$POUR_DUEL_SOCKET" && node scripts/test-pour-duel-online.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-public-wss-evidence
+          path: artifacts/pour-duel/online/
+          if-no-files-found: warn

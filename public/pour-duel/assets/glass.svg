@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="72" viewBox="0 0 110 72" preserveAspectRatio="none" shape-rendering="crispEdges">
+<title>Graduated pixel glass</title>
+<path d="M1 1L10 70H100L109 1" fill="#E6EDF3" fill-opacity=".035" stroke="#B7B7CE" stroke-width="2"/>
+<path d="M1 1H109M13 66H97" stroke="#E6EDF3" stroke-width="2"/>
+<path d="M12 10L18 54H22L16 10Z" fill="#E6EDF3" fill-opacity=".25"/>
+<path d="M87 18H104M88 34H102M88 50H100" stroke="#B7B7CE" stroke-width="2"/>
+</svg>

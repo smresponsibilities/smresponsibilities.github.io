@@ -1,0 +1,58 @@
+import {chromium,firefox,webkit} from 'playwright-core';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {createServer} from 'node:http';
+import assert from 'node:assert/strict';
+const engine=process.argv[2]||'chromium',engines={chromium,firefox,webkit};
+assert.ok(engines[engine]);
+const out='artifacts/pour-duel/'+engine+'/watercolor-detail';
+await mkdir(out,{recursive:true});
+const route='/water-pouring-game/';
+const html=await readFile(new URL('../public/water-pouring-game/index.html',import.meta.url),'utf8');
+const entry='restoreLocal();requestAnimationFrame(frame);';
+assert.ok(html.includes(entry));
+// Instrument only the CI-served HTML. Production code has no debug hook.
+const instrumented=html.replace(entry,`
+fresh();
+window.captureControl={
+ advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
+ confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
+ next(){next();draw();sync();},
+ frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
+ highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
+};
+`);
+const files=new Map([[route,{bytes:instrumented,type:'text/html; charset=utf-8'}]]);
+for(const n of ['bottle','glass','background']){
+ const p='/pour-duel/assets/wash-'+n+'.webp';
+ files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});
+}
+for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){const p='/pour-duel/assets/glass-'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
+files.set('/fonts/departure-mono-latin.woff2',{bytes:await readFile(new URL('../public/fonts/departure-mono-latin.woff2',import.meta.url)),type:'font/woff2'});
+for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p='/pour-duel/assets/bottle-'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
+
+files.set('/pour-duel/assets/pour-duel-symbol.webp',{bytes:await readFile(new URL('../public/pour-duel/assets/pour-duel-symbol.webp',import.meta.url)),type:'image/webp'});
+for(const n of ['painted-paper','painted-crown']){const p='/pour-duel/assets/'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
+const server=createServer((req,res)=>{const f=files.get(req.url);res.writeHead(f?200:404,{'Content-Type':f?.type||'text/plain'});res.end(f?.bytes||'Not found');});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+let browser;const manifest=[];
+try{
+ browser=await engines[engine].launch();
+ for(const [view,viewport] of [['desktop',{width:1200,height:950}],['mobile',{width:390,height:844}]]){
+  const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:'+server.address().port+route);
+  await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
+  await page.evaluate(()=>captureControl.highRes());
+  for(const [i,ticks] of [200,250,310,260].entries()){
+   await page.evaluate(n=>captureControl.advance(n),ticks);
+   assert.equal(await page.locator('#reveal').isVisible(),false);
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',fullPage:true,animations:'disabled'});
+   await page.evaluate(()=>captureControl.confirm());
+   const m=await page.evaluate(()=>captureControl.frame());assert.equal(m.water+m.caught+m.missed,160);
+   assert.equal(await page.locator('#reveal').isVisible(),i%2===1);
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',fullPage:true,animations:'disabled'});manifest.push({view,turn:i,...m});
+   await page.evaluate(()=>captureControl.next());
+  }
+  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
+ }
+ assert.equal(manifest.length,8);
+}finally{await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));await browser?.close();await new Promise(r=>server.close(r));}
