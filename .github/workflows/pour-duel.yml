@@ -12,25 +12,17 @@ on:
       - 'scripts/test-pour-duel-online.mjs'
       - 'scripts/test-pour-duel-seo.mjs'
       - 'astro.config.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'src/styles/tokens.css'
+      - 'public/fonts/departure-mono-latin.woff2'
       - 'src/pages/index.astro'
       - 'src/pages/projects/index.astro'
       - '.github/workflows/pour-duel.yml'
-  push:
-    branches: ['feat/pour-duel-portfolio']
-    paths:
-      - 'public/pour-duel/**'
-      - 'public/water-pouring-game/**'
-      - 'tests/pour-duel.test.mjs'
-      - 'scripts/test-pour-duel-browser.mjs'
-      - 'scripts/capture-pour-duel.mjs'
-      - 'server/pour-duel/**'
-      - 'tests/pour-duel-rooms.test.mjs'
-      - 'scripts/test-pour-duel-online.mjs'
-      - 'scripts/test-pour-duel-seo.mjs'
-      - 'astro.config.mjs'
-      - 'src/pages/index.astro'
-      - 'src/pages/projects/index.astro'
-      - '.github/workflows/pour-duel.yml'
+  workflow_dispatch:
+concurrency:
+  group: pour-duel-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -44,6 +36,7 @@ jobs:
       - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs
   built-seo:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -54,6 +47,7 @@ jobs:
       - run: node --test scripts/test-pour-duel-seo.mjs
   browser:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
