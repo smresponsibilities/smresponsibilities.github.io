@@ -1,5 +1,5 @@
 // Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.
-const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=450, RIM=298, FLOOR=433;
+const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=5, W=600,H=450, RIM=298, FLOOR=433;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const STEP_SECONDS=STEP;
 function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
@@ -20,8 +20,8 @@ let state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;
 const sync=()=>{};
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
-function fresh(){state={scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
-function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
+function fresh(moving=state?.moving??false){state={moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
+function glass(t){if(!state.moving)return {x:300,width:110};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
 function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);sync();}
@@ -53,6 +53,6 @@ function step(dt){
  if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
 }
 
-fresh();if(initial)state=structuredClone(initial);
+fresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
 return {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};
 }

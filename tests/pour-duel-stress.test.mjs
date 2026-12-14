@@ -8,9 +8,9 @@ test('40 seeded matches: water conservation, stale commands and checkpoint recov
  const both=[true,true];
  for(let i=0;i<40;i++){
   let r=new Room(undefined,1000);
-  r.hello({action:'create',token:'A'.repeat(43)},1000);
+  r.hello({action:'create',token:'A'.repeat(43),moving:i%2===1},1000);
   r.hello({action:'join',token:'B'.repeat(43)},1000);
-  for(let k=0;k<6;k++){
+  for(let k=0;k<10;k++){
    let g=r.game.state;const seat=g.turn.player,ticket=r.ticket();
    r.acceptCommand(seat,{type:'next',ticket},both,1001);
    assert.throws(()=>r.acceptCommand(seat,{type:'next',ticket},both,1002),/Stale turn/);stale++;
@@ -27,7 +27,7 @@ test('40 seeded matches: water conservation, stale commands and checkpoint recov
   }
   assert.equal(r.game.state.finished,true);
  }
- assert.equal(turns,240);assert.equal(checks,216000);assert.equal(stale,240);
+ assert.equal(turns,400);assert.equal(checks,360000);assert.equal(stale,400);
  assert.ok(maxDrops<=160);assert.ok(maxSnapshot<32768);
  console.log(JSON.stringify({matches:40,turns,checks,stale,maxDrops,maxSnapshotCharacters:maxSnapshot,scope:'sequential room engine; not concurrent WebSocket load'}));
 });

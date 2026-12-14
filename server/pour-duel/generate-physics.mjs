@@ -8,7 +8,7 @@ export function extractPhysics(html){
  const splash=section('function splash(t,','function paintSplashes');
  let logic=section('function newTurn(','function sync(){');
  logic=logic.replaceAll("$('aim').value='300';",'');
- return '// Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.\\n'.replace('\\n','\n')+constants+'\n'+clamp+'\nexport const STEP_SECONDS=STEP;\n'+geometry+'\nexport function createPhysics(initial){\nlet state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;\nconst sync=()=>{};\n'+splash+logic+'\nfresh();if(initial)state=structuredClone(initial);\nreturn {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};\n}\n';
+ return '// Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.\\n'.replace('\\n','\n')+constants+'\n'+clamp+'\nexport const STEP_SECONDS=STEP;\n'+geometry+'\nexport function createPhysics(initial){\nlet state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;\nconst sync=()=>{};\n'+splash+logic+'\nfresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}\nreturn {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};\n}\n';
 }
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';

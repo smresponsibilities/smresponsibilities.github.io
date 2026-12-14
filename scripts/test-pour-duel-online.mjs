@@ -24,6 +24,7 @@ try{
  browser=await chromium.launch();const ctx1=await browser.newContext({viewport:{width:1100,height:950}}),ctx2=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});
  const p1=await ctx1.newPage(),p2=await ctx2.newPage(),url='http://127.0.0.1:8890/water-pouring-game/';
  for(const page of [p1,p2]){page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await page.locator('#online-lobby summary').click();}
+ await p1.locator('#moving-glass').check();
  await p1.locator('#room-create').click();
  await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
  const code=await p1.locator('#room-code').inputValue();assert.match(code,/^[A-Z2-9]{10}$/);
@@ -31,6 +32,8 @@ try{
  await p2.locator('#room-code').fill(code);await p2.locator('#room-join').click();
  for(const page of [p1,p2])await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
  assert.equal(await p2.locator('#action').isDisabled(),true);
+ assert.equal(await p2.locator('#moving-glass').isChecked(),true);assert.equal(await p2.locator('#moving-glass').isDisabled(),true);
+ assert.match(await p2.locator('#round').textContent(),/1 \/ 5/);
  // Collapse lobby during play on smaller screens.
  await p1.locator('#online-lobby summary').click();await p2.locator('#online-lobby summary').click();
  await p1.locator('#action').click();await p1.waitForFunction(()=>!document.getElementById('pour').disabled);

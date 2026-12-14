@@ -14,7 +14,7 @@ assert.ok(html.includes(entry));
 const instrumented=html.replace(entry,`
 fresh();
 window.captureControl={
- reset(player,miss=false){fresh();state.turn=newTurn(0,player);state.turn.aim=state.turn.x=miss?60:clamp(glass(.62).x-60,60,540);draw();},
+ reset(player,miss=false){fresh(true);state.turn=newTurn(0,player);state.turn.aim=state.turn.x=miss?60:clamp(glass(.62).x-60,60,540);draw();},
  start(){start();setPour(true);},
  advance(n,miss=false){for(let i=0;i<n;i++){state.turn.aim=miss?60:clamp(glass(state.turn.t+.62).x-60,60,540);step(STEP);}draw();sync();},
  release(){setPour(false);draw();},
