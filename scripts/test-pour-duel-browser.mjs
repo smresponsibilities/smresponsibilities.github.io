@@ -45,6 +45,9 @@ try {
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');
     assert.equal(await page.locator('#action').textContent(),'Start Player 1');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');
+    assert.equal(await page.locator('h1').textContent(),'2 Player Water Pouring Game');
+    assert.equal(await page.locator('nav[aria-label*=Breadcrumb], .breadcrumb-nav').count(),0);
+    const startBox=await page.locator('#action').boundingBox();assert.ok(startBox.y+startBox.height<=options.viewport.height,'Play button below initial viewport');
     await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
     await page.locator('#action').click();
     if(name==='desktop'){
@@ -67,7 +70,8 @@ try {
     const volumes=await page.evaluate(()=>['remaining','caught','missed'].map(id=>Number(document.getElementById(id).textContent)));
     assert.equal(volumes.reduce((a,b)=>a+b,0),160);
     assert.ok(volumes[0]<160,'Pour input emitted no water');
-    assert.equal(Number(await page.locator('#score0').textContent()),volumes[1]);
+    assert.equal(Number(await page.locator('#score0').textContent()),0);
+    assert.equal(await page.locator('#volume0').textContent(),'This round: '+volumes[1]+' mL');
     await page.screenshot({path:folder+'/'+name+'-result.png',fullPage:true});
     await page.locator('#action').click();
     assert.equal(await page.locator('#action').textContent(),'Start Player 2');
@@ -78,9 +82,12 @@ try {
     await requirePigment(page,1);
     await page.screenshot({path:folder+'/'+name+'-p2-pouring.png',fullPage:true});
     await page.locator('#pour').click();
-    await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
+    await page.waitForFunction(()=>document.getElementById('action').textContent==='Next round',{},{timeout:12000});
     const p2=await page.evaluate(()=>['remaining','caught','missed'].map(id=>Number(document.getElementById(id).textContent)));
     assert.equal(p2.reduce((a,b)=>a+b,0),160);assert.ok(p2[0]<160);
+    assert.equal(Number(await page.locator('#score0').textContent()),Number(volumes[1]>p2[1]));
+    assert.equal(Number(await page.locator('#score1').textContent()),Number(p2[1]>volumes[1]));
+    assert.match(await page.locator('#round-history').textContent(),/R1:/);
     await page.screenshot({path:folder+'/'+name+'-p2-result.png',fullPage:true});
     await page.locator('#reset').click();
     assert.equal(await page.locator('#score0').textContent(),'0');

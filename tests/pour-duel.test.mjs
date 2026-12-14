@@ -107,7 +107,7 @@ test('visual splash history is bounded and does not add volume',()=>{
 test('canonical page name is descriptive and accurately distinguishes the trend',()=>{
  assert.match(html,/<title>2 Player Water Pouring Game/);
  assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\//);
- assert.match(html,/player who overflows it loses/);
+ assert.match(html,/higher amount wins, regardless of the previous rounds/);
 });
 
 test('captured water travels inside the glass before the turn completes',()=>{
@@ -120,4 +120,42 @@ test('captured water travels inside the glass before the turn completes',()=>{
  assert.equal(run('state.turn.inside.length'),0);
  assert.equal(run('state.turn.phase'),'result');
  assert.equal(run('state.scores[0]'),1);
+});
+
+test('round wins decide match even when cumulative volume favors the loser',()=>{
+ const run=harness();
+ // P1 wins by 1 mL twice, then loses by 160 mL.
+ const pairs=[[2,1],[2,1],[0,160]];
+ for(let r=0;r<3;r++)for(let k=0;k<2;k++){
+  run('start();state.turn.caught='+pairs[r][run('state.turn.player')]+';state.turn.phase="settling";complete()');
+  run('next()');
+ }
+ assert.equal(run('state.finished'),true);
+ assert.equal(run('JSON.stringify(state.wins)'),'[2,1]');
+ assert.equal(run('JSON.stringify(state.scores)'),'[4,162]');
+ assert.equal(run('winner(state.wins)'),0);
+ assert.match(run("$('message').textContent"),/Player 1 wins the match/);
+});
+test('equal per-round water gives neither player a win, no double booking',()=>{
+ const run=harness();
+ for(let i=0;i<6;i++){run('start();state.turn.caught=40;state.turn.phase="settling";complete();complete();next()');}
+ assert.equal(run('JSON.stringify(state.wins)'),'[0,0]');
+ assert.equal(run('JSON.stringify(state.roundResults)'),'[[40,40],[40,40],[40,40]]');
+ assert.match(run("$('message').textContent"),/Match drawn/);
+ run('next()');assert.equal(run('JSON.stringify(state.roundResults)'),'[[null,null],[null,null],[null,null]]');
+});
+test('page is game-first, indexable, canonical and has truthful structured data, no breadcrumbs',()=>{
+ const metadata=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const game=metadata['@graph'].find(n=>n['@type']?.includes('VideoGame'));
+ assert.equal(game.offers.price,0);assert.equal(game.numberOfPlayers.minValue,2);
+ assert.equal(game.numberOfPlayers.maxValue,2);assert.equal(game.url,'https://shivammahajan.com/water-pouring-game/');
+ assert.equal(game.aggregateRating,undefined);assert.equal(game.review,undefined);
+ assert.doesNotMatch(html,/BreadcrumbList|aria-label="Breadcrumb/i);
+ assert.equal((html.match(/<h1>/g)||[]).length,1);
+ assert.match(html,/<h1>2 Player Water Pouring Game<\/h1>\s*<p class="intro">Water pouring game/);
+ assert.ok(html.indexOf('id="action"')<html.indexOf('id="how-to-play"'));
+ assert.match(html,/<meta name="robots" content="index, follow, max-image-preview:large">/);
+ assert.match(html,/<meta name="description" content=".{110,160}">/);
+ assert.match(readFileSync(new URL('../astro.config.mjs',import.meta.url),'utf8'),/https:\/\/shivammahajan\.com\/water-pouring-game\//);
+ for(const file of ['../src/pages/index.astro','../src/pages/projects/index.astro'])assert.match(readFileSync(new URL(file,import.meta.url),'utf8'),/href="\/water-pouring-game\/"/);
 });

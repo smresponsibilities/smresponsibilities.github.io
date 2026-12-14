@@ -3,21 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>2 Player Water Pouring Game – Pour Duel | SM'S DEX</title>
-<meta name="description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
+<title>2 Player Water Pouring Game – Play Free | Pour Duel</title>
+<meta name="description" content="Play a free 2 player water pouring game on one phone or computer. Take turns pouring blue and coral water; the player with more water wins each round.">
 <meta property="og:site_name" content="SM'S DEX">
 <meta property="og:type" content="website">
-<meta property="og:title" content="2 Player Water Pouring Game – Pour Duel | SM'S DEX">
-<meta property="og:description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
+<meta property="og:title" content="2 Player Water Pouring Game – Play Free | Pour Duel">
+<meta property="og:description" content="Play a free 2 player water pouring game on one phone or computer. Take turns pouring blue and coral water; the player with more water wins each round.">
 <meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <meta property="og:url" content="https://shivammahajan.com/water-pouring-game/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2 Player Water Pouring Game – Pour Duel | SM'S DEX">
-<meta name="twitter:description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
+<meta name="twitter:title" content="2 Player Water Pouring Game – Play Free | Pour Duel">
+<meta name="twitter:description" content="Play a free 2 player water pouring game on one phone or computer. Take turns pouring blue and coral water; the player with more water wins each round.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <link rel="icon" type="image/png" href="/favicon-32x32.png">
 <meta name="theme-color" content="#0B0E12">
 <link rel="canonical" href="https://shivammahajan.com/water-pouring-game/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Shivam Mahajan">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="SM'S DEX portfolio artwork">
+<meta name="twitter:image:alt" content="SM'S DEX portfolio artwork">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shivammahajan.com/water-pouring-game/#webpage","url":"https://shivammahajan.com/water-pouring-game/","name":"2 Player Water Pouring Game – Play Free | Pour Duel","description":"Play a free 2 player water pouring game on one phone or computer. Take turns pouring blue and coral water; the player with more water wins each round.","inLanguage":"en","isPartOf":{"@id":"https://shivammahajan.com/#website"},"mainEntity":{"@id":"https://shivammahajan.com/water-pouring-game/#game"}},{"@type":["VideoGame","SoftwareApplication"],"@id":"https://shivammahajan.com/water-pouring-game/#game","name":"Pour Duel","alternateName":"2 Player Water Pouring Game","url":"https://shivammahajan.com/water-pouring-game/","description":"Play a free 2 player water pouring game on one phone or computer. Take turns pouring blue and coral water; the player with more water wins each round.","applicationCategory":"GameApplication","operatingSystem":"Any operating system with a modern web browser","gamePlatform":"Web browser","playMode":"https://schema.org/MultiPlayer","numberOfPlayers":{"@type":"QuantitativeValue","minValue":2,"maxValue":2},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD","url":"https://shivammahajan.com/water-pouring-game/"},"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"genre":["Casual game","Local multiplayer","Precision game"],"inLanguage":"en"}]}</script>
 <style>
 /* Mirrors src/styles/tokens.css and global.css: standalone static route. */
 @font-face{font-family:"Departure Mono";src:url("/fonts/departure-mono-latin.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -30,32 +36,39 @@
 canvas{background:#f5e8d5}
 .score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}
 .panel[data-player="1"] button.primary{background:var(--p2);border-color:var(--p2)}
+/* Compact game-first layout. No breadcrumbs or marketing interstitials. */
+.intro{max-width:68ch}.start-bar{padding:10px 12px;border-bottom:1px solid var(--border)}.start-bar button{font-size:14px}.round-volume,.round-history{font-size:var(--fs-label);color:var(--dim)}.round-volume{margin-top:4px}.round-history{margin:12px 0 24px}.game-guide{max-width:72ch;margin:28px 0}.game-guide h2{font-size:var(--fs-head);font-weight:400}.game-guide ol{padding-left:24px}.game-guide li+li{margin-top:8px}.game-guide details{margin-top:8px}.game-guide summary{min-height:44px}.controls{padding-top:10px}.panel[data-player="1"] input{accent-color:var(--p2)}
+@media(max-width:760px){main{padding-top:8px}header{padding-bottom:4px}header a{min-height:36px}.eyebrow{margin-top:10px;font-size:11px}h1{font-size:clamp(25px,7.1vw,36px);margin:6px 0}.intro{font-size:14px;line-height:1.45}.scoreboard{margin:12px 0 8px;gap:8px}.score{padding:8px}.score strong{font-size:24px}.score small,.score span,.round-volume{font-size:11px}.topline{padding:7px 10px}.start-bar{padding:7px}.start-bar button{min-height:44px;padding:7px;font-size:12px}.actions{gap:5px}.actions .primary{flex-basis:120px}.controls{gap:6px}.hint{font-size:12px}#message{min-height:2em;font-size:14px}}
 </style>
 </head>
 <body>
 <main>
 <header><a href="/">← SM'S DEX</a><span>Playground / 01</span></header>
 <div class="eyebrow">Pour Duel / Two-player challenge</div>
-<h1>Water Pouring Game</h1>
-<p>Take turns pouring colored water into moving glasses. Collect more than your opponent to win.</p>
+<h1>2 Player Water Pouring Game</h1>
+<p class="intro">Water pouring game for two players: take turns, collect more water than your opponent and win the round. Play free on one device.</p>
 <section class="scoreboard" aria-label="Match scores">
-<div class="score" id="card0"><small>Player 1 · Blue</small><strong id="score0">0</strong> <span>mL collected</span></div>
-<div class="score" id="card1"><small>Player 2 · Coral</small><strong id="score1">0</strong> <span>mL collected</span></div>
+<div class="score" id="card0"><small>Player 1 · Blue</small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
+<div class="score" id="card1"><small>Player 2 · Coral</small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
-<section class="panel" aria-label="Game">
+<section class="panel" id="play" aria-label="Play Pour Duel">
 <div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
 <div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/bottle-watercolor.webp" alt=""></div>
+<div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button></div></div>
 <div class="stage"><canvas id="scene" width="600" height="320" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p>
-<div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button></div>
+
 <label class="aim" for="aim">Aim <input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
 <p class="hint">Drag on the game to aim and pour; release to stop. Or use the aim slider with the Pour toggle. Keyboard: A/D or ←/→ to aim, Space to pour (when focus is outside the controls).</p>
 </div></section>
-<details><summary>Rules & fairness</summary><p>Three rounds, two turns each. Each turn starts with 160 mL of water and four seconds. Move the bottle to catch the moving glass. Drops outside the glass are lost; drops already in flight finish after time expires. Both players get the same glass path in a round. Starting player alternates. The highest total collected volume wins; equal totals draw. No accounts, no network, no random scoring.</p></details>
-<details><summary>Water Cup Challenge vs Pour Duel</summary><p>The viral Water Cup Challenge uses one shared glass and the player who overflows it loses. Pour Duel is a different two-player water pouring game: both players get equal turns and the greater collected volume wins. It is free to play on one device, with touch, mouse or keyboard.</p></details>
-<footer>Original browser experiment · Canvas 2D · <a href="/projects/">More projects</a></footer>
+<p id="round-history" class="round-history" aria-label="Round results">No rounds completed yet.</p>
+<noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
+<section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start Player 1 and aim the bottle at the moving glass.</li><li>Hold and drag on the arena, or use the aim slider and Pour button. Release or toggle off to stop.</li><li>After the water settles, pass the device to Player 2. The higher collected amount wins the round.</li><li>Play three rounds. The player with more round wins takes the match; equal round wins are a draw.</li></ol></section>
+<details><summary>Rules & fairness</summary><p>Three rounds, two turns each. Each turn starts with 160 mL of water and four seconds. Move the bottle to catch the moving glass. Drops outside the glass are lost; drops already in flight finish after time expires. Both players get the same glass path in a round. Starting player alternates. Each round compares the two collected amounts independently. Equal amounts tie the round and award neither player a win. Total milliliters never decide the match. No account, remote opponent or random scoring.</p></details>
+<section class="game-guide" aria-labelledby="questions"><h2 id="questions">Frequently asked questions</h2><details><summary>Can we play on the same phone?</summary><p>Yes. Two people share one phone, tablet or computer, taking one turn each per round. There is no app installation or sign-in.</p></details><details><summary>Who wins a round?</summary><p>Compare the milliliters caught by both players in that round. The higher amount wins, regardless of the previous rounds. Equal amounts mean a tied round.</p></details><details><summary>Is this a water sorting puzzle?</summary><p>No. It is a bottle pouring and catching challenge. Aim at a moving glass and catch as much water as you can before your turn ends.</p></details><details><summary>Can we play from different devices?</summary><p>Not currently. This version is local pass-and-play multiplayer, using a single device.</p></details></section>
+<footer>Created by <a href="/">Shivam Mahajan</a> · <a href="/projects/">More projects</a></footer>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
@@ -118,12 +131,13 @@ function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes)
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
-function fresh(){state={scores:[0,0],round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
+function fresh(){state={scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
 function setPour(v){const t=state.turn;t.pouring=t.phase==='playing'&&v;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
-function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;t.pouring=false;keys.clear();sync();}
+function winner(values){return values[0]===values[1]?null:values[0]>values[1]?0:1;}
+function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;const pair=state.roundResults[t.round];pair[t.player]=t.caught;if(pair.every(v=>v!==null)){const w=winner(pair);if(w!==null)state.wins[w]++;}t.pouring=false;keys.clear();sync();}
 function step(dt){
  const t=state.turn;if(t.phase!=='playing'&&t.phase!=='settling'){for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);return;}
  if(t.phase==='playing'){
@@ -151,7 +165,11 @@ function step(dt){
 }
 function sync(){
  const t=state.turn, active=t.phase==='playing', result=t.phase==='result';
- $('score0').textContent=state.scores[0];$('scene').parentElement?.parentElement?.setAttribute('data-player',String(t.player));$('score1').textContent=state.scores[1];
+ $('score0').textContent=state.wins[0];$('scene').parentElement?.parentElement?.setAttribute('data-player',String(t.player));$('score1').textContent=state.wins[1];
+ const pair=state.roundResults[t.round];
+ for(let i=0;i<2;i++){const v=pair[i]??(i===t.player&&(active||t.phase==='settling')?t.caught:null);$('volume'+i).textContent='This round: '+(v===null?'—':v+' mL');}
+ const closed=state.roundResults.map((p,i)=>({p,i})).filter(({p})=>p.every(v=>v!==null));
+ $('round-history').textContent=closed.length?closed.map(({p,i})=>'R'+(i+1)+': '+p[0]+'–'+p[1]+' mL · '+(winner(p)===null?'Tie':'P'+(winner(p)+1)+' wins')).join(' | '):'No rounds completed yet.';
  for(let i=0;i<2;i++)$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
  $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
  $('clock').textContent=Math.max(0,DURATION-t.t).toFixed(1)+' s';
@@ -159,8 +177,8 @@ function sync(){
  $('aim').value=String(t.aim);$('aim').disabled=!active;
  $('pour').disabled=!active;$('pour').textContent=t.pouring?'Pour: on':'Pour: off';$('pour').setAttribute('aria-pressed',String(t.pouring));
  $('action').disabled=active||t.phase==='settling';
- $('action').textContent=state.finished?'Play again':result?(t.round===2&&state.order===1?'Show winner':'Next player'):'Start Player '+(t.player+1);
- let msg=state.finished?(state.scores[0]===state.scores[1]?'Draw! Both collected '+state.scores[0]+' mL.':'Player '+(state.scores[0]>state.scores[1]?1:2)+' wins! '+Math.max(...state.scores)+' mL collected.'):result?'Player '+(t.player+1)+' collected '+t.caught+' mL.':t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
+ $('action').textContent=state.finished?'Play again':result?(state.order===1?(t.round===2?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
+ let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. Pass the device.'):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
  if($('message').textContent!==msg)$('message').textContent=msg;
 }
 function draw(){
@@ -187,7 +205,8 @@ function draw(){
  paintSplashes(t,p);
  ctx.fillStyle='#51434b';ctx.font='14px "Departure Mono", monospace';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
 }
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}draw();if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
+let lastRenderKey='';
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,t.splashes.length].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){draw();lastRenderKey=key;}if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();state.turn.aim=clamp((e.clientX-rect.left)*W/rect.width,60,540);$('aim').value=String(state.turn.aim);}
 canvas.addEventListener('pointerdown',e=>{if(state.turn.phase!=='playing'||dragging!==null)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);aimPointer(e);setPour(true);});
 canvas.addEventListener('pointermove',e=>{if(e.pointerId===dragging)aimPointer(e);});
