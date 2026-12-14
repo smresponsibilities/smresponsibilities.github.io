@@ -1,0 +1,57 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Room,ROOM_TTL} from '../server/pour-duel/room.mjs';
+import {createPhysics,STEP_SECONDS} from '../server/pour-duel/physics.mjs';
+import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
+const tokens=['A','B','C'].map(c=>c.repeat(43)),both=[true,true];
+const hello=(r,action,i,now=1000)=>r.hello({action,token:tokens[i]},now);
+function setup(){const r=new Room(undefined,1000);hello(r,'create',0);hello(r,'join',1);return r;}
+test('server engine matches browser simulation byte-for-byte',()=>{
+ const html=readFileSync(new URL('../public/water-pouring-game/index.html',import.meta.url),'utf8');
+ const engine=readFileSync(new URL('../server/pour-duel/physics.mjs',import.meta.url),'utf8');
+ assert.equal(extractPhysics(html),engine);
+});
+test('private room creation, join, resume and two-seat limit',()=>{
+ const r=new Room(undefined,1000);
+ assert.throws(()=>hello(r,'join',1),/not found/);
+ assert.equal(hello(r,'create',0),0);assert.throws(()=>hello(r,'create',2),/exists/);
+ assert.equal(hello(r,'join',1),1);assert.throws(()=>hello(r,'join',2),/full/);
+ assert.equal(hello(r,'resume',0),0);assert.throws(()=>hello(r,'resume',2),/expired/);
+ assert.throws(()=>r.hello({action:'join',token:'bad'},1000),/Invalid/);
+ assert.throws(()=>hello(r,'resume',0,r.expires+1),/expired/);
+ assert.doesNotMatch(JSON.stringify(r.snapshot(both)),new RegExp(tokens.join('|')));
+});
+test('reject missing opponent, wrong turn, malformed inputs and forged scores',()=>{
+ const r=setup();assert.throws(()=>r.command(0,{type:'next'},[true,false],1001),/Both/);
+ assert.throws(()=>r.command(1,{type:'next'},both,1001),/turn/);
+ r.command(0,{type:'next'},both,1001);
+ for(const msg of [{type:'input',aim:NaN,pour:true},{type:'input',aim:999,pour:true},{type:'input',aim:300,pour:1}])assert.throws(()=>r.command(0,msg,both,1002),/Invalid/);
+ assert.throws(()=>r.command(1,{type:'input',aim:300,pour:true},both,1002),/turn/);
+ assert.throws(()=>r.command(0,{type:'score',caught:160},both,1002),/Unsupported/);
+ assert.throws(()=>r.command(0,{type:'next'},both,1002),/turn/);
+});
+test('six authoritative turns conserve water, both players receive identical paths',()=>{
+ const r=setup(),rows=[];
+ for(let i=0;i<6;i++){
+  const t=r.game.state.turn;r.command(t.player,{type:'next'},both,1001);
+  for(let j=0;j<900;j++){
+   if(j%6===0&&t.phase==='playing'){
+    const aim=Math.max(60,Math.min(540,300+(92+t.round*25)*Math.sin((t.t+.62)*(1.75+t.round*.42)+t.round*.6)-60));
+    r.command(t.player,{type:'input',aim,pour:true},both,1002+j);
+   }
+   r.tick(1);
+  }
+  assert.equal(t.phase,'result');assert.equal(t.water+t.caught+t.missed,160);assert.equal(t.inside.length,0);
+  rows.push(t.caught);r.command(t.player,{type:'next'},both,2000+i);
+ }
+ assert.equal(r.game.state.finished,true);assert.deepEqual(rows,[160,160,159,159,160,160]);assert.deepEqual(r.game.state.wins,[0,0]);
+ assert.throws(()=>r.command(1,{type:'next'},both,3000),/Host/);r.command(0,{type:'next'},both,3000);assert.equal(r.game.state.finished,false);
+});
+test('stored session resumes with pouring off and no score duplication',()=>{
+ const r=setup();r.command(0,{type:'next'},both,1001);r.command(0,{type:'input',aim:300,pour:true},both,1002);r.tick(60);
+ const stored=structuredClone(r.save()),restored=new Room(stored,1003);
+ assert.equal(restored.game.state.turn.pouring,false);assert.equal(restored.game.state.turn.water,r.game.state.turn.water);
+ assert.equal(hello(restored,'resume',0,1004),0);assert.equal(restored.expires,r.expires);
+ assert.equal(restored.game.state.turn.caught,r.game.state.turn.caught);
+});

@@ -7,6 +7,9 @@ on:
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - 'scripts/capture-pour-duel.mjs'
+      - 'server/pour-duel/**'
+      - 'tests/pour-duel-rooms.test.mjs'
+      - 'scripts/test-pour-duel-online.mjs'
       - 'scripts/test-pour-duel-seo.mjs'
       - 'astro.config.mjs'
       - 'src/pages/index.astro'
@@ -20,6 +23,9 @@ on:
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - 'scripts/capture-pour-duel.mjs'
+      - 'server/pour-duel/**'
+      - 'tests/pour-duel-rooms.test.mjs'
+      - 'scripts/test-pour-duel-online.mjs'
       - 'scripts/test-pour-duel-seo.mjs'
       - 'astro.config.mjs'
       - 'src/pages/index.astro'
@@ -35,7 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/pour-duel.test.mjs
+      - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs
   built-seo:
     runs-on: ubuntu-latest
     steps:
@@ -66,4 +72,33 @@ jobs:
         with:
           name: pour-duel-${{ matrix.engine }}-screenshots
           path: artifacts/pour-duel/
+          if-no-files-found: warn
+  online-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Start local Durable Objects runtime and test two browsers
+        shell: bash
+        run: |
+          mkdir -p artifacts/pour-duel/online
+          npx --yes wrangler@4.172.0 dev --config server/pour-duel/wrangler.toml --local --ip 127.0.0.1 --port 8787 --var ALLOWED_ORIGINS:http://127.0.0.1:8890 >artifacts/pour-duel/online/wrangler.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:8787/health >/dev/null; then break; fi
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8787/health
+          node scripts/test-pour-duel-online.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-online-room
+          path: artifacts/pour-duel/online/
           if-no-files-found: warn

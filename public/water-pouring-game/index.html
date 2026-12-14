@@ -350,7 +350,7 @@ function rememberToken(code,token){try{sessionStorage.setItem('pour-duel:'+code,
 function sendRoom(message){
  const s=online.socket;
  if(!s||s.readyState!==1||s.bufferedAmount>32768)return false;
- s.send(JSON.stringify(message));return true;
+ try{s.send(JSON.stringify(message));return true;}catch{return false;}
 }
 function canControl(){return state.turn.phase==='playing'&&(!online.active||(online.seat===state.turn.player&&online.connected.every(Boolean)&&online.socket?.readyState===1));}
 function controlAim(value){if(online.active){if(!canControl())return;online.aim=clamp(value,60,540);$('aim').value=String(online.aim);}else{state.turn.aim=clamp(value,60,540);$('aim').value=String(state.turn.aim);}}
@@ -360,7 +360,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force)return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now());sync();}
+function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),!value);sync();}
 function onlineFrame(now,elapsed){
  if(!canControl())return;
  if(keys.has('ArrowLeft')||keys.has('a'))online.aim=clamp(online.aim-260*elapsed,60,540);

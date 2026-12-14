@@ -65,7 +65,7 @@ export class PourRoom extends DurableObject {
   },50);
  }
  async webSocketClose(ws){const a=ws.deserializeAttachment();try{ws.serializeAttachment({seat:null,deadline:0,window:0,count:0});ws.close();}catch{}
-  if(a?.seat===this.room.game.state.turn.player&&!this.connected()[a.seat])this.room.game.setPour(false);
+  if(a?.seat!==null&&!this.connected().every(Boolean))this.room.game.setPour(false);
   this.broadcast();await this.persist();await this.schedule();
  }
  async webSocketError(ws){await this.webSocketClose(ws);}
