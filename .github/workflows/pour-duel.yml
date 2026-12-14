@@ -1,0 +1,24 @@
+name: Pour Duel validation
+on:
+  pull_request:
+    paths:
+      - 'public/pour-duel/**'
+      - 'tests/pour-duel.test.mjs'
+      - '.github/workflows/pour-duel.yml'
+  push:
+    branches: ['feat/pour-duel-portfolio']
+    paths:
+      - 'public/pour-duel/**'
+      - 'tests/pour-duel.test.mjs'
+      - '.github/workflows/pour-duel.yml'
+permissions:
+  contents: read
+jobs:
+  game-rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/pour-duel.test.mjs
