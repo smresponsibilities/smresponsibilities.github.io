@@ -19,6 +19,10 @@ for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p=
 assets.set('/fonts/departure-mono-latin.woff2',{body:await readFile(new URL('fonts/departure-mono-latin.woff2',root)),mime:'font/woff2'});
 assets.set('/pour-duel/assets/pour-duel-symbol.webp',{body:await readFile(new URL('pour-duel/assets/pour-duel-symbol.webp',root)),mime:'image/webp'});
 for(const n of ['painted-paper','painted-crown']){const p='pour-duel/assets/'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});}
+if(published)for(const name of ['painted-paper','painted-crown']){
+ const path='/pour-duel/assets/'+name+'.webp',res=await fetch('https://shivammahajan.com'+path+'?release='+encodeURIComponent(process.env.GITHUB_SHA||'check'),{signal:AbortSignal.timeout(15000),cache:'no-store'});
+ assert.ok(res.ok,'Published artwork missing: '+name);assert.deepEqual(Buffer.from(await res.arrayBuffer()),assets.get(path).body,'Published artwork differs from repository: '+name);
+}
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname,asset=assets.get(path);
  if(path==='/water-pouring-game/'){res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);}
@@ -72,7 +76,8 @@ try{
   for(const page of pages){assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#reveal').isVisible(),false);}
   await p.locator('#action').click();const next=i%2===0?'Next player':i===5?'Show winner':'Next round';
   for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,next);assert.equal(await page.locator('#reveal').isVisible(),i%2===1);}
-  await p.screenshot({path:folder+'/turn-'+i+'.png',fullPage:true});
+  if(i%2===1){await p.waitForTimeout(850);await p.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));}
+  await p.screenshot({path:folder+'/turn-'+i+'.png',fullPage:true,animations:'disabled'});
   if(i===0){await p2.goto(url+'?room='+code);await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await p2.locator('#reveal').isVisible(),false);}
   await p.locator('#action').click();
  }
@@ -80,6 +85,7 @@ try{
  assert.ok(packets.length>0);
  const final=packets.filter(m=>m.game.finished).at(-1);assert.ok(final,'Authoritative final state missing');assert.equal(final.game.pours.length,3);assert.ok(final.game.pours.every(pair=>pair.every(Number.isInteger)));for(const page of pages){for(const i of [0,1])assert.equal(await page.locator('#score'+i).textContent(),String(final.game.wins[i]));assert.equal(await page.locator('#reveal').getAttribute('data-effect'),final.game.wins[0]===final.game.wins[1]?'draw':final.game.wins[0]>final.game.wins[1]?'blue':'coral');}
  for(const m of packets){const g=m.game,t=g.turn;if(g.pours[t.round].some(v=>v===null)){assert.deepEqual(g.pours[t.round],[null,null]);assert.deepEqual(g.roundResults[t.round],[null,null]);assert.equal(t.water,160);assert.equal(t.caught,0);assert.equal(t.missed,0);assert.equal(t.t,0);}}
- await p1.screenshot({path:folder+'/final.png',fullPage:true});await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');assert.equal(await page.locator('#round-count').inputValue(),'3');assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
+ for(const page of pages)await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));
+ await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');assert.equal(await page.locator('#round-count').inputValue(),'3');assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
  await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium','firefox']:['chromium','chromium'],packets:packets.length,rounds:3,turns:6,reconnected:true,redactionChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
 }finally{if(guestBrowser&&guestBrowser!==browser)await guestBrowser.close();await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}

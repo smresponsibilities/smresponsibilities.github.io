@@ -15,7 +15,7 @@ const instrumented=html.replace(entry,`
 fresh();
 window.captureControl={
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
- confirm(){confirmPour();draw();sync();},
+ confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
  frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
@@ -45,14 +45,14 @@ try{
   for(const [i,ticks] of [200,250,310,260].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);
-   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',fullPage:true});
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',fullPage:true,animations:'disabled'});
    await page.evaluate(()=>captureControl.confirm());
    const m=await page.evaluate(()=>captureControl.frame());assert.equal(m.water+m.caught+m.missed,160);
    assert.equal(await page.locator('#reveal').isVisible(),i%2===1);
-   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',fullPage:true});manifest.push({view,turn:i,...m});
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',fullPage:true,animations:'disabled'});manifest.push({view,turn:i,...m});
    await page.evaluate(()=>captureControl.next());
   }
-  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',fullPage:true});assert.deepEqual(errors,[]);await context.close();
+  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
  }
  assert.equal(manifest.length,8);
 }finally{await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));await browser?.close();await new Promise(r=>server.close(r));}
