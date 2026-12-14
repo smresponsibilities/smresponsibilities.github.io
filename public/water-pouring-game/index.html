@@ -305,24 +305,6 @@ function step(dt){
  for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
  if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
 }
-function handoffInfo(g){
- const t=g.turn,p=g.roundResults[t.round],name=i=>i===0?'Blue':'Coral';
- if(g.finished){const w=winner(g.wins);return {title:w===null?'Match drawn':name(w)+' wins the match',detail:g.wins[0]+' – '+g.wins[1]+' rounds won · Play again for a rematch.'};}
- if(t.phase==='ready'&&p[1-t.player]!==null){const n=p[1-t.player];return {title:name(t.player)+' to play',detail:n===VOLUME?'Catch 160 mL to tie this round.':n===0?'Catch at least 1 mL to win this round.':'Catch '+(n+1)+' mL to win; '+n+' mL ties.'};}
- if(t.phase!=='result')return null;
- if(p.every(v=>v!==null)){const w=winner(p);return {title:w===null?'Round tied':name(w)+' wins round '+(t.round+1),detail:'Blue '+p[0]+' mL · Coral '+p[1]+' mL'};}
- return {title:name(t.player)+' collected '+t.caught+' mL',detail:name(1-t.player)+' plays next · '+(t.caught===VOLUME?'160 mL needed to tie.':'Target: '+(t.caught+1)+' mL to win.')};
-}
-function syncRecap(g){
- const info=handoffInfo(g);$('handoff').hidden=!info;
- if(info){$('handoff-title').textContent=info.title;$('handoff-detail').textContent=info.detail;}
- for(let i=0;i<TOTAL_ROUNDS;i++){
-  const p=g.roundResults[i],done=p.every(v=>v!==null),w=done?winner(p):null;
-  $('round-tile'+i).classList.toggle('current',!g.finished&&i===g.round);
-  $('round-pair'+i).textContent=p.map(v=>v===null?'—':v+' mL').join(' / ');
-  $('round-outcome'+i).textContent=done?(w===null?'Tie':w===0?'Blue wins':'Coral wins'):i===g.round?(p.some(v=>v!==null)?'Next player':'In progress'):'Upcoming';
- }
-}
 function sync(){
  const t=state.turn, active=t.phase==='playing', result=t.phase==='result';
  $('score0').textContent=state.wins[0];$('scene').parentElement?.parentElement?.setAttribute('data-player',String(t.player));$('score1').textContent=state.wins[1];
@@ -349,6 +331,24 @@ function sync(){
  syncRecap(state);
  msg=syncOnlineControls(msg);
  if($('message').textContent!==msg)$('message').textContent=msg;
+}
+function handoffInfo(g){
+ const t=g.turn,p=g.roundResults[t.round],name=i=>i===0?'Blue':'Coral';
+ if(g.finished){const w=winner(g.wins);return {title:w===null?'Match drawn':name(w)+' wins the match',detail:g.wins[0]+' – '+g.wins[1]+' rounds won · Play again for a rematch.'};}
+ if(t.phase==='ready'&&p[1-t.player]!==null){const n=p[1-t.player];return {title:name(t.player)+' to play',detail:n===VOLUME?'Catch 160 mL to tie this round.':n===0?'Catch at least 1 mL to win this round.':'Catch '+(n+1)+' mL to win; '+n+' mL ties.'};}
+ if(t.phase!=='result')return null;
+ if(p.every(v=>v!==null)){const w=winner(p);return {title:w===null?'Round tied':name(w)+' wins round '+(t.round+1),detail:'Blue '+p[0]+' mL · Coral '+p[1]+' mL'};}
+ return {title:name(t.player)+' collected '+t.caught+' mL',detail:name(1-t.player)+' plays next · '+(t.caught===VOLUME?'160 mL needed to tie.':'Target: '+(t.caught+1)+' mL to win.')};
+}
+function syncRecap(g){
+ const info=handoffInfo(g);$('handoff').hidden=!info;
+ if(info){$('handoff-title').textContent=info.title;$('handoff-detail').textContent=info.detail;}
+ for(let i=0;i<TOTAL_ROUNDS;i++){
+  const p=g.roundResults[i],done=p.every(v=>v!==null),w=done?winner(p):null;
+  $('round-tile'+i).classList.toggle('current',!g.finished&&i===g.round);
+  $('round-pair'+i).textContent=p.map(v=>v===null?'—':v+' mL').join(' / ');
+  $('round-outcome'+i).textContent=done?(w===null?'Tie':w===0?'Blue wins':'Coral wins'):i===g.round?(p.some(v=>v!==null)?'Next player':'In progress'):'Upcoming';
+ }
 }
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
 function liquidInGlass(t,g,p){
