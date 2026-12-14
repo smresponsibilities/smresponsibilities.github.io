@@ -25,7 +25,7 @@ let browser;
 try{
  browser=await engines[engine].launch();
  for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]]){
-  const context=await browser.newContext(options),page=await context.newPage(),errors=[];page.on('pageerror',x=>errors.push(x.message));
+  const context=await browser.newContext(options),page=await context.newPage(),errors=[];const press=async id=>{const el=page.locator(id);if(name==='mobile')await el.tap();else await el.click();};page.on('pageerror',x=>errors.push(x.message));
   await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
   await page.evaluate(()=>document.fonts.ready);
   for(const [kind,names] of [['glass',['cylinder','tapered','faceted','fluted','coupe','round']],['bottle',['slender','bulb','angular','teardrop','prism','flask']]]){
@@ -37,21 +37,21 @@ try{
   await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
   const rounds=name==='mobile'?3:2;await page.locator('#round-count').selectOption(String(rounds));
   for(let i=0;i<2*rounds;i++){
-   await page.locator('#action').click();await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+   await press('#action');await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
    assert.equal(await page.locator('#glass-next').isDisabled(),true);
-   await page.locator('#pour').click();await page.waitForTimeout(500+i*150);await page.locator('#pour').click();
+   await press('#pour');await page.waitForTimeout(500+i*150);await press('#pour');
    assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
    await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',fullPage:true});
-   await page.locator('#action').click();await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
+   await press('#action');await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
    if(i%2===0){assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
     await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');assert.equal(await page.locator('#reveal').isVisible(),false);
    }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',fullPage:true});}
-   await page.locator('#action').click();
+   await press('#action');
   }
   await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');
-  await page.screenshot({path:folder+'/'+name+'-final.png',fullPage:true});
+  await page.screenshot({path:folder+'/'+name+'-final.png',fullPage:true});await press('#open-replay');assert.equal(await page.locator('#replay-dialog').isVisible(),true);const size=await page.locator('#replay-sheet').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.02);await press('#replay-close');await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:async ({files})=>{window.sharedResult={name:files[0].name,size:files[0].size,type:files[0].type};}});});await press('#share-result');await page.waitForFunction(()=>window.sharedResult?.size>1000);assert.equal(await page.evaluate(()=>window.sharedResult.type),'image/png');
   await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
-  await page.locator('#action').click();assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
+  await press('#action');assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
   await context.close();console.log(engine+' '+name+' blind match passed');
  }
 }finally{await browser?.close();await new Promise(r=>server.close(r));}

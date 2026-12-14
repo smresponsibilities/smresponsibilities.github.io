@@ -32,7 +32,7 @@ try{
  const code=await p1.locator('#room-code').inputValue();assert.match(code,/^[A-Z2-9]{10}$/);
  await p1.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharePayload=data;}}));await p1.locator('#room-share').click();await p1.waitForFunction(()=>!!window.sharePayload);
  const invite=new URL((await p1.evaluate(()=>window.sharePayload)).url);assert.equal(invite.searchParams.get('room'),code);assert.deepEqual([...invite.searchParams.keys()],['room']);
- await p2.locator('#room-code').fill(code);await p2.locator('#room-join').click();
+ await p2.goto(invite.href);
  for(const page of pages){await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await page.locator('#glass-style').inputValue(),'faceted');assert.equal(await page.locator('#round-count').inputValue(),'3');assert.equal(await page.locator('#round-count').isDisabled(),true);await page.locator('#online-lobby summary').click();}
  await p1.screenshot({path:folder+'/01-room.png',fullPage:true});
  for(let i=0;i<6;i++){
@@ -46,12 +46,12 @@ try{
   await p.locator('#action').click();const next=i%2===0?'Next player':i===5?'Show winner':'Next round';
   for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,next);assert.equal(await page.locator('#reveal').isVisible(),i%2===1);}
   await p.screenshot({path:folder+'/turn-'+i+'.png',fullPage:true});
-  if(i===0){await p2.goto(url+'?room='+code);await p2.locator('#room-join').click();await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await p2.locator('#reveal').isVisible(),false);}
+  if(i===0){await p2.goto(url+'?room='+code);await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await p2.locator('#reveal').isVisible(),false);}
   await p.locator('#action').click();
  }
  for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');}
  assert.ok(packets.length>0);
  for(const m of packets){const g=m.game,t=g.turn;if(g.pours[t.round].some(v=>v===null)){assert.deepEqual(g.pours[t.round],[null,null]);assert.deepEqual(g.roundResults[t.round],[null,null]);assert.equal(t.water,160);assert.equal(t.caught,0);assert.equal(t.missed,0);assert.equal(t.t,0);}}
- await p1.screenshot({path:folder+'/final.png',fullPage:true});assert.deepEqual(errors,[]);
+ await p1.screenshot({path:folder+'/final.png',fullPage:true});await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');assert.equal(await page.locator('#round-count').inputValue(),'3');assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
  await writeFile(folder+'/result.json',JSON.stringify({packets:packets.length,rounds:3,turns:6,reconnected:true,redactionChecked:true},null,2));
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
