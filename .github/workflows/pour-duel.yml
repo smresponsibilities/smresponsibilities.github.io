@@ -6,6 +6,10 @@ on:
       - 'public/water-pouring-game/**'
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
+      - 'scripts/test-pour-duel-seo.mjs'
+      - 'astro.config.mjs'
+      - 'src/pages/index.astro'
+      - 'src/pages/projects/index.astro'
       - '.github/workflows/pour-duel.yml'
   push:
     branches: ['feat/pour-duel-portfolio']
@@ -14,6 +18,10 @@ on:
       - 'public/water-pouring-game/**'
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
+      - 'scripts/test-pour-duel-seo.mjs'
+      - 'astro.config.mjs'
+      - 'src/pages/index.astro'
+      - 'src/pages/projects/index.astro'
       - '.github/workflows/pour-duel.yml'
 permissions:
   contents: read
@@ -26,6 +34,16 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/pour-duel.test.mjs
+  built-seo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run build
+      - run: node --test scripts/test-pour-duel-seo.mjs
   browser:
     runs-on: ubuntu-latest
     strategy:

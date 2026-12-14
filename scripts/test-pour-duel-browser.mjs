@@ -96,4 +96,28 @@ try {
     await context.close();
     console.log(engine+' '+name+' passed',volumes);
   }
+  if(engine==='chromium'){
+    const context=await browser.newContext({viewport:{width:1200,height:900},deviceScaleFactor:2});
+    const page=await context.newPage();
+    await page.goto(url);
+    await page.waitForFunction(()=>{const img=document.getElementById('asset-bottle');return img.complete&&img.naturalWidth>0;});
+    await page.evaluate(()=>document.fonts.ready);
+    await page.locator('#action').click();
+    await page.locator('#pour').click();
+    await requirePigment(page,0);
+    const screenshot=await page.locator('#scene').screenshot({animations:'disabled'});
+    // This is a raster capture of the running game, not generated promotional art.
+    // Preserve the scene's aspect ratio within the sharing image.
+    const data=await page.evaluate(async png=>{
+      const img=new Image();img.src='data:image/png;base64,'+png;await img.decode();
+      const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=630;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#f5e8d5';ctx.fillRect(0,0,1200,630);
+      const scale=Math.min(1200/img.width,630/img.height);
+      ctx.drawImage(img,(1200-img.width*scale)/2,(630-img.height*scale)/2,img.width*scale,img.height*scale);
+      return canvas.toDataURL('image/png').split(',')[1];
+    },screenshot.toString('base64'));
+    const {writeFile}=await import('node:fs/promises');
+    await writeFile(folder+'/social-preview-candidate-1200x630.png',Buffer.from(data,'base64'));
+    await context.close();
+  }
 }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}

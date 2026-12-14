@@ -16,3 +16,6 @@ Edward Sturm's November 23, 2026 [on-page checklist](https://edwardsturm.com/art
 
 ## Post-deployment gates (not performed)
 Check production 200 and canonical, rendered HTML, robots and sitemap inclusion; validate schema and social cards; assess Lighthouse/Core Web Vitals on real mobile; Google Search Console URL inspection/request indexing and Bing Webmaster Tools sitemap submission after deployment; measure impressions, CTR, queries and actual play starts only through permitted analytics. No guarantee of ranking or indexing. No merge, production deploy, external submissions or paid SEO tools authorized.
+
+## Built-output and screenshot evidence
+Dedicated CI builds the actual Astro site, retains existing global postbuild audits, and checks the generated game route, canonical, OG asset existence, sitemap, robots and inbound anchors. Chromium additionally captures a real running-game scene as a 1200×630 PNG social-preview candidate. That artifact is not yet approved or published; the committed OG tag continues to use the existing brand image until an actual capture can be reviewed and committed. Direct execution of the committed simulation verified 2–1 round wins despite 4–162 mL cumulative volume, all-tied and split-tie matches, and all six equal-input physics turns. Browser and build CI results remain pending.
