@@ -13,7 +13,7 @@ test('built playable route has exactly one canonical and coherent social metadat
   for(const key of ['og:image','og:title','og:description']) assert.ok(html.includes('property="'+key+'"'));
   const image=html.match(/<meta property="og:image" content="([^"]+)"/)[1];
   assert.ok(existsSync('dist'+new URL(image).pathname));
-  assert.ok(existsSync('dist/pour-duel/assets/bottle-watercolor.webp'));
+  for(const n of ['bottle','glass','background'])assert.ok(existsSync('dist/pour-duel/assets/wash-'+n+'.webp'));
 });
 test('built sitemap includes exactly one canonical game entry and no old draft path',()=>{
   const sitemap=readFileSync('dist/sitemap-0.xml','utf8');

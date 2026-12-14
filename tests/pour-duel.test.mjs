@@ -84,9 +84,9 @@ test('standalone game retains the portfolio design tokens and font',()=>{
   assert.ok(html.includes('/fonts/departure-mono-latin.woff2'));
 });
 test('approved watercolor raster is used and rejected table is excluded',()=>{
- const b=readFileSync(new URL('../public/pour-duel/assets/bottle-watercolor.webp',import.meta.url));
+ const b=readFileSync(new URL('../public/pour-duel/assets/wash-bottle.webp',import.meta.url));
  assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
- assert.match(html,/src="\/pour-duel\/assets\/bottle-watercolor\.webp"/);
+ assert.match(html,/src="\/pour-duel\/assets\/wash-bottle\.webp"/);
  assert.doesNotMatch(html,/src="[^"]*(?:table|arena\.svg|glass\.svg|bottle\.svg)/);
 });
 test('player pigments differ without changing simulation',()=>{
@@ -177,4 +177,22 @@ test('ribbon never bridges separate pours or missing captured particles',()=>{
 test('cached glass surface equals direct area inversion at every round and fill',()=>{
  const run=harness();
  assert.ok(run('(()=>{for(const width of [110,96,82])for(let caught=0;caught<=160;caught++){const g={x:327,width};if(Math.abs(glassPlane(g,caught)-fillPlane(glassShape(g),caught/160))>1e-7)return false;}return glassPlanes.size===483;})()'));
+});
+
+test('three approved static rasters and no baked liquid sprites',()=>{
+ for(const name of ['bottle','glass','background']){
+  const b=readFileSync(new URL('../public/pour-duel/assets/wash-'+name+'.webp',import.meta.url));
+  assert.equal(b.toString('ascii',0,4),'RIFF');
+  assert.equal(b.toString('ascii',8,12),'WEBP');
+  assert.ok(html.includes('/pour-duel/assets/wash-'+name+'.webp'));
+ }
+ assert.doesNotMatch(html,/<img[^>]*src="[^"]*(?:stream|watercolor_arc|coral_watercolor)/i);
+});
+test('mouth anchor and sprite geometry share the same world coordinate',()=>{
+ const run=harness();
+ for(const tilt of [0,.2,.5,1]){
+  run('state.turn.tilt='+tilt);
+  assert.equal(run('bottleShape(state.turn).m.x'),run('mouth(state.turn).x'));
+  assert.equal(run('bottleShape(state.turn).m.y'),run('mouth(state.turn).y'));
+ }
 });

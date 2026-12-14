@@ -10,7 +10,7 @@ assert.ok(engines[engine], 'Unknown browser');
 const files = new Map();
 for(const [route,file,mime] of [
   ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
-  ['/pour-duel/assets/bottle-watercolor.webp','pour-duel/assets/bottle-watercolor.webp','image/webp'],
+  ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
   ['/fonts/departure-mono-latin.woff2','fonts/departure-mono-latin.woff2','font/woff2']
 ]) files.set(route,{bytes:await readFile(new URL('../public/'+file,import.meta.url)),mime});
 const server = createServer((req,res)=>{const file=files.get(req.url);res.writeHead(file?200:404,{'Content-Type':file?.mime||'text/plain'});res.end(file?.bytes||'Not found');});
@@ -21,7 +21,7 @@ await mkdir(folder,{recursive:true});
 async function requirePigment(page,player){
  await page.waitForFunction(player=>{
    const ctx=document.getElementById('scene').getContext('2d');
-   const bytes=ctx.getImageData(0,110,600,110).data;
+   const bytes=ctx.getImageData(0,165,600,125).data;
    let count=0;
    for(let i=0;i<bytes.length;i+=4){const r=bytes[i],g=bytes[i+1],b=bytes[i+2];if(player===0?b-r>22&&g-r>12:r-g>30&&r-b>33)count++;}
    return count>12;
@@ -39,7 +39,7 @@ try {
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto(url);
     await page.locator('#action').waitFor();
-    await page.waitForFunction(()=>['bottle'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
+    await page.waitForFunction(()=>['bottle','glass','background'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.fonts.check('16px "Departure Mono"')));
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');

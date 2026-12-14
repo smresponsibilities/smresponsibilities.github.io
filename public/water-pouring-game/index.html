@@ -28,12 +28,12 @@
 /* Mirrors src/styles/tokens.css and global.css: standalone static route. */
 @font-face{font-family:"Departure Mono";src:url("/fonts/departure-mono-latin.woff2") format("woff2");font-weight:400;font-display:swap}
 :root{color-scheme:dark;--bg:#0B0E12;--panel:#161B22;--border:#30363D;--ink:#E6EDF3;--dim:#F5F1DC;--screen:#0D1117;--t-water:#6390F0;--t-fire:#EE8130;--p1:var(--t-water);--p2:var(--t-fire);--accent:var(--t-water);--focus:var(--accent);--radius:4px;--border-w:2px;--gap:12px;--tap:44px;--font:"Departure Mono",ui-monospace,monospace;--fs-label:12px;--fs-body:16px;--fs-head:24px;--fs-name:40px;--fs-mega:72px;--dur-fast:100ms}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:var(--screen);cursor:crosshair}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/450;touch-action:none;background:var(--screen);cursor:crosshair}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--bg)}
 @media(max-width:760px){:root{--fs-label:14px;--fs-body:18px;--fs-head:28px;--fs-name:38px;--tap:48px}.controls{padding:12px}.score span{display:block}.topline{padding:10px}.actions button{font-size:var(--fs-label)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Game art is distinct from the portfolio chrome; rejected tabletop artwork is not used. */
 :root{--p1:#82b7d8;--p2:#ed9c86;--accent:#82b7d8}
-canvas{background:#f5e8d5}
+canvas{background:#fffdfb}
 .score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}
 .panel[data-player="1"] button.primary{background:var(--p2);border-color:var(--p2)}
 /* Compact game-first layout. No breadcrumbs or marketing interstitials. */
@@ -53,9 +53,9 @@ canvas{background:#f5e8d5}
 </section>
 <section class="panel" id="play" aria-label="Play Pour Duel">
 <div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
-<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/bottle-watercolor.webp" alt=""></div>
+<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
 <div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button></div></div>
-<div class="stage"><canvas id="scene" width="600" height="320" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
+<div class="stage"><canvas id="scene" width="600" height="450" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p>
@@ -72,14 +72,14 @@ canvas{background:#f5e8d5}
 </main>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
-const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=320, RIM=224, FLOOR=302;
+const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=450, RIM=298, FLOOR=433;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const pigments=[
  {base:'#579cbe',dark:'#3c769b',light:'#a8d3e0',glaze:'#d9edf0'},
  {base:'#cb786b',dark:'#a95356',light:'#edb1a0',glaze:'#f9e0c8'}
 ];
-const paper='#f5e8d5';
+const paper='#fffdfb';
 let grainCanvas=null, grainPattern=null;
 function grain(){
  if(grainPattern)return grainPattern;
@@ -134,20 +134,25 @@ function paint(path,p,top,bottom,anchor={x:0,y:0},edge=1){
  ctx.globalAlpha=.16;ctx.lineWidth=2.2*edge;ctx.stroke(path);
  ctx.globalAlpha=.19;ctx.lineWidth=.9*edge;ctx.stroke(path);ctx.restore();
 }
-function mouth(t){return {x:t.x+Math.sin(t.tilt*.9)*37,y:58+Math.cos(t.tilt*.9)*37};}
+function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
 function clipBelow(poly,y){
  const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ina=a.y>=y,inb=b.y>=y;if(ina)out.push(a);if(ina!==inb){const q=(y-a.y)/(b.y-a.y);out.push({x:a.x+(b.x-a.x)*q,y});}}return out;
 }
 function area(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.y-q.x*p.y;}return Math.abs(a)/2;}
 function fillPlane(poly,ratio){let lo=Math.min(...poly.map(p=>p.y)),hi=Math.max(...poly.map(p=>p.y));const total=area(poly);for(let i=0;i<20;i++){const mid=(lo+hi)/2;if(area(clipBelow(poly,mid))>total*clamp(ratio,0,1))lo=mid;else hi=mid;}return (lo+hi)/2;}
 function polygon(poly){const path=new Path2D();if(poly.length){path.moveTo(poly[0].x,poly[0].y);for(const p of poly.slice(1))path.lineTo(p.x,p.y);path.closePath();}return path;}
+// Approved empty-vessel rasters. Mouth and interior masks use the same coordinate system as each sprite.
+const BOTTLE_W=176,BOTTLE_H=135,BOTTLE_AX=.937,BOTTLE_AY=.89,GLASS_H=128;
+const bottleContour=[[.10,.10],[.20,.035],[.34,.065],[.49,.18],[.57,.31],[.63,.47],[.73,.58],[.87,.70],[.95,.75],[.98,.81],[.96,.90],[.92,.95],[.85,.85],[.74,.78],[.62,.72],[.53,.70],[.43,.73],[.31,.71],[.19,.60],[.08,.47],[.027,.36],[.045,.22]];
 function bottleShape(t){
- const m=mouth(t),angle=-.56+t.tilt*.68,c=Math.cos(angle),s=Math.sin(angle);
- // Interior approximates the approved bottle raster, excluding the glass rim.
- const local=[[-119,-26],[-110,-40],[-81,-38],[-50,-29],[-28,-20],[-14,-12],[-3,-12],[-3,9],[-20,7],[-43,17],[-72,17],[-108,8],[-119,-4]];
+ const m=mouth(t),angle=-.64*(1-t.tilt),c=Math.cos(angle),s=Math.sin(angle);
+ const local=bottleContour.map(([x,y])=>[(x-BOTTLE_AX)*BOTTLE_W,(y-BOTTLE_AY)*BOTTLE_H]);
  return {m,angle,poly:local.map(([x,y])=>({x:m.x+x*c-y*s,y:m.y+x*s+y*c}))};
 }
-function glassShape(g){const l=g.x-g.width/2,r=g.x+g.width/2;return [{x:l+4,y:RIM+4},{x:r-4,y:RIM+4},{x:r-12,y:290},{x:l+12,y:290}];}
+function glassShape(g){
+ const w=g.width,x=g.x;
+ return [{x:x-w*.45,y:RIM+2},{x:x+w*.45,y:RIM+2},{x:x+w*.36,y:RIM+64},{x:x+w*.31,y:RIM+89},{x:x+w*.20,y:RIM+96},{x:x-w*.20,y:RIM+96},{x:x-w*.31,y:RIM+89},{x:x-w*.36,y:RIM+64}];
+}
 const glassPlanes=new Map();
 function glassPlane(g,caught){const key=g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width}),caught/VOLUME));return glassPlanes.get(key);}
 function waterSurface(poly,ratio,t,p,anchor,surface){
@@ -164,14 +169,14 @@ function streamGroups(drops){const groups=[];for(const d of drops){const last=gr
 function stream(drops,p){
  if(!drops.length)return;
  const groups=streamGroups(drops);
- for(const group of groups){const path=new Path2D();if(group.length===1){const d=group[0];path.ellipse(d.x,d.y,2.7,4.5,Math.atan2(-d.vx,d.vy),0,Math.PI*2);}
- else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const w=2.8+.65*Math.sin((d.id??i)*1.7);return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=smoothRibbon(outline);path.addPath(q);}
+ for(const group of groups){const path=new Path2D();if(group.length===1){const d=group[0];path.ellipse(d.x,d.y,2.6,4.5,Math.atan2(-d.vx,d.vy),0,Math.PI*2);}
+ else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const w=4.6+.40*Math.sin((d.id??i)*.33)-.65*Math.min(1,Math.max(0,(d.y-150)/160));return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=smoothRibbon(outline);path.addPath(q);}
  const top=Math.min(...group.map(d=>d.y))-5,bottom=Math.max(...group.map(d=>d.y))+5;
  paint(path,p,top,bottom,{x:0,y:0},.55);
- if(group.length>1){ctx.save();ctx.clip(path);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.65;ctx.lineWidth=1.1;ctx.beginPath();group.forEach((d,i)=>{if(i)ctx.lineTo(d.x-1,d.y);else ctx.moveTo(d.x-1,d.y);});ctx.stroke();ctx.restore();}
+ if(group.length>1){ctx.save();ctx.clip(path);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.36;ctx.lineWidth=1.4;ctx.beginPath();group.forEach((d,i)=>{if(i)ctx.lineTo(d.x-1,d.y);else ctx.moveTo(d.x-1,d.y);});ctx.stroke();ctx.restore();}
  }
 }
-function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind});if(t.splashes.length>36)t.splashes.shift();}
+function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes){const k=s.age/.42;ctx.save();ctx.globalAlpha=(1-k)*.5;ctx.strokeStyle=p.dark;ctx.fillStyle=p.light;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x,s.y,3+k*12,1+k*3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++){const dx=(i-1)*(3+12*k),dy=-Math.sin(k*Math.PI)*(s.kind==='catch'?9:6);ctx.beginPath();ctx.ellipse(s.x+dx,s.y+dy,1.4,2.2,.4*(i-1),0,Math.PI*2);ctx.fill();}ctx.restore();}}
 
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
@@ -191,7 +196,7 @@ function step(dt){
   if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
   t.x+=(t.aim-t.x)*Math.min(1,dt*13);
   t.t=Math.min(DURATION,t.t+dt);
-  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({id:n,burst:t.burst,x:m.x,y:m.y,vx:22+Math.sin(n*2.4)*15,vy:70});}}
+  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({id:n,burst:t.burst,x:m.x,y:m.y,vx:38+Math.sin(n*.31)*1.5,vy:65});}}
   else t.credit=0;
   if(t.t>=DURATION-1e-8||t.water===0){t.phase='settling';t.pouring=false;t.settle=0;}
  }else t.settle+=dt;
@@ -199,12 +204,12 @@ function step(dt){
  const g=glass(t.t+t.settle);
  for(let i=t.drops.length-1;i>=0;i--){
   const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({id:p.id,burst:p.burst,u:(hitX-g.x)/g.width,y:RIM+3,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
+  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({id:p.id,burst:p.burst,u:(hitX-g.x)/g.width,y:RIM+1,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
   if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;splash(t,clamp(p.x,0,W),FLOOR,'miss');t.drops.splice(i,1);}
  }
  if(t.inside.length){
   const surface=glassPlane(g,t.caught);
-  for(let i=t.inside.length-1;i>=0;i--){const d=t.inside[i];d.vy+=620*dt;d.y+=d.vy*dt;if(d.y>=surface){splash(t,g.x+d.u*g.width,surface,'catch');t.inside.splice(i,1);}}
+  for(let i=t.inside.length-1;i>=0;i--){const d=t.inside[i];d.vy+=620*dt;d.y+=d.vy*dt;d.u*=Math.max(0,1-dt*2);if(d.y>=surface){splash(t,g.x+d.u*g.width,surface,'catch');t.inside.splice(i,1);}}
  }
  for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
  if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
@@ -227,32 +232,65 @@ function sync(){
  let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. Pass the device.'):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
  if($('message').textContent!==msg)$('message').textContent=msg;
 }
+function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
+function liquidInGlass(t,g,p){
+ if(!t.caught)return;
+ const poly=glassShape(g),surface=glassPlane(g,t.caught),depth=clamp((surface-RIM)/96,0,1),rx=g.width*(.43-.12*depth),ry=Math.min(6,Math.max(1,96-(surface-RIM))),wave=reduced.matches?0:Math.min(1.2,t.caught*.03);
+ const fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,RIM+103);fill.lineTo(g.x-g.width,RIM+103);fill.closePath();
+ ctx.save();ctx.clip(polygon(poly));
+ // Multiply keeps the painted highlights and glass texture visible through the water.
+ ctx.globalCompositeOperation='multiply';paint(fill,p,surface,RIM+99,{x:g.x,y:RIM});
+ const top=ellipsePath(g.x,surface,rx,ry);ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.light;ctx.globalAlpha=.44;ctx.fill(top);ctx.strokeStyle=p.dark;ctx.globalAlpha=.31;ctx.lineWidth=.8;ctx.stroke(top);
+ ctx.strokeStyle=p.glaze;ctx.globalAlpha=.42;ctx.beginPath();ctx.moveTo(g.x-rx*.86,surface);ctx.quadraticCurveTo(g.x,surface+wave+3,g.x+rx*.86,surface);ctx.stroke();ctx.restore();
+}
+function paintGlassFront(g){
+ const x=g.x-g.width/2,y=RIM-GLASS_H*.155;
+ // Preserve the front rim over the incoming stream, without hiding the stream below.
+ const front=new Path2D();front.moveTo(x,RIM);front.ellipse(g.x,RIM,g.width*.5,GLASS_H*.145,0,Math.PI,0,true);front.ellipse(g.x,RIM+2,g.width*.5,GLASS_H*.165,0,0,Math.PI,false);front.closePath();
+ ctx.save();ctx.clip(front);sprite('glass',x,y,g.width,GLASS_H);ctx.restore();
+}
+function streamPoints(t,g){
+ const external=t.drops.slice();
+ // A virtual rendering endpoint joins the newest emitted drop to the mouth. It carries no volume.
+ if(t.pouring&&t.water&&external.length){const p=external.at(-1),m=mouth(t);if(p.burst===t.burst&&Math.hypot(p.x-m.x,p.y-m.y)<25)external.push({id:p.id+1,burst:p.burst,x:m.x,y:m.y,vx:p.vx,vy:p.vy});}
+ const internal=t.inside.map(d=>({id:d.id,burst:d.burst,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0));
+ return {external,internal};
+}
 function draw(){
  const t=state.turn,g=glass(t.t+t.settle),p=pigments[t.player],shape=bottleShape(t);
  ctx.clearRect(0,0,W,H);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
- ctx.fillStyle=grain();ctx.fillRect(0,0,W,H);
- // Neutral paper only: no table, no previous LCD artwork.
- ctx.strokeStyle='#b7a18d';ctx.globalAlpha=.45;ctx.setLineDash([3,8]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,RIM-12);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ sprite('background',0,0,W,H);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
- if(!sprite('bottle',-130,-46,132,61.2)){ctx.strokeStyle='#8c7880';ctx.strokeRect(-119,-30,105,45);}
- ctx.restore();waterSurface(shape.poly,t.water/VOLUME,t.t,p,shape.m);
- // Highlights follow the raster pose, not the liquid surface.
- ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);ctx.strokeStyle='#fff4dd';ctx.globalAlpha=.62;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-112,-31);ctx.lineTo(-89,-29);ctx.moveTo(-104,7);ctx.lineTo(-82,12);ctx.stroke();ctx.restore();
- stream(t.drops,p);
- const poly=glassShape(g),l=g.x-g.width/2,r=g.x+g.width/2;
- ctx.save();ctx.fillStyle='#b99fa1';ctx.globalAlpha=.16;ctx.fill(polygon(poly));ctx.restore();
- waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p,{x:g.x,y:RIM},glassPlane(g,t.caught));
- ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({id:d.id,burst:d.burst,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0)),p);ctx.restore();
- // Provisional painted canvas vessel; replace when empty glass raster is approved.
- ctx.strokeStyle='#8e7882';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(l,RIM);ctx.lineTo(l+9,290);ctx.quadraticCurveTo(g.x,300,r-9,290);ctx.lineTo(r,RIM);ctx.stroke();
- ctx.beginPath();ctx.ellipse(g.x,RIM,g.width/2,7,0,0,Math.PI*2);ctx.stroke();
- ctx.strokeStyle='#fff3dc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(l+8,RIM+12);ctx.lineTo(l+14,277);ctx.stroke();
- ctx.strokeStyle='#9a8289';ctx.lineWidth=1;for(let i=1;i<=3;i++){ctx.beginPath();ctx.moveTo(r-14,290-i*16);ctx.lineTo(r-6,290-i*16);ctx.stroke();}
- paintSplashes(t,p);
- ctx.fillStyle='#51434b';ctx.font='14px "Departure Mono", monospace';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
+ if(!sprite('bottle',-BOTTLE_AX*BOTTLE_W,-BOTTLE_AY*BOTTLE_H,BOTTLE_W,BOTTLE_H)){ctx.strokeStyle='#8c7880';ctx.strokeRect(-150,-100,145,100);}
+ ctx.restore();
+ ctx.save();ctx.globalCompositeOperation='multiply';waterSurface(shape.poly,t.water/VOLUME,t.t,p,shape.m);ctx.restore();
+ const gx=g.x-g.width/2,gy=RIM-GLASS_H*.155,poly=glassShape(g);
+ if(!sprite('glass',gx,gy,g.width,GLASS_H)){ctx.strokeStyle='#8c7880';ctx.stroke(polygon(poly));}
+ liquidInGlass(t,g,p);
+ const {external,internal}=streamPoints(t,g);
+ // Draw real particle trajectories. Only particles that passed the rim enter the glass.
+ stream(external,p);
+ if(internal.length){
+   ctx.save();ctx.clip(polygon(poly));const surface=glassPlane(g,t.caught);
+   const points=internal.slice();const first=points[0],last=points.at(-1);
+   if(first.y<surface&&surface-first.y<25)points.unshift({...first,id:first.id-1,y:surface});
+   if(last.y>RIM&&last.y-RIM<24)points.push({...last,id:last.id+1,y:RIM});
+   stream(points,p);ctx.restore();
+ }
+ // Join actual adjoining segments only where a captured stream crosses the rim.
+ if(internal.length&&external.length){const a=internal.at(-1),b=external[0];if(a.burst===b.burst&&b.id===a.id+1&&Math.abs(b.x-g.x)<g.width*.48&&Math.hypot(a.x-b.x,a.y-b.y)<30)stream([a,b],p);}
+ paintGlassFront(g);
+ if(!reduced.matches&&t.caught){
+  const surface=glassPlane(g,t.caught);ctx.save();ctx.clip(polygon(poly));
+  for(const s of t.splashes.filter(s=>s.kind==='catch')){const k=s.age/.42,ix=g.x+clamp(s.u??0,-.35,.35)*g.width;ctx.strokeStyle=p.glaze;ctx.globalAlpha=(1-k)*.55;ctx.lineWidth=1.3;ctx.stroke(ellipsePath(ix,surface,3+k*15,1+k*3));}
+  ctx.restore();
+ }
+ // Misses remain visually separate from caught water.
+ paintSplashes({...t,splashes:t.splashes.filter(s=>s.kind==='miss')},p);
+ ctx.fillStyle=p.dark;ctx.font='16px Georgia, serif';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,445);
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,t.splashes.length].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){draw();lastRenderKey=key;}if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){draw();lastRenderKey=key;}if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();state.turn.aim=clamp((e.clientX-rect.left)*W/rect.width,60,540);$('aim').value=String(state.turn.aim);}
 canvas.addEventListener('pointerdown',e=>{if(state.turn.phase!=='playing'||dragging!==null)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);aimPointer(e);setPour(true);});
 canvas.addEventListener('pointermove',e=>{if(e.pointerId===dragging)aimPointer(e);});
