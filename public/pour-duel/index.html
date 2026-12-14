@@ -15,14 +15,22 @@
 <meta name="twitter:title" content="Pour Duel — Two-Player Water Pouring Game | SM'S DEX">
 <meta name="twitter:description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
+<link rel="icon" type="image/svg+xml" href="/pour-duel/assets/icon.svg">
+<meta name="theme-color" content="#0B0E12">
 <link rel="canonical" href="https://shivammahajan.com/pour-duel/">
 <style>
-:root{color-scheme:light;--ink:#183336;--muted:#4f6968;--paper:#f9f6ea;--line:#c8d2c6;--p1:#087d88;--p2:#a74427;--white:#fffdf5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px clamp(12px,4vw,32px) 48px}a{color:inherit;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.6rem,9vw,5rem);letter-spacing:-.085em;line-height:.92;margin:24px 0 10px}p{margin:8px 0;color:var(--muted)}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 12px}.score{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--white)}.score.active{outline:2px solid currentColor;outline-offset:-2px}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.score strong{font-size:clamp(1.5rem,5vw,2.3rem);font-variant-numeric:tabular-nums}.score span{font-size:.9rem}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}.topline{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:.84rem;font-weight:700}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:#e9efe5;cursor:crosshair}.controls{padding:16px;display:grid;gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:12px 16px;min-height:48px;background:transparent;color:var(--ink);cursor:pointer}button.primary{background:var(--ink);color:var(--white);flex:1}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a74427;outline-offset:4px}.aim{display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:700}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:28px}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.86rem;font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;font-weight:600}.hint{font-size:.86rem}details{margin-top:20px}summary{cursor:pointer;font-weight:700}footer{font-size:.8rem;margin-top:26px;color:var(--muted)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Mirrors src/styles/tokens.css and global.css: standalone static route. */
+@font-face{font-family:"Departure Mono";src:url("/fonts/departure-mono-latin.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--bg:#0B0E12;--panel:#161B22;--border:#30363D;--ink:#E6EDF3;--dim:#F5F1DC;--screen:#0D1117;--t-water:#6390F0;--t-fire:#EE8130;--p1:var(--t-water);--p2:var(--t-fire);--accent:var(--t-water);--focus:var(--accent);--radius:4px;--border-w:2px;--gap:12px;--tap:44px;--font:"Departure Mono",ui-monospace,monospace;--fs-label:12px;--fs-body:16px;--fs-head:24px;--fs-name:40px;--fs-mega:72px;--dur-fast:100ms}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:var(--screen);cursor:crosshair}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--bg)}
+@media(max-width:760px){:root{--fs-label:14px;--fs-body:18px;--fs-head:28px;--fs-name:38px;--tap:48px}.controls{padding:12px}.score span{display:block}.topline{padding:10px}.actions button{font-size:var(--fs-label)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
 <main>
 <header><a href="/">← SM'S DEX</a><span>Playground / 01</span></header>
+<div class="eyebrow">Game lab / Water vs Fire</div>
 <h1>Pour Duel<span style="color:var(--p1)">.</span></h1>
 <p>Two players. One bottle at a time. Every drop counts.</p>
 <section class="scoreboard" aria-label="Match scores">
@@ -31,6 +39,7 @@
 </section>
 <section class="panel" aria-label="Game">
 <div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
+<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/bottle.svg" alt=""><img id="asset-glass" src="/pour-duel/assets/glass.svg" alt=""><img id="asset-arena" src="/pour-duel/assets/arena.svg" alt=""></div>
 <div class="stage"><canvas id="scene" width="600" height="320" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
@@ -40,14 +49,15 @@
 <p class="hint">Drag on the game to aim and pour; release to stop. Or use the aim slider with the Pour toggle. Keyboard: A/D or ←/→ to aim, Space to pour (when focus is outside the controls).</p>
 </div></section>
 <details><summary>Rules & fairness</summary><p>Three rounds, two turns each. Each turn starts with 160 mL of water and four seconds. Move the bottle to catch the moving glass. Drops outside the glass are lost; drops already in flight finish after time expires. Both players get the same glass path in a round. Starting player alternates. The highest total collected volume wins; equal totals draw. No accounts, no network, no random scoring.</p></details>
-<footer>Original browser experiment · Canvas 2D · <a href="/projects/">More projects</a></footer>
+<footer>Original browser experiment · Canvas 2D · <a href="/pour-duel/assets/cover.svg">Game artwork</a> · <a href="/projects/">More projects</a></footer>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
 const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=320, RIM=224, FLOOR=302;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const colors=['#087d88','#a74427'];
+const colors=['#6390F0','#EE8130'];
+function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
 function fresh(){state={scores:[0,0],round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
@@ -92,25 +102,20 @@ function sync(){
 }
 function draw(){
  const t=state.turn,g=glass(t.t+t.settle),col=colors[t.player];
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#e9efe5';ctx.fillRect(0,0,W,H);
- ctx.strokeStyle='#d5dfd0';ctx.lineWidth=1;for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
- ctx.fillStyle='#cdd7ca';ctx.fillRect(0,FLOOR,W,H-FLOOR);
- ctx.strokeStyle='#a2b5a9';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,205);ctx.stroke();ctx.setLineDash([]);
- ctx.save();ctx.translate(t.x,58);ctx.rotate(-t.tilt*.9);ctx.fillStyle='#d4e5df';ctx.strokeStyle='#183336';ctx.lineWidth=2.5;
- ctx.beginPath();ctx.roundRect(-22,-42,44,68,9);ctx.fill();ctx.stroke();
- ctx.save();ctx.beginPath();ctx.roundRect(-20,-40,40,64,7);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.68;const bottleLevel=64*t.water/VOLUME;ctx.fillRect(-22,24-bottleLevel,44,bottleLevel);ctx.restore();
- ctx.fillStyle='#fffdf5';ctx.fillRect(-12,-28,24,18);ctx.fillStyle='#183336';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('H₂O',0,-16);
- ctx.fillStyle='#183336';ctx.fillRect(-10,25,20,12);ctx.restore();
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#0D1117';ctx.fillRect(0,0,W,H);sprite('arena',0,0,W,H);
+ ctx.strokeStyle='#B7B7CE88';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,205);ctx.stroke();ctx.setLineDash([]);
+ ctx.save();ctx.translate(t.x,58);ctx.rotate(-t.tilt*.9);
+ ctx.save();ctx.beginPath();ctx.rect(-21,-39,42,61);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.85;const bottleLevel=61*t.water/VOLUME;ctx.fillRect(-21,22-bottleLevel,42,bottleLevel);ctx.restore();
+ if(!sprite('bottle',-28,-45,56,86)){ctx.strokeStyle='#B7B7CE';ctx.lineWidth=2;ctx.strokeRect(-22,-40,44,64);ctx.strokeRect(-10,26,20,10);}ctx.restore();
  // Render close neighboring droplets as a cohesive stream. No visual effect changes score.
  ctx.fillStyle=col;ctx.strokeStyle=col;ctx.globalAlpha=.85;ctx.lineCap='round';ctx.lineWidth=4.8;
  for(let i=1;i<t.drops.length;i++){const p=t.drops[i-1],q=t.drops[i];if(Math.hypot(p.x-q.x,p.y-q.y)<13){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
  for(const p of t.drops){ctx.beginPath();ctx.ellipse(p.x,p.y,2.5,5,Math.atan2(-p.vx,p.vy),0,Math.PI*2);ctx.fill();}
  ctx.globalAlpha=1;
  const left=g.x-g.width/2,right=g.x+g.width/2,bottom=294,level=t.caught/VOLUME*65;
- ctx.save();ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.closePath();ctx.clip();ctx.fillStyle='#fffdf5';ctx.fillRect(left,RIM,g.width,72);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.beginPath();const y=bottom-level;const wave=reduced.matches||!level?0:1.6;ctx.moveTo(left,y);for(let x=left;x<=right;x+=3)ctx.lineTo(x,y+Math.sin(x*.09+t.t*7)*wave);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();ctx.restore();
- ctx.strokeStyle='#183336';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.stroke();
- ctx.strokeStyle='#18333655';ctx.lineWidth=1;for(let i=1;i<=3;i++){const y=bottom-i*16;ctx.beginPath();ctx.moveTo(right-14,y);ctx.lineTo(right-6,y);ctx.stroke();}
- ctx.fillStyle='#183336';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
+ ctx.save();ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.closePath();ctx.clip();ctx.fillStyle='#161B22';ctx.fillRect(left,RIM,g.width,72);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.beginPath();const y=bottom-level;const wave=reduced.matches||!level?0:1.6;ctx.moveTo(left,y);for(let x=left;x<=right;x+=3)ctx.lineTo(x,y+Math.sin(x*.09+t.t*7)*wave);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();ctx.restore();
+ if(!sprite('glass',left,RIM,g.width,72)){ctx.strokeStyle='#B7B7CE';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.stroke();}
+ ctx.fillStyle='#E6EDF3';ctx.font='14px "Departure Mono", monospace';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
 }
 function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}draw();if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();state.turn.aim=clamp((e.clientX-rect.left)*W/rect.width,60,540);$('aim').value=String(state.turn.aim);}
