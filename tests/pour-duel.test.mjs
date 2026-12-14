@@ -260,3 +260,21 @@ test('room field accepts a code or invitation link and rejects invalid input',()
  assert.equal(run("normalizeRoomCode('ABCDEF23456')"),'');
  assert.equal(run("$('room-create').disabled"),true);
 });
+
+test('live target handles a perfect opponent, tie and already-beaten score',()=>{
+ const run=harness();run("state.turn=newTurn(0,1);state.roundResults[0]=[39,null];sync()");
+ assert.equal(run("$('target-text').textContent"),'Target: 40 mL to win');
+ run('state.turn.caught=39;sync()');assert.equal(run("$('target-gap').textContent"),'1 mL to go');
+ run('state.turn.caught=40;sync()');assert.equal(run("$('target-gap').textContent"),'Target reached');
+ run('state.roundResults[0]=[160,null];state.turn.caught=159;sync()');
+ assert.equal(run("$('target-gap').textContent"),'1 mL to tie');
+});
+test('in-flight water is displayed without counting accepted drops twice',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<20;i++)step(STEP);sync()');
+ assert.equal(run("$('flight-count').textContent"),run('state.turn.drops.length'));
+ assert.equal(run("$('flight-note').hidden"),false);
+});
+test('pointer aims the bottle opening and clamps to legal bounds',()=>{
+ const run=harness();assert.equal(run('pointerAim(300)+mouth({x:0,tilt:1}).x'),300);
+ assert.equal(run('pointerAim(0)'),60);assert.equal(run('pointerAim(600)'),540);
+});
