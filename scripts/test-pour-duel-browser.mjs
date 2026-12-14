@@ -11,6 +11,7 @@ const files = new Map();
 for(const [route,file,mime] of [
   ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
   ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
+  ...["cylinder","tapered","faceted","fluted","coupe","round"].map(n=>['/pour-duel/assets/glass-'+n+'.webp','pour-duel/assets/glass-'+n+'.webp','image/webp']),
   ['/fonts/departure-mono-latin.woff2','fonts/departure-mono-latin.woff2','font/woff2']
 ]) files.set(route,{bytes:await readFile(new URL('../public/'+file,import.meta.url)),mime});
 const server = createServer((req,res)=>{const file=files.get(req.url);res.writeHead(file?200:404,{'Content-Type':file?.mime||'text/plain'});res.end(file?.bytes||'Not found');});
@@ -43,6 +44,9 @@ try {
     await page.evaluate(()=>document.fonts.ready);
     const raster=await page.evaluate(()=>{const c=document.getElementById('scene');return {width:c.width,height:c.height,cssWidth:c.getBoundingClientRect().width,dpr:devicePixelRatio,images:['bottle','glass','background'].map(n=>{const img=document.getElementById('asset-'+n);return [img.naturalWidth,img.naturalHeight];})};});
     assert.deepEqual(raster.images,[[768,590],[692,768],[1600,900]]);
+    await page.waitForFunction(()=>["cylinder","tapered","faceted","fluted","coupe","round"].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
+    for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){await page.locator('#glass-style').selectOption(n);assert.equal(await page.locator('#glass-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-glass-'+n+'.png'});}
+    await page.locator('#glass-style').selectOption('tapered');
     assert.ok(raster.width>=600&&raster.width<=1200);
     assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
     if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');

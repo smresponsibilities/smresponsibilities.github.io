@@ -4,11 +4,11 @@ export function extractPhysics(html){
  const section=(a,b)=>{const i=script.indexOf(a),j=script.indexOf(b,i);if(i<0||j<0)throw Error('Missing physics anchors '+a+' / '+b);return script.slice(i,j);};
  const constants=script.match(/const DURATION=[^;]+;/)[0];
  const clamp=script.match(/const clamp=[^;]+;/)[0];
- const geometry=section('function mouth(t)','function polygon(poly)')+section('function glassShape(g)','function waterSurface(');
+ const geometry=section('function mouth(t)','function polygon(poly)')+section('const GLASS_PROFILES=','function waterSurface(');
  const splash=section('function splash(t,','function paintSplashes');
  let logic=section('function newTurn(','function sync(){');
  logic=logic.replaceAll("$('aim').value='300';",'');
- return '// Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.\\n'.replace('\\n','\n')+constants+'\n'+clamp+'\nexport const STEP_SECONDS=STEP;\n'+geometry+'\nexport function createPhysics(initial){\nlet state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;\nconst sync=()=>{};\n'+splash+logic+'\nfresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}\nreturn {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};\n}\n';
+ return '// Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.\\n'.replace('\\n','\n')+constants+'\n'+clamp+'\nexport const STEP_SECONDS=STEP;\n'+geometry+'\nexport function createPhysics(initial){\nlet state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;\nconst sync=()=>{};\n'+splash+logic+'\nfresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}\nreturn {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};\n}\n';
 }
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';

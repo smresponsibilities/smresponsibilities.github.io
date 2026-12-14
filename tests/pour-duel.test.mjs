@@ -289,16 +289,35 @@ test('art-first layout places play before explanatory copy and keeps one context
 
 test('classic glass is stationary across all five rounds; moving challenge is optional',()=>{
  const run=harness();assert.equal(run('state.moving'),false);
- assert.equal(run("JSON.stringify([glass(0),glass(1),glass(4)])"),'[{"x":300,"width":110},{"x":300,"width":110},{"x":300,"width":110}]');
+ assert.equal(run("JSON.stringify([glass(0),glass(1),glass(4)])"),'[{"x":300,"width":110,"style":"tapered"},{"x":300,"width":110,"style":"tapered"},{"x":300,"width":110,"style":"tapered"}]');
  run('fresh(true)');assert.equal(run('state.moving'),true);assert.notEqual(run('glass(0).x'),run('glass(1).x'));
  run('start();sync()');assert.equal(run("$('moving-glass').disabled"),true);
  run('fresh()');assert.equal(run('state.moving'),true);assert.equal(run('state.roundResults.length'),5);
 });
 
 test('paper rendering preserves aspect ratio and caches a single wash',()=>{
- assert.match(html,/Math.max\(W\/img.naturalWidth,H\/img.naturalHeight\)/);
+ assert.match(html,/periodicNoise\(x,y,7,6,81\)/);
  assert.match(html,/paperCache=layer;paperCacheKey=key/);
  assert.match(html,/configureCanvas\(\);/);
  assert.match(html,/ctx.setTransform\(w\/W,0,0,h\/H,0,0\)/);
  assert.match(html,/glassContactWash\(g\)/);
+});
+
+test('six selectable glass profiles have monotonic fill planes and matched openings',()=>{
+ const run=harness();assert.equal(run('Object.keys(GLASS_PROFILES).length'),6);
+ for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){
+  run("fresh(false,"+JSON.stringify(n)+")");
+  assert.equal(run('glass(0).style'),n);
+  assert.equal(run('glass(0).width'),110);
+  assert.ok(run('(()=>{const g=glass(0);let prev=Infinity;for(let m=0;m<=160;m++){const y=glassPlane(g,m);if(!Number.isFinite(y)||y>prev+1e-7)return false;prev=y;}return true;})()'));
+  assert.ok(html.includes('/pour-duel/assets/glass-'+n+'.webp'));
+  run('start();sync()');assert.equal(run("$('glass-style').disabled"),true);
+ }
+});
+test('bioluminescence is display-only, clipped, seeded and reduced-motion aware',()=>{
+ assert.match(html,/function luminousPaint\(/);
+ assert.match(html,/ctx\.clip\(path\)/);
+ assert.match(html,/hash01\(ix,iy,177\)/);
+ assert.match(html,/luminousPaint\(path,p,top,bottom,anchor,opacity\)/);
+ assert.doesNotMatch(html,/<img[^>]*src="[^"]*bioluminescent/i);
 });

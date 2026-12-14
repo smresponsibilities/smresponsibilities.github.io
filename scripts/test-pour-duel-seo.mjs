@@ -42,3 +42,5 @@ test('search metadata accurately describes the five-round local game',()=>{
  assert.ok(game.featureList.includes('Five-round two-player matches'));
  assert.ok(!game.aggregateRating);
 });
+
+test('six glass sprites are included in the built playable route',()=>{for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"])assert.ok(existsSync('dist/pour-duel/assets/glass-'+n+'.webp'));});

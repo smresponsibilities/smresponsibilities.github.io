@@ -8,20 +8,27 @@ function clipBelow(poly,y){
 }
 function area(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.y-q.x*p.y;}return Math.abs(a)/2;}
 function fillPlane(poly,ratio){let lo=Math.min(...poly.map(p=>p.y)),hi=Math.max(...poly.map(p=>p.y));const total=area(poly);for(let i=0;i<20;i++){const mid=(lo+hi)/2;if(area(clipBelow(poly,mid))>total*clamp(ratio,0,1))lo=mid;else hi=mid;}return (lo+hi)/2;}
-function glassShape(g){
- const w=g.width,x=g.x;
- return [{x:x-w*.45,y:RIM+2},{x:x+w*.45,y:RIM+2},{x:x+w*.36,y:RIM+64},{x:x+w*.31,y:RIM+89},{x:x+w*.20,y:RIM+96},{x:x-w*.20,y:RIM+96},{x:x-w*.31,y:RIM+89},{x:x-w*.36,y:RIM+64}];
-}
+const GLASS_PROFILES={
+ cylinder:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.45],[78,.43],[91,.39],[99,.28]]},
+ tapered:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.39],[78,.30],[91,.27],[98,.19]]},
+ faceted:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.42],[78,.34],[91,.31],[99,.22]]},
+ fluted:{h:126,top:.065,scale:1,ellipse:6,profile:[[2,.46],[44,.42],[90,.37],[106,.32],[113,.22]]},
+ coupe:{h:118,top:.065,scale:1,ellipse:5,profile:[[2,.46],[14,.42],[26,.33],[37,.20],[43,.07]]},
+ round:{h:118,top:.075,scale:1.24,ellipse:6,profile:[[2,.46],[25,.56],[53,.59],[82,.48],[98,.28]]}
+};
+function profileFor(g){return GLASS_PROFILES[g.style]||null;}
+function glassShape(g){const w=g.width,x=g.x,p=profileFor(g)?.profile||[[2,.45],[64,.36],[89,.31],[96,.20]];return p.map(([y,r])=>({x:x+w*r,y:RIM+y})).concat(p.slice().reverse().map(([y,r])=>({x:x-w*r,y:RIM+y})));}
 const glassPlanes=new Map();
-function glassPlane(g,caught){const key=g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width}),caught/VOLUME));return glassPlanes.get(key);}
+function glassPlane(g,caught){const key=(g.style||'legacy')+':'+g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width,style:g.style}),caught/VOLUME));return glassPlanes.get(key);}
+function glassHalfWidth(g,y){const p=profileFor(g)?.profile||[[2,.45],[64,.36],[89,.31],[96,.20]];const yy=y-RIM;for(let i=1;i<p.length;i++){if(yy<=p[i][0]){const a=p[i-1],b=p[i],k=clamp((yy-a[0])/(b[0]-a[0]),0,1);return g.width*(a[1]+(b[1]-a[1])*k);}}return g.width*p.at(-1)[1];}
 
 export function createPhysics(initial){
 let state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;
 const sync=()=>{};
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
-function fresh(moving=state?.moving??false){state={moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
-function glass(t){if(!state.moving)return {x:300,width:110};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14};}
+function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered'){state={glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
+function glass(t){const style=state.glassStyle||'tapered';if(!state.moving)return {x:300,width:110,style};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14,style};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
 function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);sync();}
@@ -53,6 +60,6 @@ function step(dt){
  if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
 }
 
-fresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
+fresh();if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
 return {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};
 }

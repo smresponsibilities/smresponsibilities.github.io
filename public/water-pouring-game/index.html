@@ -179,6 +179,7 @@ h1{font:400 clamp(23px,5vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;color:#
 .mode-strip input{width:18px;height:18px;accent-color:#315f7d}
 .round-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.round-tile strong{font-size:15px}
 @media(max-width:480px){.round-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.round-tile strong{font-size:13px;overflow-wrap:anywhere}.round-tile small{font-size:10px}}
+.mode-strip{flex-wrap:wrap;gap:4px 12px}.mode-strip select{font:inherit;color:#423a39;background:transparent;border:1px solid #bfb4a9;border-radius:3px;min-height:36px;padding:4px 6px}.sr-glass-mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 </head>
 <body>
@@ -190,13 +191,13 @@ h1{font:400 clamp(23px,5vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;color:#
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="mode-strip"><label for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass</label><span id="glass-mode">Classic · Still glass</span></div><section class="scoreboard" aria-label="Match scores">
+<div class="mode-strip"><label for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass</label><label for="glass-style">Glass <select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select></label><span id="glass-mode" class="sr-glass-mode">Classic · Still glass</span></div><section class="scoreboard" aria-label="Match scores">
 <div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
 <section class="panel" id="play" data-phase="ready" aria-label="Play Pour Duel">
 <div class="topline"><span id="round">ROUND 1 / 5</span><span id="turn-name">Blue · Ready</span><span id="clock">4.0 s</span></div><progress class="time-track" id="time-track" max="4" value="4" aria-label="Seconds remaining"></progress>
-<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
+<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-glass-cylinder" src="/pour-duel/assets/glass-cylinder.webp" alt=""><img id="asset-glass-tapered" src="/pour-duel/assets/glass-tapered.webp" alt=""><img id="asset-glass-faceted" src="/pour-duel/assets/glass-faceted.webp" alt=""><img id="asset-glass-fluted" src="/pour-duel/assets/glass-fluted.webp" alt=""><img id="asset-glass-coupe" src="/pour-duel/assets/glass-coupe.webp" alt=""><img id="asset-glass-round" src="/pour-duel/assets/glass-round.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
 <div class="target-strip" id="target-strip" hidden><span id="target-text"></span><span id="target-gap"></span></div><div class="stage"><canvas id="scene" width="600" height="450" aria-label="Bottle above a glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button></div></div>
 <div class="controls">
@@ -266,6 +267,24 @@ function washPattern(p){
  for(let y=0;y<WASH_SIZE;y++)for(let x=0;x<WASH_SIZE;x++)image.data.set(washPixel(x/WASH_SIZE,y/WASH_SIZE,p),(y*WASH_SIZE+x)*4);
  g.putImageData(image,0,0);const pattern=ctx.createPattern(tile,'repeat');washPatterns.set(p.base,pattern);return pattern;
 }
+function luminousPaint(path,p,top,bottom,anchor={x:0,y:0},strength=1){
+ const blue=p===pigments[0],rgb=blue?'103,242,239':'255,175,126',core=blue?'#d9fff5':'#fff2c9',dark=blue?'#175566':'#923f45';
+ const t=state.turn.t+state.turn.settle,moving=state.turn.phase==='playing'||state.turn.phase==='settling';
+ ctx.save();ctx.clip(path);
+ const wash=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));wash.addColorStop(0,blue?'#a4e0de':'#f7c6aa');wash.addColorStop(.45,blue?'#3b98a6':'#d67d72');wash.addColorStop(1,dark);
+ ctx.globalAlpha=.54*strength;ctx.fillStyle=wash;ctx.fillRect(0,0,W,H);
+ // Fixed lattice seeds avoid frame-by-frame random glitter. Flow advects glints while active.
+ const spacing=8,offset=moving&&!reduced.matches?t*19:0;
+ for(let iy=Math.floor((top-anchor.y-7)/spacing);iy<=Math.ceil((bottom-anchor.y+7)/spacing);iy++)for(let ix=Math.floor(-anchor.x/spacing);ix<=Math.ceil((W-anchor.x)/spacing);ix++){
+  const n=hash01(ix,iy,177);if(n>.28)continue;
+  const x=anchor.x+ix*spacing+hash01(ix,iy,31)*spacing,y=anchor.y+iy*spacing+((hash01(ix,iy,83)*spacing+offset)%spacing);
+  if(!ctx.isPointInPath(path,x*canvas.width/W,y*canvas.height/H))continue;
+  const pulse=reduced.matches||!moving ? .75 :.55+.45*Math.sin(t*5+hash01(ix,iy,11)*Math.PI*2)**2;
+  const r=1.5+2.8*hash01(ix,iy,29);const halo=ctx.createRadialGradient(x,y,0,x,y,r*2);halo.addColorStop(0,'rgba('+rgb+',.80)');halo.addColorStop(.3,'rgba('+rgb+',.35)');halo.addColorStop(1,'rgba('+rgb+',0)');
+  ctx.globalAlpha=strength*pulse;ctx.fillStyle=halo;ctx.fillRect(x-r*2,y-r*2,r*4,r*4);ctx.fillStyle=core;ctx.beginPath();ctx.arc(x,y,.48+hash01(ix,iy,61)*.65,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();
+}
 function paint(path,p,top,bottom,anchor={x:0,y:0},edge=1,opacity=1){
  ctx.save();ctx.clip(path);
  ctx.fillStyle=p.base;ctx.globalAlpha=.76*opacity;ctx.fillRect(0,0,W,H);
@@ -277,7 +296,7 @@ function paint(path,p,top,bottom,anchor={x:0,y:0},edge=1,opacity=1){
  // Layered interior wet edge, rather than an external vector outline.
  ctx.strokeStyle=p.dark;ctx.lineJoin='round';ctx.globalAlpha=.11*opacity;ctx.lineWidth=5*edge;ctx.stroke(path);
  ctx.globalAlpha=.16*opacity;ctx.lineWidth=2.2*edge;ctx.stroke(path);
- ctx.globalAlpha=.19*opacity;ctx.lineWidth=.9*edge;ctx.stroke(path);ctx.restore();
+ ctx.globalAlpha=.19*opacity;ctx.lineWidth=.9*edge;ctx.stroke(path);luminousPaint(path,p,top,bottom,anchor,opacity);ctx.restore();
 }
 function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
 function clipBelow(poly,y){
@@ -294,12 +313,20 @@ function bottleShape(t){
  const local=bottleContour.map(([x,y])=>[(x-BOTTLE_AX)*BOTTLE_W,(y-BOTTLE_AY)*BOTTLE_H]);
  return {m,angle,poly:local.map(([x,y])=>({x:m.x+x*c-y*s,y:m.y+x*s+y*c}))};
 }
-function glassShape(g){
- const w=g.width,x=g.x;
- return [{x:x-w*.45,y:RIM+2},{x:x+w*.45,y:RIM+2},{x:x+w*.36,y:RIM+64},{x:x+w*.31,y:RIM+89},{x:x+w*.20,y:RIM+96},{x:x-w*.20,y:RIM+96},{x:x-w*.31,y:RIM+89},{x:x-w*.36,y:RIM+64}];
-}
+// Six glass profiles: normalized half-widths relative to the mouth. Rim is fixed.
+const GLASS_PROFILES={
+ cylinder:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.45],[78,.43],[91,.39],[99,.28]]},
+ tapered:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.39],[78,.30],[91,.27],[98,.19]]},
+ faceted:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.42],[78,.34],[91,.31],[99,.22]]},
+ fluted:{h:126,top:.065,scale:1,ellipse:6,profile:[[2,.46],[44,.42],[90,.37],[106,.32],[113,.22]]},
+ coupe:{h:118,top:.065,scale:1,ellipse:5,profile:[[2,.46],[14,.42],[26,.33],[37,.20],[43,.07]]},
+ round:{h:118,top:.075,scale:1.24,ellipse:6,profile:[[2,.46],[25,.56],[53,.59],[82,.48],[98,.28]]}
+};
+function profileFor(g){return GLASS_PROFILES[g.style]||null;}
+function glassShape(g){const w=g.width,x=g.x,p=profileFor(g)?.profile||[[2,.45],[64,.36],[89,.31],[96,.20]];return p.map(([y,r])=>({x:x+w*r,y:RIM+y})).concat(p.slice().reverse().map(([y,r])=>({x:x-w*r,y:RIM+y})));}
 const glassPlanes=new Map();
-function glassPlane(g,caught){const key=g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width}),caught/VOLUME));return glassPlanes.get(key);}
+function glassPlane(g,caught){const key=(g.style||'legacy')+':'+g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width,style:g.style}),caught/VOLUME));return glassPlanes.get(key);}
+function glassHalfWidth(g,y){const p=profileFor(g)?.profile||[[2,.45],[64,.36],[89,.31],[96,.20]];const yy=y-RIM;for(let i=1;i<p.length;i++){if(yy<=p[i][0]){const a=p[i-1],b=p[i],k=clamp((yy-a[0])/(b[0]-a[0]),0,1);return g.width*(a[1]+(b[1]-a[1])*k);}}return g.width*p.at(-1)[1];}
 function waterSurface(poly,ratio,t,p,anchor,surface){
  if(ratio<=0)return;const y=surface??fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
  ctx.save();ctx.clip(polygon(poly));const path=new Path2D(),wave=reduced.matches?0:Math.min(1.8,ratio*8,(1-ratio)*8);
@@ -345,8 +372,8 @@ function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes)
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
-function fresh(moving=state?.moving??false){state={moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
-function glass(t){if(!state.moving)return {x:300,width:110};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14};}
+function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered'){state={glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
+function glass(t){const style=state.glassStyle||'tapered';if(!state.moving)return {x:300,width:110,style};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14,style};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
 function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
@@ -393,6 +420,7 @@ function sync(){
  $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+({ready:'Ready',playing:t.pouring?'Pouring':'Aiming',settling:'Settling',result:'Done'}[t.phase]||'');
  $('time-track').value=Math.max(0,DURATION-t.t);
  $('moving-glass').checked=state.moving;$('moving-glass').disabled=online.active||(!state.finished&&(state.round!==0||state.order!==0||t.phase!=='ready'));
+ $('glass-style').value=state.glassStyle;$('glass-style').disabled=$('moving-glass').disabled;
  $('glass-mode').textContent=state.moving?'Challenge · Moving glass':'Classic · Still glass';
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
@@ -434,26 +462,13 @@ function syncRecap(g){
  }
 }
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
-function liquidInGlass(t,g,p){
- if(!t.caught)return;
- const poly=glassShape(g),surface=glassPlane(g,t.caught),depth=clamp((surface-RIM)/96,0,1),rx=g.width*(.43-.12*depth),ry=Math.min(6,Math.max(1,96-(surface-RIM))),wave=reduced.matches?0:Math.min(1.2,t.caught*.03)+surfaceImpact(t);
- const fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,RIM+103);fill.lineTo(g.x-g.width,RIM+103);fill.closePath();
- ctx.save();ctx.clip(polygon(poly));
- // Translucent normal blending keeps the painted highlights visible without excessive darkening.
- paint(fill,p,surface,RIM+99,{x:g.x,y:RIM},1,.72);
- const top=ellipsePath(g.x,surface,rx,Math.max(1,ry+surfaceImpact(t)*.4));ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.light;ctx.globalAlpha=.44;ctx.fill(top);ctx.strokeStyle=p.dark;ctx.globalAlpha=.31;ctx.lineWidth=.8;ctx.stroke(top);
- ctx.strokeStyle=p.glaze;ctx.globalAlpha=.42;ctx.beginPath();ctx.moveTo(g.x-rx*.86,surface);ctx.quadraticCurveTo(g.x,surface+wave+3,g.x+rx*.86,surface);ctx.stroke();ctx.restore();
-}
-function paintGlassFront(g){
- const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,GLASS_H*.145,0,0,Math.PI);
- // Fine translucent lip instead of a wide opaque strip across the water.
- ctx.save();ctx.strokeStyle='#aaa0b2';ctx.globalAlpha=.52;ctx.lineWidth=1.2;ctx.stroke(front);ctx.strokeStyle='#fff8f2';ctx.lineWidth=.65;ctx.globalAlpha=.62;ctx.stroke(front);ctx.restore();
-}
+function liquidInGlass(t,g,p){if(!t.caught)return;const poly=glassShape(g),surface=glassPlane(g,t.caught),bottom=Math.max(...poly.map(v=>v.y)),rx=Math.max(1,glassHalfWidth(g,surface)*.96),ry=Math.min(6,Math.max(1,bottom-surface)),fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,bottom+2);fill.lineTo(g.x-g.width,bottom+2);fill.closePath();ctx.save();ctx.clip(polygon(poly));paint(fill,p,surface,bottom,{x:g.x,y:RIM},1,.72);const top=ellipsePath(g.x,surface,rx,ry);ctx.fillStyle=p.light;ctx.globalAlpha=.4;ctx.fill(top);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.75;ctx.lineWidth=.9;ctx.stroke(top);ctx.restore();}
+function paintGlassFront(g){const p=profileFor(g);const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,p?.ellipse||GLASS_H*.145,0,0,Math.PI);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.5;ctx.lineWidth=.9;ctx.stroke(front);ctx.restore();}
 function streamPoints(t,g){
  const external=t.drops.slice();
  // A virtual rendering endpoint joins the newest emitted drop to the mouth. It carries no volume.
  if(t.pouring&&t.water&&external.length){const p=external.at(-1),m=mouth(t);if(p.burst===t.burst&&Math.hypot(p.x-m.x,p.y-m.y)<25)external.push({id:p.id+1,burst:p.burst,x:m.x,y:m.y,vx:38,vy:65});}
- const internal=t.inside.map(d=>({id:d.id,burst:d.burst,inside:true,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0));
+ const internal=t.inside.map(d=>({id:d.id,burst:d.burst,inside:true,x:g.x+clamp(d.u*g.width,-glassHalfWidth(g,d.y)*.94,glassHalfWidth(g,d.y)*.94),y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0));
  return {external,internal};
 }
 function joinedStreamPoints(t,g){
@@ -469,20 +484,21 @@ function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(
 // and cache the paper layer so no background noise changes from frame to frame.
 let paperCache=null,paperCacheKey='';
 function drawPaper(){
- const img=$('asset-background');
- if(!img?.complete||!img.naturalWidth){ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);return;}
- const key=[img.naturalWidth,img.naturalHeight,canvas.width,canvas.height].join(':');
- if(!paperCache||key!==paperCacheKey){
-  const layer=document.createElement('canvas');layer.width=canvas.width;layer.height=canvas.height;
-  const c=layer.getContext('2d');c.setTransform(layer.width/W,0,0,layer.height/H,0,0);
-  c.fillStyle=paper;c.fillRect(0,0,W,H);c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  const k=Math.max(W/img.naturalWidth,H/img.naturalHeight),w=img.naturalWidth*k,h=img.naturalHeight*k;
-  c.globalAlpha=.48;c.drawImage(img,(W-w)/2,(H-h)/2,w,h);c.globalAlpha=1;
-  // Feather only the outer paper edges, leaving a quiet clear arena.
-  for(const [x1,y1,x2,y2,x,y,w,h] of [[0,0,32,0,0,0,32,H],[W,0,W-32,0,W-32,0,32,H],[0,0,0,24,0,0,W,24],[0,H,0,H-24,0,H-24,W,24]]){
-   const fade=c.createLinearGradient(x1,y1,x2,y2);fade.addColorStop(0,paper);fade.addColorStop(1,'rgba(252,250,246,0)');c.fillStyle=fade;c.fillRect(x,y,w,h);
+ const key=canvas.width+':'+canvas.height;
+ if(!paperCache||paperCacheKey!==key){
+  const layer=document.createElement('canvas');layer.width=canvas.width;layer.height=canvas.height;const c=layer.getContext('2d');
+  // Deterministic irregular wet-on-wet stain with a quiet, nearly white center.
+  const d=c.createImageData(layer.width,layer.height),a=d.data;
+  for(let j=0;j<layer.height;j++)for(let i=0;i<layer.width;i++){
+   const x=i/layer.width,y=j/layer.height;
+   const n=periodicNoise(x,y,7,6,81)*.7+periodicNoise(x,y,25,22,90)*.3;
+   const r1=Math.hypot((x+.06)*1.1,(y-.16)*1.35),r2=Math.hypot((x-1.03)*1.25,(y-.91)*1.65);
+   const f1=Math.max(0,1-r1*2.7+(n-.5)*.31),f2=Math.max(0,1-r2*2.3+(n-.5)*.33);
+   const pigment=(v)=>Math.min(.29,v*v*.48+Math.exp(-(((v-.13)*24)**2))*.023*(v>0));
+   const q=pigment(f1),z=pigment(f2),fiber=(hash01(i,j,22)-.5)*3.6+(n-.5)*3;
+   const k=(j*layer.width+i)*4; a[k]=251-q*46-z*26+fiber;a[k+1]=249-q*67-z*61+fiber;a[k+2]=245-q*19-z*56+fiber;a[k+3]=255;
   }
-  paperCache=layer;paperCacheKey=key;
+  c.putImageData(d,0,0);paperCache=layer;paperCacheKey=key;
  }
  ctx.drawImage(paperCache,0,0,W,H);
 }
@@ -501,6 +517,7 @@ function configureCanvas(){
  canvas.width=w;canvas.height=h;ctx.setTransform(w/W,0,0,h/H,0,0);
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';
 }
+function drawGlassSprite(g){const p=profileFor(g);if(!p)return sprite('glass',g.x-g.width/2,RIM-GLASS_H*.155,g.width,GLASS_H);const w=g.width*p.scale;return sprite('glass-'+g.style,g.x-w/2,RIM-p.h*p.top,w,p.h);}
 function draw(){
  const t=state.turn,g=glass(t.t+t.settle),p=pigments[t.player],shape=bottleShape(t);
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
@@ -509,7 +526,7 @@ function draw(){
  ctx.restore();
  waterSurface(shape.poly,t.water/VOLUME,t.t,p,shape.m);
  const gx=g.x-g.width/2,gy=RIM-GLASS_H*.155,poly=glassShape(g);
- if(!sprite('glass',gx,gy,g.width,GLASS_H)){ctx.strokeStyle='#8c7880';ctx.stroke(polygon(poly));}
+ if(!drawGlassSprite(g)){ctx.strokeStyle='#8c7880';ctx.stroke(polygon(poly));}
  liquidInGlass(t,g,p);
  // One continuous watercolor ribbon for consecutive particles on either side of the rim.
  stream(joinedStreamPoints(t,g),p,g);
@@ -544,7 +561,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw();}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,online.active?online.revision:0].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,online.active?online.revision:0].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);aimPointer(e);controlPour(true);});
@@ -554,6 +571,7 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addE
 $('aim').addEventListener('input',e=>controlAim(Number(e.target.value)));
 $('action').addEventListener('click',()=>online.active?sendRoom({type:'next'}):next());$('pour').addEventListener('click',()=>controlPour(!(online.active?online.pour:state.turn.pouring)));$('reset').addEventListener('click',()=>{if(!online.active)fresh();});
 $('moving-glass').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(e.target.checked);else sync();});
+$('glass-style').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(state.moving,e.target.value);else sync();});
 function clearInput(){keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d',' '].includes(k)){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
@@ -634,7 +652,7 @@ function connectRoom(action,code){
  function open(){
   if(!online.active||online.epoch!==epoch)return;
   roomStatus('Connecting to '+code+'…');const socket=new WebSocket(url+'/room/'+code);online.socket=socket;
-  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',action:online.action,token:online.token,moving:state.moving});});
+  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle});});
   socket.addEventListener('message',e=>{
    if(online.socket!==socket||online.epoch!==epoch)return;
    let m;try{m=JSON.parse(e.data);}catch{return;}

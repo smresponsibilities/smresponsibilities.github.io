@@ -84,3 +84,14 @@ test('host chooses moving mode, joiner cannot change it, rematch retains it',()=
  assert.equal(new Room(structuredClone(r.save()),1006).game.state.moving,true);
  const other=new Room(undefined,1000);assert.throws(()=>other.hello({action:'create',token:tokens[0],moving:'yes'},1000),/Invalid game mode/);
 });
+
+test('host-selected glass profile is shared and locked across room recovery',()=>{
+ const r=new Room(undefined,1000);
+ r.hello({action:'create',token:tokens[0],glassStyle:'coupe'},1000);
+ r.hello({action:'join',token:tokens[1],glassStyle:'round'},1001);
+ assert.equal(r.snapshot(both).game.glassStyle,'coupe');
+ assert.equal(new Room(structuredClone(r.save()),1002).game.state.glassStyle,'coupe');
+ assert.throws(()=>r.command(1,{type:'glassStyle',glassStyle:'round'},both,1003),/Unsupported/);
+ const other=new Room(undefined,1000);
+ assert.throws(()=>other.hello({action:'create',token:tokens[0],glassStyle:'__proto__'},1000),/Invalid glass style/);
+});
