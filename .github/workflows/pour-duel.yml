@@ -9,6 +9,7 @@ on:
       - 'scripts/capture-pour-duel.mjs'
       - 'server/pour-duel/**'
       - 'tests/pour-duel-rooms.test.mjs'
+      - 'tests/pour-duel-stress.test.mjs'
       - 'scripts/test-pour-duel-online.mjs'
       - 'scripts/test-pour-duel-seo.mjs'
       - 'astro.config.mjs'
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs
+      - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs tests/pour-duel-stress.test.mjs
   built-seo:
     runs-on: ubuntu-latest
     timeout-minutes: 15

@@ -37,6 +37,10 @@ try{
  await p1.locator('#pour').click();
  await p1.waitForFunction(()=>Number(document.getElementById('remaining').textContent)<140);
  await p1.screenshot({path:folder+'/02-player1-pouring.png',fullPage:true});
+ // A focus-loss release must reach the server, not merely update a client snapshot.
+ await p1.evaluate(()=>window.dispatchEvent(new Event('blur')));
+ await p2.waitForFunction(()=>document.getElementById('pour').getAttribute('aria-pressed')==='false',{},{timeout:3000});
+ await p1.locator('#pour').click();
  await p2.screenshot({path:folder+'/03-player2-watching.png',fullPage:true});
  assert.equal(await p2.locator('#pour').isDisabled(),true);
  await p1.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
