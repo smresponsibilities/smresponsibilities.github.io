@@ -337,3 +337,22 @@ test('six selectable bottles have their own mouth anchors and liquid silhouettes
 });
 
 test('illustrated vessel controls cycle and lock during play',()=>{const run=harness();run("cycleVessel('glass',1)");assert.equal(run('state.glassStyle'),'faceted');run("cycleVessel('glass',-1);cycleVessel('bottle',-1)");assert.equal(run('state.bottleStyle'),'flask');run("start();cycleVessel('bottle',1)");assert.equal(run('state.bottleStyle'),'flask');});
+
+test('local checkpoint stores only safe boundaries and derives scores',()=>{
+ const run=harness();assert.ok(run('decodeCheckpoint(makeCheckpoint(state))!==null'));
+ run('start()');assert.equal(run('makeCheckpoint(state)'),null);
+ run('setPour(true);for(let i=0;i<900;i++)step(STEP)');
+ assert.ok(run('(()=>{const c=makeCheckpoint(state),s=decodeCheckpoint(c);return s.turn.caught===state.turn.caught&&s.turn.phase==="result"&&s.scores[0]===state.scores[0]})()'));
+ assert.equal(run('(()=>{const c=makeCheckpoint(state);c.results[1][1]=50;return decodeCheckpoint(c)})()'),null);
+ assert.equal(run('(()=>{const c=makeCheckpoint(state);c.water++;return decodeCheckpoint(c)})()'),null);
+ assert.equal(run('(()=>{const c=makeCheckpoint(state);c.bottleStyle="__proto__";return decodeCheckpoint(c)})()'),null);
+});
+test('completed match checkpoint preserves two-round result',()=>{
+ const run=harness();for(let i=0;i<4;i++)run('start();for(let i=0;i<600;i++)step(STEP);next()');
+ assert.ok(run('(()=>{const s=decodeCheckpoint(makeCheckpoint(state));return s.finished&&s.round===2&&s.wins[0]===0&&s.wins[1]===0})()'));
+});
+test('approved logo is a real WebP and invites expose only the public room code',()=>{
+ assert.match(html,/searchParams.set\('room',code\)/);assert.match(html,/navigator.share\(/);
+ const bytes=readFileSync(new URL('../public/pour-duel/assets/pour-duel-logo.webp',import.meta.url));
+ assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
+});

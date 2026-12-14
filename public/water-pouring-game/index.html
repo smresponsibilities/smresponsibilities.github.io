@@ -214,7 +214,7 @@ header{grid-template-columns:minmax(54px,1fr) auto minmax(54px,1fr);align-items:
 <details class="online-lobby" id="online-lobby"><summary>Play online <span class="mode-label" id="mode-label">Local game</span></summary>
 <p>Create a private two-player room or enter a friend's code. Local play works without a server.</p>
 <div class="room-actions"><button type="button" id="room-create">Create room</button><label for="room-code">Room code</label><input id="room-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="512" spellcheck="false" placeholder="Code or invite link" aria-describedby="room-help"><button type="button" id="room-join">Join / reconnect</button></div>
-<div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-leave" disabled>Leave room</button></div>
+<div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
 <section class="scoreboard" aria-label="Match scores">
@@ -464,7 +464,7 @@ function sync(){
  $('action').textContent=state.finished?'Play again':active?'Turn in progress':t.phase==='settling'?'Finishing…':result?(state.order===1?(t.round===TOTAL_ROUNDS-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
  let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. '+(online.active?'Next player is up.':'Pass the device.')):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the glass.':'Player '+(t.player+1)+', ready?';
  syncRecap(state);
- msg=syncOnlineControls(msg);syncVessels();
+ msg=syncOnlineControls(msg);syncVessels();persistLocal();
  if($('message').textContent!==msg)$('message').textContent=msg;
 }
 function handoffInfo(g){
@@ -495,6 +495,43 @@ function syncRecap(g){
 }
 function syncVessels(){for(const kind of ['glass','bottle']){const id=state[kind+'Style'],el=$(kind+'-style'),swatch=$(kind+'-swatch'),src='/pour-duel/assets/'+kind+'-'+id+'.webp';if(swatch.getAttribute?.('src')!==src)swatch.setAttribute('src',src);$(kind+'-prev').disabled=el.disabled;$(kind+'-next').disabled=el.disabled;}}
 function cycleVessel(kind,delta){if($('moving-glass').disabled)return;const choices=Object.keys(kind==='glass'?GLASS_PROFILES:BOTTLE_PROFILES),n=choices[(choices.indexOf(state[kind+'Style'])+delta+choices.length)%choices.length];if(kind==='glass')fresh(state.moving,n,state.bottleStyle);else fresh(state.moving,state.glassStyle,n);}
+// Persist only completed turn boundaries; reload never resumes an active pour.
+const LOCAL_CHECKPOINT='pour-duel:local:v2';let localReady=false,localLast='';
+function makeCheckpoint(g){
+ const t=g.turn;if(!g.finished&&!['ready','result'].includes(t.phase))return null;
+ return {v:2,moving:g.moving,glassStyle:g.glassStyle,bottleStyle:g.bottleStyle,round:t.round,order:g.finished?1:g.order,finished:g.finished,phase:t.phase,results:g.roundResults.map(p=>p.slice()),water:t.water,caught:t.caught,missed:t.missed};
+}
+function decodeCheckpoint(c){
+ if(!c||c.v!==2||typeof c.moving!=='boolean'||typeof c.finished!=='boolean'||!Object.hasOwn(GLASS_PROFILES,c.glassStyle)||!Object.hasOwn(BOTTLE_PROFILES,c.bottleStyle)||!Number.isInteger(c.round)||c.round<0||c.round>=TOTAL_ROUNDS||![0,1].includes(c.order)||!['ready','result'].includes(c.phase)||!Array.isArray(c.results)||c.results.length!==TOTAL_ROUNDS)return null;
+ if(c.finished&&(c.round!==TOTAL_ROUNDS-1||c.order!==1||c.phase!=='result'))return null;
+ const scores=[0,0],wins=[0,0],player=c.order===0?c.round%2:1-c.round%2;
+ for(let r=0;r<TOTAL_ROUNDS;r++){
+  const p=c.results[r];if(!Array.isArray(p)||p.length!==2)return null;
+  for(let i=0;i<2;i++){
+   const order=i===r%2?0:1,booked=r<c.round||(r===c.round&&(order<c.order||(order===c.order&&c.phase==='result')));
+   if(booked){if(!Number.isInteger(p[i])||p[i]<0||p[i]>VOLUME)return null;scores[i]+=p[i];}
+   else if(p[i]!==null)return null;
+  }
+  if(p.every(v=>v!==null)){const w=winner(p);if(w!==null)wins[w]++;}
+ }
+ const turn=newTurn(c.round,player);
+ if(c.phase==='result'){
+  if(![c.water,c.caught,c.missed].every(v=>Number.isInteger(v)&&v>=0&&v<=VOLUME)||c.water+c.caught+c.missed!==VOLUME||c.caught!==c.results[c.round][player])return null;
+  Object.assign(turn,{phase:'result',t:DURATION,water:c.water,caught:c.caught,missed:c.missed});
+ }
+ return {moving:c.moving,glassStyle:c.glassStyle,bottleStyle:c.bottleStyle,round:c.finished?TOTAL_ROUNDS:c.round,order:c.finished?0:c.order,finished:c.finished,roundResults:c.results.map(p=>p.slice()),scores,wins,turn};
+}
+function persistLocal(){
+ if(!localReady||online.active||typeof localStorage==='undefined')return;
+ const c=makeCheckpoint(state);if(!c)return;
+ const value=JSON.stringify(c);if(value===localLast)return;
+ try{localStorage.setItem(LOCAL_CHECKPOINT,value);localLast=value;}catch{}
+}
+function restoreLocal(){
+ localReady=false;let saved=null;try{saved=decodeCheckpoint(JSON.parse(localStorage.getItem(LOCAL_CHECKPOINT)||'null'));}catch{}
+ fresh();if(saved)state=saved;
+ localReady=true;localLast='';sync();
+}
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
 function liquidInGlass(t,g,p){if(!t.caught)return;const poly=glassShape(g),surface=glassPlane(g,t.caught),bottom=Math.max(...poly.map(v=>v.y)),rx=Math.max(1,glassHalfWidth(g,surface)*.96),ry=Math.min(6,Math.max(1,bottom-surface)),fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,bottom+2);fill.lineTo(g.x-g.width,bottom+2);fill.closePath();ctx.save();ctx.clip(polygon(poly));paint(fill,p,surface,bottom,{x:g.x,y:RIM},1,.72);const top=ellipsePath(g.x,surface,rx,ry);ctx.fillStyle=p.light;ctx.globalAlpha=.4;ctx.fill(top);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.75;ctx.lineWidth=.9;ctx.stroke(top);ctx.restore();}
 function paintGlassFront(g){const p=profileFor(g);const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,p?.ellipse||GLASS_H*.145,0,0,Math.PI);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.5;ctx.lineWidth=.9;ctx.stroke(front);ctx.restore();}
@@ -675,13 +712,13 @@ function syncOnlineControls(msg){
  $('action').disabled=!connected||(state.finished?online.seat!==0:online.seat!==t.player||!['ready','result'].includes(t.phase));
  if(!connected)msg=online.seat===null?'Connecting to room…':'Waiting for both players to connect.';
  else if(!state.finished&&online.seat!==t.player&&t.phase!=='result')msg='Watching Player '+(t.player+1)+' · '+(t.phase==='playing'?(t.pouring?'Pouring':'Aiming'):t.phase==='settling'?'Settling':'Ready');
- $('room-copy').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
+ $('room-copy').disabled=online.seat===null;$('room-share').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
 }
 function leaveRoom(notice='Local play ready.'){
  visualPrevious=null;online.epoch++;clearTimeout(online.retry);online.retry=null;
  const s=online.socket;online.active=false;online.socket=null;online.seat=null;online.connected=[false,false];online.revision=-1;online.ticket='';online.rtt=null;online.pour=false;online.lastInput='';
  try{s?.close(1000,'Left room');}catch{}
- $('room-copy').disabled=true;$('room-leave').disabled=true;$('reset').disabled=false;roomStatus(notice);fresh();
+ $('room-copy').disabled=true;$('room-share').disabled=true;$('room-leave').disabled=true;$('reset').disabled=false;roomStatus(notice);restoreLocal();
 }
 function connectRoom(action,code){
  const url=endpoint();
@@ -728,11 +765,17 @@ function joinFromField(){if(online.active)return;connectRoom('join',normalizeRoo
 $('room-join').addEventListener('click',joinFromField);
 $('room-code').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinFromField();}});
 $('room-leave').addEventListener('click',()=>leaveRoom());
-$('room-copy').addEventListener('click',async()=>{
+function inviteUrl(code,href){const u=new URL(href);u.search='';u.hash='';u.searchParams.set('room',code);return u.href;}
+async function shareInvite(native){
  if(!online.active||online.seat===null)return;
- const u=new URL(window.location.href);u.search='';u.hash='';u.searchParams.set('room',online.code);
- try{await navigator.clipboard.writeText(u.href);roomStatus('Invite copied. Share it with your friend.');}catch{$('room-code').focus();$('room-code').select();roomStatus('Copy the selected room code and share it with your friend.');}
-});
+ const url=inviteUrl(online.code,window.location.href);
+ if(native&&typeof navigator.share==='function'){
+  try{await navigator.share({title:'Pour Duel',text:'Join my two-player Pour Duel room.',url});roomStatus('Invitation shared.');return;}catch(error){if(error?.name==='AbortError')return;}
+ }
+ try{await navigator.clipboard.writeText(url);roomStatus('Invite copied. Share it with your friend.');}catch{$('room-code').focus();$('room-code').select();roomStatus('Copy the selected room code and share it with your friend.');}
+}
+$('room-copy').addEventListener('click',()=>shareInvite(false));
+$('room-share').addEventListener('click',()=>shareInvite(true));
 if(window.location){
  const invited=new URL(window.location.href).searchParams.get('room')?.toUpperCase();
  if(invited&&/^[A-Z2-9]{10}$/.test(invited)){$('room-code').value=invited;$('online-lobby').open=true;}
@@ -767,6 +810,6 @@ function feedback(now){
 configureCanvas();
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>configureCanvas());observer.observe(canvas);}
 for(const kind of ['glass','bottle']){ $(kind+'-prev').addEventListener('click',()=>cycleVessel(kind,-1));$(kind+'-next').addEventListener('click',()=>cycleVessel(kind,1));}
-fresh();requestAnimationFrame(frame);
+restoreLocal();requestAnimationFrame(frame);
 </script>
 </body></html>

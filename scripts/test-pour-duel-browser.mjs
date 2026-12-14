@@ -93,6 +93,8 @@ try {
     assert.equal(Number(await page.locator('#score0').textContent()),0);
     assert.equal(await page.locator('#volume0').textContent(),'This round: '+volumes[1]+' mL');
     await page.screenshot({path:folder+'/'+name+'-result.png',fullPage:true});
+    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');
+    assert.equal(Number(await page.locator('#caught').textContent()),volumes[1]);
     await page.locator('#action').click();
     assert.equal(await page.locator('#action').textContent(),'Start Player 2');
     await page.screenshot({path:folder+'/'+name+'-p2-ready.png',fullPage:true});
@@ -110,6 +112,7 @@ try {
     assert.match(await page.locator('#round-history').textContent(),/R1:/);
     await page.screenshot({path:folder+'/'+name+'-p2-result.png',fullPage:true});
     await page.locator('#reset').click();
+    await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');
     assert.equal(await page.locator('#score0').textContent(),'0');
     assert.equal(await page.locator('#action').textContent(),'Start Player 1');
     assert.deepEqual(errors,[]);
