@@ -32,13 +32,13 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 test('search metadata accurately describes the two-round local game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
  assert.match(d,/two rounds/);
- assert.match(d,/still or moving glass/);
+ assert.match(d,/blindly/);
  assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
  assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
  assert.equal(game.description,d);
- assert.ok(game.featureList.includes('Stationary glass'));
+ assert.ok(game.featureList.includes('Blind pouring'));
  assert.ok(game.featureList.includes('Two-round two-player matches'));
  assert.ok(!game.aggregateRating);
 });
