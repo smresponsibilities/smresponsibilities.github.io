@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Duel — SM'S DEX</title>
+<meta name="description" content="A two-player precision pouring game. Aim a bottle at a moving glass and collect more water than your opponent.">
+<link rel="canonical" href="https://shivammahajan.com/pour-duel/">
+<style>
+:root{color-scheme:light;--ink:#183336;--muted:#4f6968;--paper:#f9f6ea;--line:#c8d2c6;--p1:#087d88;--p2:#a74427;--white:#fffdf5}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:20px clamp(12px,4vw,32px) 48px}a{color:inherit;text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;font-size:.77rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700}h1{font-size:clamp(2.6rem,9vw,5rem);letter-spacing:-.085em;line-height:.92;margin:24px 0 10px}p{margin:8px 0;color:var(--muted)}.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 12px}.score{border:1px solid var(--line);border-radius:12px;padding:12px 16px;background:var(--white)}.score.active{outline:2px solid currentColor;outline-offset:-2px}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.score strong{font-size:clamp(1.5rem,5vw,2.3rem);font-variant-numeric:tabular-nums}.score span{font-size:.9rem}.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden}.topline{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;font-size:.84rem;font-weight:700}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:#e9efe5;cursor:crosshair}.controls{padding:16px;display:grid;gap:12px}.actions{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;font-weight:700;border:1px solid var(--ink);border-radius:8px;padding:12px 16px;min-height:48px;background:transparent;color:var(--ink);cursor:pointer}button.primary{background:var(--ink);color:var(--white);flex:1}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #a74427;outline-offset:4px}.aim{display:flex;align-items:center;gap:12px;font-size:.85rem;font-weight:700}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:28px}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.86rem;font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;font-weight:600}.hint{font-size:.86rem}details{margin-top:20px}summary{cursor:pointer;font-weight:700}footer{font-size:.8rem;margin-top:26px;color:var(--muted)}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header><a href="/">← SM'S DEX</a><span>Playground / 01</span></header>
+<h1>Pour Duel<span style="color:var(--p1)">.</span></h1>
+<p>Two players. One bottle at a time. Every drop counts.</p>
+<section class="scoreboard" aria-label="Match scores">
+<div class="score" id="card0"><small>Player 1</small><strong id="score0">0</strong> <span>mL collected</span></div>
+<div class="score" id="card1"><small>Player 2</small><strong id="score1">0</strong> <span>mL collected</span></div>
+</section>
+<section class="panel" aria-label="Game">
+<div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
+<div class="stage"><canvas id="scene" width="600" height="320" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
+<div class="controls">
+<div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
+<p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p>
+<div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button></div>
+<label class="aim" for="aim">Aim <input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
+<p class="hint">Drag on the game to aim and pour; release to stop. Or use the aim slider with the Pour toggle. Keyboard: A/D or ←/→ to aim, Space to pour (when focus is outside the controls).</p>
+</div></section>
+<details><summary>Rules & fairness</summary><p>Three rounds, two turns each. Each turn starts with 160 mL of water and four seconds. Move the bottle to catch the moving glass. Drops outside the glass are lost; drops already in flight finish after time expires. Both players get the same glass path in a round. Starting player alternates. The highest total collected volume wins; equal totals draw. No accounts, no network, no random scoring.</p></details>
+<footer>Original browser experiment · Canvas 2D · <a href="/projects/">More projects</a></footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=320, RIM=224, FLOOR=302;
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const colors=['#087d88','#a74427'];
+let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
+function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
+function fresh(){state={scores:[0,0],round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
+function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
+function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
+function setPour(v){const t=state.turn;t.pouring=t.phase==='playing'&&v;sync();}
+function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
+function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;t.pouring=false;keys.clear();sync();}
+function step(dt){
+ const t=state.turn;if(t.phase!=='playing'&&t.phase!=='settling')return;
+ if(t.phase==='playing'){
+  if(keys.has('ArrowLeft')||keys.has('a'))t.aim=clamp(t.aim-260*dt,60,540);
+  if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
+  t.x+=(t.aim-t.x)*Math.min(1,dt*13);
+  t.t=Math.min(DURATION,t.t+dt);
+  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;t.drops.push({x:t.x+14,y:101,vx:22+Math.sin(n*2.4)*15,vy:70});}}
+  else t.credit=0;
+  if(t.t>=DURATION-1e-8||t.water===0){t.phase='settling';t.pouring=false;t.settle=0;}
+ }else t.settle+=dt;
+ t.tilt+=( (t.pouring?1:0)-t.tilt)*Math.min(1,dt*12);
+ const g=glass(t.t+t.settle);
+ for(let i=t.drops.length-1;i>=0;i--){
+  const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.drops.splice(i,1);continue;}}
+  if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;t.drops.splice(i,1);}
+ }
+ if(t.phase==='settling'&&t.drops.length===0)complete();
+}
+function sync(){
+ const t=state.turn, active=t.phase==='playing', result=t.phase==='result';
+ $('score0').textContent=state.scores[0];$('score1').textContent=state.scores[1];
+ for(let i=0;i<2;i++)$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
+ $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
+ $('clock').textContent=Math.max(0,DURATION-t.t).toFixed(1)+' s';
+ $('remaining').textContent=t.water;$('caught').textContent=t.caught;$('missed').textContent=t.missed;
+ $('aim').value=String(t.aim);$('aim').disabled=!active;
+ $('pour').disabled=!active;$('pour').textContent=t.pouring?'Pour: on':'Pour: off';$('pour').setAttribute('aria-pressed',String(t.pouring));
+ $('action').disabled=active||t.phase==='settling';
+ $('action').textContent=state.finished?'Play again':result?(t.round===2&&state.order===1?'Show winner':'Next player'):'Start Player '+(t.player+1);
+ let msg=state.finished?(state.scores[0]===state.scores[1]?'Draw! Both collected '+state.scores[0]+' mL.':'Player '+(state.scores[0]>state.scores[1]?1:2)+' wins! '+Math.max(...state.scores)+' mL collected.'):result?'Player '+(t.player+1)+' collected '+t.caught+' mL.':t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
+ if($('message').textContent!==msg)$('message').textContent=msg;
+}
+function draw(){
+ const t=state.turn,g=glass(t.t+t.settle),col=colors[t.player];
+ ctx.clearRect(0,0,W,H);ctx.fillStyle='#e9efe5';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#d5dfd0';ctx.lineWidth=1;for(let x=0;x<W;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+ ctx.fillStyle='#cdd7ca';ctx.fillRect(0,FLOOR,W,H-FLOOR);
+ ctx.strokeStyle='#a2b5a9';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,205);ctx.stroke();ctx.setLineDash([]);
+ ctx.save();ctx.translate(t.x,58);ctx.rotate((reduced.matches?Number(t.pouring):t.tilt)*.9);ctx.fillStyle='#d4e5df';ctx.strokeStyle='#183336';ctx.lineWidth=2.5;
+ ctx.beginPath();ctx.roundRect(-22,-42,44,68,9);ctx.fill();ctx.stroke();
+ ctx.save();ctx.beginPath();ctx.roundRect(-20,-40,40,64,7);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.68;const level=64*t.water/VOLUME;ctx.fillRect(-22,24-level,44,level);ctx.restore();
+ ctx.fillStyle='#fffdf5';ctx.fillRect(-12,-28,24,18);ctx.fillStyle='#183336';ctx.font='bold 9px system-ui';ctx.textAlign='center';ctx.fillText('H₂O',0,-16);
+ ctx.fillStyle='#183336';ctx.fillRect(-10,25,20,12);ctx.restore();
+ ctx.fillStyle=col;ctx.globalAlpha=.8;for(const p of t.drops){ctx.beginPath();ctx.ellipse(p.x,p.y,2.4,5,0,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;
+ const left=g.x-g.width/2,right=g.x+g.width/2,bottom=294,level=t.caught/VOLUME*65;
+ ctx.save();ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.closePath();ctx.clip();ctx.fillStyle='#fffdf5';ctx.fillRect(left,RIM,g.width,72);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.beginPath();const y=bottom-level;const wave=reduced.matches||!level?0:1.6;ctx.moveTo(left,y);for(let x=left;x<=right;x+=3)ctx.lineTo(x,y+Math.sin(x*.09+t.t*7)*wave);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();ctx.restore();
+ ctx.strokeStyle='#183336';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.stroke();
+ ctx.strokeStyle='#18333655';ctx.lineWidth=1;for(let i=1;i<=3;i++){const y=bottom-i*16;ctx.beginPath();ctx.moveTo(right-14,y);ctx.lineTo(right-6,y);ctx.stroke();}
+ ctx.fillStyle='#183336';ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
+}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}draw();if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function aimPointer(e){const rect=canvas.getBoundingClientRect();state.turn.aim=clamp((e.clientX-rect.left)*W/rect.width,60,540);$('aim').value=String(state.turn.aim);}
+canvas.addEventListener('pointerdown',e=>{if(state.turn.phase!=='playing'||dragging!==null)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);aimPointer(e);setPour(true);});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId===dragging)aimPointer(e);});
+function release(e){if(e.pointerId!==dragging)return;dragging=null;setPour(false);}
+for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,release);
+$('aim').addEventListener('input',e=>state.turn.aim=Number(e.target.value));
+$('action').addEventListener('click',next);$('pour').addEventListener('click',()=>setPour(!state.turn.pouring));$('reset').addEventListener('click',fresh);
+function clearInput(){keys.clear();dragging=null;setPour(false);last=0;accumulator=0;}
+window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
+window.addEventListener('keydown',e=>{if(state.turn.phase!=='playing'||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d',' '].includes(k)){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)setPour(true);}});
+window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))setPour(false);});
+fresh();requestAnimationFrame(frame);
+</script>
+</body></html>
