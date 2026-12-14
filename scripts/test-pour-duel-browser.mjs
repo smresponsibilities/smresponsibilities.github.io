@@ -60,7 +60,7 @@ try {
     assert.ok(raster.width>=600&&raster.width<=1200);
     assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
     if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');
-    assert.ok(await page.evaluate(()=>document.fonts.check('16px "Departure Mono"')));
+    assert.ok(await page.evaluate(async()=>{const faces=await document.fonts.load('16px "Departure Mono"');return faces.length>0&&faces.every(face=>face.status==='loaded')&&document.fonts.check('16px "Departure Mono"');}),'Declared portfolio font must decode even when the game uses other typefaces');
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');
     assert.equal(await page.locator('#action').textContent(),'Start Player 1');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow');

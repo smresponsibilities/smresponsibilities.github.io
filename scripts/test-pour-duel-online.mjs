@@ -79,7 +79,8 @@ try{
   for(let order=0;order<2;order++){
    const seat=order===0?round%2:1-round%2,player=pages[seat],other=pages[1-seat];
    await player.waitForFunction(({round,seat})=>document.getElementById('round').textContent==='ROUND '+(round+1)+' / 2'&&document.getElementById('action').textContent==='Start Player '+(seat+1)&&!document.getElementById('action').disabled,{round,seat});
-   assert.equal(await other.locator('#action').isDisabled(),true);
+   await other.waitForFunction(({round,seat})=>document.getElementById('round').textContent==='ROUND '+(round+1)+' / 2'&&document.getElementById('action').textContent==='Start Player '+(seat+1),{round,seat});
+    assert.equal(await other.locator('#action').isDisabled(),true);
    await player.locator('#action').click();
    await player.waitForFunction(()=>!document.getElementById('pour').disabled);
    await player.locator('#pour').click();
@@ -88,7 +89,8 @@ try{
    await player.waitForFunction(label=>document.getElementById('action').textContent===label,label,{timeout:12000});
    const v=await player.locator('#volume'+seat).textContent();scores[seat]=Number(v.match(/(\d+) mL/)[1]);
    await other.waitForFunction(({seat,v})=>document.getElementById('volume'+seat).textContent===v,{seat,v});
-   assert.equal(await other.locator('#action').isDisabled(),true);
+   await other.waitForFunction(label=>document.getElementById('action').textContent===label,label);
+    assert.equal(await other.locator('#action').isDisabled(),true);
    await player.locator('#action').click();
   }
   roundScores.push(scores);if(scores[0]!==scores[1])wins[scores[0]>scores[1]?0:1]++;
