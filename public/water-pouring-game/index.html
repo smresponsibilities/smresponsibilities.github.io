@@ -15,7 +15,7 @@
 <meta name="twitter:title" content="2 Player Water Pouring Game – Play Free | Pour Duel">
 <meta name="twitter:description" content="Play a free 2 player water pouring game on one phone or PC. Pour and catch water across two rounds. Choose a still or moving glass. No download or account.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
-<link rel="icon" type="image/png" href="/favicon-32x32.png">
+<link rel="icon" type="image/webp" href="/pour-duel/assets/pour-duel-symbol.webp">
 <meta name="theme-color" content="#fcfaf6">
 <!-- Set to the deployed wss:// Worker origin before enabling public online play. -->
 <meta name="pour-duel-socket" content="">
@@ -206,11 +206,12 @@ header{grid-template-columns:minmax(54px,1fr) auto minmax(54px,1fr);align-items:
 .motion-switch{display:flex;align-items:center;gap:9px;min-height:44px;font:12px system-ui,sans-serif;color:#4d4543;cursor:pointer}.motion-switch input{appearance:none;flex:0 0 34px;height:20px;border:1px solid #9a8e86;border-radius:12px;position:relative;background:#eee7e0;margin:0}.motion-switch input::after{content:'';position:absolute;width:12px;height:12px;top:3px;left:3px;background:#85796f;border-radius:50%}.motion-switch input:checked{background:#315f7d}.motion-switch input:checked::after{left:17px;background:#fff}.motion-switch input:disabled{opacity:.5}
 #glass-mode{font:11px system-ui,sans-serif;color:#746862;margin-left:auto;text-align:right}
 @media(max-width:480px){header .wordmark img{width:145px}.vessel-picker{grid-template-columns:1fr;gap:1px;text-align:center}.vessel-picker img{justify-self:center;width:66px;height:48px}.atelier{margin-top:10px}}
+header .wordmark img{width:58px;height:58px;object-fit:contain}@media(max-width:480px){header .wordmark img{width:48px;height:48px}}
 </style>
 </head>
 <body>
 <main>
-<header><a href="/">← Portfolio</a><span class="wordmark"><img src="/pour-duel/assets/pour-duel-logo.webp" width="800" height="271" alt="Pour Duel"></span><span class="edition">A game for two</span></header>
+<header><a href="/">← Portfolio</a><span class="wordmark"><img src="/pour-duel/assets/pour-duel-symbol.webp" width="322" height="384" alt="Pour Duel"></span><span class="edition" aria-hidden="true"></span></header>
 <details class="online-lobby" id="online-lobby"><summary>Play online <span class="mode-label" id="mode-label">Local game</span></summary>
 <p>Create a private two-player room or enter a friend's code. Local play works without a server.</p>
 <div class="room-actions"><button type="button" id="room-create">Create room</button><label for="room-code">Room code</label><input id="room-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="512" spellcheck="false" placeholder="Code or invite link" aria-describedby="room-help"><button type="button" id="room-join">Join / reconnect</button></div>

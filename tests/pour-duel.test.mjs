@@ -282,7 +282,7 @@ test('pointer aims the bottle opening and clamps to legal bounds',()=>{
 test('art-first layout places play before explanatory copy and keeps one contextual action',()=>{
  assert.ok(html.indexOf('id="scene"')<html.indexOf('id="action"'));
  assert.ok(html.indexOf('id="action"')<html.indexOf('<h1>'));
- assert.match(html,/class="wordmark"><img src="\/pour-duel\/assets\/pour-duel-logo\.webp"/);
+ assert.match(html,/class="wordmark"><img src="\/pour-duel\/assets\/pour-duel-symbol\.webp"/);
  assert.match(html,/data-phase="playing"\] #action/);
  assert.match(html,/id="play" data-phase="ready"/);
 });
@@ -353,7 +353,7 @@ test('completed match checkpoint preserves two-round result',()=>{
 });
 test('approved logo is a real WebP and invites expose only the public room code',()=>{
  assert.match(html,/searchParams.set\('room',code\)/);assert.match(html,/navigator.share\(/);
- const bytes=readFileSync(new URL('../public/pour-duel/assets/pour-duel-logo.webp',import.meta.url));
+ const bytes=readFileSync(new URL('../public/pour-duel/assets/pour-duel-symbol.webp',import.meta.url));
  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
 });
 
@@ -367,3 +367,5 @@ test('storage reload restores completed result and restarts unfinished turn',()=
  run=boot();assert.equal(run('state.turn.phase'),'result');assert.equal(run('state.turn.caught'),caught);run('next()');
  run=boot();assert.equal(run('state.turn.player'),1);assert.equal(run('state.turn.phase'),'ready');assert.equal(run('state.scores[0]'),caught);
 });
+
+test('header uses the symbol only and has its own favicon',()=>{assert.match(html,/<span class="wordmark"><img src="\/pour-duel\/assets\/pour-duel-symbol\.webp" width="322" height="384" alt="Pour Duel"><\/span>/);assert.match(html,/<link rel="icon" type="image\/webp" href="\/pour-duel\/assets\/pour-duel-symbol\.webp">/);assert.doesNotMatch(html,/<header>[^\n]*A game for two/);});

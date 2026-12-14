@@ -10,7 +10,7 @@ assert.ok(engines[engine], 'Unknown browser');
 const files = new Map();
 for(const [route,file,mime] of [
   ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
-  ['/pour-duel/assets/pour-duel-logo.webp','pour-duel/assets/pour-duel-logo.webp','image/webp'],
+  ['/pour-duel/assets/pour-duel-symbol.webp','pour-duel/assets/pour-duel-symbol.webp','image/webp'],
   ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
   ...["slender","bulb","angular","teardrop","prism","flask"].map(n=>['/pour-duel/assets/bottle-'+n+'.webp','pour-duel/assets/bottle-'+n+'.webp','image/webp']),
   ...["cylinder","tapered","faceted","fluted","coupe","round"].map(n=>['/pour-duel/assets/glass-'+n+'.webp','pour-duel/assets/glass-'+n+'.webp','image/webp']),
@@ -44,7 +44,7 @@ try {
     await page.locator('#action').waitFor();
     await page.waitForFunction(()=>['bottle','glass','background'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
     await page.evaluate(()=>document.fonts.ready);
-    await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth===800);
+    await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth===322);
     const raster=await page.evaluate(()=>{const c=document.getElementById('scene');return {width:c.width,height:c.height,cssWidth:c.getBoundingClientRect().width,dpr:devicePixelRatio,images:['bottle','glass','background'].map(n=>{const img=document.getElementById('asset-'+n);return [img.naturalWidth,img.naturalHeight];})};});
     assert.deepEqual(raster.images,[[768,590],[692,768],[1600,900]]);
     await page.waitForFunction(()=>["cylinder","tapered","faceted","fluted","coupe","round"].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
