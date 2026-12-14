@@ -205,3 +205,19 @@ test('continuous captured stream crosses the rim but never joins a missed partic
  assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:350,y:RIM+6},{id:2,burst:1,x:355,y:RIM-4}],${g}).length`),2);
  assert.equal(run(`streamGroups([{id:1,burst:1,inside:true,x:300,y:RIM+8},{id:3,burst:1,x:301,y:RIM-8}],${g}).length`),2);
 });
+
+test('display interpolation preserves authoritative scores and never joins unrelated turns',()=>{
+ const run=harness();
+ assert.equal(run("(()=>{const a=newTurn(0,0),b=newTurn(0,0);a.x=100;b.x=200;b.caught=22;return blendTurn(a,b,.5).x})()"),150);
+ assert.equal(run("(()=>{const a=newTurn(0,0),b=newTurn(0,0);b.caught=22;return blendTurn(a,b,.5).caught})()"),22);
+ assert.equal(run("(()=>{const a=newTurn(0,0),b=newTurn(0,1);b.x=400;return blendTurn(a,b,.5).x})()"),400);
+});
+test('input lease is renewed and blur releases network pouring',()=>{
+ assert.match(html,/now-online.lastSent<250/);
+ assert.match(html,/function clearInput\(\)\{keys.clear\(\);dragging=null;controlPour\(false\)/);
+});
+test('feedback remains opt-in and uses no external media',()=>{
+ assert.match(html,/soundOn=false,hapticOn=false/);
+ assert.match(html,/audio.resume\(\)/);
+ assert.match(html,/id="sound-toggle"/);
+});

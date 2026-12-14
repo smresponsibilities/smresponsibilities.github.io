@@ -64,7 +64,7 @@ canvas{background:#fffdfb}
 <section class="panel" id="play" aria-label="Play Pour Duel">
 <div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
 <div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
-<div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button></div></div>
+<div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></div>
 <div class="stage"><canvas id="scene" width="600" height="450" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
@@ -264,12 +264,12 @@ function sync(){
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
 function liquidInGlass(t,g,p){
  if(!t.caught)return;
- const poly=glassShape(g),surface=glassPlane(g,t.caught),depth=clamp((surface-RIM)/96,0,1),rx=g.width*(.43-.12*depth),ry=Math.min(6,Math.max(1,96-(surface-RIM))),wave=reduced.matches?0:Math.min(1.2,t.caught*.03);
+ const poly=glassShape(g),surface=glassPlane(g,t.caught),depth=clamp((surface-RIM)/96,0,1),rx=g.width*(.43-.12*depth),ry=Math.min(6,Math.max(1,96-(surface-RIM))),wave=reduced.matches?0:Math.min(1.2,t.caught*.03)+surfaceImpact(t);
  const fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,RIM+103);fill.lineTo(g.x-g.width,RIM+103);fill.closePath();
  ctx.save();ctx.clip(polygon(poly));
  // Translucent normal blending keeps the painted highlights visible without excessive darkening.
  paint(fill,p,surface,RIM+99,{x:g.x,y:RIM},1,.72);
- const top=ellipsePath(g.x,surface,rx,ry);ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.light;ctx.globalAlpha=.44;ctx.fill(top);ctx.strokeStyle=p.dark;ctx.globalAlpha=.31;ctx.lineWidth=.8;ctx.stroke(top);
+ const top=ellipsePath(g.x,surface,rx,Math.max(1,ry+surfaceImpact(t)*.4));ctx.globalCompositeOperation='source-over';ctx.fillStyle=p.light;ctx.globalAlpha=.44;ctx.fill(top);ctx.strokeStyle=p.dark;ctx.globalAlpha=.31;ctx.lineWidth=.8;ctx.stroke(top);
  ctx.strokeStyle=p.glaze;ctx.globalAlpha=.42;ctx.beginPath();ctx.moveTo(g.x-rx*.86,surface);ctx.quadraticCurveTo(g.x,surface+wave+3,g.x+rx*.86,surface);ctx.stroke();ctx.restore();
 }
 function paintGlassFront(g){
@@ -291,6 +291,8 @@ function joinedStreamPoints(t,g){
  if(incoming.length){const first=incoming[0];if(surface-first.y>0&&surface-first.y<26&&!external.some(d=>d.id===first.id-1))incoming.unshift({...first,id:first.id-1,y:surface+1});}
  return [...incoming,...external].sort((a,b)=>(a.id??0)-(b.id??0));
 }
+// Small deterministic impact waves, clipped to the actual glass interior.
+function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(s=>s.kind==='catch').reduce((v,s)=>v+Math.exp(-s.age*9)*Math.sin(s.age*32)*.65,0));}
 function draw(){
  const t=state.turn,g=glass(t.t+t.settle),p=pigments[t.player],shape=bottleShape(t);
  ctx.clearRect(0,0,W,H);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
@@ -320,8 +322,22 @@ function draw(){
  // Large legible count, independent of the glass width and player color.
  ctx.save();ctx.textAlign='center';ctx.font='bold 27px Georgia, serif';ctx.lineWidth=4;ctx.strokeStyle='rgba(255,253,251,.94)';ctx.strokeText(t.caught+' mL',g.x,438);ctx.fillStyle=p.dark;ctx.fillText(t.caught+' mL',g.x,438);ctx.restore();
 }
+// Display-only interpolation: authoritative counts, phases and collision results remain untouched.
+function blendTurn(a,b,k){
+ if(!a||a.round!==b.round||a.player!==b.player||a.phase!==b.phase)return b;
+ const mix=(x,y)=>x+(y-x)*k;
+ const blend=(old,current,fields)=>{const byId=new Map(old.map(d=>[d.id,d]));return current.map(d=>{const q=byId.get(d.id);if(!q||q.burst!==d.burst)return d;const v={...d};for(const f of fields)v[f]=mix(q[f],d[f]);return v;});};
+ return {...b,x:mix(a.x,b.x),tilt:mix(a.tilt,b.tilt),t:mix(a.t,b.t),settle:mix(a.settle,b.settle),drops:blend(a.drops,b.drops,['x','y']),inside:blend(a.inside,b.inside,['u','y'])};
+}
+let visualPrevious=null,visualAt=0;
+function drawOnline(now){
+ if(!visualPrevious||reduced.matches){draw();return;}
+ const authoritative=state;
+ const turn=blendTurn(visualPrevious,authoritative.turn,clamp((now-visualAt)/50,0,1));
+ try{state={...authoritative,turn};draw();}finally{state=authoritative;}
+}
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,online.active?online.revision:0].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){draw();lastRenderKey=key;}if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.caught,t.water,state.finished,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,online.active?online.revision:0].join(':');if(t.phase==='playing'||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();controlAim(clamp((e.clientX-rect.left)*W/rect.width,60,540));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);aimPointer(e);controlPour(true);});
 canvas.addEventListener('pointermove',e=>{if(e.pointerId===dragging)aimPointer(e);});
@@ -329,7 +345,7 @@ function release(e){if(e.pointerId!==dragging)return;dragging=null;controlPour(f
 for(const name of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(name,release);
 $('aim').addEventListener('input',e=>controlAim(Number(e.target.value)));
 $('action').addEventListener('click',()=>online.active?sendRoom({type:'next'}):next());$('pour').addEventListener('click',()=>controlPour(!(online.active?online.pour:state.turn.pouring)));$('reset').addEventListener('click',()=>{if(!online.active)fresh();});
-function clearInput(){keys.clear();dragging=null;setPour(false);last=0;accumulator=0;}
+function clearInput(){keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(['arrowleft','arrowright','a','d',' '].includes(k)){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase();keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))controlPour(false);});
@@ -357,7 +373,7 @@ function controlAim(value){if(online.active){if(!canControl())return;online.aim=
 function transmitInput(now,force=false){
  if(!canControl()||(!force&&now-online.lastSent<50))return;
  const msg={type:'input',aim:Math.round(online.aim*10)/10,pour:online.pour},signature=JSON.stringify(msg);
- if(signature===online.lastInput&&!force)return;
+ if(signature===online.lastInput&&!force&&now-online.lastSent<250)return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
 function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),!value);sync();}
@@ -381,7 +397,7 @@ function syncOnlineControls(){
  $('room-copy').disabled=online.seat===null;$('room-leave').disabled=false;
 }
 function leaveRoom(notice='Local play ready.'){
- online.epoch++;clearTimeout(online.retry);online.retry=null;
+ visualPrevious=null;online.epoch++;clearTimeout(online.retry);online.retry=null;
  const s=online.socket;online.active=false;online.socket=null;online.seat=null;online.connected=[false,false];online.revision=-1;online.pour=false;online.lastInput='';
  try{s?.close(1000,'Left room');}catch{}
  $('room-copy').disabled=true;$('room-leave').disabled=true;$('reset').disabled=false;roomStatus(notice);fresh();
@@ -412,9 +428,9 @@ function connectRoom(action,code){
    if(old.player!==turn.player||old.round!==turn.round||old.phase!==turn.phase||!online.connected.every(Boolean)||!m.connected.every(Boolean)){
     keys.clear();dragging=null;online.aim=turn.aim;online.pour=false;online.lastInput='';
    }
-   online.revision=m.revision;online.connected=m.connected;state=m.game;
+   visualPrevious=online.revision<0?null:state.turn;visualAt=performance.now();online.revision=m.revision;online.connected=m.connected;state=m.game;
    roomStatus('Room '+code+' · You are Player '+(online.seat+1)+' · '+(m.connected.every(Boolean)?'Both players connected':'Waiting for friend'));
-   sync();draw();
+   sync();
   });
   socket.addEventListener('close',e=>{
    if(online.socket!==socket||online.epoch!==epoch||!online.active)return;
@@ -439,6 +455,31 @@ if(window.location){
  if(endpoint())roomStatus('Create a private room or join a friend.');
 }
 
+// Opt-in, synthesized sound only; no external audio assets or autoplay.
+let audio=null,soundOn=false,hapticOn=false,feedbackKey='',feedbackCaught=0,feedbackMissed=0,feedbackAt=0;
+function tone(freq,duration,volume){
+ if(!soundOn||!audio||audio.state!=='running')return;
+ const osc=audio.createOscillator(),gain=audio.createGain(),now=audio.currentTime;
+ osc.type='sine';osc.frequency.setValueAtTime(freq,now);osc.frequency.exponentialRampToValueAtTime(freq*.72,now+duration);
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain);gain.connect(audio.destination);osc.start(now);osc.stop(now+duration+.01);
+}
+$('sound-toggle').addEventListener('click',async()=>{
+ if(soundOn){soundOn=false;}else{try{const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;audio??=new Audio();await audio.resume();soundOn=audio.state==='running';}catch{soundOn=false;}}
+ $('sound-toggle').textContent=soundOn?'Sound on':'Sound off';$('sound-toggle').setAttribute('aria-pressed',String(soundOn));
+});
+$('haptic-toggle').addEventListener('click',()=>{
+ if(typeof navigator==='undefined'||!navigator.vibrate){$('haptic-toggle').textContent='Haptics unavailable';return;}
+ hapticOn=!hapticOn;$('haptic-toggle').textContent=hapticOn?'Haptics on':'Haptics off';$('haptic-toggle').setAttribute('aria-pressed',String(hapticOn));
+});
+function feedback(now){
+ const t=state.turn,key=t.round+':'+t.player;
+ if(key!==feedbackKey||t.caught<feedbackCaught||t.missed<feedbackMissed){feedbackKey=key;feedbackCaught=t.caught;feedbackMissed=t.missed;return;}
+ if(now-feedbackAt<130)return;
+ if(t.caught>feedbackCaught){tone(480+Math.min(220,t.caught*1.4),.10,.035);if(hapticOn&&typeof navigator!=='undefined'&&(!online.active||online.seat===t.player))navigator.vibrate?.(10);feedbackAt=now;}
+ else if(t.missed>feedbackMissed){tone(145,.08,.016);feedbackAt=now;}
+ feedbackCaught=t.caught;feedbackMissed=t.missed;
+}
 fresh();requestAnimationFrame(frame);
 </script>
 </body></html>

@@ -14,7 +14,7 @@ export class Room {
   if(!msg||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(msg.token))throw Error('Invalid room credentials');
   if(now>=this.expires)throw Error('Room expired');
   let seat=this.players.indexOf(msg.token);
-  if(seat!==-1)return seat;
+  if(seat!==-1){this.expires=now+ROOM_TTL;this.revision++;return seat;}
   if(msg.action==='resume')throw Error('Session expired');
   if(msg.action==='create'){if(this.players[0])throw Error('Room already exists');seat=0;}
   else{if(!this.players[0])throw Error('Room not found');if(this.players[1])throw Error('Room full');seat=1;}

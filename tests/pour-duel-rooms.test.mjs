@@ -52,6 +52,6 @@ test('stored session resumes with pouring off and no score duplication',()=>{
  const r=setup();r.command(0,{type:'next'},both,1001);r.command(0,{type:'input',aim:300,pour:true},both,1002);r.tick(60);
  const stored=structuredClone(r.save()),restored=new Room(stored,1003);
  assert.equal(restored.game.state.turn.pouring,false);assert.equal(restored.game.state.turn.water,r.game.state.turn.water);
- assert.equal(hello(restored,'resume',0,1004),0);assert.equal(restored.expires,r.expires);
+ assert.equal(hello(restored,'resume',0,1004),0);assert.equal(restored.expires,1004+ROOM_TTL);
  assert.equal(restored.game.state.turn.caught,r.game.state.turn.caught);
 });

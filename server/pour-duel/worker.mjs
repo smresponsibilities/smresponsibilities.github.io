@@ -11,7 +11,7 @@ export default {async fetch(request,env){
 }};
 export class PourRoom extends DurableObject {
  constructor(ctx,env){
-  super(ctx,env);this.timer=null;this.last=0;this.carry=0;this.room=null;this.saveChain=Promise.resolve();
+  super(ctx,env);this.timer=null;this.lastInputAt=0;this.last=0;this.carry=0;this.room=null;this.saveChain=Promise.resolve();
   ctx.blockConcurrencyWhile(async()=>{this.room=new Room(await ctx.storage.get('room'));if(['playing','settling'].includes(this.room.game.state.turn.phase))this.ensureTimer();});
  }
  peers(){return this.ctx.getWebSockets().filter(s=>s.readyState===1&&Number.isInteger(s.deserializeAttachment()?.seat));}
@@ -48,6 +48,7 @@ export class PourRoom extends DurableObject {
     this.send(ws,{type:'welcome',seat});this.broadcast();this.ensureTimer();return;
    }
    this.room.command(a.seat,msg,this.connected(),now);
+   if(msg.type==='input')this.lastInputAt=now;
    if(msg.type==='next'){await this.persist();await this.schedule();this.broadcast();}
    this.ensureTimer();
   }catch(e){this.send(ws,{type:'error',message:e instanceof SyntaxError?'Invalid JSON':String(e.message||'Request rejected')});if(ws.deserializeAttachment()?.seat===null)ws.close(1008,'Join rejected');}
@@ -56,7 +57,7 @@ export class PourRoom extends DurableObject {
   if(this.timer||!['playing','settling'].includes(this.room.game.state.turn.phase))return;
   this.last=Date.now();this.carry=0;
   this.timer=setInterval(()=>{
-   const now=Date.now();this.carry+=Math.min(250,now-this.last)*.12;this.last=now;
+   const now=Date.now();if(this.room.game.state.turn.pouring&&now-this.lastInputAt>900)this.room.game.setPour(false);this.carry+=Math.min(250,now-this.last)*.12;this.last=now;
    const n=Math.floor(this.carry);this.carry-=n;if(n)this.room.tick(n);
    this.broadcast();
    if(!['playing','settling'].includes(this.room.game.state.turn.phase)){
@@ -65,14 +66,14 @@ export class PourRoom extends DurableObject {
   },50);
  }
  async webSocketClose(ws){const a=ws.deserializeAttachment();try{ws.serializeAttachment({seat:null,deadline:0,window:0,count:0});ws.close();}catch{}
-  if(a?.seat!==null&&!this.connected().every(Boolean))this.room.game.setPour(false);
+  if(Number.isInteger(a?.seat)&&!this.connected().every(Boolean))this.room.game.setPour(false);
   this.broadcast();await this.persist();await this.schedule();
  }
  async webSocketError(ws){await this.webSocketClose(ws);}
  async expire(){if(this.timer)clearInterval(this.timer);this.timer=null;for(const s of this.ctx.getWebSockets())try{s.close(1008,'Room expired');}catch{};await this.saveChain.catch(()=>{});await this.ctx.storage.deleteAll();await this.ctx.storage.deleteAlarm();}
  async alarm(){
   const now=Date.now();if(now>=this.room.expires){await this.expire();return;}
-  for(const s of this.ctx.getWebSockets()){const a=s.deserializeAttachment();if(a?.seat===null&&now>=a.deadline)try{s.close(1008,'Authentication timeout');}catch{}}
-  await this.ctx.storage.setAlarm(this.room.expires);
+  for(const s of this.ctx.getWebSockets()){const a=s.deserializeAttachment();if(a?.seat===null&&now>=a.deadline)try{s.serializeAttachment({...a,deadline:this.room.expires});s.close(1008,'Authentication timeout');}catch{}}
+  await this.schedule();
  }
 }
