@@ -50,9 +50,13 @@ try {
     await page.waitForFunction(()=>["cylinder","tapered","faceted","fluted","coupe","round"].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
     for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){await page.locator('#glass-style').selectOption(n);assert.equal(await page.locator('#glass-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-glass-'+n+'.png'});}
     await page.locator('#glass-style').selectOption('tapered');
+    await page.locator('#glass-next').click();assert.equal(await page.locator('#glass-style').inputValue(),'faceted');
+    await page.locator('#glass-prev').click();assert.equal(await page.locator('#glass-style').inputValue(),'tapered');
     await page.waitForFunction(()=>["slender","bulb","angular","teardrop","prism","flask"].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
     for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){await page.locator('#bottle-style').selectOption(n);assert.equal(await page.locator('#bottle-style').inputValue(),n);await page.waitForTimeout(120);await page.locator('#scene').screenshot({path:folder+'/'+name+'-bottle-'+n+'.png'});}
     await page.locator('#bottle-style').selectOption('slender');
+    await page.locator('#bottle-prev').click();assert.equal(await page.locator('#bottle-style').inputValue(),'flask');
+    await page.locator('#bottle-next').click();assert.equal(await page.locator('#bottle-style').inputValue(),'slender');
     assert.ok(raster.width>=600&&raster.width<=1200);
     assert.ok(Math.abs(raster.height/raster.width-.75)<.002);
     if(raster.cssWidth*raster.dpr>601)assert.ok(raster.width>600,'High-DPI canvas not allocated');
@@ -70,6 +74,7 @@ try {
     assert.equal(await page.locator('#scene').evaluate(c=>c.toDataURL()),idle);
     await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
     await page.locator('#action').click();
+    assert.ok(await page.locator('#glass-next').isDisabled());
     if(name==='desktop'){
       const rect=await page.locator('#scene').boundingBox();
       await page.mouse.move(rect.x+rect.width*.55,rect.y+rect.height*.45);

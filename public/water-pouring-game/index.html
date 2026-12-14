@@ -464,8 +464,9 @@ function sync(){
  $('action').textContent=state.finished?'Play again':active?'Turn in progress':t.phase==='settling'?'Finishing…':result?(state.order===1?(t.round===TOTAL_ROUNDS-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
  let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. '+(online.active?'Next player is up.':'Pass the device.')):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the glass.':'Player '+(t.player+1)+', ready?';
  syncRecap(state);
- msg=syncOnlineControls(msg);syncVessels();persistLocal();
+ msg=syncOnlineControls(msg);
  if($('message').textContent!==msg)$('message').textContent=msg;
+ syncVessels();persistLocal();
 }
 function handoffInfo(g){
  const t=g.turn,p=g.roundResults[t.round],name=i=>i===0?'Blue':'Coral';

@@ -32,6 +32,11 @@ try{
  await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
  const code=await p1.locator('#room-code').inputValue();assert.match(code,/^[A-Z2-9]{10}$/);
  await p1.screenshot({path:folder+'/01-waiting.png',fullPage:true});
+ await p1.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharePayload=data;}}));
+ await p1.locator('#room-share').click();
+ await p1.waitForFunction(()=>!!window.sharePayload);
+ const shared=await p1.evaluate(()=>window.sharePayload);const invite=new URL(shared.url);
+ assert.equal(invite.searchParams.get('room'),code);assert.deepEqual([...invite.searchParams.keys()],['room']);assert.equal(invite.hash,'');
  await p2.locator('#room-code').fill(code);await p2.locator('#room-join').click();
  for(const page of [p1,p2])await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
  assert.equal(await p2.locator('#action').isDisabled(),true);

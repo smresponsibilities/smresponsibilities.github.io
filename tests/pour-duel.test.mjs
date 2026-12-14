@@ -356,3 +356,14 @@ test('approved logo is a real WebP and invites expose only the public room code'
  const bytes=readFileSync(new URL('../public/pour-duel/assets/pour-duel-logo.webp',import.meta.url));
  assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');
 });
+
+test('storage reload restores completed result and restarts unfinished turn',()=>{
+ const entries=new Map(),storage={getItem:key=>entries.get(key)??null,setItem:(key,value)=>entries.set(key,value)};
+ const node=()=>({textContent:'',value:'',disabled:false,classList:{toggle(){}},setAttribute(){},addEventListener(){},getContext(){return {}}});
+ function boot(){const elements=new Map(),document={getElementById(id){if(!elements.has(id))elements.set(id,node());return elements.get(id);},addEventListener(){},hidden:false};const context=vm.createContext({document,window:{addEventListener(){}},matchMedia:()=>({matches:false}),requestAnimationFrame(){},localStorage:storage});vm.runInContext(script,context);return code=>vm.runInContext(code,context);}
+ let run=boot();run("fresh(false,'coupe','flask');start();setPour(true);for(let i=0;i<100;i++)step(STEP)");
+ run=boot();assert.equal(run('state.turn.phase'),'ready');assert.equal(run('state.turn.water'),160);assert.equal(run('state.glassStyle'),'coupe');assert.equal(run('state.bottleStyle'),'flask');
+ run('start();setPour(true);for(let i=0;i<900;i++)step(STEP)');const caught=run('state.turn.caught');
+ run=boot();assert.equal(run('state.turn.phase'),'result');assert.equal(run('state.turn.caught'),caught);run('next()');
+ run=boot();assert.equal(run('state.turn.player'),1);assert.equal(run('state.turn.phase'),'ready');assert.equal(run('state.scores[0]'),caught);
+});
