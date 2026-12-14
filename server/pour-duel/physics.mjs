@@ -1,5 +1,5 @@
 // Generated from public/water-pouring-game/index.html. Run node server/pour-duel/generate-physics.mjs.
-const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=2, W=600,H=450, RIM=298, FLOOR=433;
+const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=2, CAPACITY=120, W=600,H=450, RIM=298, FLOOR=433;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const STEP_SECONDS=STEP;
 function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
@@ -27,39 +27,40 @@ let state,accumulator=0,last=0,dragging=null,keys=new Set(),lastUi=0;
 const sync=()=>{};
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
-function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered',bottleStyle=state?.bottleStyle??'slender'){state={bottleStyle:["slender","bulb","angular","teardrop","prism","flask"].includes(bottleStyle)?bottleStyle:'slender',glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:!!moving,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
+function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered',bottleStyle=state?.bottleStyle??'slender'){state={blind:3,pours:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),bottleStyle:["slender","bulb","angular","teardrop","prism","flask"].includes(bottleStyle)?bottleStyle:'slender',glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:false,scores:[0,0],wins:[0,0],roundResults:Array.from({length:TOTAL_ROUNDS},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;sync();}
 function glass(t){const style=state.glassStyle||'tapered';if(!state.moving)return {x:300,width:110,style};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14,style};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
 function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);sync();}
 function winner(values){return values[0]===values[1]?null:values[0]>values[1]?0:1;}
-function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;const pair=state.roundResults[t.round];pair[t.player]=t.caught;if(pair.every(v=>v!==null)){const w=winner(pair);if(w!==null)state.wins[w]++;}t.pouring=false;keys.clear();sync();}
-function step(dt){
- const t=state.turn;if(t.phase!=='playing'&&t.phase!=='settling'){for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);return;}
- if(t.phase==='playing'){
-  if(keys.has('ArrowLeft')||keys.has('a'))t.aim=clamp(t.aim-260*dt,60,540);
-  if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
-  t.x+=(t.aim-t.x)*Math.min(1,dt*13);
-  t.t=Math.min(DURATION,t.t+dt);
-  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({id:n,burst:t.burst,x:m.x,y:m.y,vx:38+Math.sin(n*.31)*1.5,vy:65});}}
-  else t.credit=0;
-  if(t.t>=DURATION-1e-8||t.water===0){t.phase='settling';t.pouring=false;t.settle=0;}
- }else t.settle+=dt;
- t.tilt+=( (t.pouring?1:0)-t.tilt)*Math.min(1,dt*12);
- const g=glass(t.t+t.settle);
- for(let i=t.drops.length-1;i>=0;i--){
-  const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({id:p.id,burst:p.burst,u:(hitX-g.x)/g.width,y:RIM+1,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
-  if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;splash(t,clamp(p.x,0,W),FLOOR,'miss');t.drops.splice(i,1);}
- }
- if(t.inside.length){
-  const surface=glassPlane(g,t.caught);
-  for(let i=t.inside.length-1;i>=0;i--){const d=t.inside[i];d.vy+=620*dt;d.y+=d.vy*dt;d.u*=Math.max(0,1-dt*2);if(d.y>=surface){splash(t,g.x+d.u*g.width,surface,'catch');t.inside.splice(i,1);}}
- }
- for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
- if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
+function blindWinner(amounts){
+ const valid=amounts.map(v=>v<=CAPACITY);if(!valid[0]&&!valid[1])return null;
+ if(valid[0]!==valid[1])return valid[0]?0:1;return winner(amounts);
 }
+function complete(){
+ const t=state.turn;if(t.phase!=='settling')return;t.phase='result';t.pouring=false;
+ const amount=VOLUME-t.water,score=amount>CAPACITY?0:amount;
+ state.pours[t.round][t.player]=amount;state.roundResults[t.round][t.player]=score;state.scores[t.player]+=score;
+ const p=state.pours[t.round];if(p.every(v=>v!==null)){const w=blindWinner(p);if(w!==null)state.wins[w]++;}
+ keys.clear();sync();
+}
+function confirmPour(){const t=state.turn;if(t.phase!=='playing')return;t.pouring=false;t.phase='settling';complete();}
+function step(dt){
+ const t=state.turn;if(t.phase!=='playing')return;
+ t.t+=dt;t.tilt+=((t.pouring?1:0)-t.tilt)*Math.min(1,dt*12);
+ if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1-1e-9&&t.water>0){t.credit=Math.max(0,t.credit-1);t.water--;if(t.caught<CAPACITY)t.caught++;else t.missed++;}}
+}
+function publicGame(g){
+ const copy=JSON.parse(JSON.stringify(g));
+ for(let r=0;r<TOTAL_ROUNDS;r++)if(!g.pours[r].every(v=>v!==null)){copy.pours[r]=[null,null];copy.roundResults[r]=[null,null];}
+ copy.scores=[0,0];for(const pair of copy.roundResults)for(let i=0;i<2;i++)copy.scores[i]+=pair[i]??0;
+ const t=copy.turn;if(!g.pours[t.round].every(v=>v!==null)){
+  Object.assign(t,{water:VOLUME,caught:0,missed:0,credit:0,t:0,settle:0,tilt:0,x:300,aim:300,drops:[],inside:[],splashes:[],burst:0});
+ }
+ return copy;
+}
+function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
 
-fresh();if(initial&&initial.roundResults?.length!==TOTAL_ROUNDS){fresh(initial.moving,initial.glassStyle,initial.bottleStyle);}else if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";state.bottleStyle=["slender","bulb","angular","teardrop","prism","flask"].includes(state.bottleStyle)?state.bottleStyle:"slender";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
-return {get state(){return state},fresh,next,step,setPour,setAim(n){state.turn.aim=clamp(n,60,540)}};
+fresh();if(initial&&(initial.blind!==3||initial.roundResults?.length!==TOTAL_ROUNDS)){fresh(initial.moving,initial.glassStyle,initial.bottleStyle);}else if(initial){state=structuredClone(initial);state.moving=state.moving??true;state.glassStyle=Object.hasOwn(GLASS_PROFILES,state.glassStyle)?state.glassStyle:"tapered";state.bottleStyle=["slender","bulb","angular","teardrop","prism","flask"].includes(state.bottleStyle)?state.bottleStyle:"slender";while(state.roundResults.length<TOTAL_ROUNDS)state.roundResults.push([null,null]);}
+return {get state(){return state},fresh,next,step,setPour,confirmPour,publicGame(){return publicGame(state)},setAim(n){}};
 }

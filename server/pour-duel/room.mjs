@@ -4,7 +4,7 @@ export class Room {
  constructor(saved,now=Date.now()){
   this.players=saved?.players??[null,null];
   this.game=createPhysics(saved?.game);
-  this.revision=saved?.revision??0;this.generation=(saved?.generation??0)+(saved?.game&&saved.game.roundResults?.length!==this.game.state.roundResults.length?1:0);
+  this.revision=saved?.revision??0;this.generation=(saved?.generation??0)+(saved?.game&&(saved.game.blind!==3||saved.game.roundResults?.length!==this.game.state.roundResults.length)?1:0);
   this.expires=saved?.expires??now+ROOM_TTL;
   // An interrupted process never continues pouring without a connected player.
   this.game.setPour(false);
@@ -29,8 +29,10 @@ export class Room {
    else{if(seat!==t.player||!['ready','result'].includes(t.phase))throw Error('Not your turn');this.game.next();}
   }else if(m.type==='input'){
    if(seat!==t.player||t.phase!=='playing')throw Error('Not your turn');
-   if(!Number.isFinite(m.aim)||m.aim<60||m.aim>540||typeof m.pour!=='boolean')throw Error('Invalid input');
-   this.game.setAim(m.aim);this.game.setPour(m.pour);
+   if(typeof m.pour!=='boolean'||Object.hasOwn(m,'aim'))throw Error('Invalid input');
+   this.game.setPour(m.pour);
+  }else if(m.type==='confirm'){
+   if(seat!==t.player||t.phase!=='playing')throw Error('Not your turn');this.game.confirmPour();
   }else throw Error('Unsupported message');
   this.expires=now+ROOM_TTL;this.revision++;
  }
@@ -40,5 +42,5 @@ export class Room {
  }
  ticket(){const g=this.game.state;return [this.generation,g.round,g.order,g.turn.player,g.finished?'finished':g.turn.phase].join(':');}
  acceptCommand(seat,m,connected,now){if(m?.ticket!==this.ticket())throw Error('Stale turn');this.command(seat,m,connected,now);}
- snapshot(connected){return {type:'state',revision:this.revision,ticket:this.ticket(),connected,game:this.game.state};}
+ snapshot(connected){return {type:'state',revision:this.revision,ticket:this.ticket(),connected,game:this.game.publicGame()};}
 }

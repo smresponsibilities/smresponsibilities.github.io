@@ -55,7 +55,7 @@ export class PourRoom extends DurableObject {
    if(msg.type==='ping'&&Number.isFinite(msg.sent)){this.send(ws,{type:'pong',sent:msg.sent});return;}
    this.room.acceptCommand(a.seat,msg,this.connected(),now);
    if(msg.type==='input')this.lastInputAt=now;
-   if(msg.type==='next'){await this.persist();await this.schedule();this.broadcast();}
+   if(msg.type==='next'||msg.type==='confirm'){await this.persist();await this.schedule();this.broadcast();}
    this.ensureTimer();
   }catch(e){this.send(ws,{type:'error',message:e instanceof SyntaxError?'Invalid JSON':String(e.message||'Request rejected')});if(ws.deserializeAttachment()?.seat===null)ws.close(1008,'Join rejected');}
  }
