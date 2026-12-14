@@ -11,6 +11,9 @@ on:
       - 'tests/pour-duel-rooms.test.mjs'
       - 'tests/pour-duel-stress.test.mjs'
       - 'scripts/test-pour-duel-online.mjs'
+      - 'scripts/deploy-pour-duel-worker.mjs'
+      - 'scripts/configure-pour-duel-endpoint.mjs'
+      - '.github/workflows/deploy.yml'
       - 'scripts/test-pour-duel-seo.mjs'
       - 'astro.config.mjs'
       - 'package.json'
@@ -95,5 +98,52 @@ jobs:
         if: always()
         with:
           name: pour-duel-online-room
+          path: artifacts/pour-duel/online/
+          if-no-files-found: warn
+
+  deploy-preview-worker:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-portfolio'
+    needs: [game-rules, built-seo, browser, online-room]
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    concurrency:
+      group: pour-duel-preview-worker
+      cancel-in-progress: false
+    outputs:
+      socket: ${{ steps.worker.outputs.socket }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - id: worker
+        name: Deploy isolated preview Worker and verify release
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
+        run: node scripts/deploy-pour-duel-worker.mjs preview
+  public-wss-two-players:
+    needs: deploy-preview-worker
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium firefox
+      - name: Play complete match and rematch over public WSS
+        env:
+          POUR_DUEL_SOCKET: ${{ needs.deploy-preview-worker.outputs.socket }}
+        run: test -n "$POUR_DUEL_SOCKET" && node scripts/test-pour-duel-online.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-public-wss-evidence
           path: artifacts/pour-duel/online/
           if-no-files-found: warn

@@ -3,7 +3,7 @@ import {Room,ROOM_TTL} from './room.mjs';
 const allowed=(request,env)=>String(env.ALLOWED_ORIGINS||'https://shivammahajan.com').split(',').map(s=>s.trim()).includes(request.headers.get('Origin'));
 export default {async fetch(request,env){
  const u=new URL(request.url);
- if(u.pathname==='/health')return Response.json({ok:true,protocol:1});
+ if(u.pathname==='/health')return Response.json({ok:true,protocol:1,release:env.RELEASE_ID||null},{headers:{'Cache-Control':'no-store'}});
  const match=u.pathname.match(/^\/room\/([A-Z2-9]{10})$/);
  if(!match||request.headers.get('Upgrade')?.toLowerCase()!=='websocket')return new Response('Not found',{status:404});
  if(!allowed(request,env))return new Response('Forbidden',{status:403});
