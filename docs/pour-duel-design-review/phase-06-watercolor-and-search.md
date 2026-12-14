@@ -13,3 +13,5 @@ Water uses cached seeded pigment texture, graded wash, irregular meniscus, conne
 Use title “2 Player Water Pouring Game – Pour Duel | SM'S DEX”, H1 “Water Pouring Game”, canonical /water-pouring-game/ and matching sitemap and project link. The old /pour-duel/ draft page has never been deployed and is replaced, not redirected; old asset folder remains. Explain rule differences instead of claiming the exact viral game. No verified keyword volumes, ranking or affiliation. Existing portfolio social PNG remains provisional.
 
 CI checks both players and captures ready/pouring/result on each browser and viewport. Physical device and manual art acceptance still required. No merge.
+
+Follow-up: caught droplets continue into the vessel until reaching the dynamic surface, with surface splashes and no additional scoring. CI checks color presence in the stream on both turns. A standalone execution of the prior committed simulation produced identical scores of 193 mL for each player across six turns; maximum projected-area inversion error over 20 fill/tilt pairs was below 0.000001. This is not browser evidence.

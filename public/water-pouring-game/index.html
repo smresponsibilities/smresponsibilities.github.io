@@ -117,7 +117,7 @@ function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes)
 
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
-function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],splashes:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
+function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
 function fresh(){state={scores:[0,0],round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
@@ -125,7 +125,7 @@ function setPour(v){const t=state.turn;t.pouring=t.phase==='playing'&&v;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===TOTAL_ROUNDS){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
 function complete(){const t=state.turn;if(t.phase!=='settling')return;t.phase='result';state.scores[t.player]+=t.caught;t.pouring=false;keys.clear();sync();}
 function step(dt){
- const t=state.turn;if(t.phase!=='playing'&&t.phase!=='settling')return;
+ const t=state.turn;if(t.phase!=='playing'&&t.phase!=='settling'){for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);return;}
  if(t.phase==='playing'){
   if(keys.has('ArrowLeft')||keys.has('a'))t.aim=clamp(t.aim-260*dt,60,540);
   if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
@@ -139,15 +139,19 @@ function step(dt){
  const g=glass(t.t+t.settle);
  for(let i=t.drops.length-1;i>=0;i--){
   const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;splash(t,hitX,RIM+3,'catch');t.drops.splice(i,1);continue;}}
+  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.inside.push({u:(hitX-g.x)/g.width,y:RIM+3,vy:p.vy,vx:0});t.drops.splice(i,1);continue;}}
   if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;splash(t,clamp(p.x,0,W),FLOOR,'miss');t.drops.splice(i,1);}
  }
+ if(t.inside.length){
+  const surface=fillPlane(glassShape(g),t.caught/VOLUME);
+  for(let i=t.inside.length-1;i>=0;i--){const d=t.inside[i];d.vy+=620*dt;d.y+=d.vy*dt;if(d.y>=surface){splash(t,g.x+d.u*g.width,surface,'catch');t.inside.splice(i,1);}}
+ }
  for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
- if(t.phase==='settling'&&t.drops.length===0)complete();
+ if(t.phase==='settling'&&t.drops.length===0&&t.inside.length===0)complete();
 }
 function sync(){
  const t=state.turn, active=t.phase==='playing', result=t.phase==='result';
- $('score0').textContent=state.scores[0];$('score1').textContent=state.scores[1];
+ $('score0').textContent=state.scores[0];$('scene').parentElement?.parentElement?.setAttribute('data-player',String(t.player));$('score1').textContent=state.scores[1];
  for(let i=0;i<2;i++)$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
  $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
  $('clock').textContent=Math.max(0,DURATION-t.t).toFixed(1)+' s';
@@ -174,6 +178,7 @@ function draw(){
  const poly=glassShape(g),l=g.x-g.width/2,r=g.x+g.width/2;
  ctx.save();ctx.fillStyle='#b99fa1';ctx.globalAlpha=.16;ctx.fill(polygon(poly));ctx.restore();
  waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p);
+ ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})),p);ctx.restore();
  // Provisional painted canvas vessel; replace when empty glass raster is approved.
  ctx.strokeStyle='#8e7882';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(l,RIM);ctx.lineTo(l+9,290);ctx.quadraticCurveTo(g.x,300,r-9,290);ctx.lineTo(r,RIM);ctx.stroke();
  ctx.beginPath();ctx.ellipse(g.x,RIM,g.width/2,7,0,0,Math.PI*2);ctx.stroke();

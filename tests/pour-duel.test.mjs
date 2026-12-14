@@ -109,3 +109,15 @@ test('canonical page name is descriptive and accurately distinguishes the trend'
  assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\//);
  assert.match(html,/player who overflows it loses/);
 });
+
+test('captured water travels inside the glass before the turn completes',()=>{
+ const run=harness();
+ run('start();state.turn.drops.push({x:glass(0).x,y:RIM-.1,vx:0,vy:100});state.turn.water--;state.turn.phase="settling";step(STEP)');
+ assert.equal(run('state.turn.caught'),1);
+ assert.equal(run('state.turn.inside.length'),1);
+ assert.equal(run('state.turn.phase'),'settling');
+ run('for(let i=0;i<200;i++)step(STEP)');
+ assert.equal(run('state.turn.inside.length'),0);
+ assert.equal(run('state.turn.phase'),'result');
+ assert.equal(run('state.scores[0]'),1);
+});

@@ -18,6 +18,15 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
 const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
+async function requirePigment(page,player){
+ await page.waitForFunction(player=>{
+   const ctx=document.getElementById('scene').getContext('2d');
+   const bytes=ctx.getImageData(0,110,600,110).data;
+   let count=0;
+   for(let i=0;i<bytes.length;i+=4){const r=bytes[i],g=bytes[i+1],b=bytes[i+2];if(player===0?b-r>22&&g-r>12:r-g>30&&r-b>33)count++;}
+   return count>12;
+ },player,{timeout:2500});
+}
 let browser;
 try {
   browser = await engines[engine].launch();
@@ -43,12 +52,14 @@ try {
       await page.mouse.move(rect.x+rect.width*.55,rect.y+rect.height*.45);
       await page.mouse.down();
       await page.waitForTimeout(550);
+      await requirePigment(page,0);
       await page.screenshot({path:folder+'/'+name+'-pouring.png'});
       await page.mouse.up();
       assert.equal(await page.locator('#pour').getAttribute('aria-pressed'),'false');
     }else{
       await page.locator('#pour').tap();
       await page.waitForTimeout(550);
+      await requirePigment(page,0);
       await page.screenshot({path:folder+'/'+name+'-pouring.png',fullPage:true});
       await page.locator('#pour').tap();
     }
@@ -64,6 +75,7 @@ try {
     await page.locator('#action').click();
     await page.locator('#pour').click();
     await page.waitForTimeout(550);
+    await requirePigment(page,1);
     await page.screenshot({path:folder+'/'+name+'-p2-pouring.png',fullPage:true});
     await page.locator('#pour').click();
     await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
