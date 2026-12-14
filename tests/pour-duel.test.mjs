@@ -282,7 +282,7 @@ test('pointer aims the bottle opening and clamps to legal bounds',()=>{
 test('art-first layout places play before explanatory copy and keeps one contextual action',()=>{
  assert.ok(html.indexOf('id="scene"')<html.indexOf('id="action"'));
  assert.ok(html.indexOf('id="action"')<html.indexOf('<h1>'));
- assert.match(html,/class="wordmark">pour duel\./);
+ assert.match(html,/class="wordmark"><img src="\/pour-duel\/assets\/pour-duel-logo\.webp"/);
  assert.match(html,/data-phase="playing"\] #action/);
  assert.match(html,/id="play" data-phase="ready"/);
 });
@@ -335,3 +335,5 @@ test('six selectable bottles have their own mouth anchors and liquid silhouettes
  }
  run("fresh(false,'tapered','__proto__')");assert.equal(run('state.bottleStyle'),'slender');
 });
+
+test('illustrated vessel controls cycle and lock during play',()=>{const run=harness();run("cycleVessel('glass',1)");assert.equal(run('state.glassStyle'),'faceted');run("cycleVessel('glass',-1);cycleVessel('bottle',-1)");assert.equal(run('state.bottleStyle'),'flask');run("start();cycleVessel('bottle',1)");assert.equal(run('state.bottleStyle'),'flask');});

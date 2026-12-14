@@ -181,18 +181,43 @@ h1{font:400 clamp(23px,5vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;color:#
 @media(max-width:480px){.round-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.round-tile strong{font-size:13px;overflow-wrap:anywhere}.round-tile small{font-size:10px}}
 .mode-strip{flex-wrap:wrap;gap:4px 12px}.mode-strip select{font:inherit;color:#423a39;background:transparent;border:1px solid #bfb4a9;border-radius:3px;min-height:36px;padding:4px 6px}.sr-glass-mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mode-strip{flex-wrap:wrap;gap:4px 12px}.mode-strip label{white-space:nowrap}.mode-strip select{font:inherit;color:inherit;background:transparent;border:1px solid #c9c0ba;border-radius:3px;min-height:38px;max-width:120px}
+
+/* Tactile controls; artwork stays the focus. */
+header .wordmark{display:flex;align-items:center;min-width:0}header .wordmark img{display:block;width:clamp(135px,30vw,200px);height:auto}
+header{grid-template-columns:minmax(54px,1fr) auto minmax(54px,1fr);align-items:center}.edition{max-width:80px}
+#action,#pour{min-height:50px;border-radius:4px 4px 9px 9px;font-size:15px;letter-spacing:.025em}
+#action::after{content:' →';font:20px Georgia,serif;margin-left:9px}
+#pour::before{content:'';display:inline-block;width:12px;height:12px;margin-right:11px;border-radius:70% 35% 65% 65%;transform:rotate(-45deg);background:#b8fff0;box-shadow:0 0 8px #54efdc}
+.panel[data-player="1"] #pour::before{background:#fff1b9;box-shadow:0 0 8px #ffbf67}
+#pour[aria-pressed=true]::before{background:var(--team);box-shadow:none}
+.aim{display:grid;grid-template-columns:1fr;gap:0}.aim-label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.aim input{appearance:none;-webkit-appearance:none;width:100%;margin:0;height:44px;background:transparent;cursor:ew-resize}
+.aim input::-webkit-slider-runnable-track{height:3px;background:#b9aca6;border-radius:2px}
+.aim input::-moz-range-track{height:3px;background:#b9aca6;border-radius:2px}
+.aim input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;margin-top:-10px;width:23px;height:23px;border-radius:50%;border:2px solid #fcfaf6;background:var(--team);box-shadow:0 0 0 1px var(--team)}
+.aim input::-moz-range-thumb{width:21px;height:21px;border-radius:50%;border:2px solid #fcfaf6;background:var(--team);box-shadow:0 0 0 1px var(--team)}
+.panel:not([data-phase="playing"]) .aim{display:none}
+.atelier{margin:14px 0 16px;padding-top:12px;border-top:1px solid #d8d0c7}
+.atelier-title{display:flex;justify-content:space-between;font:500 13px system-ui,sans-serif;color:#4d4543}.atelier-title span{font:11px system-ui,sans-serif;color:#746862}
+.vessel-pickers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0}
+.vessel-picker{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:6px;min-width:0}.vessel-picker img{width:54px;height:54px;object-fit:contain}.vessel-picker label{font:11px system-ui,sans-serif;color:#6e625d}
+.vessel-selector{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}.vessel-selector button{border:0;background:transparent;font:26px Georgia,serif;padding:0;min-height:44px;min-width:44px;color:#625750}
+.vessel-selector select{appearance:none;font:500 12px system-ui,sans-serif;color:#3b3333;border:0;border-bottom:1px solid #c5b8ab;background:transparent;min-width:0;width:100%;text-align:center;min-height:44px;padding:0}
+.motion-switch{display:flex;align-items:center;gap:9px;min-height:44px;font:12px system-ui,sans-serif;color:#4d4543;cursor:pointer}.motion-switch input{appearance:none;flex:0 0 34px;height:20px;border:1px solid #9a8e86;border-radius:12px;position:relative;background:#eee7e0;margin:0}.motion-switch input::after{content:'';position:absolute;width:12px;height:12px;top:3px;left:3px;background:#85796f;border-radius:50%}.motion-switch input:checked{background:#315f7d}.motion-switch input:checked::after{left:17px;background:#fff}.motion-switch input:disabled{opacity:.5}
+#glass-mode{font:11px system-ui,sans-serif;color:#746862;margin-left:auto;text-align:right}
+@media(max-width:480px){header .wordmark img{width:145px}.vessel-picker{grid-template-columns:1fr;gap:1px;text-align:center}.vessel-picker img{justify-self:center;width:66px;height:48px}.atelier{margin-top:10px}}
 </style>
 </head>
 <body>
 <main>
-<header><a href="/">← Portfolio</a><span class="wordmark">pour duel.</span><span class="edition">A game for two</span></header>
+<header><a href="/">← Portfolio</a><span class="wordmark"><img src="/pour-duel/assets/pour-duel-logo.webp" width="800" height="271" alt="Pour Duel"></span><span class="edition">A game for two</span></header>
 <details class="online-lobby" id="online-lobby"><summary>Play online <span class="mode-label" id="mode-label">Local game</span></summary>
 <p>Create a private two-player room or enter a friend's code. Local play works without a server.</p>
 <div class="room-actions"><button type="button" id="room-create">Create room</button><label for="room-code">Room code</label><input id="room-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="512" spellcheck="false" placeholder="Code or invite link" aria-describedby="room-help"><button type="button" id="room-join">Join / reconnect</button></div>
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="mode-strip"><label for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass</label><label for="glass-style">Glass <select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select></label><label for="bottle-style">Bottle <select id="bottle-style"><option value="slender">Slender</option><option value="bulb">Bulb</option><option value="angular">Angular</option><option value="teardrop">Teardrop</option><option value="prism">Prism</option><option value="flask">Flask</option></select></label><span id="glass-mode" class="sr-glass-mode">Classic · Still glass</span></div><section class="scoreboard" aria-label="Match scores">
+<section class="scoreboard" aria-label="Match scores">
 <div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
@@ -205,10 +230,10 @@ h1{font:400 clamp(23px,5vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;color:#
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div><div class="flight-note" id="flight-note" hidden><span id="flight-count">0</span> mL in flight</div>
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p><div id="handoff" class="handoff" hidden><strong id="handoff-title"></strong><span id="handoff-detail"></span></div>
 
-<label class="aim" for="aim">Aim <input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
+<label class="aim" for="aim"><span class="aim-label">Aim <span>← &nbsp; →</span></span><input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
 <p class="hint">Hold and drag to aim the bottle opening. Release to stop. Or use Aim and Pour. Keyboard: A/D or arrows, Space.</p>
 </div><div class="utility-bar" aria-label="Game settings"><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></section>
-<section class="match-recap" aria-label="Round results"><h2>Match progress</h2><div class="round-grid"><div class="round-tile" id="round-tile0"><span>Round 1</span><strong id="round-pair0">— / —</strong><small id="round-outcome0">Ready</small></div><div class="round-tile" id="round-tile1"><span>Round 2</span><strong id="round-pair1">— / —</strong><small id="round-outcome1">Upcoming</small></div></div><p id="round-history" class="round-history">No rounds completed yet.</p></section>
+<section class="atelier" aria-label="Choose vessels"><div class="atelier-title">Vessels <span>Choose before playing</span></div><div class="vessel-pickers"><div class="vessel-picker"><img id="bottle-swatch" src="/pour-duel/assets/bottle-slender.webp" alt=""><div><label for="bottle-style">Bottle</label><div class="vessel-selector"><button id="bottle-prev" type="button" aria-label="Previous bottle">‹</button><select id="bottle-style"><option value="slender">Slender</option><option value="bulb">Bulb</option><option value="angular">Angular</option><option value="teardrop">Teardrop</option><option value="prism">Prism</option><option value="flask">Flask</option></select><button id="bottle-next" type="button" aria-label="Next bottle">›</button></div></div></div><div class="vessel-picker"><img id="glass-swatch" src="/pour-duel/assets/glass-tapered.webp" alt=""><div><label for="glass-style">Glass</label><div class="vessel-selector"><button id="glass-prev" type="button" aria-label="Previous glass">‹</button><select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select><button id="glass-next" type="button" aria-label="Next glass">›</button></div></div></div></div><label class="motion-switch" for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass <span id="glass-mode">Classic · Still glass</span></label></section><section class="match-recap" aria-label="Round results"><h2>Match progress</h2><div class="round-grid"><div class="round-tile" id="round-tile0"><span>Round 1</span><strong id="round-pair0">— / —</strong><small id="round-outcome0">Ready</small></div><div class="round-tile" id="round-tile1"><span>Round 2</span><strong id="round-pair1">— / —</strong><small id="round-outcome1">Upcoming</small></div></div><p id="round-history" class="round-history">No rounds completed yet.</p></section>
 <h1>2 Player Water Pouring Game</h1>
 <p class="intro">Water pouring game for two players: take turns pouring 160 mL of water over two rounds. Catch more than your opponent to win each round. Play free on one phone or computer, with a stationary glass or an optional moving glass. No download or account.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
@@ -439,7 +464,7 @@ function sync(){
  $('action').textContent=state.finished?'Play again':active?'Turn in progress':t.phase==='settling'?'Finishing…':result?(state.order===1?(t.round===TOTAL_ROUNDS-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
  let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. '+(online.active?'Next player is up.':'Pass the device.')):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the glass.':'Player '+(t.player+1)+', ready?';
  syncRecap(state);
- msg=syncOnlineControls(msg);
+ msg=syncOnlineControls(msg);syncVessels();
  if($('message').textContent!==msg)$('message').textContent=msg;
 }
 function handoffInfo(g){
@@ -468,6 +493,8 @@ function syncRecap(g){
   $('round-outcome'+i).textContent=done?(w===null?'Tie':w===0?'Blue wins':'Coral wins'):i===g.round?(p.some(v=>v!==null)?'Next player':'In progress'):'Upcoming';
  }
 }
+function syncVessels(){for(const kind of ['glass','bottle']){const id=state[kind+'Style'],el=$(kind+'-style'),swatch=$(kind+'-swatch'),src='/pour-duel/assets/'+kind+'-'+id+'.webp';if(swatch.getAttribute?.('src')!==src)swatch.setAttribute('src',src);$(kind+'-prev').disabled=el.disabled;$(kind+'-next').disabled=el.disabled;}}
+function cycleVessel(kind,delta){if($('moving-glass').disabled)return;const choices=Object.keys(kind==='glass'?GLASS_PROFILES:BOTTLE_PROFILES),n=choices[(choices.indexOf(state[kind+'Style'])+delta+choices.length)%choices.length];if(kind==='glass')fresh(state.moving,n,state.bottleStyle);else fresh(state.moving,state.glassStyle,n);}
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
 function liquidInGlass(t,g,p){if(!t.caught)return;const poly=glassShape(g),surface=glassPlane(g,t.caught),bottom=Math.max(...poly.map(v=>v.y)),rx=Math.max(1,glassHalfWidth(g,surface)*.96),ry=Math.min(6,Math.max(1,bottom-surface)),fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,bottom+2);fill.lineTo(g.x-g.width,bottom+2);fill.closePath();ctx.save();ctx.clip(polygon(poly));paint(fill,p,surface,bottom,{x:g.x,y:RIM},1,.72);const top=ellipsePath(g.x,surface,rx,ry);ctx.fillStyle=p.light;ctx.globalAlpha=.4;ctx.fill(top);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.75;ctx.lineWidth=.9;ctx.stroke(top);ctx.restore();}
 function paintGlassFront(g){const p=profileFor(g);const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,p?.ellipse||GLASS_H*.145,0,0,Math.PI);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.5;ctx.lineWidth=.9;ctx.stroke(front);ctx.restore();}
@@ -739,6 +766,7 @@ function feedback(now){
 }
 configureCanvas();
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>configureCanvas());observer.observe(canvas);}
+for(const kind of ['glass','bottle']){ $(kind+'-prev').addEventListener('click',()=>cycleVessel(kind,-1));$(kind+'-next').addEventListener('click',()=>cycleVessel(kind,1));}
 fresh();requestAnimationFrame(frame);
 </script>
 </body></html>
