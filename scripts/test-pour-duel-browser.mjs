@@ -9,13 +9,13 @@ const engines = { chromium, firefox, webkit };
 assert.ok(engines[engine], 'Unknown browser');
 const files = new Map();
 for(const [route,file,mime] of [
-  ['/pour-duel/','pour-duel/index.html','text/html; charset=utf-8'],
-  ...['bottle','glass','arena','icon','cover'].map(name=>['/pour-duel/assets/'+name+'.svg','pour-duel/assets/'+name+'.svg','image/svg+xml']),
+  ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
+  ['/pour-duel/assets/bottle-watercolor.webp','pour-duel/assets/bottle-watercolor.webp','image/webp'],
   ['/fonts/departure-mono-latin.woff2','fonts/departure-mono-latin.woff2','font/woff2']
 ]) files.set(route,{bytes:await readFile(new URL('../public/'+file,import.meta.url)),mime});
 const server = createServer((req,res)=>{const file=files.get(req.url);res.writeHead(file?200:404,{'Content-Type':file?.mime||'text/plain'});res.end(file?.bytes||'Not found');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-const url = 'http://127.0.0.1:'+server.address().port+'/pour-duel/';
+const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
 const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
 let browser;
@@ -30,7 +30,7 @@ try {
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto(url);
     await page.locator('#action').waitFor();
-    await page.waitForFunction(()=>['bottle','glass','arena'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
+    await page.waitForFunction(()=>['bottle'].every(name=>{const img=document.getElementById('asset-'+name);return img.complete&&img.naturalWidth>0;}));
     await page.evaluate(()=>document.fonts.ready);
     assert.ok(await page.evaluate(()=>document.fonts.check('16px "Departure Mono"')));
     assert.equal(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--radius').trim()),'4px');
@@ -60,13 +60,20 @@ try {
     await page.screenshot({path:folder+'/'+name+'-result.png',fullPage:true});
     await page.locator('#action').click();
     assert.equal(await page.locator('#action').textContent(),'Start Player 2');
+    await page.screenshot({path:folder+'/'+name+'-p2-ready.png',fullPage:true});
+    await page.locator('#action').click();
+    await page.locator('#pour').click();
+    await page.waitForTimeout(550);
+    await page.screenshot({path:folder+'/'+name+'-p2-pouring.png',fullPage:true});
+    await page.locator('#pour').click();
+    await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player',{},{timeout:12000});
+    const p2=await page.evaluate(()=>['remaining','caught','missed'].map(id=>Number(document.getElementById(id).textContent)));
+    assert.equal(p2.reduce((a,b)=>a+b,0),160);assert.ok(p2[0]<160);
+    await page.screenshot({path:folder+'/'+name+'-p2-result.png',fullPage:true});
     await page.locator('#reset').click();
     assert.equal(await page.locator('#score0').textContent(),'0');
     assert.equal(await page.locator('#action').textContent(),'Start Player 1');
     assert.deepEqual(errors,[]);
-    await page.goto(url+'assets/cover.svg');
-    await page.locator('svg').waitFor();
-    await page.locator('svg').screenshot({path:folder+'/'+name+'-cover.png'});
     await context.close();
     console.log(engine+' '+name+' passed',volumes);
   }

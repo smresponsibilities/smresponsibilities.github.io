@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../public/pour-duel/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../public/water-pouring-game/index.html', import.meta.url), 'utf8');
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
 function harness() {
   const elements = new Map();
@@ -83,11 +83,29 @@ test('standalone game retains the portfolio design tokens and font',()=>{
   }
   assert.ok(html.includes('/fonts/departure-mono-latin.woff2'));
 });
-test('all original vector assets exist and the game uses its three gameplay sprites',()=>{
-  for(const name of ['bottle','glass','arena','icon','cover']){
-    const svg=readFileSync(new URL('../public/pour-duel/assets/'+name+'.svg',import.meta.url),'utf8');
-    assert.match(svg,/<svg\b/);assert.match(svg,/<title>/);
-    assert.ok(html.includes('/pour-duel/assets/'+name+'.svg'));
-    assert.doesNotMatch(svg,/<script\b|<image\b/);
-  }
+test('approved watercolor raster is used and rejected table is excluded',()=>{
+ const b=readFileSync(new URL('../public/pour-duel/assets/bottle-watercolor.webp',import.meta.url));
+ assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.toString('ascii',8,12),'WEBP');
+ assert.match(html,/src="\/pour-duel\/assets\/bottle-watercolor\.webp"/);
+ assert.doesNotMatch(html,/src="[^"]*(?:table|arena\.svg|glass\.svg|bottle\.svg)/);
+});
+test('player pigments differ without changing simulation',()=>{
+ const run=harness();assert.notEqual(run('pigments[0].base'),run('pigments[1].base'));
+ const a=JSON.parse(play(run));run('next()');const b=JSON.parse(play(run));assert.equal(a.caught,b.caught);
+});
+test('water surface remains world horizontal and its clipped area tracks fill',()=>{
+ const run=harness();
+ for(const tilt of [0,.25,.5,1]) for(const ratio of [.1,.25,.5,.75,.9]){
+  const actual=run(`state.turn.tilt=${tilt}; {const p=bottleShape(state.turn).poly;area(clipBelow(p,fillPlane(p,${ratio})))/area(p)}`);
+  assert.ok(Math.abs(actual-ratio)<.0001);
+ }
+});
+test('visual splash history is bounded and does not add volume',()=>{
+ const run=harness();run("for(let i=0;i<100;i++)splash(state.turn,300,224,'catch')");
+ assert.equal(run('state.turn.splashes.length'),36);assert.equal(run('state.turn.caught'),0);assert.equal(run('state.turn.water'),160);
+});
+test('canonical page name is descriptive and accurately distinguishes the trend',()=>{
+ assert.match(html,/<title>2 Player Water Pouring Game/);
+ assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\//);
+ assert.match(html,/player who overflows it loses/);
 });

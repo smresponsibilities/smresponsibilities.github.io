@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'public/pour-duel/**'
+      - 'public/water-pouring-game/**'
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - '.github/workflows/pour-duel.yml'
@@ -10,6 +11,7 @@ on:
     branches: ['feat/pour-duel-portfolio']
     paths:
       - 'public/pour-duel/**'
+      - 'public/water-pouring-game/**'
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - '.github/workflows/pour-duel.yml'

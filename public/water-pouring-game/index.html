@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pour Duel — Two-Player Water Pouring Game | SM'S DEX</title>
-<meta name="description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<title>2 Player Water Pouring Game – Pour Duel | SM'S DEX</title>
+<meta name="description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
 <meta property="og:site_name" content="SM'S DEX">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pour Duel — Two-Player Water Pouring Game | SM'S DEX">
-<meta property="og:description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<meta property="og:title" content="2 Player Water Pouring Game – Pour Duel | SM'S DEX">
+<meta property="og:description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
 <meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
-<meta property="og:url" content="https://shivammahajan.com/pour-duel/">
+<meta property="og:url" content="https://shivammahajan.com/water-pouring-game/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pour Duel — Two-Player Water Pouring Game | SM'S DEX">
-<meta name="twitter:description" content="Challenge a friend in a two-player water pouring game. Aim at moving glasses, catch every drop and win across three increasingly difficult rounds.">
+<meta name="twitter:title" content="2 Player Water Pouring Game – Pour Duel | SM'S DEX">
+<meta name="twitter:description" content="Play a free two-player water pouring game inspired by the water cup challenge. Take turns, catch colored water, and see who collects the most.">
 <meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
-<link rel="icon" type="image/svg+xml" href="/pour-duel/assets/icon.svg">
+<link rel="icon" type="image/png" href="/favicon-32x32.png">
 <meta name="theme-color" content="#0B0E12">
-<link rel="canonical" href="https://shivammahajan.com/pour-duel/">
+<link rel="canonical" href="https://shivammahajan.com/water-pouring-game/">
 <style>
 /* Mirrors src/styles/tokens.css and global.css: standalone static route. */
 @font-face{font-family:"Departure Mono";src:url("/fonts/departure-mono-latin.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -25,21 +25,26 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/320;touch-action:none;background:var(--screen);cursor:crosshair}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--bg)}
 @media(max-width:760px){:root{--fs-label:14px;--fs-body:18px;--fs-head:28px;--fs-name:38px;--tap:48px}.controls{padding:12px}.score span{display:block}.topline{padding:10px}.actions button{font-size:var(--fs-label)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Game art is distinct from the portfolio chrome; rejected tabletop artwork is not used. */
+:root{--p1:#82b7d8;--p2:#ed9c86;--accent:#82b7d8}
+canvas{background:#f5e8d5}
+.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}
+.panel[data-player="1"] button.primary{background:var(--p2);border-color:var(--p2)}
 </style>
 </head>
 <body>
 <main>
 <header><a href="/">← SM'S DEX</a><span>Playground / 01</span></header>
-<div class="eyebrow">Game lab / Water vs Fire</div>
-<h1>Pour Duel<span style="color:var(--p1)">.</span></h1>
-<p>Two players. One bottle at a time. Every drop counts.</p>
+<div class="eyebrow">Pour Duel / Two-player challenge</div>
+<h1>Water Pouring Game</h1>
+<p>Take turns pouring colored water into moving glasses. Collect more than your opponent to win.</p>
 <section class="scoreboard" aria-label="Match scores">
-<div class="score" id="card0"><small>Player 1</small><strong id="score0">0</strong> <span>mL collected</span></div>
-<div class="score" id="card1"><small>Player 2</small><strong id="score1">0</strong> <span>mL collected</span></div>
+<div class="score" id="card0"><small>Player 1 · Blue</small><strong id="score0">0</strong> <span>mL collected</span></div>
+<div class="score" id="card1"><small>Player 2 · Coral</small><strong id="score1">0</strong> <span>mL collected</span></div>
 </section>
 <section class="panel" aria-label="Game">
 <div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
-<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/bottle.svg" alt=""><img id="asset-glass" src="/pour-duel/assets/glass.svg" alt=""><img id="asset-arena" src="/pour-duel/assets/arena.svg" alt=""></div>
+<div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/bottle-watercolor.webp" alt=""></div>
 <div class="stage"><canvas id="scene" width="600" height="320" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
@@ -49,17 +54,70 @@
 <p class="hint">Drag on the game to aim and pour; release to stop. Or use the aim slider with the Pour toggle. Keyboard: A/D or ←/→ to aim, Space to pour (when focus is outside the controls).</p>
 </div></section>
 <details><summary>Rules & fairness</summary><p>Three rounds, two turns each. Each turn starts with 160 mL of water and four seconds. Move the bottle to catch the moving glass. Drops outside the glass are lost; drops already in flight finish after time expires. Both players get the same glass path in a round. Starting player alternates. The highest total collected volume wins; equal totals draw. No accounts, no network, no random scoring.</p></details>
-<footer>Original browser experiment · Canvas 2D · <a href="/pour-duel/assets/cover.svg">Game artwork</a> · <a href="/projects/">More projects</a></footer>
+<details><summary>Water Cup Challenge vs Pour Duel</summary><p>The viral Water Cup Challenge uses one shared glass and the player who overflows it loses. Pour Duel is a different two-player water pouring game: both players get equal turns and the greater collected volume wins. It is free to play on one device, with touch, mouse or keyboard.</p></details>
+<footer>Original browser experiment · Canvas 2D · <a href="/projects/">More projects</a></footer>
 </main>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
 const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, W=600,H=320, RIM=224, FLOOR=302;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const colors=['#6390F0','#EE8130'];
+const pigments=[
+ {base:'#579cbe',dark:'#3c769b',light:'#a8d3e0',glaze:'#d9edf0'},
+ {base:'#cb786b',dark:'#a95356',light:'#edb1a0',glaze:'#f9e0c8'}
+];
+const paper='#f5e8d5';
+let grainCanvas=null, grainPattern=null;
+function grain(){
+ if(grainPattern)return grainPattern;
+ grainCanvas=document.createElement('canvas');grainCanvas.width=128;grainCanvas.height=128;
+ const g=grainCanvas.getContext('2d');let seed=1917;
+ function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+ for(let i=0;i<2600;i++){const x=rnd()*128,y=rnd()*128;g.fillStyle=i%3?'rgba(89,65,62,.065)':'rgba(255,255,255,.13)';g.fillRect(x,y,1+rnd()*2,1);}
+ for(let i=0;i<26;i++){const x=rnd()*128,y=rnd()*128;const r=8+rnd()*17;const wash=g.createRadialGradient(x,y,0,x,y,r);wash.addColorStop(0,'rgba(89,65,62,.10)');wash.addColorStop(1,'rgba(89,65,62,0)');g.fillStyle=wash;g.fillRect(x-r,y-r,r*2,r*2);}
+ grainPattern=ctx.createPattern(grainCanvas,'repeat');return grainPattern;
+}
+function paint(path,p,top,bottom){
+ ctx.save();ctx.clip(path);const gradient=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));gradient.addColorStop(0,p.light);gradient.addColorStop(.32,p.base);gradient.addColorStop(1,p.dark);ctx.fillStyle=gradient;ctx.globalAlpha=.86;ctx.fillRect(0,0,W,H);
+ ctx.globalAlpha=.85;ctx.fillStyle=grain();ctx.fillRect(0,0,W,H);ctx.restore();
+}
+function mouth(t){return {x:t.x+Math.sin(t.tilt*.9)*37,y:58+Math.cos(t.tilt*.9)*37};}
+function clipBelow(poly,y){
+ const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ina=a.y>=y,inb=b.y>=y;if(ina)out.push(a);if(ina!==inb){const q=(y-a.y)/(b.y-a.y);out.push({x:a.x+(b.x-a.x)*q,y});}}return out;
+}
+function area(poly){let a=0;for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length];a+=p.x*q.y-q.x*p.y;}return Math.abs(a)/2;}
+function fillPlane(poly,ratio){let lo=Math.min(...poly.map(p=>p.y)),hi=Math.max(...poly.map(p=>p.y));const total=area(poly);for(let i=0;i<20;i++){const mid=(lo+hi)/2;if(area(clipBelow(poly,mid))>total*clamp(ratio,0,1))lo=mid;else hi=mid;}return (lo+hi)/2;}
+function polygon(poly){const path=new Path2D();if(poly.length){path.moveTo(poly[0].x,poly[0].y);for(const p of poly.slice(1))path.lineTo(p.x,p.y);path.closePath();}return path;}
+function bottleShape(t){
+ const m=mouth(t),angle=-.56+t.tilt*.68,c=Math.cos(angle),s=Math.sin(angle);
+ // Interior approximates the approved bottle raster, excluding the glass rim.
+ const local=[[-119,-26],[-110,-40],[-81,-38],[-50,-29],[-28,-20],[-14,-12],[-3,-12],[-3,9],[-20,7],[-43,17],[-72,17],[-108,8],[-119,-4]];
+ return {m,angle,poly:local.map(([x,y])=>({x:m.x+x*c-y*s,y:m.y+x*s+y*c}))};
+}
+function glassShape(g){const l=g.x-g.width/2,r=g.x+g.width/2;return [{x:l+4,y:RIM+4},{x:r-4,y:RIM+4},{x:r-12,y:290},{x:l+12,y:290}];}
+function waterSurface(poly,ratio,t,p){
+ if(ratio<=0)return;const y=fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
+ ctx.save();ctx.clip(polygon(poly));const path=new Path2D(),wave=reduced.matches?0:Math.min(1.8,ratio*8,(1-ratio)*8);
+ path.moveTo(min-2,y);for(let x=min-2;x<=max+3;x+=2)path.lineTo(x,y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3));path.lineTo(max+4,bottom+3);path.lineTo(min-4,bottom+3);path.closePath();paint(path,p,y,bottom);
+ ctx.strokeStyle=p.dark;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.beginPath();for(let x=min-2;x<=max+3;x+=2){const yy=y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3);if(x===min-2)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();
+ ctx.strokeStyle=p.glaze;ctx.globalAlpha=.7;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(min+7,y+2);ctx.quadraticCurveTo((min+max)/2,y+4,max-8,y+2);ctx.stroke();ctx.restore();
+}
+function stream(drops,p){
+ if(!drops.length)return;
+ const groups=[];for(const d of drops){const last=groups.at(-1);if(last&&Math.hypot(d.x-last.at(-1).x,d.y-last.at(-1).y)<19)last.push(d);else groups.push([d]);}
+ for(const group of groups){const path=new Path2D();if(group.length===1){const d=group[0];path.ellipse(d.x,d.y,2.7,4.5,Math.atan2(-d.vx,d.vy),0,Math.PI*2);}
+ else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;const w=2.7+.8*Math.sin(i*1.8+d.x*.035);return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=polygon(outline);path.addPath(q);}
+ const top=Math.min(...group.map(d=>d.y))-5,bottom=Math.max(...group.map(d=>d.y))+5;
+ paint(path,p,top,bottom);ctx.strokeStyle=p.dark;ctx.globalAlpha=.38;ctx.lineWidth=.8;ctx.stroke(path);ctx.globalAlpha=1;
+ if(group.length>1){ctx.save();ctx.clip(path);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.65;ctx.lineWidth=1.1;ctx.beginPath();group.forEach((d,i)=>{if(i)ctx.lineTo(d.x-1,d.y);else ctx.moveTo(d.x-1,d.y);});ctx.stroke();ctx.restore();}
+ }
+}
+function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind});if(t.splashes.length>36)t.splashes.shift();}
+function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes){const k=s.age/.42;ctx.save();ctx.globalAlpha=(1-k)*.5;ctx.strokeStyle=p.dark;ctx.fillStyle=p.light;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x,s.y,3+k*12,1+k*3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++){const dx=(i-1)*(3+12*k),dy=-Math.sin(k*Math.PI)*(s.kind==='catch'?9:6);ctx.beginPath();ctx.ellipse(s.x+dx,s.y+dy,1.4,2.2,.4*(i-1),0,Math.PI*2);ctx.fill();}ctx.restore();}}
+
 function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
-function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
+function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],splashes:[],aim:300,x:300,pouring:false,credit:0,tilt:0};}
 function fresh(){state={scores:[0,0],round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-r*14};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
@@ -73,7 +131,7 @@ function step(dt){
   if(keys.has('ArrowRight')||keys.has('d'))t.aim=clamp(t.aim+260*dt,60,540);
   t.x+=(t.aim-t.x)*Math.min(1,dt*13);
   t.t=Math.min(DURATION,t.t+dt);
-  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;t.drops.push({x:t.x+Math.sin(t.tilt*.9)*37,y:58+Math.cos(t.tilt*.9)*37,vx:22+Math.sin(n*2.4)*15,vy:70});}}
+  if(t.pouring&&t.water>0){t.credit+=RATE*dt;while(t.credit>=1&&t.water>0){t.credit--;t.water--;const n=VOLUME-t.water;const m=mouth(t);t.drops.push({x:m.x,y:m.y,vx:22+Math.sin(n*2.4)*15,vy:70});}}
   else t.credit=0;
   if(t.t>=DURATION-1e-8||t.water===0){t.phase='settling';t.pouring=false;t.settle=0;}
  }else t.settle+=dt;
@@ -81,9 +139,10 @@ function step(dt){
  const g=glass(t.t+t.settle);
  for(let i=t.drops.length-1;i>=0;i--){
   const p=t.drops[i],old=p.y,oldX=p.x;p.vy+=620*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
-  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;t.drops.splice(i,1);continue;}}
-  if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;t.drops.splice(i,1);}
+  if(old<RIM&&p.y>=RIM){const k=(RIM-old)/(p.y-old),hitX=oldX+(p.x-oldX)*k;if(Math.abs(hitX-g.x)<=g.width/2-3){t.caught++;splash(t,hitX,RIM+3,'catch');t.drops.splice(i,1);continue;}}
+  if(p.y>=FLOOR||p.x<-20||p.x>W+20){t.missed++;splash(t,clamp(p.x,0,W),FLOOR,'miss');t.drops.splice(i,1);}
  }
+ for(const s of t.splashes)s.age+=dt;t.splashes=t.splashes.filter(s=>s.age<.42);
  if(t.phase==='settling'&&t.drops.length===0)complete();
 }
 function sync(){
@@ -101,21 +160,27 @@ function sync(){
  if($('message').textContent!==msg)$('message').textContent=msg;
 }
 function draw(){
- const t=state.turn,g=glass(t.t+t.settle),col=colors[t.player];
- ctx.clearRect(0,0,W,H);ctx.fillStyle='#0D1117';ctx.fillRect(0,0,W,H);sprite('arena',0,0,W,H);
- ctx.strokeStyle='#B7B7CE88';ctx.setLineDash([5,6]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,205);ctx.stroke();ctx.setLineDash([]);
- ctx.save();ctx.translate(t.x,58);ctx.rotate(-t.tilt*.9);
- ctx.save();ctx.beginPath();ctx.rect(-21,-39,42,61);ctx.clip();ctx.fillStyle=col;ctx.globalAlpha=.85;const bottleLevel=61*t.water/VOLUME;ctx.fillRect(-21,22-bottleLevel,42,bottleLevel);ctx.restore();
- if(!sprite('bottle',-28,-45,56,86)){ctx.strokeStyle='#B7B7CE';ctx.lineWidth=2;ctx.strokeRect(-22,-40,44,64);ctx.strokeRect(-10,26,20,10);}ctx.restore();
- // Render close neighboring droplets as a cohesive stream. No visual effect changes score.
- ctx.fillStyle=col;ctx.strokeStyle=col;ctx.globalAlpha=.85;ctx.lineCap='round';ctx.lineWidth=4.8;
- for(let i=1;i<t.drops.length;i++){const p=t.drops[i-1],q=t.drops[i];if(Math.hypot(p.x-q.x,p.y-q.y)<13){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
- for(const p of t.drops){ctx.beginPath();ctx.ellipse(p.x,p.y,2.5,5,Math.atan2(-p.vx,p.vy),0,Math.PI*2);ctx.fill();}
- ctx.globalAlpha=1;
- const left=g.x-g.width/2,right=g.x+g.width/2,bottom=294,level=t.caught/VOLUME*65;
- ctx.save();ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.closePath();ctx.clip();ctx.fillStyle='#161B22';ctx.fillRect(left,RIM,g.width,72);ctx.fillStyle=col;ctx.globalAlpha=.75;ctx.beginPath();const y=bottom-level;const wave=reduced.matches||!level?0:1.6;ctx.moveTo(left,y);for(let x=left;x<=right;x+=3)ctx.lineTo(x,y+Math.sin(x*.09+t.t*7)*wave);ctx.lineTo(right,bottom);ctx.lineTo(left,bottom);ctx.closePath();ctx.fill();ctx.restore();
- if(!sprite('glass',left,RIM,g.width,72)){ctx.strokeStyle='#B7B7CE';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(left,RIM);ctx.lineTo(left+9,bottom);ctx.lineTo(right-9,bottom);ctx.lineTo(right,RIM);ctx.stroke();}
- ctx.fillStyle='#E6EDF3';ctx.font='14px "Departure Mono", monospace';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
+ const t=state.turn,g=glass(t.t+t.settle),p=pigments[t.player],shape=bottleShape(t);
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle=grain();ctx.fillRect(0,0,W,H);
+ // Neutral paper only: no table, no previous LCD artwork.
+ ctx.strokeStyle='#b7a18d';ctx.globalAlpha=.45;ctx.setLineDash([3,8]);ctx.beginPath();ctx.moveTo(t.aim,10);ctx.lineTo(t.aim,RIM-12);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+ ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
+ if(!sprite('bottle',-130,-46,132,61.2)){ctx.strokeStyle='#8c7880';ctx.strokeRect(-119,-30,105,45);}
+ ctx.restore();waterSurface(shape.poly,t.water/VOLUME,t.t,p);
+ // Highlights follow the raster pose, not the liquid surface.
+ ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);ctx.strokeStyle='#fff4dd';ctx.globalAlpha=.62;ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-112,-31);ctx.lineTo(-89,-29);ctx.moveTo(-104,7);ctx.lineTo(-82,12);ctx.stroke();ctx.restore();
+ stream(t.drops,p);
+ const poly=glassShape(g),l=g.x-g.width/2,r=g.x+g.width/2;
+ ctx.save();ctx.fillStyle='#b99fa1';ctx.globalAlpha=.16;ctx.fill(polygon(poly));ctx.restore();
+ waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p);
+ // Provisional painted canvas vessel; replace when empty glass raster is approved.
+ ctx.strokeStyle='#8e7882';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(l,RIM);ctx.lineTo(l+9,290);ctx.quadraticCurveTo(g.x,300,r-9,290);ctx.lineTo(r,RIM);ctx.stroke();
+ ctx.beginPath();ctx.ellipse(g.x,RIM,g.width/2,7,0,0,Math.PI*2);ctx.stroke();
+ ctx.strokeStyle='#fff3dc';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(l+8,RIM+12);ctx.lineTo(l+14,277);ctx.stroke();
+ ctx.strokeStyle='#9a8289';ctx.lineWidth=1;for(let i=1;i<=3;i++){ctx.beginPath();ctx.moveTo(r-14,290-i*16);ctx.lineTo(r-6,290-i*16);ctx.stroke();}
+ paintSplashes(t,p);
+ ctx.fillStyle='#51434b';ctx.font='14px "Departure Mono", monospace';ctx.textAlign='center';ctx.fillText(t.caught+' mL',g.x,316);
 }
 function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}draw();if(now-lastUi>=100){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();state.turn.aim=clamp((e.clientX-rect.left)*W/rect.width,60,540);$('aim').value=String(state.turn.aim);}
