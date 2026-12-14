@@ -154,6 +154,8 @@ function waterSurface(poly,ratio,t,p,anchor,surface){
  if(ratio<=0)return;const y=surface??fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
  ctx.save();ctx.clip(polygon(poly));const path=new Path2D(),wave=reduced.matches?0:Math.min(1.8,ratio*8,(1-ratio)*8);
  path.moveTo(min-2,y);for(let x=min-2;x<=max+3;x+=2)path.lineTo(x,y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3));path.lineTo(max+4,bottom+3);path.lineTo(min-4,bottom+3);path.closePath();paint(path,p,y,bottom,anchor);
+ // Darker pigment adheres to the submerged vessel boundary only.
+ ctx.save();ctx.clip(path);ctx.strokeStyle=p.dark;ctx.lineJoin='round';ctx.globalAlpha=.14;ctx.lineWidth=5;ctx.stroke(polygon(poly));ctx.globalAlpha=.20;ctx.lineWidth=1.5;ctx.stroke(polygon(poly));ctx.restore();
  ctx.strokeStyle=p.dark;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.beginPath();for(let x=min-2;x<=max+3;x+=2){const yy=y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3);if(x===min-2)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();
  ctx.strokeStyle=p.glaze;ctx.globalAlpha=.7;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(min+7,y+2);ctx.quadraticCurveTo((min+max)/2,y+4,max-8,y+2);ctx.stroke();ctx.restore();
 }
@@ -240,7 +242,7 @@ function draw(){
  const poly=glassShape(g),l=g.x-g.width/2,r=g.x+g.width/2;
  ctx.save();ctx.fillStyle='#b99fa1';ctx.globalAlpha=.16;ctx.fill(polygon(poly));ctx.restore();
  waterSurface(poly,t.caught/VOLUME,t.t+t.settle,p,{x:g.x,y:RIM},glassPlane(g,t.caught));
- ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({id:d.id,burst:d.burst,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).reverse(),p);ctx.restore();
+ ctx.save();ctx.clip(polygon(poly));stream(t.inside.map(d=>({id:d.id,burst:d.burst,x:g.x+d.u*g.width,y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0)),p);ctx.restore();
  // Provisional painted canvas vessel; replace when empty glass raster is approved.
  ctx.strokeStyle='#8e7882';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(l,RIM);ctx.lineTo(l+9,290);ctx.quadraticCurveTo(g.x,300,r-9,290);ctx.lineTo(r,RIM);ctx.stroke();
  ctx.beginPath();ctx.ellipse(g.x,RIM,g.width/2,7,0,0,Math.PI*2);ctx.stroke();
