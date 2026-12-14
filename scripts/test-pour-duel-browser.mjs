@@ -10,6 +10,8 @@ assert.ok(engines[engine], 'Unknown browser');
 const files = new Map();
 for(const [route,file,mime] of [
   ['/water-pouring-game/','water-pouring-game/index.html','text/html; charset=utf-8'],
+  ['/pour-duel/assets/painted-paper.webp','pour-duel/assets/painted-paper.webp','image/webp'],
+  ['/pour-duel/assets/painted-crown.webp','pour-duel/assets/painted-crown.webp','image/webp'],
   ['/pour-duel/assets/pour-duel-symbol.webp','pour-duel/assets/pour-duel-symbol.webp','image/webp'],
   ...['bottle','glass','background'].map(n=>['/pour-duel/assets/wash-'+n+'.webp','pour-duel/assets/wash-'+n+'.webp','image/webp']),
   ...["slender","bulb","angular","teardrop","prism","flask"].map(n=>['/pour-duel/assets/bottle-'+n+'.webp','pour-duel/assets/bottle-'+n+'.webp','image/webp']),
@@ -27,7 +29,7 @@ try{
  for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]]){
   const context=await browser.newContext(options),page=await context.newPage(),errors=[];const press=async id=>{const el=page.locator(id);if(name==='mobile')await el.tap();else await el.click();};page.on('pageerror',x=>errors.push(x.message));
   await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
-  await page.evaluate(()=>document.fonts.ready);
+  await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>['asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id).naturalWidth>0));
   for(const [kind,names] of [['glass',['cylinder','tapered','faceted','fluted','coupe','round']],['bottle',['slender','bulb','angular','teardrop','prism','flask']]]){
    for(const n of names){await page.waitForFunction(({kind,n})=>document.getElementById('asset-'+kind+'-'+n).naturalWidth>0,{kind,n});await page.locator('#'+kind+'-style').selectOption(n);assert.equal(await page.locator('#'+kind+'-style').inputValue(),n);}
    await page.locator('#'+kind+'-style').selectOption(kind==='glass'?'tapered':'slender');

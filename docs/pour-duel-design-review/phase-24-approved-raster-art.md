@@ -1,0 +1,5 @@
+# Phase 24 — Approved painted raster art
+
+Preserved the crown from the accepted watercolor/crayon concept by cropping its exact pixels, isolating the warm ochre pigment and removing the paper from the sprite. The background is the separate generated slate-blue, mauve and coral brush painting, toned down with a warm paper blend and reduced saturation. Neither asset is a procedural gradient or vector redraw.
+
+Production assets: `painted-crown.webp` (96 × 67, 2,388 bytes, transparent) and `painted-paper.webp` (640 × 427, 4,508 bytes). The small crown is optimized for its approximately 66 CSS pixel display; background is a compressed lightweight raster. Git blob hashes matched the locally prepared WebPs exactly. The page, transparent arena, replay and share-card canvas now share the same artwork. No change to physics or online room scoring. Browser asset loading and built-output checks expanded. Prior revision CI was green including Cloudflare preflight; this revision requires fresh CI and visual inspection. No production deployment or merge in this commit.

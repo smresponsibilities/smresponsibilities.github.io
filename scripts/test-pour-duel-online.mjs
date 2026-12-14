@@ -15,6 +15,7 @@ for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"]){const 
 for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p='pour-duel/assets/bottle-'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});}
 assets.set('/fonts/departure-mono-latin.woff2',{body:await readFile(new URL('fonts/departure-mono-latin.woff2',root)),mime:'font/woff2'});
 assets.set('/pour-duel/assets/pour-duel-symbol.webp',{body:await readFile(new URL('pour-duel/assets/pour-duel-symbol.webp',root)),mime:'image/webp'});
+for(const n of ['painted-paper','painted-crown']){const p='pour-duel/assets/'+n+'.webp';assets.set('/'+p,{body:await readFile(new URL(p,root)),mime:'image/webp'});}
 const server=createServer((req,res)=>{
  const path=new URL(req.url,'http://localhost').pathname,asset=assets.get(path);
  if(path==='/water-pouring-game/'){res.writeHead(200,{'content-type':'text/html; charset=utf-8'});res.end(html);}

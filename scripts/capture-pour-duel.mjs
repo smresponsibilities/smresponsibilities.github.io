@@ -31,6 +31,7 @@ files.set('/fonts/departure-mono-latin.woff2',{bytes:await readFile(new URL('../
 for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p='/pour-duel/assets/bottle-'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
 
 files.set('/pour-duel/assets/pour-duel-symbol.webp',{bytes:await readFile(new URL('../public/pour-duel/assets/pour-duel-symbol.webp',import.meta.url)),type:'image/webp'});
+for(const n of ['painted-paper','painted-crown']){const p='/pour-duel/assets/'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
 const server=createServer((req,res)=>{const f=files.get(req.url);res.writeHead(f?200:404,{'Content-Type':f?.type||'text/plain'});res.end(f?.bytes||'Not found');});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const manifest=[];
@@ -39,7 +40,7 @@ try{
  for(const [view,viewport] of [['desktop',{width:1200,height:950}],['mobile',{width:390,height:844}]]){
   const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
-  await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered'].every(n=>document.getElementById(n).naturalWidth>0));
+  await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
   for(const [i,ticks] of [200,250,310,260].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
