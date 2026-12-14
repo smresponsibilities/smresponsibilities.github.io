@@ -221,3 +221,19 @@ test('feedback remains opt-in and uses no external media',()=>{
  assert.match(html,/audio.resume\(\)/);
  assert.match(html,/id="sound-toggle"/);
 });
+
+test('UX shows active player, phase, countdown and separates secondary controls',()=>{
+ const run=harness();
+ assert.equal(run("$('turn-name').textContent"),'Blue · Ready');
+ assert.equal(run("$('turn-tag0').hidden"),false);
+ assert.equal(run("$('turn-tag1').hidden"),true);
+ run('start();for(let i=0;i<120;i++)step(STEP);sync()');
+ assert.equal(run("$('turn-name').textContent"),'Blue · Pouring');
+ assert.ok(Math.abs(run("$('time-track').value")-3)<.0001);
+ assert.ok(html.indexOf('class="utility-bar"')>html.indexOf('id="scene"'));
+ assert.match(html,/aria-label="Seconds remaining"/);
+});
+test('online status is computed before live-region update',()=>{
+ assert.match(html,/msg=syncOnlineControls\(msg\);\s*if\(\$\('message'\).textContent!==msg\)/);
+ assert.match(html,/online.active\?'Next player is up.':'Pass the device.'/);
+});

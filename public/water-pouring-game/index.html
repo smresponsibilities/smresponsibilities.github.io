@@ -43,6 +43,58 @@ canvas{background:#fffdfb}
 @media(max-width:760px){main{padding-top:8px}header{padding-bottom:4px}header a{min-height:36px}.eyebrow{margin-top:10px;font-size:11px}h1{font-size:clamp(25px,7.1vw,36px);margin:6px 0}.intro{font-size:14px;line-height:1.45}.scoreboard{margin:12px 0 8px;gap:8px}.score{padding:8px}.score strong{font-size:24px}.score small,.score span,.round-volume{font-size:11px}.topline{padding:7px 10px}.start-bar{padding:7px}.start-bar button{min-height:44px;padding:7px;font-size:12px}.actions{gap:5px}.actions .primary{flex-basis:120px}.controls{gap:6px}.hint{font-size:12px}#message{min-height:2em;font-size:14px}}
 .stats #caught{font-size:clamp(20px,4vw,30px);font-weight:bold;color:var(--p1)}.panel[data-player="1"] .stats #caught{color:var(--p2)}.stats{align-items:center}
 .online-lobby{margin:10px 0 0;padding:0 12px}.online-lobby summary{min-height:44px}.online-lobby p{font-size:var(--fs-label)}.room-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.room-actions input{font:inherit;background:var(--screen);color:var(--ink);border:2px solid var(--border);border-radius:4px;min-height:44px;width:100%;max-width:220px;padding:8px;text-transform:uppercase}.room-actions button{font-size:14px}
+
+/* UX pass: quiet paper-inspired game shell, existing portfolio navigation and SEO retained. */
+body{background:#f7f4f0;color:#302d39;color-scheme:light}
+main{max-width:820px;padding:16px clamp(12px,3vw,24px) 40px}
+header{color:#625c6d;border-color:#e0d9d4;padding-bottom:6px}header a{color:#405e78}
+.eyebrow{color:#6c6479;margin-top:14px;letter-spacing:.12em}
+h1{font-family:Georgia,serif;font-size:clamp(27px,5vw,38px);line-height:1.13;letter-spacing:-.035em;color:#35303e}
+p{color:#625c6d}.intro{font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}
+.online-lobby,details{background:#fffdf9;border:1px solid #dcd5d0;border-radius:10px;color:#423c49}
+.online-lobby{margin-top:12px;padding:0 12px}.online-lobby summary{font:600 14px system-ui,sans-serif;justify-content:space-between;gap:12px}
+.mode-label{font:11px system-ui,sans-serif;color:#655e6e}
+.scoreboard{gap:10px;margin:12px 0 10px}
+.score{color:#38323f!important;background:#fffdf9;border:1px solid #dcd5d0;border-radius:12px;padding:10px 12px;box-shadow:none}
+.score.active{border-color:var(--team);box-shadow:inset 0 3px var(--team)}
+.score:first-child{--team:#467ca1}.score:last-child{--team:#a95750}
+.score small{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--team)}
+.score strong{font:600 27px/1.3 system-ui,sans-serif;color:var(--team)}
+.score span,.round-volume{font:12px system-ui,sans-serif;color:#625c6d}
+.score span{display:inline}.round-volume{margin-top:3px}
+.turn-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--team)}
+.panel{--team:#467ca1;background:#fffdf9;border:1px solid #dcd5d0;border-radius:14px;box-shadow:0 6px 24px #483e4910}
+.panel[data-player="1"]{--team:#a95750}
+.topline{padding:9px 14px;border:0;font:600 12px system-ui,sans-serif;letter-spacing:.06em;color:#625c6d}
+#turn-name{color:var(--team);font-weight:700;letter-spacing:0}
+#clock{font-size:19px;font-variant-numeric:tabular-nums;color:#35303e;min-width:56px;text-align:right}
+.time-track{height:5px;display:block;width:100%;appearance:none;border:0;background:#eee8e2;color:var(--team)}
+.time-track::-webkit-progress-bar{background:#eee8e2}.time-track::-webkit-progress-value{background:var(--team)}.time-track::-moz-progress-bar{background:var(--team)}
+.start-bar{padding:10px 12px;border-bottom:1px solid #e9e3de}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:600 14px system-ui,sans-serif;border:1px solid #d6cfc9;border-radius:8px;background:#fffdf9;color:#3d3545;min-height:44px;transition:none}
+button.primary,.panel[data-player="1"] button.primary{background:var(--team);color:white;border-color:var(--team)}
+button:not(:disabled):hover{border-color:#77657e}button[aria-pressed=true]{background:#e9e4ee;border-color:#7a6a88;color:#45374f}
+button:disabled{opacity:.58}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #725c99;outline-offset:3px}
+.stage{background:#fffdfb}.stage canvas{max-height:none}
+.controls{padding:12px;gap:10px;border-top:1px solid #e9e3de}
+.stats{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;text-align:center}
+.stats span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px;padding:7px 4px;font:12px system-ui,sans-serif;color:#655e6e;background:#f6f2ee;border-radius:8px}
+.stats span:nth-child(2){background:#eee9e5}.stats b,.stats #caught,.panel[data-player="1"] .stats #caught{font:700 clamp(19px,4vw,27px)/1.1 system-ui,sans-serif;color:#3d3545;font-variant-numeric:tabular-nums}
+.stats #caught,.panel[data-player="1"] .stats #caught{color:var(--team)}
+#message{font:600 14px/1.4 system-ui,sans-serif;color:#463d50;min-height:2.8em;margin:0}
+.aim{font:600 13px system-ui,sans-serif;color:#655e6e}.aim input,.panel[data-player="1"] input{accent-color:var(--team)}
+.hint{font:12px/1.45 system-ui,sans-serif;margin:0}
+.utility-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px 12px 12px}
+.utility-bar button{min-height:44px;flex:1 1 auto;font-size:12px;padding:7px 10px}
+.round-history{font:12px/1.5 system-ui,sans-serif;color:#625c6d}
+.game-guide h2{font:600 23px Georgia,serif}.game-guide,details,footer{font-family:system-ui,sans-serif}
+a{color:#405e78}.room-actions input{background:#fff;color:#3d3545;border:1px solid #c9c0ba;border-radius:8px}
+.room-actions button{min-height:44px}#room-status{font:13px/1.5 system-ui,sans-serif;color:#625c6d}
+@media(max-width:480px){main{padding-top:6px}header{padding-bottom:2px}header a{min-height:44px}.eyebrow{margin-top:7px}
+.intro{font-size:12px;margin:4px 0}.online-lobby{margin-top:8px}.scoreboard{margin:8px 0;gap:6px}.score{padding:8px}.score strong{font-size:23px}.score span,.round-volume{font-size:11px}
+.topline{padding:7px 10px}.start-bar{padding:7px}.controls{padding:8px;gap:7px}.stats span{font-size:11px;padding:6px 2px}.utility-bar{padding:3px 8px 8px}.utility-bar button{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -51,28 +103,28 @@ canvas{background:#fffdfb}
 <div class="eyebrow">Pour Duel / Two-player challenge</div>
 <h1>2 Player Water Pouring Game</h1>
 <p class="intro">Water pouring game for two players: take turns, collect more water than your opponent and win the round. Play free on one device.</p>
-<details class="online-lobby" id="online-lobby"><summary>Play online with a friend</summary>
+<details class="online-lobby" id="online-lobby"><summary>Play online with a friend <span class="mode-label" id="mode-label">Local game</span></summary>
 <p>Create a private two-player room or enter a friend's code. Local play works without a server.</p>
 <div class="room-actions"><button type="button" id="room-create">Create room</button><label for="room-code">Room code</label><input id="room-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="10" placeholder="10-character code"><button type="button" id="room-join">Join / reconnect</button></div>
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p>
 </details>
 <section class="scoreboard" aria-label="Match scores">
-<div class="score" id="card0"><small>Player 1 · Blue</small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
-<div class="score" id="card1"><small>Player 2 · Coral</small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
+<div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Your turn</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
+<div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
 <section class="panel" id="play" aria-label="Play Pour Duel">
-<div class="topline"><span id="round">ROUND 1 / 3</span><span id="clock">4.0 s</span></div>
+<div class="topline"><span id="round">ROUND 1 / 3</span><span id="turn-name">Blue · Ready</span><span id="clock">4.0 s</span></div><progress class="time-track" id="time-track" max="4" value="4" aria-label="Seconds remaining"></progress>
 <div hidden aria-hidden="true"><img id="asset-bottle" src="/pour-duel/assets/wash-bottle.webp" alt=""><img id="asset-glass" src="/pour-duel/assets/wash-glass.webp" alt=""><img id="asset-background" src="/pour-duel/assets/wash-background.webp" alt=""></div>
-<div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></div>
+<div class="start-bar"><div class="actions"><button class="primary" id="action">Start Player 1</button><button id="pour" disabled aria-pressed="false">Pour: off</button></div></div>
 <div class="stage"><canvas id="scene" width="600" height="450" aria-label="Bottle above a moving glass. Use the aim slider or drag here to aim and pour."></canvas></div>
 <div class="controls">
 <div class="stats"><span>Bottle <b id="remaining">160</b> mL</span><span>Glass <b id="caught">0</b> mL</span><span>Missed <b id="missed">0</b> mL</span></div>
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p>
 
 <label class="aim" for="aim">Aim <input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
-<p class="hint">Drag on the game to aim and pour; release to stop. Or use the aim slider with the Pour toggle. Keyboard: A/D or ←/→ to aim, Space to pour (when focus is outside the controls).</p>
-</div></section>
+<p class="hint">Hold and drag on the painting to pour. Release to stop. Or use Aim and Pour. Keyboard: A/D or arrows, Space.</p>
+</div><div class="utility-bar" aria-label="Game settings"><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></section>
 <p id="round-history" class="round-history" aria-label="Round results">No rounds completed yet.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
 <section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start Player 1 and aim the bottle at the moving glass.</li><li>Hold and drag on the arena, or use the aim slider and Pour button. Release or toggle off to stop.</li><li>After the water settles, pass the device to Player 2. The higher collected amount wins the round.</li><li>Play three rounds. The player with more round wins takes the match; equal round wins are a draw.</li></ol></section>
@@ -249,7 +301,14 @@ function sync(){
  for(let i=0;i<2;i++){const v=pair[i]??(i===t.player&&(active||t.phase==='settling')?t.caught:null);$('volume'+i).textContent='This round: '+(v===null?'—':v+' mL');}
  const closed=state.roundResults.map((p,i)=>({p,i})).filter(({p})=>p.every(v=>v!==null));
  $('round-history').textContent=closed.length?closed.map(({p,i})=>'R'+(i+1)+': '+p[0]+'–'+p[1]+' mL · '+(winner(p)===null?'Tie':'P'+(winner(p)+1)+' wins')).join(' | '):'No rounds completed yet.';
- for(let i=0;i<2;i++)$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
+ for(let i=0;i<2;i++){
+ const current=!state.finished&&t.player===i;
+ $('card'+i).classList.toggle('active',current);
+ const tag=$('turn-tag'+i);tag.hidden=!current;tag.textContent=online.active?(online.seat===i?'Your turn':'Their turn'):'Current';
+ }
+ $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+({ready:'Ready',playing:'Pouring',settling:'Settling',result:'Done'}[t.phase]||'');
+ $('time-track').value=Math.max(0,DURATION-t.t);
+ $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  $('round').textContent='ROUND '+(t.round+1)+' / '+TOTAL_ROUNDS;
  $('clock').textContent=Math.max(0,DURATION-t.t).toFixed(1)+' s';
  $('remaining').textContent=t.water;$('caught').textContent=t.caught;$('missed').textContent=t.missed;
@@ -257,9 +316,9 @@ function sync(){
  $('pour').disabled=!active;$('pour').textContent=t.pouring?'Pour: on':'Pour: off';$('pour').setAttribute('aria-pressed',String(t.pouring));
  $('action').disabled=active||t.phase==='settling';
  $('action').textContent=state.finished?'Play again':result?(state.order===1?(t.round===2?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);
- let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. Pass the device.'):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
+ let msg=state.finished?(winner(state.wins)===null?'Match drawn: '+state.wins.join('–')+' rounds.':'Player '+(winner(state.wins)+1)+' wins the match! '+state.wins.join('–')+' rounds.'):result?(state.order===1?(winner(pair)===null?'Round '+(t.round+1)+' tied: '+pair[0]+' mL each.':'Player '+(winner(pair)+1)+' wins round '+(t.round+1)+' ('+pair[0]+'–'+pair[1]+' mL).'):'Player '+(t.player+1)+' collected '+t.caught+' mL. '+(online.active?'Next player is up.':'Pass the device.')):t.phase==='settling'?'Last drops settling…':active?'Player '+(t.player+1)+': follow the moving glass.':'Player '+(t.player+1)+', ready?';
+ msg=syncOnlineControls(msg);
  if($('message').textContent!==msg)$('message').textContent=msg;
- syncOnlineControls();
 }
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
 function liquidInGlass(t,g,p){
@@ -354,7 +413,7 @@ const online={active:false,socket:null,code:'',token:'',seat:null,connected:[fal
 const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function randomCode(){return Array.from(crypto.getRandomValues(new Uint8Array(10)),n=>roomAlphabet[n%32]).join('');}
 function sessionToken(){return btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
-function roomStatus(message){$('room-status').textContent=message;}
+function roomStatus(message){if($('room-status').textContent!==message)$('room-status').textContent=message;}
 function endpoint(){
  const raw=document.querySelector?.('meta[name="pour-duel-socket"]')?.content?.trim();
  if(!raw)return '';
@@ -384,8 +443,8 @@ function onlineFrame(now,elapsed){
  if(keys.has('ArrowRight')||keys.has('d'))online.aim=clamp(online.aim+260*elapsed,60,540);
  transmitInput(now);
 }
-function syncOnlineControls(){
- if(!online.active)return;
+function syncOnlineControls(msg){
+ if(!online.active)return msg;
  const t=state.turn,connected=online.socket?.readyState===1&&online.seat!==null&&online.connected.every(Boolean);
  const can=canControl();
  $('aim').disabled=!can;$('pour').disabled=!can;$('reset').disabled=true;
@@ -393,9 +452,9 @@ function syncOnlineControls(){
  $('pour').textContent=(can?online.pour:t.pouring)?'Pour: on':'Pour: off';
  $('pour').setAttribute('aria-pressed',String(can?online.pour:t.pouring));
  $('action').disabled=!connected||(state.finished?online.seat!==0:online.seat!==t.player||!['ready','result'].includes(t.phase));
- if(!connected)$('message').textContent=online.seat===null?'Connecting to room…':'Waiting for both players to connect.';
- else if(!state.finished&&online.seat!==t.player)$('message').textContent='Watching Player '+(t.player+1)+' · '+t.caught+' mL';
- $('room-copy').disabled=online.seat===null;$('room-leave').disabled=false;
+ if(!connected)msg=online.seat===null?'Connecting to room…':'Waiting for both players to connect.';
+ else if(!state.finished&&online.seat!==t.player&&t.phase!=='result')msg='Watching Player '+(t.player+1)+' · '+(t.phase==='playing'?'Pouring':t.phase==='settling'?'Settling':'Ready');
+ $('room-copy').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
 }
 function leaveRoom(notice='Local play ready.'){
  visualPrevious=null;online.epoch++;clearTimeout(online.retry);online.retry=null;
@@ -449,7 +508,7 @@ $('room-leave').addEventListener('click',()=>leaveRoom());
 $('room-copy').addEventListener('click',async()=>{
  if(!online.active||online.seat===null)return;
  const u=new URL(window.location.href);u.search='';u.hash='';u.searchParams.set('room',online.code);
- try{await navigator.clipboard.writeText(u.href);roomStatus('Invite copied. Share it with your friend.');}catch{roomStatus('Share room code '+online.code+' with your friend.');}
+ try{await navigator.clipboard.writeText(u.href);roomStatus('Invite copied. Share it with your friend.');}catch{$('room-code').focus();$('room-code').select();roomStatus('Copy the selected room code and share it with your friend.');}
 });
 if(window.location){
  const invited=new URL(window.location.href).searchParams.get('room')?.toUpperCase();
