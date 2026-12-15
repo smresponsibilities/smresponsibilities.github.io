@@ -48,3 +48,15 @@ test('six glass sprites are included in the built playable route',()=>{for(const
 test('six bottle sprites are present in build',()=>{for(const n of ["slender","bulb","angular","teardrop","prism","flask"])assert.ok(existsSync('dist/pour-duel/assets/bottle-'+n+'.webp'));});
 
 test('built site includes both generated artwork assets',()=>{for(const name of ['painted-paper','painted-crown'])assert.ok(existsSync('dist/pour-duel/assets/'+name+'.webp'));});
+
+test('actual game sharing preview and schema point to a valid 1200x630 PNG',()=>{
+ const image='https://shivammahajan.com/pour-duel/assets/pour-duel-og-1200x630.png';
+ for(const [attr,key] of [['property','og:image'],['name','twitter:image']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+image+'">'));
+ assert.ok(html.includes('Pour Duel two-player watercolor bottle and glass pouring game'));
+ const png=readFileSync('dist'+new URL(image).pathname);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+ const game=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x=>Array.isArray(x['@type'])&&x['@type'].includes('VideoGame'));
+ assert.equal(game.image,image);assert.equal(game.screenshot,image);assert.ok(!game.aggregateRating);
+ assert.match(html,/<h1>Pour Duel: Two-Player Fill the Cup Game<\/h1>/);
+ assert.ok(html.indexOf('<h1>')<html.indexOf('<h2>'));
+ for(const asset of ['painted-paper.webp','bottle-slender.webp','glass-tapered.webp'])assert.ok(html.includes('rel="preload" as="image" href="/pour-duel/assets/'+asset+'"'));
+});
