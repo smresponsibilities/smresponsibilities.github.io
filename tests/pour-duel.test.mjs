@@ -98,7 +98,7 @@ test('all six bottles stand upright on the glass table, lift without crossing th
   assert.ok(rest.m.y<rest.tableY-100,'Mouth must be above the base at rest');
   assert.ok(Math.max(...rest.poly.map(v=>v.x))<245,'Bottle must stand left of glass');
   for(const s of shapes){assert.ok(bottom(s)<=s.tableY+1e-6,'Bottle crosses table');assert.ok(s.poly.every(v=>v.x>=0&&v.x<=600&&v.y>=0&&v.y<=450),'Bottle clipped');}
-  assert.ok(pour.m.x===300&&pour.m.y<298,'Pour mouth must be over glass');
+  assert.ok(pour.m.x===284&&pour.m.y<298,'Pour mouth must be over glass');
   assert.ok(pour.angle>rest.angle&&bottom(pour)<pour.tableY-30,'Bottle must lift and rotate');
   assert.deepEqual(returned,rest);
  }
@@ -112,7 +112,7 @@ test('stream enters the center of every glass opening from the actual lifted bot
   for(const tilt of [.8,.9,1])for(const amount of [0,60,120]){
    const x=JSON.parse(run('JSON.stringify(streamGeometry(displayBottle({tilt:'+tilt+'}),glass(0),'+amount+',120))'));
    assert.ok(x,'lifted bottle must reach opening: '+glass+'/'+bottle);
-   assert.ok(x.start.y<298&&x.start.x>=253&&x.start.x<=347);
+   assert.ok(x.start.y<298&&x.start.x>=246&&x.start.x<=347);
    assert.equal(x.rim.x,300);assert.equal(x.rim.y,300);assert.equal(x.end.x,300);assert.ok(x.end.y>=x.rim.y&&x.end.y<=433);
    assert.ok(x.control.x>=x.start.x-1e-6&&x.control.x<=x.rim.x+1e-6);
   }
@@ -120,7 +120,7 @@ test('stream enters the center of every glass opening from the actual lifted bot
  }
 });
 
-test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#8ce8fa');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
+test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#91e2ff');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
 
 test('pause tail ends in 155ms and never mutates scored volume or survives another turn',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const before=run('JSON.stringify(state.turn)');assert.equal(run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.equal(run('JSON.stringify(state.turn)'),before);run('setPour(false)');assert.equal(run('updateStreamVisual(1010,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.ok(run('updateStreamVisual(1080,displayBottle(state.turn),glass(0),state.turn,true,false).progress')>.4);assert.equal(run('updateStreamVisual(1165,displayBottle(state.turn),glass(0),state.turn,true,false)'),null);assert.equal(run('state.turn.water'),88);run('setPour(true);for(let i=0;i<100;i++)step(STEP);updateStreamVisual(1200,displayBottle(state.turn),glass(0),state.turn,true,false);setPour(false);confirmPour()');assert.equal(run('updateStreamVisual(1210,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);});
 

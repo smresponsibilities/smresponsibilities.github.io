@@ -274,7 +274,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 #play[data-phase="playing"] #pour:disabled{opacity:.55}
 #liquid-style{min-height:44px;font:inherit;border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
 #replay-sheet[data-liquid-style="watercolor"] .replay-liquid{background:linear-gradient(#b5dbe7,#77b5cc,#5898b1);box-shadow:none}
-#replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(ellipse at 25% 70%,#4897be88,transparent 48%),radial-gradient(ellipse at 71% 30%,#b6f2ff88 0 1px,transparent 3px),linear-gradient(#5baebc,#226a83,#183f65);background-size:100% 100%,43px 39px,100% 100%;box-shadow:inset 0 1px 5px #8ce8fa66}
+#replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(ellipse at 25% 70%,#4897be88,transparent 48%),radial-gradient(ellipse at 71% 30%,#b6f2ff88 0 1px,transparent 3px),linear-gradient(#64b9e6,#326caa,#183c74);background-size:100% 100%,43px 39px,100% 100%;box-shadow:inset 0 1px 5px #8ce8fa66}
 /* Motion supports interaction, not decoration. */
 @media(prefers-reduced-motion:no-preference){
  #pour:not(:disabled),#action:not(:disabled),#room-start:not(:disabled){transition:transform 100ms ease-out,background-color 140ms ease-out,color 140ms ease-out}
@@ -300,7 +300,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="room-actions" id="match-settings"><label for="bottle-volume">Online bottle capacity</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="liquid-style">Liquid style</label><select id="liquid-style"><option value="watercolor" selected>Watercolor</option><option value="luminous">Luminous</option></select><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
+<div class="room-actions" id="match-settings"><label for="bottle-volume">Bottle supply per match</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="liquid-style">Liquid style</label><select id="liquid-style"><option value="watercolor" selected>Watercolor</option><option value="luminous">Luminous</option></select><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
 <section class="scoreboard" aria-label="Match scores">
 <div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
@@ -321,7 +321,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <p class="intro">A free two-player private water pouring game. Watch your own glass fill, confirm your pour, then reveal both results. Your opponent's pour stays hidden until both confirm. Closest to a full glass without overflowing wins each round. Online draws count; local draws are replayed.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
 <section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start your turn. Hold the painting or use Tap to pour; pause whenever you like.</li><li>Watch your own water level, then confirm. Pass to the next player without revealing your amount.</li><li>Both amounts appear together. Higher volume up to the glass capacity wins; overflow loses against a valid pour.</li><li>Choose 3, 5, 7 or 9 rounds before playing. Most round wins decide the match. Local drawn rounds are replayed; online draws count as completed rounds, so an online match can end in a draw.</li></ol></section>
-<details><summary>Rules & fairness</summary><p>Both players get identical bottle and glass capacities and pour rates. Online choose 1,000 or 2,000 mL, with a glass holding 75% of the bottle. Local play uses 160 mL and a 120 mL glass. Each player sees only their own water level. Both overflow or equal valid amounts tie. No visible timer or volume during play. Only confirmed results count. Rounds have alternating starting players; local play needs no account. Online rooms require a configured server.</p></details>
+<details><summary>Rules & fairness</summary><p>Both players get identical bottle and glass capacities and pour rates. Online choose 1,000 or 2,000 mL, with a limited supply for the entire match. The glass holds approximately 75% of an equal per-round share. Water does not refill until a new match. Local play uses 160 mL and a 120 mL glass. Each player sees only their own water level. Both overflow or equal valid amounts tie. No visible timer or volume during play. Only confirmed results count. Rounds have alternating starting players; local play needs no account. Online rooms require a configured server.</p></details>
 <section class="game-guide" aria-labelledby="questions"><h2 id="questions">Frequently asked questions</h2><details><summary>Can we play on the same phone?</summary><p>Yes. Two people share one phone, tablet or computer, taking one turn each per round. There is no app installation or sign-in.</p></details><details><summary>Who wins a round?</summary><p>Both confirmed amounts are revealed together. Higher volume without overflowing wins; if both overflow or pour equal valid amounts, the round is drawn. Online draws count as completed rounds; local games replay them.</p></details><details><summary>Is this a water sorting puzzle?</summary><p>No. It is a bottle pouring and catching challenge. Estimate your pour without seeing the amount, and confirm when ready.</p></details><details><summary>Can we play from different devices?</summary><p>Create a private room, select a 1,000 or 2,000 mL bottle, invite a friend, and start when both connect. Both pour at the same time on their own screens. Confirm to reveal both amounts; both players continue to the next round. Local play remains available.</p></details></section>
 <footer>Created by <a href="/">Shivam Mahajan</a> · <a href="/projects/">More projects</a></footer>
 </main>
@@ -545,7 +545,7 @@ function sync(){
  $('bottle-style').value=state.bottleStyle;$('bottle-style').disabled=$('moving-glass').disabled;
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  for(const id of ['remaining','caught','missed'])$(id).textContent='—';
- $('pour-hint').textContent='Tap to pour, tap again to pause. Confirm to lock your pour. Glass capacity: '+cupLimit()+' mL. Only you see your water level.';
+ $('pour-hint').textContent='Tap to pour, tap again to pause. Confirm to lock your pour. Glass capacity: '+cupLimit()+' mL. '+(state.carryBottle?'Your bottle lasts the whole match. ':'')+'Only you see your water level.';
  $('aim').disabled=true;$('pour').disabled=!active||t.water===0;$('pour').textContent=t.water===0?'Bottle empty':(online.active?online.pour:t.pouring)?'Pause pour':'Tap to pour';
  $('pour').setAttribute('aria-pressed',String(online.active?online.pour:t.pouring));
  $('action').disabled=false;const actionLabel=online.active&&state.protocol===2?simActionLabel():state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
@@ -688,7 +688,7 @@ function displayBottle(t){
  const restX=g.x-155-(left+right)/2,restY=tableY-Math.max(...rest.map(v=>v.y));
  const rotated=rotate(angle),bottom=Math.max(...rotated.map(v=>v.y));
  // A shallow upward arc lifts the bottle before it reaches the glass rim.
- const m={x:restX+(g.x-restX)*k,y:Math.min(restY+(RIM-68-restY)*k-(48+8*clamp((t.water??0)/(state.bottleCapacity??VOLUME),0,1))*Math.sin(Math.PI*k),tableY-bottom)};
+ const m={x:restX+(g.x-16-restX)*k,y:Math.min(restY+(RIM-68-restY)*k-(48+8*clamp((t.water??0)/(state.bottleCapacity??VOLUME),0,1))*Math.sin(Math.PI*k),tableY-bottom)};
  return {m,angle,p,n,k,tableY,poly:rotated.map(v=>({x:m.x+v.x,y:m.y+v.y}))};
 }
 function bottleContactWash(shape){
@@ -702,14 +702,14 @@ function bottleContactWash(shape){
 }
 // One natural water material, independent of player/team color. No glow, grain or sparkle.
 const WATER_MATERIAL=Object.freeze({light:'#b5dbe7',base:'#77b5cc',dark:'#5898b1',edge:'#558fa6',highlight:'#d8edf1',glaze:'#d8edf1'});
-const LUMINOUS_MATERIAL=Object.freeze({light:'#5baebc',base:'#226a83',dark:'#183f65',edge:'#8ce8fa',highlight:'#d5faff',glaze:'#b7edfa'});
+const LUMINOUS_MATERIAL=Object.freeze({light:'#64b9e6',base:'#326caa',dark:'#183c74',edge:'#91e2ff',highlight:'#e1f8ff',glaze:'#b7edfa'});
 function liquidMaterial(g=state){return selectedLiquidStyle(g)==='luminous'?LUMINOUS_MATERIAL:WATER_MATERIAL;}
 // Cached, irregular low-density light filaments; avoid round neon beads and obvious repeating dots.
 let luminousTile=null;
 function luminousPattern(){
  if(luminousTile)return luminousTile;
  const tile=document.createElement('canvas');tile.width=tile.height=192;const q=tile.getContext('2d');
- for(let i=0;i<23;i++){
+ for(let i=0;i<13;i++){
   const x=hash01(i,0,77)*192,y=hash01(i,1,77)*192,r=1+hash01(i,2,77)*1.4,len=2+hash01(i,3,77)*6,angle=hash01(i,4,77)*Math.PI*2;
   for(const dx of [-192,0,192])for(const dy of [-192,0,192]){
    q.save();q.translate(x+dx,y+dy);q.rotate(angle);q.scale(1.7,.66);
@@ -727,7 +727,7 @@ function paintLuminousBloom(fill,poly,y,bottom,motion=0,time=0){
  // Soft internal blue light pools, kept inside the liquid and not on the glass or paper.
  for(const [x,v,alpha] of [[.27,.73,.29],[.72,.43,.19]]){
   ctx.save();ctx.translate(min+w*(x+motion*.12*Math.sin(time*1.7+x*7)),y+h*(v+motion*.08*Math.cos(time*2+v*6)));ctx.scale(Math.max(1,w*.47),Math.max(1,h*.44));
-  const glow=ctx.createRadialGradient(0,0,0,0,0,1);glow.addColorStop(0,'rgba(112,215,255,'+(alpha+motion*.10)+')');glow.addColorStop(1,'rgba(62,177,242,0)');ctx.globalAlpha=1;ctx.fillStyle=glow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+  const glow=ctx.createRadialGradient(0,0,0,0,0,1);glow.addColorStop(0,'rgba(112,215,255,'+((alpha+.10)*motion)+')');glow.addColorStop(1,'rgba(62,177,242,0)');ctx.globalAlpha=1;ctx.fillStyle=glow;ctx.fillRect(-1,-1,2,2);ctx.restore();
  }
  ctx.restore();
 }
@@ -753,18 +753,18 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0}){
  if(wet.length<3)return;
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
- ctx.fillStyle=grad;ctx.globalAlpha=luminous?.82:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,fx.motion,fx.time);
- ctx.save();ctx.clip(fill);ctx.globalAlpha=luminous?.78:.34;ctx.fillStyle=luminous?luminousPattern():washPattern(material);if(luminous&&fx.motion)ctx.translate(fx.motion*6*Math.sin(fx.time*1.6),fx.motion*4*Math.cos(fx.time*2));ctx.fillRect(-12,-12,W+24,H+24);ctx.restore();
- ctx.globalAlpha=.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
+ ctx.fillStyle=grad;ctx.globalAlpha=luminous?.72:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous&&fx.motion>0)paintLuminousBloom(fill,poly,y,bottom,fx.motion,fx.time);
+ ctx.save();ctx.clip(fill);ctx.globalAlpha=luminous?(.08+.80*fx.motion):.34;ctx.fillStyle=luminous?luminousPattern():washPattern(material);if(luminous&&fx.motion)ctx.translate(fx.motion*6*Math.sin(fx.time*1.6),fx.motion*4*Math.cos(fx.time*2));ctx.fillRect(-12,-12,W+24,H+24);ctx.restore();
+ ctx.globalAlpha=luminous?.45+.4*fx.motion:.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
  ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=luminous?.65:.8;ctx.beginPath();ctx.moveTo(geo.min,y+1.5+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+1.5+geo.slope*(geo.max-geo.center));ctx.stroke();ctx.restore();
 }
 function paintBottleLiquid(shape,ratio,fx){paintWaterVolume(shape.poly,clamp(ratio,0,1)*.94,undefined,fx);}
 function streamGeometry(shape,g,amount,limit){
  const start={x:shape.m.x,y:shape.m.y},rim={x:g.x,y:RIM+2};
  // Only emit after the lifted mouth has reached the opening, never from the upright bottle.
- if(shape.k<.80||start.y>=RIM-8||Math.abs(start.x-g.x)>g.width*.43)return null;
+ if(shape.k<.80||start.y>=RIM-8||Math.abs(start.x-g.x)>g.width*.49)return null;
  const surface=amount>0?glassPlane(g,Math.round(clamp(amount/limit,0,1)*VOLUME)):Math.max(...glassShape(g).map(v=>v.y))-2;
- return {start,control:{x:start.x+(rim.x-start.x)*.7,y:start.y+(rim.y-start.y)*.27},rim,end:{x:g.x,y:Math.max(rim.y+1,surface)}};
+ return {start,control:{x:start.x+(rim.x-start.x)*.68,y:start.y+(rim.y-start.y)*.22},rim,end:{x:g.x,y:Math.max(rim.y+1,surface)}};
 }
 const STREAM_TAIL_MS=155;
 let streamVisual={key:'',last:null,stoppedAt:null};
@@ -778,7 +778,7 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
  const flowing=t.pouring&&t.water>0&&(!online.active||online.pour);
  if(flowing){
   const geo=streamGeometry(shape,g,t.caught,cupLimit());
-  if(geo){streamVisual.last=geo;streamVisual.stoppedAt=null;return {...geo,progress:0};}
+  if(geo){const strength=state.carryBottle?.78+.22*Math.sqrt(clamp(t.water/(state.bottleCapacity??VOLUME),0,1)):1;streamVisual.last={...geo,strength};streamVisual.stoppedAt=null;return {...streamVisual.last,progress:0};}
   resetStreamVisual();return null;
  }
  if(reduced.matches||!streamVisual.last){resetStreamVisual();return null;}
@@ -796,7 +796,7 @@ function ribbonSamples(s,time,still=false){
   const u=i/20,v=k+(1-k)*u,q=quadraticPoint(s.start,s.control,s.rim,v);
   const envelope=Math.sin(Math.PI*u);
   const sway=still?0:1.35*envelope*Math.sin(u*9-time*8);
-  const width=(4.2-1.05*u)*(1-.72*k)*(still?1:1+.11*envelope*Math.sin(u*15-time*10));
+  const width=(4.2-1.05*u)*(s.strength??1)*(1-.72*k)*(still?1:1+.11*envelope*Math.sin(u*15-time*10));
   points.push({x:q.x+sway,y:q.y,w:width});
  }
  return points;

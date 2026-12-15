@@ -21,7 +21,7 @@ window.captureControl={
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
- motionFrames(style){localLiquidStyle=style;fresh();start();setPour(true);for(let i=0;i<180;i++)step(STEP);const start=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(start+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
+ motionFrames(style){localLiquidStyle=style;fresh();start();setPour(true);for(let i=0;i<180;i++)step(STEP);const measuredAt=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(measuredAt+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
  frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
