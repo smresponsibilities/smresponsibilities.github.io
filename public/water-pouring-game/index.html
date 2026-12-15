@@ -264,6 +264,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 
 /* Post-launch: one full-width action between turns, result before progression. */
 @media(max-width:760px){#play:not([data-phase="playing"]) .actions{grid-template-columns:minmax(0,1fr)}#play[data-finished="true"] .stage canvas{max-height:34svh}#play[data-finished="true"] .hint{display:none}#play[data-finished="true"] #handoff-detail{display:none}#play[data-finished="true"] .blind-reveal{padding-block:8px;gap:8px}}
+#room-ready-dialog{max-width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:#fcf1df url("/pour-duel/assets/painted-paper.webp") center/cover;color:#352e3a;box-shadow:0 12px 50px #332d352b}#room-ready-dialog::backdrop{background:#302b3866}#room-ready-dialog h2{font:400 27px Georgia,serif;margin:0 0 10px}#room-ready-dialog button,#bottle-volume{min-height:44px;font:inherit}#bottle-volume{border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
 </style>
 </head>
 <body>
@@ -275,7 +276,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="room-actions"><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
+<div class="room-actions"><label for="bottle-volume">Online bottle capacity</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
 <section class="scoreboard" aria-label="Match scores">
 <div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
@@ -295,11 +296,12 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <h1>Fill the Cup Game — 2 Player Water Pouring</h1>
 <p class="intro">A free two-player private water pouring game. Watch your own glass fill, confirm your pour, then reveal both results. Your opponent's pour stays hidden until both confirm. Closest to 120 mL without overflowing wins each round. Most rounds won wins the match; drawn rounds are replayed.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
-<section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start your turn. Hold the painting or use Add water; pause whenever you like.</li><li>Watch your own water level, then confirm. Pass to the next player without revealing your amount.</li><li>Both amounts appear together. Higher volume up to 120 mL wins; overflow loses against a valid pour.</li><li>Choose 3, 5, 7 or 9 rounds before playing. Most round wins decide the match. Drawn rounds are replayed, so every completed match has a winner.</li></ol></section>
+<section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start your turn. Hold the painting or use Add water; pause whenever you like.</li><li>Watch your own water level, then confirm. Pass to the next player without revealing your amount.</li><li>Both amounts appear together. Higher volume up to 120 mL wins; overflow loses against a valid pour.</li><li>Choose 3, 5, 7 or 9 rounds before playing. Most round wins decide the match. Local drawn rounds are replayed; online draws count as completed rounds, so every completed match has a winner.</li></ol></section>
 <details><summary>Rules & fairness</summary><p>Both players get 160 mL available and the same pour rate. The glass holds 120 mL. Only the current player sees the water level. Both overflow or equal valid amounts tie. No visible timer or volume during play. Only confirmed results count. Rounds have alternating starting players; local play needs no account. Online rooms require a configured server.</p></details>
-<section class="game-guide" aria-labelledby="questions"><h2 id="questions">Frequently asked questions</h2><details><summary>Can we play on the same phone?</summary><p>Yes. Two people share one phone, tablet or computer, taking one turn each per round. There is no app installation or sign-in.</p></details><details><summary>Who wins a round?</summary><p>Both confirmed amounts are revealed together. Higher volume without overflowing wins; if both overflow or pour equal valid amounts, replay the round.</p></details><details><summary>Is this a water sorting puzzle?</summary><p>No. It is a bottle pouring and catching challenge. Estimate your pour without seeing the amount, and confirm when ready.</p></details><details><summary>Can we play from different devices?</summary><p>Use a private room code when the online server is enabled. Otherwise play locally on the same device.</p></details></section>
+<section class="game-guide" aria-labelledby="questions"><h2 id="questions">Frequently asked questions</h2><details><summary>Can we play on the same phone?</summary><p>Yes. Two people share one phone, tablet or computer, taking one turn each per round. There is no app installation or sign-in.</p></details><details><summary>Who wins a round?</summary><p>Both confirmed amounts are revealed together. Higher volume without overflowing wins; if both overflow or pour equal valid amounts, the round is drawn. Online draws count as completed rounds; local games replay them.</p></details><details><summary>Is this a water sorting puzzle?</summary><p>No. It is a bottle pouring and catching challenge. Estimate your pour without seeing the amount, and confirm when ready.</p></details><details><summary>Can we play from different devices?</summary><p>Create a private room, select a 1,000 or 2,000 mL bottle, invite a friend, and start when both connect. Both pour at the same time on their own screens. Confirm to reveal both amounts; both players continue to the next round. Local play remains available.</p></details></section>
 <footer>Created by <a href="/">Shivam Mahajan</a> · <a href="/projects/">More projects</a></footer>
 </main>
+<dialog id="room-ready-dialog" aria-labelledby="room-ready-title"><h2 id="room-ready-title">Your friend joined!</h2><p id="room-ready-message"></p><div class="room-actions"><button type="button" id="room-start">Start match</button><button type="button" id="room-dialog-close">Close</button></div></dialog>
 <dialog id="replay-dialog" aria-label="Vertical match replay"><div id="replay-sheet"><span>POUR DUEL · FILL THE CUP</span><strong id="replay-title"></strong><div id="replay-bars"><div class="replay-cup"><div id="replay-blue" class="replay-liquid"></div></div><div class="replay-cup"><div id="replay-coral" class="replay-liquid"></div></div></div><span id="replay-amounts"></span><strong id="replay-score"></strong><span>shivammahajan.com/water-pouring-game/</span></div><div class="replay-controls"><button id="replay-toggle" type="button">Pause</button><button id="replay-close" type="button">Close</button></div></dialog>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
@@ -510,6 +512,7 @@ function sync(){
  $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+(active?'Private pour':result?'Locked':'Ready');
  $('clock').textContent='';$('time-track').hidden=true;
  $('moving-glass').checked=false;$('moving-glass').disabled=online.active||(!state.finished&&(state.round!==0||state.order!==0||t.phase!=='ready'));
+ $('bottle-volume').value=String(state.bottleCapacity??online.capacity);$('bottle-volume').disabled=online.active;
  $('round-count').value=String(state.totalRounds);$('round-count').disabled=$('moving-glass').disabled;
  $('glass-style').value=state.glassStyle;$('glass-style').disabled=$('moving-glass').disabled;
  $('bottle-style').value=state.bottleStyle;$('bottle-style').disabled=$('moving-glass').disabled;
@@ -517,7 +520,7 @@ function sync(){
  for(const id of ['remaining','caught','missed'])$(id).textContent='—';
  $('aim').disabled=true;$('pour').disabled=!active;$('pour').textContent=(online.active?online.pour:t.pouring)?'Pause pour':'Add water';
  $('pour').setAttribute('aria-pressed',String(online.active?online.pour:t.pouring));
- $('action').disabled=false;const actionLabel=state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
+ $('action').disabled=false;const actionLabel=online.active&&state.protocol===2?simActionLabel():state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
  let msg=state.finished?'Match complete':revealed?(w===null?'Round drawn · replay to decide':(w===0?'Blue':'Coral')+' wins this round'):result?'Pour locked. '+(online.active?'Next player is up.':'Pass the device.'):active?'Watch your water level. Confirm when ready.':'Your opponent’s amount stays hidden until both confirm.';
  $('target-strip').hidden=true;$('flight-note').hidden=true;
  $('handoff').hidden=!result&&!state.finished;
@@ -538,6 +541,7 @@ function sync(){
   $('round-tile'+r).classList.toggle('current',!state.finished&&r===t.round);
  }
  $('round-history').textContent=state.pours.filter(q=>q.every(v=>v!==null)).length+' of '+state.totalRounds+' rounds revealed';
+ if(online.active&&state.protocol===2)msg=syncSimultaneous(msg);
  msg=syncOnlineControls(msg);if($('message').textContent!==msg)$('message').textContent=msg;
  syncVessels();persistLocal();
 }
@@ -639,8 +643,9 @@ function draw(){
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
+ if(state.protocol===2&&!revealed&&['lobby','playing'].includes(state.roomStage))waterSurface(shape.poly,t.water/state.bottleCapacity,0,p,{x:shape.m.x,y:shape.m.y});
  drawGlassSprite(g);
- if(own){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/CAPACITY)},g,p);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=p.light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(g.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/CAPACITY)},g,p);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=p.light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(g.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
  if(revealed){
   // Show both filled vessels only after both commits. The two colors use identical scale.
   ctx.clearRect(0,0,W,H);drawPaper();
@@ -685,7 +690,7 @@ window.addEventListener('blur',clearInput);document.addEventListener('visibility
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),held=keys.has(k);keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&held)controlPour(false);});
 // Online mode is opt-in. The server owns time, trajectories, captures and round wins.
-const online={active:false,socket:null,code:'',token:'',seat:null,connected:[false,false],revision:-1,ticket:'',rtt:null,pingAt:0,aim:300,pour:false,lastSent:0,lastInput:'',attempt:0,retry:null,epoch:0,action:'create'};
+const online={capacity:1000,lobbyNotice:false,active:false,socket:null,code:'',token:'',seat:null,connected:[false,false],revision:-1,ticket:'',rtt:null,pingAt:0,aim:300,pour:false,lastSent:0,lastInput:'',attempt:0,retry:null,epoch:0,action:'create'};
 const roomAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 function normalizeRoomCode(raw){
  const s=String(raw??'').trim().toUpperCase();
@@ -725,6 +730,32 @@ function onlineFrame(now,elapsed){
  if(keys.has('ArrowRight')||keys.has('d'))online.aim=clamp(online.aim+260*elapsed,60,540);
  transmitInput(now);
 }
+function simActionLabel(){
+ const seat=online.seat,stage=state.roomStage;
+ return stage==='lobby'?'Start match':stage==='playing'?(state.locked[seat]?'Waiting for friend':'Confirm pour'):stage==='reveal'?(state.ready[seat]?'Waiting for friend':state.round===state.totalRounds-1?'Show match result':'Next round'):'Play again';
+}
+function syncSimultaneous(msg){
+ const seat=online.seat,stage=state.roomStage,locked=state.locked,ready=state.ready,both=online.connected.every(Boolean);
+ if(seat!==0&&seat!==1)return msg;
+ const opponent=1-seat;
+ for(let i=0;i<2;i++){
+  $('card'+i).classList.toggle('active',stage==='playing'&&!locked[i]);
+  $('turn-tag'+i).hidden=stage==='finished';
+  $('turn-tag'+i).textContent=stage==='playing'?(locked[i]?'Locked':i===seat?'Your pour':'Pouring privately'):stage==='reveal'?(ready[i]?'Ready':'Reviewing result'):i===seat?'You':'Friend';
+ }
+ $('turn-name').textContent=stage==='lobby'?'Room lobby':stage==='playing'?'Both players pour privately':stage==='reveal'?'Round result':'Match complete';
+ if(stage==='lobby'){$('handoff').hidden=true;msg=both?(seat===0?'Your friend joined. Start the match when ready.':'Waiting for the host to start.'):'Share the room with a friend.';}
+ if(stage==='playing'&&locked[seat]){$('handoff-title').textContent='Your pour locked';$('handoff-detail').textContent='Waiting for your friend to confirm.';msg='Your amount stays private until both confirm.';}
+ else if(stage==='playing')msg=locked[opponent]?'Friend has confirmed. Finish your own pour.':'Pour on your own screen, then confirm.';
+ if(stage==='reveal')msg=ready[seat]?'Ready. Waiting for your friend.':ready[opponent]?'Your friend is ready. Review the amounts, then continue.':'Review both amounts, then continue when ready.';
+ const dialog=$('room-ready-dialog');
+ if(stage==='lobby'&&both&&!online.lobbyNotice){
+  online.lobbyNotice=true;$('room-ready-message').textContent=seat===0?'Both players are connected. Start when ready.':'You joined the room. The host will start the match.';
+  $('room-start').hidden=seat!==0;if(dialog.showModal&&!dialog.open)dialog.showModal();
+ }
+ if(stage!=='lobby'&&dialog.open)dialog.close();
+ return msg;
+}
 function syncOnlineControls(msg){
  $('room-create').disabled=online.active||!endpoint();$('room-join').disabled=online.active||!endpoint();$('room-code').readOnly=online.active;
  $('room-latency').hidden=!online.active||online.rtt===null;
@@ -736,12 +767,20 @@ function syncOnlineControls(msg){
  $('aim').value=String(can?online.aim:t.aim);
  $('pour').textContent=(can?online.pour:t.pouring)?'Pause pour':'Add water';
  $('pour').setAttribute('aria-pressed',String(can?online.pour:t.pouring));
+ if(state.protocol===2){
+  const seat=online.seat,stage=state.roomStage;
+  $('action').disabled=!connected||(stage==='lobby'||stage==='finished'?seat!==0:stage==='playing'?state.locked[seat]:stage==='reveal'?state.ready[seat]:true);
+  $('room-start').disabled=!connected||seat!==0||stage!=='lobby';
+  if(!connected)msg='Waiting for both players to connect.';
+  $('room-copy').disabled=online.seat===null;$('room-share').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
+ }
  $('action').disabled=!connected||(state.finished?online.seat!==0:online.seat!==t.player||!['ready','playing','result'].includes(t.phase));if(state.finished&&online.seat===1&&connected)msg='Waiting for the host to start the rematch.';
  if(!connected)msg=online.seat===null?'Connecting to room…':'Waiting for both players to connect.';
  else if(!state.finished&&online.seat!==t.player&&t.phase!=='result')msg='Waiting for Player '+(t.player+1)+' · '+(t.phase==='playing'?'Private pouring':t.phase==='settling'?'Settling':'Ready');
  $('room-copy').disabled=online.seat===null;$('room-share').disabled=online.seat===null;$('room-leave').disabled=false;return msg;
 }
 function leaveRoom(notice='Local play ready.'){
+ if($('room-ready-dialog').open)$('room-ready-dialog').close();online.lobbyNotice=false;
  visualPrevious=null;online.epoch++;clearTimeout(online.retry);online.retry=null;
  const s=online.socket;online.active=false;online.socket=null;online.seat=null;online.connected=[false,false];online.revision=-1;online.ticket='';online.rtt=null;online.pour=false;online.lastInput='';
  try{s?.close(1000,'Left room');}catch{}
@@ -752,7 +791,7 @@ function connectRoom(action,code){
  if(!url){roomStatus('Online play is not deployed yet. You can still play locally.');return;}
  if(!/^[A-Z2-9]{10}$/.test(code)){roomStatus('Enter a valid 10-character room code.');return;}
  if(online.active)leaveRoom();
- online.active=true;online.code=code;online.action=action;online.token=action==='create'?sessionToken():roomToken(code)||sessionToken();
+ online.lobbyNotice=false;online.active=true;online.code=code;online.action=action;online.token=action==='create'?sessionToken():roomToken(code)||sessionToken();
  if(action!=='create'&&roomToken(code))online.action='resume';
  online.seat=null;online.connected=[false,false];online.revision=-1;online.ticket='';online.rtt=null;online.pingAt=0;online.attempt=0;online.pour=false;online.aim=300;online.lastInput='';
  $('room-code').value=code;$('room-leave').disabled=false;
@@ -760,7 +799,7 @@ function connectRoom(action,code){
  function open(){
   if(!online.active||online.epoch!==epoch)return;
   roomStatus('Connecting to '+code+'…');const socket=new WebSocket(url+'/room/'+code);online.socket=socket;
-  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle,bottleStyle:state.bottleStyle,totalRounds:state.totalRounds});});
+  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',protocol:2,bottleCapacity:online.capacity,action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle,bottleStyle:state.bottleStyle,totalRounds:state.totalRounds});});
   socket.addEventListener('message',e=>{
    if(online.socket!==socket||online.epoch!==epoch)return;
    let m;try{m=JSON.parse(e.data);}catch{return;}
@@ -770,10 +809,12 @@ function connectRoom(action,code){
    if(m.type==='pong'&&Number.isFinite(m.sent)){online.rtt=Math.round(Math.max(0,performance.now()-m.sent));return;}
    if(m.type==='error'){roomStatus(String(m.message));if(online.seat===null){leaveRoom(String(m.message));}return;}
    if(m.type!=='state'||!m.game?.turn||!Array.isArray(m.connected)||!Number.isInteger(m.revision)||m.revision<online.revision)return;
+   if(m.game.protocol!==2){leaveRoom('This room uses an older game version. Refresh and create a new room.');return;}
    const old=state.turn,turn=m.game.turn;
    if(old.player!==turn.player||old.round!==turn.round||old.phase!==turn.phase||!online.connected.every(Boolean)||!m.connected.every(Boolean)){
     keys.clear();dragging=null;online.aim=turn.aim;online.pour=false;online.lastInput='';
    }
+   if(!turn.pouring&&online.pour&&turn.water===0)online.pour=false;
    visualPrevious=online.revision<0?null:state.turn;visualAt=performance.now();online.revision=m.revision;online.ticket=typeof m.ticket==='string'?m.ticket:'';online.connected=m.connected;state=m.game;
    roomStatus('Room '+code+' · You are Player '+(online.seat+1)+' · '+(m.connected.every(Boolean)?'Both players connected':'Waiting for friend'));
    sync();
@@ -787,6 +828,8 @@ function connectRoom(action,code){
  }
  open();
 }
+$('bottle-volume').addEventListener('change',e=>{if(!online.active&&[1000,2000].includes(Number(e.target.value)))online.capacity=Number(e.target.value);});
+$('room-start').addEventListener('click',()=>sendRoom({type:'next'}));$('room-dialog-close').addEventListener('click',()=>$('room-ready-dialog').close());
 $('room-create').addEventListener('click',()=>{if(!online.active)connectRoom('create',randomCode());});
 function joinFromField(){if(online.active)return;connectRoom('join',normalizeRoomCode($('room-code').value));}
 $('room-join').addEventListener('click',joinFromField);

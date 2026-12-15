@@ -49,17 +49,17 @@ try{
  });
  const pages=await Promise.all(contexts.map(c=>c.newPage())),[p1,p2]=pages,url=remote?'https://shivammahajan.com/water-pouring-game/':'http://127.0.0.1:8890/water-pouring-game/';
  for(const [peer,page] of pages.entries()){page.on('pageerror',e=>errors.push(e.message));page.on('websocket',ws=>{if(!ws.url().startsWith(socket+'/room/'))return;ws.on('framesent',f=>{wire[peer].sent++;wire[peer].sentBytes+=Buffer.byteLength(f.payload);});ws.on('framereceived',f=>{wire[peer].received++;wire[peer].receivedBytes+=Buffer.byteLength(f.payload);try{const m=JSON.parse(f.payload);if(m.type==='state'){packets.push(m);perPeer[peer].push(m);}}catch{}});});await page.goto(url);assert.equal(await page.locator('meta[name="pour-duel-socket"]').getAttribute('content'),socket);await page.waitForFunction(()=>['asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id)?.naturalWidth>0));await page.locator('#online-lobby summary').click();}
- await p1.locator('#round-count').selectOption(String(rounds));await p1.locator('#glass-style').selectOption('faceted');await p1.locator('#bottle-style').selectOption('prism');
+ const capacity=rounds%4===1?2000:1000;await p1.locator('#bottle-volume').selectOption(String(capacity));await p1.locator('#round-count').selectOption(String(rounds));await p1.locator('#glass-style').selectOption('faceted');await p1.locator('#bottle-style').selectOption('prism');
  await p1.locator('#room-create').click();await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
  const code=await p1.locator('#room-code').inputValue();assert.match(code,/^[A-Z2-9]{10}$/);
  await p1.evaluate(()=>Object.defineProperty(navigator,'share',{configurable:true,value:async data=>{window.sharePayload=data;}}));await p1.locator('#room-share').click();await p1.waitForFunction(()=>!!window.sharePayload);
  const invite=new URL((await p1.evaluate(()=>window.sharePayload)).url);assert.equal(invite.searchParams.get('room'),code);assert.deepEqual([...invite.searchParams.keys()],['room']);
  await p2.goto(invite.href);
- for(const page of pages){await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await page.locator('#glass-style').inputValue(),'faceted');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#round-count').isDisabled(),true);await page.locator('#online-lobby summary').click();}
+ for(const page of pages){await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await page.locator('#glass-style').inputValue(),'faceted');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#round-count').isDisabled(),true);assert.equal(await page.locator('#bottle-volume').inputValue(),String(capacity));assert.equal(await page.locator('#bottle-volume').isDisabled(),true);await page.locator('#room-ready-dialog').waitFor();}
  // A third unauthenticated seat must not gain access to the full room.
  const third=await p1.evaluate(({socket,code})=>new Promise((resolve,reject)=>{
   const ws=new WebSocket(socket+'/room/'+code),timer=setTimeout(()=>{ws.close();reject(Error('Third seat timeout'));},10000);
-  ws.onopen=()=>ws.send(JSON.stringify({type:'hello',action:'join',token:'Z'.repeat(43)}));
+  ws.onopen=()=>ws.send(JSON.stringify({type:'hello',protocol:2,action:'join',token:'Z'.repeat(43)}));
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.type==='error'){clearTimeout(timer);ws.close();resolve(m.message);}else if(m.type==='welcome'||m.type==='state'){clearTimeout(timer);ws.close();resolve('UNAUTHORIZED ACCESS');}};
   ws.onerror=()=>{clearTimeout(timer);reject(Error('Unexpected socket error'));};
  }),{socket,code});assert.match(third,/room full/i);
@@ -70,57 +70,55 @@ try{
    assert.equal(await page.evaluate(({socket,code})=>new Promise(resolve=>{const ws=new WebSocket(socket+'/room/'+code),timer=setTimeout(()=>{ws.close();resolve(false);},10000);ws.onopen=()=>{clearTimeout(timer);ws.close();resolve(false);};ws.onerror=()=>{clearTimeout(timer);resolve(true);};}),{socket,code}),true,'Unexpected origin accepted');
   }finally{await rejected.close();}
  }
- await p1.screenshot({path:folder+'/01-room.png',fullPage:true});
- for(let i=0;i<2*rounds;i++){
-  const seat=(Math.floor(i/2)+i%2)%2,p=pages[seat],other=pages[1-seat],label='Start Player '+(seat+1);
-  for(const page of pages)await page.waitForFunction(label=>document.getElementById('action').textContent===label,label);
-  assert.equal(await other.locator('#action').isDisabled(),true);
-  await p.locator('#action').click();for(const page of pages)await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
-  assert.equal(await other.locator('#pour').isDisabled(),true);assert.equal(await other.locator('#action').isDisabled(),true);
-  await Promise.all(pages.map(settled));const ownBefore=await glassPixels(p),otherBefore=await glassPixels(other);
-  await p.locator('#pour').click();
-  if(i===0&&!published){
-   // Actual socket disconnect via document navigation, not a mocked WebSocket.
-   await p.waitForTimeout(350);
-   const before=perPeer[seat].filter(m=>m.game.turn.phase==='playing'&&m.game.turn.player===seat).at(-1);
-   assert.ok(before&&before.game.turn.caught>0,'Expected an active pour before disconnect');
-   await p.goto('about:blank');
-   await other.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Waiting for friend'));
-   assert.equal(await other.locator('#action').isDisabled(),true);
-   await p.waitForTimeout(1100);
-   const boundary=perPeer[seat].length;
-   await p.goto(invite.href);
-   for(const page of pages)await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
-   await p.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
-   assert.equal(await p.locator('#pour').textContent(),'Add water');
-   const restored=perPeer[seat].slice(boundary).filter(m=>m.game.turn.phase==='playing'&&m.game.turn.player===seat).at(-1);
-   assert.ok(restored,'Missing recovered active-turn state');
-   assert.equal(restored.game.turn.pouring,false,'Reconnect must not resume flow');
-   assert.ok(restored.game.turn.caught>=before.game.turn.caught&&restored.game.turn.caught<=120);
-   const pausedAmount=restored.game.turn.caught+restored.game.turn.missed;
-   await Promise.all(pages.map(settled));const pausedPixels=await glassPixels(p);
-   await p.waitForTimeout(1100);await settled(p);
-   assert.deepEqual(await glassPixels(p),pausedPixels,'Idle recovered glass must remain unchanged');
-   interruptedPour={before:before.game.turn.caught+before.game.turn.missed,restored:pausedAmount,paused:true,opponentDisabled:true};
-   await p.screenshot({path:folder+'/active-disconnect-recovered.png',animations:'disabled'});
-  }else{await p.waitForTimeout(i%2===0?350:1200);await p.locator('#pour').click();}
-  await p.waitForTimeout(150);await Promise.all(pages.map(settled));
-  assert.notDeepEqual(await glassPixels(p),ownBefore,'Own glass pixels must change as water is added');assert.deepEqual(await glassPixels(other),otherBefore,'Opponent glass pixels must not reveal live pour');
-  if(i===0){await p.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await other.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
-  assert.equal(await p.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await other.locator('#play').getAttribute('data-own-pour'),'false');for(const page of pages){assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#reveal').isVisible(),false);}
-  await p.locator('#action').click();const next=i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round';
-  for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,next);assert.equal(await page.locator('#reveal').isVisible(),i%2===1);}
-  if(i%2===1){await p.waitForTimeout(850);await p.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));}
-  await p.screenshot({path:folder+'/turn-'+i+'.png',fullPage:true,animations:'disabled'});
-  if(i%2===0){const locked=await p.locator('#volume'+seat).textContent();assert.match(locked,/\d+ mL.*locked/);assert.equal(await other.locator('#volume'+seat).textContent(),'Hidden until reveal');if(i===0&&interruptedPour){assert.equal(Number(locked.match(/\d+/)[0]),interruptedPour.restored,'No water may accrue after reconnect');}}
-  if(i===0){await p2.goto(url+'?room='+code);await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await p2.locator('#reveal').isVisible(),false);}
-  await p.locator('#action').click();
+ await p1.screenshot({path:folder+'/01-room.png',animations:'disabled'});
+ assert.equal(await p2.locator('#room-start').isVisible(),false);assert.equal(await p1.locator('#pour').isDisabled(),true);
+ await p1.locator('#room-start').click();
+ for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#room-ready-dialog').isVisible(),false);assert.equal(await page.locator('#pour').isDisabled(),false);}
+ for(let i=0;i<rounds;i++){
+  for(const [seat,page] of pages.entries()){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await page.locator('#pour').isDisabled(),false);assert.equal(await page.locator('#reveal').isVisible(),false);const m=perPeer[seat].at(-1);assert.equal(m.game.turn.water,capacity);}
+  await Promise.all(pages.map(settled));
+  if(i!==1){
+   const ownBefore=await glassPixels(p1),otherBefore=await glassPixels(p2);
+   await p1.locator('#pour').click();await p1.waitForTimeout(350);
+   await p1.locator('#pour').click();await p1.waitForTimeout(150);await Promise.all(pages.map(settled));
+   assert.notDeepEqual(await glassPixels(p1),ownBefore,'Owner glass must fill');assert.deepEqual(await glassPixels(p2),otherBefore,'Other glass must remain unchanged');
+   if(i===0){await p1.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await p2.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
+   // Both players pour at the same time, each on their own screen.
+   await Promise.all(pages.map(page=>page.locator('#pour').click()));
+   await Promise.all(pages.map(page=>page.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour')));
+   await p1.waitForTimeout(350);await p1.locator('#pour').click();
+   if(i===0&&!published){
+    const before=perPeer[1].at(-1);assert.ok(before.game.turn.caught>0);
+    await p2.goto('about:blank');await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Waiting for friend'));assert.equal(await p1.locator('#action').isDisabled(),true);
+    await p1.waitForTimeout(1100);await p2.goto(invite.href);
+    for(const page of pages)await page.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));
+    const restored=perPeer[1].at(-1);assert.equal(restored.game.turn.pouring,false);assert.ok(restored.game.turn.caught>=before.game.turn.caught);
+    interruptedPour={before:before.game.turn.caught,restored:restored.game.turn.caught,paused:true};
+    await p2.locator('#pour').click();
+   }
+   await p2.waitForTimeout(650);
+   await p2.locator('#pour').click();
+  }
+  // Round two uses two zero pours to guarantee a draw, which must advance normally.
+  await p1.locator('#action').click();await p1.waitForFunction(()=>document.getElementById('action').textContent==='Waiting for friend');
+  assert.equal(await p1.locator('#action').isDisabled(),true);assert.equal(await p2.locator('#action').isDisabled(),false);
+  for(const page of pages)assert.equal(await page.locator('#reveal').isVisible(),false);
+  assert.match(await p1.locator('#volume0').textContent(),/\d+ mL.*locked/);assert.equal(await p2.locator('#volume0').textContent(),'Hidden until reveal');
+  await p2.locator('#action').click();const label=i===rounds-1?'Show match result':'Next round';
+  for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,label);assert.equal(await page.locator('#reveal').isVisible(),true);for(const seat of [0,1])assert.match(await page.locator('#reveal-amount'+seat).textContent(),/\d+ mL/);if(i===1)assert.equal(await page.locator('#reveal').getAttribute('data-effect'),'draw');}
+  await p1.waitForTimeout(850);await p1.screenshot({path:folder+'/round-'+i+'.png',animations:'disabled'});
+  await p1.locator('#action').click();await p1.waitForFunction(()=>document.getElementById('action').textContent==='Waiting for friend');
+  assert.equal(await p1.locator('#action').isDisabled(),true);assert.equal(await p2.locator('#action').textContent(),label);await p2.locator('#action').click();
  }
  for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');}
  assert.ok(packets.length>0);
- const final=packets.filter(m=>m.game.finished).at(-1);assert.ok(final,'Authoritative final state missing');assert.equal(final.game.pours.length,rounds);for(const states of perPeer){const peerFinal=states.filter(m=>m.game.finished).at(-1);assert.ok(peerFinal,'Peer did not receive authoritative final state');assert.deepEqual(peerFinal.game.pours,final.game.pours);assert.deepEqual(peerFinal.game.wins,final.game.wins);assert.equal(peerFinal.ticket,final.ticket);}assert.ok(final.game.pours.every(pair=>pair.every(Number.isInteger)));for(const page of pages){for(const i of [0,1])assert.equal(await page.locator('#score'+i).textContent(),String(final.game.wins[i]));assert.equal(await page.locator('#reveal').getAttribute('data-effect'),final.game.wins[0]===final.game.wins[1]?'draw':final.game.wins[0]>final.game.wins[1]?'blue':'coral');}
- for(const [seat,states] of perPeer.entries()){assert.ok(states.some(m=>m.game.turn.player===seat&&m.game.turn.phase==='playing'&&m.game.turn.caught>0),'Own live pour not received');for(const m of states){const g=m.game,t=g.turn;if(g.pours[t.round].some(v=>v===null)){assert.deepEqual(g.pours[t.round],[null,null]);assert.deepEqual(g.roundResults[t.round],[null,null]);if(t.player!==seat){assert.equal(t.water,160);assert.equal(t.caught,0);assert.equal(t.missed,0);assert.equal(t.t,0);assert.equal(t.pouring,false);}}}}assert.equal(final.game.wins[0]+final.game.wins[1],rounds);assert.notEqual(final.game.wins[0],final.game.wins[1]);
+ const final=packets.filter(m=>m.game.finished).at(-1);assert.ok(final,'Authoritative final state missing');assert.equal(final.game.pours.length,rounds);for(const states of perPeer){const peerFinal=states.filter(m=>m.game.finished).at(-1);assert.ok(peerFinal,'Peer did not receive authoritative final state');assert.deepEqual(peerFinal.game.pours,final.game.pours);assert.deepEqual(peerFinal.game.wins,final.game.wins);assert.equal(peerFinal.game.roomStage,'finished');}assert.ok(final.game.pours.every(pair=>pair.every(Number.isInteger)));for(const page of pages){for(const i of [0,1])assert.equal(await page.locator('#score'+i).textContent(),String(final.game.wins[i]));assert.equal(await page.locator('#reveal').getAttribute('data-effect'),final.game.wins[0]===final.game.wins[1]?'draw':final.game.wins[0]>final.game.wins[1]?'blue':'coral');}
+ for(const [seat,states] of perPeer.entries()){
+  assert.ok(states.some(m=>m.game.turn.phase==='playing'&&m.game.turn.caught>0));
+  for(const m of states){const g=m.game,t=g.turn;assert.equal(t.player,seat);assert.equal(t.water+t.caught+t.missed,capacity);assert.equal(g.bottleCapacity,capacity);assert.equal('turns' in g,false);assert.equal('sealed' in g,false);if(g.roomStage==='playing'){assert.deepEqual(g.pours[g.round],[null,null]);assert.deepEqual(g.roundResults[g.round],[null,null]);if(!g.locked[seat])assert.equal(g.privatePour,null);}}
+ }
+ assert.deepEqual(final.game.pours[1],[0,0]);assert.ok(final.game.wins[0]+final.game.wins[1]<rounds);
  for(const page of pages)await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));
- await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
- await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
+ await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
+ await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,bottleCapacity:capacity,simultaneous:true,drawAdvances:true,readyBarrier:true,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
 }finally{if(guestBrowser&&guestBrowser!==browser)await guestBrowser.close();await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}

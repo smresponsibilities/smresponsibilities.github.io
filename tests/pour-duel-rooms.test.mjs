@@ -1,5 +1,5 @@
 import vm from 'node:vm';import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
-import {Room,ROOM_TTL} from '../server/pour-duel/room.mjs';import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
+import {Room,ROOM_TTL,SimultaneousRoom} from '../server/pour-duel/room.mjs';import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
 const both=[true,true],tokens=['A','B','C'].map(c=>c.repeat(43));
 function setup(){const r=new Room(undefined,1000);r.hello({action:'create',token:tokens[0]},1000);r.hello({action:'join',token:tokens[1]},1000);return r;}
 const cmd=(r,seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(),...fields},both,1001);
@@ -41,4 +41,47 @@ test('Worker pauses its timer and never broadcasts private tick cadence to the o
  await command(0,'input',{pour:true});await advance(4);assert.ok(worker.room.game.state.turn.caught>amount);
  await advance(40);assert.equal(timers.size,0,'lost heartbeat expires flow and settles tilt');
  const after=worker.room.game.state.turn.caught;await command(0,'confirm');assert.equal(worker.room.game.state.pours[0][0],after);assert.ok(peers[1].messages.length>before);
+});
+
+
+test('simultaneous private rooms enforce lobby start, capacity, sealed reveals, ready barrier and rematch',()=>{
+ for(const capacity of [1000,2000])for(const n of [3,5,7,9]){
+  let r=new SimultaneousRoom(undefined,1000);
+  r.hello({protocol:2,action:'create',token:tokens[0],totalRounds:n,bottleCapacity:capacity},1000);
+  r.hello({protocol:2,action:'join',token:tokens[1],totalRounds:9,bottleCapacity:capacity===1000?2000:1000},1000);
+  const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(seat),...fields},both,1001);
+  assert.equal(r.bottleCapacity,capacity);assert.equal(r.totalRounds,n);
+  assert.throws(()=>cmd(1,'next'),/Host/);assert.throws(()=>cmd(0,'input',{pour:true}),/Invalid/);
+  assert.throws(()=>r.acceptCommand(0,{type:'next',ticket:r.ticket(0)},[true,false],1001),/Both/);
+  cmd(0,'next');assert.equal(r.stage,'playing');
+  for(let round=0;round<n;round++){
+   for(const seat of [0,1])assert.equal(r.turns[seat].water,capacity);
+   const old=r.ticket(0);
+   cmd(0,'input',{pour:true});cmd(1,'input',{pour:true});r.tick(100);
+   assert.equal(r.turns[0].caught,40);assert.equal(r.turns[1].caught,40);
+   if(round%3===0){cmd(0,'input',{pour:false});r.tick(100);}
+   else if(round%3===1){cmd(1,'input',{pour:false});r.tick(100);}
+   const amount=r.turns.map(x=>capacity-x.water);
+   cmd(0,'confirm');assert.equal(r.stage,'playing');
+   assert.deepEqual(r.snapshot(both,1).game.pours[round],[null,null]);assert.equal(r.snapshot(both,1).game.privatePour,null);
+   assert.equal(r.snapshot(both,0).game.privatePour,amount[0]);assert.equal(r.snapshot(both,1).game.turn.player,1);
+   assert.throws(()=>r.acceptCommand(0,{type:'confirm',ticket:old},both,1002),/Stale/);
+   r=new SimultaneousRoom(structuredClone(r.save()),1002);assert.equal(r.turns[1].pouring,false);
+   cmd(1,'confirm');assert.equal(r.stage,'reveal');
+   for(const seat of [0,1])assert.deepEqual(r.snapshot(both,seat).game.pours[round],amount);
+   cmd(0,'next');assert.equal(r.stage,'reveal');assert.equal(r.round,round);
+   assert.throws(()=>cmd(0,'next'),/Already ready/);cmd(1,'next');
+   assert.equal(r.stage,round===n-1?'finished':'playing');
+  }
+  assert.equal(r.wins[0],Math.floor((n+1)/3));assert.equal(r.wins[1],Math.floor((n+2)/3));
+  const stale=r.ticket(0);cmd(0,'next');assert.equal(r.stage,'playing');assert.equal(r.turns[0].water,capacity);assert.deepEqual(r.wins,[0,0]);assert.notEqual(r.ticket(0),stale);
+ }
+});
+test('simultaneous bottle limits, own volume conservation, and overflow draws',()=>{
+ for(const bad of [0,160,999,1001,2001,'1000',false]){const r=new SimultaneousRoom(undefined,1000);assert.throws(()=>r.hello({protocol:2,action:'create',token:tokens[0],bottleCapacity:bad},1000),/Invalid/);}
+ const r=new SimultaneousRoom(undefined,1000);r.hello({protocol:2,action:'create',token:tokens[0],bottleCapacity:1000},1000);r.hello({protocol:2,action:'join',token:tokens[1]},1000);
+ const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(seat),...fields},both,1001);
+ cmd(0,'next');for(const seat of [0,1])cmd(seat,'input',{pour:true});r.tick(6000);
+ for(const seat of [0,1]){const x=r.turns[seat];assert.equal(x.water,0);assert.equal(x.caught,120);assert.equal(x.missed,880);assert.equal(x.water+x.caught+x.missed,1000);assert.equal(x.pouring,false);cmd(seat,'confirm');}
+ assert.deepEqual(r.pours[0],[1000,1000]);assert.deepEqual(r.wins,[0,0]);
 });

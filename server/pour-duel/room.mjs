@@ -44,3 +44,84 @@ export class Room {
  acceptCommand(seat,m,connected,now){if(m?.ticket!==this.ticket())throw Error('Stale turn');this.command(seat,m,connected,now);}
  snapshot(connected,seat=null){return {type:'state',revision:this.revision,ticket:this.ticket(),connected,game:this.game.publicGame(seat)};}
 }
+
+
+// Version 2 uses independent private simulations and a shared round barrier.
+const CUP=120,FLOW=48;
+export class SimultaneousRoom {
+ constructor(saved,now=Date.now()){
+  this.protocol=2;this.players=saved?.players??[null,null];this.revision=saved?.revision??0;this.generation=saved?.generation??0;this.expires=saved?.expires??now+ROOM_TTL;
+  this.totalRounds=saved?.totalRounds??3;this.bottleCapacity=saved?.bottleCapacity??1000;this.glassStyle=saved?.glassStyle??'tapered';this.bottleStyle=saved?.bottleStyle??'slender';
+  this.resetMatch();if(saved){for(const k of ['stage','round','pours','wins','turns','sealed','ready'])this[k]=structuredClone(saved[k]);this.pauseAll();}
+ }
+ newTurn(seat,phase){return {...createPhysics().state.turn,round:this.round,player:seat,phase,water:this.bottleCapacity};}
+ resetMatch(){this.stage='lobby';this.round=0;this.wins=[0,0];this.pours=Array.from({length:this.totalRounds},()=>[null,null]);this.sealed=[null,null];this.ready=[false,false];this.turns=[this.newTurn(0,'ready'),this.newTurn(1,'ready')];}
+ beginRound(){this.stage='playing';this.sealed=[null,null];this.ready=[false,false];this.turns=[this.newTurn(0,'playing'),this.newTurn(1,'playing')];}
+ save(){return {protocol:2,players:this.players,revision:this.revision,generation:this.generation,expires:this.expires,totalRounds:this.totalRounds,bottleCapacity:this.bottleCapacity,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,stage:this.stage,round:this.round,pours:this.pours,wins:this.wins,turns:this.turns,sealed:this.sealed,ready:this.ready};}
+ hello(msg,now){
+  if(msg?.protocol!==2||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(msg.token))throw Error('Invalid room credentials or protocol');
+  if(now>=this.expires)throw Error('Room expired');
+  let seat=this.players.indexOf(msg.token);
+  if(seat===-1){
+   if(msg.action==='resume')throw Error('Session expired');
+   if(msg.action==='create'){
+    if(this.players[0])throw Error('Room already exists');
+    if(![3,5,7,9].includes(msg.totalRounds??3)||![1000,2000].includes(msg.bottleCapacity??1000))throw Error('Invalid round count or bottle capacity');
+    if(msg.glassStyle!==undefined&&!['cylinder','tapered','faceted','fluted','coupe','round'].includes(msg.glassStyle))throw Error('Invalid glass style');
+    if(msg.bottleStyle!==undefined&&!['slender','bulb','angular','teardrop','prism','flask'].includes(msg.bottleStyle))throw Error('Invalid bottle style');
+    this.totalRounds=msg.totalRounds??3;this.bottleCapacity=msg.bottleCapacity??1000;this.glassStyle=msg.glassStyle??'tapered';this.bottleStyle=msg.bottleStyle??'slender';this.resetMatch();seat=0;
+   }else{if(!this.players[0])throw Error('Room not found');if(this.players[1])throw Error('Room full');seat=1;}
+   this.players[seat]=msg.token;
+  }
+  this.expires=now+ROOM_TTL;this.revision++;return seat;
+ }
+ ticket(seat){return [2,this.generation,this.round,this.stage,seat,this.sealed[seat]!==null?1:0,this.ready[seat]?1:0].join(':');}
+ acceptCommand(seat,m,connected,now){
+  if(![0,1].includes(seat)||!this.players[seat]||!connected.every(Boolean))throw Error('Both players must be connected');
+  if(m?.ticket!==this.ticket(seat))throw Error('Stale turn');
+  const t=this.turns[seat];
+  if(m.type==='next'){
+   if(this.stage==='lobby'||this.stage==='finished'){
+    if(seat!==0)throw Error('Host starts match');
+    if(this.stage==='finished'){this.generation++;this.resetMatch();}
+    this.beginRound();
+   }else if(this.stage==='reveal'){
+    if(this.ready[seat])throw Error('Already ready');
+    this.ready[seat]=true;
+    if(this.ready.every(Boolean)){
+     if(this.round+1===this.totalRounds)this.stage='finished';
+     else{this.generation++;this.round++;this.beginRound();}
+    }
+   }else throw Error('Both players must confirm first');
+  }else if(m.type==='input'){
+   if(this.stage!=='playing'||this.sealed[seat]!==null||typeof m.pour!=='boolean'||Object.hasOwn(m,'aim'))throw Error('Invalid private pour');
+   const on=m.pour&&t.water>0;if(on&&!t.pouring)t.burst++;t.pouring=on;
+  }else if(m.type==='confirm'){
+   if(this.stage!=='playing'||this.sealed[seat]!==null)throw Error('Already confirmed or not playing');
+   t.pouring=false;t.tilt=0;t.phase='result';this.sealed[seat]=this.bottleCapacity-t.water;
+   if(this.sealed.every(Number.isInteger)){
+    const p=this.sealed.slice();this.pours[this.round]=p;
+    const valid=p.map(n=>n<=CUP);const winner=valid[0]!==valid[1]?(valid[0]?0:1):!valid[0]||p[0]===p[1]?null:p[0]>p[1]?0:1;
+    if(winner!==null)this.wins[winner]++;this.stage='reveal';
+   }
+  }else throw Error('Unsupported message');
+  this.expires=now+ROOM_TTL;this.revision++;
+ }
+ activeSeats(){return this.stage==='playing'?[0,1].filter(i=>this.sealed[i]===null&&(this.turns[i].pouring||this.turns[i].tilt>.002)):[];}
+ pauseAll(){let changed=false;for(const t of this.turns){if(t.pouring||t.tilt){changed=true;t.pouring=false;t.tilt=0;}}if(changed)this.revision++;}
+ tick(steps){
+  const active=this.activeSeats();
+  for(const i of active){const t=this.turns[i];for(let k=0;k<steps;k++){
+   t.t+=STEP_SECONDS;t.tilt+=((t.pouring?1:0)-t.tilt)*Math.min(1,STEP_SECONDS*12);
+   if(t.pouring&&t.water>0){t.credit+=FLOW*STEP_SECONDS;while(t.credit>=1-1e-9&&t.water>0){t.credit=Math.max(0,t.credit-1);t.water--;if(t.caught<CUP)t.caught++;else t.missed++;}if(t.water===0)t.pouring=false;}
+  }if(!t.pouring&&t.tilt<=.002)t.tilt=0;}
+  if(active.length&&steps)this.revision++;
+ }
+ snapshot(connected,seat=null){
+  const t=[0,1].includes(seat)?structuredClone(this.turns[seat]):this.newTurn(0,'ready');
+  const pairs=this.pours.map(p=>p.slice()),results=pairs.map(p=>p.map(n=>n===null?null:n>CUP?0:n));
+  const scores=[0,0];for(const p of results)for(let i=0;i<2;i++)scores[i]+=p[i]??0;
+  const game={protocol:2,roomStage:this.stage,bottleCapacity:this.bottleCapacity,totalRounds:this.totalRounds,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,moving:false,round:this.round,order:['reveal','finished'].includes(this.stage)?1:0,finished:this.stage==='finished',pours:pairs,roundResults:results,scores,wins:this.wins.slice(),turn:t,locked:this.sealed.map(Number.isInteger),ready:this.ready.slice(),privatePour:[0,1].includes(seat)?this.sealed[seat]:null};
+  return {type:'state',revision:this.revision,ticket:this.ticket(seat),connected,game};
+ }
+}

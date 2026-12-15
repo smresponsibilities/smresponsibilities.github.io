@@ -1,9 +1,9 @@
 import {DurableObject} from 'cloudflare:workers';
-import {Room,ROOM_TTL} from './room.mjs';
+import {Room,ROOM_TTL,SimultaneousRoom} from './room.mjs';
 const allowed=(request,env)=>String(env.ALLOWED_ORIGINS||'https://shivammahajan.com').split(',').map(s=>s.trim()).includes(request.headers.get('Origin'));
 export default {async fetch(request,env){
  const u=new URL(request.url);
- if(u.pathname==='/health')return Response.json({ok:true,protocol:1,release:env.RELEASE_ID||null},{headers:{'Cache-Control':'no-store'}});
+ if(u.pathname==='/health')return Response.json({ok:true,protocol:1,supportedProtocols:[1,2],release:env.RELEASE_ID||null},{headers:{'Cache-Control':'no-store'}});
  const match=u.pathname.match(/^\/room\/([A-Z2-9]{10})$/);
  if(!match||request.headers.get('Upgrade')?.toLowerCase()!=='websocket')return new Response('Not found',{status:404});
  if(!allowed(request,env))return new Response('Forbidden',{status:403});
@@ -16,13 +16,14 @@ export default {async fetch(request,env){
 }};
 export class PourRoom extends DurableObject {
  constructor(ctx,env){
-  super(ctx,env);this.timer=null;this.lastInputAt=0;this.lastCheckpoint=0;this.last=0;this.carry=0;this.room=null;this.saveChain=Promise.resolve();
-  ctx.blockConcurrencyWhile(async()=>{this.room=new Room(await ctx.storage.get('room'));this.room.game.state.turn.tilt=0;});
+  super(ctx,env);this.timer=null;this.lastInputAt=0;this.seatInputAt=[0,0];this.lastCheckpoint=0;this.last=0;this.carry=0;this.room=null;this.saveChain=Promise.resolve();
+  ctx.blockConcurrencyWhile(async()=>{const saved=await ctx.storage.get('room');this.room=saved?.protocol===2?new SimultaneousRoom(saved):new Room(saved);if(this.room.protocol!==2)this.room.game.state.turn.tilt=0;});
  }
  peers(){return this.ctx.getWebSockets().filter(s=>s.readyState===1&&Number.isInteger(s.deserializeAttachment()?.seat));}
  connected(){const seats=new Set(this.peers().map(s=>s.deserializeAttachment().seat));return [seats.has(0),seats.has(1)];}
  send(ws,msg){try{ws.send(JSON.stringify(msg));}catch{try{ws.close(1011,'Send failed');}catch{}}}
- broadcast(activeOnly=false){const connected=this.connected(),active=this.room.game.state.turn.player;for(const s of this.peers()){const seat=s.deserializeAttachment().seat;if(!activeOnly||seat===active)this.send(s,this.room.snapshot(connected,seat));}}
+ broadcastSeats(seats=null){const connected=this.connected();for(const s of this.peers()){const seat=s.deserializeAttachment().seat;if(!seats||seats.includes(seat))this.send(s,this.room.snapshot(connected,seat));}}
+ broadcast(activeOnly=false){this.broadcastSeats(activeOnly?[this.room.game.state.turn.player]:null);}
  persist(){const data=structuredClone(this.room.save());this.saveChain=this.saveChain.catch(()=>{}).then(()=>this.ctx.storage.put('room',data));return this.saveChain;}
  async fetch(request){
   if(!allowed(request,this.env))return new Response('Forbidden',{status:403});
@@ -47,12 +48,23 @@ export class PourRoom extends DurableObject {
    const msg=JSON.parse(raw);
    if(a.seat===null){
     if(now>a.deadline||msg.type!=='hello'){ws.close(1008,'Authenticate first');return;}
+    if(msg.protocol===2&&this.room.protocol!==2&&!this.room.players[0]&&msg.action==='create')this.room=new SimultaneousRoom(undefined,now);
+    if((msg.protocol===2)!==(this.room.protocol===2))throw Error('Room version changed. Create a new room.');
     const seat=this.room.hello(msg,now);
-    for(const other of this.peers())if(other!==ws&&other.deserializeAttachment().seat===seat){other.serializeAttachment({seat:null,deadline:now,window:now,count:0});other.close(4001,'Replaced connection');}
+    for(const other of this.peers())if(other!==ws&&other.deserializeAttachment().seat===seat){if(this.room.protocol===2){this.room.pauseAll();this.stopTimer();}other.serializeAttachment({seat:null,deadline:now,window:now,count:0});other.close(4001,'Replaced connection');}
     ws.serializeAttachment({...a,seat});await this.persist();await this.schedule();
     this.send(ws,{type:'welcome',seat});this.broadcast();this.ensureTimer();return;
    }
    if(msg.type==='ping'&&Number.isFinite(msg.sent)){this.send(ws,{type:'pong',sent:msg.sent});return;}
+   if(this.room.protocol===2){
+    const seat=a.seat,before=this.room.turns[seat].pouring;
+    this.room.acceptCommand(seat,msg,this.connected(),now);
+    if(msg.type==='input'){
+     this.seatInputAt[seat]=now;
+     if(before!==this.room.turns[seat].pouring){this.broadcastSeats([seat]);if(!this.needsTick()){this.stopTimer();await this.persist();await this.schedule();}}
+    }else{if(!this.needsTick())this.stopTimer();await this.persist();await this.schedule();this.broadcastSeats();}
+    this.ensureTimer();return;
+   }
    const wasPouring=this.room.game.state.turn.pouring;
    this.room.acceptCommand(a.seat,msg,this.connected(),now);
    if(msg.type==='input'){
@@ -67,6 +79,7 @@ export class PourRoom extends DurableObject {
   }catch(e){this.send(ws,{type:'error',message:e instanceof SyntaxError?'Invalid JSON':String(e.message||'Request rejected')});if(ws.deserializeAttachment()?.seat===null)ws.close(1008,'Join rejected');}
  }
  needsTick(){
+  if(this.room.protocol===2)return this.connected().every(Boolean)&&this.room.activeSeats().length>0;
   const t=this.room.game.state.turn;
   return this.connected().every(Boolean)&&(t.phase==='settling'||(t.phase==='playing'&&(t.pouring||t.tilt>.002)));
  }
@@ -75,7 +88,19 @@ export class PourRoom extends DurableObject {
   if(this.timer!==null||!this.needsTick())return;
   this.last=Date.now();this.lastCheckpoint=this.last;this.carry=0;
   this.timer=setInterval(()=>{
-   const now=Date.now(),t=this.room.game.state.turn;
+   const now=Date.now();
+   if(this.room.protocol===2){
+    const seats=this.room.activeSeats();
+    if(!this.connected().every(Boolean))this.room.pauseAll();
+    for(const seat of seats){const t=this.room.turns[seat];if(t.pouring&&now-this.seatInputAt[seat]>900)t.pouring=false;}
+    this.carry+=Math.min(250,Math.max(0,now-this.last))*.12;this.last=now;
+    const n=Math.floor(this.carry);this.carry-=n;if(n)this.room.tick(n);
+    this.broadcastSeats(seats);
+    const idle=!this.needsTick();
+    if(idle||now-this.lastCheckpoint>=1000){this.lastCheckpoint=now;this.persist().catch(()=>{for(const s of this.peers())s.close(1011,'Storage error');});}
+    if(idle){this.stopTimer();this.schedule().catch(()=>{});}return;
+   }
+   const t=this.room.game.state.turn;
    if(t.pouring&&now-this.lastInputAt>900)this.room.game.setPour(false);
    this.carry+=Math.min(250,Math.max(0,now-this.last))*.12;this.last=now;
    const n=Math.floor(this.carry);this.carry-=n;if(n)this.room.tick(n);
@@ -90,7 +115,7 @@ export class PourRoom extends DurableObject {
   },50);
  }
  async webSocketClose(ws){const a=ws.deserializeAttachment();try{ws.serializeAttachment({seat:null,deadline:0,window:0,count:0});ws.close();}catch{}
-  if(Number.isInteger(a?.seat)&&!this.connected().every(Boolean)){this.room.game.setPour(false);this.room.game.state.turn.tilt=0;this.stopTimer();}
+  if(Number.isInteger(a?.seat)&&!this.connected().every(Boolean)){if(this.room.protocol===2)this.room.pauseAll();else{this.room.game.setPour(false);this.room.game.state.turn.tilt=0;}this.stopTimer();}
   this.broadcast();await this.persist();await this.schedule();
  }
  async webSocketError(ws){await this.webSocketClose(ws);}
