@@ -38,21 +38,21 @@ let browser;const manifest=[];
 try{
  browser=await engines[engine].launch();
  for(const [view,viewport] of [['desktop',{width:1200,height:950}],['mobile',{width:390,height:844}]]){
-  const context=await browser.newContext({viewport,deviceScaleFactor:2,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
   for(const [i,ticks] of [200,250,310,260].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);
-   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',fullPage:true,animations:'disabled'});
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',animations:'disabled'});
    await page.evaluate(()=>captureControl.confirm());
    const m=await page.evaluate(()=>captureControl.frame());assert.equal(m.water+m.caught+m.missed,160);
    assert.equal(await page.locator('#reveal').isVisible(),i%2===1);
-   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',fullPage:true,animations:'disabled'});manifest.push({view,turn:i,...m});
+   await page.screenshot({path:out+'/'+view+'-turn-'+i+'-locked.png',animations:'disabled'});manifest.push({view,turn:i,...m});
    await page.evaluate(()=>captureControl.next());
   }
-  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',fullPage:true,animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
+  assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
  }
  assert.equal(manifest.length,8);
 }finally{await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));await browser?.close();await new Promise(r=>server.close(r));}
