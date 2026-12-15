@@ -64,7 +64,7 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
       - name: Fetch exact pre-change visual baseline
-        run: git fetch --no-tags --depth=1 origin 2d137d51bf0daa2d26eeadcefef618b7c9c2f353
+        run: git fetch --no-tags --depth=1 origin 6d231dbe38e8e0c49da48d3e560c15f838de9953
       - run: node scripts/capture-pour-duel.mjs ${{ matrix.engine }}
       - run: node scripts/test-pour-duel-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
