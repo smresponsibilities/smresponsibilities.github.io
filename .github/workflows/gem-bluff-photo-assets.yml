@@ -1,0 +1,22 @@
+name: Gem Bluff photographic asset study
+on:
+  push:
+    branches: ['asset-study/gem-bluff-photo-20261216']
+permissions:
+  contents: read
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow numpy scipy
+      - run: python scripts/build-gem-bluff-photo-assets.py photo-assets
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gem-bluff-real-photo-assets
+          path: photo-assets/
+          if-no-files-found: error
