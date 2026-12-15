@@ -7,6 +7,7 @@ on:
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - 'scripts/capture-pour-duel.mjs'
+      - 'scripts/generate-pour-duel-og.mjs'
       - 'server/pour-duel/**'
       - 'tests/pour-duel-rooms.test.mjs'
       - 'tests/pour-duel-stress.test.mjs'
@@ -87,7 +88,7 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
       - name: Fetch exact pre-change visual baseline
-        run: git fetch --no-tags --depth=1 origin 6d231dbe38e8e0c49da48d3e560c15f838de9953
+        run: git fetch --no-tags --depth=1 origin df605244acf984f33e5f5d468357bc762f351f3e
       - run: node scripts/capture-pour-duel.mjs ${{ matrix.engine }}
       - run: node scripts/test-pour-duel-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
