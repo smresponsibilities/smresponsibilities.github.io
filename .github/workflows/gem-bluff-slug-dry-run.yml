@@ -1,0 +1,26 @@
+name: Gem Bluff renamed route isolated bundle rehearsal
+on:
+  push:
+    branches: ['evidence/gem-bluff-slug-dry-run-20261216']
+    paths: ['.github/workflows/gem-bluff-slug-dry-run.yml']
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/gem-bluff.test.mjs
+      - run: node tests/gem-bluff-transport.test.mjs
+      - run: node tests/gem-bluff-launch.test.mjs
+      - run: node scripts/deploy-gem-bluff-worker.mjs --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gem-bluff-renamed-bundle
+          path: gem-bluff-production-evidence/
