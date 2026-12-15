@@ -38,7 +38,7 @@ jobs:
       - run: node scripts/test-gem-bluff-browser.mjs
       - run: node scripts/bundle-gem-bluff-preview.mjs
       - name: Verify offline bundle disables production endpoint
-        run: node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const h=readFileSync("gem-bluff-evidence/gem-bluff-standalone.html","utf8");assert.match(h,/name="gem-bluff-worker" content=""/);assert.doesNotMatch(h,/<link[^>]+rel="preconnect"[^>]+gem-bluff-rooms/)'
+        run: node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const h=readFileSync("gem-bluff-evidence/gem-bluff-standalone.html","utf8");assert.match(h,/name="gem-bluff-worker" content=""/);assert.doesNotMatch(h,/gem-bluff-rooms\.peetal\.workers\.dev/)'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
