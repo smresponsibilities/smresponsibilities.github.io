@@ -1,0 +1,28 @@
+name: Gem Bluff read-only live origin diagnostic
+on:
+  push:
+    branches: ['evidence/gem-bluff-live-probe-20261216']
+    paths: ['.github/workflows/gem-bluff-live-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read-only health, bindings and WebSocket origin checks
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
+        run: node scripts/probe-gem-bluff-live.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gem-bluff-live-probe
+          path: gem-bluff-probe/
