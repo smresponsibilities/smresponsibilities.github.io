@@ -714,12 +714,12 @@ function controlAim(value){if(online.active){if(!canControl())return;online.aim=
 function transmitInput(now,force=false){
  if(!canControl()||(!force&&now-online.lastSent<50))return;
  const msg={type:'input',pour:online.pour},signature=JSON.stringify(msg);
- if(signature===online.lastInput&&!force&&now-online.lastSent<250)return;
+ if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),!value);sync();}
+function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),true);sync();}
 function onlineFrame(now,elapsed){
- if(online.seat!==null&&['playing','settling'].includes(state.turn.phase)&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
+ if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
  if(keys.has('ArrowLeft')||keys.has('a'))online.aim=clamp(online.aim-260*elapsed,60,540);
  if(keys.has('ArrowRight')||keys.has('d'))online.aim=clamp(online.aim+260*elapsed,60,540);
@@ -728,7 +728,7 @@ function onlineFrame(now,elapsed){
 function syncOnlineControls(msg){
  $('room-create').disabled=online.active||!endpoint();$('room-join').disabled=online.active||!endpoint();$('room-code').readOnly=online.active;
  $('room-latency').hidden=!online.active||online.rtt===null;
- if(online.active&&online.rtt!==null)$('room-latency').textContent='Round-trip latency: '+online.rtt+' ms';
+ if(online.active&&online.rtt!==null)$('room-latency').textContent='Last round-trip latency: '+online.rtt+' ms';
  if(!online.active)return msg;
  const t=state.turn,connected=online.socket?.readyState===1&&online.seat!==null&&online.connected.every(Boolean);
  const can=canControl();

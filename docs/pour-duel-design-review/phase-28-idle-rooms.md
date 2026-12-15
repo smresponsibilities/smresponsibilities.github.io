@@ -1,0 +1,5 @@
+# Phase 28 — Idle room optimization
+Cloudflare lifecycle guidance: https://developers.cloudflare.com/durable-objects/concepts/durable-object-lifecycle/ ; pricing: https://developers.cloudflare.com/durable-objects/platform/pricing/ .
+Paused/ready/disconnected rooms no longer retain the 50ms simulation interval once the bottle settles. Client stops redundant false input heartbeats and latency pings when not pouring. Tick snapshots and input transitions go only to the active seat; public phase/connection transitions still reach both. This reduces private cadence leakage but does not conceal total turn duration or eliminate every timing side channel.
+Existing concurrent interpolation changes preserved. No artwork, scoring, or room configuration changes.
+New deterministic Worker test exercises idle ready state, pause persistence, no idle ticks/writes, no opponent tick messages, reconstructed paused state, resume, heartbeat timeout and public confirmation. CI and real preview WSS validation required; fake timer tests do not measure actual hibernation, billing or frame rate. No production deployment or merge.

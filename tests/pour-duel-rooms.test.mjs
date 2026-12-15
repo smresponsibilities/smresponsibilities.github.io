@@ -1,4 +1,4 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+import vm from 'node:vm';import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
 import {Room,ROOM_TTL} from '../server/pour-duel/room.mjs';import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
 const both=[true,true],tokens=['A','B','C'].map(c=>c.repeat(43));
 function setup(){const r=new Room(undefined,1000);r.hello({action:'create',token:tokens[0]},1000);r.hello({action:'join',token:tokens[1]},1000);return r;}
@@ -19,3 +19,26 @@ test('invalid room round counts rejected',()=>{for(const n of [0,1,2,4,6,8,10,'5
 
 test('authenticated seat sees own live and sealed pour, never opponent’s exact state',()=>{const r=setup();cmd(r,0,'next');cmd(r,0,'input',{pour:true});r.tick(200);const own=r.snapshot(both,0).game,other=r.snapshot(both,1).game;assert.equal(own.turn.caught,80);assert.equal(own.turn.water,80);assert.equal(other.turn.caught,0);assert.equal(other.turn.water,160);assert.equal(other.turn.pouring,false);assert.equal(other.turn.t,0);cmd(r,0,'confirm');assert.equal(r.snapshot(both,0).game.privatePour,80);assert.equal(r.snapshot(both,1).game.privatePour,null);cmd(r,0,'next');cmd(r,1,'next');cmd(r,1,'input',{pour:true});r.tick(250);assert.equal(r.snapshot(both,0).game.turn.caught,0);assert.equal(r.snapshot(both,0).game.privatePour,80);assert.equal(r.snapshot(both,1).game.turn.caught,100);assert.equal(r.snapshot(both,1).game.privatePour,null);cmd(r,1,'confirm');for(const seat of [0,1])assert.deepEqual(r.snapshot(both,seat).game.pours[0],[80,100]);});
 test('tied round repeats and invalidates old ticket; odd decisive rounds guarantee winner',()=>{const r=setup();turn(r,200);cmd(r,0,'next');turn(r,200);const old=r.ticket();cmd(r,1,'next');assert.equal(r.game.state.round,0);assert.equal(r.game.state.order,0);assert.deepEqual(r.game.state.scores,[0,0]);assert.notEqual(r.ticket(),old);assert.throws(()=>r.acceptCommand(1,{type:'next',ticket:old},both,1002),/Stale/);for(const n of [200,250,200,250,200,250]){const p=r.game.state.turn.player;turn(r,n);cmd(r,p,'next');}assert.equal(r.game.state.finished,true);assert.equal(r.game.state.wins.reduce((x,y)=>x+y),3);assert.notEqual(r.game.state.wins[0],r.game.state.wins[1]);});
+
+test('Worker pauses its timer and never broadcasts private tick cadence to the opponent',async()=>{
+ let now=1000,nextTimer=0,ready,stored;const timers=new Map(),writes=[];
+ class Clock extends Date{static now(){return now;}}
+ const peers=[0,1].map(seat=>({readyState:1,a:{seat,window:now,count:0},messages:[],deserializeAttachment(){return this.a;},serializeAttachment(a){this.a=a;},send(raw){this.messages.push(JSON.parse(raw));},close(){this.readyState=3;}}));
+ const ctx={getWebSockets:()=>peers,blockConcurrencyWhile(fn){ready=fn();},storage:{async get(){return stored;},async put(key,data){stored=structuredClone(data);writes.push(stored);},async setAlarm(){}}};
+ const source=readFileSync(new URL('../server/pour-duel/worker.mjs',import.meta.url),'utf8');
+ const Worker=vm.runInNewContext('class PourRoom'+source.split('export class PourRoom')[1]+'\nPourRoom',{DurableObject:class{constructor(ctx,env){this.ctx=ctx;this.env=env;}},Room,Date:Clock,structuredClone,setInterval(fn){const id=++nextTimer;timers.set(id,fn);return id;},clearInterval(id){timers.delete(id);}});
+ let worker=new Worker(ctx,{});await ready;worker.room.hello({action:'create',token:tokens[0]},now);worker.room.hello({action:'join',token:tokens[1]},now);
+ const command=async(seat,type,fields={})=>worker.webSocketMessage(peers[seat],JSON.stringify({type,ticket:worker.room.ticket(),...fields}));
+ const advance=async(count)=>{for(let i=0;i<count;i++){now+=50;for(const fn of [...timers.values()])fn();await Promise.resolve();}await worker.saveChain;};
+ await command(0,'next');assert.equal(timers.size,0,'ready to pour is idle');
+ const before=peers[1].messages.length;
+ await command(0,'input',{pour:true});assert.equal(timers.size,1);await advance(6);
+ assert.ok(worker.room.game.state.turn.caught>0);assert.equal(peers[1].messages.length,before,'opponent receives no private tick or input events');
+ await command(0,'input',{pour:false});const amount=worker.room.game.state.turn.caught;await advance(20);
+ assert.equal(timers.size,0);assert.equal(worker.room.game.state.turn.tilt,0);assert.equal(worker.room.game.state.turn.caught,amount);assert.equal(stored.game.turn.caught,amount);assert.equal(peers[1].messages.length,before);
+ const sent=peers[0].messages.length,writeCount=writes.length;await advance(200);assert.equal(peers[0].messages.length,sent);assert.equal(writes.length,writeCount);
+ worker=new Worker(ctx,{});await ready;assert.equal(timers.size,0);assert.equal(worker.room.game.state.turn.caught,amount);
+ await command(0,'input',{pour:true});await advance(4);assert.ok(worker.room.game.state.turn.caught>amount);
+ await advance(40);assert.equal(timers.size,0,'lost heartbeat expires flow and settles tilt');
+ const after=worker.room.game.state.turn.caught;await command(0,'confirm');assert.equal(worker.room.game.state.pours[0][0],after);assert.ok(peers[1].messages.length>before);
+});
