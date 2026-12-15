@@ -18,7 +18,7 @@ export class GemBluffRoom extends DurableObject{
   const a=w.deserializeAttachment(),now=Date.now();if(!a||typeof raw!=='string'||raw.length>4096){w.close(1009,'Invalid frame');return}
   if(now>=this.room.data.expires){w.close(1008,'Expired');return}
   if(now-a.window>=1000){a.window=now;a.count=0}if(++a.count>15){w.close(1008,'Rate limited');return}w.serializeAttachment(a);
-  let m;try{m=JSON.parse(raw);if(!m||typeof m!=='object'||Array.isArray(m))throw Error('Invalid command')}catch{this.send(w,{type:'error',message:'Invalid JSON'});if(a.seat===null)w.close(1008,'Authentication rejected');return}
+  let m;try{m=JSON.parse(raw);if(!m||typeof m!=='object'||Array.isArray(m))throw Error('Invalid command')}catch{this.send(w,{type:'error',message:'Invalid JSON'});if(a.seat===null)w.close(1008,'Authentication rejected');else this.send(w,this.room.snapshot(a.seat,this.connected()));return}
   try{
    if(a.seat===null){if(now>a.deadline)throw Error('Authentication timeout');const next=new GemRoom(this.room.data),seat=next.hello(m,now);
     if(next.data.players[seat]!==this.room.data.players[seat])await this.commit(next);
