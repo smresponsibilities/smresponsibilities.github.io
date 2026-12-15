@@ -746,10 +746,10 @@ function glassEllipseRy(g,y){const c=glassCalibration(g),t=clamp((y-c.rimCy)/Mat
 // face is rendered separately. Interior fill amount/plane remains canonical.
 function projectGlassVolume(g,geo){
  if(!geo?.surfacePoints?.length)return geo;
- const bottom=Math.max(...glassShape(g).map(p=>p.y)),rx=(geo.max-geo.min)/2,ry=Math.min(glassEllipseRy(g,geo.y),Math.max(.15,bottom-geo.y-.1));
+ const bottom=RIM+(profileFor(g)?.profile.at(-1)[0]??96),rx=(geo.max-geo.min)/2,ry=Math.min(glassEllipseRy(g,geo.y),Math.max(.15,bottom-geo.y-.1));
  if(rx<.5)return geo;
- const replacements=new Map(),frontPoints=geo.surfacePoints.map(p=>{const y=Math.min(bottom-.001,p.y+ry*Math.sqrt(Math.max(0,1-((p.x-geo.center)/rx)**2))),half=glassHalfWidth(g,y),v={x:clamp(p.x,g.x-half,g.x+half),y};replacements.set(p,v);return v;});
- return {...geo,frontPoints,ellipseRy:ry,wet:geo.wet.map(p=>replacements.get(p)||p)};
+ const frontPoints=geo.surfacePoints.map(p=>{const y=Math.min(bottom-.001,p.y+ry*Math.sqrt(Math.max(0,1-((p.x-geo.center)/rx)**2))),half=glassHalfWidth(g,y);return {x:clamp(p.x,g.x-half,g.x+half),y};});
+ return {...geo,frontPoints,ellipseRy:ry,wet:geo.wet.map(p=>{const i=geo.surfacePoints.indexOf(p);return i<0?p:frontPoints[i];})};
 }
 function paintEllipticalSurface(g,geo,player){
  if(!geo?.surfacePoints?.length)return;
@@ -1031,8 +1031,10 @@ function currentPath(q,points,w,h){
 const filamentX=new Float32Array(14*16),filamentY=new Float32Array(14*16),filamentLengths=new Uint8Array(14),filamentEnergy=new Float32Array(14),filamentSeeds=new Float32Array(14);
 function traceFilament(index,x,y,t,impact,steps){const off=index*16;let count=1;filamentX[off]=x;filamentY[off]=y;for(let j=0;j<steps;j++){const v=currentField(x,y,t,impact),m=currentField(x+v.x*.013,y+v.y*.013,t,impact);x+=m.x*.026;y+=m.y*.026;if(x<0||x>1||y<0||y>1)break;filamentX[off+count]=x;filamentY[off+count]=y;count++;}filamentLengths[index]=count;}
 function appendFilament(q,index,w,h){const off=index*16,len=filamentLengths[index];q.moveTo(filamentX[off]*w,filamentY[off]*h);for(let j=1;j<len-1;j++){const a=off+j,b=a+1;q.quadraticCurveTo(filamentX[a]*w,filamentY[a]*h,(filamentX[a]+filamentX[b])*w*.5,(filamentY[a]+filamentY[b])*h*.5);}q.lineTo(filamentX[off+len-1]*w,filamentY[off+len-1]*h);}
+const currentVolumeBuffers=[null,null];
+function currentVolumeBuffer(glass){const i=glass?1:0,size=lowRenderQuality?96:128;let b=currentVolumeBuffers[i];if(!b){b=document.createElement('canvas');currentVolumeBuffers[i]=b;}if(b.width!==size||b.height!==size){b.width=b.height=size;b._stillKey='';}return b;}
 function paintCurrentVolume(fill,wet,geo,fx,player){
- const red=player===1,x0=Math.min(...wet.map(v=>v.x)),x1=Math.max(...wet.map(v=>v.x)),y0=Math.min(...wet.map(v=>v.y)),y1=Math.max(...wet.map(v=>v.y)),w=x1-x0,h=y1-y0;
+ const red=player===1;let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const v of wet){if(v.x<x0)x0=v.x;if(v.x>x1)x1=v.x;if(v.y<y0)y0=v.y;if(v.y>y1)y1=v.y;}const w=x1-x0,h=y1-y0;
  if(w<.2||h<.2)return;
  const motion=reduced.matches?0:clamp(fx.motion??0,0,1),impact=reduced.matches?0:clamp(fx.impact??0,0,1);
  const t=motion>.008?(fx.time??0):0,p=emissionPalette(player);
@@ -1044,10 +1046,11 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
  ctx.globalAlpha=.76;ctx.fillStyle=body;ctx.fill(fill);
  const depth=cachedVolumeGradient('current-depth:'+player,x0,0,x1,0,[0,ink.deep+'66',.18,ink.mid+'00',.66,ink.surface+'22',1,ink.deep+'55']);
  ctx.globalAlpha=.75;ctx.fillStyle=depth;ctx.fill(fill);
- const buf=flowBuffer(),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
- q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,bw,bh);
+ const buf=currentVolumeBuffer(!!fx.glass),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
+ const count=Math.min(fx.glass?(reduced.matches?6:lowRenderQuality?8:14):6,Math.max(6,Math.round(w*h/440))),still=motion===0&&impact===0,cacheKey=still?[player,w,h,count,bw].join(':'):'';
+ if(!cacheKey||buf._stillKey!==cacheKey){q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,bw,bh);
  q.setTransform(bw/w,0,0,bh/h,0,0);q.globalCompositeOperation='lighter';q.lineCap='round';q.lineJoin='round';
- const sprite=flowSprite(player),count=Math.min(reduced.matches?6:lowRenderQuality?8:14,Math.max(6,Math.round(w*h/440)));
+ const sprite=flowSprite(player);
  // Each luminous filament follows the same smooth velocity field; nearby
  // fine traces converge naturally into brighter coherent turbulent sheets.
  for(let i=0;i<count;i++){
@@ -1071,7 +1074,7 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
   plume.addColorStop(0,ink.core+'e8');plume.addColorStop(.22,ink.vein+'bb');plume.addColorStop(.62,ink.halo+'44');plume.addColorStop(1,ink.halo+'00');
   q.globalAlpha=.83*impact;q.fillStyle=plume;q.fillRect(px-r,py-r,r*2,r*2);
  }
- q.globalAlpha=1;q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);
+ q.globalAlpha=1;q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);buf._stillKey=cacheKey;}
  ctx.globalAlpha=1;ctx.drawImage(buf,x0,y0,w,h);
  // A thin colored transmission band replaces the flat top edge.
  if(!geo.surfacePoints){const surface=ctx.createLinearGradient(x0,geo.y-1,x0,geo.y+4);
@@ -1160,6 +1163,7 @@ function liquidSurfaceGeometry(poly,ratio,slope=0,surface){
 // Amounts are presentation-only mL, sourced exclusively from scored excess.
 const FILM_A=32,FILM_Z=24,FILM_N=FILM_A*FILM_Z,FILM_DA=2*Math.PI/FILM_A;
 const filmSin=Float64Array.from({length:FILM_A},(_,i)=>Math.sin(i*FILM_DA)),filmCos=Float64Array.from({length:FILM_A},(_,i)=>Math.cos(i*FILM_DA));
+const FILM_ROW_SPEED=Float64Array.from({length:FILM_Z},(_,z)=>115+80*Math.sqrt((z+.5)/FILM_Z));
 function newFilm(){return {rim:new Float64Array(FILM_A),body:new Float64Array(FILM_N),wet:new Float32Array(FILM_A),weights:new Float64Array(FILM_A),land:new Float64Array(FILM_A),arrived:false};}
 function filmPoint(g,a,u){
  const c=glassCalibration(g),y=c.rimCy+(c.baseCy-c.rimCy)*u,theta=a*FILM_DA;
@@ -1167,7 +1171,7 @@ function filmPoint(g,a,u){
  // A shallow coupe bowl releases liquid below its returning wall.
  if(g.style==='coupe'&&u>.39){const bowlY=c.rimCy+(c.baseCy-c.rimCy)*.39;radius=Math.max(radius,exteriorRadius(g,bowlY)*(1-.08*(u-.39)));}
  const r0=exteriorRadius(g,c.rimCy),ry=c.rimRy+(c.baseRy-c.rimRy)*u;
- return {x:g.x+radius*Math.cos(theta),y:y+ry*Math.sin(theta)};
+ const i=Number.isInteger(a)?(a+FILM_A)%FILM_A:-1;return {x:g.x+radius*(i>=0?filmCos[i]:Math.cos(theta)),y:y+ry*(i>=0?filmSin[i]:Math.sin(theta))};
 }
 function filmWeights(q,g,now){const f=q.film,w=f.weights,primary=q.side>0?.36:Math.PI-.36,hit=(q.hit-.5)*2;let total=0;
  for(let a=0;a<FILM_A;a++){const theta=a*FILM_DA,dist=Math.cos(theta-primary),wave=reduced.matches?0:Math.sin(theta*3-now*.008)*q.drive*.16;
@@ -1182,15 +1186,16 @@ function stepFilm(q,g,dt,full,excess,now){
  if(excess>0){const sum=filmWeights(q,g,now);for(let a=0;a<FILM_A;a++)f.rim[a]+=excess*f.weights[a]/sum;}
  if(q.spillAt===null)return;
  const c=glassCalibration(g),span=Math.max(20,c.baseCy-c.rimCy),steps=Math.max(1,Math.min(120,Math.ceil(dt*120))),h=dt/steps;
+ const rimRelease=1-Math.exp(-h*32),wetDecay=Math.exp(-h*.4),mix=Math.min(.12,h*(g.style==='faceted'||g.style==='fluted'?1.4:3.8));
  for(let k=0;k<steps;k++){
   // Downward conservative upwind flux; bottom flux alone feeds the table.
-  for(let z=FILM_Z-1;z>=0;z--){const row=z*FILM_A,velocity=(115+80*Math.sqrt((z+.5)/FILM_Z)+35*q.spill)*FILM_Z/span,frac=Math.min(.86,velocity*h);
+  for(let z=FILM_Z-1;z>=0;z--){const row=z*FILM_A,velocity=(FILM_ROW_SPEED[z]+35*q.spill)*FILM_Z/span,frac=Math.min(.86,velocity*h);
+   let occupied=false;for(let a=0;a<FILM_A;a++)if(f.body[row+a]!==0){occupied=true;break;}if(!occupied)continue;
    for(let a=0;a<FILM_A;a++){const i=row+a,v=f.body[i]*frac;f.body[i]-=v;if(z===FILM_Z-1){q.pool+=v;f.land[a]+=v;if(v>0)f.arrived=true;}else f.body[i+FILM_A]+=v;}
    // Symmetric lateral transfer: no new mass, no negative cells.
-   const mix=Math.min(.12,h*(g.style==='faceted'||g.style==='fluted'?1.4:3.8));
    for(let a=0;a<FILM_A;a++){const i=row+a,j=row+(a+1)%FILM_A,d=(f.body[i]-f.body[j])*mix;f.body[i]-=d;f.body[j]+=d;}
   }
-  for(let a=0;a<FILM_A;a++){const v=f.rim[a]*(1-Math.exp(-h*32));f.rim[a]-=v;f.body[a]+=v;f.wet[a]=Math.min(1,f.wet[a]*Math.exp(-h*.4)+v*.25);}
+  for(let a=0;a<FILM_A;a++){const v=f.rim[a]*rimRelease;f.rim[a]-=v;f.body[a]+=v;f.wet[a]=Math.min(1,f.wet[a]*wetDecay+v*.25);}
  }
  let pending=0;for(const v of f.rim)pending+=v;for(const v of f.body)pending+=v;q.pending=pending;
  // Absorb only sub-visible numerical residue after actual arrival and release.
@@ -1262,11 +1267,12 @@ function paintRimSpill(g,q,geo){if(!q||q.spillAt===null||q.caught<cupLimit()-.00
 }
 function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1,pool:0,film:newFilm(),pending:0};}
 let surfaceVisual=freshSurfaceVisual();
+function resetSurfaceVisual(v){const f=v.film;f.rim.fill(0);f.body.fill(0);f.wet.fill(0);f.weights.fill(0);f.land.fill(0);f.arrived=false;v.packets.length=0;Object.assign(v,{key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1,pool:0,pending:0});}
 function updateSurfaceVisual(now,t,g,stream,own,revealed){
  const key=streamTurnKey(),v=surfaceVisual,visible=own&&!revealed&&t.phase==='playing'&&(!online.active||online.connected.every(Boolean));
- if(!visible){surfaceVisual=freshSurfaceVisual();return null;}
+ if(!visible){if(v.key!=='')resetSurfaceVisual(v);return null;}
  if(v.key!==key||v.now===null||now<v.now||t.t<v.turnTime-.06||t.caught<v.caught-.1||t.missed<v.missed-.1){
-  surfaceVisual=freshSurfaceVisual();Object.assign(surfaceVisual,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed,pool:t.missed});
+  resetSurfaceVisual(v);Object.assign(v,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed,pool:t.missed});
  }
  const q=surfaceVisual,dt=clamp((now-q.now)/1000,0,1),limit=cupLimit(),full=t.caught>=limit-.0001;
  const strength=stream?clamp(stream.impact??(1-stream.progress)*(stream.strength??1),0,1):0,flowing=!!stream&&stream.progress===0;
@@ -1287,7 +1293,7 @@ function updateSurfaceVisual(now,t,g,stream,own,revealed){
 }
 function surfaceAnimationActive(){const q=surfaceVisual;return q.drive>.007||q.packets.length>0||q.spillAt!==null||Math.abs(q.pool-q.missed)>.04||(q.now!==null&&q.now-q.kickAt<950);}
 function glassSurfaceGeometry(poly,ratio,surface,q){
- const top=Math.min(...poly.map(p=>p.y)),bottom=Math.max(...poly.map(p=>p.y)),y=surface??fillPlane(poly,ratio);
+ let top=Infinity,bottom=-Infinity;for(const p of poly){if(p.y<top)top=p.y;if(p.y>bottom)bottom=p.y;}const y=surface??fillPlane(poly,ratio);
  const wet=clipBelow(poly,y),edge=wet.filter(p=>Math.abs(p.y-y)<.001).sort((a,b)=>a.x-b.x);
  if(edge.length<2||wet.length<3)return {y,min:0,max:0,center:0,slope:0,wet,surfacePoints:[]};
  const min=edge[0].x,max=edge.at(-1).x,center=(min+max)/2,w=max-min;
@@ -1349,11 +1355,11 @@ function liquidMotion(t,now,kind,own){
  return {slope,motion:flowLuminous()?clamp(k*1.15,0,1):motion,time,impact:kind==='glass'&&flow&&k>=.80?clamp((k-.80)/.16,0,1):0};
 }
 // Bounded cache; quantized logical coordinates and actual transform are part of the key.
-const volumeGradientCache=new Map();
-function cachedVolumeGradient(kind,x0,y0,x1,y1,stops){const a=Math.round(x0),b=Math.round(y0),c=Math.round(x1),d=Math.round(y1),m=ctx.getTransform?.();const key=kind+':'+[a,b,c,d,canvas.width,canvas.height,m?.a,m?.d,m?.e,m?.f].join(':');let g=volumeGradientCache.get(key);if(g)return g;g=ctx.createLinearGradient(a,b,c,d===b&&c===a?d+1:d);for(let i=0;i<stops.length;i+=2)g.addColorStop(stops[i],stops[i+1]);if(volumeGradientCache.size>=128)volumeGradientCache.delete(volumeGradientCache.keys().next().value);volumeGradientCache.set(key,g);return g;}
+const volumeGradientCache=new Map();let gradientCameraKey='';
+function cachedVolumeGradient(kind,x0,y0,x1,y1,stops){const a=Math.round(x0),b=Math.round(y0),c=Math.round(x1),d=Math.round(y1),key=kind+':'+a+':'+b+':'+c+':'+d+':'+gradientCameraKey;let g=volumeGradientCache.get(key);if(g)return g;g=ctx.createLinearGradient(a,b,c,d===b&&c===a?d+1:d);for(let i=0;i<stops.length;i+=2)g.addColorStop(stops[i],stops[i+1]);if(volumeGradientCache.size>=128)volumeGradientCache.delete(volumeGradientCache.keys().next().value);volumeGradientCache.set(key,g);return g;}
 function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player=state.turn.player){
  if(ratio<=0)return;
- const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=fx.geo||(fx.glass?glassSurfaceGeometry(poly,clamp(ratio,0,1),surface,fx.surfaceState):liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface)),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
+ const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=fx.geo||(fx.glass?glassSurfaceGeometry(poly,clamp(ratio,0,1),surface,fx.surfaceState):liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface)),{y,wet}=geo;let bottom=-Infinity;for(const p of poly)if(p.y>bottom)bottom=p.y;
  if(wet.length<3)return;
  const legacyClip=fx.glass&&luminous&&!currentLuminous();if(legacyClip){ctx.save();ctx.clip(polygon(poly));}
  const finish=()=>{if(legacyClip)ctx.restore();};
@@ -1362,7 +1368,7 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player
  if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  ctx.save();if(luminous||!fx.glass)ctx.clip(polygon(poly));
- const grad=cachedVolumeGradient('water:'+player+':'+selectedLiquidStyle(),0,y,0,Math.max(y+1,bottom),[0,material.light,.5,material.base,1,material.dark]);grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
+ const grad=cachedVolumeGradient('water:'+player+':'+selectedLiquidStyle(),0,y,0,Math.max(y+1,bottom),[0,material.light,.5,material.base,1,material.dark]);
  ctx.fillStyle=grad;ctx.globalAlpha=luminous?.86:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,material,fx.motion,fx.time);
  if(!luminous){ctx.globalAlpha=.34;ctx.fillStyle=washPattern(material);ctx.fill(fill);}
  if(!fx.glass){ctx.globalAlpha=luminous?.45+.4*fx.motion:.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
@@ -1481,7 +1487,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  const showLiquid=own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player]);
  const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=showLiquid?clamp(t.caught/cupLimit(),0,1):0,geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
  // Airborne samples already terminate on the current liquid plane.
- ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
+ ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);gradientCameraKey=canvas.width+':'+canvas.height+':'+camera.scale+':'+camera.x+':'+camera.y;const cameraAttr=[camera.scale,camera.x,camera.y].join(',');if(canvas.getAttribute('data-camera')!==cameraAttr)canvas.setAttribute('data-camera',cameraAttr);ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
  if(!revealed){
  glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false,surfaceState.film);
  drawGlassSprite(g);
