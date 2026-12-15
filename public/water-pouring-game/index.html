@@ -814,14 +814,47 @@ const RED_WATER_MATERIAL=Object.freeze({light:'#efb1ae',base:'#d66a71',dark:'#b3
 const RED_LUMINOUS_MATERIAL=Object.freeze({light:'#f89083',base:'#bc3451',dark:'#652445',edge:'#ff9e83',highlight:'#fff0d2',glaze:'#ffc4a8'});
 function liquidMaterial(g=state,player=g.turn?.player??0){return selectedLiquidStyle(g)==='luminous'?(player===1?RED_LUMINOUS_MATERIAL:LUMINOUS_MATERIAL):(player===1?RED_WATER_MATERIAL:WATER_MATERIAL);}
 // Experimental art direction, local to the renderer: never serialized or sent to peers.
-// A is the provisional draft default, not an accepted visual design. CI compares all three.
-let luminousPrototype='A';
+// Owner rejected the night-stage prototypes. Restore the original glowing-plankton direction.
+// A/B/C remain CI-only comparison candidates.
+let luminousPrototype='classic';
 const EMISSION_PALETTES=Object.freeze([
  Object.freeze({body:'#123953',deep:'#082b49',tint:'#1b91ca',light:'#20caff',hot:'#b4faff'}),
  Object.freeze({body:'#521b2d',deep:'#390d24',tint:'#cd2945',light:'#ff4961',hot:'#ffd1a0'})
 ]);
 function experimentalLuminous(){return selectedLiquidStyle()==='luminous'&&['A','B','C'].includes(luminousPrototype);}
 function emissionPalette(player){return EMISSION_PALETTES[player===1?1:0];}
+// Restored cached halo pattern from 5380713, with a separate crimson palette.
+// Rendering only: no hidden opponent values or authoritative state enter this cache.
+const classicGlowTiles=new Map();
+function classicGlowPattern(player){
+ const seat=player===1?1:0;
+ if(classicGlowTiles.has(seat))return classicGlowTiles.get(seat);
+ const tile=document.createElement('canvas');tile.width=tile.height=96;const q=tile.getContext('2d');
+ const core=seat?'rgba(255,237,206,.93)':'rgba(199,255,255,.93)',halo=seat?'255,65,94':'37,255,221';
+ for(let i=0;i<48;i++){
+  const x=hash01(i,0,77)*96,y=hash01(i,1,77)*96,r=1.5+hash01(i,2,77)*3;
+  for(const dx of [-96,0,96])for(const dy of [-96,0,96]){
+   const a=x+dx,b=y+dy,glow=q.createRadialGradient(a,b,0,a,b,r*2);
+   glow.addColorStop(0,core);glow.addColorStop(.35,'rgba('+halo+',.65)');glow.addColorStop(1,'rgba('+halo+',0)');
+   q.fillStyle=glow;q.fillRect(a-r*2,b-r*2,r*4,r*4);
+  }
+ }
+ const pattern=ctx.createPattern(tile,'repeat');classicGlowTiles.set(seat,pattern);return pattern;
+}
+function paintClassicGlow(fill,wet,geo,fx,player){
+ const red=player===1,top=Math.min(...wet.map(v=>v.y)),bottom=Math.max(...wet.map(v=>v.y));
+ const body=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));
+ body.addColorStop(0,red?'#dc4963':'#25d7e5');body.addColorStop(.5,red?'#9b2445':'#168c9c');body.addColorStop(1,red?'#46142e':'#10374e');
+ ctx.save();ctx.clip(fill);ctx.globalAlpha=.94;ctx.fillStyle=body;ctx.fill(fill);
+ const motion=reduced.matches?0:clamp(fx.motion??0,0,1),time=fx.time??0;
+ ctx.save();ctx.globalAlpha=.78+.16*motion;ctx.fillStyle=classicGlowPattern(player);
+ // Move only with agitation, so a resting pour is stable.
+ if(motion>0)ctx.translate(3*Math.sin(time*2)*motion,((time*18)%96)*motion);
+ ctx.fillRect(-100,-100,W+200,H+200);ctx.restore();
+ ctx.globalAlpha=.85;ctx.strokeStyle=red?'#ff8298':'#68ffee';ctx.lineWidth=1.35;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center));ctx.stroke();
+ ctx.restore();
+}
 function emissionLobe(x,y,rx,ry,p,strength,angle=0,hot=.48){
  if(rx<.5||ry<.5||strength<=0)return;
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(rx,ry);
@@ -909,6 +942,7 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player
  if(ratio<=0)return;
  const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
+ if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);return;}
  if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);return;}
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);

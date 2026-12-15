@@ -134,3 +134,6 @@ test('both liquid styles distinguish blue and red for both player contexts',()=>
 
 // Prototype selection is presentation-only: same rules, saved state and scoring.
 test('experimental luminous materials leave local transfer and checkpoint invariant',()=>{const run=harness();let baseline;for(const v of ['baseline','A','B','C']){run('luminousPrototype='+JSON.stringify(v)+';localLiquidStyle="luminous";fresh()');assert.equal(run('experimentalLuminous()'),v!=='baseline');runTurn(run,200);const result=run('JSON.stringify(makeCheckpoint(state))');if(baseline)assert.equal(result,baseline);else baseline=result;assert.equal(run('emissionPalette(0).light'),'#20caff');assert.equal(run('emissionPalette(1).light'),'#ff4961');}run('localLiquidStyle="watercolor";fresh()');assert.equal(run('experimentalLuminous()'),false);});
+
+// Owner-requested restoration: default classic halo material, never experimental night stage.
+test('classic glow is the default and does not enable the rejected night stage',()=>{const run=harness();assert.equal(run('luminousPrototype'),'classic');run('localLiquidStyle="luminous";fresh()');assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
