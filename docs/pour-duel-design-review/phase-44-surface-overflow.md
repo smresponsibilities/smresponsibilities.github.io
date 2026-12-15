@@ -18,3 +18,7 @@ This is a bounded 2D presentation model, not Navier–Stokes, a 3D refractive su
 - Public preview deployment remains limited to the existing allowlisted branches; this focused PR is not a production deploy.
 
 Evidence artifact names: pour-duel-chromium-screenshots, pour-duel-firefox-screenshots, pour-duel-webkit-screenshots. Look under each engine/watercolor-detail/{desktop,mobile}-surface-overflow.
+
+## Follow-up: spill clear of the glass
+
+The falling sheet now rolls beyond the silhouette and follows an outward gravity path rather than hugging the wall or stem. A painted tabletop puddle starts accumulating after the sheet reaches the table (approximately 380 ms), grows from the authoritative excess amount, and persists after the sheet drains. The same visible excess is represented on reveal, with a smaller pool to fit the result camera. Hidden turns reset the private pool. This is a 2D approximation, not a mass-conserving fluid simulation; no score or protocol changes. Four focused tests passed in the isolated game-script harness (791 assertions, including both sides of all six vessel profiles). Latest browser capture manifests assert no puddle at overflow onset, accumulation during active overflow and final pool equal to excess after settling. Latest CI evidence remains to be reviewed.
