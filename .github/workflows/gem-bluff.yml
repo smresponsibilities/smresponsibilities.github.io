@@ -26,6 +26,7 @@ jobs:
       - run: node tests/gem-bluff-transport.test.mjs
       - run: npx playwright-core install --with-deps chromium firefox webkit
       - run: node scripts/test-gem-bluff-browser.mjs
+      - run: node scripts/bundle-gem-bluff-preview.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
