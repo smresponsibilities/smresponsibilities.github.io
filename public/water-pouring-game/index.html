@@ -344,6 +344,10 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
  #play[data-revealed="true"] .stage canvas{max-height:26svh}
  #play[data-finished="true"] .stage canvas{max-height:24svh}
 }
+/* Luminous-only night stage; the approved watercolor paper remains continuous. */
+#play[data-experimental-luminous="true"] .stage,#play[data-experimental-luminous="true"] .stage canvas{border-radius:18px!important}
+#play[data-experimental-luminous="true"] .stage{isolation:isolate}
+@media(max-width:760px){#play[data-experimental-luminous="true"] .stage,#play[data-experimental-luminous="true"] .stage canvas{border-radius:12px!important}}
 /* Result labels sit close to the vessels; preserve both columns and the painted crown. */
 #play[data-revealed="true"] #reveal>div{padding:4px 8px;gap:4px;align-content:end}
 #play[data-revealed="true"] #reveal [data-result="win"]>span{padding-top:34px}
@@ -555,7 +559,7 @@ function stream(drops,p,g){
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes){const k=s.age/.42;ctx.save();ctx.globalAlpha=(1-k)*.5;ctx.strokeStyle=p.dark;ctx.fillStyle=p.light;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x,s.y,3+k*12,1+k*3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++){const dx=(i-1)*(3+12*k),dy=-Math.sin(k*Math.PI)*(s.kind==='catch'?9:6);ctx.beginPath();ctx.ellipse(s.x+dx,s.y+dy,1.4,2.2,.4*(i-1),0,Math.PI*2);ctx.fill();}ctx.restore();}}
 
-function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){ctx.drawImage(img,x,y,w,h);return true;}return false;}
+function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){const source=experimentalLuminous()&&/^(bottle|glass)(-|$)/.test(id)?nightGlassSprite(img):img;ctx.drawImage(source,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
 let revealKey='',revealStarted=0;
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
@@ -597,7 +601,7 @@ function sync(){
  if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
  $('game-main').setAttribute('data-match-active',String(online.active&&state.protocol===2&&['playing','reveal','finished'].includes(state.roomStage)||!online.active&&(state.finished||active||result||state.round!==0||state.order!==0)));
- $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-revealed',String(revealed));$('play').setAttribute('data-player',String(t.player));
+ $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-experimental-luminous',String(experimentalLuminous()));$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-revealed',String(revealed));$('play').setAttribute('data-player',String(t.player));
  for(let i=0;i<2;i++){
   $('score'+i).textContent=state.wins[i];$('score-unit'+i).textContent=state.wins[i]===1?'round won':'rounds won';$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
   $('turn-tag'+i).hidden=state.finished||t.player!==i;$('turn-tag'+i).textContent=online.active?(online.seat===i?'Your turn':'Their turn'):'Current';
@@ -711,13 +715,43 @@ function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(
 // Preserve the approved wash's aspect ratio, fade its edges into the page,
 // and cache the paper layer so no background noise changes from frame to frame.
 let paperCache=null,paperCacheKey='';
+// Convert the existing hand-painted glass to a transparent night exposure once per
+// image. No original asset is changed and no pixel read occurs in steady rendering.
+const nightGlassCache=new WeakMap();
+function nightGlassSprite(img){
+ if(nightGlassCache.has(img))return nightGlassCache.get(img);
+ try{
+  const layer=document.createElement('canvas'),scale=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight));
+  layer.width=Math.max(1,Math.round(img.naturalWidth*scale));layer.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const c=layer.getContext('2d',{willReadFrequently:true});c.drawImage(img,0,0,layer.width,layer.height);
+  const pixels=c.getImageData(0,0,layer.width,layer.height),d=pixels.data;
+  for(let i=0;i<d.length;i+=4){
+   if(!d[i+3])continue;
+   const luminance=(.2126*d[i]+.7152*d[i+1]+.0722*d[i+2])/255;
+   const density=clamp((1-luminance-.055)/.43,0,1);
+   // Pale paper wash becomes mostly transparent; the original darker brush marks
+   // become muted, luminous glass reflections instead of an opaque white vessel.
+   d[i]=Math.round(172+50*density);d[i+1]=Math.round(180+50*density);d[i+2]=Math.round(190+50*density);
+   d[i+3]=Math.round(d[i+3]*(.055+.73*density));
+  }
+  c.putImageData(pixels,0,0);nightGlassCache.set(img,layer);return layer;
+ }catch{nightGlassCache.set(img,img);return img;}
+}
+let nightPaperCache=null,nightPaperSource=null;
 function drawPaper(){
- // Watercolor retains the original continuous paper. A localized dark stage provides
- // contrast for experimental emission without changing the original paper asset.
+ // Watercolor retains continuous original paper. Night exposure is a quiet
+ // rectangular painted-paper stage, not a large circular spotlight.
  if(!experimentalLuminous())return;
- const g=ctx.createRadialGradient(W*.5,H*.47,W*.23,W*.5,H*.47,W*.60);
- g.addColorStop(0,'#20242b');g.addColorStop(.53,'#292d36');g.addColorStop(.82,'#59606baf');g.addColorStop(1,'#59606b00');
- ctx.save();ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
+ const paper=$('asset-painted-paper'),source=paper?.complete&&paper.naturalWidth>0?paper:null;
+ if(!nightPaperCache||nightPaperSource!==source){
+  const layer=document.createElement('canvas');layer.width=W;layer.height=H;
+  const c=layer.getContext('2d'),g=c.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#292c31');g.addColorStop(.60,'#1b2026');g.addColorStop(1,'#24282e');
+  c.fillStyle=g;c.fillRect(0,0,W,H);
+  if(source){const k=Math.max(W/source.naturalWidth,H/source.naturalHeight),w=source.naturalWidth*k,h=source.naturalHeight*k;c.globalAlpha=.065;c.drawImage(source,(W-w)/2,(H-h)/2,w,h);}
+  nightPaperCache=layer;nightPaperSource=source;
+ }
+ ctx.drawImage(nightPaperCache,0,0,W,H);
 }
 function glassContactWash(g){
  // A restrained wet-paper grounding mark, not a tabletop or a hard drop shadow.
@@ -808,10 +842,10 @@ function paintExperimentalVolume(fill,wet,geo,fx,player){
  // A: mechanically activated, advecting streaks. B: depth/lens clusters. C: irregular pigment blooms.
  if(variant==='A'){
   ctx.globalCompositeOperation='screen';
-  const e=.07+.84*activity;
-  for(const [j,u,v,rx,ry] of [[0,.32,.66,.35,.13],[1,.69,.39,.26,.09],[2,.50,.82,.19,.07]]){
+  const e=.06+.91*activity;
+  for(const [j,u,v,rx,ry] of [[0,.32,.66,.38,.17],[1,.69,.39,.29,.11],[2,.50,.82,.20,.075]]){
    const phase=time*(1.2+j*.19)+j*2.38,dx=activity*.12*Math.sin(phase),dy=activity*.09*Math.cos(phase*1.17);
-   emissionLobe(x0+w*(u+dx),y0+h*(v+dy),w*rx,h*ry,p,e,-.35+.45*Math.sin(phase),.56);
+   emissionLobe(x0+w*(u+dx),y0+h*(v+dy),w*rx,h*ry,p,e,-.35+.45*Math.sin(phase),.78);
   }
  }else if(variant==='B'){
   // Broad depth attenuation and two narrow refraction lobes; not white surface contours.
@@ -865,7 +899,7 @@ function liquidSurfaceGeometry(poly,ratio,slope=0,surface){
 }
 function liquidMotion(t,now,kind,own){
  if(!own||reduced.matches||t.phase!=='playing')return {slope:0,motion:0,time:0};
- const k=clamp(t.tilt,0,1),flow=t.pouring&&t.water>0&&(!online.active||online.pour),motion=flow?1:k<=.008?0:k;
+ const k=clamp(t.tilt,0,1),flow=t.pouring&&t.water>0&&(!online.active||online.pour),motion=flow?(experimentalLuminous()?clamp(k*1.15,0,1):1):k<=.008?0:k;
  const time=now/1000;
  // A small, damped secondary motion: never tilt the water outside its container.
  const slope=kind==='bottle'?motion*(.035*Math.sin(time*8)+.025*Math.sin(time*4)):motion*.018*Math.sin(time*8);
@@ -926,7 +960,8 @@ function ribbonSamples(s,time,still=false){
   const u=i/20,v=k+(1-k)*u,q=jetPoint(s,v);
   const envelope=Math.sin(Math.PI*v),sway=still?0:.68*envelope*Math.sin(v*10-time*9);
   const speed=Math.hypot(s.dx,s.v+2*s.acc*v),initial=Math.hypot(s.dx,s.v);
-  const width=4.1*Math.sqrt(initial/Math.max(initial,speed))*(s.strength??1)*(1-.64*k)*(still?1:1+.07*envelope*Math.sin(v*17-time*12));
+  const experimental=experimentalLuminous(),variation=still?1:1+(experimental?.15:.07)*envelope*Math.sin(v*17-time*12);
+  const width=Math.min(4.9,(experimental?4.5:4.1)*Math.sqrt(initial/Math.max(initial,speed))*(s.strength??1)*(1-.64*k)*variation);
   points.push({x:q.x+sway,y:q.y,w:width});
  }
  return points;
@@ -961,6 +996,12 @@ function paintPourStream(s,now=0){
  const paint=()=>{
   if(experimentalLuminous()){
    const p=emissionPalette(state.turn.player),fade=1-.60*k;
+   // A detached, gravity-following tail breaks into a few droplets; no scored
+   // water is emitted by this purely local visual layer.
+   if(k>.48&&!reduced.matches){
+    for(let i=0;i<3;i++){const u=k+(1-k)*(i+1)/4,q=jetPoint(s,u);ctx.globalAlpha=fade*(.82-i*.15);ctx.fillStyle=p.light;ctx.beginPath();ctx.ellipse(q.x,q.y,.65+1.4*(1-k),1.25+3*(1-k),-.12,0,Math.PI*2);ctx.fill();}
+    return;
+   }
    const liquid=ctx.createLinearGradient(s.start.x,s.start.y,s.end.x,s.end.y);
    liquid.addColorStop(0,p.tint+'88');liquid.addColorStop(.18,p.light+'cc');liquid.addColorStop(.57,p.tint+'99');liquid.addColorStop(1,p.light+'c0');
    ctx.globalAlpha=fade;ctx.fillStyle=liquid;ctx.fill(ribbon);
