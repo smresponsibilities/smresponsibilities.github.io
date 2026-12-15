@@ -219,3 +219,18 @@ test('online UI key ignores continuous private quantities but retains visible tr
   const before=run('onlineSnapshotKey()');run(change);assert.notEqual(run('onlineSnapshotKey()'),before);
  }
 });
+
+test('overflow curtain broadens with flow, tapers downstream and respects reduced motion',()=>{
+ const run=harness();
+ for(const strength of [.03,.15,.4,.8,1]){
+  const base=run(`spillCurtainWidth(${strength},0,0,true)`);
+  assert.ok(base>0);
+  assert.ok(run(`spillCurtainWidth(${strength},1,0,true)`)<base);
+  for(let j=0;j<20;j++){
+   const t=j/20;
+   assert.equal(run(`spillCurtainWidth(${strength},0,${t},true)`),base);
+   assert.ok(run(`spillCurtainWidth(${strength},.5,${t},false)`)>0);
+  }
+ }
+ assert.ok(run('spillCurtainWidth(1,0,0,true)')>run('spillCurtainWidth(.15,0,0,true)'));
+});
