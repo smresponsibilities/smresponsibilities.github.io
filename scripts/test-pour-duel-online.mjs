@@ -40,7 +40,7 @@ const streamPixels=()=>{const c=document.getElementById('scene'),[s,dx,dy]=(c.ge
 const visibleStream=page=>page.evaluate(streamPixels);
 const waitStream=page=>page.waitForFunction(streamPixels,null,{timeout:5000});
 const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
-let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();let interruptedPour=null;
+let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();let interruptedPour=null;const streamEvidence=[];
 try{
  browser=await chromium.launch();
  guestBrowser=remote?await ({firefox,webkit}[guestEngine]).launch():browser;
@@ -52,7 +52,28 @@ try{
   else if(asset)await route.fulfill({status:200,contentType:asset.mime,body:asset.body});
   else await route.fulfill({status:404,body:'Not found'});
  });
- const pages=await Promise.all(contexts.map(c=>c.newPage())),[p1,p2]=pages,url=remote?'https://shivammahajan.com/water-pouring-game/':'http://127.0.0.1:8890/water-pouring-game/';
+ const pages=await Promise.all(contexts.map(c=>c.newPage())),[p1,p2]=pages;
+ const captureStream=async(page,seat,view)=>{
+  // Require both an authoritative fully-open own bottle and visible pixels.
+  // The button alone is not evidence of a stream.
+  const deadline=performance.now()+5000;
+  while(true){
+   const t=perPeer[seat].at(-1)?.game?.turn;
+   if(t?.pouring&&t.tilt>=.96&&t.water>0&&await visibleStream(page))break;
+   if(performance.now()>deadline)throw Error('No synchronized visible stream for '+view);
+   await page.waitForTimeout(40);
+  }
+  const before=perPeer[seat].at(-1).game.turn;
+  const raw=await page.locator('#scene').evaluate(c=>c.toDataURL('image/png'));
+  await writeFile(folder+'/active-stream-'+view+'-canvas.png',Buffer.from(raw.split(',')[1],'base64'));
+  await page.locator('#scene').screenshot({path:folder+'/active-stream-'+view+'.png',animations:'disabled'});
+  await page.screenshot({path:folder+(seat===0?'/active-pour-host.png':'/active-pour-phone.png'),animations:'disabled'});
+  const after=perPeer[seat].at(-1).game.turn;
+  assert.ok(after.pouring&&after.tilt>=.96&&after.water>0,'Own stream must remain open throughout capture');
+  assert.equal(await visibleStream(page),true,'Visible stream must persist after capture');
+  streamEvidence.push({view,seat,before:{tilt:before.tilt,water:before.water,caught:before.caught},after:{tilt:after.tilt,water:after.water,caught:after.caught}});
+ };
+ const url=remote?'https://shivammahajan.com/water-pouring-game/':'http://127.0.0.1:8890/water-pouring-game/';
  for(const [peer,page] of pages.entries()){page.on('pageerror',e=>errors.push(e.message));page.on('websocket',ws=>{if(!ws.url().startsWith(socket+'/room/'))return;ws.on('framesent',f=>{wire[peer].sent++;wire[peer].sentBytes+=Buffer.byteLength(f.payload);});ws.on('framereceived',f=>{wire[peer].received++;wire[peer].receivedBytes+=Buffer.byteLength(f.payload);try{const m=JSON.parse(f.payload);if(m.type==='state'){packets.push(m);perPeer[peer].push(m);}}catch{}});});await page.goto(url);assert.equal(await page.locator('meta[name="pour-duel-socket"]').getAttribute('content'),socket);await page.waitForFunction(()=>['asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id)?.naturalWidth>0));await page.locator('#online-lobby summary').click();}
  const capacity=rounds%4===1?2000:1000,liquidStyle=rounds%4===1?'luminous':'watercolor';await p1.locator('#liquid-style').selectOption(liquidStyle);await p1.locator('#bottle-volume').selectOption(String(capacity));await p1.locator('#round-count').selectOption(String(rounds));await p1.locator('#glass-style').selectOption('faceted');await p1.locator('#bottle-style').selectOption('prism');
  await p1.locator('#room-create').click();await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('You are Player 1'));
@@ -89,7 +110,7 @@ try{
    await p1.locator('#pour').click();await p1.waitForTimeout(550);
    if(i===0){await waitStream(p1);
     assert.equal(await p1.locator('#pour').textContent(),'Pause pour');assert.equal(await visibleStream(p2),false,'No opponent stream');
-    await p1.locator('#scene').screenshot({path:folder+'/active-stream-desktop.png',animations:'disabled'});await p1.screenshot({path:folder+'/active-pour-host.png',animations:'disabled'});
+    await captureStream(p1,0,'desktop');
     assert.equal(await visibleStream(p1),true,'Stream still active after capture');
    }
    await p1.locator('#pour').click();await p1.waitForTimeout(750);await Promise.all(pages.map(settled));
@@ -100,7 +121,7 @@ try{
    await Promise.all(pages.map(page=>page.locator('#pour').click()));
    await Promise.all(pages.map(page=>page.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour')));
    await p1.waitForTimeout(350);await p1.locator('#pour').click();
-   if(i===0){await p2.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour');await waitStream(p2);assert.equal(await visibleStream(p2),true,'Mobile guest must have visible stream');await p2.locator('#scene').screenshot({path:folder+'/active-stream-mobile.png',animations:'disabled'});await p2.screenshot({path:folder+'/active-pour-phone.png',animations:'disabled'});}
+   if(i===0){await p2.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour');await waitStream(p2);assert.equal(await visibleStream(p2),true,'Mobile guest must have visible stream');await captureStream(p2,1,'mobile');}
    if(i===0&&!published){
     const before=perPeer[1].at(-1);assert.ok(before.game.turn.caught>0);
     await p2.goto('about:blank');await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Waiting for friend'));assert.equal(await p1.locator('#action').isDisabled(),true);
@@ -135,5 +156,5 @@ try{
  assert.deepEqual(final.game.pours[1],[0,0]);assert.ok(final.game.wins[0]+final.game.wins[1]<rounds);
  for(const page of pages)await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));
  await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#liquid-style').inputValue(),liquidStyle);assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
- await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,liquidStyle,bottleCapacity:capacity,simultaneous:true,drawAdvances:true,readyBarrier:true,carryBottle:true,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,activeStreamContinuityChecked:true,pauseSettledPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
+ await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,liquidStyle,bottleCapacity:capacity,simultaneous:true,drawAdvances:true,readyBarrier:true,carryBottle:true,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,activeStreamContinuityChecked:true,streamEvidence,pauseSettledPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
 }finally{if(guestBrowser&&guestBrowser!==browser)await guestBrowser.close();await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}

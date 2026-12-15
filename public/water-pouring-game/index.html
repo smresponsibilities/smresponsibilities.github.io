@@ -344,6 +344,20 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
  #play[data-revealed="true"] .stage canvas{max-height:26svh}
  #play[data-finished="true"] .stage canvas{max-height:24svh}
 }
+/* Result labels sit close to the vessels; preserve both columns and the painted crown. */
+#play[data-revealed="true"] #reveal>div{padding:4px 8px;gap:4px;align-content:end}
+#play[data-revealed="true"] #reveal [data-result="win"]>span{padding-top:34px}
+#play[data-revealed="true"] #reveal [data-result="win"]>span::before{height:34px;width:54px}
+#play[data-revealed="true"] #reveal [data-result="lose"]>span::before,
+#play[data-revealed="true"] #reveal [data-result="spill"]>span::before{height:34px}
+#play[data-revealed="true"] .blind-reveal strong{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .scoreboard .score small{font-size:12px;line-height:1.35}
+ .scoreboard .score .turn-tag{font-size:10px}
+ #play[data-revealed="true"] #reveal>div{padding:2px 4px}
+ #play[data-revealed="true"] .blind-reveal{padding-top:0;gap:6px}
+ #play[data-phase="playing"] .actions{row-gap:10px}
+}
 </style>
 </head>
 <body>
@@ -702,7 +716,7 @@ function drawPaper(){
  // contrast for experimental emission without changing the original paper asset.
  if(!experimentalLuminous())return;
  const g=ctx.createRadialGradient(W*.5,H*.47,W*.23,W*.5,H*.47,W*.60);
- g.addColorStop(0,'#142532');g.addColorStop(.53,'#263340');g.addColorStop(.82,'#59606baf');g.addColorStop(1,'#59606b00');
+ g.addColorStop(0,'#20242b');g.addColorStop(.53,'#292d36');g.addColorStop(.82,'#59606baf');g.addColorStop(1,'#59606b00');
  ctx.save();ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
 }
 function glassContactWash(g){
@@ -967,7 +981,7 @@ function paintPourStream(s,now=0){
  paintImpact(s,time,reduced.matches);
 }
 // Fixed camera envelopes: no zoom jumps when tapping, no changes to physics or privacy.
-function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:225-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
+function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
 function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring&&t.water>0?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null),stream=updateStreamVisual(now,shape,g,t,own,revealed);

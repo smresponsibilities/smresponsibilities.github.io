@@ -22,7 +22,7 @@ window.captureControl={
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
- motionFrames(style){localLiquidStyle=style;fresh();start();setPour(true);for(let i=0;i<180;i++)step(STEP);const measuredAt=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(measuredAt+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
+ motionFrames(style,seat=0){localLiquidStyle=style;fresh();state.turn.player=seat;start();setPour(true);for(let i=0;i<180;i++)step(STEP);const measuredAt=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(measuredAt+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,seat:state.turn.player,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
  renderer(v){luminousPrototype=v;draw(4000);},
  pose(v,seat,ticks){luminousPrototype=v;localLiquidStyle='luminous';fresh();state.turn.player=seat;resetStreamVisual();start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw(4000+ticks*1000/120);sync();return this.frame();},
  redraw(){draw(5500);},
@@ -78,7 +78,7 @@ try{
     const mass=[frame.water,frame.caught,frame.missed];if(reference)assert.deepEqual(mass,reference);else reference=mass;
     assert.equal(frame.player,seat);assert.equal(frame.geometry,true);
     await capture('prototype-'+variant+'-p'+(seat+1)+'-active');
-    const timing=await page.evaluate(()=>captureControl.motionFrames('luminous'));
+    const timing=await page.evaluate(seat=>captureControl.motionFrames('luminous',seat),seat);assert.equal(timing.seat,seat);assert.deepEqual([timing.water,timing.caught],mass.slice(0,2));
     prototypes.push({variant,seat,frame,timing});
     await page.evaluate(([variant,seat])=>{captureControl.pose(variant,seat,180);captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);captureControl.stopFrame(750);},[variant,seat]);
     await capture('prototype-'+variant+'-p'+(seat+1)+'-settled');
