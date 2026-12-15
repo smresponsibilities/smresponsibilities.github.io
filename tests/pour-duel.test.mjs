@@ -137,3 +137,5 @@ test('experimental luminous materials leave local transfer and checkpoint invari
 
 // Owner-requested restoration: default classic halo material, never experimental night stage.
 test('classic glow is the default and does not enable the rejected night stage',()=>{const run=harness();assert.equal(run('luminousPrototype'),'classic');run('localLiquidStyle="luminous";fresh()');assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
+
+ test('flow light is bounded, fades with age, and activates with agitation',()=>{const run=harness();assert.ok(run('flowLight(0,1,.3)')>run('flowLight(.5,1,.3)'));assert.equal(run('flowLight(0,0,.3)'),.065);for(const motion of [0,.5,1])for(let i=0;i<120;i++){const p=JSON.parse(run('JSON.stringify(flowParticle('+i+',5,'+motion+',1))'));assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&p.alpha>=0&&p.alpha<=1&&p.size>0);}run('luminousPrototype="flow";localLiquidStyle="luminous";fresh()');assert.equal(run('flowLuminous()'),true);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('experimentalLuminous()'),false);});

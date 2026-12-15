@@ -817,6 +817,10 @@ function liquidMaterial(g=state,player=g.turn?.player??0){return selectedLiquidS
 // Owner rejected the night-stage prototypes. Restore the original glowing-plankton direction.
 // A/B/C remain CI-only comparison candidates.
 let luminousPrototype='classic';
+// Owner-review opt-in. Classic remains the normal default; this never enters
+// checkpoint, match settings, protocol, or invitation URLs.
+try{if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('liquid-preview')==='flow')luminousPrototype='flow';}catch{}
+function flowLuminous(){return selectedLiquidStyle()==='luminous'&&luminousPrototype==='flow';}
 const EMISSION_PALETTES=Object.freeze([
  Object.freeze({body:'#123953',deep:'#082b49',tint:'#1b91ca',light:'#20caff',hot:'#b4faff'}),
  Object.freeze({body:'#521b2d',deep:'#390d24',tint:'#cd2945',light:'#ff4961',hot:'#ffd1a0'})
@@ -854,6 +858,71 @@ function paintClassicGlow(fill,wet,geo,fx,player){
  ctx.globalAlpha=.85;ctx.strokeStyle=red?'#ff8298':'#68ffee';ctx.lineWidth=1.35;ctx.beginPath();
  ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center));ctx.stroke();
  ctx.restore();
+}
+// Small cached emission sprites + bounded analytic vortices, rather than a
+// repeating tile or an expensive incompressible-fluid solver.
+const flowSpriteCache=new Map();
+let flowEmissionCanvas=null;
+function flowSprite(player){
+ const seat=player===1?1:0;if(flowSpriteCache.has(seat))return flowSpriteCache.get(seat);
+ const c=document.createElement('canvas');c.width=c.height=32;const q=c.getContext('2d');
+ const p=seat?['#fff2d8','#ff8594','#ff234c']:['#e6ffff','#60dcff','#007fff'];
+ const g=q.createRadialGradient(16,16,0,16,16,16);
+ g.addColorStop(0,p[0]);g.addColorStop(.12,p[1]);g.addColorStop(.27,p[2]+'d0');g.addColorStop(.60,p[2]+'39');g.addColorStop(1,p[2]+'00');
+ q.fillStyle=g;q.fillRect(0,0,32,32);flowSpriteCache.set(seat,c);return c;
+}
+function flowLight(age,agitation,threshold){
+ // Exponential flash decay; thresholds stagger the activation of organisms.
+ return .065+.935*clamp((agitation-threshold)/Math.max(.001,1-threshold),0,1)*Math.exp(-Math.max(0,age)/.18);
+}
+function flowParticle(i,time,motion,impact){
+ const a=hash01(i,0,761),b=hash01(i,1,761),seed=hash01(i,2,761);
+ const phase=time*(.65+seed*.55)+a*Math.PI*2;
+ // Analytic circulation with oppositely rotating cells and irregular phase.
+ // Bounded periodic trajectories avoid accumulating numerical drift.
+ const u=.5+(a-.5)*.90+motion*.10*Math.sin(phase+7*b);
+ const v=.5+(b-.5)*.90+motion*.09*Math.cos(phase*1.13+5*a);
+ const x=clamp(u,.018,.982),y=clamp(v,.018,.982);
+ const jet=Math.exp(-((x-.5)**2/.036+y*y/.18));
+ const shear=clamp(motion*(.54+.46*Math.abs(Math.sin(phase*1.7+b*9)))+impact*jet*.8,0,1);
+ const age=((time*(.8+seed*1.1)+a*2.73)%1+.0)*.28;
+ return {x,y,alpha:flowLight(age,shear,.12+seed*.47),size:1.8+seed*3.7,stretch:1+motion*(.2+seed*.9)};
+}
+function flowBuffer(){
+ if(!flowEmissionCanvas){flowEmissionCanvas=document.createElement('canvas');flowEmissionCanvas.width=192;flowEmissionCanvas.height=192;}
+ return flowEmissionCanvas;
+}
+function paintFlowVolume(fill,wet,geo,fx,player){
+ const red=player===1,x0=Math.min(...wet.map(v=>v.x)),x1=Math.max(...wet.map(v=>v.x)),y0=Math.min(...wet.map(v=>v.y)),y1=Math.max(...wet.map(v=>v.y)),w=x1-x0,h=y1-y0;
+ if(w<.2||h<.2)return;
+ const motion=reduced.matches?0:clamp(fx.motion??0,0,1),time=motion>0?(fx.time??0):0,impact=reduced.matches?0:clamp(fx.impact??0,0,1);
+ const p=emissionPalette(player);
+ ctx.save();ctx.clip(fill);
+ // Darker absorption under bright light, but the original painted glass still transmits.
+ const body=ctx.createLinearGradient(x0,y0,x0+w*.15,y1);
+ body.addColorStop(0,red?'#b8314c':'#147f9f');body.addColorStop(.32,red?'#731b39':'#14516f');body.addColorStop(1,red?'#330f28':'#09283f');
+ ctx.globalAlpha=.83;ctx.fillStyle=body;ctx.fill(fill);
+ // Render only emission into a low-resolution bounded buffer. Additive light
+ // combines there, then is composited over the actual liquid mask.
+ const buf=flowBuffer(),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
+ q.clearRect(0,0,bw,bh);q.globalCompositeOperation='lighter';
+ const sprite=flowSprite(player),count=Math.max(10,Math.min(116,Math.round(w*h/120)));
+ for(let i=0;i<count;i++){
+  const a=flowParticle(i,time,motion,impact);
+  const sx=a.size*bw/Math.max(w,24),sy=a.size*a.stretch*bh/Math.max(h,24);
+  q.globalAlpha=clamp(a.alpha*.97,0,1);
+  q.drawImage(sprite,a.x*bw-sx,a.y*bh-sy,sx*2,sy*2);
+ }
+ q.globalAlpha=1;q.globalCompositeOperation='source-over';
+ ctx.globalAlpha=1;ctx.drawImage(buf,x0,y0,w,h);
+ // Compact coherent impact plume, no full-vessel or page-wide glow.
+ if(impact>.01){
+  const plume=ctx.createRadialGradient(x0+w*.5,y0+h*.06,0,x0+w*.5,y0+h*.06,Math.max(3,Math.min(w*.32,h*.44)));
+  plume.addColorStop(0,p.hot+'ee');plume.addColorStop(.22,p.light+'aa');plume.addColorStop(1,p.light+'00');
+  ctx.globalAlpha=.65*impact;ctx.fillStyle=plume;ctx.fillRect(x0,y0,w,h);
+ }
+ ctx.globalAlpha=.42;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();ctx.restore();
 }
 function emissionLobe(x,y,rx,ry,p,strength,angle=0,hot=.48){
  if(rx<.5||ry<.5||strength<=0)return;
@@ -936,13 +1005,14 @@ function liquidMotion(t,now,kind,own){
  const time=now/1000;
  // A small, damped secondary motion: never tilt the water outside its container.
  const slope=kind==='bottle'?motion*(.035*Math.sin(time*8)+.025*Math.sin(time*4)):motion*.018*Math.sin(time*8);
- return {slope,motion,time};
+ return {slope,motion:flowLuminous()?clamp(k*1.15,0,1):motion,time,impact:kind==='glass'&&flow&&k>=.80?clamp((k-.80)/.16,0,1):0};
 }
 function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player=state.turn.player){
  if(ratio<=0)return;
  const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
  if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);return;}
+ if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);return;}
  if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);return;}
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
@@ -1007,7 +1077,7 @@ function paintImpact(s,time,still){
  const strength=1-s.progress,material=liquidMaterial(),span=Math.max(0,Math.min(17,glassHalfWidth(g,surface)*.75));
  if(span<2)return;
  ctx.save();ctx.clip(polygon(glassShape(g)));
- if(experimentalLuminous()){
+ if(experimentalLuminous()||flowLuminous()){
   const p=emissionPalette(state.turn.player);ctx.globalCompositeOperation='screen';
   emissionLobe(s.end.x,surface+2,Math.max(2,span*.8),5,p,.74*strength,0,.74);
   emissionLobe(s.end.x,surface+8,Math.max(2,span*.47),7,p,.34*strength,.22,.18);
@@ -1028,7 +1098,7 @@ function paintPourStream(s,now=0){
  for(const q of points.slice().reverse())ribbon.lineTo(q.x+q.w,q.y);
  ribbon.closePath();
  const paint=()=>{
-  if(experimentalLuminous()){
+  if(experimentalLuminous()||flowLuminous()){
    const p=emissionPalette(state.turn.player),fade=1-.60*k;
    // A detached, gravity-following tail breaks into a few droplets; no scored
    // water is emitted by this purely local visual layer.
@@ -1040,6 +1110,14 @@ function paintPourStream(s,now=0){
    liquid.addColorStop(0,p.tint+'88');liquid.addColorStop(.18,p.light+'cc');liquid.addColorStop(.57,p.tint+'99');liquid.addColorStop(1,p.light+'c0');
    ctx.globalAlpha=fade;ctx.fillStyle=liquid;ctx.fill(ribbon);
    ctx.save();ctx.clip(ribbon);ctx.globalCompositeOperation='screen';
+   if(flowLuminous()){
+    const sprite=flowSprite(state.turn.player);
+    for(let i=0;i<14;i++){
+     const u=reduced.matches?(i+.5)/14:((time*1.8+hash01(i,7,991))%1)**1.35;if(u<k)continue;
+     const q=jetPoint(s,u),size=2.2+hash01(i,8,991)*2.4;
+     ctx.globalAlpha=(.4+.55*hash01(i,9,991))*fade;ctx.drawImage(sprite,q.x-size,q.y-size*1.8,size*2,size*3.6);
+    }
+   }
    for(let i=0;i<3;i++){const u=reduced.matches?(i+.5)/3:(time*1.6+i*.31)%1;if(u<k)continue;const q=jetPoint(s,u);emissionLobe(q.x,q.y,3.1,10+u*5,p,.66*fade,-.18,.62);}
    ctx.restore();return;
   }

@@ -26,7 +26,7 @@ window.captureControl={
  renderer(v){luminousPrototype=v;draw(4000);},
  pose(v,seat,ticks){luminousPrototype=v;localLiquidStyle='luminous';fresh();state.turn.player=seat;resetStreamVisual();start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw(4000+ticks*1000/120);sync();return this.frame();},
  redraw(){draw(5500);},
- recordStart(seat=0){luminousPrototype='classic';localLiquidStyle='luminous';fresh();state.turn.player=seat;resetStreamVisual();canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);draw(4000);sync();},
+ recordStart(seat=0,variant='flow'){luminousPrototype=variant;localLiquidStyle='luminous';fresh();state.turn.player=seat;resetStreamVisual();canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);draw(4000);sync();},
  recordStep(i){if(i===1){start();setPour(true);}if(i===91){setPour(false);draw(5500);}if(i>0)for(let j=0;j<2;j++)step(STEP);draw(4000+i*1000/60);return {frame:this.frame(),png:canvas.toDataURL('image/png')};},
  frame(){const t=state.turn,shape=displayBottle(t),g=glass(0);return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished,tilt:t.tilt,flowRequested:t.pouring,geometry:!!streamGeometry(shape,g,t.caught,cupLimit()),tail:streamVisual.stoppedAt!==null};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
@@ -75,7 +75,7 @@ try{
   const capture=async(name)=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+name+'.png',animations:'disabled'});};
   for(const seat of [0,1]){
    let reference;
-   for(const variant of ['classic','baseline','A','B','C']){
+   for(const variant of ['classic','flow']){
     const frame=await page.evaluate(([variant,seat])=>captureControl.pose(variant,seat,180),[variant,seat]);
     const mass=[frame.water,frame.caught,frame.missed];if(reference)assert.deepEqual(mass,reference);else reference=mass;
     assert.equal(frame.player,seat);assert.equal(frame.geometry,true);
@@ -88,10 +88,10 @@ try{
    }
   }
   for(const ticks of [0,2,5,9,14,20,30,45,60,120,180]){
-   const frame=await page.evaluate(ticks=>captureControl.pose('classic',0,ticks),ticks);
+   const frame=await page.evaluate(ticks=>captureControl.pose('flow',0,ticks),ticks);
    phases.push({sequence:'lift-flow',ms:ticks*1000/120,...frame});await capture('motion-'+String(ticks).padStart(3,'0'));
   }
-  await page.evaluate(()=>{captureControl.pose('classic',0,180);captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);});
+  await page.evaluate(()=>{captureControl.pose('flow',0,180);captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);});
   for(const ms of [0,25,50,80,120,155,220,350,500,750]){
    await page.evaluate(ms=>captureControl.stopFrame(ms),ms);
    phases.push({sequence:'pause-return',ms,...await page.evaluate(()=>captureControl.frame())});await capture('motion-stop-'+String(ms).padStart(3,'0'));
@@ -100,8 +100,9 @@ try{
   // One actual rendered canvas sequence at each deterministic 60 Hz sample,
   // no interpolated/invented images. Only Chromium mobile to bound archive size.
   if(engine==='chromium'&&view==='mobile'){
-   const sequence=out+'/motion-60hz';await mkdir(sequence,{recursive:true});const frames=[];
-   await page.evaluate(()=>captureControl.recordStart(0));
+   for(const seat of [0,1]){
+   const sequence=out+'/flow-motion-p'+(seat+1);await mkdir(sequence,{recursive:true});const frames=[];
+   await page.evaluate(seat=>captureControl.recordStart(seat),seat);
    for(let i=0;i<=135;i++){
     const item=await page.evaluate(i=>captureControl.recordStep(i),i);
     await writeFile(sequence+'/'+String(i).padStart(3,'0')+'.png',Buffer.from(item.png.split(',')[1],'base64'));
@@ -110,6 +111,7 @@ try{
     if(i>90)assert.equal(item.frame.caught,frames[90].caught,'Pause effects cannot add water');
    }
    await writeFile(sequence+'/manifest.json',JSON.stringify({engine,view,method:'60 deterministic canvas renders per second of simulation, not real-time device FPS',frames},null,2));
+   }
    await page.evaluate(()=>captureControl.highRes());
   }
   await page.evaluate(()=>{captureControl.renderer('classic');captureControl.style('watercolor');});
