@@ -748,7 +748,7 @@ function projectGlassVolume(g,geo){
  if(!geo?.surfacePoints?.length)return geo;
  const bottom=Math.max(...glassShape(g).map(p=>p.y)),rx=(geo.max-geo.min)/2,ry=Math.min(glassEllipseRy(g,geo.y),Math.max(.15,bottom-geo.y-.1));
  if(rx<.5)return geo;
- const replacements=new Map(),frontPoints=geo.surfacePoints.map(p=>{const v={x:p.x,y:Math.min(bottom-.001,p.y+ry*Math.sqrt(Math.max(0,1-((p.x-geo.center)/rx)**2)))};replacements.set(p,v);return v;});
+ const replacements=new Map(),frontPoints=geo.surfacePoints.map(p=>{const y=Math.min(bottom-.001,p.y+ry*Math.sqrt(Math.max(0,1-((p.x-geo.center)/rx)**2))),half=glassHalfWidth(g,y),v={x:clamp(p.x,g.x-half,g.x+half),y};replacements.set(p,v);return v;});
  return {...geo,frontPoints,ellipseRy:ry,wet:geo.wet.map(p=>replacements.get(p)||p)};
 }
 function paintEllipticalSurface(g,geo,player){
@@ -1028,6 +1028,9 @@ function currentPath(q,points,w,h){
  }
  const last=points[points.length-1];q.lineTo(last.x*w,last.y*h);
 }
+const filamentX=new Float32Array(14*16),filamentY=new Float32Array(14*16),filamentLengths=new Uint8Array(14),filamentEnergy=new Float32Array(14),filamentSeeds=new Float32Array(14);
+function traceFilament(index,x,y,t,impact,steps){const off=index*16;let count=1;filamentX[off]=x;filamentY[off]=y;for(let j=0;j<steps;j++){const v=currentField(x,y,t,impact),m=currentField(x+v.x*.013,y+v.y*.013,t,impact);x+=m.x*.026;y+=m.y*.026;if(x<0||x>1||y<0||y>1)break;filamentX[off+count]=x;filamentY[off+count]=y;count++;}filamentLengths[index]=count;}
+function appendFilament(q,index,w,h){const off=index*16,len=filamentLengths[index];q.moveTo(filamentX[off]*w,filamentY[off]*h);for(let j=1;j<len-1;j++){const a=off+j,b=a+1;q.quadraticCurveTo(filamentX[a]*w,filamentY[a]*h,(filamentX[a]+filamentX[b])*w*.5,(filamentY[a]+filamentY[b])*h*.5);}q.lineTo(filamentX[off+len-1]*w,filamentY[off+len-1]*h);}
 function paintCurrentVolume(fill,wet,geo,fx,player){
  const red=player===1,x0=Math.min(...wet.map(v=>v.x)),x1=Math.max(...wet.map(v=>v.x)),y0=Math.min(...wet.map(v=>v.y)),y1=Math.max(...wet.map(v=>v.y)),w=x1-x0,h=y1-y0;
  if(w<.2||h<.2)return;
@@ -1037,11 +1040,9 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
  ctx.save();ctx.clip(fill);
  // Absorption and thickness: darker towards the bottom, lighter near the
  // meniscus; retain underlying watercolor texture instead of flat opaque ink.
- const body=ctx.createLinearGradient(x0,y0,x0+w*.13,y1);
- body.addColorStop(0,ink.surface);body.addColorStop(.22,ink.mid);body.addColorStop(.75,ink.deep);body.addColorStop(1,ink.deep);
+ const body=cachedVolumeGradient('current-body:'+player,x0,y0,x0+w*.13,y1,[0,ink.surface,.22,ink.mid,.75,ink.deep,1,ink.deep]);
  ctx.globalAlpha=.76;ctx.fillStyle=body;ctx.fill(fill);
- const depth=ctx.createLinearGradient(x0,0,x1,0);
- depth.addColorStop(0,ink.deep+'66');depth.addColorStop(.18,ink.mid+'00');depth.addColorStop(.66,ink.surface+'22');depth.addColorStop(1,ink.deep+'55');
+ const depth=cachedVolumeGradient('current-depth:'+player,x0,0,x1,0,[0,ink.deep+'66',.18,ink.mid+'00',.66,ink.surface+'22',1,ink.deep+'55']);
  ctx.globalAlpha=.75;ctx.fillStyle=depth;ctx.fill(fill);
  const buf=flowBuffer(),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,bw,bh);
@@ -1058,17 +1059,10 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
   const local=currentField(x,y,t,impact),speed=Math.min(1,Math.hypot(local.x,local.y)*1.6);
   const age=((t*(.63+.4*seed)+a*1.31)%1+1)%1*.22;
   const e=.075+(.27+.65*motion)*(.34+.66*speed)*Math.exp(-age/.24);
-  const points=currentTrace(x,y,t,impact,6+Math.floor(seed*9));
-  if(points.length<3)continue;
-  const thick=.55+seed*1.45;
-  currentPath(q,points,w,h);
-  q.strokeStyle=ink.halo;q.globalAlpha=e*.17;q.lineWidth=thick*7;q.stroke();
-  q.strokeStyle=ink.vein;q.globalAlpha=e*.36;q.lineWidth=thick*2.9;q.stroke();
-  q.strokeStyle=ink.vein;q.globalAlpha=e*.88;q.lineWidth=thick*.77;q.stroke();
-  // Broken fine cores, not a white contour around the water or a uniform grid.
-  const j=1+Math.floor(seed*(points.length-2)),s=points[j],r=1.3+seed*2.4;
-  q.globalAlpha=e*.92;q.drawImage(sprite,s.x*w-r,s.y*h-r,r*2,r*2);
+  traceFilament(i,x,y,t,impact,6+Math.floor(seed*9));filamentEnergy[i]=e;filamentSeeds[i]=seed;
  }
+ for(let group=0;group<3;group++){let energy=0,n=0;q.beginPath();for(let i=0;i<count;i++){const e=filamentEnergy[i];if(filamentLengths[i]<3||Math.min(2,Math.floor(e*6))!==group)continue;appendFilament(q,i,w,h);energy+=e;n++;}if(!n)continue;energy/=n;q.strokeStyle=ink.halo;q.globalAlpha=energy*.17;q.lineWidth=7;q.stroke();q.strokeStyle=ink.vein;q.globalAlpha=energy*.36;q.lineWidth=2.9;q.stroke();q.globalAlpha=energy*.88;q.lineWidth=.85;q.stroke();}
+ for(let i=0;i<count;i++){const len=filamentLengths[i];if(len<3)continue;const seed=filamentSeeds[i],j=i*16+1+Math.floor(seed*(len-2)),r=1.3+seed*2.4;q.globalAlpha=filamentEnergy[i]*.92;q.drawImage(sprite,filamentX[j]*w-r,filamentY[j]*h-r,r*2,r*2);}
  // A bright jet impact spreads into a soft, localized underwater plume.
  // Draw it in the same additive buffer so overlapping strands share light.
  if(impact>.01){
@@ -1266,12 +1260,10 @@ function spillTrajectory(g,side,u){return rivuletPoint(g,side,0,u);}
 function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true){
  if(amount<=.025)return;const c=glassCalibration(g),m=liquidMaterial(state,player),p=emissionPalette(player),luminous=selectedLiquidStyle()==='luminous';
  const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+22*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+7*v,x=g.x+side*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
- ctx.save();ctx.beginPath();ctx.rect(x-rx-4,front?y:y-ry-4,2*rx+8,ry+4);ctx.clip();
- ctx.beginPath();ctx.moveTo(x-rx,y);ctx.bezierCurveTo(x-rx*.8,y-ry*.88,x+rx*.21,y-ry*1.05,x+rx,y);
- ctx.bezierCurveTo(x+rx*.90,y+ry*.77,x-rx*.30,y+ry*1.09,x-rx,y);ctx.closePath();
+ ctx.save();const puddleArc=()=>{ctx.beginPath();if(front){ctx.moveTo(x+rx,y);ctx.bezierCurveTo(x+rx*.90,y+ry*.77,x-rx*.30,y+ry*1.09,x-rx,y);}else{ctx.moveTo(x-rx,y);ctx.bezierCurveTo(x-rx*.8,y-ry*.88,x+rx*.21,y-ry*1.05,x+rx,y);}};puddleArc();
  ctx.fillStyle=luminous?p.tint:m.base;ctx.globalAlpha=(luminous?.38:.29)*clamp(amount/2,.35,1);ctx.fill();
- ctx.strokeStyle=luminous?p.light:m.dark;ctx.globalAlpha=luminous?.30:.32;ctx.lineWidth=.9;ctx.stroke();
- if(!luminous){ctx.globalAlpha=.15;ctx.fillStyle=washPattern(m);ctx.fill();}ctx.restore();
+ if(!luminous){ctx.globalAlpha=.15;ctx.fillStyle=washPattern(m);ctx.fill();}
+ puddleArc();ctx.strokeStyle=luminous?p.light:m.dark;ctx.globalAlpha=luminous?.30:.32;ctx.lineWidth=.9;ctx.stroke();ctx.restore();
 }
 function paintRimSpill(g,q,geo){
  if(!q||q.spillAt===null||q.caught<cupLimit()-.0001)return;
@@ -1295,20 +1287,23 @@ function liquidMotion(t,now,kind,own){
  const slope=kind==='bottle'?motion*(.035*Math.sin(time*8)+.025*Math.sin(time*4)):motion*.018*Math.sin(time*8);
  return {slope,motion:flowLuminous()?clamp(k*1.15,0,1):motion,time,impact:kind==='glass'&&flow&&k>=.80?clamp((k-.80)/.16,0,1):0};
 }
+// Bounded cache; quantized logical coordinates and actual transform are part of the key.
+const volumeGradientCache=new Map();
+function cachedVolumeGradient(kind,x0,y0,x1,y1,stops){const a=Math.round(x0),b=Math.round(y0),c=Math.round(x1),d=Math.round(y1),m=ctx.getTransform?.();const key=kind+':'+[a,b,c,d,canvas.width,canvas.height,m?.a,m?.d,m?.e,m?.f].join(':');let g=volumeGradientCache.get(key);if(g)return g;g=ctx.createLinearGradient(a,b,c,d===b&&c===a?d+1:d);for(let i=0;i<stops.length;i+=2)g.addColorStop(stops[i],stops[i+1]);if(volumeGradientCache.size>=128)volumeGradientCache.delete(volumeGradientCache.keys().next().value);volumeGradientCache.set(key,g);return g;}
 function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player=state.turn.player){
  if(ratio<=0)return;
  const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=fx.geo||(fx.glass?glassSurfaceGeometry(poly,clamp(ratio,0,1),surface,fx.surfaceState):liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface)),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
- if(fx.glass){ctx.save();ctx.clip(polygon(poly));}
- const finish=()=>{if(fx.glass)ctx.restore();};
+ const legacyClip=fx.glass&&luminous&&!currentLuminous();if(legacyClip){ctx.save();ctx.clip(polygon(poly));}
+ const finish=()=>{if(legacyClip)ctx.restore();};
  if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&currentLuminous()){paintCurrentVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);finish();return;}
- ctx.save();ctx.clip(polygon(poly));
- const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
+ ctx.save();if(luminous)ctx.clip(polygon(poly));
+ const grad=cachedVolumeGradient('water:'+player+':'+selectedLiquidStyle(),0,y,0,Math.max(y+1,bottom),[0,material.light,.5,material.base,1,material.dark]);grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
  ctx.fillStyle=grad;ctx.globalAlpha=luminous?.86:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,material,fx.motion,fx.time);
- if(!luminous){ctx.save();ctx.clip(fill);ctx.globalAlpha=.34;ctx.fillStyle=washPattern(material);ctx.fillRect(-12,-12,W+24,H+24);ctx.restore();}
+ if(!luminous){ctx.globalAlpha=.34;ctx.fillStyle=washPattern(material);ctx.fill(fill);}
  if(!fx.glass){ctx.globalAlpha=luminous?.45+.4*fx.motion:.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
  ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=luminous?.65:.8;ctx.beginPath();ctx.moveTo(geo.min,y+1.5+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+1.5+geo.slope*(geo.max-geo.center));ctx.stroke();}ctx.restore();finish();
 }
@@ -1407,9 +1402,9 @@ function paintPourStream(s,now=0,geo){
  // Never join a new burst to an older falling tail after a rapid resume.
  for(let i=0;i<v.count;){let j=i+1;while(j<v.count&&jetNodes[jetOrder[j]].burst===jetNodes[jetOrder[i]].burst&&Math.hypot(jetNodes[jetOrder[j]].x-jetNodes[jetOrder[j-1]].x,jetNodes[jetOrder[j]].y-jetNodes[jetOrder[j-1]].y)<22)j++;paintJetGroup(i,j,body,light,lum?p.tint:m.dark,lum);i=j;}
  for(const d of jetDrops){if(!d.active)continue;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*1.65,Math.atan2(-d.vx,d.vy),0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.60:.44;ctx.fill();ctx.strokeStyle=light;ctx.lineWidth=.7;ctx.stroke();}
- if(v.flowing||v.bead>0){const e=v.emitter,r=v.flowing?2+2*e.strength:2*v.bead;ctx.beginPath();ctx.ellipse(e.x,e.y,r*1.25,r*.66,0,0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.64:.46;ctx.fill();}
  ctx.restore();
 }
+function paintMouthCollar(){const v=streamVisual;if(!v.emitter||!v.flowing&&v.bead<=0)return;const e=v.emitter,r=v.flowing?2+2*e.strength:2*v.bead,lum=selectedLiquidStyle()==='luminous',p=emissionPalette(state.turn.player),m=liquidMaterial();ctx.save();ctx.beginPath();ctx.ellipse(e.x,e.y,r*1.25,r*.66,0,0,Math.PI*2);ctx.fillStyle=lum?p.tint:m.base;ctx.globalAlpha=lum?.64:.46;ctx.fill();ctx.restore();}
 // Fixed camera envelopes: no zoom jumps when tapping, no changes to physics or privacy.
 function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
 function draw(now=typeof performance!=='undefined'?performance.now():0){
@@ -1419,19 +1414,26 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=showLiquid?clamp(t.caught/cupLimit(),0,1):0,geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
  // Airborne samples already terminate on the current liquid plane.
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
- if(!revealed){glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false);
+ if(!revealed){
+ glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false);
+ drawGlassSprite(g);
+ if(showLiquid)liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});
+ if(stream)paintPourStream(stream,now,geo);
+ paintGlassFront(g);
+ if(own&&surfaceState){paintRimSpill(g,surfaceState,geo);paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,true);}
+ // The original bottle sprite is flattened; redraw its mouth collar after the
+ // body so the lip remains connected to the jet, not hidden behind its art.
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
- if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
- drawGlassSprite(g);
- if(showLiquid){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintGlassFront(g);}
+ const capacity=state.bottleCapacity??VOLUME,visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));
+ if(stream)paintMouthCollar();
+ }else{
+ for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:300+(i===0?-150:150)/camera.scale},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};
+  const spill=amount>cupLimit()&&revealProgress()>.98;
+  glassContactWash(vessel);if(spill)paintSpillPool(vessel,amount-cupLimit(),i===0?-1:1,i,true,false);
+  drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);if(spill)paintSpillPool(vessel,amount-cupLimit(),i===0?-1:1,i,true,true);
  }
- if(revealed){
-  // The two glasses use the same scale, centered under their respective result labels.
-  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:300+(i===0?-150:150)/camera.scale},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
-   if(amount>cupLimit()&&revealProgress()>.98)paintSpillPool(vessel,amount-cupLimit(),i===0?-1:1,i,true);
-  }
- }else {if(stream){paintPourStream(stream,now,geo);paintGlassFront(g);}if(own&&surfaceState){paintRimSpill(g,surfaceState,geo);paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,true);}}
+ }
  ctx.restore();
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.
