@@ -826,11 +826,13 @@ function glassContactWash(g){
  const wash=ctx.createRadialGradient(0,0,0,0,0,1);wash.addColorStop(0,'rgba(113,93,116,.12)');wash.addColorStop(.55,'rgba(113,93,116,.055)');wash.addColorStop(1,'rgba(113,93,116,0)');
  ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
+let lowRenderQuality=false,qualityResizePending=false,qualitySamples=new Float32Array(60),qualityCursor=0;
+function noteRenderCost(ms){if(lowRenderQuality||!Number.isFinite(ms))return;qualitySamples[qualityCursor++]=ms;if(qualityCursor===qualitySamples.length){qualityCursor=0;const sorted=Array.from(qualitySamples).sort((a,b)=>a-b);if(sorted[56]>10){lowRenderQuality=true;qualityResizePending=true;}}}
 function configureCanvas(){
  if(typeof canvas.getBoundingClientRect!=='function'||typeof ctx.setTransform!=='function')return;
  const cssWidth=canvas.getBoundingClientRect().width;
  if(!cssWidth)return;
- const scale=clamp(cssWidth/W*(window.devicePixelRatio||1),1,2),w=Math.round(W*scale),h=Math.round(H*scale);
+ const scale=clamp(cssWidth/W*(window.devicePixelRatio||1),1,lowRenderQuality?1.5:2),w=Math.round(W*scale),h=Math.round(H*scale);
  if(canvas.width===w&&canvas.height===h)return;
  canvas.width=w;canvas.height=h;ctx.setTransform(w/W,0,0,h/H,0,0);
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';
@@ -1044,7 +1046,7 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
  const buf=flowBuffer(),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,bw,bh);
  q.setTransform(bw/w,0,0,bh/h,0,0);q.globalCompositeOperation='lighter';q.lineCap='round';q.lineJoin='round';
- const sprite=flowSprite(player),count=Math.min(14,Math.max(6,Math.round(w*h/440)));
+ const sprite=flowSprite(player),count=Math.min(reduced.matches?6:lowRenderQuality?8:14,Math.max(6,Math.round(w*h/440)));
  // Each luminous filament follows the same smooth velocity field; nearby
  // fine traces converge naturally into brighter coherent turbulent sheets.
  for(let i=0;i<count;i++){
@@ -1169,7 +1171,7 @@ function updateSurfaceVisual(now,t,g,stream,own,revealed){
   surfaceVisual=freshSurfaceVisual();Object.assign(surfaceVisual,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed,pool:t.missed});
  }
  const q=surfaceVisual,dt=clamp((now-q.now)/1000,0,1),limit=cupLimit(),full=t.caught>=limit-.0001;
- const strength=stream?clamp((1-stream.progress)*(stream.strength??1),0,1):0,flowing=!!stream&&stream.progress===0;
+ const strength=stream?clamp(stream.impact??(1-stream.progress)*(stream.strength??1),0,1):0,flowing=!!stream&&stream.progress===0;
  const y=glassPlane(g,Math.round(clamp(t.caught/limit,0,1)*VOLUME)),half=Math.max(1,glassHalfWidth(g,y));
  if(stream){q.hit=clamp(.5+(stream.end.x-g.x)/(2*half),.12,.88);if(q.spillAt===null)q.side=stream.end.x>=stream.start.x?1:-1;}
  if(flowing!==q.flowing){q.kickAt=now;q.kick=flowing?1:-.75;q.flowing=flowing;}
@@ -1243,8 +1245,8 @@ function rivuletPoint(g,side,i,u,strength=0){
 function stepRivulets(q,g,dt,full,excess,now){
  const c=glassCalibration(g),span=Math.max(20,c.baseCy-c.rimCy),dry=q.wetAt===null?Infinity:(now-q.wetAt)/1000;
  let arrived=false,active=false;
- for(let i=0;i<3;i++){const r=q.rivs[i],threshold=[0,.18,.55][i],feed=full&&q.spillAt!==null&&dry<.13&&(i===0||q.spill>threshold||r.wet>.45&&q.spill>threshold*.75);
-  if(feed){r.wet=Math.min(1,r.wet+dt*5);r.tail=0;r.flow+=(Math.max(.025,q.spill)*(i===0?1:i===1?.50:.26)-r.flow)*(1-Math.exp(-dt*12));}
+ for(let i=0;i<3;i++){const r=q.rivs[i],threshold=[0,.18,.55][i],feed=full&&q.spillAt!==null&&(excess>0||dry<.13)&&(i===0||q.spill>threshold||r.wet>.45&&q.spill>threshold*.75);
+  if(feed){if(r.head===0)r.head=.001;r.wet=Math.min(1,r.wet+dt*5);r.tail=0;r.flow+=(Math.max(.025,q.spill)*(i===0?1:i===1?.50:.26)-r.flow)*(1-Math.exp(-dt*12));}
   else{r.wet*=Math.exp(-dt/.95);r.flow*=Math.exp(-dt*6);}
   if(feed||r.head>r.tail){const speed=(145+100*Math.sqrt(Math.max(.02,r.flow)))/span;
    r.head=clamp(r.head+speed*dt,0,1);if(!feed&&dry>.10)r.tail=clamp(r.tail+speed*dt,0,r.head);
@@ -1332,10 +1334,11 @@ const jetOrder=new Int16Array(MAX_JET),jetX=new Float32Array(MAX_JET),jetY=new F
 const streamVisual={key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null};
 function streamTurnKey(){const t=state.turn;return [online.active?online.epoch:'local',state.protocol??1,t.round,t.player,state.order,t.phase,state.finished,selectedLiquidStyle()].join(':');}
 function resetStreamVisual(){for(const n of jetNodes)n.active=false;for(const d of jetDrops)d.active=false;Object.assign(streamVisual,{key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null});}
+const MOUTH_MAJOR={slender:[-.035,.104],bulb:[-.061,.174],angular:[-.042,.126],teardrop:[-.055,.166],prism:[-.035,.115],flask:[-.057,.165]};
 function mouthEmitter(shape,g,t){
  // The anchor is the painted opening center. Major-axis lower lip comes
  // from the visible ellipse in the WebP and the actual sprite transform.
- const major={slender:[-.035,.104],bulb:[-.061,.174],angular:[-.042,.126],teardrop:[-.055,.166],prism:[-.035,.115],flask:[-.057,.165]}[shape.n]||[-.04,.12];
+ const major=MOUTH_MAJOR[shape.n]||MOUTH_MAJOR.slender;
  const a=major[0]*shape.p.w,b=major[1]*shape.p.h,c=Math.cos(shape.angle),sn=Math.sin(shape.angle),dx=a*c-b*sn,dy=a*sn+b*c,sign=dy>=0?1:-1;
  const x=shape.m.x+dx*sign*.64,y=shape.m.y+dy*sign*.64,raw=clamp((shape.k-.76)/.10,0,1),strength=raw*raw*(3-2*raw);
  const surface=t.caught>0?glassPlane(g,Math.round(clamp(t.caught/cupLimit(),0,1)*VOLUME)):Math.max(...glassShape(g).map(v=>v.y))-2;
@@ -1361,6 +1364,7 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
  if(!own||revealed||t.phase!=='playing'||(online.active&&!online.connected.every(Boolean))){resetStreamVisual();return null;}
  const e=mouthEmitter(shape,g,t),flowing=t.pouring&&t.water>0&&(!online.active||online.pour)&&e.strength>.015;
  const first=v.now===null,dt=first?0:clamp((now-v.now)/1000,0,.65);v.now=now;v.emitter=e;
+ if(reduced.matches&&!flowing){resetStreamVisual();return null;}
  if(flowing&&!v.flowing){v.burst++;v.stoppedAt=null;v.emit=JET_INTERVAL;}
  if(!flowing&&v.flowing){
   v.stoppedAt=now;v.emit=0;v.bead=reduced.matches?0:1;
@@ -1380,11 +1384,11 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
  for(let i=1;i<count;i++){const a=jetOrder[i];let j=i-1;while(j>=0&&jetNodes[jetOrder[j]].age<jetNodes[a].age){jetOrder[j+1]=jetOrder[j];j--;}jetOrder[j+1]=a;}
  v.count=count;
  if(!count&&!flowing&&!jetDrops.some(d=>d.active)&&v.bead<=0){v.last=null;v.stoppedAt=null;return null;}
- v.last={start:{x:e.x,y:e.y},end:e.end,progress:flowing?0:clamp((now-(v.stoppedAt??now))/300,0,.99),strength:flowing?e.strength:Math.max(.1,1-(now-(v.stoppedAt??now))/300)};
+ v.last={start:{x:e.x,y:e.y},end:e.end,progress:flowing?0:clamp((now-(v.stoppedAt??now))/300,0,.99),strength:flowing?e.strength:Math.max(.1,1-(now-(v.stoppedAt??now))/300),impact:v.impact};
  return v.last;
 }
 function jetRadius(n){return clamp(n.r0*Math.sqrt(n.v0/Math.max(n.v0,Math.hypot(n.vx,n.vy))),1.35,4.8);}
-function paintJetGroup(from,to,material,light,luminous){
+function paintJetGroup(from,to,material,light,edge,luminous){
  const v=streamVisual,len=to-from;if(len<1)return;
  for(let i=from;i<to;i++){const n=jetNodes[jetOrder[i]],a=jetNodes[jetOrder[Math.max(from,i-1)]],b=jetNodes[jetOrder[Math.min(to-1,i+1)]];
   let dx=b.x-a.x,dy=b.y-a.y;if(len===1||Math.hypot(dx,dy)<.01){dx=-n.vx;dy=-n.vy;}const d=Math.hypot(dx,dy)||1;
@@ -1394,14 +1398,14 @@ function paintJetGroup(from,to,material,light,luminous){
  if(len===1){ctx.ellipse(jetX[from],jetY[from],jetR[from],jetR[from]*1.35,0,0,Math.PI*2);}
  else{for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i],y=jetY[i]+jetNY[i]*jetR[i];if(i===from)ctx.moveTo(x,y);else ctx.lineTo(x,y);}for(let i=to-1;i>=from;i--)ctx.lineTo(jetX[i]-jetNX[i]*jetR[i],jetY[i]-jetNY[i]*jetR[i]);ctx.closePath();}
  ctx.fillStyle=material;ctx.globalAlpha=luminous?.52:.40;ctx.fill();
- ctx.strokeStyle=light;ctx.lineWidth=.8;ctx.globalAlpha=luminous?.58:.48;ctx.stroke();
- if(len>2){ctx.beginPath();for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i]*.42,y=jetY[i]+jetNY[i]*jetR[i]*.42;if(i===from||(i-from)%5===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.globalAlpha=luminous?.60:.42;ctx.lineWidth=.9;ctx.stroke();}
+ ctx.strokeStyle=edge;ctx.lineWidth=.8;ctx.globalAlpha=luminous?.26:.32;ctx.stroke();
+ if(len>2){ctx.strokeStyle=light;ctx.beginPath();for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i]*.42,y=jetY[i]+jetNY[i]*jetR[i]*.42;if(i===from||(i-from)%5===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.globalAlpha=luminous?.60:.42;ctx.lineWidth=.9;ctx.stroke();}
 }
 function paintPourStream(s,now=0,geo){
  if(!s)return;const v=streamVisual,m=liquidMaterial(),p=emissionPalette(state.turn.player),lum=selectedLiquidStyle()==='luminous',body=lum?p.tint:m.base,light=lum?p.light:m.light;
  ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
  // Never join a new burst to an older falling tail after a rapid resume.
- for(let i=0;i<v.count;){let j=i+1;while(j<v.count&&jetNodes[jetOrder[j]].burst===jetNodes[jetOrder[i]].burst&&Math.hypot(jetNodes[jetOrder[j]].x-jetNodes[jetOrder[j-1]].x,jetNodes[jetOrder[j]].y-jetNodes[jetOrder[j-1]].y)<22)j++;paintJetGroup(i,j,body,light,lum);i=j;}
+ for(let i=0;i<v.count;){let j=i+1;while(j<v.count&&jetNodes[jetOrder[j]].burst===jetNodes[jetOrder[i]].burst&&Math.hypot(jetNodes[jetOrder[j]].x-jetNodes[jetOrder[j-1]].x,jetNodes[jetOrder[j]].y-jetNodes[jetOrder[j-1]].y)<22)j++;paintJetGroup(i,j,body,light,lum?p.tint:m.dark,lum);i=j;}
  for(const d of jetDrops){if(!d.active)continue;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*1.65,Math.atan2(-d.vx,d.vy),0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.60:.44;ctx.fill();ctx.strokeStyle=light;ctx.lineWidth=.7;ctx.stroke();}
  if(v.flowing||v.bead>0){const e=v.emitter,r=v.flowing?2+2*e.strength:2*v.bead;ctx.beginPath();ctx.ellipse(e.x,e.y,r*1.25,r*.66,0,0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.64:.46;ctx.fill();}
  ctx.restore();
@@ -1445,7 +1449,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(!online.active&&t.water===0&&!$('pour').disabled)syncPourButton();if(online.active&&now-lastUi>=500){syncOnlineSnapshot();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(qualityResizePending){qualityResizePending=false;configureCanvas();}const started=performance.now();if(online.active)drawOnline(now);else draw(now);if(canSeeOwnPour())noteRenderCost(performance.now()-started);lastRenderKey=key;}feedback(now);if(!online.active&&t.water===0&&!$('pour').disabled)syncPourButton();if(online.active&&now-lastUi>=500){syncOnlineSnapshot();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -1713,7 +1717,7 @@ if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('perf
  }catch{}
  document.addEventListener('click',e=>{if(!e.target?.closest?.('#pour,#action'))return;const t=clock();requestAnimationFrame(()=>requestAnimationFrame(()=>{tapFrames.push(clock()-t);if(tapFrames.length>64)tapFrames.shift();}));},true);
  const summarize=a=>{const v=Array.from(a).filter(x=>x>0).sort((a,b)=>a-b);const pct=p=>v.length?+v[Math.ceil(v.length*p)-1].toFixed(3):null;return {samples:v.length,p50:pct(.5),p95:pct(.95),max:v.length?+v.at(-1).toFixed(3):null};};
- window.__pourPerfReport=()=>({method:'CPU submission timings; stage timings overlap; frame interval includes scheduling; click-to-second-rAF is a presentation proxy, not INP',samples:count,drawCount,stages:Object.fromEntries(fields.map(k=>[k,summarize(buf[k])])),eventTimingSupported:eventSupport,events:events.slice(),clickToSecondRaf:summarize(tapFrames),backingStore:[canvas.width,canvas.height]});
+ window.__pourPerfReport=()=>({method:'CPU submission timings; stage timings overlap; frame interval includes scheduling; click-to-second-rAF is a presentation proxy, not INP',samples:count,drawCount,stages:Object.fromEntries(fields.map(k=>[k,summarize(buf[k])])),eventTimingSupported:eventSupport,events:events.slice(),clickToSecondRaf:summarize(tapFrames),backingStore:[canvas.width,canvas.height],quality:typeof lowRenderQuality==='undefined'?'baseline':lowRenderQuality?'low':'full'});
 }
 // END POUR PERF PROBE
 restoreLocal();requestAnimationFrame(frame);
