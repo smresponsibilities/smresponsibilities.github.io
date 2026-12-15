@@ -194,7 +194,7 @@ test('overflow falls outside every vessel and leaves a volume-linked persistent 
  q=sample(1300);assert.equal(q.pool,0);
  q=sample(1500);assert.ok(q.pool>0&&q.pool<=q.missed);
  run('setPour(false)');const mass=run('JSON.stringify(state.turn)');
- run('updateSurfaceVisual(2600,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(3100,state.turn,glass(0),null,true,false)');
+ run('updateSurfaceVisual(1516,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(2600,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(3100,state.turn,glass(0),null,true,false)');
  assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
  assert.equal(run('surfaceVisual.spillAt'),null);assert.equal(run('surfaceAnimationActive()'),false);
  assert.equal(run('JSON.stringify(state.turn)'),mass);
