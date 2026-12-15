@@ -136,7 +136,7 @@ try{
     const movie=async(frame)=>{if(!sequence)return;const data=await page.evaluate(()=>captureControl.surfacePNG());await writeFile(motionDir+'/'+String(idx).padStart(3,'0')+'.png',Buffer.from(data.split(',')[1],'base64'));frames.push({index:idx++,tick,...frame});};
     await movie(frame);
     let began=false;
-    while(tick<352){
+    while(tick<380){
      const n=tick===294?2:4;frame=await advance(n,true);tick+=n;await movie(frame);
      if(!began&&frame.missed>0){began=true;assert.equal(frame.caught,120);if(frame.visual){assert.ok(frame.visual.spillActive);assert.equal(frame.visual.pool,0);}await capture('05-overflow-start',frame);}
     }
