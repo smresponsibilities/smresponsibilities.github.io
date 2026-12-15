@@ -16,6 +16,8 @@ fresh();
 window.captureControl={
  style(style){localLiquidStyle=style;fresh();draw();},
  active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
+ stopFrame(ms){if(state.turn.pouring)setPour(false);if(!window.stopAt)window.stopAt=performance.now();for(let i=0;i<Math.round(ms*120/1000);i++)step(STEP);draw(window.stopAt+ms);sync();},
+ clearStop(){window.stopAt=0;resetStreamVisual();},
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
@@ -51,6 +53,10 @@ try{
    const m=await page.evaluate(()=>captureControl.frame());samples.push([m.water,m.caught,m.missed]);
    assert.equal(await page.locator('#liquid-style').inputValue(),style);
    await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-active.png',animations:'disabled'});
+   await page.evaluate(()=>{captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);});
+   await page.evaluate(()=>captureControl.stopFrame(80));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-tail.png',animations:'disabled'});
+   await page.evaluate(()=>captureControl.stopFrame(750));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-settled.png',animations:'disabled'});
+   const stopped=await page.evaluate(()=>captureControl.frame());assert.deepEqual([stopped.water,stopped.caught,stopped.missed],samples.at(-1),'Visual tail must not add water');
   }
   assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');
   await page.evaluate(()=>captureControl.style('watercolor'));

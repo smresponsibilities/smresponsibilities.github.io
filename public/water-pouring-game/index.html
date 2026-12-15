@@ -274,7 +274,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 #play[data-phase="playing"] #pour:disabled{opacity:.55}
 #liquid-style{min-height:44px;font:inherit;border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
 #replay-sheet[data-liquid-style="watercolor"] .replay-liquid{background:linear-gradient(#b5dbe7,#77b5cc,#5898b1);box-shadow:none}
-#replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(circle at 23% 30%,#dcffff 0 1px,transparent 3px),radial-gradient(circle at 70% 67%,#9cffff 0 1px,transparent 4px),linear-gradient(#25d7e5,#075667,#10374e);background-size:19px 21px,23px 27px,100% 100%;box-shadow:inset 0 0 9px #68ffee}
+#replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(ellipse at 25% 70%,#4897be88,transparent 48%),radial-gradient(ellipse at 71% 30%,#b6f2ff88 0 1px,transparent 3px),linear-gradient(#5baebc,#226a83,#183f65);background-size:100% 100%,43px 39px,100% 100%;box-shadow:inset 0 1px 5px #8ce8fa66}
 </style>
 </head>
 <body>
@@ -687,18 +687,34 @@ function bottleContactWash(shape){
 }
 // One natural water material, independent of player/team color. No glow, grain or sparkle.
 const WATER_MATERIAL=Object.freeze({light:'#b5dbe7',base:'#77b5cc',dark:'#5898b1',edge:'#558fa6',highlight:'#d8edf1',glaze:'#d8edf1'});
-const LUMINOUS_MATERIAL=Object.freeze({light:'#25d7e5',base:'#168c9c',dark:'#10374e',edge:'#68ffee',highlight:'#efffff',glaze:'#b7ffff'});
+const LUMINOUS_MATERIAL=Object.freeze({light:'#5baebc',base:'#226a83',dark:'#183f65',edge:'#8ce8fa',highlight:'#d5faff',glaze:'#b7edfa'});
 function liquidMaterial(g=state){return selectedLiquidStyle(g)==='luminous'?LUMINOUS_MATERIAL:WATER_MATERIAL;}
+// Cached, irregular low-density light filaments; avoid round neon beads and obvious repeating dots.
 let luminousTile=null;
 function luminousPattern(){
  if(luminousTile)return luminousTile;
- const tile=document.createElement('canvas');tile.width=tile.height=96;const q=tile.getContext('2d');
- for(let i=0;i<48;i++){
-  const x=hash01(i,0,77)*96,y=hash01(i,1,77)*96,r=1.5+hash01(i,2,77)*3;
-  // Draw wraparound halos so the cached repeating tile has no seams.
-  for(const dx of [-96,0,96])for(const dy of [-96,0,96]){const a=x+dx,b=y+dy,glow=q.createRadialGradient(a,b,0,a,b,r*2);glow.addColorStop(0,'rgba(199,255,255,.93)');glow.addColorStop(.35,'rgba(37,255,221,.65)');glow.addColorStop(1,'rgba(37,255,221,0)');q.fillStyle=glow;q.fillRect(a-r*2,b-r*2,r*4,r*4);}
+ const tile=document.createElement('canvas');tile.width=tile.height=192;const q=tile.getContext('2d');
+ for(let i=0;i<23;i++){
+  const x=hash01(i,0,77)*192,y=hash01(i,1,77)*192,r=1+hash01(i,2,77)*1.4,len=2+hash01(i,3,77)*6,angle=hash01(i,4,77)*Math.PI*2;
+  for(const dx of [-192,0,192])for(const dy of [-192,0,192]){
+   q.save();q.translate(x+dx,y+dy);q.rotate(angle);q.scale(1.7,.66);
+   const halo=q.createRadialGradient(0,0,0,0,0,r*3.2);halo.addColorStop(0,'rgba(155,240,255,.58)');halo.addColorStop(.32,'rgba(66,184,255,.24)');halo.addColorStop(1,'rgba(66,184,255,0)');
+   q.fillStyle=halo;q.fillRect(-r*3.2,-r*3.2,r*6.4,r*6.4);
+   q.strokeStyle='rgba(192,247,255,.76)';q.lineWidth=.7;q.lineCap='round';q.beginPath();q.moveTo(-len*.45,0);q.quadraticCurveTo(0,-1,len*.55,1);q.stroke();q.restore();
+  }
  }
  luminousTile=ctx.createPattern(tile,'repeat');return luminousTile;
+}
+function paintLuminousBloom(fill,poly,y,bottom){
+ const min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),w=max-min,h=bottom-y;
+ if(w<=0||h<=0)return;
+ ctx.save();ctx.clip(fill);
+ // Soft internal blue light pools, kept inside the liquid and not on the glass or paper.
+ for(const [x,v,alpha] of [[.27,.73,.29],[.72,.43,.19]]){
+  ctx.save();ctx.translate(min+w*x,y+h*v);ctx.scale(Math.max(1,w*.47),Math.max(1,h*.44));
+  const glow=ctx.createRadialGradient(0,0,0,0,0,1);glow.addColorStop(0,'rgba(62,177,242,'+alpha+')');glow.addColorStop(1,'rgba(62,177,242,0)');ctx.globalAlpha=1;ctx.fillStyle=glow;ctx.fillRect(-1,-1,2,2);ctx.restore();
+ }
+ ctx.restore();
 }
 function paintWaterVolume(poly,ratio,surface){
  if(ratio<=0)return;
@@ -706,10 +722,10 @@ function paintWaterVolume(poly,ratio,surface){
  if(wet.length<3)return;
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
- ctx.fillStyle=grad;ctx.globalAlpha=luminous?.94:.76;const fill=polygon(wet);ctx.fill(fill);
- ctx.save();ctx.clip(fill);ctx.globalAlpha=luminous?.94:.34;ctx.fillStyle=luminous?luminousPattern():washPattern(material);ctx.fillRect(0,0,W,H);ctx.restore();
- ctx.globalAlpha=.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.6:1.15;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,y+1.5);ctx.lineTo(W,y+1.5);ctx.stroke();ctx.restore();
+ ctx.fillStyle=grad;ctx.globalAlpha=luminous?.82:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom);
+ ctx.save();ctx.clip(fill);ctx.globalAlpha=luminous?.78:.34;ctx.fillStyle=luminous?luminousPattern():washPattern(material);ctx.fillRect(0,0,W,H);ctx.restore();
+ ctx.globalAlpha=.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=luminous?.65:.8;ctx.beginPath();ctx.moveTo(0,y+1.5);ctx.lineTo(W,y+1.5);ctx.stroke();ctx.restore();
 }
 function paintBottleLiquid(shape,ratio){paintWaterVolume(shape.poly,clamp(ratio,0,1)*.94);}
 function streamGeometry(shape,g,amount,limit){
@@ -719,16 +735,42 @@ function streamGeometry(shape,g,amount,limit){
  const surface=amount>0?glassPlane(g,Math.round(clamp(amount/limit,0,1)*VOLUME)):Math.max(...glassShape(g).map(v=>v.y))-2;
  return {start,control:{x:start.x+(rim.x-start.x)*.7,y:start.y+(rim.y-start.y)*.27},rim,end:{x:g.x,y:Math.max(rim.y+1,surface)}};
 }
-function paintPourStream(shape,g,t){
- const s=streamGeometry(shape,g,t.caught,cupLimit());if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous';
- // The airborne section terminates at the actual rim center, then continues inside the glass.
- const path=new Path2D();path.moveTo(s.start.x,s.start.y);path.quadraticCurveTo(s.control.x,s.control.y,s.rim.x,s.rim.y);
- ctx.save();ctx.globalAlpha=.88;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.base;ctx.lineWidth=8;if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=6;}ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=material.light;ctx.lineWidth=3.2;ctx.stroke(path);
- ctx.clip(polygon(glassShape(g)));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=3.2;ctx.stroke();ctx.restore();
+const STREAM_TAIL_MS=155;
+let streamVisual={key:'',last:null,stoppedAt:null};
+function streamTail(now,stoppedAt){return clamp((now-stoppedAt)/STREAM_TAIL_MS,0,1);}
+function streamTurnKey(){const t=state.turn;return [online.active?online.epoch:'local',state.protocol??1,t.round,t.player,state.order,t.phase,state.finished,selectedLiquidStyle()].join(':');}
+function resetStreamVisual(){streamVisual={key:'',last:null,stoppedAt:null};}
+function updateStreamVisual(now,shape,g,t,own,revealed){
+ const key=streamTurnKey();
+ if(streamVisual.key!==key)streamVisual={key,last:null,stoppedAt:null};
+ if(!own||revealed||t.phase!=='playing'||(online.active&&!online.connected.every(Boolean))){resetStreamVisual();return null;}
+ const flowing=t.pouring&&t.water>0&&(!online.active||online.pour);
+ if(flowing){
+  const geo=streamGeometry(shape,g,t.caught,cupLimit());
+  if(geo){streamVisual.last=geo;streamVisual.stoppedAt=null;return {...geo,progress:0};}
+  resetStreamVisual();return null;
+ }
+ if(reduced.matches||!streamVisual.last){resetStreamVisual();return null;}
+ if(streamVisual.stoppedAt===null)streamVisual.stoppedAt=now;
+ const progress=streamTail(now,streamVisual.stoppedAt);
+ if(progress>=1){resetStreamVisual();return null;}
+ return {...streamVisual.last,progress};
 }
-function draw(){
+function quadraticPoint(a,b,c,k){const u=1-k;return {x:u*u*a.x+2*u*k*b.x+k*k*c.x,y:u*u*a.y+2*u*k*b.y+k*k*c.y};}
+function paintPourStream(s){
+ if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',k=s.progress;
+ // A falling tail detaches from the mouth, rather than stretching toward the returning bottle.
+ const start=quadraticPoint(s.start,s.control,s.rim,k),control={x:s.control.x+(s.rim.x-s.control.x)*k,y:s.control.y+(s.rim.y-s.control.y)*k};
+ const path=new Path2D();path.moveTo(start.x,start.y);path.quadraticCurveTo(control.x,control.y,s.rim.x,s.rim.y);
+ const width=8*(1-.72*k);
+ ctx.save();ctx.globalAlpha=.88*(1-.55*k);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.base;ctx.lineWidth=width;
+ if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=4;}
+ ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,width*.4);ctx.stroke(path);
+ ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=width*.875;ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,width*.4);ctx.stroke();ctx.restore();
+}
+function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
- const revealed=state.pours[t.round].every(v=>v!==null);
+ const revealed=state.pours[t.round].every(v=>v!==null),stream=updateStreamVisual(now,shape,g,t,own,revealed);
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);bottleContactWash(shape);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
@@ -741,8 +783,8 @@ function draw(){
   for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
    if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
- }else if(own&&t.pouring&&t.water>0){
-  paintPourStream(shape,g,t);paintGlassFront(g);
+ }else if(stream){
+  paintPourStream(stream);paintGlassFront(g);
  }
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.
@@ -754,13 +796,13 @@ function blendTurn(a,b,k){
 }
 let visualPrevious=null,visualAt=0;
 function drawOnline(now){
- if(!visualPrevious||reduced.matches||now-visualAt>=50){visualPrevious=null;draw();return;}
+ if(!visualPrevious||reduced.matches||now-visualAt>=50){visualPrevious=null;draw(now);return;}
  const authoritative=state;
  const turn=blendTurn(visualPrevious,authoritative.turn,clamp((now-visualAt)/50,0,1));
- try{state={...authoritative,turn};draw();}finally{state=authoritative;}
+ try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -773,7 +815,7 @@ $('round-count').addEventListener('change',e=>{const n=Number(e.target.value);if
 $('moving-glass').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(e.target.checked);else sync();});
 $('glass-style').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(state.moving,e.target.value);else sync();});
 $('bottle-style').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(state.moving,state.glassStyle,e.target.value);else sync();});
-function clearInput(){keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
+function clearInput(){resetStreamVisual();keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),held=keys.has(k);keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&held)controlPour(false);});
@@ -810,7 +852,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;transmitInput(performance.now(),true);sync();}
+function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;lastRenderKey='';transmitInput(performance.now(),true);sync();}
 function onlineFrame(now,elapsed){
  if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
