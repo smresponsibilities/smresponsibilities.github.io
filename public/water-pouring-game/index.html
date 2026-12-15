@@ -693,7 +693,7 @@ function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.ma
 function liquidInGlass(t,g,fx){
  if(t.caught<=0)return;
  const ratio=clamp(t.caught/VOLUME,0,1);
- paintWaterVolume(glassShape(g),ratio,glassPlane(g,t.caught),fx,t.player);
+ paintWaterVolume(glassShape(g),ratio,glassPlane(g,t.caught),{...fx,glass:true},t.player);
 }
 function paintGlassFront(g){const p=profileFor(g);const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,p?.ellipse||GLASS_H*.145,0,0,Math.PI);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.5;ctx.lineWidth=.9;ctx.stroke(front);ctx.restore();}
 function streamPoints(t,g){
@@ -856,8 +856,8 @@ function paintClassicGlow(fill,wet,geo,fx,player){
  // Move only with agitation, so a resting pour is stable.
  if(motion>0)ctx.translate(3*Math.sin(time*2)*motion,((time*18)%96)*motion);
  ctx.fillRect(-100,-100,W+200,H+200);ctx.restore();
- ctx.globalAlpha=.85;ctx.strokeStyle=red?'#ff8298':'#68ffee';ctx.lineWidth=1.35;ctx.beginPath();
- ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center));ctx.stroke();
+ if(!geo.surfacePoints){ctx.globalAlpha=.85;ctx.strokeStyle=red?'#ff8298':'#68ffee';ctx.lineWidth=1.35;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center));ctx.stroke();}
  ctx.restore();
 }
 // Small cached emission sprites + bounded analytic vortices, rather than a
@@ -922,8 +922,8 @@ function paintFlowVolume(fill,wet,geo,fx,player){
   plume.addColorStop(0,p.hot+'ee');plume.addColorStop(.22,p.light+'aa');plume.addColorStop(1,p.light+'00');
   ctx.globalAlpha=.65*impact;ctx.fillStyle=plume;ctx.fillRect(x0,y0,w,h);
  }
- ctx.globalAlpha=.42;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
- ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();ctx.restore();
+ if(!geo.surfacePoints){ctx.globalAlpha=.42;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();}ctx.restore();
 }
 // Current: multiscale coherent light ribbons, generated from a smooth
 // divergence-free analytic field (not an authoritative fluid solver).
@@ -1011,10 +1011,10 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
  q.globalAlpha=1;q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);
  ctx.globalAlpha=1;ctx.drawImage(buf,x0,y0,w,h);
  // A thin colored transmission band replaces the flat top edge.
- const surface=ctx.createLinearGradient(x0,geo.y-1,x0,geo.y+4);
+ if(!geo.surfacePoints){const surface=ctx.createLinearGradient(x0,geo.y-1,x0,geo.y+4);
  surface.addColorStop(0,ink.surface+'00');surface.addColorStop(.34,ink.surface+'99');surface.addColorStop(1,ink.surface+'00');
  ctx.globalAlpha=.55;ctx.strokeStyle=surface;ctx.lineWidth=2.1;ctx.beginPath();
- ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.8);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.8);ctx.stroke();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.8);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.8);ctx.stroke();}
  ctx.restore();
 }
 function emissionLobe(x,y,rx,ry,p,strength,angle=0,hot=.48){
@@ -1063,8 +1063,8 @@ function paintExperimentalVolume(fill,wet,geo,fx,player){
  }
  ctx.globalCompositeOperation='source-over';
  // Subtle colored meniscus only, clipped to the actual wet volume.
- ctx.globalAlpha=.22+.12*activity;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
- ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();
+ if(!geo.surfacePoints){ctx.globalAlpha=.22+.12*activity;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();}
  ctx.restore();
 }
 // Legacy baseline retained for matched evidence, never used by the watercolor path.
@@ -1092,6 +1092,106 @@ function liquidSurfaceGeometry(poly,ratio,slope=0,surface){
  const transformed=poly.map(shift),y=slope===0&&surface!==undefined?surface:fillPlane(transformed,ratio);
  return {y,min,max,center,slope,wet:clipBelow(transformed,y).map(unshift)};
 }
+// Renderer-local wave packets and overflow film. Never serialized or scored.
+function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1};}
+let surfaceVisual=freshSurfaceVisual();
+function updateSurfaceVisual(now,t,g,stream,own,revealed){
+ const key=streamTurnKey(),v=surfaceVisual,visible=own&&!revealed&&t.phase==='playing'&&(!online.active||online.connected.every(Boolean));
+ if(!visible){surfaceVisual=freshSurfaceVisual();return null;}
+ if(v.key!==key||v.now===null||now<v.now||t.t<v.turnTime-.06||t.caught<v.caught-.1||t.missed<v.missed-.1){
+  surfaceVisual=freshSurfaceVisual();Object.assign(surfaceVisual,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed});
+ }
+ const q=surfaceVisual,dt=clamp((now-q.now)/1000,0,1),limit=cupLimit(),full=t.caught>=limit-.0001;
+ const strength=stream?clamp((1-stream.progress)*(stream.strength??1),0,1):0,flowing=!!stream&&stream.progress===0;
+ const y=glassPlane(g,Math.round(clamp(t.caught/limit,0,1)*VOLUME)),half=Math.max(1,glassHalfWidth(g,y));
+ if(stream){q.hit=clamp(.5+(stream.end.x-g.x)/(2*half),.12,.88);if(q.spillAt===null)q.side=stream.end.x>=stream.start.x?1:-1;}
+ if(flowing!==q.flowing){q.kickAt=now;q.kick=flowing?1:-.75;q.flowing=flowing;}
+ q.drive=strength+(q.drive-strength)*Math.exp(-dt*(strength>q.drive?18:6));
+ if(reduced.matches){q.drive=0;q.packets=[];q.kick=0;}
+ else if(strength>.08&&t.caught>0&&now-q.pulse>=125){q.packets.push({at:now,u:q.hit,a:.46+.65*strength});q.pulse=now;}
+ q.packets=q.packets.filter(p=>now-p.at<1050).slice(-12);
+ // Both local and room v2 cap caught at capacity; missed is actual excess.
+ // Render rate is smoothed, never used to change the authoritative quantities.
+ const excess=Math.max(0,t.missed-q.missed),rate=excess/Math.max(dt,1/60);
+ if(full&&excess>0){
+  if(q.spillAt===null)q.spillAt=now;q.wetAt=now;
+  q.spill=Math.max(q.spill*Math.exp(-dt*5),clamp(rate/(limit/2),.09,1));
+ }else q.spill*=Math.exp(-dt*5);
+ if(!full||q.wetAt===null||now-q.wetAt>950){q.spill=0;q.spillAt=null;q.wetAt=null;}
+ q.now=now;q.turnTime=t.t;q.caught=t.caught;q.missed=t.missed;return q;
+}
+function surfaceAnimationActive(){const q=surfaceVisual;return q.drive>.007||q.packets.length>0||q.spillAt!==null||(q.now!==null&&q.now-q.kickAt<950);}
+function glassSurfaceGeometry(poly,ratio,surface,q){
+ const top=Math.min(...poly.map(p=>p.y)),bottom=Math.max(...poly.map(p=>p.y)),y=surface??fillPlane(poly,ratio);
+ const wet=clipBelow(poly,y),edge=wet.filter(p=>Math.abs(p.y-y)<.001).sort((a,b)=>a.x-b.x);
+ if(edge.length<2||wet.length<3)return {y,min:0,max:0,center:0,slope:0,wet,surfacePoints:[]};
+ const min=edge[0].x,max=edge.at(-1).x,center=(min+max)/2,w=max-min;
+ const room=Math.max(0,bottom-y),scale=Math.min(1,room/7,w/36),n=24,values=[];
+ for(let i=0;i<=n;i++){
+  const u=i/n,wall=Math.exp(-u/.055)+Math.exp(-(1-u)/.055);let d=-1.25*wall;
+  if(q&&!reduced.matches){
+   const hit=q.hit,age=Math.max(0,(q.now-q.kickAt)/1000);
+   d+=2.6*q.drive*Math.exp(-(((u-hit)/.115)**2));
+   if(age<1.1)d+=1.9*q.kick*(2*u-1)*Math.exp(-age*5)*Math.sin(age*18);
+   for(const p of q.packets){
+    const a=(q.now-p.at)/1000,travel=a*1.65;
+    for(const origin of [p.u,-p.u,2-p.u]){const k=(Math.abs(u-origin)-travel)/.092;if(Math.abs(k)<3)d+=p.a*Math.exp(-a*3.7-k*k*.5)*Math.cos(k*1.9);}
+   }
+  }
+  values.push(d*scale);
+ }
+ // Approximate zero-mean displacement; clamp at brim and floor, then clip to vessel.
+ const mean=values.reduce((a,b,i)=>a+b*(i===0||i===n?.5:1),0)/n;
+ const surfacePoints=values.map((v,i)=>({x:min+w*i/n,y:clamp(y+v-mean,top,bottom-.001)}));
+ const outline=[];for(let i=0;i<wet.length;i++){
+  const a=wet[i],b=wet[(i+1)%wet.length];
+  if(Math.abs(a.y-y)<.001&&Math.abs(b.y-y)<.001&&Math.abs(a.x-b.x)>w*.9)outline.push(...(a.x<b.x?surfacePoints:surfacePoints.slice().reverse()));
+  else if(Math.abs(a.y-y)>=.001)outline.push(a);
+ }
+ return {y,min,max,center,slope:0,wet:outline.length>=3?outline:wet,surfacePoints};
+}
+function surfaceYAt(geo,x){
+ const pts=geo?.surfacePoints;if(!pts?.length)return geo?.y;
+ const f=clamp((x-geo.min)/Math.max(.001,geo.max-geo.min),0,1)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f));
+ return pts[i].y+(pts[i+1].y-pts[i].y)*(f-i);
+}
+function paintSurfaceTransmission(geo,material,luminous){
+ const points=geo.surfacePoints;if(!points?.length)return;
+ // Colored translucent band follows the exact mask; no white contour.
+ for(let j=0;j<3;j++){
+  const depth=j*1.15,band=new Path2D();
+  points.forEach((p,i)=>i?band.lineTo(p.x,p.y+depth):band.moveTo(p.x,p.y+depth));
+  points.slice().reverse().forEach(p=>band.lineTo(p.x,p.y+depth+1.25));band.closePath();
+  ctx.globalAlpha=(luminous?[.30,.16,.07]:[.24,.13,.07])[j];ctx.fillStyle=luminous?material.light:material.edge;ctx.fill(band);
+ }
+}
+function paintRimSpill(g,q,geo){
+ if(!q||q.spillAt===null||!geo?.surfacePoints?.length||q.caught<cupLimit()-.0001)return;
+ const age=Math.max(0,(q.now-q.spillAt)/1000),dry=Math.max(0,(q.now-q.wetAt)/1000),still=reduced.matches;
+ const side=q.side,material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',lipY=RIM+2;
+ const lipX=g.x+side*glassHalfWidth(g,lipY),bottom=glassTableY(g)-3;
+ const front=still?.78:clamp(.06+age*1.75+age*age*.5,0,1),back=still?0:clamp((dry-.09)*1.7,0,1);
+ if(back>=front||q.spill<.008)return;
+ const thickness=.65+3.3*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
+ const point=u=>{const y=lipY+height*u,wall=g.x+side*(glassHalfWidth(g,y)+2.4);
+  return {x:wall+(lipX-wall)*Math.exp(-u*28)+side*(1.6*(1-Math.exp(-u*25))+Math.max(0,u-.64)**2*18),y};};
+ const sheet=new Path2D(),samples=[];
+ for(let i=0;i<=12;i++){const u=back+(front-back)*i/12,p=point(u),w=thickness*(.52+.48*Math.exp(-u*3))*(.70+.30*Math.sin(Math.PI*i/12));samples.push({...p,w});}
+ samples.forEach((p,i)=>i?sheet.lineTo(p.x-side*p.w*.35,p.y):sheet.moveTo(p.x-side*p.w*.35,p.y));
+ samples.slice().reverse().forEach(p=>sheet.lineTo(p.x+side*p.w,p.y));sheet.closePath();
+ ctx.save();const grad=ctx.createLinearGradient(lipX,lipY,lipX+side*8,bottom);
+ grad.addColorStop(0,material.light);grad.addColorStop(.48,material.base);grad.addColorStop(1,material.dark);
+ ctx.globalAlpha=(luminous?.83:.68)*Math.min(1,q.spill*3+.18);ctx.fillStyle=grad;ctx.fill(sheet);
+ ctx.save();ctx.clip(sheet);ctx.globalAlpha=luminous?.35:.25;ctx.strokeStyle=material.light;ctx.lineWidth=.85;ctx.beginPath();
+ samples.forEach((p,i)=>i?ctx.lineTo(p.x+side*p.w*.38,p.y):ctx.moveTo(p.x+side*p.w*.38,p.y));ctx.stroke();ctx.restore();
+ if(back===0){
+  const rim=new Path2D(),startY=surfaceYAt(geo,lipX)??lipY;
+  rim.moveTo(lipX-side*5,startY+1);rim.quadraticCurveTo(lipX+side*2,lipY-2,lipX+side*3,lipY+5);
+  rim.quadraticCurveTo(lipX+side*1,lipY+7,lipX-side*1,lipY+4);rim.closePath();ctx.fillStyle=material.light;ctx.fill(rim);
+ }
+ if(!still&&front<1){const tip=point(front),r=Math.min(2.3,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+}
 function liquidMotion(t,now,kind,own){
  if(!own||reduced.matches||t.phase!=='playing')return {slope:0,motion:0,time:0};
  const k=clamp(t.tilt,0,1),flow=t.pouring&&t.water>0&&(!online.active||online.pour),motion=flow?(experimentalLuminous()?clamp(k*1.15,0,1):1):k<=.008?0:k;
@@ -1102,18 +1202,20 @@ function liquidMotion(t,now,kind,own){
 }
 function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player=state.turn.player){
  if(ratio<=0)return;
- const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
+ const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=fx.geo||(fx.glass?glassSurfaceGeometry(poly,clamp(ratio,0,1),surface,fx.surfaceState):liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface)),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
- if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);return;}
- if(luminous&&currentLuminous()){paintCurrentVolume(polygon(wet),wet,geo,fx,player);return;}
- if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);return;}
- if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);return;}
+ if(fx.glass){ctx.save();ctx.clip(polygon(poly));}
+ const finish=()=>{if(fx.glass){ctx.save();ctx.clip(polygon(wet));paintSurfaceTransmission(geo,material,luminous);ctx.restore();ctx.restore();}};
+ if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);finish();return;}
+ if(luminous&&currentLuminous()){paintCurrentVolume(polygon(wet),wet,geo,fx,player);finish();return;}
+ if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);finish();return;}
+ if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
  ctx.fillStyle=grad;ctx.globalAlpha=luminous?.86:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,material,fx.motion,fx.time);
  if(!luminous){ctx.save();ctx.clip(fill);ctx.globalAlpha=.34;ctx.fillStyle=washPattern(material);ctx.fillRect(-12,-12,W+24,H+24);ctx.restore();}
- ctx.globalAlpha=luminous?.45+.4*fx.motion:.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
- ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=luminous?.65:.8;ctx.beginPath();ctx.moveTo(geo.min,y+1.5+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+1.5+geo.slope*(geo.max-geo.center));ctx.stroke();ctx.restore();
+ if(!fx.glass){ctx.globalAlpha=luminous?.45+.4*fx.motion:.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.1:1.15;ctx.beginPath();ctx.moveTo(geo.min,y+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+geo.slope*(geo.max-geo.center));ctx.stroke();
+ ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=luminous?.65:.8;ctx.beginPath();ctx.moveTo(geo.min,y+1.5+geo.slope*(geo.min-geo.center));ctx.lineTo(geo.max,y+1.5+geo.slope*(geo.max-geo.center));ctx.stroke();}ctx.restore();finish();
 }
 function paintBottleLiquid(shape,ratio,fx){paintWaterVolume(shape.poly,clamp(ratio,0,1)*.94,undefined,fx);}
 // Continuous gravity-shaped trajectory from lip to liquid: no kink at the rim.
@@ -1177,11 +1279,7 @@ function paintImpact(s,time,still){
   emissionLobe(s.end.x,surface+8,Math.max(2,span*.47),7,p,.34*strength,.22,.18);
   ctx.globalCompositeOperation='source-over';
  }
- for(let i=0;i<2;i++){
-  const u=still?.35:(time*2.8+i*.5)%1;
-  ctx.globalAlpha=(1-u)*(selectedLiquidStyle()==='luminous'?.78:.44)*strength;ctx.strokeStyle=material.highlight;ctx.lineWidth=selectedLiquidStyle()==='luminous'?1.45:.9;
-  ctx.beginPath();ctx.ellipse(s.end.x,surface,Math.max(1,span*u),Math.max(.6,3*u),0,0,Math.PI*2);ctx.stroke();
- }
+ // Waves are part of the liquid mask, not separate ellipse rings.
  ctx.restore();
 }
 function paintPourStream(s,now=0){
@@ -1234,14 +1332,16 @@ function paintPourStream(s,now=0){
 function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
 function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring&&t.water>0?1:0):t.tilt):0});
- const revealed=state.pours[t.round].every(v=>v!==null),stream=updateStreamVisual(now,shape,g,t,own,revealed);
+ const revealed=state.pours[t.round].every(v=>v!==null);let stream=updateStreamVisual(now,shape,g,t,own,revealed);
+ const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=clamp(t.caught/cupLimit(),0,1),geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
+ if(stream&&geo?.surfacePoints?.length){const endY=Math.max(RIM+2,surfaceYAt(geo,stream.end.x)),dy=endY-stream.start.y,v=Math.min(dy*.55,Math.abs(stream.dx)*.72+9),acc=dy-v;stream={...stream,end:{...stream.end,y:endY},v,acc,rimT:clamp(2*(RIM+2-stream.start.y)/(v+Math.sqrt(v*v+4*acc*(RIM+2-stream.start.y))),0,1)};}
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
  if(!revealed){glassContactWash(g);bottleContactWash(shape);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
  drawGlassSprite(g);
- if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,liquidMotion(t,now,'glass',own));paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,glassTableY(g),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintGlassFront(g);if(own)paintRimSpill(g,surfaceState,geo);}
  }
  if(revealed){
   // The two glasses use the same scale, centered under their respective result labels.
@@ -1268,7 +1368,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
