@@ -1093,13 +1093,13 @@ function liquidSurfaceGeometry(poly,ratio,slope=0,surface){
  return {y,min,max,center,slope,wet:clipBelow(transformed,y).map(unshift)};
 }
 // Renderer-local wave packets and overflow film. Never serialized or scored.
-function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1};}
+function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1,pool:0};}
 let surfaceVisual=freshSurfaceVisual();
 function updateSurfaceVisual(now,t,g,stream,own,revealed){
  const key=streamTurnKey(),v=surfaceVisual,visible=own&&!revealed&&t.phase==='playing'&&(!online.active||online.connected.every(Boolean));
  if(!visible){surfaceVisual=freshSurfaceVisual();return null;}
  if(v.key!==key||v.now===null||now<v.now||t.t<v.turnTime-.06||t.caught<v.caught-.1||t.missed<v.missed-.1){
-  surfaceVisual=freshSurfaceVisual();Object.assign(surfaceVisual,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed});
+  surfaceVisual=freshSurfaceVisual();Object.assign(surfaceVisual,{key,now,turnTime:t.t,caught:t.caught,missed:t.missed,pool:t.missed});
  }
  const q=surfaceVisual,dt=clamp((now-q.now)/1000,0,1),limit=cupLimit(),full=t.caught>=limit-.0001;
  const strength=stream?clamp((1-stream.progress)*(stream.strength??1),0,1):0,flowing=!!stream&&stream.progress===0;
@@ -1117,10 +1117,15 @@ function updateSurfaceVisual(now,t,g,stream,own,revealed){
   if(q.spillAt===null)q.spillAt=now;q.wetAt=now;
   const decay=Math.exp(-Math.max(dt,1/60)*5);q.spill=clamp(Math.max(.08,q.spill*decay+rate/(limit/2)*(1-decay)),0,1);
  }else q.spill*=Math.exp(-dt*5);
+ // Water accumulates on the table only after the falling sheet has had time to arrive.
+ if(full&&t.missed>0&&(q.spillAt===null||now-q.spillAt>=260)){
+  q.pool=t.missed+(q.pool-t.missed)*Math.exp(-dt*14);
+  if(Math.abs(q.pool-t.missed)<.04)q.pool=t.missed;
+ }
  if(!full||q.wetAt===null||now-q.wetAt>950){q.spill=0;q.spillAt=null;q.wetAt=null;}
  q.now=now;q.turnTime=t.t;q.caught=t.caught;q.missed=t.missed;return q;
 }
-function surfaceAnimationActive(){const q=surfaceVisual;return q.drive>.007||q.packets.length>0||q.spillAt!==null||(q.now!==null&&q.now-q.kickAt<950);}
+function surfaceAnimationActive(){const q=surfaceVisual;return q.drive>.007||q.packets.length>0||q.spillAt!==null||Math.abs(q.pool-q.missed)>.04||(q.now!==null&&q.now-q.kickAt<950);}
 function glassSurfaceGeometry(poly,ratio,surface,q){
  const top=Math.min(...poly.map(p=>p.y)),bottom=Math.max(...poly.map(p=>p.y)),y=surface??fillPlane(poly,ratio);
  const wet=clipBelow(poly,y),edge=wet.filter(p=>Math.abs(p.y-y)<.001).sort((a,b)=>a.x-b.x);
@@ -1165,16 +1170,39 @@ function paintSurfaceTransmission(geo,material,luminous){
   ctx.globalAlpha=(luminous?[.30,.16,.07]:[.24,.13,.07])[j];ctx.fillStyle=luminous?material.light:material.edge;ctx.fill(band);
  }
 }
+// The film rolls over the lip, then gravity carries it outside the vessel's
+// silhouette. In particular a coupe must not make a falling sheet hug its stem.
+function spillTrajectory(g,side,u){
+ const lipY=RIM+2,lip=glassHalfWidth(g,lipY),floor=glassTableY(g)-1,y=lipY+(floor-lipY)*u;
+ const rolled=lip+9*(1-Math.exp(-u*15))+18*u;
+ const wall=glassHalfWidth(g,y)+2.6*(1-Math.exp(-u*30));
+ return {x:g.x+side*Math.max(rolled,wall),y};
+}
+function paintSpillPool(g,amount,side,player=state.turn.player){
+ if(amount<=.025)return;
+ const m=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',end=spillTrajectory(g,side,1);
+ // Saturating area response: small spills are beads, large spills spread into
+ // an asymmetric painted puddle. The pool persists after the stream stops.
+ const v=clamp(amount/cupLimit(),0,1),w=4+44*Math.sqrt(v),h=1.5+7*Math.sqrt(v);
+ const x=end.x-side*w*.12,y=end.y+1,p=new Path2D();
+ p.moveTo(x-side*w*.91,y);p.bezierCurveTo(x-side*w*.87,y-h*.78,x-side*w*.32,y-h*.80,x+side*w*.03,y-h*.56);
+ p.bezierCurveTo(x+side*w*.38,y-h*.72,x+side*w*.97,y-h*.39,x+side*w,y+h*.06);
+ p.bezierCurveTo(x+side*w*.74,y+h*.81,x+side*w*.22,y+h*.64,x-side*w*.10,y+h*.88);
+ p.bezierCurveTo(x-side*w*.56,y+h*.72,x-side*w*.98,y+h*.42,x-side*w*.91,y);p.closePath();
+ ctx.save();const grad=ctx.createLinearGradient(x,y-h,x,y+h);
+ grad.addColorStop(0,m.light);grad.addColorStop(.48,m.base);grad.addColorStop(1,m.dark);
+ ctx.globalAlpha=(luminous?.68:.61)*clamp(amount/2,.32,1);ctx.fillStyle=grad;ctx.fill(p);
+ ctx.clip(p);ctx.globalAlpha=luminous?.22:.24;ctx.fillStyle=luminous?m.light:washPattern(m);ctx.fillRect(x-w-2,y-h-2,2*w+4,2*h+4);ctx.restore();
+}
 function paintRimSpill(g,q,geo){
  if(!q||q.spillAt===null||!geo?.surfacePoints?.length||q.caught<cupLimit()-.0001)return;
  const age=Math.max(0,(q.now-q.spillAt)/1000),dry=Math.max(0,(q.now-q.wetAt)/1000),still=reduced.matches;
  const side=q.side,material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',lipY=RIM+2;
  const lipX=g.x+side*glassHalfWidth(g,lipY),bottom=glassTableY(g)-3;
- const front=still?.78:clamp(.06+age*1.75+age*age*.5,0,1),back=still?0:clamp((dry-.09)*1.7,0,1);
+ const front=still?1:clamp(.06+age*2.2+age*age*.7,0,1),back=still?0:clamp((dry-.09)*1.7,0,1);
  if(back>=front||q.spill<.008)return;
- const thickness=.8+5.0*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
- const point=u=>{const y=lipY+height*u,wall=g.x+side*(glassHalfWidth(g,y)+2.4);
-  return {x:wall+(lipX-wall)*Math.exp(-u*28)+side*(3.2*(1-Math.exp(-u*22))+Math.max(0,u-.50)**2*28),y};};
+ const thickness=1.3+7.0*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
+ const point=u=>spillTrajectory(g,side,u);
  const sheet=new Path2D(),samples=[];
  for(let i=0;i<=12;i++){const u=back+(front-back)*i/12,p=point(u),w=thickness*(.58+.42*Math.exp(-u*3))*(.72+.28*Math.sin(Math.PI*i/12));samples.push({...p,w});}
  samples.forEach((p,i)=>i?sheet.lineTo(p.x-side*p.w*.35,p.y):sheet.moveTo(p.x-side*p.w*.35,p.y));
@@ -1340,7 +1368,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=showLiquid?clamp(t.caught/cupLimit(),0,1):0,geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
  if(stream&&geo?.surfacePoints?.length){const endY=Math.max(RIM+2,surfaceYAt(geo,stream.end.x)),dy=endY-stream.start.y,v=Math.min(dy*.55,Math.abs(stream.dx)*.72+9),acc=dy-v;stream={...stream,end:{...stream.end,y:endY},v,acc,rimT:clamp(2*(RIM+2-stream.start.y)/(v+Math.sqrt(v*v+4*acc*(RIM+2-stream.start.y))),0,1)};}
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
- if(!revealed){glassContactWash(g);bottleContactWash(shape);
+ if(!revealed){glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
@@ -1350,7 +1378,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  if(revealed){
   // The two glasses use the same scale, centered under their respective result labels.
   for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:300+(i===0?-150:150)/camera.scale},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
-   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial(state,i).edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+   if(amount>cupLimit()&&revealProgress()>.98)paintSpillPool(vessel,amount-cupLimit(),i===0?-1:1,i);
   }
  }else if(stream){
   paintPourStream(stream,now,geo);paintGlassFront(g);
