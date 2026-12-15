@@ -122,10 +122,28 @@ test('stream enters the center of every glass opening from the actual lifted bot
 
 test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#91e2ff');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
 
-test('pause tail ends in 155ms and never mutates scored volume or survives another turn',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const before=run('JSON.stringify(state.turn)');assert.equal(run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.equal(run('JSON.stringify(state.turn)'),before);run('setPour(false)');assert.equal(run('updateStreamVisual(1010,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.ok(run('updateStreamVisual(1080,displayBottle(state.turn),glass(0),state.turn,true,false).progress')>.4);assert.equal(run('updateStreamVisual(1165,displayBottle(state.turn),glass(0),state.turn,true,false)'),null);assert.equal(run('state.turn.water'),88);run('setPour(true);for(let i=0;i<100;i++)step(STEP);updateStreamVisual(1200,displayBottle(state.turn),glass(0),state.turn,true,false);setPour(false);confirmPour()');assert.equal(run('updateStreamVisual(1210,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);});
-
-test('art-directed water ribbon is connected, bounded, tapers on pause and is static under reduced motion',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const geometry='({...streamGeometry(displayBottle(state.turn),glass(0),state.turn.caught,120),progress:0})';const get=(time,still,k=0)=>JSON.parse(run('JSON.stringify(ribbonSamples({...'+geometry+',progress:'+k+'},'+time+','+still+'))'));const a=get(0,false),b=get(1,false);assert.equal(a.length,21);assert.deepEqual(a[0],b[0]);assert.deepEqual(a.at(-1),b.at(-1));assert.notDeepEqual(a.slice(1,-1),b.slice(1,-1));assert.deepEqual(get(0,true),get(10,true));const tail=get(1,false,.8);assert.ok(tail[0].y>a[0].y);assert.equal(tail.at(-1).y,a.at(-1).y);assert.ok(tail[0].w<a[0].w);assert.ok(a.at(-1).w<a[0].w);for(const sample of [a,b,tail])for(let i=0;i<sample.length;i++){assert.ok(sample[i].w>0&&sample[i].w<5);if(i)assert.ok(sample[i].y>=sample[i-1].y);}assert.equal(run('state.turn.water'),88);});
-
+test('gravity-advected cutoff clears every airborne node without touching authoritative water',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');
+ const sample=now=>run(`updateStreamVisual(${now},displayBottle(state.turn),glass(0),state.turn,true,false)`);
+ const mass=run('JSON.stringify(state.turn)');sample(1000);assert.ok(run('streamVisual.count')>1);assert.equal(run('JSON.stringify(state.turn)'),mass);
+ run('setPour(false)');sample(1008);const before=JSON.parse(run('JSON.stringify(jetNodes.filter(n=>n.active).map(n=>({serial:n.serial,y:n.y,vy:n.vy})))'));
+ sample(1040);const after=JSON.parse(run('JSON.stringify(jetNodes.filter(n=>n.active).map(n=>({serial:n.serial,y:n.y,vy:n.vy})))'));
+ for(const n of after){const old=before.find(v=>v.serial===n.serial);assert.ok(old&&n.y>old.y&&n.vy>old.vy);}
+ for(let now=1056;now<=1504;now+=16)sample(now);
+ assert.equal(run('streamVisual.count'),0);assert.equal(run('jetDrops.some(d=>d.active)'),false);assert.equal(run('streamVisual.last'),null);assert.equal(run('state.turn.water'),88);
+ run('setPour(true);confirmPour()');assert.equal(run('updateStreamVisual(1520,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);
+ assert.equal(run('jetNodes.some(n=>n.active)'),false);
+});
+test('sprite lip and fixed jet pool stay bounded across all bottle shapes',()=>{
+ const run=harness();for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,"tapered",'+JSON.stringify(bottle)+');resetStreamVisual();start();setPour(true);for(let i=0;i<180;i++)step(STEP)');
+  const e=JSON.parse(run('JSON.stringify(mouthEmitter(displayBottle(state.turn),glass(0),state.turn))'));
+  assert.ok(e.strength>.9&&e.y<298&&Math.abs(e.x-300)<53);
+  run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false)');
+  assert.ok(run('streamVisual.count')<=36&&run('streamVisual.count')>1);
+  assert.ok(run('jetNodes.filter(n=>n.active).every(n=>jetRadius(n)>=1.35&&jetRadius(n)<=4.8&&Number.isFinite(n.x)&&Number.isFinite(n.y))'));
+ }
+});
 test('art-directed sloshing preserves the exact rendered area and stops in the resting pose',()=>{const run=harness();for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,"tapered",'+JSON.stringify(bottle)+')');for(const k of [0,.25,.8,1])for(const ratio of [.05,.25,.5,.75,.94])for(const slope of [-.06,0,.06]){const error=run('(()=>{const p=displayBottle({tilt:'+k+',water:100}).poly,q=liquidSurfaceGeometry(p,'+ratio+','+slope+');return Math.abs(area(q.wet)/area(p)-'+ratio+')})()');assert.ok(error<.00002,'rendered area changed');}}run('start();setPour(true);for(let i=0;i<180;i++)step(STEP);setPour(false);for(let i=0;i<120;i++)step(STEP)');assert.equal(run('liquidMotion(state.turn,2000,"bottle",true).slope'),0);assert.equal(run('liquidMotion(state.turn,2000,"glass",false).motion'),0);assert.equal(run('state.turn.water'),88);});
 
 test('fixed scene camera fits all vessel sprites without clipping and aligns revealed glasses',()=>{const run=harness();for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');const result=JSON.parse(run('JSON.stringify((()=>{const camera=sceneCamera(false),inside=(x,y)=>x*camera.scale+camera.x>=0&&x*camera.scale+camera.x<=W&&y*camera.scale+camera.y>=0&&y*camera.scale+camera.y<=H;let n=0;for(const water of [0,160])for(let j=0;j<=100;j++){const s=displayBottle({tilt:j/100,water}),p=s.p;for(const x of [0,p.w])for(const y of [0,p.h]){const a=x-p.anchor[0]*p.w,b=y-p.anchor[1]*p.h;if(!inside(s.m.x+a*Math.cos(s.angle)-b*Math.sin(s.angle),s.m.y+a*Math.sin(s.angle)+b*Math.cos(s.angle)))return {ok:false,water,j};n++;}}const g=glass(0),p=profileFor(g);for(const x of [g.x-g.width*p.scale/2,g.x+g.width*p.scale/2])for(const y of [RIM-p.h*p.top,RIM+p.h*(1-p.top)])if(!inside(x,y))return {ok:false,glass:true};const v=sceneCamera(true),aligned=[-150,150].map(d=>(300+d/v.scale)*v.scale+v.x);return {ok:true,n,aligned}})())'));assert.ok(result.ok,glass+'/'+bottle+' '+JSON.stringify(result));assert.equal(result.n,808);assert.ok(Math.abs(result.aligned[0]-150)<1e-9&&Math.abs(result.aligned[1]-450)<1e-9);}});
@@ -179,26 +197,28 @@ test('reduced motion removes animated waves; visual state resets between private
  assert.equal(run('surfaceVisual.key'),'');assert.equal(run('surfaceVisual.spillAt'),null);
 });
 
-test('overflow falls outside every vessel and leaves a volume-linked persistent pool',()=>{
+test('sprite-calibrated wet tracks deposit actual excess at the base and clear after settling',()=>{
  const run=harness();
- const paths=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[-1,1].map(side=>{
-  const g={x:300,width:110,style};
-  return Array.from({length:25},(_,i)=>{const p=spillTrajectory(g,side,i/24);return {x:p.x,y:p.y,wall:glassHalfWidth(g,p.y),side};});
+ const cases=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[-1,1].map(side=>{
+  const g={x:300,width:110,style},c=glassCalibration(g);
+  return {style,side,c,points:Array.from({length:25},(_,i)=>rivuletPoint(g,side,0,i/24)),radius:exteriorRadius(g,c.rimCy)};
  })))`));
- for(const path of paths){assert.equal(path[0].y,300);for(let i=0;i<path.length;i++){const p=path[i];assert.ok(p.side*(p.x-300)>=p.wall-1e-8);if(i)assert.ok(p.y>path[i-1].y);}assert.ok(Math.abs(path.at(-1).x-300)>70);}
+ for(const v of cases){assert.ok(v.c.rimRy>0&&v.c.baseRy>0&&v.c.baseCy>v.c.rimCy);
+  assert.ok(Math.abs(v.points[0].x-300)<=v.radius+1);
+  assert.ok(Math.abs(v.points.at(-1).y-v.c.baseCy)<v.c.baseRy+1);
+  assert.ok(v.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+ }
  run('start();setPour(true);for(let i=0;i<300;i++)step(STEP)');
  const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false))`));
- assert.equal(sample(1000).pool,0);
- run('for(let i=0;i<10;i++)step(STEP)');
- let q=sample(1083);assert.ok(q.spillAt!==null);assert.equal(q.pool,0);
- q=sample(1300);assert.equal(q.pool,0);
- q=sample(1500);assert.ok(q.pool>0&&q.pool<=q.missed);
+ assert.equal(sample(1000).pool,0);let q;
+ for(let i=1;i<=45;i++){run('step(STEP);step(STEP)');q=sample(1000+i*1000/60);if(q.pool>0)assert.ok(q.rivs.some(r=>r.head>=.96));else assert.ok(q.pending>=0);}
+ assert.ok(q.pool>0&&q.pool<=q.missed);
  run('setPour(false)');const mass=run('JSON.stringify(state.turn)');
- run('updateSurfaceVisual(1516,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(2600,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(3100,state.turn,glass(0),null,true,false)');
+ for(let i=1;i<=120;i++)run(`updateSurfaceVisual(${1750+i*1000/60},state.turn,glass(0),null,true,false)`);
  assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
  assert.equal(run('surfaceVisual.spillAt'),null);assert.equal(run('surfaceAnimationActive()'),false);
  assert.equal(run('JSON.stringify(state.turn)'),mass);
- run('updateSurfaceVisual(3200,state.turn,glass(0),null,false,false)');assert.equal(run('surfaceVisual.pool'),0);
+ run('updateSurfaceVisual(3800,state.turn,glass(0),null,false,false)');assert.equal(run('surfaceVisual.pool'),0);
 });
 
 test('pour button updates immediately without full UI synchronization',()=>{
