@@ -326,9 +326,9 @@ test('Ahrefs: every blog post anchors author and publisher to canonical #shivam-
 });
 
 test('Gem Bluff built social card and Worker endpoint are consistent',()=>{
- const html=fs.readFileSync(path.join(distDir,'gem-bluff/index.html'),'utf8');
+ const html=fs.readFileSync(path.join(distDir,'candy-elimination-game/index.html'),'utf8');
  const og=html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
- assert.equal(og,'https://shivammahajan.com/gem-bluff/assets/og-gem-bluff.png');
+ assert.equal(og,'https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png');
  assert.ok(html.includes('<meta name="twitter:image" content="'+og+'">'));
  const image=fs.readFileSync(path.join(distDir,new URL(og).pathname.slice(1)));
  assert.equal(image.readUInt32BE(16),1200);assert.equal(image.readUInt32BE(20),630);
@@ -337,3 +337,5 @@ test('Gem Bluff built social card and Worker endpoint are consistent',()=>{
  if(endpoint){assert.match(endpoint,/^wss:\/\/gem-bluff-rooms\.[a-z0-9-]+\.workers\.dev$/);assert.ok(html.includes('<link rel="preconnect" href="'+endpoint.replace(/^wss:/,'https:')+'">'))}
  else assert.doesNotMatch(html,/<link[^>]+rel="preconnect"[^>]+gem-bluff-rooms/);
 });
+
+test('Candy elimination launch has one public route and no old sitemap URL',()=>{assert.ok(!fs.existsSync(path.join(distDir,'gem-bluff/index.html')));const xml=fs.readFileSync(path.join(distDir,'sitemap-0.xml'),'utf8');assert.ok(xml.includes('<loc>https://shivammahajan.com/candy-elimination-game/</loc>'));assert.ok(!xml.includes('<loc>https://shivammahajan.com/gem-bluff/</loc>'))});

@@ -125,7 +125,7 @@ const structuredData = {
   ],
 };
 const projects = [
-  { number:'016', name:'Gem Bluff', stack:'JavaScript / Durable Objects / WebSockets', copy:'Secret candy rows, alternating color calls and final reveal. Local, solo and private online duels.', stats:['Zero-framework UI','Private room protocol'], url:'/gem-bluff/', action:'Play game' },
+  { number:'016', name:'Gem Bluff', stack:'JavaScript / Durable Objects / WebSockets', copy:'Secret candy rows, alternating color calls and final reveal. Local, solo and private online duels.', stats:['Zero-framework UI','Private room protocol'], url:'/candy-elimination-game/', action:'Play game' },
   { number:'001', name:'Productivity Caller', stack:'Kotlin / Jetpack Compose', copy:'Uses phone calls for reminders. A pattern-based parser helps enter tasks in natural language.', stats:['Kotlin app','Demo available'], url:'https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing', action:'Demo Video' },
   { number:'002', name:"SM'S DEX", stack:'Astro / Web Audio / CI', copy:'Open-source Pokédex developer portfolio with synthesized chiptune audio and automated GitHub Actions community roster.', stats:['Zero-JS default','Automated PRs'], url:'/projects/sm-dex/', action:'Case Study' },
   { number:'014', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
@@ -197,7 +197,7 @@ const projects = [
         <div class="drawer-section">
           <span class="drawer-section-heading">Core Pages</span>
           <ul class="drawer-list">
-            <li><a href="/gem-bluff/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Gem Bluff</strong><small>Two-player secret color elimination game</small></div></a></li>
+            <li><a href="/candy-elimination-game/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Gem Bluff</strong><small>Two-player secret color elimination game</small></div></a></li>
             <li>
               <a href="/" class="drawer-link is-current">
                 <span class="drawer-bullet">▶</span>
@@ -413,7 +413,7 @@ const projects = [
     <section class="projects-section content-section" aria-labelledby="projects-heading">
       <div class="section-index" aria-hidden="true">MOVES / 003</div>
       <div class="projects-content">
-        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a> · <a href="/water-pouring-game/">Play the 2 player water pouring game</a> · <a href="/gem-bluff/">Play Gem Bluff, the secret color game</a></p>
+        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a> · <a href="/water-pouring-game/">Play the 2 player water pouring game</a> · <a href="/candy-elimination-game/">Play Gem Bluff, the secret color game</a></p>
         <div class="project-grid">
           {projects.map((project) => (
             <ProjectCard name={project.name} stack={project.stack} number={project.number}>

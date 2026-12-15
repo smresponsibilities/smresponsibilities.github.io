@@ -101,4 +101,4 @@ test('native Clickless simulator evidence is the exact macOS QA capture',async()
   assert.equal(bytes.readUInt32BE(16),960);assert.equal(bytes.readUInt32BE(20),788);
 });
 
-test('Gem Bluff uses exact photo-derived artwork',async()=>{const {readFileSync}=await import('node:fs');const {cards,images}=buildProjectVisuals();const bytes=images.get('016-gem-bluff.png');assert.deepEqual(bytes,readFileSync('public/gem-bluff/assets/og-gem-bluff.png'));assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);assert.equal(cards['Gem Bluff'].number,'016')});
+test('Gem Bluff uses exact photo-derived artwork',async()=>{const {readFileSync}=await import('node:fs');const {cards,images}=buildProjectVisuals();const bytes=images.get('016-gem-bluff.png');assert.deepEqual(bytes,readFileSync('public/candy-elimination-game/assets/og-gem-bluff.png'));assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);assert.equal(cards['Gem Bluff'].number,'016')});

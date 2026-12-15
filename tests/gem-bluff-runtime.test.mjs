@@ -1,6 +1,6 @@
 import {Miniflare} from 'miniflare';
 import assert from 'node:assert/strict';
-import {applyFrame} from '../public/gem-bluff/transport.mjs';
+import {applyFrame} from '../public/candy-elimination-game/transport.mjs';
 const mf=new Miniflare({modules:true,modulesRoot:process.cwd(),scriptPath:'tests/gem-bluff-runtime-entry.mjs',compatibilityDate:'2026-03-17',durableObjects:{ROOMS:{className:'GemBluffRoom',useSQLite:true}},bindings:{ALLOWED_ORIGINS:'https://test.example'},cf:false});
 const url='https://test.example/room/ABCDEFGH23',headers={Upgrade:'websocket',Origin:'https://test.example'};
 const sockets=[];

@@ -1,4 +1,4 @@
-import {replayRows,fillRow,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded} from '../public/gem-bluff/engine.mjs';
+import {replayRows,fillRow,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded} from '../public/candy-elimination-game/engine.mjs';
 import {GemRoom} from '../server/gem-bluff/room.mjs';
 let passed=0;const ok=(v,m)=>{if(!v)throw Error(m);passed++};const eq=(a,b,m)=>ok(JSON.stringify(a)===JSON.stringify(b),m);const throws=(fn,m)=>{let t=false;try{fn()}catch{t=true}ok(t,m)};
 for(const length of [10,15,20,30])for(const colors of [3,4,5,6])for(const bestOf of [1,3,5,7,9])for(const balanced of [false,true])for(const visible of [false,true]){

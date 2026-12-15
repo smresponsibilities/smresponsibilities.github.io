@@ -1,4 +1,4 @@
-import {newMatch,randomRow,setRow,call,view,nextRound,rules,seriesComplete} from '../../public/gem-bluff/engine.mjs';
+import {newMatch,randomRow,setRow,call,view,nextRound,rules,seriesComplete} from '../../public/candy-elimination-game/engine.mjs';
 export const TTL=30*60*1000;
 export class GemRoom {
  constructor(saved=null,now=Date.now()){this.data=saved?structuredClone(saved):{players:[null,null],match:null,epoch:0,readyNext:[false,false],seq:[0,0],expires:now+TTL}}

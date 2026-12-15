@@ -2,7 +2,7 @@ name: Gem Bluff independent evidence
 on:
   pull_request:
     paths:
-      - 'public/gem-bluff/**'
+      - 'public/candy-elimination-game/**'
       - 'server/gem-bluff/**'
       - 'tests/gem-bluff*.mjs'
       - 'scripts/test-gem-bluff-browser.mjs'
@@ -27,6 +27,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node tests/gem-bluff.test.mjs
       - run: node tests/gem-bluff-transport.test.mjs
+      - name: Check renamed route and stale references
+        run: |
+          test -d public/candy-elimination-game
+          test ! -d public/gem-bluff
+          old=gem-bluff
+          if git grep -n -e "public/$old/" -e "https://shivammahajan.com/$old/" -e "href=\"/$old/" -- public src scripts server astro.config.mjs .github/workflows; then exit 1; fi
       - run: node tests/gem-bluff-launch.test.mjs
       - run: npx playwright-core install --with-deps chromium firefox webkit
       - run: node scripts/test-gem-bluff-browser.mjs

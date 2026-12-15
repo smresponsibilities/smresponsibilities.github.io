@@ -13,7 +13,7 @@ try {
     const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:2,reducedMotion:'reduce'});
     for (const route of ['/projects/','/']) {
       await page.goto(base+route,{waitUntil:'domcontentloaded'});
-      if(route==='/projects/'){const og=await page.request.get(base+'/gem-bluff/assets/og-gem-bluff.png');assert.equal(og.status(),200);assert.match(og.headers()['content-type'],/image\/png/);const bytes=await og.body();assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630)}
+      if(route==='/projects/'){const og=await page.request.get(base+'/candy-elimination-game/assets/og-gem-bluff.png');assert.equal(og.status(),200);assert.match(og.headers()['content-type'],/image\/png/);const bytes=await og.body();assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630)}
       const cards = page.locator('.printed-project[data-project-name]');
       const count = await cards.count();
       if (route === '/projects/') assert.equal(count,16);

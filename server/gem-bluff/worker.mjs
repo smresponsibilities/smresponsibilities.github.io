@@ -1,6 +1,6 @@
 import {DurableObject} from 'cloudflare:workers';
 import {GemRoom} from './room.mjs';
-import {callFrame} from '../../public/gem-bluff/transport.mjs';
+import {callFrame} from '../../public/candy-elimination-game/transport.mjs';
 const allowed=(r,e)=>String(e.ALLOWED_ORIGINS||'https://shivammahajan.com').split(',').map(s=>s.trim()).includes(r.headers.get('Origin'));
 export default {async fetch(r,e){const u=new URL(r.url);if(u.pathname==='/health')return Response.json({ok:true,protocol:1},{headers:{'Cache-Control':'no-store'}});const m=u.pathname.match(/^\/room\/([A-Z2-9]{10})$/);if(!m||r.headers.get('Upgrade')?.toLowerCase()!=='websocket')return new Response('Not found',{status:404});if(!allowed(r,e))return new Response('Forbidden',{status:403});if(!e.ROOM_CONNECT_LIMIT)return new Response('Limiter unavailable',{status:503});if(!(await e.ROOM_CONNECT_LIMIT.limit({key:r.headers.get('CF-Connecting-IP')||'unknown'})).success)return new Response('Too many requests',{status:429});return e.ROOMS.get(e.ROOMS.idFromName(m[1])).fetch(r)}};
 export class GemBluffRoom extends DurableObject{
