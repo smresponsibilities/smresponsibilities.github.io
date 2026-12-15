@@ -32,6 +32,9 @@ const server=createServer((req,res)=>{
  else{res.writeHead(404);res.end();}
 });
 if(!remote)await new Promise(r=>server.listen(8890,'127.0.0.1',r));
+// Compare actual painted glass pixels, not just UI attributes or packet fields.
+const glassPixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(240*x),Math.round(298*y),Math.round(120*x),Math.round(112*y)).data);});
+const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();
 try{
  browser=await chromium.launch();
@@ -74,12 +77,16 @@ try{
   assert.equal(await other.locator('#action').isDisabled(),true);
   await p.locator('#action').click();for(const page of pages)await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
   assert.equal(await other.locator('#pour').isDisabled(),true);assert.equal(await other.locator('#action').isDisabled(),true);
-  await p.locator('#pour').click();await p.waitForTimeout(i%2===0?350:1200);await p.locator('#pour').click();
+  await Promise.all(pages.map(settled));const ownBefore=await glassPixels(p),otherBefore=await glassPixels(other);
+  await p.locator('#pour').click();await p.waitForTimeout(i%2===0?350:1200);await p.locator('#pour').click();await p.waitForTimeout(150);await Promise.all(pages.map(settled));
+  assert.notDeepEqual(await glassPixels(p),ownBefore,'Own glass pixels must change as water is added');assert.deepEqual(await glassPixels(other),otherBefore,'Opponent glass pixels must not reveal live pour');
+  if(i===0){await p.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await other.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
   assert.equal(await p.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await other.locator('#play').getAttribute('data-own-pour'),'false');for(const page of pages){assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#reveal').isVisible(),false);}
   await p.locator('#action').click();const next=i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round';
   for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,next);assert.equal(await page.locator('#reveal').isVisible(),i%2===1);}
   if(i%2===1){await p.waitForTimeout(850);await p.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));}
   await p.screenshot({path:folder+'/turn-'+i+'.png',fullPage:true,animations:'disabled'});
+  if(i%2===0){assert.match(await p.locator('#volume'+seat).textContent(),/\d+ mL.*locked/);assert.equal(await other.locator('#volume'+seat).textContent(),'Hidden until reveal');}
   if(i===0){await p2.goto(url+'?room='+code);await p2.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Both players connected'));assert.equal(await p2.locator('#reveal').isVisible(),false);}
   await p.locator('#action').click();
  }
@@ -89,5 +96,5 @@ try{
  for(const [seat,states] of perPeer.entries()){assert.ok(states.some(m=>m.game.turn.player===seat&&m.game.turn.phase==='playing'&&m.game.turn.caught>0),'Own live pour not received');for(const m of states){const g=m.game,t=g.turn;if(g.pours[t.round].some(v=>v===null)){assert.deepEqual(g.pours[t.round],[null,null]);assert.deepEqual(g.roundResults[t.round],[null,null]);if(t.player!==seat){assert.equal(t.water,160);assert.equal(t.caught,0);assert.equal(t.missed,0);assert.equal(t.t,0);assert.equal(t.pouring,false);}}}}assert.equal(final.game.wins[0]+final.game.wins[1],rounds);assert.notEqual(final.game.wins[0],final.game.wins[1]);
  for(const page of pages)await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));
  await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Start Player 1');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
- await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
+ await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
 }finally{if(guestBrowser&&guestBrowser!==browser)await guestBrowser.close();await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}
