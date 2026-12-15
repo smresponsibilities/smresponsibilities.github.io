@@ -4,7 +4,7 @@ test('100 seeded blind matches: conservation, redaction, overflow, confirmation,
  for(let i=0;i<100;i++){
   let r=new Room(undefined,1000);const both=[true,true];r.hello({action:'create',token:'A'.repeat(43)},1000);r.hello({action:'join',token:'B'.repeat(43)},1000);
   const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(),...fields},both,1001);
-  for(let n=0;n<4;n++){
+  for(let n=0;!r.game.state.finished;n++){assert.ok(n<100,'match failed to finish');
    const p=r.game.state.turn.player;cmd(p,'next');let prev=0;
    for(let k=0;k<480;k++){if(k%30===0)cmd(p,'input',{pour:rand()>.25});r.tick(1);const t=r.game.state.turn;
     assert.equal(t.water+t.caught+t.missed,160);assert.ok(160-t.water>=prev);prev=160-t.water;checks++;
@@ -13,7 +13,7 @@ test('100 seeded blind matches: conservation, redaction, overflow, confirmation,
    }
    const ticket=r.ticket();cmd(p,'confirm');if(r.game.state.turn.missed)spills++;assert.throws(()=>r.acceptCommand(p,{type:'confirm',ticket},both,1002),/Stale/);stale++;turns++;cmd(p,'next');
   }
-  assert.equal(r.game.state.finished,true);
+  assert.equal(r.game.state.finished,true);assert.equal(r.game.state.wins[0]+r.game.state.wins[1],3);assert.notEqual(r.game.state.wins[0],r.game.state.wins[1]);
  }
- assert.equal(turns,400);assert.equal(checks,192000);assert.equal(stale,400);assert.ok(spills>0);console.log(JSON.stringify({matches:100,turns,checks,spills,stale}));
+ assert.ok(turns>=600);assert.equal(checks,turns*480);assert.equal(stale,turns);assert.ok(spills>0);console.log(JSON.stringify({matches:100,turns,checks,spills,stale}));
 });
