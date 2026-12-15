@@ -234,7 +234,7 @@ header .wordmark img{width:58px;height:58px;object-fit:contain}@media(max-width:
 @media(prefers-reduced-motion:reduce){.blind-reveal[data-final="true"]::before{animation:none}}
 
 /* P0: loose pigment washes, no dashboard framing. */
-body{background:#fcf1df url("/pour-duel/assets/painted-paper.webp") center top/cover fixed}
+body{background:#faf5ec linear-gradient(#faf5ecb8,#faf5ecb8);background-image:linear-gradient(112deg,#faf5ecb8,#faf5ec99),url("/pour-duel/assets/painted-paper.webp");background-position:center top;background-size:cover;background-attachment:fixed}
 main,.stage,.stage canvas,.panel,.scoreboard,.score,.atelier,.match-recap,.online-lobby,.handoff{background-color:transparent;border:0;box-shadow:none}
 header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 .start-bar{position:relative;min-height:60px;touch-action:manipulation}
@@ -264,7 +264,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 
 /* Post-launch: one full-width action between turns, result before progression. */
 @media(max-width:760px){#play:not([data-phase="playing"]) .actions{grid-template-columns:minmax(0,1fr)}#play[data-finished="true"] .stage canvas{max-height:34svh}#play[data-finished="true"] .hint{display:none}#play[data-finished="true"] #handoff-detail{display:none}#play[data-finished="true"] .blind-reveal{padding-block:8px;gap:8px}}
-#room-ready-dialog{max-width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:#fcf1df url("/pour-duel/assets/painted-paper.webp") center/cover;color:#352e3a;box-shadow:0 12px 50px #332d352b}#room-ready-dialog::backdrop{background:#302b3866}#room-ready-dialog h2{font:400 27px Georgia,serif;margin:0 0 10px}#room-ready-dialog button,#bottle-volume{min-height:44px;font:inherit}#bottle-volume{border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
+#room-ready-dialog{max-width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:#faf5ec linear-gradient(#faf5ecb8,#faf5ecb8);background-image:linear-gradient(#faf5ecb8,#faf5ecb8),url("/pour-duel/assets/painted-paper.webp");background-size:cover;color:#352e3a;box-shadow:0 12px 50px #332d352b}#room-ready-dialog::backdrop{background:#302b3866}#room-ready-dialog h2{font:400 27px Georgia,serif;margin:0 0 10px}#room-ready-dialog button,#bottle-volume{min-height:44px;font:inherit}#bottle-volume{border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
 /* Primary gameplay action is a generous, independent touch target. */
 #play[data-phase="playing"] .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 #play[data-phase="playing"] #pour{grid-column:1;grid-row:1;min-height:86px;width:100%;font-size:22px;font-weight:600;letter-spacing:.01em;touch-action:manipulation;background:var(--team);color:white}
@@ -322,6 +322,26 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
  #play[data-phase="playing"] #pour{font-size:20px}
  .controls{padding-top:3px;gap:3px}
 }
+/* Calm continuous paper, restrained contrast and explicit result hierarchy. */
+.score small,.score .turn-tag,#turn-name{color:var(--team)}
+.round-volume,.hint,.mode-label,#message{color:#4b4340}
+#game-main[data-match-active="true"] .atelier{display:none}
+#game-main[data-match-active="true"] #match-settings{display:none}
+#play[data-revealed="true"] .controls{padding-top:2px}
+#play[data-revealed="true"] #handoff{display:none}
+#room-ready-dialog button{min-height:44px;padding:10px 16px}
+#room-start{background:#315f7d;color:#fff;border:0;border-radius:10px}
+#play[data-revealed="true"] #action{font-size:16px;min-height:52px}
+@media(max-width:760px){
+ #play[data-revealed="true"] .stage canvas{max-height:32svh}
+ #play[data-finished="true"] .stage canvas{max-height:29svh}
+ #play[data-revealed="true"] .blind-reveal{padding-block:4px;gap:6px}
+ #play[data-revealed="true"] .controls{gap:0}
+}
+@media(max-width:480px) and (max-height:700px){
+ #play[data-revealed="true"] .stage canvas{max-height:26svh}
+ #play[data-finished="true"] .stage canvas{max-height:24svh}
+}
 </style>
 </head>
 <body>
@@ -333,10 +353,10 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="room-actions" id="match-settings"><label for="bottle-volume">Online bottle</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="liquid-style">Liquid style</label><select id="liquid-style"><option value="watercolor" selected>Watercolor</option><option value="luminous">Luminous</option></select><label for="round-count">Rounds</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
+<div class="room-actions" id="match-settings"><label for="bottle-volume">Online supply</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="liquid-style">Liquid style</label><select id="liquid-style"><option value="watercolor" selected>Watercolor</option><option value="luminous">Luminous</option></select><label for="round-count">Rounds</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
 <section class="scoreboard" aria-label="Match scores">
-<div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
-<div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
+<div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span id="score-unit0">rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
+<div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span id="score-unit1">rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
 </section>
 <section class="panel" id="play" data-phase="ready" aria-label="Play Pour Duel">
 <div class="topline"><span id="round">ROUND 1 / 2</span><span id="turn-name">Blue · Ready</span><span id="clock">4.0 s</span></div><progress class="time-track" id="time-track" max="4" value="4" aria-label="Seconds remaining"></progress>
@@ -349,7 +369,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <label class="aim" for="aim"><span class="aim-label">Aim <span>← &nbsp; →</span></span><input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
 <p class="hint" id="pour-hint">Tap to pour, tap again to pause. Confirm to lock your pour. Only you see your water level.</p>
 </div><div class="utility-bar" aria-label="Game settings"><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></section>
-<section class="atelier" aria-label="Choose vessels"><div class="atelier-title">Vessels <span>Choose before playing</span></div><div class="vessel-pickers"><div class="vessel-picker"><img id="bottle-swatch" src="/pour-duel/assets/bottle-slender.webp" alt=""><div><label for="bottle-style">Bottle</label><div class="vessel-selector"><button id="bottle-prev" type="button" aria-label="Previous bottle">‹</button><select id="bottle-style"><option value="slender">Slender</option><option value="bulb">Bulb</option><option value="angular">Angular</option><option value="teardrop">Teardrop</option><option value="prism">Prism</option><option value="flask">Flask</option></select><button id="bottle-next" type="button" aria-label="Next bottle">›</button></div></div></div><div class="vessel-picker"><img id="glass-swatch" src="/pour-duel/assets/glass-tapered.webp" alt=""><div><label for="glass-style">Glass</label><div class="vessel-selector"><button id="glass-prev" type="button" aria-label="Previous glass">‹</button><select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select><button id="glass-next" type="button" aria-label="Next glass">›</button></div></div></div></div><label class="motion-switch" for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass <span id="glass-mode">Classic · Still glass</span></label></section><section class="match-recap" aria-label="Round results"><h2>Match progress</h2><div class="round-grid"><div class="round-tile" id="round-tile0"><span>Round 1</span><strong id="round-pair0">— / —</strong><small id="round-outcome0">Ready</small></div><div class="round-tile" id="round-tile1"><span>Round 2</span><strong id="round-pair1">— / —</strong><small id="round-outcome1">Upcoming</small></div><div class="round-tile" id="round-tile2" hidden><span>Round 3</span><strong id="round-pair2">— / —</strong><small id="round-outcome2">Upcoming</small></div><div class="round-tile" id="round-tile3" hidden><span>Round 4</span><strong id="round-pair3">— / —</strong><small id="round-outcome3">Upcoming</small></div><div class="round-tile" id="round-tile4" hidden><span>Round 5</span><strong id="round-pair4">— / —</strong><small id="round-outcome4">Upcoming</small></div><div class="round-tile" id="round-tile5" hidden><span>Round 6</span><strong id="round-pair5">— / —</strong><small id="round-outcome5">Upcoming</small></div><div class="round-tile" id="round-tile6" hidden><span>Round 7</span><strong id="round-pair6">— / —</strong><small id="round-outcome6">Upcoming</small></div><div class="round-tile" id="round-tile7" hidden><span>Round 8</span><strong id="round-pair7">— / —</strong><small id="round-outcome7">Upcoming</small></div><div class="round-tile" id="round-tile8" hidden><span>Round 9</span><strong id="round-pair8">— / —</strong><small id="round-outcome8">Upcoming</small></div></div><p id="round-history" class="round-history">No rounds completed yet.</p></section>
+<section class="atelier" id="vessel-settings" aria-label="Choose vessels"><div class="atelier-title">Vessels <span>Choose before playing</span></div><div class="vessel-pickers"><div class="vessel-picker"><img id="bottle-swatch" src="/pour-duel/assets/bottle-slender.webp" alt=""><div><label for="bottle-style">Bottle</label><div class="vessel-selector"><button id="bottle-prev" type="button" aria-label="Previous bottle">‹</button><select id="bottle-style"><option value="slender">Slender</option><option value="bulb">Bulb</option><option value="angular">Angular</option><option value="teardrop">Teardrop</option><option value="prism">Prism</option><option value="flask">Flask</option></select><button id="bottle-next" type="button" aria-label="Next bottle">›</button></div></div></div><div class="vessel-picker"><img id="glass-swatch" src="/pour-duel/assets/glass-tapered.webp" alt=""><div><label for="glass-style">Glass</label><div class="vessel-selector"><button id="glass-prev" type="button" aria-label="Previous glass">‹</button><select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select><button id="glass-next" type="button" aria-label="Next glass">›</button></div></div></div></div><label class="motion-switch" for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass <span id="glass-mode">Classic · Still glass</span></label></section><section class="match-recap" aria-label="Round results"><h2>Match progress</h2><div class="round-grid"><div class="round-tile" id="round-tile0"><span>Round 1</span><strong id="round-pair0">— / —</strong><small id="round-outcome0">Ready</small></div><div class="round-tile" id="round-tile1"><span>Round 2</span><strong id="round-pair1">— / —</strong><small id="round-outcome1">Upcoming</small></div><div class="round-tile" id="round-tile2" hidden><span>Round 3</span><strong id="round-pair2">— / —</strong><small id="round-outcome2">Upcoming</small></div><div class="round-tile" id="round-tile3" hidden><span>Round 4</span><strong id="round-pair3">— / —</strong><small id="round-outcome3">Upcoming</small></div><div class="round-tile" id="round-tile4" hidden><span>Round 5</span><strong id="round-pair4">— / —</strong><small id="round-outcome4">Upcoming</small></div><div class="round-tile" id="round-tile5" hidden><span>Round 6</span><strong id="round-pair5">— / —</strong><small id="round-outcome5">Upcoming</small></div><div class="round-tile" id="round-tile6" hidden><span>Round 7</span><strong id="round-pair6">— / —</strong><small id="round-outcome6">Upcoming</small></div><div class="round-tile" id="round-tile7" hidden><span>Round 8</span><strong id="round-pair7">— / —</strong><small id="round-outcome7">Upcoming</small></div><div class="round-tile" id="round-tile8" hidden><span>Round 9</span><strong id="round-pair8">— / —</strong><small id="round-outcome8">Upcoming</small></div></div><p id="round-history" class="round-history">No rounds completed yet.</p></section>
 <h1>Fill the Cup Game — 2 Player Water Pouring</h1>
 <p class="intro">A free two-player private water pouring game. Watch your own glass fill, confirm your pour, then reveal both results. Your opponent's pour stays hidden until both confirm. Closest to a full glass without overflowing wins each round. Online draws count; local draws are replayed.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
@@ -560,10 +580,10 @@ function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amou
 function sync(){
  if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
- $('game-main').setAttribute('data-match-active',String(online.active&&state.protocol===2&&['playing','reveal','finished'].includes(state.roomStage)||!online.active&&!state.finished&&(active||result||state.round!==0||state.order!==0)));
- $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-player',String(t.player));
+ $('game-main').setAttribute('data-match-active',String(online.active&&state.protocol===2&&['playing','reveal','finished'].includes(state.roomStage)||!online.active&&(state.finished||active||result||state.round!==0||state.order!==0)));
+ $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-revealed',String(revealed));$('play').setAttribute('data-player',String(t.player));
  for(let i=0;i<2;i++){
-  $('score'+i).textContent=state.wins[i];$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
+  $('score'+i).textContent=state.wins[i];$('score-unit'+i).textContent=state.wins[i]===1?'round won':'rounds won';$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
   $('turn-tag'+i).hidden=state.finished||t.player!==i;$('turn-tag'+i).textContent=online.active?(online.seat===i?'Your turn':'Their turn'):'Current';
   $('volume'+i).textContent=revealed?displayAmount(p[i]):online.active&&online.seat===i&&Number.isInteger(state.privatePour)?displayAmount(state.privatePour)+' · locked':canSeeOwnPour()&&i===t.player?'Your pour · private':'Hidden until reveal';
  }
@@ -578,20 +598,20 @@ function sync(){
  $('bottle-style').value=state.bottleStyle;$('bottle-style').disabled=$('moving-glass').disabled;
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  for(const id of ['remaining','caught','missed'])$(id).textContent='—';
- $('pour-hint').textContent='Tap to pour, tap again to pause. Confirm to lock your pour. Glass capacity: '+cupLimit()+' mL. '+(state.carryBottle?'Your bottle lasts the whole match. ':'')+'Only you see your water level.';
+ $('pour-hint').textContent=active?'Tap again to pause. Glass holds '+cupLimit()+' mL. '+(state.carryBottle?'Bottle supply lasts the match. ':'')+'Your pour is private.':'Choose your liquid and vessels before starting.';$('pour-hint').hidden=result||state.finished;
  $('aim').disabled=true;$('pour').disabled=!active||t.water===0;$('pour').textContent=t.water===0?'Bottle empty':(online.active?online.pour:t.pouring)?'Pause pour':'Tap to pour';
  $('pour').setAttribute('aria-pressed',String(online.active?online.pour:t.pouring));
  $('action').disabled=false;const actionLabel=online.active&&state.protocol===2?simActionLabel():state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
  let msg=state.finished?'Match complete':revealed?(w===null?'Round drawn · replay to decide':(w===0?'Blue':'Coral')+' wins this round'):result?'Pour locked. '+(online.active?'Next player is up.':'Pass the device.'):active?'Watch your water level. Confirm when ready.':'Your opponent’s amount stays hidden until both confirm.';
  $('target-strip').hidden=true;$('flight-note').hidden=true;
- $('handoff').hidden=!result&&!state.finished;
+ $('handoff').hidden=!result&&!state.finished||revealed;
  $('handoff-title').textContent=state.finished?(winner(state.wins)===null?'Match drawn':(winner(state.wins)===0?'Blue':'Coral')+' wins the match'):revealed?(w===null?'Round drawn':(w===0?'Blue':'Coral')+' wins round '+(t.round+1)):'Pour sealed';
  $('handoff-detail').textContent=state.finished?state.wins.join(' – ')+' rounds won':revealed?'Blue '+displayAmount(p[0])+' · Coral '+displayAmount(p[1]):'Both amounts are revealed together after the next player confirms.';
  const effect=state.finished?(winner(state.wins)===null?'draw':winner(state.wins)===0?'blue':'coral'):revealed?(w===null?'draw':w===0?'blue':'coral'):'hidden';
  const rk=revealed?t.round+':'+p.join(':')+':'+state.finished:'';if(rk!==revealKey){revealKey=rk;revealStarted=typeof performance!=='undefined'?performance.now():0;}
  $('match-share').hidden=!state.finished;$('reveal').hidden=effect==='hidden';$('reveal').setAttribute('data-effect',effect);$('reveal').setAttribute('data-final',String(state.finished));
  for(let i=0;i<2;i++){
-  $('reveal-amount'+i).textContent=state.finished?state.wins[i]+' rounds won':revealed?displayAmount(p[i]):'';
+  $('reveal-amount'+i).textContent=state.finished?state.wins[i]+(state.wins[i]===1?' round won':' rounds won'):revealed?displayAmount(p[i]):'';
   $('reveal-player'+i).setAttribute('data-result',state.finished?(winner(state.wins)===null?'draw':winner(state.wins)===i?'win':'lose'):revealed?(p[i]>cupLimit()?'spill':w===null?'draw':w===i?'win':'lose'):'hidden');
  }
  for(let r=0;r<9;r++){
@@ -864,24 +884,28 @@ function paintPourStream(s,now=0){
  ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=6.3*(1-.72*k);ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,2.5*(1-k));ctx.stroke();ctx.restore();
  paintImpact(s,time,reduced.matches);
 }
+// Fixed camera envelopes: no zoom jumps when tapping, no changes to physics or privacy.
+function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:225-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
 function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null),stream=updateStreamVisual(now,shape,g,t,own,revealed);
- ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);bottleContactWash(shape);
+ ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
+ if(!revealed){glassContactWash(g);bottleContactWash(shape);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
  drawGlassSprite(g);
  if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,liquidMotion(t,now,'glass',own));paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,glassTableY(g),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ }
  if(revealed){
-  // Show both filled vessels only after both commits. The two colors use identical scale.
-  ctx.clearRect(0,0,W,H);drawPaper();
-  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
+  // The two glasses use the same scale, centered under their respective result labels.
+  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:300+(i===0?-150:150)/camera.scale},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
    if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
  }else if(stream){
   paintPourStream(stream,now);paintGlassFront(g);
  }
+ ctx.restore();
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.
 function blendTurn(a,b,k){

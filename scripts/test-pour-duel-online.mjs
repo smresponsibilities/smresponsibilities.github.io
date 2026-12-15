@@ -33,10 +33,10 @@ const server=createServer((req,res)=>{
 });
 if(!remote)await new Promise(r=>server.listen(8890,'127.0.0.1',r));
 // Compare actual painted glass pixels, not just UI attributes or packet fields.
-const glassPixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(240*x),Math.round(298*y),Math.round(120*x),Math.round(112*y)).data);});
-const bottlePixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(55*x),Math.round(150*y),Math.round(185*x),Math.round(285*y)).data);});
+const glassPixels=page=>page.locator('#scene').evaluate(c=>{const [s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round((240*s+dx)*x),Math.round((298*s+dy)*y),Math.round(120*s*x),Math.round(112*s*y)).data);});
+const bottlePixels=page=>page.locator('#scene').evaluate(c=>{const [s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round((55*s+dx)*x),Math.round((150*s+dy)*y),Math.round(185*s*x),Math.round(285*s*y)).data);});
 // Pixel-level continuity check: airborne water must bridge every row above the rim.
-const streamPixels=()=>{const c=document.getElementById('scene'),x=c.width/600,y=c.height/450,ctx=c.getContext('2d');for(let row=252;row<=285;row+=3){const d=ctx.getImageData(Math.round(250*x),Math.round(row*y),Math.round(85*x),1).data;let found=false;for(let i=0;i<d.length;i+=4){if(d[i+3]>110&&d[i+2]-d[i]>30&&d[i+1]-d[i]>20){found=true;break;}}if(!found)return false;}return true;};
+const streamPixels=()=>{const c=document.getElementById('scene'),[s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450,ctx=c.getContext('2d');for(let row=252;row<=285;row+=3){const d=ctx.getImageData(Math.round((250*s+dx)*x),Math.round((row*s+dy)*y),Math.round(85*s*x),1).data;let found=false;for(let i=0;i<d.length;i+=4){if(d[i+3]>110&&d[i+2]-d[i]>30&&d[i+1]-d[i]>20){found=true;break;}}if(!found)return false;}return true;};
 const visibleStream=page=>page.evaluate(streamPixels);
 const waitStream=page=>page.waitForFunction(streamPixels,null,{timeout:5000});
 const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -75,7 +75,7 @@ try{
    assert.equal(await page.evaluate(({socket,code})=>new Promise(resolve=>{const ws=new WebSocket(socket+'/room/'+code),timer=setTimeout(()=>{ws.close();resolve(false);},10000);ws.onopen=()=>{clearTimeout(timer);ws.close();resolve(false);};ws.onerror=()=>{clearTimeout(timer);resolve(true);};}),{socket,code}),true,'Unexpected origin accepted');
   }finally{await rejected.close();}
  }
- await p1.screenshot({path:folder+'/01-room.png',animations:'disabled'});
+ await p1.screenshot({path:folder+'/01-room.png',animations:'disabled'});await p2.screenshot({path:folder+'/01-room-guest.png',animations:'disabled'});
  assert.equal(await p2.locator('#room-start').isVisible(),false);assert.equal(await p1.locator('#pour').isDisabled(),true);
  await p1.locator('#room-start').click();
  for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#room-ready-dialog').isVisible(),false);assert.equal(await page.locator('#pour').isDisabled(),false);}
@@ -100,7 +100,7 @@ try{
    await Promise.all(pages.map(page=>page.locator('#pour').click()));
    await Promise.all(pages.map(page=>page.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour')));
    await p1.waitForTimeout(350);await p1.locator('#pour').click();
-   if(i===0){await p2.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour');await waitStream(p2);assert.equal(await visibleStream(p2),true,'Mobile guest must have visible stream');await p2.locator('#scene').screenshot({path:folder+'/active-stream-mobile.png',animations:'disabled'});}
+   if(i===0){await p2.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour');await waitStream(p2);assert.equal(await visibleStream(p2),true,'Mobile guest must have visible stream');await p2.locator('#scene').screenshot({path:folder+'/active-stream-mobile.png',animations:'disabled'});await p2.screenshot({path:folder+'/active-pour-phone.png',animations:'disabled'});}
    if(i===0&&!published){
     const before=perPeer[1].at(-1);assert.ok(before.game.turn.caught>0);
     await p2.goto('about:blank');await p1.waitForFunction(()=>document.getElementById('room-status').textContent.includes('Waiting for friend'));assert.equal(await p1.locator('#action').isDisabled(),true);
@@ -121,7 +121,7 @@ try{
   assert.match(await p1.locator('#volume0').textContent(),/\d+ mL.*locked/);assert.equal(await p2.locator('#volume0').textContent(),'Hidden until reveal');
   await p2.locator('#action').click();const label=i===rounds-1?'Show match result':'Next round';
   for(const page of pages){await page.waitForFunction(label=>document.getElementById('action').textContent===label,label);assert.equal(await page.locator('#reveal').isVisible(),true);for(const seat of [0,1])assert.match(await page.locator('#reveal-amount'+seat).textContent(),/\d+ mL/);if(i===1)assert.equal(await page.locator('#reveal').getAttribute('data-effect'),'draw');}
-  await p1.waitForTimeout(850);await p1.screenshot({path:folder+'/round-'+i+'.png',animations:'disabled'});
+  await p1.waitForTimeout(850);await p1.screenshot({path:folder+'/round-'+i+'.png',animations:'disabled'});await p2.screenshot({path:folder+'/phone-round-'+i+'.png',animations:'disabled'});
   await p1.locator('#action').click();await p1.waitForFunction(()=>document.getElementById('action').textContent==='Waiting for friend');
   assert.equal(await p1.locator('#action').isDisabled(),true);assert.equal(await p2.locator('#action').textContent(),label);await p2.locator('#action').click();
  }

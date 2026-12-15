@@ -54,7 +54,7 @@ try{
    await page.evaluate(()=>captureControl.active(180));
    const m=await page.evaluate(()=>captureControl.frame());samples.push([m.water,m.caught,m.missed]);
    assert.equal(await page.locator('#liquid-style').inputValue(),style);
-   await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-active.png',animations:'disabled'});
+   await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-active.png',animations:'disabled'});await page.screenshot({path:out+'/'+view+'-'+style+'-active-full.png',animations:'disabled'});
    await page.evaluate(()=>{captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);});
    await page.evaluate(()=>captureControl.stopFrame(80));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-tail.png',animations:'disabled'});
    await page.evaluate(()=>captureControl.stopFrame(750));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-settled.png',animations:'disabled'});
