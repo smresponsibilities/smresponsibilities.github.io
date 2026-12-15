@@ -1,0 +1,33 @@
+name: Gem Bluff audit source export
+on:
+  push:
+    branches: ['evidence/gem-bluff-online-20261216']
+    paths: ['.github/workflows/gem-bluff-audit-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Export pinned source and evidence test
+        run: |
+          set -eu
+          app=c09c9173678455564424cd16199cac5d8519781d
+          evidence=52675612281449e7b95b50379578a1b9c7802c1f
+          mkdir -p audit-export
+          git archive --format=zip --output=audit-export/gem-bluff-source.zip "$evidence" public/gem-bluff server/gem-bluff docs/gem-bluff scripts/bundle-gem-bluff-preview.mjs scripts/render-gem-bluff-assets.mjs scripts/test-gem-bluff-browser.mjs tests/gem-bluff.test.mjs tests/gem-bluff-transport.test.mjs tests/gem-bluff-runtime-entry.mjs tests/gem-bluff-runtime.test.mjs tests/gem-bluff-online-browser.test.mjs .github/workflows/gem-bluff.yml .github/workflows/gem-bluff-focused.yml package.json package-lock.json astro.config.mjs src/pages/index.astro
+          git diff 2d137d51bf0daa2d26eeadcefef618b7c9c2f353 "$app" --binary > audit-export/implementation.patch
+          git diff "$app" "$evidence" --binary > audit-export/evidence-only.patch
+          git diff --exit-code "$app" "$evidence" -- public/gem-bluff server/gem-bluff
+          git ls-tree -r "$evidence" public/gem-bluff server/gem-bluff tests docs/gem-bluff > audit-export/git-tree.txt
+          printf 'Implementation: %s\nEvidence: %s\n' "$app" "$evidence" > audit-export/checkpoints.txt
+          (cd audit-export && sha256sum gem-bluff-source.zip implementation.patch evidence-only.patch git-tree.txt checkpoints.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gem-bluff-audit-source
+          path: audit-export/
+          if-no-files-found: error
