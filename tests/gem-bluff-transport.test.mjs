@@ -1,0 +1,7 @@
+import assert from 'node:assert/strict';
+import {GemRoom} from '../server/gem-bluff/room.mjs';
+import {callFrame,applyFrame} from '../public/gem-bluff/transport.mjs';
+const make=(target)=>{const r=new GemRoom(null,1000);r.hello({type:'hello',protocol:1,action:'create',token:'A'.repeat(43),options:{length:30,colors:6,balanced:false,silent:true}},1000);r.hello({type:'hello',protocol:1,action:'join',token:'B'.repeat(43)},1000);for(const [seat,row] of [[0,Array(30).fill(5)],[1,target]])r.command(seat,{type:'ready',epoch:0,round:0,seq:1,row},[true,true],1001);return r};
+const a=make([0,...Array(29).fill(1)]),b=make(Array(30).fill(1));let full=0,delta=0;
+for(let i=0;i<20;i++){for(const r of [a,b]){const p=r.data.match.turn,base=r.data.match.revision,old=[0,1].map(s=>r.snapshot(s,[true,true]));r.command(p,{type:'call',epoch:0,round:0,seq:r.data.seq[p]+1,revision:base,color:0},[true,true],1002+i);for(const seat of [0,1]){const patch=callFrame(r,seat,[true,true],base),snapshot=r.snapshot(seat,[true,true]);assert.deepEqual(applyFrame(old[seat],patch),snapshot);assert.equal(applyFrame({...old[seat],epoch:99},patch),null);assert.equal(patch.type,'delta');full+=JSON.stringify(snapshot).length;delta+=JSON.stringify(patch).length;assert(!JSON.stringify(patch).includes('A'.repeat(43)));assert(!JSON.stringify(patch).includes('B'.repeat(43)))}}assert.deepEqual(a.snapshot(0,[true,true]),b.snapshot(0,[true,true]),'attacker cannot distinguish hits from misses')}
+console.log(JSON.stringify({fullBytes:full,deltaBytes:delta,reduction:1-delta/full,frames:80}));

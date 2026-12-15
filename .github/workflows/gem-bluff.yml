@@ -23,6 +23,7 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: node tests/gem-bluff.test.mjs
+      - run: node tests/gem-bluff-transport.test.mjs
       - run: npx playwright-core install --with-deps chromium firefox webkit
       - run: node scripts/test-gem-bluff-browser.mjs
       - uses: actions/upload-artifact@v4

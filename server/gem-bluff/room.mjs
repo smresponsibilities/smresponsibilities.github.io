@@ -5,8 +5,8 @@ export class GemRoom {
  hello(m,now=Date.now()){
   const d=this.data;if(now>=d.expires||m?.type!=='hello'||m.protocol!==1||!['create','join','resume'].includes(m.action)||typeof m.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(m.token))throw Error('Invalid credentials');
   let seat=d.players.indexOf(m.token);
-  if(seat===-1){if(m.action==='create'&&!d.players[0]){d.match=newMatch(rules(m.options));seat=0}else if(m.action==='join'&&d.players[0]&&!d.players[1])seat=1;else throw Error('Room unavailable');d.players[seat]=m.token}
-  d.expires=now+TTL;return seat
+  if(seat===-1){if(m.action==='create'&&!d.players[0]){d.match=newMatch(rules(m.options));seat=0}else if(m.action==='join'&&d.players[0]&&!d.players[1])seat=1;else throw Error('Room unavailable');d.players[seat]=m.token;d.expires=now+TTL}
+  return seat
  }
  command(seat,m,connected,now=Date.now()){
   const d=this.data,s=d.match;if(![0,1].includes(seat)||!d.players[seat]||!connected.every(Boolean)||now>=d.expires||!s)throw Error('Room not ready');
