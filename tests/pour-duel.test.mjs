@@ -178,3 +178,25 @@ test('reduced motion removes animated waves; visual state resets between private
  const old=run('JSON.stringify(state.turn)');run('updateSurfaceVisual(1100,state.turn,glass(0),null,false,false)');assert.equal(run('JSON.stringify(state.turn)'),old);
  assert.equal(run('surfaceVisual.key'),'');assert.equal(run('surfaceVisual.spillAt'),null);
 });
+
+test('overflow falls outside every vessel and leaves a volume-linked persistent pool',()=>{
+ const run=harness();
+ const paths=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[-1,1].map(side=>{
+  const g={x:300,width:110,style};
+  return Array.from({length:25},(_,i)=>{const p=spillTrajectory(g,side,i/24);return {x:p.x,y:p.y,wall:glassHalfWidth(g,p.y),side};});
+ })))`));
+ for(const path of paths){assert.equal(path[0].y,300);for(let i=0;i<path.length;i++){const p=path[i];assert.ok(p.side*(p.x-300)>=p.wall-1e-8);if(i)assert.ok(p.y>path[i-1].y);}assert.ok(Math.abs(path.at(-1).x-300)>70);}
+ run('start();setPour(true);for(let i=0;i<300;i++)step(STEP)');
+ const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false))`));
+ assert.equal(sample(1000).pool,0);
+ run('for(let i=0;i<10;i++)step(STEP)');
+ let q=sample(1083);assert.ok(q.spillAt!==null);assert.equal(q.pool,0);
+ q=sample(1300);assert.equal(q.pool,0);
+ q=sample(1500);assert.ok(q.pool>0&&q.pool<=q.missed);
+ run('setPour(false)');const mass=run('JSON.stringify(state.turn)');
+ run('updateSurfaceVisual(2600,state.turn,glass(0),null,true,false)');run('updateSurfaceVisual(3100,state.turn,glass(0),null,true,false)');
+ assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
+ assert.equal(run('surfaceVisual.spillAt'),null);assert.equal(run('surfaceAnimationActive()'),false);
+ assert.equal(run('JSON.stringify(state.turn)'),mass);
+ run('updateSurfaceVisual(3200,state.turn,glass(0),null,false,false)');assert.equal(run('surfaceVisual.pool'),0);
+});
