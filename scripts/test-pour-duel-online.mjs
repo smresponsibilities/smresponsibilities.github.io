@@ -114,6 +114,9 @@ try{
     assert.equal(await visibleStream(p1),true,'Stream still active after capture');
    }
    await p1.locator('#pour').click();await p1.waitForTimeout(750);await Promise.all(pages.map(settled));
+   // A visible jet may leave damped wave packets for 1050 ms after its 155 ms tail.
+   // Keep exact pixel equality after a bounded settling window; do not relax privacy checks.
+   if(i===0){const stopped=perPeer[0].at(-1).game.turn;assert.equal(stopped.pouring,false);await p1.waitForTimeout(750);assert.equal(perPeer[0].at(-1).game.turn.water,stopped.water,'Settling must not consume water');}
    if(i===0){assert.equal(await visibleStream(p1),false,'Paused stream must disappear');const paused=perPeer[0].at(-1).game.turn;assert.equal(paused.pouring,false);assert.equal(paused.tilt,0);const glassStill=await glassPixels(p1),bottleStill=await bottlePixels(p1);await p1.waitForTimeout(300);assert.deepEqual(await glassPixels(p1),glassStill,'Paused glass must be stable');assert.deepEqual(await bottlePixels(p1),bottleStill,'Returned bottle must be stable');assert.equal(perPeer[0].at(-1).game.turn.water,paused.water);}
    assert.notDeepEqual(await glassPixels(p1),ownBefore,'Owner glass must fill');assert.deepEqual(await glassPixels(p2),otherBefore,'Other glass must remain unchanged');assert.notDeepEqual(await bottlePixels(p1),bottleBefore,'Bottle must visibly deplete');assert.deepEqual(await bottlePixels(p2),opponentBottle,'Other bottle must remain unchanged');
    if(i===0){await p1.screenshot({path:folder+'/bottle-returned-to-table.png',animations:'disabled'});await p1.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await p2.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
