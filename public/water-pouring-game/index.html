@@ -716,7 +716,8 @@ function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.ma
 function liquidInGlass(t,g,fx){
  if(t.caught<=0)return;
  const ratio=clamp(t.caught/VOLUME,0,1);
- paintWaterVolume(glassShape(g),ratio,glassPlane(g,t.caught),{...fx,glass:true},t.player);
+ const poly=glassShape(g),y=glassPlane(g,t.caught),geo=projectGlassVolume(g,fx?.geo??glassSurfaceGeometry(poly,ratio,y,fx?.surfaceState));
+ paintWaterVolume(poly,ratio,y,{...fx,geo,glass:true},t.player);paintEllipticalSurface(g,geo,t.player);
 }
 // Normalized visual landmarks estimated from the original six WebP images.
 // These are presentation-only: do not modify the canonical interior profiles.
@@ -729,9 +730,11 @@ const GLASS_CALIBRATION={
  coupe:[.063,.060,.925,.070,.325,[[.063,.495],[.13,.485],[.24,.423],[.34,.300],[.42,.147],[.46,.075],[.53,.033],[.78,.032],[.84,.11],[.925,.325]]],
  round:[.065,.061,.932,.062,.280,[[.065,.400],[.16,.432],[.36,.485],[.51,.495],[.69,.448],[.84,.365],[.932,.280]]]
 };
+const glassCalibrationCache=new Map();
 function glassCalibration(g){
+ const key=g.style+':'+g.width;if(glassCalibrationCache.has(key))return glassCalibrationCache.get(key);
  const p=profileFor(g),c=GLASS_CALIBRATION[g.style]||GLASS_CALIBRATION.tapered,w=g.width*(p?.scale??1),h=p?.h??112,top=RIM-h*(p?.top??.075);
- return {rimCy:top+c[0]*h,rimRy:c[1]*h,baseCy:top+c[2]*h,baseRy:c[3]*h,baseRx:c[4]*w,outer:c[5],w,h,top};
+ const result={rimCy:top+c[0]*h,rimRy:c[1]*h,baseCy:top+c[2]*h,baseRy:c[3]*h,baseRx:c[4]*w,outer:c[5],w,h,top};glassCalibrationCache.set(key,result);return result;
 }
 function exteriorRadius(g,y){
  const c=glassCalibration(g),z=clamp((y-c.top)/c.h,c.outer[0][0],c.outer.at(-1)[0]);
@@ -739,15 +742,24 @@ function exteriorRadius(g,y){
  return c.w*c.outer.at(-1)[1];
 }
 function glassEllipseRy(g,y){const c=glassCalibration(g),t=clamp((y-c.rimCy)/Math.max(1,c.baseCy-c.rimCy),0,1),r=c.rimRy/Math.max(1,exteriorRadius(g,c.rimCy));return Math.max(.35,glassHalfWidth(g,y)*(r+(.14-r)*t));}
+// The projected front arc is the actual body boundary; the upper ellipse
+// face is rendered separately. Interior fill amount/plane remains canonical.
+function projectGlassVolume(g,geo){
+ if(!geo?.surfacePoints?.length)return geo;
+ const bottom=Math.max(...glassShape(g).map(p=>p.y)),rx=(geo.max-geo.min)/2,ry=Math.min(glassEllipseRy(g,geo.y),Math.max(.15,bottom-geo.y-.1));
+ if(rx<.5)return geo;
+ const replacements=new Map(),frontPoints=geo.surfacePoints.map(p=>{const v={x:p.x,y:Math.min(bottom-.001,p.y+ry*Math.sqrt(Math.max(0,1-((p.x-geo.center)/rx)**2)))};replacements.set(p,v);return v;});
+ return {...geo,frontPoints,ellipseRy:ry,wet:geo.wet.map(p=>replacements.get(p)||p)};
+}
 function paintEllipticalSurface(g,geo,player){
  if(!geo?.surfacePoints?.length)return;
- const x=geo.center,y=geo.y,rx=(geo.max-geo.min)/2,ry=glassEllipseRy(g,y);if(rx<.5)return;
- const luminous=selectedLiquidStyle()==='luminous',m=liquidMaterial(state,player),p=emissionPalette(player),pts=geo.surfacePoints;
+ const x=geo.center,y=geo.y,rx=(geo.max-geo.min)/2,ry=geo.ellipseRy??glassEllipseRy(g,y);if(rx<.5)return;
+ const luminous=selectedLiquidStyle()==='luminous',m=liquidMaterial(state,player),p=emissionPalette(player),pts=geo.frontPoints??geo.surfacePoints;
  ctx.save();ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,Math.PI,2*Math.PI);
- for(let i=24;i>=0;i--){const a=pts[i];ctx.lineTo(a.x,a.y+ry*Math.sqrt(Math.max(0,1-((a.x-x)/rx)**2)));}
+ for(let i=pts.length-1;i>=0;i--){const a=pts[i];ctx.lineTo(a.x,a.y);}
  ctx.closePath();ctx.fillStyle=luminous?p.tint:m.light;ctx.globalAlpha=luminous?.38:.36;ctx.fill();
  ctx.globalAlpha=luminous?.48:.42;ctx.strokeStyle=luminous?p.light:m.edge;ctx.lineWidth=.85;ctx.beginPath();
- for(let i=0;i<=24;i++){const a=pts[i],yy=a.y+ry*Math.sqrt(Math.max(0,1-((a.x-x)/rx)**2));if(i)ctx.lineTo(a.x,yy);else ctx.moveTo(a.x,yy);}ctx.stroke();
+ for(let i=0;i<pts.length;i++){const a=pts[i];if(i)ctx.lineTo(a.x,a.y);else ctx.moveTo(a.x,a.y);}ctx.stroke();
  ctx.restore();
 }
 function paintGlassFront(g){const c=glassCalibration(g);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.58;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,0,Math.PI);ctx.stroke();ctx.restore();}
@@ -1237,7 +1249,7 @@ function stepRivulets(q,g,dt,full,excess,now){
   if(feed||r.head>r.tail){const speed=(145+100*Math.sqrt(Math.max(.02,r.flow)))/span;
    r.head=clamp(r.head+speed*dt,0,1);if(!feed&&dry>.10)r.tail=clamp(r.tail+speed*dt,0,r.head);
    if(r.head>=.96)arrived=true;
-   if(r.tail>=1||!feed&&r.flow<.004){r.head=0;r.tail=0;r.flow=0;}
+   if(r.tail>=1){r.head=0;r.tail=0;r.flow=0;}
    if(r.head>r.tail)active=true;
   }
  }
@@ -1251,7 +1263,7 @@ function spillCurtainWidth(strength,u,age,still){return (.7+3.4*Math.sqrt(clamp(
 function spillTrajectory(g,side,u){return rivuletPoint(g,side,0,u);}
 function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true){
  if(amount<=.025)return;const c=glassCalibration(g),m=liquidMaterial(state,player),p=emissionPalette(player),luminous=selectedLiquidStyle()==='luminous';
- const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),rx=(c.baseRx+22*v)*(reveal?.83:1),ry=c.baseRy+7*v,x=g.x+side*8*v,y=c.baseCy;
+ const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+22*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+7*v,x=g.x+side*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
  ctx.save();ctx.beginPath();ctx.rect(x-rx-4,front?y:y-ry-4,2*rx+8,ry+4);ctx.clip();
  ctx.beginPath();ctx.moveTo(x-rx,y);ctx.bezierCurveTo(x-rx*.8,y-ry*.88,x+rx*.21,y-ry*1.05,x+rx,y);
  ctx.bezierCurveTo(x+rx*.90,y+ry*.77,x-rx*.30,y+ry*1.09,x-rx,y);ctx.closePath();
@@ -1263,11 +1275,11 @@ function paintRimSpill(g,q,geo){
  if(!q||q.spillAt===null||q.caught<cupLimit()-.0001)return;
  const m=liquidMaterial(),p=emissionPalette(state.turn.player),luminous=selectedLiquidStyle()==='luminous',still=reduced.matches,c=glassCalibration(g);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- for(let j=0;j<3;j++){const r=q.rivs[j];if(r.flow<.004||r.head<=r.tail)continue;
+ for(let j=0;j<3;j++){const r=q.rivs[j];if(r.head<=r.tail)continue;
   const w=spillCurtainWidth(r.flow,0,0,still)*(j===0?1:.76),start=rivuletPoint(g,q.side,j,r.tail,r.flow);
   ctx.beginPath();ctx.moveTo(start.x,start.y);
   for(let i=1;i<=12;i++){const u=r.tail+(r.head-r.tail)*i/12,a=rivuletPoint(g,q.side,j,u,r.flow);ctx.lineTo(a.x,a.y);}
-  ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=luminous?.53:.36;ctx.lineWidth=w*2;ctx.stroke();
+  ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=luminous?.53:.36;ctx.lineWidth=w;ctx.stroke();
   ctx.strokeStyle=luminous?p.light:m.light;ctx.globalAlpha=luminous?.62:.52;ctx.lineWidth=Math.max(.65,w*.45);ctx.stroke();
   if(r.tail===0){const a=rivuletPoint(g,q.side,j,0,r.flow),theta=rivuletAngle(q.side,j);ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,theta-.07,theta+.07);ctx.lineWidth=w*1.35;ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=.50;ctx.stroke();ctx.beginPath();ctx.ellipse(a.x,a.y,w*.9,w*.52,0,0,Math.PI*2);ctx.fillStyle=luminous?p.light:m.light;ctx.globalAlpha=.37;ctx.fill();}
   if(!still&&r.head<.98){const a=rivuletPoint(g,q.side,j,r.head,r.flow);ctx.beginPath();ctx.ellipse(a.x,a.y,w*.61,w*1.04,0,0,Math.PI*2);ctx.globalAlpha=.44;ctx.fillStyle=luminous?p.tint:m.base;ctx.fill();}
@@ -1286,7 +1298,7 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player
  const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=fx.geo||(fx.glass?glassSurfaceGeometry(poly,clamp(ratio,0,1),surface,fx.surfaceState):liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface)),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
  if(fx.glass){ctx.save();ctx.clip(polygon(poly));}
- const finish=()=>{if(fx.glass){ctx.save();ctx.clip(polygon(wet));paintSurfaceTransmission(geo,material,luminous);ctx.restore();ctx.restore();}};
+ const finish=()=>{if(fx.glass)ctx.restore();};
  if(luminous&&luminousPrototype==='classic'){paintClassicGlow(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&currentLuminous()){paintCurrentVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);finish();return;}
@@ -1408,7 +1420,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
  drawGlassSprite(g);
- if(showLiquid){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintEllipticalSurface(g,geo,t.player);paintGlassFront(g);}
+ if(showLiquid){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintGlassFront(g);}
  }
  if(revealed){
   // The two glasses use the same scale, centered under their respective result labels.
