@@ -1,6 +1,6 @@
 import { chromium, firefox, webkit } from 'playwright-core';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
@@ -23,7 +23,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
 const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
-let browser;
+let browser;const frameEvidence=[];
 try{
  browser=await engines[engine].launch();
  // Real DOM layout checks at all requested widths; no instrumented game state.
@@ -45,7 +45,9 @@ try{
   for(let i=0;i<2*rounds;i++){
    await press('#action');await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
    assert.equal(await page.locator('#glass-next').isDisabled(),true);
-   await press('#pour');await page.waitForTimeout(i%2===0?350:1200);await press('#pour');
+   await press('#pour');
+   if(i===1){const intervals=await page.evaluate(()=>new Promise(resolve=>{const samples=[];let start,last;function sample(now){if(start===undefined)start=now;if(last!==undefined)samples.push(now-last);last=now;if(now-start>=1200)resolve(samples);else requestAnimationFrame(sample);}requestAnimationFrame(sample);}));assert.ok(intervals.length>=2&&intervals.every(n=>Number.isFinite(n)&&n>0),'Missing frame timing samples');const sorted=intervals.slice().sort((a,b)=>a-b);frameEvidence.push({view:name,engine,intervalsMs:intervals,samples:intervals.length,medianMs:sorted[Math.floor(sorted.length/2)],p95Ms:sorted[Math.min(sorted.length-1,Math.ceil(sorted.length*.95)-1)],over25ms:intervals.filter(n=>n>25).length});}
+   else await page.waitForTimeout(i%2===0?350:1200);await press('#pour');
    assert.equal(await page.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
    await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',animations:'disabled'});
    await press('#action');await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
@@ -60,4 +62,4 @@ try{
   await press('#action');assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
   await context.close();console.log(engine+' '+name+' blind match passed');
  }
-}finally{await browser?.close();await new Promise(r=>server.close(r));}
+}finally{await writeFile(folder+'/frame-timing.json',JSON.stringify({method:'requestAnimationFrame intervals during an active private pour; headless CI, not physical-device FPS',views:frameEvidence},null,2));await browser?.close();await new Promise(r=>server.close(r));}
