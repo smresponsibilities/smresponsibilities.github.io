@@ -45,9 +45,21 @@ jobs:
           path: |
             public/water-pouring-game/index.html
             public/pour-duel/assets/
-            public/fonts/departure-mono-latin.woff2
-            scripts/capture-pour-duel.mjs
-            tests/pour-duel.test.mjs
+            scripts/*pour-duel*.mjs
+            tests/pour-duel*.mjs
+            server/pour-duel/
+            docs/pour-duel-design-review/
+            .github/workflows/pour-duel.yml
+            .github/workflows/deploy.yml
+            astro.config.mjs
+            package.json
+            package-lock.json
+            src/styles/tokens.css
+            src/pages/index.astro
+            src/pages/projects/index.astro
+            public/robots.txt
+            public/peony-gold-1200x630.png
+          include-hidden-files: true
           if-no-files-found: error
   built-seo:
     runs-on: ubuntu-latest
