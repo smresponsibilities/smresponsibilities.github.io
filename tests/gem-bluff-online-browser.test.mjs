@@ -1,0 +1,48 @@
+import { Miniflare } from 'miniflare';
+import { chromium } from 'playwright-core';
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+const root=resolve('public/gem-bluff'), out='gem-bluff-online-evidence';
+await mkdir(out,{recursive:true});
+const http=createServer(async(req,res)=>{
+ try{
+  const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
+  if(!/^(?:assets\/)?[a-z0-9.-]+$/.test(path))throw Error('invalid path');
+  let body=await readFile(resolve(root,path));
+  if(path==='index.html')body=body.toString().replace('name="gem-bluff-worker" content=""','name="gem-bluff-worker" content="wss://test.example"');
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':'text/html');res.end(body);
+ }catch{res.statusCode=404;res.end()}
+});
+await new Promise(r=>http.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+http.address().port;
+const mf=new Miniflare({modules:true,modulesRoot:process.cwd(),scriptPath:'tests/gem-bluff-runtime-entry.mjs',compatibilityDate:'2026-03-17',durableObjects:{ROOMS:{className:'GemBluffRoom',useSQLite:true}},bindings:{ALLOWED_ORIGINS:origin},cf:false});
+let browser;
+try{
+ const runtime=await mf.ready;const wsOrigin=runtime.origin.replace(/^http/,'ws');
+ browser=await chromium.launch();
+ const make=async()=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;return new target(String(url).replace('wss://test.example',wsOrigin),...rest)}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));page.on('websocket',s=>s.on('framereceived',f=>{if(typeof f.payload==='string')try{frames.push(JSON.parse(f.payload))}catch{}}));await page.goto(origin);return {context,page,errors,frames}};
+ const a=await make(),b=await make();
+ const open=async(p)=>{await p.locator('[data-mode=online]').click();await p.locator('.advanced summary').click();await p.locator('#length').selectOption('10');await p.locator('#start').click()};
+ await open(a.page);await a.page.locator('#create').click();await a.page.locator('#invite').waitFor();const code=new URL(a.page.url()).hash.slice(6);assert.match(code,/^[A-Z2-9]{10}$/);
+ await open(b.page);await b.page.locator('#roomcode').fill(code);await b.page.locator('#join').click();
+ await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
+ for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+color+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
+ await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.').waitFor();await b.page.locator('#lock').click();
+ const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
+ const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();await peer.page.locator('#confirm').click()};
+ await turn(a);await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
+ // Repeated absent guesses, both sides. All six stay available.
+ for(let i=0;i<3;i++){await call(a,5);await call(b,5)}
+ await turn(a);await a.page.screenshot({path:out+'/03-all-six-after-repeated-misses.png',fullPage:true});
+ // Reload and reauthenticate the same seat using its stored credential.
+ await b.page.reload();await b.page.locator('#join').waitFor();assert.equal(await b.page.locator('#roomcode').inputValue(),code);await b.page.locator('#join').click();await turn(a);
+ assert.equal(await a.page.locator('#own .bead').count(),10);await b.page.locator('#own .bead').first().waitFor();
+ await call(a,3);await turn(b);assert.equal(await b.page.locator('#own .bead').count(),9);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
+ for(let i=1;i<10;i++){await call(a,3);if(i<9)await call(b,5)}
+ await Promise.all([a.page.locator('.finish h2').waitFor(),b.page.locator('.finish h2').waitFor()]);
+ for(const peer of [a,b]){assert.match(await peer.page.locator('.finish h2').textContent(),/Player 1 wins/);assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
+ await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});
+ const report={status:'PASS',checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','reload reconnect with same seat','own-row updates','private wire projections','final reveal'],frames:[a.frames.length,b.frames.length],limitations:['Chromium only','local ws endpoint test routing','edge limiter stubbed','not deployed']};
+ await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
+}finally{await browser?.close();await mf.dispose();http.close()}
