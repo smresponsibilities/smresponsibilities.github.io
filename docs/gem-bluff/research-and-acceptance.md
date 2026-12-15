@@ -16,7 +16,7 @@
 - https://altosodyssey.com/press/ — visual restraint and atmosphere.
 - Pour Duel existing worker.mjs and room.mjs on feat/pour-duel-post-launch-20261215 inspected: separate seat projections, hibernation, deadlines, persistence, command tickets and connection limits. No source changes to Pour Duel.
 
-Footage metadata, secondary descriptions and game listings inspected; direct video playback was not independently verified. Search volumes and trademark clearance are NOT verified. Provisional URL /gem-bluff/; target descriptive intent 'candy elimination game' and 'two-player color guessing game'. Avoid official brand affiliation. Draft intentionally noindex until approved. Roblox/Fortnite competition means first-mover exclusivity cannot be claimed.
+Footage metadata, secondary descriptions and game listings inspected; direct video playback was not independently verified. Search volumes and trademark clearance are NOT verified. Provisional URL /gem-bluff/; target descriptive intent 'candy elimination game' and 'two-player color guessing game'. Avoid official brand affiliation. The draft initially used noindex, which violated the full-site audit. Corrected on the isolated branch; no public deployment. Roblox/Fortnite competition means first-mover exclusivity cannot be claimed.
 
 ## Mathematics
 Uniform IID row of n and k colors: P(hit)=1-(1-1/k)^n. With q=1-1/k, E[removed]=sum_{i=1}^n i*q^(i-1)/k = k*(1-q^n)-n*q^n. For a uniformly shuffled fixed distribution with m copies of a called color, P(hit)=1 when m>0; expected first occurrence is (n+1)/(m+1). After a miss that color is absent forever because rows only shrink. Disabling it preserves every potentially productive choice. Each seat can cause at most n successful calls and k distinct misses, giving a conservative bound of 2(n+k) total calls. Balanced distributions differ by at most one gem per color, identical across players. The remainder goes to the first palette colors; color-label symmetry and adversarial custom strategies need more study. Alternating starter reduces, but does not eliminate, first-player advantage in odd-length series.
@@ -61,10 +61,14 @@ Hard AI uses conditional rejection sampling of hypothetical rows from public obs
 | Three material candidates | REVIEW | CSS styles; no direction approved; procedural approximation, not true PBR |
 | Online room/client | PARTIAL | reducer checks pass; Worker and client parse; real WebSocket/DO runtime and endpoint not verified/configured |
 | Accessibility | PARTIAL | semantic controls/symbols/reduced motion; audit needed; local handoff is visual only, not protection against devtools |
-| Browser matrix | PENDING | CI runner added; no pass claim until completed |
+| Browser matrix | PASS at bcb6883 | Actions run 49638337004: Chromium/Firefox/WebKit, 10 viewports each, blind DOM, handoff and completion; 21 screenshots. Later metadata/online changes need rerun. |
 | Replay/audio/haptics/physics | OPEN | sweep animation only; no exported 9:16 match replay |
-| SEO | PARTIAL | draft title/description and noindex; canonical, OG, schema, sitemap, collection and name clearance pending |
+| SEO | PARTIAL | canonical, OG/Twitter tags, schema, sitemap and homepage link added after site audit caught four issues. Uses existing portfolio OG image provisionally; release image/name clearance and full-site rerun pending. |
 | Performance | OPEN | no device FPS/latency claims |
 | Production isolation | PASS (scope) | standalone new paths only; no merge/deploy |
 
 No owner approval yet. No physical device claim. No six independent agents used.
+
+## Runtime evidence
+- https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/49638337004 — success on bcb6883; 79,242 assertions and three browser journeys. Artifact ID 16924649580, 21 PNGs, verified SHA-256 a7cca962f1d02784349802af41d7e87d7ed2c3b8f819cead91974de7c650d34c.
+- https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/49638336867 — initial full-site audit failed canonical, noindex, OG, Twitter. Corrections pushed in f49401a, 0799c59 and 5814a58; latest rerun not yet confirmed. No deployment.
