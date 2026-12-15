@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
 
 const html = readFileSync(new URL('../public/water-pouring-game/index.html', import.meta.url), 'utf8');
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
@@ -295,4 +296,38 @@ test('calibrated surface projection and adaptive quality stay bounded and do not
  assert.equal(run('lowRenderQuality'),true);
  assert.equal(run('qualityResizePending'),true);
  assert.equal(run('JSON.stringify(state.turn)'),before);
+});
+
+test('canonical browser physics regenerates the checked-in server module byte-for-byte',()=>{
+ const generated=extractPhysics(html);
+ const checkedIn=readFileSync(new URL('../server/pour-duel/physics.mjs',import.meta.url),'utf8');
+ assert.equal(generated,checkedIn,'Renderer changes must not drift canonical server physics');
+});
+
+test('watercolor cached gradients never append duplicate stops across repeated frames',()=>{
+ const run=harness();
+ const result=JSON.parse(run(`JSON.stringify((()=>{
+  state.liquidStyle='watercolor';volumeGradientCache.clear();
+  let created=0,stops=0;
+  ctx.createLinearGradient=()=>{created++;return {addColorStop(){stops++;}};};
+  ctx.save=ctx.restore=ctx.fill=()=>{};
+  polygon=()=>({});washPattern=()=>({});
+  const poly=[{x:0,y:0},{x:20,y:0},{x:20,y:20},{x:0,y:20}];
+  const fx={glass:true,geo:{y:10,wet:poly}};
+  for(let i=0;i<1000;i++)paintWaterVolume(poly,.5,10,fx,0);
+  return {created,stops,cache:volumeGradientCache.size};
+ })())`));
+ assert.deepEqual(result,{created:1,stops:3,cache:1});
+});
+
+test('hidden surface reset retains all film arrays and clears private residuals in place',()=>{
+ const run=harness();
+ assert.equal(run(`(()=>{
+  start();setPour(true);for(let i=0;i<330;i++)step(STEP);
+  updateSurfaceVisual(1000,state.turn,glass(0),null,true,false);
+  updateSurfaceVisual(1050,state.turn,glass(0),null,true,false);
+  const original=surfaceVisual,film=original.film,arrays=[film.rim,film.body,film.wet,film.weights,film.land];
+  for(let i=0;i<100;i++)updateSurfaceVisual(1100+i,state.turn,glass(0),null,false,false);
+  return surfaceVisual===original&&surfaceVisual.film===film&&arrays.every((a,i)=>a===[film.rim,film.body,film.wet,film.weights,film.land][i]&&a.every(v=>v===0))&&surfaceVisual.key===''&&surfaceVisual.pool===0&&surfaceVisual.pending===0;
+ })()`),true);
 });
