@@ -16,8 +16,8 @@ fresh();
 window.captureControl={
  style(style){localLiquidStyle=style;fresh();draw();},
  active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
- stopFrame(ms){if(state.turn.pouring)setPour(false);if(!window.stopAt)window.stopAt=performance.now();for(let i=0;i<Math.round(ms*120/1000);i++)step(STEP);draw(window.stopAt+ms);sync();},
- clearStop(){window.stopAt=0;resetStreamVisual();},
+ stopFrame(ms){if(state.turn.pouring)setPour(false);if(window.stopAt===null||window.stopAt===undefined)window.stopAt=performance.now();const target=Math.round(ms*120/1000);for(let i=window.stopTicks||0;i<target;i++)step(STEP);window.stopTicks=target;draw(window.stopAt+ms);sync();},
+ clearStop(){window.stopAt=null;window.stopTicks=0;resetStreamVisual();},
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},

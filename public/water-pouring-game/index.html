@@ -241,7 +241,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 .actions button{touch-action:manipulation;min-height:52px}
 #round-count{font:inherit;padding:8px 12px;border:0;border-radius:8px;background:#fff9;color:#413d41;min-height:44px}
 #reveal[data-effect]:not([data-effect="hidden"]) strong{animation:amount-in .45s .65s both}
-#reveal [data-result="win"]>span{position:relative;padding-top:44px;display:block}#reveal [data-result="win"]>span::before{content:"";position:absolute;width:66px;height:44px;left:50%;top:0;transform:translateX(-50%) rotate(-6deg);background:url("/pour-duel/assets/painted-crown.webp") center/contain no-repeat;animation:painted-crown .68s ease-out both}@keyframes painted-crown{from{opacity:0;transform:translate(-50%,-9px) rotate(-13deg) scale(.7)}to{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}}
+#reveal [data-result="win"]>span{position:relative;padding-top:44px;display:block}#reveal [data-result="win"]>span::before{content:"";position:absolute;width:66px;height:44px;left:50%;top:0;transform:translateX(-50%) rotate(-6deg);background:url("/pour-duel/assets/painted-crown.webp") center/contain no-repeat;animation:painted-crown .68s ease-out both}@keyframes painted-crown{0%{opacity:0;transform:translate(-50%,-12px) rotate(-13deg) scale(.8)}65%{opacity:1;transform:translate(-50%,1px) rotate(-3deg) scale(1.035)}100%{opacity:1;transform:translateX(-50%) rotate(-6deg) scale(1)}}
 #reveal [data-result="lose"]>span::before{content:"";display:block;height:44px;background:radial-gradient(ellipse at 48% 67%,#b97d9666 0%,transparent 57%)}
 #reveal [data-result="spill"]>span::before{content:"";display:block;height:44px;background:radial-gradient(ellipse at 45% 74%,#bd735c80,transparent 60%)}
 #reveal [data-result="spill"]{background:radial-gradient(ellipse at bottom,#e6a49988,transparent 75%)}
@@ -275,6 +275,14 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 #liquid-style{min-height:44px;font:inherit;border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
 #replay-sheet[data-liquid-style="watercolor"] .replay-liquid{background:linear-gradient(#b5dbe7,#77b5cc,#5898b1);box-shadow:none}
 #replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(ellipse at 25% 70%,#4897be88,transparent 48%),radial-gradient(ellipse at 71% 30%,#b6f2ff88 0 1px,transparent 3px),linear-gradient(#5baebc,#226a83,#183f65);background-size:100% 100%,43px 39px,100% 100%;box-shadow:inset 0 1px 5px #8ce8fa66}
+/* Motion supports interaction, not decoration. */
+@media(prefers-reduced-motion:no-preference){
+ #pour:not(:disabled),#action:not(:disabled),#room-start:not(:disabled){transition:transform 100ms ease-out,background-color 140ms ease-out,color 140ms ease-out}
+ #pour:not(:disabled):active,#action:not(:disabled):active,#room-start:not(:disabled):active{transform:scale(.98)}
+ #room-ready-dialog[open]{animation:lobby-arrive 200ms cubic-bezier(.2,.7,.25,1) both}
+ @keyframes lobby-arrive{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+}
+#pour:focus-visible,#action:focus-visible,#room-start:focus-visible,#liquid-style:focus-visible{outline:2px solid #547d91;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -757,16 +765,48 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
  return {...streamVisual.last,progress};
 }
 function quadraticPoint(a,b,c,k){const u=1-k;return {x:u*u*a.x+2*u*k*b.x+k*k*c.x,y:u*u*a.y+2*u*k*b.y+k*k*c.y};}
-function paintPourStream(s){
- if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',k=s.progress;
- // A falling tail detaches from the mouth, rather than stretching toward the returning bottle.
- const start=quadraticPoint(s.start,s.control,s.rim,k),control={x:s.control.x+(s.rim.x-s.control.x)*k,y:s.control.y+(s.rim.y-s.control.y)*k};
- const path=new Path2D();path.moveTo(start.x,start.y);path.quadraticCurveTo(control.x,control.y,s.rim.x,s.rim.y);
- const width=8*(1-.72*k);
- ctx.save();ctx.globalAlpha=.88*(1-.55*k);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.base;ctx.lineWidth=width;
- if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=4;}
- ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,width*.4);ctx.stroke(path);
- ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=width*.875;ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,width*.4);ctx.stroke();ctx.restore();
+// Pose-to-pose ribbon: fixed mouth/rim endpoints, tapered silhouette, restrained animated variation.
+// The geometry is purely visual; no additional simulated or scored water.
+function ribbonSamples(s,time,still=false){
+ const k=clamp(s.progress??0,0,1),points=[];
+ for(let i=0;i<=20;i++){
+  const u=i/20,v=k+(1-k)*u,q=quadraticPoint(s.start,s.control,s.rim,v);
+  const envelope=Math.sin(Math.PI*u);
+  const sway=still?0:1.35*envelope*Math.sin(u*9-time*8);
+  const width=(4.2-1.05*u)*(1-.72*k)*(still?1:1+.11*envelope*Math.sin(u*15-time*10));
+  points.push({x:q.x+sway,y:q.y,w:width});
+ }
+ return points;
+}
+function paintImpact(s,time,still){
+ if(!s||s.progress>=1)return;
+ const g=glass(0),surface=s.end.y,bottom=Math.max(...glassShape(g).map(v=>v.y));
+ if(surface>=bottom-3)return;
+ const strength=1-s.progress,material=liquidMaterial(),span=Math.max(0,Math.min(17,glassHalfWidth(g,surface)*.75));
+ if(span<2)return;
+ ctx.save();ctx.clip(polygon(glassShape(g)));
+ for(let i=0;i<2;i++){
+  const u=still?.35:(time*2.8+i*.5)%1;
+  ctx.globalAlpha=(1-u)*.32*strength;ctx.strokeStyle=material.highlight;ctx.lineWidth=.8;
+  ctx.beginPath();ctx.ellipse(s.end.x,surface,Math.max(1,span*u),Math.max(.6,3*u),0,0,Math.PI*2);ctx.stroke();
+ }
+ ctx.restore();
+}
+function paintPourStream(s,now=0){
+ if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',k=s.progress,time=now/1000;
+ const points=ribbonSamples(s,time,reduced.matches);
+ const ribbon=new Path2D();ribbon.moveTo(points[0].x-points[0].w,points[0].y);
+ for(const q of points.slice(1))ribbon.lineTo(q.x-q.w,q.y);
+ for(const q of points.slice().reverse())ribbon.lineTo(q.x+q.w,q.y);
+ ribbon.closePath();
+ ctx.save();ctx.globalAlpha=.88*(1-.55*k);
+ const grad=ctx.createLinearGradient(s.start.x-5,0,s.start.x+5,0);
+ grad.addColorStop(0,material.dark);grad.addColorStop(.42,material.light);grad.addColorStop(1,material.base);
+ ctx.fillStyle=grad;if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=4;}ctx.fill(ribbon);ctx.shadowBlur=0;
+ const core=new Path2D();core.moveTo(points[0].x,points[0].y);for(const q of points.slice(1))core.lineTo(q.x,q.y);
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.8,2.5*(1-k));ctx.stroke(core);
+ ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=6.3*(1-.72*k);ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=Math.max(.7,2.5*(1-k));ctx.stroke();ctx.restore();
+ paintImpact(s,time,reduced.matches);
 }
 function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
@@ -784,7 +824,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
    if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
  }else if(stream){
-  paintPourStream(stream);paintGlassFront(g);
+  paintPourStream(stream,now);paintGlassFront(g);
  }
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.
@@ -802,7 +842,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
