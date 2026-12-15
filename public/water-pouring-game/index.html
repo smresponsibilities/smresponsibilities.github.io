@@ -566,7 +566,7 @@ function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,w
 function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered',bottleStyle=state?.bottleStyle??'slender',totalRounds=state?.totalRounds??TOTAL_ROUNDS){if(!validRounds(totalRounds))throw Error('Invalid round count');state={blind:4,totalRounds,pours:Array.from({length:totalRounds},()=>[null,null]),bottleStyle:["slender","bulb","angular","teardrop","prism","flask"].includes(bottleStyle)?bottleStyle:'slender',glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:false,scores:[0,0],wins:[0,0],roundResults:Array.from({length:totalRounds},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const style=state.glassStyle||'tapered';if(!state.moving)return {x:300,width:110,style};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14,style};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
-function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;syncPourButton();}
+function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;if(state.order===1&&blindWinner(state.pours[t.round])===null){for(let i=0;i<2;i++)state.scores[i]-=state.roundResults[t.round][i];state.pours[t.round]=[null,null];state.roundResults[t.round]=[null,null];state.order=0;state.turn=newTurn(t.round,t.round%2);sync();return;}state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===state.totalRounds){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
 function winner(values){return values[0]===values[1]?null:values[0]>values[1]?0:1;}
 function blindWinner(amounts){
@@ -597,29 +597,8 @@ function publicGame(g,seat=null){
  return copy;
 }
 function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
-// Keep tap feedback independent of scoreboard, history and vessel DOM updates.
-function syncPourButton(){
- const t=state.turn,button=$('pour'),can=canControl(),pressed=!!(can&&t.water>0&&(online.active?online.pour:t.pouring));
- const disabled=!can||t.water===0,label=t.water===0?'Bottle empty':pressed?'Pause pour':'Tap to pour';
- if(button.disabled!==disabled)button.disabled=disabled;
- if(button.textContent!==label)button.textContent=label;
- const aria=String(pressed);if(button.getAttribute?.('aria-pressed')!==aria)button.setAttribute('aria-pressed',aria);
-}
-let onlineUiKey='';
-function onlineSnapshotKey(){
- const t=state.turn;
- // Only fields capable of changing visible UI. Hidden or continuously moving
- // quantities must not cause scoreboard/history rebuilds every socket tick.
- return JSON.stringify([online.epoch,online.seat,online.connected,online.socket?.readyState,online.pour,online.rtt,
-  state.protocol,state.roomStage,state.round,state.order,state.finished,state.locked,state.ready,state.privatePour,
-  state.pours,state.wins,state.totalRounds,state.bottleCapacity,state.cupCapacity,state.carryBottle,
-  state.glassStyle,state.bottleStyle,selectedLiquidStyle(),t.round,t.player,t.phase,t.water===0]);
-}
-function syncOnlineSnapshot(){
- const key=onlineSnapshotKey();if(key===onlineUiKey)return false;
- sync();return true;
-}
 function sync(){
+ if(fastLocalPourSync&&!online.active){syncPourButton();return;}
  if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
  $('game-main').setAttribute('data-match-active',String(online.active&&state.protocol===2&&['playing','reveal','finished'].includes(state.roomStage)||!online.active&&(state.finished||active||result||state.round!==0||state.order!==0)));
@@ -671,6 +650,29 @@ function canSeeOwnPour(){const t=state.turn;return t.phase==='playing'&&(!online
 function cupLimit(g=state){return g.protocol===2?(g.cupCapacity??CAPACITY):CAPACITY;}
 function displayAmount(n,g=state){return n+' mL'+(n>cupLimit(g)?' · overflow':'');}
 function displayWinner(pair,g=state){const cap=cupLimit(g),valid=pair.map(n=>n<=cap);if(!valid[0]&&!valid[1])return null;if(valid[0]!==valid[1])return valid[0]?0:1;return winner(pair);}
+// Keep tap feedback independent of scoreboard, history and vessel DOM updates.
+function syncPourButton(){
+ const t=state.turn,button=$('pour'),can=canControl(),pressed=!!(can&&t.water>0&&(online.active?online.pour:t.pouring));
+ const disabled=!can||t.water===0,label=t.water===0?'Bottle empty':pressed?'Pause pour':'Tap to pour';
+ if(button.disabled!==disabled)button.disabled=disabled;
+ if(button.textContent!==label)button.textContent=label;
+ const aria=String(pressed);if(button.getAttribute?.('aria-pressed')!==aria)button.setAttribute('aria-pressed',aria);
+}
+let onlineUiKey='';
+function onlineSnapshotKey(){
+ const t=state.turn;
+ // Only fields capable of changing visible UI. Hidden or continuously moving
+ // quantities must not cause scoreboard/history rebuilds every socket tick.
+ return JSON.stringify([online.epoch,online.seat,online.connected,online.socket?.readyState,online.pour,online.rtt,
+  state.protocol,state.roomStage,state.round,state.order,state.finished,state.locked,state.ready,state.privatePour,
+  state.pours,state.wins,state.totalRounds,state.bottleCapacity,state.cupCapacity,state.carryBottle,
+  state.glassStyle,state.bottleStyle,selectedLiquidStyle(),t.round,t.player,t.phase,t.water===0]);
+}
+function syncOnlineSnapshot(){
+ const key=onlineSnapshotKey();if(key===onlineUiKey)return false;
+ sync();return true;
+}
+let fastLocalPourSync=false;
 function syncVessels(){for(const kind of ['glass','bottle']){const id=state[kind+'Style'],el=$(kind+'-style'),swatch=$(kind+'-swatch'),src='/pour-duel/assets/'+kind+'-'+id+'.webp';if(swatch.getAttribute?.('src')!==src)swatch.setAttribute('src',src);$(kind+'-prev').disabled=el.disabled;$(kind+'-next').disabled=el.disabled;}}
 function cycleVessel(kind,delta){if($('moving-glass').disabled)return;const choices=Object.keys(kind==='glass'?GLASS_PROFILES:BOTTLE_PROFILES),n=choices[(choices.indexOf(state[kind+'Style'])+delta+choices.length)%choices.length];if(kind==='glass')fresh(state.moving,n,state.bottleStyle);else fresh(state.moving,state.glassStyle,n);}
 // Persist only completed turn boundaries; reload never resumes an active pour.
@@ -1503,7 +1505,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;syncPourButton();lastRenderKey='';transmitInput(performance.now(),true);}
+function controlPour(value){if(!online.active){fastLocalPourSync=true;try{setPour(value&&state.turn.water>0);}finally{fastLocalPourSync=false;}return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;syncPourButton();lastRenderKey='';transmitInput(performance.now(),true);}
 function onlineFrame(now,elapsed){
  if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
