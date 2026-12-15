@@ -1,4 +1,4 @@
-name: Gem Bluff isolated production preflight and deployment
+name: Gem Bluff isolated dry run and read-only preflight
 on:
   push:
     branches: ['evidence/gem-bluff-production-20261216']
@@ -7,9 +7,9 @@ permissions:
   contents: read
 concurrency:
   group: gem-bluff-isolated-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  deploy:
+  dry-run:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -21,11 +21,13 @@ jobs:
           node-version: 22
       - run: node tests/gem-bluff.test.mjs
       - run: node tests/gem-bluff-transport.test.mjs
-      - name: Verify account isolation and deploy only Gem Bluff
+      - name: Dry run exact Worker bundle (no credentials)
+        run: node scripts/deploy-gem-bluff-worker.mjs --dry-run
+      - name: Read-only account isolation preflight
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
-        run: node scripts/deploy-gem-bluff-worker.mjs
+        run: node scripts/deploy-gem-bluff-worker.mjs --preflight-only
       - uses: actions/upload-artifact@v4
         if: always()
         with:
