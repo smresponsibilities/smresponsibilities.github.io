@@ -15,8 +15,8 @@ assert.ok(html.includes(entry));
 const instrument=source=>source.replace(entry,`
 fresh();
 window.captureControl={
- surfaceStart(style){
-  localLiquidStyle=style;luminousPrototype='current';fresh();resetStreamVisual();
+ surfaceStart(style,glassStyle='tapered',bottleStyle='slender',seat=0){
+  localLiquidStyle=style;luminousPrototype='current';fresh(false,glassStyle,bottleStyle);state.turn.player=seat;resetStreamVisual();
   if(typeof surfaceVisual!=='undefined')surfaceVisual=freshSurfaceVisual();
   window.surfaceClock=10000;canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);paperCache=null;
   start();draw(window.surfaceClock);sync();return this.surfaceFrame();
@@ -34,6 +34,20 @@ window.captureControl={
   return {...frame,clock:window.surfaceClock,visual:q?{drive:q.drive,packets:q.packets.length,spill:q.spill,pool:q.pool,spillActive:q.spillAt!==null,side:q.side,active:surfaceAnimationActive(),points:geometry?.surfacePoints??[]}:null};
  },
  surfacePNG(){return canvas.toDataURL('image/png');},
+ calibrationProof(){
+  if(typeof GLASS_CALIBRATION==='undefined')return null;
+  return Object.keys(GLASS_CALIBRATION).map(style=>{
+   const img=$('asset-glass-'+style),g={x:300,width:110,style},c=glassCalibration(g),cv=document.createElement('canvas');
+   cv.width=img.naturalWidth;cv.height=img.naturalHeight;const p=cv.getContext('2d',{willReadFrequently:true});p.drawImage(img,0,0);
+   const px=p.getImageData(0,0,cv.width,cv.height).data,sx=cv.width/c.w,sy=cv.height/c.h;
+   // Read real alpha support, not an invented generic projection.
+   const rows=[];for(let i=0;i<17;i++){const y=Math.round((cv.height-1)*i/16);let lo=cv.width,hi=-1;for(let x=0;x<cv.width;x++){if(px[(y*cv.width+x)*4+3]>=80){lo=Math.min(lo,x);hi=Math.max(hi,x);}}rows.push({y,lo:hi<0?null:lo,hi:hi<0?null:hi});}
+   const rim={cx:cv.width/2,cy:(c.rimCy-c.top)*sy,rx:exteriorRadius(g,c.rimCy)*sx,ry:c.rimRy*sy},base={cx:cv.width/2,cy:(c.baseCy-c.top)*sy,rx:c.baseRx*sx,ry:c.baseRy*sy};
+   p.lineWidth=Math.max(1,cv.width/220);p.strokeStyle='#e22045';p.beginPath();p.ellipse(rim.cx,rim.cy,rim.rx,rim.ry,0,0,Math.PI*2);p.stroke();p.strokeStyle='#008c65';p.beginPath();p.ellipse(base.cx,base.cy,base.rx,base.ry,0,0,Math.PI*2);p.stroke();
+   p.strokeStyle='#145cea';for(const sign of [-1,1]){p.beginPath();for(let i=0;i<=40;i++){const y=c.rimCy+(c.baseCy-c.rimCy)*i/40,x=cv.width/2+sign*exteriorRadius(g,y)*sx,yy=(y-c.top)*sy;if(i)p.lineTo(x,yy);else p.moveTo(x,yy);}p.stroke();}
+   return {style,size:[cv.width,cv.height],rim,base,alphaRows:rows,png:cv.toDataURL('image/png')};
+  });
+ },
  style(style){localLiquidStyle=style;fresh();draw();},
  player(seat){state.turn.player=seat;draw();sync();},
  active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
@@ -162,6 +176,19 @@ try{
    if(b)assert.deepEqual(a.rows.map(x=>[x.name,x.water,x.caught,x.missed]),b.rows.map(x=>[x.name,x.water,x.caught,x.missed]),'Baseline/candidate mass parity');
   }
   await writeFile(evidence+'/manifest.json',JSON.stringify({engine,view,baselineRef:baseline?baselineRef:null,scenarios:evidenceManifest},null,2));
+  if(engine==='chromium'&&view==='mobile'){
+   await page.goto('http://127.0.0.1:'+server.address().port+route);await page.waitForFunction(()=>['cylinder','tapered','faceted','fluted','coupe','round'].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0)&&['slender','bulb','angular','teardrop','prism','flask'].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
+   const proof=await page.evaluate(()=>captureControl.calibrationProof());if(proof){const cd=evidence+'/calibration';await mkdir(cd,{recursive:true});for(const row of proof){await writeFile(cd+'/'+row.style+'.png',Buffer.from(row.png.split(',')[1],'base64'));delete row.png;}await writeFile(cd+'/landmarks.json',JSON.stringify(proof,null,2));}
+   const checks=evidence+'/vessel-spot-checks';await mkdir(checks,{recursive:true});const cases=[];
+   const glasses=['cylinder','tapered','faceted','fluted','coupe','round'],bottles=['slender','bulb','angular','teardrop','prism','flask'];
+   for(const style of ['watercolor','luminous'])for(const seat of [0,1])for(let i=0;i<6;i++){
+    await page.evaluate(([style,g,b,seat])=>captureControl.surfaceStart(style,g,b,seat),[style,glasses[i],bottles[i],seat]);
+    const active=await page.evaluate(()=>captureControl.surfaceAdvance(180,true));assert.equal(active.water+active.caught+active.missed,160);
+    const name=style+'-p'+seat+'-'+glasses[i]+'-'+bottles[i];await page.locator('#scene').screenshot({path:checks+'/'+name+'-pour.png'});
+    const spill=await page.evaluate(()=>captureControl.surfaceAdvance(200,true));assert.ok(spill.missed>0);await page.locator('#scene').screenshot({path:checks+'/'+name+'-overflow.png'});cases.push({name,active,spill});
+   }
+   await writeFile(checks+'/manifest.json',JSON.stringify(cases,null,2));
+  }
   await page.evaluate(()=>captureControl.highRes());
   const samples=[],motion=[];
   await page.evaluate(()=>captureControl.renderer('current'));
