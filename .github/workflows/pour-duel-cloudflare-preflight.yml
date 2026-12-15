@@ -9,7 +9,7 @@ on:
 permissions: {}
 jobs:
   verify-credentials:
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-portfolio')
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
