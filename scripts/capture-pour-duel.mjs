@@ -112,11 +112,18 @@ try{
      await press('#action');await p.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
      for(let i=0;i<3;i++){await press('#pour');await p.waitForTimeout(300);await press('#pour');await p.waitForTimeout(140);}
      await press('#pour');await p.waitForTimeout(2100);
-     if(!(await p.locator('#pour').isDisabled()))await press('#pour');
+     // The bottle can naturally empty between isDisabled() and Playwright's
+     // actionability check. Record that outcome instead of waiting 30s for
+     // a button that cannot become enabled in this turn.
+     const pourButton=p.locator('#pour');let stopOutcome='paused';
+     if(await pourButton.isDisabled())stopOutcome='depleted';
+     else try{await pourButton[mode.view==='desktop'?'click':'tap']({timeout:1500});}
+     catch(error){if(!(await pourButton.isDisabled())||!(await p.locator('#action').textContent())?.includes('Confirm'))throw error;stopOutcome='depleted-during-action';}
+     if(stopOutcome!=='paused')assert.ok(await pourButton.isDisabled(),'Natural depletion must disable the pour control');
      await p.waitForTimeout(1100);
      const report=await p.evaluate(()=>window.__pourPerfReport());
      assert.ok(report.samples>10&&report.drawCount>0);assert.deepEqual(errors,[]);
-     perfResults.push({engine,version,style,mode,...report});await writeFile(out+'/rewrite-perf.json',JSON.stringify({baselineRef,method:'matched live browser interaction; CPU submission, scheduling and event timings; no physical-device claim',results:perfResults},null,2));
+     perfResults.push({engine,version,style,mode,stopOutcome,...report});await writeFile(out+'/rewrite-perf.json',JSON.stringify({baselineRef,method:'matched live browser interaction; CPU submission, scheduling and event timings; no physical-device claim',results:perfResults},null,2));
     }finally{await pc.close();}
    }
   }
