@@ -1,0 +1,2 @@
+# Audit remediation
+Solo defaults to Balanced; local/online retain explicit Free Bluff as default for fidelity. Rule pills make the tradeoff visible. Balanced quotas prevent single-color rows, but do not prove equal win rates. Rematch alternates previous round starter; past-round results retain winners only, current reveal retains original/history. Durable staging uses structuredClone. Builder uses persistent controls and fixed slots, tap-to-remove and fill remaining (preserves selected top), short repeat tap confirms color. No production deployment.

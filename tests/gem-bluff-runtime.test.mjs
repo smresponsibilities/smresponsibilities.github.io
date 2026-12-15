@@ -26,6 +26,6 @@ try{
  // Explicit sync carries the full private projection; no mutation.
  const seq=a.state.seq,rev=a.state.game.revision;a.send({type:'sync'});await state(a,s=>s.seq===seq&&s.game.revision===rev);assert.equal(a.state.game.reveal,null);
  send(a,'call',{color:2,revision:a.state.game.revision});await state(a,s=>s.game.phase==='reveal');await state(b2,s=>s.game.phase==='reveal');assert.equal(a.state.game.winner,0);assert.deepEqual(a.state.game.reveal,b2.state.game.reveal);assert.equal(a.state.game.reveal[1].length,10);
- send(a,'next');await state(a,s=>s.readyNext[0]);await state(b2,s=>s.readyNext[0]);send(b2,'next');await state(a,s=>s.epoch===1);await state(b2,s=>s.epoch===1);assert.equal(a.state.game.phase,'setup');assert.equal(a.state.game.reveal,null);
+ send(a,'next');await state(a,s=>s.readyNext[0]);await state(b2,s=>s.readyNext[0]);send(b2,'next');await state(a,s=>s.epoch===1);await state(b2,s=>s.epoch===1);assert.equal(a.state.game.phase,'setup');assert.equal(a.state.game.turn,1);assert.equal(a.state.game.reveal,null);
  console.log('PASS real workerd WebSocket: origin rejection, two seats, third-seat denial, ready barrier, private deltas, duplicate, disconnect/resume, sync, reveal and rematch');
 }finally{for(const s of sockets)try{s.close(1000,'done')}catch{}await mf.dispose()}
