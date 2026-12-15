@@ -38,6 +38,17 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs tests/pour-duel-stress.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-renderer-source
+          path: |
+            public/water-pouring-game/index.html
+            public/pour-duel/assets/
+            public/fonts/departure-mono-latin.woff2
+            scripts/capture-pour-duel.mjs
+            tests/pour-duel.test.mjs
+          if-no-files-found: error
   built-seo:
     runs-on: ubuntu-latest
     timeout-minutes: 15
