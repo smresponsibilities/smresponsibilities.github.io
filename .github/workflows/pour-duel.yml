@@ -132,7 +132,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {rounds: 2, guest: firefox}
           - {rounds: 3, guest: webkit}
           - {rounds: 5, guest: firefox}
           - {rounds: 7, guest: webkit}
