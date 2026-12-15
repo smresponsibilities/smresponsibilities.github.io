@@ -1,0 +1,35 @@
+name: Gem Bluff photographic asset build
+on:
+  push:
+    branches: ['evidence/gem-bluff-audit-assets-20261216']
+    paths: ['scripts/build-gem-bluff-runtime-assets.py', '.github/workflows/gem-bluff-asset-audit.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==12.3.0 numpy==2.3.5 scipy==1.17.0
+      - run: python scripts/build-gem-bluff-runtime-assets.py asset-output
+      - name: Register generated blobs without changing branch refs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for f in asset-output/*.webp asset-output/*.png asset-output/asset-manifest.json; do
+            sha=$(python -c 'import base64,json,sys; print(json.dumps({"encoding":"base64","content":base64.b64encode(open(sys.argv[1],"rb").read()).decode()}))' "$f" | gh api "repos/$GITHUB_REPOSITORY/git/blobs" --method POST --input - --jq .sha)
+            test "$sha" = "$(git hash-object "$f")"
+            printf '%s %s\n' "$(basename "$f")" "$sha" | tee -a asset-output/blob-shas.txt
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gem-bluff-photo-audit-assets
+          path: asset-output/
