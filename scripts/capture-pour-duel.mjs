@@ -13,6 +13,7 @@ const entry='restoreLocal();requestAnimationFrame(frame);';
 assert.ok(html.includes(entry));
 // Instrument only the CI-served HTML. Production code has no debug hook.
 const instrument=source=>source.replace(entry,`
+if(typeof frameAuto!=='undefined'){frameAuto=false;framePending=false;}
 fresh();
 window.captureControl={
  surfaceStart(style,glassStyle='tapered',bottleStyle='slender',seat=0){
@@ -66,7 +67,7 @@ window.captureControl={
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
-const baselineRef='6d231dbe38e8e0c49da48d3e560c15f838de9953';
+const baselineRef='df605244acf984f33e5f5d468357bc762f351f3e';
 const baselineRoute='/water-pouring-game/baseline/';
 let baseline=null;
 try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/index.html'],{encoding:'utf8',maxBuffer:4*1024*1024});}catch(error){
