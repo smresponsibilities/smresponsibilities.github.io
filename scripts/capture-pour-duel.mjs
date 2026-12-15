@@ -31,7 +31,7 @@ window.captureControl={
  surfaceFrame(){
   const t=state.turn,frame=this.frame(),g=glass(0),q=typeof surfaceVisual==='undefined'?null:surfaceVisual;
   const geometry=q&&t.caught>0?glassSurfaceGeometry(glassShape(g),t.caught/cupLimit(),glassPlane(g,Math.round(t.caught*VOLUME/cupLimit())),q):null;
-  return {...frame,clock:window.surfaceClock,visual:q?{drive:q.drive,packets:q.packets.length,spill:q.spill,pool:q.pool,spillActive:q.spillAt!==null,side:q.side,active:surfaceAnimationActive(),points:geometry?.surfacePoints??[]}:null};
+  return {...frame,clock:window.surfaceClock,visual:q?{drive:q.drive,packets:q.packets.length,spill:q.spill,pool:q.pool,spillActive:q.spillAt!==null,side:q.side,active:surfaceAnimationActive(),film:q.film?{pending:q.pending,arrived:q.film.arrived,wetSectors:q.film.weights.filter(v=>v>0).length,wetCells:q.film.body.filter(v=>v>.003).length}:null,points:geometry?.surfacePoints??[]}:null};
  },
  surfacePNG(){return canvas.toDataURL('image/png');},
  calibrationProof(){
@@ -155,12 +155,12 @@ try{
      if(!began&&frame.missed>0){began=true;assert.equal(frame.caught,120);if(frame.visual){assert.ok(frame.visual.spillActive);assert.equal(frame.visual.pool,0);}await capture('05-overflow-start',frame);}
     }
     assert.ok(began);assert.ok(frame.missed>0);await capture('06-active-overflow',frame);
-    if(frame.visual){assert.ok(frame.visual.spill>0);assert.ok(frame.visual.pool>0);}
+    if(frame.visual){assert.ok(frame.visual.spill>0);assert.ok(frame.visual.pool>0);if(frame.visual.film){assert.ok(frame.visual.film.arrived&&frame.visual.film.wetCells>0);assert.ok(Math.abs(frame.visual.film.pending+frame.visual.pool-frame.missed)<1e-8);}}
     const mass=[frame.water,frame.caught,frame.missed];
     for(let n=4;n<=180;n+=4){frame=await advance(4,false);tick+=4;await movie(frame);assert.deepEqual([frame.water,frame.caught,frame.missed],mass);
      if(n===12){if(frame.visual)assert.ok(frame.visual.spillActive);await capture('07-overflow-stop',frame);}
     }
-    if(frame.visual){assert.equal(frame.visual.spillActive,false);assert.equal(frame.visual.packets,0);assert.equal(frame.visual.pool,frame.missed);assert.ok(!frame.visual.active);}
+    if(frame.visual){assert.equal(frame.visual.spillActive,false);assert.equal(frame.visual.packets,0);assert.equal(frame.visual.pool,frame.missed);assert.ok(!frame.visual.active);if(frame.visual.film)assert.equal(frame.visual.film.pending,0);}
     await capture('08-settling-surface',frame);
     if(sequence)await writeFile(motionDir+'/manifest.json',JSON.stringify({engine,view,style,version,method:'30 Hz deterministic scene renders, not device FPS',frames},null,2));
     // Partial and rapid pause/resume; stop cannot advance mass, even during tail.
