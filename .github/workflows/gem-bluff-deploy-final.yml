@@ -1,0 +1,36 @@
+name: Gem Bluff isolated deployment after strict preflight
+on:
+  push:
+    branches: ['evidence/gem-bluff-deploy-final-20261216']
+    paths: ['.github/workflows/gem-bluff-deploy-final.yml']
+permissions:
+  contents: read
+concurrency:
+  group: gem-bluff-isolated-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/gem-bluff.test.mjs
+      - run: node tests/gem-bluff-transport.test.mjs
+      - run: node tests/gem-bluff-launch.test.mjs
+      - run: node scripts/deploy-gem-bluff-worker.mjs --dry-run
+      - name: Read-only preflight followed by isolated deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN || secrets.CLOUDFARE_API_TOKEN || secrets.CLOUDFARE_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || secrets.CLOUDFARE_ACCOUNT_ID }}
+        run: node scripts/deploy-gem-bluff-worker.mjs --deploy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gem-bluff-production-evidence
+          path: gem-bluff-production-evidence/
+          if-no-files-found: warn
