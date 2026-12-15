@@ -47,7 +47,7 @@ test('both results reveal together, and a confirmed result cannot be changed',()
 test('six turns alternate starting player and decide an odd match by round wins',()=>{
  const run=harness();const order=[];for(const ticks of [200,250,275,300,200,250]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
  assert.deepEqual(order,[0,1,1,0,0,1]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),1);
- assert.equal(run("$('handoff-title').textContent"),'Coral wins the match');
+ assert.equal(run("$('handoff-title').textContent"),'Red wins the match');
 });
 test('drawn round replays without awarding points and a local handoff hides the first pour',()=>{
  const run=harness();runTurn(run,200);run('next()');runTurn(run,200);assert.equal(run("$('action').textContent"),'Replay round');run('next()');assert.equal(run('state.round'),0);assert.equal(run('state.order'),0);assert.equal(run('JSON.stringify(state.pours[0])'),'[null,null]');assert.equal(run('JSON.stringify(state.scores)'),'[0,0]');
