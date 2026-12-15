@@ -7,6 +7,7 @@ on:
       - 'tests/gem-bluff*.mjs'
       - 'scripts/test-gem-bluff-browser.mjs'
       - 'scripts/bundle-gem-bluff-preview.mjs'
+      - 'scripts/gem-bluff-test-html.mjs'
       - 'scripts/build-gem-bluff-runtime-assets.py'
       - '.github/workflows/gem-bluff.yml'
 permissions:
@@ -26,9 +27,12 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node tests/gem-bluff.test.mjs
       - run: node tests/gem-bluff-transport.test.mjs
+      - run: node tests/gem-bluff-launch.test.mjs
       - run: npx playwright-core install --with-deps chromium firefox webkit
       - run: node scripts/test-gem-bluff-browser.mjs
       - run: node scripts/bundle-gem-bluff-preview.mjs
+      - name: Verify offline bundle disables production endpoint
+        run: node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const h=readFileSync("gem-bluff-evidence/gem-bluff-standalone.html","utf8");assert.match(h,/name="gem-bluff-worker" content=""/);assert.doesNotMatch(h,/<link[^>]+rel="preconnect"[^>]+gem-bluff-rooms/)'
       - uses: actions/upload-artifact@v4
         if: always()
         with:

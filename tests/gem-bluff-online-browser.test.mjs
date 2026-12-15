@@ -1,3 +1,4 @@
+import {isolateGemBluffHtml} from '../scripts/gem-bluff-test-html.mjs';
 import { Miniflare } from 'miniflare';
 import { chromium, webkit } from 'playwright-core';
 import { createServer } from 'node:http';
@@ -11,7 +12,7 @@ const http=createServer(async(req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname.slice(1)||'index.html';
   if(!/^(?:assets\/)?[a-z0-9.-]+$/.test(path))throw Error('invalid path');
   let body=await readFile(resolve(root,path));
-  if(path==='index.html')body=body.toString().replace('name="gem-bluff-worker" content=""','name="gem-bluff-worker" content="wss://test.example"');
+  if(path==='index.html')body=isolateGemBluffHtml(body.toString(),'wss://test.example');
   res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':'text/html');res.end(body);
  }catch{res.statusCode=404;res.end()}
 });
@@ -21,7 +22,7 @@ let browser;
 try{
  const runtime=await mf.ready;const wsOrigin=runtime.origin.replace(/^http/,'ws');
  browser=await ({chromium,webkit})[engine].launch();
- const make=async(path='',storageState=undefined)=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.goto(origin+path);return {context,page,errors,frames}};
+ const make=async(path='',storageState=undefined)=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;if(!/^wss:\/\/test\.example\/room\/[A-Z2-9]{10}$/.test(String(url)))throw Error('Unexpected external WebSocket blocked');const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort('blockedbyclient'));await page.goto(origin+path);assert.equal(await page.locator('meta[name="gem-bluff-worker"]').getAttribute('content'),'wss://test.example');return {context,page,errors,frames}};
  const a=await make();let b;
  const open=async(p)=>{await p.locator('[data-mode=online]').click();await p.locator('.advanced summary').click();await p.locator('#length').selectOption('10');await p.locator('#start').click()};
  await open(a.page);await a.page.locator('#invite').waitFor();const code=new URL(a.page.url()).hash.slice(6);assert.match(code,/^[A-Z2-9]{10}$/);
