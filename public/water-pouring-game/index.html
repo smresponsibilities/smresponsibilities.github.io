@@ -698,8 +698,12 @@ function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(
 // and cache the paper layer so no background noise changes from frame to frame.
 let paperCache=null,paperCacheKey='';
 function drawPaper(){
- // The canvas is transparent: the generated paper is one continuous page background.
- // No separate rectangular wash or procedural background is painted over it.
+ // Watercolor retains the original continuous paper. A localized dark stage provides
+ // contrast for experimental emission without changing the original paper asset.
+ if(!experimentalLuminous())return;
+ const g=ctx.createRadialGradient(W*.5,H*.47,W*.23,W*.5,H*.47,W*.60);
+ g.addColorStop(0,'#142532');g.addColorStop(.53,'#263340');g.addColorStop(.82,'#59606baf');g.addColorStop(1,'#59606b00');
+ ctx.save();ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore();
 }
 function glassContactWash(g){
  // A restrained wet-paper grounding mark, not a tabletop or a hard drop shadow.
@@ -761,7 +765,66 @@ const LUMINOUS_MATERIAL=Object.freeze({light:'#5cb8ed',base:'#2464a6',dark:'#172
 const RED_WATER_MATERIAL=Object.freeze({light:'#efb1ae',base:'#d66a71',dark:'#b34a55',edge:'#a94c56',highlight:'#f8d5cd',glaze:'#f9d6d0'});
 const RED_LUMINOUS_MATERIAL=Object.freeze({light:'#f89083',base:'#bc3451',dark:'#652445',edge:'#ff9e83',highlight:'#fff0d2',glaze:'#ffc4a8'});
 function liquidMaterial(g=state,player=g.turn?.player??0){return selectedLiquidStyle(g)==='luminous'?(player===1?RED_LUMINOUS_MATERIAL:LUMINOUS_MATERIAL):(player===1?RED_WATER_MATERIAL:WATER_MATERIAL);}
-// Internal light contours and agitation-driven glow, without repeated dots.
+// Experimental art direction, local to the renderer: never serialized or sent to peers.
+// A is the provisional draft default, not an accepted visual design. CI compares all three.
+let luminousPrototype='A';
+const EMISSION_PALETTES=Object.freeze([
+ Object.freeze({body:'#123953',deep:'#082b49',tint:'#1b91ca',light:'#20caff',hot:'#b4faff'}),
+ Object.freeze({body:'#521b2d',deep:'#390d24',tint:'#cd2945',light:'#ff4961',hot:'#ffd1a0'})
+]);
+function experimentalLuminous(){return selectedLiquidStyle()==='luminous'&&['A','B','C'].includes(luminousPrototype);}
+function emissionPalette(player){return EMISSION_PALETTES[player===1?1:0];}
+function emissionLobe(x,y,rx,ry,p,strength,angle=0,hot=.48){
+ if(rx<.5||ry<.5||strength<=0)return;
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(rx,ry);
+ const g=ctx.createRadialGradient(0,0,0,0,0,1);
+ g.addColorStop(0,p.hot+Math.round(hot*255).toString(16).padStart(2,'0'));
+ g.addColorStop(.16,p.light+'cc');g.addColorStop(.44,p.light+'55');g.addColorStop(1,p.light+'00');
+ ctx.globalAlpha=strength;ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function paintExperimentalVolume(fill,wet,geo,fx,player){
+ const p=emissionPalette(player),x0=Math.min(...wet.map(v=>v.x)),x1=Math.max(...wet.map(v=>v.x)),y0=Math.min(...wet.map(v=>v.y)),y1=Math.max(...wet.map(v=>v.y)),w=x1-x0,h=y1-y0;
+ if(w<.1||h<.1)return;
+ const activity=clamp(fx.motion??0,0,1),time=reduced.matches?0:(fx.time??0),variant=luminousPrototype;
+ ctx.save();ctx.clip(fill);
+ // Dark translucent absorption, not opaque paint. Existing vessel pixels transmit through it.
+ const absorption=ctx.createLinearGradient(x0,y0,x0+w*.18,y1);
+ absorption.addColorStop(0,p.tint);absorption.addColorStop(.35,p.body);absorption.addColorStop(1,p.deep);
+ ctx.globalAlpha=variant==='B'?.57:variant==='C'?.43:.34;ctx.fillStyle=absorption;ctx.fillRect(x0,y0,w,h);
+ // A: mechanically activated, advecting streaks. B: depth/lens clusters. C: irregular pigment blooms.
+ if(variant==='A'){
+  ctx.globalCompositeOperation='screen';
+  const e=.07+.84*activity;
+  for(const [j,u,v,rx,ry] of [[0,.32,.66,.35,.13],[1,.69,.39,.26,.09],[2,.50,.82,.19,.07]]){
+   const phase=time*(1.2+j*.19)+j*2.38,dx=activity*.12*Math.sin(phase),dy=activity*.09*Math.cos(phase*1.17);
+   emissionLobe(x0+w*(u+dx),y0+h*(v+dy),w*rx,h*ry,p,e,-.35+.45*Math.sin(phase),.56);
+  }
+ }else if(variant==='B'){
+  // Broad depth attenuation and two narrow refraction lobes; not white surface contours.
+  const transmission=ctx.createLinearGradient(x0,0,x1,0);
+  transmission.addColorStop(0,p.deep+'88');transmission.addColorStop(.22,p.tint+'12');transmission.addColorStop(.68,p.tint+'36');transmission.addColorStop(1,p.deep+'bb');
+  ctx.globalAlpha=.68;ctx.fillStyle=transmission;ctx.fillRect(x0,y0,w,h);
+  ctx.globalCompositeOperation='screen';
+  emissionLobe(x0+w*(.40+.13*activity*Math.sin(time*1.6)),y0+h*.68,w*.48,h*.43,p,.23+.50*activity,-.30,.17);
+  emissionLobe(x0+w*(.75+.08*activity*Math.cos(time*2)),y0+h*.32,w*.14,h*.32,p,.13+.66*activity,.28,.64);
+  emissionLobe(x0+w*.18,y0+h*.48,w*.055,h*.38,p,.15+.22*activity,-.13,.22);
+ }else{
+  // Painterly pooled edges and asymmetrical organic patches under the emitted light.
+  ctx.globalAlpha=.25;ctx.fillStyle=washPattern(liquidMaterial(state,player));ctx.fillRect(x0,y0,w,h);
+  ctx.globalCompositeOperation='screen';
+  for(const [j,u,v,rx,ry] of [[0,.25,.72,.28,.22],[1,.61,.60,.32,.14],[2,.79,.29,.16,.20]]){
+   const phase=time*.95+j*2.8,x=x0+w*(u+activity*.10*Math.sin(phase)),y=y0+h*(v+activity*.10*Math.cos(phase));
+   const cloud=new Path2D();cloud.moveTo(x-rx*w,y);cloud.bezierCurveTo(x-rx*w*.5,y-ry*h*1.35,x+rx*w*.35,y-ry*h,x+rx*w,y-ry*h*.16);cloud.bezierCurveTo(x+rx*w*.73,y+ry*h*.85,x-rx*w*.45,y+ry*h*1.25,x-rx*w,y);cloud.closePath();
+   ctx.save();ctx.clip(cloud);emissionLobe(x,y,rx*w*1.15,ry*h*1.25,p,.12+.67*activity,.30*Math.sin(phase),.28);ctx.restore();
+  }
+ }
+ ctx.globalCompositeOperation='source-over';
+ // Subtle colored meniscus only, clipped to the actual wet volume.
+ ctx.globalAlpha=.22+.12*activity;ctx.strokeStyle=p.light;ctx.lineWidth=.9;ctx.beginPath();
+ ctx.moveTo(geo.min,geo.y+geo.slope*(geo.min-geo.center)+.5);ctx.lineTo(geo.max,geo.y+geo.slope*(geo.max-geo.center)+.5);ctx.stroke();
+ ctx.restore();
+}
+// Legacy baseline retained for matched evidence, never used by the watercolor path.
 function paintLuminousBloom(fill,poly,y,bottom,material,motion=0,time=0){
  const min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),w=max-min,height=bottom-y;
  if(w<=0||height<=0)return;
@@ -798,6 +861,7 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player
  if(ratio<=0)return;
  const material=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',geo=liquidSurfaceGeometry(poly,clamp(ratio,0,1),fx.slope,surface),{y,wet}=geo,bottom=Math.max(...poly.map(v=>v.y));
  if(wet.length<3)return;
+ if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);return;}
  ctx.save();ctx.clip(polygon(poly));
  const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
  ctx.fillStyle=grad;ctx.globalAlpha=luminous?.86:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,material,fx.motion,fx.time);
@@ -860,6 +924,12 @@ function paintImpact(s,time,still){
  const strength=1-s.progress,material=liquidMaterial(),span=Math.max(0,Math.min(17,glassHalfWidth(g,surface)*.75));
  if(span<2)return;
  ctx.save();ctx.clip(polygon(glassShape(g)));
+ if(experimentalLuminous()){
+  const p=emissionPalette(state.turn.player);ctx.globalCompositeOperation='screen';
+  emissionLobe(s.end.x,surface+2,Math.max(2,span*.8),5,p,.74*strength,0,.74);
+  emissionLobe(s.end.x,surface+8,Math.max(2,span*.47),7,p,.34*strength,.22,.18);
+  ctx.globalCompositeOperation='source-over';
+ }
  for(let i=0;i<2;i++){
   const u=still?.35:(time*2.8+i*.5)%1;
   ctx.globalAlpha=(1-u)*(selectedLiquidStyle()==='luminous'?.78:.44)*strength;ctx.strokeStyle=material.highlight;ctx.lineWidth=selectedLiquidStyle()==='luminous'?1.45:.9;
@@ -875,6 +945,15 @@ function paintPourStream(s,now=0){
  for(const q of points.slice().reverse())ribbon.lineTo(q.x+q.w,q.y);
  ribbon.closePath();
  const paint=()=>{
+  if(experimentalLuminous()){
+   const p=emissionPalette(state.turn.player),fade=1-.60*k;
+   const liquid=ctx.createLinearGradient(s.start.x,s.start.y,s.end.x,s.end.y);
+   liquid.addColorStop(0,p.tint+'88');liquid.addColorStop(.18,p.light+'cc');liquid.addColorStop(.57,p.tint+'99');liquid.addColorStop(1,p.light+'c0');
+   ctx.globalAlpha=fade;ctx.fillStyle=liquid;ctx.fill(ribbon);
+   ctx.save();ctx.clip(ribbon);ctx.globalCompositeOperation='screen';
+   for(let i=0;i<3;i++){const u=reduced.matches?(i+.5)/3:(time*1.6+i*.31)%1;if(u<k)continue;const q=jetPoint(s,u);emissionLobe(q.x,q.y,3.1,10+u*5,p,.66*fade,-.18,.62);}
+   ctx.restore();return;
+  }
   ctx.globalAlpha=.88*(1-.45*k);
   const grad=ctx.createLinearGradient(s.start.x,s.start.y,s.end.x,s.end.y);
   grad.addColorStop(0,material.base);grad.addColorStop(.28,material.light);grad.addColorStop(.65,material.base);grad.addColorStop(1,material.light);

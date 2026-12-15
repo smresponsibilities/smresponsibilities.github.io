@@ -23,7 +23,10 @@ window.captureControl={
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
  motionFrames(style){localLiquidStyle=style;fresh();start();setPour(true);for(let i=0;i<180;i++)step(STEP);const measuredAt=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(measuredAt+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
- frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
+ renderer(v){luminousPrototype=v;draw(4000);},
+ pose(v,seat,ticks){luminousPrototype=v;localLiquidStyle='luminous';fresh();state.turn.player=seat;resetStreamVisual();start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw(4000+ticks*1000/120);sync();return this.frame();},
+ redraw(){draw(5500);},
+ frame(){const t=state.turn,shape=displayBottle(t),g=glass(0);return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished,tilt:t.tilt,flowRequested:t.pouring,geometry:!!streamGeometry(shape,g,t.caught,cupLimit()),tail:streamVisual.stoppedAt!==null};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
@@ -49,6 +52,7 @@ try{
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
   const samples=[],motion=[];
+  await page.evaluate(()=>captureControl.renderer('baseline'));
   for(const style of ['watercolor','luminous']){
    motion.push(await page.evaluate(style=>captureControl.motionFrames(style),style));
    await page.evaluate(style=>captureControl.style(style),style);
@@ -64,7 +68,34 @@ try{
    await page.evaluate(style=>{captureControl.style(style);captureControl.advance(180);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();},style);await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-blue-red-reveal.png',animations:'disabled'});
   }
   assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');assert.ok(motion.every(m=>m.drawMs.length===90&&m.water===88&&m.caught===72));await writeFile(out+'/'+view+'-material-render-timing.json',JSON.stringify(motion,null,2));
-  await page.evaluate(()=>captureControl.style('watercolor'));
+  // Identical quantities, vessels, camera and deterministic draw clock across all four materials.
+  const prototypes=[],phases=[];
+  const capture=async(name)=>{await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+name+'.png',animations:'disabled'});};
+  for(const seat of [0,1]){
+   let reference;
+   for(const variant of ['baseline','A','B','C']){
+    const frame=await page.evaluate(([variant,seat])=>captureControl.pose(variant,seat,180),[variant,seat]);
+    const mass=[frame.water,frame.caught,frame.missed];if(reference)assert.deepEqual(mass,reference);else reference=mass;
+    assert.equal(frame.player,seat);assert.equal(frame.geometry,true);
+    await capture('prototype-'+variant+'-p'+(seat+1)+'-active');
+    const timing=await page.evaluate(()=>captureControl.motionFrames('luminous'));
+    prototypes.push({variant,seat,frame,timing});
+    await page.evaluate(([variant,seat])=>{captureControl.pose(variant,seat,180);captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);captureControl.stopFrame(750);},[variant,seat]);
+    await capture('prototype-'+variant+'-p'+(seat+1)+'-settled');
+    const stopped=await page.evaluate(()=>captureControl.frame());assert.deepEqual([stopped.water,stopped.caught,stopped.missed],mass);
+   }
+  }
+  for(const ticks of [0,2,5,9,14,20,30,45,60,120,180]){
+   const frame=await page.evaluate(ticks=>captureControl.pose('A',0,ticks),ticks);
+   phases.push({phase:'lift-flow',ms:ticks*1000/120,...frame});await capture('motion-'+String(ticks).padStart(3,'0'));
+  }
+  await page.evaluate(()=>{captureControl.pose('A',0,180);captureControl.clearStop();captureControl.active(0);captureControl.stopFrame(0);});
+  for(const ms of [0,25,50,80,120,155,220,350,500,750]){
+   await page.evaluate(ms=>captureControl.stopFrame(ms),ms);
+   phases.push({phase:'pause-return',ms,...await page.evaluate(()=>captureControl.frame())});await capture('motion-stop-'+String(ms).padStart(3,'0'));
+  }
+  await writeFile(out+'/'+view+'-prototype-evidence.json',JSON.stringify({method:'deterministic ticks; draw timing is CPU submission time, not GPU or physical-device FPS',prototypes,phases},null,2));
+  await page.evaluate(()=>{captureControl.renderer('A');captureControl.style('watercolor');});
   for(const [i,ticks] of [200,250,310,260,220,270].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);

@@ -1,0 +1,26 @@
+# Phase 42 — Luminous renderer experimental comparison (2026-12-16 IST)
+
+Baseline: PR #162, 81e9b06c8e70978407bd2eee9e900077d1ad6d9d; CI 49556697745. Downloaded all five owner-specified archives (Chromium 16888141375, Firefox 16888011510, WebKit 16886898374, online luminous 16886743238, online watercolor 16887773156). Inspected representative active, reveal, tail and mobile screenshots from each archive. Chromium and Firefox confirm opaque gradient and pale wave bands; WebKit desktop-watercolor-active.png appears blank in its capture despite other nonblank images. Online watercolor active-stream-mobile.png shows a horizontal bottle without a stream while the pause control is active; the current renderer gates stream geometry at tilt >= .80, so an active control alone cannot distinguish transition from a sustained synchronization defect. Capture timestamp and state are necessary. Luminous final mobile screen has excessive gap above winner labels.
+
+## Research matrix (text/production breakdowns, not video-frame inspection)
+| Source | Observed technique | Implementation | Cost / evidence |
+|---|---|---|---|
+| https://www.disneyanimation.com/publications/moana-performing-water/ | Modular art-directed procedural simulation | Independent visual layer over authoritative state | No protocol changes; test conservation |
+| https://disneyanimation.com/technology/water-caustics/ | Photon accumulation and artist control | Approximate localized transmitted highlights, no actual photon mapping | Bounded analytic gradients |
+| https://renderman.pixar.com/stories/stylization-at-pixar | Art-directed silhouettes and volumetric stylization | Compare transparent, volumetric-looking and painterly modes | Three in-game candidates, not Pixar assets/code |
+| https://news.disney.com/luca-animation | Simple illustrative water reflection shapes | Restrained localized light instead of uniform contours | No image assets added |
+| https://www.sidefx.com/stories/moana-2/ | Baked displacement variants and story-led art direction | Fixed camera and bounded analytic fields | No full fluid solver |
+| https://disneyanimation.com/process/technical-direction/ | Wish watercolor edge pooling | C retains wash texture and irregular organic patches | Existing wash cache |
+| https://latzlab.ucsd.edu/research/ | Mechanical stress triggers dinoflagellate emission | Agitation-weighted emission, decay with visual tilt | Art-directed approximation, not biological calibration |
+| https://latzlab.ucsd.edu/bioluminescence/dinoflagellates/dinoflagellate-bioluminescence/ | Rapid flashes upon mechanical stimulation | Bright moving cores, quiet resting state | Red is fictional |
+| https://pubmed.ncbi.nlm.nih.gov/32701324/ | Stress-induced single-cell emission | Separate absorption and emission | No cell-level simulation |
+| https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2023.1299602/full | Mechanically stimulated plankton review | Use motion rather than uniform glow | No biological accuracy claim |
+| https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics | Conservation of mass and flow continuity | Retain authoritative physics and rendered wet-area clipping | Same-tick mass checks |
+| https://www.weather.gov.hk/en/education/earth-science/physics-in-daily-life/00391-the-physics-of-gurgling.html | Air ingress controls gurgling | Future jet breakup/air-pocket investigation | Not implemented in this wave |
+| https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Optimizing_canvas | Avoid expensive repeated canvas work | Bounded Canvas 2D, no new dependencies, existing idle redraw gating | Compare draw submission timing; not GPU timing |
+| https://web.dev/articles/optimize-inp | Input, processing and presentation latency | Future measured interaction latency | Not certified |
+| https://www.w3.org/TR/WCAG22/ | Focus, contrast, target sizing | Retain controls; mobile overhaul separately | Full accessibility audit pending |
+
+Candidates: A translucent stress-driven colored lobes, B transmission/volume and refractive-looking depth clusters, C painterly organic masked pigment pools plus emission. All share a localized dark backdrop for fair comparison. Baseline remains an instrumented comparison control; A is provisional draft default, not selected based on measured quality. No white internal contours in candidates. Existing watercolor branch, painted assets, server, checkpoint and scoring untouched. Canvas compositing is an approximation, not ray tracing or true refraction. The new capture loop records both colors, desktop/mobile, matched quantities, pause/settle and timestamps; existing suite supplies three engines. No new browser run or owner acceptance is claimed by this commit.
+
+Open: actual reference video frame inspection; full game-reference UX matrix; WebGL/offscreen alternative benchmarks; animation GIF/video assembly; all-vessel timing/geometry and privacy tests; sustained online transition diagnosis; UI composition fixes, device accessibility and physical hardware measurements. PubMed 17565113 and ScienceDirect link were blocked on first attempt. No independent parallel agents available. Direct checkout DNS failed; CI is needed for full integration. No merge or production deploy.
