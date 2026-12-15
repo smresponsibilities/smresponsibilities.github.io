@@ -1172,24 +1172,27 @@ function paintRimSpill(g,q,geo){
  const lipX=g.x+side*glassHalfWidth(g,lipY),bottom=glassTableY(g)-3;
  const front=still?.78:clamp(.06+age*1.75+age*age*.5,0,1),back=still?0:clamp((dry-.09)*1.7,0,1);
  if(back>=front||q.spill<.008)return;
- const thickness=.65+3.3*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
+ const thickness=.8+5.0*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
  const point=u=>{const y=lipY+height*u,wall=g.x+side*(glassHalfWidth(g,y)+2.4);
-  return {x:wall+(lipX-wall)*Math.exp(-u*28)+side*(1.6*(1-Math.exp(-u*25))+Math.max(0,u-.64)**2*18),y};};
+  return {x:wall+(lipX-wall)*Math.exp(-u*28)+side*(3.2*(1-Math.exp(-u*22))+Math.max(0,u-.50)**2*28),y};};
  const sheet=new Path2D(),samples=[];
- for(let i=0;i<=12;i++){const u=back+(front-back)*i/12,p=point(u),w=thickness*(.52+.48*Math.exp(-u*3))*(.70+.30*Math.sin(Math.PI*i/12));samples.push({...p,w});}
+ for(let i=0;i<=12;i++){const u=back+(front-back)*i/12,p=point(u),w=thickness*(.58+.42*Math.exp(-u*3))*(.72+.28*Math.sin(Math.PI*i/12));samples.push({...p,w});}
  samples.forEach((p,i)=>i?sheet.lineTo(p.x-side*p.w*.35,p.y):sheet.moveTo(p.x-side*p.w*.35,p.y));
  samples.slice().reverse().forEach(p=>sheet.lineTo(p.x+side*p.w,p.y));sheet.closePath();
  ctx.save();const grad=ctx.createLinearGradient(lipX,lipY,lipX+side*8,bottom);
  grad.addColorStop(0,material.light);grad.addColorStop(.48,material.base);grad.addColorStop(1,material.dark);
- ctx.globalAlpha=(luminous?.83:.68)*Math.min(1,q.spill*3+.18);ctx.fillStyle=grad;ctx.fill(sheet);
+ ctx.globalAlpha=(luminous?.88:.78)*Math.min(1,q.spill*3+.18);ctx.fillStyle=grad;ctx.fill(sheet);
  ctx.save();ctx.clip(sheet);ctx.globalAlpha=luminous?.35:.25;ctx.strokeStyle=material.light;ctx.lineWidth=.85;ctx.beginPath();
  samples.forEach((p,i)=>i?ctx.lineTo(p.x+side*p.w*.38,p.y):ctx.moveTo(p.x+side*p.w*.38,p.y));ctx.stroke();ctx.restore();
  if(back===0){
   const rim=new Path2D(),startY=surfaceYAt(geo,lipX)??lipY;
-  rim.moveTo(lipX-side*5,startY+1);rim.quadraticCurveTo(lipX+side*2,lipY-2,lipX+side*3,lipY+5);
-  rim.quadraticCurveTo(lipX+side*1,lipY+7,lipX-side*1,lipY+4);rim.closePath();ctx.fillStyle=material.light;ctx.fill(rim);
+  rim.moveTo(lipX-side*5,startY+1);rim.quadraticCurveTo(lipX+side*thickness*.7,lipY-2,lipX+side*thickness,lipY+5);
+  rim.quadraticCurveTo(lipX+side*thickness*.45,lipY+9,lipX-side*1,lipY+4);rim.closePath();ctx.fillStyle=material.light;ctx.fill(rim);
  }
- if(!still&&(front<1||dry>.12)){const tip=point(front<1?front:Math.min(1,back+.12)),r=Math.min(2.3,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
+ if(!still&&(front<1||dry>.12)){const tip=point(front<1?front:Math.min(1,back+.12)),r=Math.min(2.7,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
+ // A single gravity-driven detached bead when the sheet reaches the foot.
+ // Its cadence and size are tied to film strength, and it expires with the film.
+ if(!still&&front>.94&&q.spill>.035){const k=((Math.max(0,age-.44)*(2.2+q.spill*2.4))%1),p=point(.88),r=.7+1.5*Math.sqrt(q.spill);ctx.globalAlpha=(luminous?.8:.67)*(1-k*.65);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(p.x+side*(thickness+2+k*5),p.y+k*k*height*.17,r,r*(1.2+k*.6),-side*.18,0,Math.PI*2);ctx.fill();}
  ctx.restore();
 }
 function liquidMotion(t,now,kind,own){
