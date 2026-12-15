@@ -202,10 +202,10 @@ test('overflow falls outside every vessel and leaves a volume-linked persistent 
 });
 
 test('pour button updates immediately without full UI synchronization',()=>{
- const run=harness();run('start();let fullSyncs=0;const originalSync=sync;sync=()=>{fullSyncs++;originalSync();}');
+ const run=harness();run('start();globalThis.fullSyncs=0;const originalSync=sync;sync=()=>{globalThis.fullSyncs++;originalSync();}');
  run('setPour(true)');assert.equal(run("$('pour').textContent"),'Pause pour');
  run('setPour(false)');assert.equal(run("$('pour').textContent"),'Tap to pour');
- assert.equal(run('fullSyncs'),0);
+ assert.equal(run('globalThis.fullSyncs'),0);
  run('setPour(true);for(let i=0;i<500;i++)step(STEP);syncPourButton()');
  assert.equal(run("$('pour').textContent"),'Bottle empty');assert.equal(run("$('pour').disabled"),true);
  assert.equal(run('state.turn.water'),0);assert.equal(run('state.turn.caught+state.turn.missed'),160);
