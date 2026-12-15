@@ -21,6 +21,7 @@ window.captureControl={
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
+ motionFrames(style){localLiquidStyle=style;fresh();start();setPour(true);for(let i=0;i<180;i++)step(STEP);const start=performance.now(),frames=[];for(let i=0;i<90;i++){const at=performance.now();draw(start+i*1000/60);frames.push(performance.now()-at);}setPour(false);return {style,drawMs:frames,water:state.turn.water,caught:state.turn.caught};},
  frame(){const t=state.turn;return {player:t.player,phase:t.phase,water:t.water,caught:t.caught,missed:t.missed,pours:state.pours,wins:state.wins,finished:state.finished};},
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
@@ -46,8 +47,9 @@ try{
   await page.goto('http://127.0.0.1:'+server.address().port+route);
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
-  const samples=[];
+  const samples=[],motion=[];
   for(const style of ['watercolor','luminous']){
+   motion.push(await page.evaluate(style=>captureControl.motionFrames(style),style));
    await page.evaluate(style=>captureControl.style(style),style);
    await page.evaluate(()=>captureControl.active(180));
    const m=await page.evaluate(()=>captureControl.frame());samples.push([m.water,m.caught,m.missed]);
@@ -58,7 +60,7 @@ try{
    await page.evaluate(()=>captureControl.stopFrame(750));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-settled.png',animations:'disabled'});
    const stopped=await page.evaluate(()=>captureControl.frame());assert.deepEqual([stopped.water,stopped.caught,stopped.missed],samples.at(-1),'Visual tail must not add water');
   }
-  assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');
+  assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');assert.ok(motion.every(m=>m.drawMs.length===90&&m.water===88&&m.caught===72));await writeFile(out+'/'+view+'-material-render-timing.json',JSON.stringify(motion,null,2));
   await page.evaluate(()=>captureControl.style('watercolor'));
   for(const [i,ticks] of [200,250,310,260,220,270].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
