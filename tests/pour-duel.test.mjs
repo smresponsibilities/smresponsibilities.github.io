@@ -254,3 +254,44 @@ test('overflow curtain broadens with flow, tapers downstream and respects reduce
  }
  assert.ok(run('spillCurtainWidth(1,0,0,true)')>run('spillCurtainWidth(.15,0,0,true)'));
 });
+
+test('hybrid transport conserves authoritative volume and lands before puddle deposition across 36 vessel pairs',()=>{
+ const run=harness();
+ const cases=JSON.parse(run(`JSON.stringify((()=>{
+  const results=[];
+  for(const style of Object.keys(GLASS_PROFILES))for(const bottle of Object.keys(BOTTLE_PROFILES)){
+   fresh(false,style,bottle);resetStreamVisual();surfaceVisual=freshSurfaceVisual();start();
+   let now=10000,peak=0,arrival=-1,firstPool=-1,ok=true;
+   for(let i=0;i<572;i++){
+    if(i===0)setPour(true);if(i===380)setPour(false);
+    step(STEP);now+=1000/120;
+    const g=glass(0),t=state.turn,jet=updateStreamVisual(now,displayBottle(t),g,t,true,false),q=updateSurfaceVisual(now,t,g,jet,true,false);
+    peak=Math.max(peak,streamVisual.count);
+    if(q.rivs.some(r=>r.head>=.96)&&arrival<0)arrival=i;
+    if(q.pool>0&&firstPool<0)firstPool=i;
+    ok=ok&&t.water+t.caught+t.missed===160&&Number.isFinite(q.pool)&&q.pool>=0&&q.pool<=t.missed+.001;
+   }
+   results.push({style,bottle,peak,arrival,firstPool,ok,settled:!streamVisual.count&&!streamVisual.last&&!surfaceAnimationActive(),pool:surfaceVisual.pool,missed:state.turn.missed});
+  }return results;
+ })())`));
+ assert.equal(cases.length,36);
+ for(const c of cases){assert.ok(c.ok,c.style+'/'+c.bottle);assert.ok(c.peak>0&&c.peak<=36);assert.ok(c.arrival>=0&&c.firstPool>=c.arrival);assert.ok(c.settled);assert.equal(c.pool,c.missed);}
+});
+
+test('calibrated surface projection and adaptive quality stay bounded and do not alter physics',()=>{
+ const run=harness();
+ for(const style of ['cylinder','tapered','faceted','fluted','coupe','round']){
+  run('fresh(false,'+JSON.stringify(style)+')');
+  for(const amount of [1,30,60,119,120]){
+   const x=JSON.parse(run(`JSON.stringify((()=>{const g=glass(0),poly=glassShape(g),geo=glassSurfaceGeometry(poly,${amount}/120,glassPlane(g,Math.round(${amount}/120*160)),null),p=projectGlassVolume(g,geo);return {ry:p.ellipseRy,points:p.frontPoints,original:p.surfacePoints,bottom:Math.max(...poly.map(v=>v.y))};})())`));
+   assert.ok(x.ry>0&&Number.isFinite(x.ry));
+   assert.equal(x.points.length,25);
+   assert.ok(x.points.every((p,i)=>Number.isFinite(p.y)&&p.y>=x.original[i].y-1e-6&&p.y<=x.bottom));
+  }
+ }
+ const before=run('JSON.stringify(state.turn)');
+ run('for(let i=0;i<60;i++)noteRenderCost(12)');
+ assert.equal(run('lowRenderQuality'),true);
+ assert.equal(run('qualityResizePending'),true);
+ assert.equal(run('JSON.stringify(state.turn)'),before);
+});
