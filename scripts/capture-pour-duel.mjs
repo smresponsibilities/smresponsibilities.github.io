@@ -52,7 +52,7 @@ window.captureControl={
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
-const baselineRef='2d137d51bf0daa2d26eeadcefef618b7c9c2f353';
+const baselineRef='6d231dbe38e8e0c49da48d3e560c15f838de9953';
 const baselineRoute='/water-pouring-game/baseline/';
 let baseline=null;
 try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/index.html'],{encoding:'utf8',maxBuffer:4*1024*1024});}catch(error){
@@ -62,6 +62,11 @@ try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/
 if(baseline)assert.ok(baseline.includes(entry),'Baseline capture hook must exist');
 const files=new Map([[route,{bytes:instrument(html),type:'text/html; charset=utf-8'}]]);
 if(baseline)files.set(baselineRoute,{bytes:instrument(baseline),type:'text/html; charset=utf-8'});
+const perfProbe=html.slice(html.indexOf('// BEGIN POUR PERF PROBE'),html.indexOf('// END POUR PERF PROBE'));
+assert.ok(perfProbe.includes('__pourPerfReport'));
+const perfBefore='/water-pouring-game/perf-before/',perfAfter='/water-pouring-game/perf-after/';
+files.set(perfAfter,{bytes:html,type:'text/html; charset=utf-8'});
+if(baseline)files.set(perfBefore,{bytes:baseline.replace(entry,perfProbe+'\n'+entry),type:'text/html; charset=utf-8'});
 for(const n of ['bottle','glass','background']){
  const p='/pour-duel/assets/wash-'+n+'.webp';
  files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});
@@ -72,11 +77,36 @@ for(const n of ["slender","bulb","angular","teardrop","prism","flask"]){const p=
 
 files.set('/pour-duel/assets/pour-duel-symbol.webp',{bytes:await readFile(new URL('../public/pour-duel/assets/pour-duel-symbol.webp',import.meta.url)),type:'image/webp'});
 for(const n of ['painted-paper','painted-crown']){const p='/pour-duel/assets/'+n+'.webp';files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});}
-const server=createServer((req,res)=>{const f=files.get(req.url);res.writeHead(f?200:404,{'Content-Type':f?.type||'text/plain'});res.end(f?.bytes||'Not found');});
+const server=createServer((req,res)=>{const f=files.get(new URL(req.url,'http://localhost').pathname);res.writeHead(f?200:404,{'Content-Type':f?.type||'text/plain'});res.end(f?.bytes||'Not found');});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const manifest=[];
 try{
  browser=await engines[engine].launch();
+ const perfResults=[];
+ // Actual rAF and touch/click benchmark on matched source revisions. The
+ // event and render measurements are separate; CPU throttling is a proxy.
+ for(const mode of [{view:'desktop',viewport:{width:1200,height:950},rate:1},{view:'mobile',viewport:{width:390,height:844},rate:1},...(engine==='chromium'?[{view:'mobile-4x',viewport:{width:390,height:844},rate:4}]:[])]){
+  for(const [version,path] of (baseline?[['before',perfBefore],['after',perfAfter]]:[['after',perfAfter]])){
+   for(const style of ['watercolor','luminous']){
+    const pc=await browser.newContext({viewport:mode.viewport,deviceScaleFactor:mode.view==='desktop'?1:2,hasTouch:mode.view!=='desktop'});
+    try{const p=await pc.newPage(),errors=[];p.on('pageerror',e=>errors.push(e.message));
+     if(mode.rate>1){const cdp=await pc.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:mode.rate});}
+     await p.goto('http://127.0.0.1:'+server.address().port+path+'?perf=1');
+     await p.waitForFunction(()=>typeof window.__pourPerfReport==='function'&&['asset-glass-tapered','asset-bottle-slender','asset-painted-paper'].every(id=>document.getElementById(id).naturalWidth>0));
+     await p.locator('#liquid-style').selectOption(style);
+     const press=id=>mode.view==='desktop'?p.locator(id).click():p.locator(id).tap();
+     await press('#action');await p.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+     for(let i=0;i<3;i++){await press('#pour');await p.waitForTimeout(300);await press('#pour');await p.waitForTimeout(140);}
+     await press('#pour');await p.waitForTimeout(2100);
+     if(!(await p.locator('#pour').isDisabled()))await press('#pour');
+     await p.waitForTimeout(1100);
+     const report=await p.evaluate(()=>window.__pourPerfReport());
+     assert.ok(report.samples>10&&report.drawCount>0);assert.deepEqual(errors,[]);
+     perfResults.push({engine,version,style,mode,...report});await writeFile(out+'/rewrite-perf.json',JSON.stringify({baselineRef,method:'matched live browser interaction; CPU submission, scheduling and event timings; no physical-device claim',results:perfResults},null,2));
+    }finally{await pc.close();}
+   }
+  }
+ }
  for(const [view,viewport] of [['desktop',{width:1200,height:950}],['mobile',{width:390,height:844}]]){
   const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
@@ -113,7 +143,7 @@ try{
     assert.ok(began);assert.ok(frame.missed>0);await capture('06-active-overflow',frame);
     if(frame.visual){assert.ok(frame.visual.spill>0);assert.ok(frame.visual.pool>0);}
     const mass=[frame.water,frame.caught,frame.missed];
-    for(let n=4;n<=144;n+=4){frame=await advance(4,false);tick+=4;await movie(frame);assert.deepEqual([frame.water,frame.caught,frame.missed],mass);
+    for(let n=4;n<=180;n+=4){frame=await advance(4,false);tick+=4;await movie(frame);assert.deepEqual([frame.water,frame.caught,frame.missed],mass);
      if(n===12){if(frame.visual)assert.ok(frame.visual.spillActive);await capture('07-overflow-stop',frame);}
     }
     if(frame.visual){assert.equal(frame.visual.spillActive,false);assert.equal(frame.visual.packets,0);assert.equal(frame.visual.pool,frame.missed);assert.ok(!frame.visual.active);}
@@ -123,7 +153,7 @@ try{
     await start();let previous=await advance(48,true);
     for(let j=0;j<5;j++){const paused=await advance(6,false);assert.deepEqual([paused.water,paused.caught,paused.missed],[previous.water,previous.caught,previous.missed]);previous=await advance(12,true);}
     assert.equal(previous.missed,0);if(previous.visual)assert.equal(previous.visual.spillActive,false);
-    const final=await advance(168,false);if(final.visual)assert.ok(!final.visual.active);
+    const final=await advance(192,false);if(final.visual)assert.ok(!final.visual.active);
     evidenceManifest.push({version,style,rows,rapidPause:{before:previous,after:final}});
    }
   }
