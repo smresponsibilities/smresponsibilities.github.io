@@ -1,6 +1,7 @@
 import {chromium,firefox,webkit} from 'playwright-core';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
+import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
 const engine=process.argv[2]||'chromium',engines={chromium,firefox,webkit};
 assert.ok(engines[engine]);
@@ -11,9 +12,28 @@ const html=await readFile(new URL('../public/water-pouring-game/index.html',impo
 const entry='restoreLocal();requestAnimationFrame(frame);';
 assert.ok(html.includes(entry));
 // Instrument only the CI-served HTML. Production code has no debug hook.
-const instrumented=html.replace(entry,`
+const instrument=source=>source.replace(entry,`
 fresh();
 window.captureControl={
+ surfaceStart(style){
+  localLiquidStyle=style;luminousPrototype='current';fresh();resetStreamVisual();
+  if(typeof surfaceVisual!=='undefined')surfaceVisual=freshSurfaceVisual();
+  window.surfaceClock=10000;canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);paperCache=null;
+  start();draw(window.surfaceClock);sync();return this.surfaceFrame();
+ },
+ surfaceAdvance(ticks,pour){
+  if(state.turn.pouring!==pour){setPour(pour);draw(window.surfaceClock);}
+  for(let i=0;i<ticks;i+=2){const n=Math.min(2,ticks-i);for(let j=0;j<n;j++)step(STEP);window.surfaceClock+=n*1000/120;
+   const before=JSON.stringify(state.turn);draw(window.surfaceClock);if(before!==JSON.stringify(state.turn))throw Error('Render mutated turn');
+  }
+  return this.surfaceFrame();
+ },
+ surfaceFrame(){
+  const t=state.turn,frame=this.frame(),g=glass(0),q=typeof surfaceVisual==='undefined'?null:surfaceVisual;
+  const geometry=q&&t.caught>0?glassSurfaceGeometry(glassShape(g),t.caught/cupLimit(),glassPlane(g,Math.round(t.caught*VOLUME/cupLimit())),q):null;
+  return {...frame,clock:window.surfaceClock,visual:q?{drive:q.drive,packets:q.packets.length,spill:q.spill,spillActive:q.spillAt!==null,side:q.side,active:surfaceAnimationActive(),points:geometry?.surfacePoints??[]}:null};
+ },
+ surfacePNG(){return canvas.toDataURL('image/png');},
  style(style){localLiquidStyle=style;fresh();draw();},
  player(seat){state.turn.player=seat;draw();sync();},
  active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
@@ -32,7 +52,16 @@ window.captureControl={
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
-const files=new Map([[route,{bytes:instrumented,type:'text/html; charset=utf-8'}]]);
+const baselineRef='2d137d51bf0daa2d26eeadcefef618b7c9c2f353';
+const baselineRoute='/water-pouring-game/baseline/';
+let baseline=null;
+try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/index.html'],{encoding:'utf8',maxBuffer:4*1024*1024});}catch(error){
+ if(process.env.GITHUB_EVENT_NAME==='pull_request')throw error;
+ console.warn('Baseline commit unavailable; run git fetch to enable matched captures');
+}
+if(baseline)assert.ok(baseline.includes(entry),'Baseline capture hook must exist');
+const files=new Map([[route,{bytes:instrument(html),type:'text/html; charset=utf-8'}]]);
+if(baseline)files.set(baselineRoute,{bytes:instrument(baseline),type:'text/html; charset=utf-8'});
 for(const n of ['bottle','glass','background']){
  const p='/pour-duel/assets/wash-'+n+'.webp';
  files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});
@@ -52,6 +81,57 @@ try{
   const context=await browser.newContext({viewport,deviceScaleFactor:1,hasTouch:view==='mobile'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto('http://127.0.0.1:'+server.address().port+route);
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
+  // Matched baseline and candidate captures on the actual served game canvas.
+  const evidence=out+'/'+view+'-surface-overflow';await mkdir(evidence,{recursive:true});
+  const evidenceManifest=[];
+  for(const [version,url] of (baseline?[['before',baselineRoute],['after',route]]:[['after',route]])){
+   await page.goto('http://127.0.0.1:'+server.address().port+url);
+   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
+   for(const style of ['watercolor','luminous']){
+    const dir=evidence+'/'+version+'-'+style;await mkdir(dir,{recursive:true});
+    const rows=[],advance=(ticks,pour)=>page.evaluate(([n,p])=>captureControl.surfaceAdvance(n,p),[ticks,pour]);
+    const start=()=>page.evaluate(style=>captureControl.surfaceStart(style),style);
+    const capture=async(name,frame)=>{assert.equal(frame.water+frame.caught+frame.missed,160);rows.push({name,...frame});await page.locator('#scene').screenshot({path:dir+'/'+name+'.png',animations:'disabled'});};
+    await start();await advance(90,true);
+    let frame=await advance(168,false);await capture('01-calm-surface',frame);
+    if(frame.visual){assert.ok(!frame.visual.active);assert.ok(frame.visual.points.length>0);}
+    await start();frame=await advance(20,true);assert.equal(frame.geometry,true);await capture('02-first-impact',frame);
+    frame=await advance(100,true);await capture('03-active-pouring',frame);
+    frame=await advance(174,true);assert.ok(frame.caught>=116&&frame.caught<120);assert.equal(frame.missed,0);await capture('04-near-full',frame);
+    if(frame.visual)assert.equal(frame.visual.spillActive,false);
+    // 30 Hz deterministic real canvas frames spanning rim approach, overflow,
+    // release and settling; no generated or interpolated screenshots.
+    const sequence=engine==='chromium'&&view==='mobile',motionDir=dir+'/motion';if(sequence)await mkdir(motionDir,{recursive:true});
+    let tick=294,idx=0;const frames=[];
+    const movie=async(frame)=>{if(!sequence)return;const data=await page.evaluate(()=>captureControl.surfacePNG());await writeFile(motionDir+'/'+String(idx).padStart(3,'0')+'.png',Buffer.from(data.split(',')[1],'base64'));frames.push({index:idx++,tick,...frame});};
+    await movie(frame);
+    let began=false;
+    while(tick<352){
+     const n=tick===294?2:4;frame=await advance(n,true);tick+=n;await movie(frame);
+     if(!began&&frame.missed>0){began=true;assert.equal(frame.caught,120);if(frame.visual)assert.ok(frame.visual.spillActive);await capture('05-overflow-start',frame);}
+    }
+    assert.ok(began);assert.ok(frame.missed>0);await capture('06-active-overflow',frame);
+    if(frame.visual)assert.ok(frame.visual.spill>0);
+    const mass=[frame.water,frame.caught,frame.missed];
+    for(let n=4;n<=144;n+=4){frame=await advance(4,false);tick+=4;await movie(frame);assert.deepEqual([frame.water,frame.caught,frame.missed],mass);
+     if(n===12){if(frame.visual)assert.ok(frame.visual.spillActive);await capture('07-overflow-stop',frame);}
+    }
+    if(frame.visual){assert.equal(frame.visual.spillActive,false);assert.equal(frame.visual.packets,0);assert.ok(!frame.visual.active);}
+    await capture('08-settling-surface',frame);
+    if(sequence)await writeFile(motionDir+'/manifest.json',JSON.stringify({engine,view,style,version,method:'30 Hz deterministic scene renders, not device FPS',frames},null,2));
+    // Partial and rapid pause/resume; stop cannot advance mass, even during tail.
+    await start();let previous=await advance(48,true);
+    for(let j=0;j<5;j++){const paused=await advance(6,false);assert.deepEqual([paused.water,paused.caught,paused.missed],[previous.water,previous.caught,previous.missed]);previous=await advance(12,true);}
+    assert.equal(previous.missed,0);if(previous.visual)assert.equal(previous.visual.spillActive,false);
+    const final=await advance(168,false);if(final.visual)assert.ok(!final.visual.active);
+    evidenceManifest.push({version,style,rows,rapidPause:{before:previous,after:final}});
+   }
+  }
+  for(const style of ['watercolor','luminous']){
+   const a=evidenceManifest.find(x=>x.version==='after'&&x.style===style),b=evidenceManifest.find(x=>x.version==='before'&&x.style===style);
+   if(b)assert.deepEqual(a.rows.map(x=>[x.name,x.water,x.caught,x.missed]),b.rows.map(x=>[x.name,x.water,x.caught,x.missed]),'Baseline/candidate mass parity');
+  }
+  await writeFile(evidence+'/manifest.json',JSON.stringify({engine,view,baselineRef:baseline?baselineRef:null,scenarios:evidenceManifest},null,2));
   await page.evaluate(()=>captureControl.highRes());
   const samples=[],motion=[];
   await page.evaluate(()=>captureControl.renderer('current'));
