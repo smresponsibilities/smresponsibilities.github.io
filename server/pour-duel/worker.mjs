@@ -22,7 +22,7 @@ export class PourRoom extends DurableObject {
  peers(){return this.ctx.getWebSockets().filter(s=>s.readyState===1&&Number.isInteger(s.deserializeAttachment()?.seat));}
  connected(){const seats=new Set(this.peers().map(s=>s.deserializeAttachment().seat));return [seats.has(0),seats.has(1)];}
  send(ws,msg){try{ws.send(JSON.stringify(msg));}catch{try{ws.close(1011,'Send failed');}catch{}}}
- broadcast(){const snapshot=this.room.snapshot(this.connected());for(const s of this.peers())this.send(s,snapshot);}
+ broadcast(){const connected=this.connected();for(const s of this.peers())this.send(s,this.room.snapshot(connected,s.deserializeAttachment().seat));}
  persist(){const data=structuredClone(this.room.save());this.saveChain=this.saveChain.catch(()=>{}).then(()=>this.ctx.storage.put('room',data));return this.saveChain;}
  async fetch(request){
   if(!allowed(request,this.env))return new Response('Forbidden',{status:403});
