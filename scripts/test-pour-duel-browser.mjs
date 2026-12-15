@@ -1,6 +1,6 @@
 import { chromium, firefox, webkit } from 'playwright-core';
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
@@ -23,10 +23,34 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const url = 'http://127.0.0.1:'+server.address().port+'/water-pouring-game/';
 const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
-let browser;
+let browser;const frameEvidence=[];
 try{
  browser=await engines[engine].launch();
- for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:2,reducedMotion:'reduce'}]]){
+ // Real DOM layout checks at all requested widths; no instrumented game state.
+ const widths=[320,360,375,390,402,430,768,1024,1440,1920];
+ for(const width of widths){const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,hasTouch:width<=430,reducedMotion:'reduce'});try{const page=await context.newPage();await page.goto(url);await page.locator('#action').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.getElementById('asset-painted-paper').naturalWidth>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width}px`);const box=await page.locator('#action').boundingBox();assert.ok(box&&box.height>=44,`Undersized primary action at ${width}px`);if(width<=760){const bar=await page.locator('.actions').boundingBox();assert.ok(box.width>=bar.width-2,`Single primary action is not full width at ${width}px`);}if(engine==='chromium')await page.screenshot({path:folder+'/ready-'+width+'.png',animations:'disabled'});}finally{await context.close();}}
+
+ // Compact phones: check controls before scrolling or interacting, then exercise real touch.
+ const mobileLayout=[];
+ for(const [width,height] of [[320,568],[360,640],[375,667],[390,844],[402,874],[430,932]]){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:true,reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();await page.goto(url);await page.locator('#action').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.getElementById('asset-painted-paper').naturalWidth>0);
+   const inspect=()=>page.evaluate(()=>{const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};return {viewport:[innerWidth,innerHeight],scrollY,overflow:document.documentElement.scrollWidth>innerWidth,settings:box('match-settings'),action:box('action'),pour:box('pour'),scene:box('scene')}});
+   const ready=await inspect();assert.equal(ready.overflow,false);assert.ok(ready.action.bottom<=height, 'Start below fold '+width+'x'+height+' '+JSON.stringify(ready));
+   const fields=await page.evaluate(()=>['bottle-volume','liquid-style','round-count'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
+   assert.ok(fields.every(f=>f[3]>=44&&Math.abs(f[1]-fields[0][1])<1),'Setup fields must align and remain touch-sized');
+   if(engine==='chromium')await page.screenshot({path:folder+'/phone-'+width+'x'+height+'-ready.png',animations:'disabled'});
+   await page.locator('#action').tap();await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+   const active=await inspect();assert.equal(active.overflow,false);assert.equal(active.settings.height,0);assert.ok(active.pour.height>=84&&active.action.height>=52&&active.pour.bottom<=active.action.y+1);assert.ok(active.action.bottom<=height&&active.pour.y>=0,'Gameplay controls below fold '+width+'x'+height+' '+JSON.stringify(active));
+   if(engine==='chromium')await page.screenshot({path:folder+'/phone-'+width+'x'+height+'-playing.png',animations:'disabled'});
+   await page.locator('#pour').tap();await page.waitForTimeout(350);await page.locator('#pour').tap();await page.locator('#action').tap();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');
+   const locked=await inspect();assert.equal(locked.overflow,false);assert.equal(locked.settings.height,0);assert.ok(locked.action.bottom<=height,'Next player below fold '+width+'x'+height);
+   mobileLayout.push({width,height,ready,active,locked});
+  }finally{await context.close();}
+ }
+ await writeFile(folder+'/mobile-layout.json',JSON.stringify(mobileLayout,null,2));
+ for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'}]]){
   const context=await browser.newContext(options),page=await context.newPage(),errors=[];const press=async id=>{const el=page.locator(id);if(name==='mobile')await el.tap();else await el.click();};page.on('pageerror',x=>errors.push(x.message));
   await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
   await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>['asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id).naturalWidth>0));
@@ -37,23 +61,25 @@ try{
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.equal(await page.locator('#aim').isVisible(),false);assert.equal(await page.locator('#moving-glass').isVisible(),false);assert.equal(await page.locator('#time-track').isVisible(),false);
   await page.screenshot({path:folder+'/'+name+'-ready.png',fullPage:true});
-  const rounds=name==='mobile'?3:2;await page.locator('#round-count').selectOption(String(rounds));
+  const rounds=name==='mobile'?3:5;await page.locator('#round-count').selectOption(String(rounds));
   for(let i=0;i<2*rounds;i++){
    await press('#action');await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
    assert.equal(await page.locator('#glass-next').isDisabled(),true);
-   await press('#pour');await page.waitForTimeout(500+i*150);await press('#pour');
-   assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
-   await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',fullPage:true});
+   await press('#pour');
+   if(i===1){const intervals=await page.evaluate(()=>new Promise(resolve=>{const samples=[];let start,last;function sample(now){if(start===undefined)start=now;if(last!==undefined)samples.push(now-last);last=now;if(now-start>=1200)resolve(samples);else requestAnimationFrame(sample);}requestAnimationFrame(sample);}));assert.ok(intervals.length>=2&&intervals.every(n=>Number.isFinite(n)&&n>0),'Missing frame timing samples');const sorted=intervals.slice().sort((a,b)=>a-b);frameEvidence.push({view:name,engine,intervalsMs:intervals,samples:intervals.length,medianMs:sorted[Math.floor(sorted.length/2)],p95Ms:sorted[Math.min(sorted.length-1,Math.ceil(sorted.length*.95)-1)],over25ms:intervals.filter(n=>n>25).length});}
+   else await page.waitForTimeout(i%2===0?350:1200);await press('#pour');
+   assert.equal(await page.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await page.locator('#caught').textContent(),'—');assert.equal(await page.locator('#clock').textContent(),'');assert.equal(await page.locator('#reveal').isVisible(),false);
+   await page.screenshot({path:folder+'/'+name+'-blind-'+i+'.png',animations:'disabled'});
    await press('#action');await page.waitForFunction(label=>document.getElementById('action').textContent===label,i%2===0?'Next player':i===2*rounds-1?'Show winner':'Next round');
-   if(i%2===0){assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
+   if(i%2===0){assert.equal(await page.locator('#play').getAttribute('data-own-pour'),'false');assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#volume0').textContent(),'Hidden until reveal');
     await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');assert.equal(await page.locator('#reveal').isVisible(),false);
-   }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.waitForTimeout(850);await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',fullPage:true,animations:'disabled'});}
+   }else{await page.locator('#reveal').waitFor();for(const p of [0,1])assert.match(await page.locator('#reveal-amount'+p).textContent(),/\d+ mL/);await page.waitForTimeout(850);await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-reveal-'+i+'.png',animations:'disabled'});}
    await press('#action');
   }
-  await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');
-  await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-final.png',fullPage:true,animations:'disabled'});await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/'+name+'-result-viewport.png',animations:'disabled'});await press('#open-replay');assert.equal(await page.locator('#replay-dialog').isVisible(),true);const size=await page.locator('#replay-sheet').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.02);await press('#replay-close');await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:async ({files})=>{window.sharedResult={name:files[0].name,size:files[0].size,type:files[0].type};}});});await press('#share-result');await page.waitForFunction(()=>window.sharedResult?.size>1000);assert.equal(await page.evaluate(()=>window.sharedResult.type),'image/png');
+  await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');assert.equal(await page.locator('#play').getAttribute('data-finished'),'true');assert.equal(await page.locator('#match-settings').isVisible(),false);assert.equal(await page.locator('.atelier').isVisible(),false);const revealBox=await page.locator('#reveal').boundingBox(),actionBox=await page.locator('#action').boundingBox();assert.ok(revealBox.y+revealBox.height<=actionBox.y+1,'Results must precede rematch action');if(name==='mobile'){assert.equal(await page.locator('.hint').isVisible(),false);const canvas=await page.locator('#scene').boundingBox();assert.ok(canvas.height<=844*.34+1,'Final stage exceeds mobile height budget');}
+  await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));await page.screenshot({path:folder+'/'+name+'-final.png',animations:'disabled'});await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/'+name+'-result-viewport.png',animations:'disabled'});await press('#open-replay');assert.equal(await page.locator('#replay-dialog').isVisible(),true);const size=await page.locator('#replay-sheet').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.02);await press('#replay-close');await page.evaluate(()=>{Object.defineProperty(navigator,'canShare',{configurable:true,value:()=>true});Object.defineProperty(navigator,'share',{configurable:true,value:async ({files})=>{window.sharedResult={name:files[0].name,size:files[0].size,type:files[0].type};}});});await press('#share-result');await page.waitForFunction(()=>window.sharedResult?.size>1000);assert.equal(await page.evaluate(()=>window.sharedResult.type),'image/png');
   await page.reload();await page.waitForFunction(()=>document.getElementById('action').textContent==='Play again');
-  await press('#action');assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.deepEqual(errors,[]);
+  await press('#action');assert.equal(await page.locator('#score0').textContent(),'0');assert.equal(await page.locator('#reveal').isVisible(),false);assert.equal(await page.locator('#match-settings').isVisible(),true);assert.deepEqual(errors,[]);
   await context.close();console.log(engine+' '+name+' blind match passed');
  }
-}finally{await browser?.close();await new Promise(r=>server.close(r));}
+}finally{await writeFile(folder+'/frame-timing.json',JSON.stringify({method:'requestAnimationFrame intervals during an active private pour; headless CI, not physical-device FPS',views:frameEvidence},null,2));await browser?.close();await new Promise(r=>server.close(r));}

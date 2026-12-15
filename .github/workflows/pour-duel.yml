@@ -102,7 +102,7 @@ jobs:
           if-no-files-found: warn
 
   deploy-preview-worker:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-portfolio'
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215')
     needs: [game-rules, built-seo, browser, online-room]
     runs-on: ubuntu-latest
     timeout-minutes: 8
@@ -128,6 +128,14 @@ jobs:
     needs: deploy-preview-worker
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {rounds: 3, guest: webkit}
+          - {rounds: 5, guest: firefox}
+          - {rounds: 7, guest: webkit}
+          - {rounds: 9, guest: firefox}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -136,14 +144,16 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright-core install --with-deps chromium firefox
+      - run: npx playwright-core install --with-deps chromium ${{ matrix.guest }}
       - name: Play complete match and rematch over public WSS
         env:
           POUR_DUEL_SOCKET: ${{ needs.deploy-preview-worker.outputs.socket }}
+          POUR_DUEL_ROUNDS: ${{ matrix.rounds }}
+          POUR_DUEL_GUEST: ${{ matrix.guest }}
         run: test -n "$POUR_DUEL_SOCKET" && node scripts/test-pour-duel-online.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pour-duel-public-wss-evidence
+          name: pour-duel-public-wss-evidence-${{ matrix.rounds }}-${{ matrix.guest }}
           path: artifacts/pour-duel/online/
           if-no-files-found: warn

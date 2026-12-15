@@ -31,15 +31,15 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
- assert.match(d,/fill the cup game/);assert.match(d,/2, 3, 5, 7 or 9 rounds/);
- assert.match(d,/blindly/);
+ assert.match(d,/fill the cup game/);assert.match(d,/3, 5, 7 or 9 rounds/);
+ assert.match(d,/keep your pour private/);
  assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
  assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
  assert.equal(game.description,d);
- assert.ok(game.featureList.includes('Blind pouring'));
- assert.ok(game.featureList.includes('Selectable 2, 3, 5, 7 or 9 round matches'));
+ assert.ok(game.featureList.includes('Private pouring'));
+ assert.ok(game.featureList.includes('Selectable 3, 5, 7 or 9 round matches'));
  assert.ok(!game.aggregateRating);
 });
 

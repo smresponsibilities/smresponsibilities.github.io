@@ -44,16 +44,20 @@ test('both results reveal together, and a confirmed result cannot be changed',()
  assert.equal(run("$('reveal').hidden"),false);assert.equal(run("$('reveal-amount0').textContent"),'80 mL');assert.equal(run("$('reveal-amount1').textContent"),'100 mL');
  assert.equal(run('state.wins[1]'),1);
 });
-test('four turns alternate starting player, and final winner depends on rounds not sum',()=>{
- const run=harness();const order=[];for(const ticks of [200,250,275,300]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
- assert.deepEqual(order,[0,1,1,0]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),null);
- assert.equal(run("$('handoff-title').textContent"),'Match drawn');
+test('six turns alternate starting player and decide an odd match by round wins',()=>{
+ const run=harness();const order=[];for(const ticks of [200,250,275,300,200,250]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
+ assert.deepEqual(order,[0,1,1,0,0,1]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),1);
+ assert.equal(run("$('handoff-title').textContent"),'Red wins the match');
+});
+test('drawn round replays without awarding points and a local handoff hides the first pour',()=>{
+ const run=harness();runTurn(run,200);run('next()');runTurn(run,200);assert.equal(run("$('action').textContent"),'Replay round');run('next()');assert.equal(run('state.round'),0);assert.equal(run('state.order'),0);assert.equal(run('JSON.stringify(state.pours[0])'),'[null,null]');assert.equal(run('JSON.stringify(state.scores)'),'[0,0]');
+ run('start();setPour(true);for(let i=0;i<100;i++)step(STEP);sync()');assert.equal(run('canSeeOwnPour()'),true);assert.equal(run('publicGame(state,0).turn.caught'),40);assert.equal(run('publicGame(state,1).turn.caught'),0);assert.equal(run('publicGame(state,1).turn.pouring'),false);run('confirmPour()');assert.equal(run('canSeeOwnPour()'),false);assert.equal(run("$(\'volume0\').textContent"),'Hidden until reveal');
 });
 test('checkpoint validates sealed prior result, rejects malformed amount and restores finished match',()=>{
  const run=harness();runTurn(run,200);assert.ok(run('decodeCheckpoint(makeCheckpoint(state))!==null'));
  assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][1]=77;return decodeCheckpoint(c)})()'),null);
  assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][0]=161;return decodeCheckpoint(c)})()'),null);
- run('next()');runTurn(run,250);run('next()');runTurn(run,250);run('next()');runTurn(run,200);run('next()');
+ run('next()');runTurn(run,250);run('next()');runTurn(run,250);run('next()');runTurn(run,200);run('next()');runTurn(run,200);run('next()');runTurn(run,250);run('next()');
  assert.ok(run('decodeCheckpoint(makeCheckpoint(state)).finished'));
 });
 test('glass mode is fixed and all 36 vessel combinations preserve blind scores',()=>{
@@ -76,8 +80,64 @@ test('share uses public code; canonical game URL retained',()=>{
  assert.match(html,/searchParams.set\('room',code\)/);assert.match(html,/navigator.share\(/);assert.match(html,/rel="canonical" href="https:\/\/shivammahajan\.com\/water-pouring-game\/"/);
 });
 
-test('selectable match length, checkpoint and final effects use match winner',()=>{const run=harness();run('fresh(false,"tapered","slender",3)');for(const ticks of [250,200,200,250,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run('state.finished'),true);assert.equal(run('state.totalRounds'),3);assert.equal(run('winner(state.wins)'),0);assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).totalRounds'),3);assert.equal(run("$('reveal-amount0').textContent"),'2 rounds won');assert.equal(run("$('reveal-amount1').textContent"),'1 rounds won');});
+test('selectable match length, checkpoint and final effects use match winner',()=>{const run=harness();run('fresh(false,"tapered","slender",3)');for(const ticks of [250,200,200,250,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run('state.finished'),true);assert.equal(run('state.totalRounds'),3);assert.equal(run('winner(state.wins)'),0);assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).totalRounds'),3);assert.equal(run("$('reveal-amount0').textContent"),'2 rounds won');assert.equal(run("$('reveal-amount1').textContent"),'1 round won');});
 
-test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
+test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
 
 test('real painted raster assets replace generated SVG and procedural backgrounds',()=>{assert.doesNotMatch(html,/content:"♛/);assert.doesNotMatch(html,/data:image\/svg\+xml/);for(const name of ['painted-paper','painted-crown']){assert.ok(html.includes('/pour-duel/assets/'+name+'.webp'));const bytes=readFileSync(new URL('../public/pour-duel/assets/'+name+'.webp',import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');}});
+
+
+test('all six bottles stand upright on the glass table, lift without crossing the surface, and pour over the rim',()=>{
+ const run=harness();
+ for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');
+  const shapes=JSON.parse(run('JSON.stringify([0,.1,.25,.5,.75,1,0].map(tilt=>displayBottle({tilt})))'));
+  const [rest,,,,,pour,returned]=shapes;
+  const bottom=s=>Math.max(...s.poly.map(v=>v.y));
+  assert.ok(Math.abs(bottom(rest)-rest.tableY)<1e-6,glass+'/'+bottle+' must touch table');
+  assert.ok(rest.m.y<rest.tableY-100,'Mouth must be above the base at rest');
+  assert.ok(Math.max(...rest.poly.map(v=>v.x))<245,'Bottle must stand left of glass');
+  for(const s of shapes){assert.ok(bottom(s)<=s.tableY+1e-6,'Bottle crosses table');assert.ok(s.poly.every(v=>v.x>=0&&v.x<=600&&v.y>=0&&v.y<=450),'Bottle clipped');}
+  assert.ok(pour.m.x===284&&pour.m.y<298,'Pour mouth must be over glass');
+  assert.ok(pour.angle>rest.angle&&bottom(pour)<pour.tableY-30,'Bottle must lift and rotate');
+  assert.deepEqual(returned,rest);
+ }
+});
+
+test('stream enters the center of every glass opening from the actual lifted bottle mouth',()=>{
+ const run=harness();
+ for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');
+  assert.equal(run('streamGeometry(displayBottle({tilt:0}),glass(0),0,120)'),null);
+  for(const tilt of [.8,.9,1])for(const amount of [0,60,120]){
+   const x=JSON.parse(run('JSON.stringify(streamGeometry(displayBottle({tilt:'+tilt+'}),glass(0),'+amount+',120))'));
+   assert.ok(x,'lifted bottle must reach opening: '+glass+'/'+bottle);
+   assert.ok(x.start.y<298&&x.start.x>=246&&x.start.x<=347);
+   assert.ok(x.rim.x>=246&&x.rim.x<=300);assert.equal(x.rim.y,300);assert.equal(x.end.x,300);assert.ok(x.end.y>=x.rim.y&&x.end.y<=433);
+   assert.ok(x.acc>0&&x.rimT>0&&x.rimT<1);const at=JSON.parse(run('JSON.stringify(jetPoint('+JSON.stringify(x)+','+x.rimT+'))'));assert.ok(Math.abs(at.y-x.rim.y)<1e-6&&Math.abs(at.x-x.rim.x)<1e-6);
+  }
+  assert.equal(run('WATER_MATERIAL.base'),'#77b5cc');
+ }
+});
+
+test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#91e2ff');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
+
+test('pause tail ends in 155ms and never mutates scored volume or survives another turn',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const before=run('JSON.stringify(state.turn)');assert.equal(run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.equal(run('JSON.stringify(state.turn)'),before);run('setPour(false)');assert.equal(run('updateStreamVisual(1010,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.ok(run('updateStreamVisual(1080,displayBottle(state.turn),glass(0),state.turn,true,false).progress')>.4);assert.equal(run('updateStreamVisual(1165,displayBottle(state.turn),glass(0),state.turn,true,false)'),null);assert.equal(run('state.turn.water'),88);run('setPour(true);for(let i=0;i<100;i++)step(STEP);updateStreamVisual(1200,displayBottle(state.turn),glass(0),state.turn,true,false);setPour(false);confirmPour()');assert.equal(run('updateStreamVisual(1210,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);});
+
+test('art-directed water ribbon is connected, bounded, tapers on pause and is static under reduced motion',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const geometry='({...streamGeometry(displayBottle(state.turn),glass(0),state.turn.caught,120),progress:0})';const get=(time,still,k=0)=>JSON.parse(run('JSON.stringify(ribbonSamples({...'+geometry+',progress:'+k+'},'+time+','+still+'))'));const a=get(0,false),b=get(1,false);assert.equal(a.length,21);assert.deepEqual(a[0],b[0]);assert.deepEqual(a.at(-1),b.at(-1));assert.notDeepEqual(a.slice(1,-1),b.slice(1,-1));assert.deepEqual(get(0,true),get(10,true));const tail=get(1,false,.8);assert.ok(tail[0].y>a[0].y);assert.equal(tail.at(-1).y,a.at(-1).y);assert.ok(tail[0].w<a[0].w);assert.ok(a.at(-1).w<a[0].w);for(const sample of [a,b,tail])for(let i=0;i<sample.length;i++){assert.ok(sample[i].w>0&&sample[i].w<5);if(i)assert.ok(sample[i].y>=sample[i-1].y);}assert.equal(run('state.turn.water'),88);});
+
+test('art-directed sloshing preserves the exact rendered area and stops in the resting pose',()=>{const run=harness();for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,"tapered",'+JSON.stringify(bottle)+')');for(const k of [0,.25,.8,1])for(const ratio of [.05,.25,.5,.75,.94])for(const slope of [-.06,0,.06]){const error=run('(()=>{const p=displayBottle({tilt:'+k+',water:100}).poly,q=liquidSurfaceGeometry(p,'+ratio+','+slope+');return Math.abs(area(q.wet)/area(p)-'+ratio+')})()');assert.ok(error<.00002,'rendered area changed');}}run('start();setPour(true);for(let i=0;i<180;i++)step(STEP);setPour(false);for(let i=0;i<120;i++)step(STEP)');assert.equal(run('liquidMotion(state.turn,2000,"bottle",true).slope'),0);assert.equal(run('liquidMotion(state.turn,2000,"glass",false).motion'),0);assert.equal(run('state.turn.water'),88);});
+
+test('fixed scene camera fits all vessel sprites without clipping and aligns revealed glasses',()=>{const run=harness();for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');const result=JSON.parse(run('JSON.stringify((()=>{const camera=sceneCamera(false),inside=(x,y)=>x*camera.scale+camera.x>=0&&x*camera.scale+camera.x<=W&&y*camera.scale+camera.y>=0&&y*camera.scale+camera.y<=H;let n=0;for(const water of [0,160])for(let j=0;j<=100;j++){const s=displayBottle({tilt:j/100,water}),p=s.p;for(const x of [0,p.w])for(const y of [0,p.h]){const a=x-p.anchor[0]*p.w,b=y-p.anchor[1]*p.h;if(!inside(s.m.x+a*Math.cos(s.angle)-b*Math.sin(s.angle),s.m.y+a*Math.sin(s.angle)+b*Math.cos(s.angle)))return {ok:false,water,j};n++;}}const g=glass(0),p=profileFor(g);for(const x of [g.x-g.width*p.scale/2,g.x+g.width*p.scale/2])for(const y of [RIM-p.h*p.top,RIM+p.h*(1-p.top)])if(!inside(x,y))return {ok:false,glass:true};const v=sceneCamera(true),aligned=[-150,150].map(d=>(300+d/v.scale)*v.scale+v.x);return {ok:true,n,aligned}})())'));assert.ok(result.ok,glass+'/'+bottle+' '+JSON.stringify(result));assert.equal(result.n,808);assert.ok(Math.abs(result.aligned[0]-150)<1e-9&&Math.abs(result.aligned[1]-450)<1e-9);}});
+
+test('both liquid styles distinguish blue and red for both player contexts',()=>{const run=harness();for(const style of ['watercolor','luminous']){run('localLiquidStyle='+JSON.stringify(style)+';fresh()');const a=run('liquidMaterial(state,0).base'),b=run('liquidMaterial(state,1).base');assert.notEqual(a,b);assert.ok(parseInt(a.slice(5,7),16)>parseInt(a.slice(1,3),16));assert.ok(parseInt(b.slice(1,3),16)>parseInt(b.slice(5,7),16));run('state.turn.player=1');assert.equal(run('liquidMaterial().base'),b);}});
+
+// Prototype selection is presentation-only: same rules, saved state and scoring.
+test('experimental luminous materials leave local transfer and checkpoint invariant',()=>{const run=harness();let baseline;for(const v of ['baseline','A','B','C']){run('luminousPrototype='+JSON.stringify(v)+';localLiquidStyle="luminous";fresh()');assert.equal(run('experimentalLuminous()'),v!=='baseline');runTurn(run,200);const result=run('JSON.stringify(makeCheckpoint(state))');if(baseline)assert.equal(result,baseline);else baseline=result;assert.equal(run('emissionPalette(0).light'),'#20caff');assert.equal(run('emissionPalette(1).light'),'#ff4961');}run('localLiquidStyle="watercolor";fresh()');assert.equal(run('experimentalLuminous()'),false);});
+
+// Owner-requested restoration: default classic halo material, never experimental night stage.
+test('approved current glow is the default and does not enable the rejected night stage',()=>{const run=harness();assert.equal(run('luminousPrototype'),'current');run('localLiquidStyle="luminous";fresh()');assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
+
+ test('flow light is bounded, fades with age, and activates with agitation',()=>{const run=harness();assert.ok(run('flowLight(0,1,.3)')>run('flowLight(.5,1,.3)'));assert.equal(run('flowLight(0,0,.3)'),.065);for(const motion of [0,.5,1])for(let i=0;i<120;i++){const p=JSON.parse(run('JSON.stringify(flowParticle('+i+',5,'+motion+',1))'));assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&p.alpha>=0&&p.alpha<=1&&p.size>0);}run('luminousPrototype="flow";localLiquidStyle="luminous";fresh()');assert.equal(run('flowLuminous()'),true);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('experimentalLuminous()'),false);});
+
+ test('coherent current traces are bounded and deterministic; renderer keeps scoring and privacy',()=>{const run=harness();assert.equal(run('luminousPrototype'),'current');for(const impact of [0,.5,1])for(let i=0;i<40;i++){const expr='JSON.stringify(currentTrace('+((i+.5)/40)+','+((i*17%40+.5)/40)+',3.5,'+impact+'))',a=run(expr);assert.equal(a,run(expr));for(const p of JSON.parse(a))assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);}run('luminousPrototype="current";localLiquidStyle="luminous";fresh()');assert.equal(run('currentLuminous()'),true);assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('publicGame(state).pours[0][0]'),null);});

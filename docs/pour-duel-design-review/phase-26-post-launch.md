@@ -1,0 +1,17 @@
+# Phase 26 — Post-launch acceptance (2026-12-15 IST)
+
+Baseline: main 9b9337fbc66d9a500eea99ed01686bc11b6894ac, PR #161 head 61f8730963f56e420b1fdfd5856058c920fa06d6.
+- PASS: PR #161 merged by owner; preview validation run 49423003007 all eight jobs passed.
+- PASS: deployment run 49424056032 build, Pages deploy and real published-site WSS smoke passed.
+- PASS: downloaded preview artifact 16825675535 SHA-256 a5bc756712d30c27782e9f58a6a1da48ed95d783c7e78c0391672c282ba11bc5; result.json reports 338 packets, Chromium/Firefox, 3 rounds, 6 turns, final 1–2, reconnect, redaction, third-seat and origin rejection, rematch. Preview HTML intercepted; WSS real.
+- PASS: downloaded production artifact 16824409824 SHA-256 6fba10f4683000caf6bebac8079b874b006592ee3a7e12b170a7d5d5b96d1d87; 344 packets, publishedSite true, same browsers and checks. Existing production smoke verifies crown and paper byte equality. Crown main blob b51fd40b1e1ddf146be26404577593449474485f.
+- PARTIAL: older run 49422209325 Chromium cancelled during browser installation, latest head superseded with successful Chromium. Historical runs not exhaustively inspected.
+- PARTIAL: inspected actual production room and mobile final screenshots. Large unused canvas, repeated score, and half-width single action at mobile; final button above reveal. Changed result ordering, compact final canvas, full-width action and redundant hint/detail visibility; new regression tests pending CI. No artwork replaced.
+- PARTIAL: parameterized real preview WSS 2/3/5/7/9 rounds, independent Chromium vs Firefox/WebKit processes, peer-specific final-state comparison, wire payload counts/bytes, extended production asset equality. New checks require successful execution; existing release smoke is only 3 rounds.
+- PARTIAL: ten-width initial DOM checks and 390px final hierarchy check; not every state at every width. Evidence captures trimmed to viewport size/DPR1; retain dedicated settled screenshots. Existing three browser archives were ~188 MB combined.
+- BLOCKED: fresh direct live fetch from local execution environment (DNS); existing production CI is independently downloaded evidence, not a new direct test.
+- BLOCKED/PARTIAL: account CPU/memory/storage billing, concurrency benchmarks, physical device checks, actual frame timing/recordings, all disconnect/reconnect phases, both winners/draw/overflow public fixtures, expired room and duplicate-tab tests. No certification.
+- PARTIAL: Cloudflare guidance https://developers.cloudflare.com/durable-objects/best-practices/websockets/ and https://developers.cloudflare.com/durable-objects/platform/pricing/ recommends hibernating WebSockets. Existing Worker uses acceptWebSocket, but active 50ms interval broadcasts to two peers and checkpoints every second; these are theoretical maxima of 40 outbound state messages/sec per playing room and one periodic save/sec, not measured cost. Do not claim free-tier capacity without actual metrics. 
+- PARTIAL: challenge reference https://www.youtube.com/watch?v=7Bu_rnZc4R8 and https://app.recesscleveland.com/games/cone-pour distinguish separate vessels from shared-cup overflow challenges; keep blind amounts, simultaneous reveal, no accounts. Direct Instagram/TikTok review and keyword volume revalidation outstanding.
+- BLOCKED: new artwork approval before any replacement. No changes to crown or vessels.
+- New branch is explicitly allowlisted for preview Worker deploy, in addition to original trusted branch; same-repository check retained. Owner merges only after evidence review.
