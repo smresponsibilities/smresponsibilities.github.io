@@ -197,11 +197,11 @@ test('reduced motion removes animated waves; visual state resets between private
  assert.equal(run('surfaceVisual.key'),'');assert.equal(run('surfaceVisual.spillAt'),null);
 });
 
-test('sprite-calibrated wet tracks deposit actual excess at the base and clear after settling',()=>{
+test('sprite-calibrated film deposit actual excess at the base and clear after settling',()=>{
  const run=harness();
  const cases=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[-1,1].map(side=>{
   const g={x:300,width:110,style},c=glassCalibration(g);
-  return {style,side,c,points:Array.from({length:25},(_,i)=>rivuletPoint(g,side,0,i/24)),radius:exteriorRadius(g,c.rimCy)};
+  return {style,side,c,points:Array.from({length:25},(_,i)=>filmPoint(g,side>0?1:15,i/24)),radius:exteriorRadius(g,c.rimCy)};
  })))`));
  for(const v of cases){assert.ok(v.c.rimRy>0&&v.c.baseRy>0&&v.c.baseCy>v.c.rimCy);
   assert.ok(Math.abs(v.points[0].x-300)<=v.radius+1);
@@ -211,7 +211,7 @@ test('sprite-calibrated wet tracks deposit actual excess at the base and clear a
  run('start();setPour(true);for(let i=0;i<300;i++)step(STEP)');
  const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false))`));
  assert.equal(sample(1000).pool,0);let q;
- for(let i=1;i<=45;i++){run('step(STEP);step(STEP)');q=sample(1000+i*1000/60);if(q.pool>0)assert.ok(q.rivs.some(r=>r.head>=.96));else assert.ok(q.pending>=0);}
+ for(let i=1;i<=45;i++){run('step(STEP);step(STEP)');q=sample(1000+i*1000/60);if(q.pool>0)assert.ok(q.film.arrived);else assert.ok(q.pending>=0);}
  assert.ok(q.pool>0&&q.pool<=q.missed);
  run('setPour(false)');const mass=run('JSON.stringify(state.turn)');
  for(let i=1;i<=120;i++)run(`updateSurfaceVisual(${1750+i*1000/60},state.turn,glass(0),null,true,false)`);
@@ -240,19 +240,20 @@ test('online UI key ignores continuous private quantities but retains visible tr
  }
 });
 
-test('overflow curtain broadens with flow, tapers downstream and respects reduced motion',()=>{
- const run=harness();
- for(const strength of [.03,.15,.4,.8,1]){
-  const base=run(`spillCurtainWidth(${strength},0,0,true)`);
-  assert.ok(base>0);
-  assert.ok(run(`spillCurtainWidth(${strength},1,0,true)`)<base);
-  for(let j=0;j<20;j++){
-   const t=j/20;
-   assert.equal(run(`spillCurtainWidth(${strength},0,${t},true)`),base);
-   assert.ok(run(`spillCurtainWidth(${strength},.5,${t},false)`)>0);
-  }
+test('film grid conserves excess, responds to flow and never invents water',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<300;i++)step(STEP);updateSurfaceVisual(1000,state.turn,glass(0),null,true,false)');
+ assert.equal(run('surfaceVisual.film.body.length'),768);
+ assert.equal(run('surfaceVisual.pool'),0);
+ for(let i=1;i<=90;i++){
+  run('step(STEP);updateSurfaceVisual('+ (1000+i*1000/120)+',state.turn,glass(0),null,true,false)');
+  assert.ok(run('Math.abs(surfaceVisual.pending+surfaceVisual.pool-state.turn.missed)<1e-8'));
+  assert.ok(run('surfaceVisual.film.body.every(v=>v>=0&&Number.isFinite(v))'));
  }
- assert.ok(run('spillCurtainWidth(1,0,0,true)')>run('spillCurtainWidth(.15,0,0,true)'));
+ assert.ok(run('surfaceVisual.film.weights.filter(v=>v>0).length')>3);
+ assert.ok(run('surfaceVisual.film.arrived'));
+ run('setPour(false)');for(let i=91;i<=330;i++)run('updateSurfaceVisual('+(1000+i*1000/120)+',state.turn,glass(0),null,true,false)');
+ assert.equal(run('surfaceVisual.pending'),0);assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
+ assert.equal(run('surfaceAnimationActive()'),false);
 });
 
 test('hybrid transport conserves authoritative volume and lands before puddle deposition across 36 vessel pairs',()=>{
@@ -267,9 +268,9 @@ test('hybrid transport conserves authoritative volume and lands before puddle de
     step(STEP);now+=1000/120;
     const g=glass(0),t=state.turn,jet=updateStreamVisual(now,displayBottle(t),g,t,true,false),q=updateSurfaceVisual(now,t,g,jet,true,false);
     peak=Math.max(peak,streamVisual.count);
-    if(q.rivs.some(r=>r.head>=.96)&&arrival<0)arrival=i;
+    if(q.film.arrived&&arrival<0)arrival=i;
     if(q.pool>0&&firstPool<0)firstPool=i;
-    ok=ok&&t.water+t.caught+t.missed===160&&Number.isFinite(q.pool)&&q.pool>=0&&q.pool<=t.missed+.001;
+    ok=ok&&t.water+t.caught+t.missed===160&&Number.isFinite(q.pool)&&q.pool>=0&&q.pool<=t.missed+.001&&Math.abs(q.pool+q.pending-t.missed)<1e-8;
    }
    results.push({style,bottle,peak,arrival,firstPool,ok,settled:!streamVisual.count&&!streamVisual.last&&!surfaceAnimationActive(),pool:surfaceVisual.pool,missed:state.turn.missed});
   }return results;
