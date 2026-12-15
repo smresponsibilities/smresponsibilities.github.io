@@ -566,7 +566,7 @@ function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,w
 function fresh(moving=state?.moving??false,glassStyle=state?.glassStyle??'tapered',bottleStyle=state?.bottleStyle??'slender',totalRounds=state?.totalRounds??TOTAL_ROUNDS){if(!validRounds(totalRounds))throw Error('Invalid round count');state={blind:4,totalRounds,pours:Array.from({length:totalRounds},()=>[null,null]),bottleStyle:["slender","bulb","angular","teardrop","prism","flask"].includes(bottleStyle)?bottleStyle:'slender',glassStyle:Object.hasOwn(GLASS_PROFILES,glassStyle)?glassStyle:'tapered',moving:false,scores:[0,0],wins:[0,0],roundResults:Array.from({length:totalRounds},()=>[null,null]),round:0,order:0,turn:newTurn(0,0),finished:false};keys.clear();dragging=null;accumulator=0;last=0;lastUi=0;$('aim').value='300';sync();}
 function glass(t){const style=state.glassStyle||'tapered';if(!state.moving)return {x:300,width:110,style};const r=state.turn.round;return {x:300+(92+r*25)*Math.sin(t*(1.75+r*.42)+r*.6),width:110-Math.min(r,2)*14,style};}
 function start(){const t=state.turn;if(t.phase!=='ready')return;t.phase='playing';keys.clear();sync();}
-function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;sync();}
+function setPour(v){const t=state.turn;const on=t.phase==='playing'&&v;if(on&&!t.pouring)t.burst++;t.pouring=on;syncPourButton();}
 function next(){if(state.finished){fresh();return;}const t=state.turn;if(t.phase==='ready'){start();return;}if(t.phase!=='result')return;if(state.order===1&&blindWinner(state.pours[t.round])===null){for(let i=0;i<2;i++)state.scores[i]-=state.roundResults[t.round][i];state.pours[t.round]=[null,null];state.roundResults[t.round]=[null,null];state.order=0;state.turn=newTurn(t.round,t.round%2);sync();return;}state.order++;if(state.order===2){state.order=0;state.round++;}if(state.round===state.totalRounds){state.finished=true;sync();return;}const first=state.round%2;state.turn=newTurn(state.round,state.order===0?first:1-first);$('aim').value='300';sync();}
 function winner(values){return values[0]===values[1]?null:values[0]>values[1]?0:1;}
 function blindWinner(amounts){
@@ -597,6 +597,28 @@ function publicGame(g,seat=null){
  return copy;
 }
 function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
+// Keep tap feedback independent of scoreboard, history and vessel DOM updates.
+function syncPourButton(){
+ const t=state.turn,button=$('pour'),can=canControl(),pressed=!!(can&&t.water>0&&(online.active?online.pour:t.pouring));
+ const disabled=!can||t.water===0,label=t.water===0?'Bottle empty':pressed?'Pause pour':'Tap to pour';
+ if(button.disabled!==disabled)button.disabled=disabled;
+ if(button.textContent!==label)button.textContent=label;
+ const aria=String(pressed);if(button.getAttribute?.('aria-pressed')!==aria)button.setAttribute('aria-pressed',aria);
+}
+let onlineUiKey='';
+function onlineSnapshotKey(){
+ const t=state.turn;
+ // Only fields capable of changing visible UI. Hidden or continuously moving
+ // quantities must not cause scoreboard/history rebuilds every socket tick.
+ return JSON.stringify([online.epoch,online.seat,online.connected,online.socket?.readyState,online.pour,online.rtt,
+  state.protocol,state.roomStage,state.round,state.order,state.finished,state.locked,state.ready,state.privatePour,
+  state.pours,state.wins,state.totalRounds,state.bottleCapacity,state.cupCapacity,state.carryBottle,
+  state.glassStyle,state.bottleStyle,selectedLiquidStyle(),t.round,t.player,t.phase,t.water===0]);
+}
+function syncOnlineSnapshot(){
+ const key=onlineSnapshotKey();if(key===onlineUiKey)return false;
+ sync();return true;
+}
 function sync(){
  if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
@@ -619,8 +641,7 @@ function sync(){
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  for(const id of ['remaining','caught','missed'])$(id).textContent='—';
  $('pour-hint').textContent=active?'Tap again to pause. Glass holds '+cupLimit()+' mL. '+(state.carryBottle?'Bottle supply lasts the match. ':'')+'Your pour is private.':'Choose your liquid and vessels before starting.';$('pour-hint').hidden=result||state.finished;
- $('aim').disabled=true;$('pour').disabled=!active||t.water===0;$('pour').textContent=t.water===0?'Bottle empty':(online.active?online.pour:t.pouring)?'Pause pour':'Tap to pour';
- $('pour').setAttribute('aria-pressed',String(online.active?online.pour:t.pouring));
+ $('aim').disabled=true;syncPourButton();
  $('action').disabled=false;const actionLabel=online.active&&state.protocol===2?simActionLabel():state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
  let msg=state.finished?'Match complete':revealed?(w===null?'Round drawn · replay to decide':(w===0?'Blue':'Red')+' wins this round'):result?'Pour locked. '+(online.active?'Next player is up.':'Pass the device.'):active?'Watch your water level. Confirm when ready.':'Your opponent’s amount stays hidden until both confirm.';
  $('target-strip').hidden=true;$('flight-note').hidden=true;
@@ -644,7 +665,7 @@ function sync(){
  $('round-history').textContent=state.pours.filter(q=>q.every(v=>v!==null)).length+' of '+state.totalRounds+' rounds revealed';
  if(online.active&&state.protocol===2)msg=syncSimultaneous(msg);
  msg=syncOnlineControls(msg);if($('message').textContent!==msg)$('message').textContent=msg;
- syncVessels();persistLocal();
+ syncVessels();persistLocal();if(online.active)onlineUiKey=onlineSnapshotKey();else onlineUiKey='';
 }
 function canSeeOwnPour(){const t=state.turn;return t.phase==='playing'&&(!online.active||online.seat===t.player);}
 function cupLimit(g=state){return g.protocol===2?(g.cupCapacity??CAPACITY):CAPACITY;}
@@ -1400,7 +1421,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw(now);lastRenderKey=key;}feedback(now);if(!online.active&&t.water===0&&!$('pour').disabled)syncPourButton();if(online.active&&now-lastUi>=500){syncOnlineSnapshot();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -1450,7 +1471,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;lastRenderKey='';transmitInput(performance.now(),true);sync();}
+function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;syncPourButton();lastRenderKey='';transmitInput(performance.now(),true);}
 function onlineFrame(now,elapsed){
  if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
@@ -1493,10 +1514,8 @@ function syncOnlineControls(msg){
  if(!online.active)return msg;
  const t=state.turn,connected=online.socket?.readyState===1&&online.seat!==null&&online.connected.every(Boolean);
  const can=canControl();
- $('aim').disabled=true;$('pour').disabled=!can||t.water===0;$('reset').disabled=true;
- $('aim').value=String(can?online.aim:t.aim);
- $('pour').textContent=t.water===0?'Bottle empty':(can?online.pour:t.pouring)?'Pause pour':'Tap to pour';
- $('pour').setAttribute('aria-pressed',String(can?online.pour:t.pouring));
+ $('aim').disabled=true;$('reset').disabled=true;
+ $('aim').value=String(can?online.aim:t.aim);syncPourButton();
  if(state.protocol===2){
   const seat=online.seat,stage=state.roomStage;
   $('action').disabled=!connected||(stage==='lobby'||stage==='finished'?seat!==0:stage==='playing'?state.locked[seat]:stage==='reveal'?state.ready[seat]:true);
@@ -1547,7 +1566,7 @@ function connectRoom(action,code){
    if(!turn.pouring&&online.pour&&turn.water===0)online.pour=false;
    visualPrevious=online.revision<0?null:state.turn;visualAt=performance.now();online.revision=m.revision;online.ticket=typeof m.ticket==='string'?m.ticket:'';online.connected=m.connected;state=m.game;
    roomStatus('Room '+code+' · You are Player '+(online.seat+1)+' · '+(m.connected.every(Boolean)?'Both players connected':'Waiting for friend'));
-   sync();
+   syncOnlineSnapshot();
   });
   socket.addEventListener('close',e=>{
    if(online.socket!==socket||online.epoch!==epoch||!online.active)return;
