@@ -719,16 +719,16 @@ function liquidInGlass(t,g,fx){
  const poly=glassShape(g),y=glassPlane(g,t.caught),geo=projectGlassVolume(g,fx?.geo??glassSurfaceGeometry(poly,ratio,y,fx?.surfaceState));
  paintWaterVolume(poly,ratio,y,{...fx,geo,glass:true},t.player);paintEllipticalSurface(g,geo,t.player);
 }
-// Normalized visual landmarks estimated from the original six WebP images.
+// Rim/foot landmarks from original WebP images; outer radii sampled from actual alpha >= 80 rows.
 // These are presentation-only: do not modify the canonical interior profiles.
 // rim center/half-height, foot center/half-height/half-width, exterior profile.
 const GLASS_CALIBRATION={
- cylinder:[.072,.069,.918,.072,.442,[[.072,.493],[.22,.488],[.76,.468],[.88,.452],[.918,.442]]],
- tapered:[.074,.071,.923,.069,.300,[[.074,.495],[.22,.437],[.58,.350],[.85,.307],[.923,.300]]],
- faceted:[.072,.068,.925,.068,.356,[[.072,.493],[.22,.462],[.58,.402],[.85,.362],[.925,.356]]],
- fluted:[.067,.061,.930,.064,.397,[[.067,.495],[.25,.466],[.65,.426],[.86,.399],[.930,.397]]],
- coupe:[.063,.060,.925,.070,.325,[[.063,.495],[.13,.485],[.24,.423],[.34,.300],[.42,.147],[.46,.075],[.53,.033],[.78,.032],[.84,.11],[.925,.325]]],
- round:[.065,.061,.932,.062,.280,[[.065,.400],[.16,.432],[.36,.485],[.51,.495],[.69,.448],[.84,.365],[.932,.280]]]
+ cylinder:[.072,.069,.918,.072,.447,[[.072,.493],[.1,.498],[.2,.493],[.4,.482],[.6,.474],[.8,.461],[.9,.454],[.918,.447]]],
+ tapered:[.074,.071,.923,.069,.297,[[.074,.495],[.1,.495],[.2,.470],[.3,.444],[.4,.420],[.5,.396],[.6,.372],[.7,.350],[.8,.327],[.9,.303],[.923,.297]]],
+ faceted:[.072,.068,.925,.068,.372,[[.072,.493],[.1,.497],[.2,.481],[.4,.449],[.6,.420],[.8,.390],[.9,.375],[.925,.372]]],
+ fluted:[.067,.061,.930,.064,.400,[[.067,.495],[.1,.495],[.2,.482],[.4,.457],[.6,.438],[.8,.417],[.9,.406],[.930,.400]]],
+ coupe:[.063,.060,.925,.070,.324,[[.063,.499],[.1,.499],[.2,.476],[.3,.414],[.4,.269],[.5,.069],[.6,.042],[.7,.038],[.8,.052],[.85,.156],[.9,.314],[.925,.324]]],
+ round:[.065,.061,.932,.062,.312,[[.065,.400],[.1,.411],[.2,.440],[.3,.464],[.4,.485],[.5,.497],[.6,.497],[.7,.475],[.8,.426],[.9,.343],[.932,.312]]]
 };
 const glassCalibrationCache=new Map();
 function glassCalibration(g){
@@ -1230,7 +1230,7 @@ function paintSurfaceTransmission(geo,material,luminous){
 function rivuletAngle(side,i){return side>0?[.12,.76,Math.PI-.31][i]:[Math.PI-.12,Math.PI-.76,.31][i];}
 function rivuletPoint(g,side,i,u,strength=0){
  const c=glassCalibration(g),theta=rivuletAngle(side,i),y=c.rimCy+(c.baseCy-c.rimCy)*clamp(u,0,1);
- let radius=exteriorRadius(g,y);
+ let radius=exteriorRadius(g,y)+(i===0?1.35:0);
  // Gravity carries a film off a coupe bowl rather than bending it around the stem.
  if(g.style==='coupe'&&u>.39&&i===0){const bowlY=c.rimCy+(c.baseCy-c.rimCy)*.39;radius=Math.max(radius,exteriorRadius(g,bowlY)*(1-.08*(u-.39)));}
  const ry=glassEllipseRy(g,y),foot=clamp((u-.84)/.16,0,1);
@@ -1259,7 +1259,7 @@ function spillCurtainWidth(strength,u,age,still){return (.7+3.4*Math.sqrt(clamp(
 function spillTrajectory(g,side,u){return rivuletPoint(g,side,0,u);}
 function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true){
  if(amount<=.025)return;const c=glassCalibration(g),m=liquidMaterial(state,player),p=emissionPalette(player),luminous=selectedLiquidStyle()==='luminous';
- const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+22*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+7*v,x=g.x+side*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
+ const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+28*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+7*v,x=g.x+side*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
  ctx.save();const puddleArc=()=>{ctx.beginPath();if(front){ctx.moveTo(x+rx,y);ctx.bezierCurveTo(x+rx*.90,y+ry*.77,x-rx*.30,y+ry*1.09,x-rx,y);}else{ctx.moveTo(x-rx,y);ctx.bezierCurveTo(x-rx*.8,y-ry*.88,x+rx*.21,y-ry*1.05,x+rx,y);}};puddleArc();
  ctx.fillStyle=luminous?p.tint:m.base;ctx.globalAlpha=(luminous?.38:.29)*clamp(amount/2,.35,1);ctx.fill();
  if(!luminous){ctx.globalAlpha=.15;ctx.fillStyle=washPattern(m);ctx.fill();}
@@ -1270,12 +1270,12 @@ function paintRimSpill(g,q,geo){
  const m=liquidMaterial(),p=emissionPalette(state.turn.player),luminous=selectedLiquidStyle()==='luminous',still=reduced.matches,c=glassCalibration(g);
  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
  for(let j=0;j<3;j++){const r=q.rivs[j];if(r.head<=r.tail)continue;
-  const w=spillCurtainWidth(r.flow,0,0,still)*(j===0?1:.76),start=rivuletPoint(g,q.side,j,r.tail,r.flow);
+  const w=spillCurtainWidth(r.flow,0,0,still)*(j===0?1.25:.76),start=rivuletPoint(g,q.side,j,r.tail,r.flow);
   ctx.beginPath();ctx.moveTo(start.x,start.y);
   for(let i=1;i<=12;i++){const u=r.tail+(r.head-r.tail)*i/12,a=rivuletPoint(g,q.side,j,u,r.flow);ctx.lineTo(a.x,a.y);}
-  ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=luminous?.53:.36;ctx.lineWidth=w;ctx.stroke();
+  ctx.strokeStyle=luminous?p.tint:m.dark;ctx.globalAlpha=luminous?.30:.26;ctx.lineWidth=w+1;ctx.stroke();ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=luminous?.58:.44;ctx.lineWidth=w;ctx.stroke();
   ctx.strokeStyle=luminous?p.light:m.light;ctx.globalAlpha=luminous?.62:.52;ctx.lineWidth=Math.max(.65,w*.45);ctx.stroke();
-  if(r.tail===0){const a=rivuletPoint(g,q.side,j,0,r.flow),theta=rivuletAngle(q.side,j);ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,theta-.07,theta+.07);ctx.lineWidth=w*1.35;ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=.50;ctx.stroke();ctx.beginPath();ctx.ellipse(a.x,a.y,w*.9,w*.52,0,0,Math.PI*2);ctx.fillStyle=luminous?p.light:m.light;ctx.globalAlpha=.37;ctx.fill();}
+  if(r.tail===0){const a=rivuletPoint(g,q.side,j,0,r.flow),theta=rivuletAngle(q.side,j);ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,theta-.10,theta+.10);ctx.lineWidth=w*1.35;ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=.50;ctx.stroke();ctx.beginPath();ctx.ellipse(a.x,a.y,w*.9,w*.52,0,0,Math.PI*2);ctx.fillStyle=luminous?p.light:m.light;ctx.globalAlpha=.37;ctx.fill();}
   if(!still&&r.head<.98){const a=rivuletPoint(g,q.side,j,r.head,r.flow);ctx.beginPath();ctx.ellipse(a.x,a.y,w*.61,w*1.04,0,0,Math.PI*2);ctx.globalAlpha=.44;ctx.fillStyle=luminous?p.tint:m.base;ctx.fill();}
  }ctx.restore();
 }
@@ -1300,7 +1300,7 @@ function paintWaterVolume(poly,ratio,surface,fx={slope:0,motion:0,time:0},player
  if(luminous&&currentLuminous()){paintCurrentVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&flowLuminous()){paintFlowVolume(polygon(wet),wet,geo,fx,player);finish();return;}
  if(luminous&&experimentalLuminous()){paintExperimentalVolume(polygon(wet),wet,geo,fx,player);finish();return;}
- ctx.save();if(luminous)ctx.clip(polygon(poly));
+ ctx.save();if(luminous||!fx.glass)ctx.clip(polygon(poly));
  const grad=cachedVolumeGradient('water:'+player+':'+selectedLiquidStyle(),0,y,0,Math.max(y+1,bottom),[0,material.light,.5,material.base,1,material.dark]);grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
  ctx.fillStyle=grad;ctx.globalAlpha=luminous?.86:.76;const fill=polygon(wet);ctx.fill(fill);if(luminous)paintLuminousBloom(fill,poly,y,bottom,material,fx.motion,fx.time);
  if(!luminous){ctx.globalAlpha=.34;ctx.fillStyle=washPattern(material);ctx.fill(fill);}
@@ -1323,9 +1323,9 @@ function jetPoint(s,u){return {x:s.start.x+s.dx*u,y:s.start.y+s.v*u+s.acc*u*u};}
 // Fixed presentation-only pools. Every airborne sample is advected; stopping
 // emission never freezes a parabola or pins a shrinking strand to the surface.
 const MAX_JET=36,MAX_JET_DROPS=16,JET_G=1620,JET_INTERVAL=.012;
-const jetNodes=Array.from({length:MAX_JET},()=>({active:false,x:0,y:0,vx:0,vy:0,v0:1,r0:0,age:0,burst:0,serial:0}));
+const jetNodes=Array.from({length:MAX_JET},()=>({active:false,x:0,y:0,vx:0,vy:0,v0:1,r0:0,age:0,burst:0,serial:0,releasedAt:null}));
 const jetDrops=Array.from({length:MAX_JET_DROPS},()=>({active:false,x:0,y:0,vx:0,vy:0,r:0,age:0}));
-const jetOrder=new Int16Array(MAX_JET),jetX=new Float32Array(MAX_JET),jetY=new Float32Array(MAX_JET),jetNX=new Float32Array(MAX_JET),jetNY=new Float32Array(MAX_JET),jetR=new Float32Array(MAX_JET);
+const jetOrder=new Int16Array(MAX_JET),jetX=new Float32Array(MAX_JET+2),jetY=new Float32Array(MAX_JET+2),jetNX=new Float32Array(MAX_JET+2),jetNY=new Float32Array(MAX_JET+2),jetR=new Float32Array(MAX_JET+2);
 const streamVisual={key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null};
 function streamTurnKey(){const t=state.turn;return [online.active?online.epoch:'local',state.protocol??1,t.round,t.player,state.order,t.phase,state.finished,selectedLiquidStyle()].join(':');}
 function resetStreamVisual(){for(const n of jetNodes)n.active=false;for(const d of jetDrops)d.active=false;Object.assign(streamVisual,{key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null});}
@@ -1343,7 +1343,7 @@ function mouthEmitter(shape,g,t){
 function emitJetNode(e,elapsed=0){
  let n=null;for(let i=0;i<MAX_JET;i++){const k=(streamVisual.head+i)%MAX_JET;if(!jetNodes[k].active){n=jetNodes[k];streamVisual.head=(k+1)%MAX_JET;break;}}
  if(!n)return;
- n.active=true;n.x=e.x+e.vx*elapsed;n.y=e.y+e.vy*elapsed+.5*JET_G*elapsed*elapsed;n.vx=e.vx;n.vy=e.vy+JET_G*elapsed;n.v0=Math.hypot(e.vx,e.vy);n.r0=2.1+2.5*Math.sqrt(e.strength);n.age=elapsed;n.burst=streamVisual.burst;n.serial=++streamVisual.serial;
+ n.active=true;n.x=e.x+e.vx*elapsed;n.y=e.y+e.vy*elapsed+.5*JET_G*elapsed*elapsed;n.vx=e.vx;n.vy=e.vy+JET_G*elapsed;n.v0=Math.hypot(e.vx,e.vy);n.r0=2.1+2.5*Math.sqrt(e.strength);n.age=elapsed;n.burst=streamVisual.burst;n.serial=++streamVisual.serial;n.releasedAt=null;
 }
 function spawnJetDrop(n,index){const d=jetDrops.find(v=>!v.active);if(!d)return;d.active=true;d.x=n.x;d.y=n.y;d.vx=n.vx+(index-1)*7;d.vy=n.vy+index*12;d.r=1.4+index*.23;d.age=0;}
 function advanceJetNodes(dt,surface,g){
@@ -1362,7 +1362,7 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
  if(reduced.matches&&!flowing){resetStreamVisual();return null;}
  if(flowing&&!v.flowing){v.burst++;v.stoppedAt=null;v.emit=JET_INTERVAL;}
  if(!flowing&&v.flowing){
-  v.stoppedAt=now;v.emit=0;v.bead=reduced.matches?0:1;
+  v.stoppedAt=now;v.emit=0;v.bead=reduced.matches?0:1;for(const n of jetNodes)if(n.active&&n.burst===v.burst)n.releasedAt=now;
   // Pinch off only the last few samples; the rest of the jet is still falling.
   if(!reduced.matches){let count=0;for(let k=0;k<MAX_JET&&count<3;k++){const n=jetNodes[(v.head-1-k+MAX_JET)%MAX_JET];if(n.active&&n.burst===v.burst){spawnJetDrop(n,count++);n.active=false;}}}
  }
@@ -1385,16 +1385,23 @@ function updateStreamVisual(now,shape,g,t,own,revealed){
 function jetRadius(n){return clamp(n.r0*Math.sqrt(n.v0/Math.max(n.v0,Math.hypot(n.vx,n.vy))),1.35,4.8);}
 function paintJetGroup(from,to,material,light,edge,luminous){
  const v=streamVisual,len=to-from;if(len<1)return;
- for(let i=from;i<to;i++){const n=jetNodes[jetOrder[i]],a=jetNodes[jetOrder[Math.max(from,i-1)]],b=jetNodes[jetOrder[Math.min(to-1,i+1)]];
-  let dx=b.x-a.x,dy=b.y-a.y;if(len===1||Math.hypot(dx,dy)<.01){dx=-n.vx;dy=-n.vy;}const d=Math.hypot(dx,dy)||1;
-  jetX[i]=n.x;jetY[i]=n.y;jetNX[i]=-dy/d;jetNY[i]=dx/d;jetR[i]=jetRadius(n)*(reduced.matches?1:1+.06*Math.sin(n.age*48));
+ const oldest=jetNodes[jetOrder[from]],newest=jetNodes[jetOrder[to-1]],connected=v.flowing&&oldest.burst===v.burst;
+ // Detached tail pinches into small advected beads, not a stationary upright spike.
+ if(oldest.releasedAt!==null&&v.now-oldest.releasedAt>=55){
+  const stride=Math.max(1,Math.ceil(len/3));for(let i=from;i<to;i+=stride){const n=jetNodes[jetOrder[i]],r=Math.min(1.9,jetRadius(n)*.65);ctx.beginPath();ctx.ellipse(n.x,n.y,r,r*1.65,Math.atan2(-n.vx,n.vy),0,Math.PI*2);ctx.fillStyle=material;ctx.globalAlpha=luminous?.57:.45;ctx.fill();ctx.strokeStyle=edge;ctx.globalAlpha=.35;ctx.lineWidth=.6;ctx.stroke();}return;
  }
- ctx.beginPath();
- if(len===1){ctx.ellipse(jetX[from],jetY[from],jetR[from],jetR[from]*1.35,0,0,Math.PI*2);}
- else{for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i],y=jetY[i]+jetNY[i]*jetR[i];if(i===from)ctx.moveTo(x,y);else ctx.lineTo(x,y);}for(let i=to-1;i>=from;i--)ctx.lineTo(jetX[i]-jetNX[i]*jetR[i],jetY[i]-jetNY[i]*jetR[i]);ctx.closePath();}
- ctx.fillStyle=material;ctx.globalAlpha=luminous?.52:.40;ctx.fill();
- ctx.strokeStyle=edge;ctx.lineWidth=.8;ctx.globalAlpha=luminous?.26:.32;ctx.stroke();
- if(len>2){ctx.strokeStyle=light;ctx.beginPath();for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i]*.42,y=jetY[i]+jetNY[i]*jetR[i]*.42;if(i===from||(i-from)%5===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.globalAlpha=luminous?.60:.42;ctx.lineWidth=.9;ctx.stroke();}
+ let count=0;
+ // Bridge only the final sub-emission interval of a connected jet. The gap is
+ // bounded by the actual falling sample's velocity; never pin a stopped tail.
+ const surface=v.emitter.end.y,gap=surface-oldest.y;
+ if(connected&&gap>0&&gap<=oldest.vy*JET_INTERVAL+3){jetX[count]=oldest.x+oldest.vx*gap/Math.max(1,oldest.vy);jetY[count]=surface;jetR[count++]=jetRadius(oldest);}
+ for(let i=from;i<to;i++){const n=jetNodes[jetOrder[i]];jetX[count]=n.x;jetY[count]=n.y;jetR[count++]=jetRadius(n)*(reduced.matches?1:1+.06*Math.sin(n.age*48));}
+ if(connected&&Math.hypot(newest.x-v.emitter.x,newest.y-v.emitter.y)<16){jetX[count]=v.emitter.x;jetY[count]=v.emitter.y;jetR[count++]=newest.r0;}
+ for(let i=0;i<count;i++){const a=Math.max(0,i-1),b=Math.min(count-1,i+1);let dx=jetX[b]-jetX[a],dy=jetY[b]-jetY[a];if(Math.hypot(dx,dy)<.01){dx=-oldest.vx;dy=-oldest.vy;}const d=Math.hypot(dx,dy)||1;jetNX[i]=-dy/d;jetNY[i]=dx/d;}
+ ctx.beginPath();if(count===1){ctx.ellipse(jetX[0],jetY[0],jetR[0],jetR[0]*1.35,0,0,Math.PI*2);}
+ else{for(let i=0;i<count;i++){const x=jetX[i]+jetNX[i]*jetR[i],y=jetY[i]+jetNY[i]*jetR[i];if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}for(let i=count-1;i>=0;i--)ctx.lineTo(jetX[i]-jetNX[i]*jetR[i],jetY[i]-jetNY[i]*jetR[i]);ctx.closePath();}
+ ctx.fillStyle=material;ctx.globalAlpha=luminous?.52:.40;ctx.fill();ctx.strokeStyle=edge;ctx.lineWidth=.8;ctx.globalAlpha=luminous?.26:.32;ctx.stroke();
+ if(count>2){ctx.strokeStyle=light;ctx.beginPath();for(let i=0;i<count;i++){const x=jetX[i]+jetNX[i]*jetR[i]*.42,y=jetY[i]+jetNY[i]*jetR[i]*.42;if(i===0||i%5===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.globalAlpha=luminous?.60:.42;ctx.lineWidth=.9;ctx.stroke();}
 }
 function paintPourStream(s,now=0,geo){
  if(!s)return;const v=streamVisual,m=liquidMaterial(),p=emissionPalette(state.turn.player),lum=selectedLiquidStyle()==='luminous',body=lum?p.tint:m.base,light=lum?p.light:m.light;
