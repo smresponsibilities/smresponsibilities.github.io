@@ -1266,13 +1266,13 @@ function ribbonSamples(s,time,still=false){
  }
  return points;
 }
-function paintImpact(s,time,still){
+function paintImpact(s,time,still,geo){
  if(!s||s.progress>=1)return;
  const g=glass(0),surface=s.end.y,bottom=Math.max(...glassShape(g).map(v=>v.y));
  if(surface>=bottom-3)return;
  const strength=1-s.progress,material=liquidMaterial(),span=Math.max(0,Math.min(17,glassHalfWidth(g,surface)*.75));
  if(span<2)return;
- ctx.save();ctx.clip(polygon(glassShape(g)));
+ ctx.save();ctx.clip(polygon(glassShape(g)));if(geo?.wet?.length>=3)ctx.clip(polygon(geo.wet));
  if(experimentalLuminous()||flowLuminous()){
   const p=emissionPalette(state.turn.player);ctx.globalCompositeOperation='screen';
   emissionLobe(s.end.x,surface+2,Math.max(2,span*.8),5,p,.74*strength,0,.74);
@@ -1282,7 +1282,7 @@ function paintImpact(s,time,still){
  // Waves are part of the liquid mask, not separate ellipse rings.
  ctx.restore();
 }
-function paintPourStream(s,now=0){
+function paintPourStream(s,now=0,geo){
  if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',k=s.progress,time=now/1000;
  const points=ribbonSamples(s,time,reduced.matches);
  const ribbon=new Path2D();ribbon.moveTo(points[0].x-points[0].w,points[0].y);
@@ -1326,7 +1326,7 @@ function paintPourStream(s,now=0){
  };
  ctx.save();ctx.beginPath();ctx.rect(0,0,W,RIM+2);ctx.clip();paint();ctx.restore();
  ctx.save();ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.rect(0,RIM+2,W,H-RIM-2);ctx.clip();paint();ctx.restore();
- paintImpact(s,time,reduced.matches);
+ paintImpact(s,time,reduced.matches,geo);
 }
 // Fixed camera envelopes: no zoom jumps when tapping, no changes to physics or privacy.
 function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
@@ -1350,7 +1350,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
    if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial(state,i).edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
  }else if(stream){
-  paintPourStream(stream,now);paintGlassFront(g);
+  paintPourStream(stream,now,geo);paintGlassFront(g);
  }
  ctx.restore();
 }
