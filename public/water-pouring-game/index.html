@@ -1156,7 +1156,111 @@ function liquidSurfaceGeometry(poly,ratio,slope=0,surface){
  return {y,min,max,center,slope,wet:clipBelow(transformed,y).map(unshift)};
 }
 // Renderer-local wave packets and overflow film. Never serialized or scored.
-function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1,pool:0,rivs:Array.from({length:3},()=>({head:0,tail:0,wet:0,flow:0})),pending:0};}
+// Conservative visual transport on a 32-sector x 24-row cylindrical film.
+// Amounts are presentation-only mL, sourced exclusively from scored excess.
+const FILM_A=32,FILM_Z=24,FILM_N=FILM_A*FILM_Z,FILM_DA=2*Math.PI/FILM_A;
+const filmSin=Float64Array.from({length:FILM_A},(_,i)=>Math.sin(i*FILM_DA)),filmCos=Float64Array.from({length:FILM_A},(_,i)=>Math.cos(i*FILM_DA));
+function newFilm(){return {rim:new Float64Array(FILM_A),body:new Float64Array(FILM_N),wet:new Float32Array(FILM_A),weights:new Float64Array(FILM_A),land:new Float64Array(FILM_A),arrived:false};}
+function filmPoint(g,a,u){
+ const c=glassCalibration(g),y=c.rimCy+(c.baseCy-c.rimCy)*u,theta=a*FILM_DA;
+ let radius=exteriorRadius(g,y)+.7;
+ // A shallow coupe bowl releases liquid below its returning wall.
+ if(g.style==='coupe'&&u>.39){const bowlY=c.rimCy+(c.baseCy-c.rimCy)*.39;radius=Math.max(radius,exteriorRadius(g,bowlY)*(1-.08*(u-.39)));}
+ const r0=exteriorRadius(g,c.rimCy),ry=c.rimRy+(c.baseRy-c.rimRy)*u;
+ return {x:g.x+radius*Math.cos(theta),y:y+ry*Math.sin(theta)};
+}
+function filmWeights(q,g,now){const f=q.film,w=f.weights,primary=q.side>0?.36:Math.PI-.36,hit=(q.hit-.5)*2;let total=0;
+ for(let a=0;a<FILM_A;a++){const theta=a*FILM_DA,dist=Math.cos(theta-primary),wave=reduced.matches?0:Math.sin(theta*3-now*.008)*q.drive*.16;
+  // Wetting memory, impact-biased crests and facet/flute channels.
+  const texture=g.style==='faceted'?.12*Math.cos(theta*8):g.style==='fluted'?.16*Math.cos(theta*12):0;
+  const crest=.72*dist+.25*filmSin[a]+.22*hit*filmCos[a]+wave+texture+.18*f.wet[a];
+  const value=Math.max(0,crest-(.56-.38*q.spill));w[a]=value*value;total+=w[a];}
+ if(total<=0){w[q.side>0?2:14]=1;total=1;}return total;
+}
+function stepFilm(q,g,dt,full,excess,now){
+ const f=q.film;if(!full)return;
+ if(excess>0){const sum=filmWeights(q,g,now);for(let a=0;a<FILM_A;a++)f.rim[a]+=excess*f.weights[a]/sum;}
+ if(q.spillAt===null)return;
+ const c=glassCalibration(g),span=Math.max(20,c.baseCy-c.rimCy),steps=Math.max(1,Math.min(120,Math.ceil(dt*120))),h=dt/steps;
+ for(let k=0;k<steps;k++){
+  // Downward conservative upwind flux; bottom flux alone feeds the table.
+  for(let z=FILM_Z-1;z>=0;z--){const row=z*FILM_A,velocity=(115+80*Math.sqrt((z+.5)/FILM_Z)+35*q.spill)*FILM_Z/span,frac=Math.min(.86,velocity*h);
+   for(let a=0;a<FILM_A;a++){const i=row+a,v=f.body[i]*frac;f.body[i]-=v;if(z===FILM_Z-1){q.pool+=v;f.land[a]+=v;if(v>0)f.arrived=true;}else f.body[i+FILM_A]+=v;}
+   // Symmetric lateral transfer: no new mass, no negative cells.
+   const mix=Math.min(.12,h*(g.style==='faceted'||g.style==='fluted'?1.4:3.8));
+   for(let a=0;a<FILM_A;a++){const i=row+a,j=row+(a+1)%FILM_A,d=(f.body[i]-f.body[j])*mix;f.body[i]-=d;f.body[j]+=d;}
+  }
+  for(let a=0;a<FILM_A;a++){const v=f.rim[a]*(1-Math.exp(-h*32));f.rim[a]-=v;f.body[a]+=v;f.wet[a]=Math.min(1,f.wet[a]*Math.exp(-h*.4)+v*.25);}
+ }
+ let pending=0;for(const v of f.rim)pending+=v;for(const v of f.body)pending+=v;q.pending=pending;
+ // Absorb only sub-visible numerical residue after actual arrival and release.
+ if(excess===0&&q.wetAt!==null&&now-q.wetAt>450&&f.arrived&&pending<.018){q.pool+=pending;f.rim.fill(0);f.body.fill(0);q.pending=0;q.spill=0;q.spillAt=null;q.wetAt=null;}
+ // Exact final visual accounting; correction is floating-point roundoff only.
+ if(q.pending===0&&f.arrived)q.pool=q.missed+excess;
+}
+function filmThickness(f,a,z){return f.body[z*FILM_A+((a+FILM_A)%FILM_A)];}
+function filmPaintPoint(g,a,u,mass){const b=filmPoint(g,a,u),theta=a*FILM_DA;
+ // The visible silhouette swells slightly with the sheet thickness; no
+ // launch or diagonal flap. Projection remains anchored to the sprite.
+ const offset=Math.min(4.2,Math.sqrt(Math.max(0,mass))*8)*Math.pow(Math.abs(Math.cos(theta)),8);
+ b.x+=Math.cos(theta)*offset;return b;
+}
+function paintFilmCrest(g,q,front){if(!q||q.spillAt===null)return;
+ const f=q.film,c=glassCalibration(g),m=liquidMaterial(),p=emissionPalette(state.turn.player),lum=selectedLiquidStyle()==='luminous',rx=exteriorRadius(g,c.rimCy);
+ const massAt=a=>{const i=(a+FILM_A)%FILM_A;return f.rim[i]+f.body[i]*.65;};
+ const first=front?0:16,last=front?16:32;ctx.save();ctx.lineJoin='round';
+ // Merge neighboring sectors into one continuous folded meniscus.
+ let a=first;while(a<=last){while(a<=last&&massAt(a)<.003)a++;if(a>last)break;const lo=a;while(a<=last&&massAt(a)>=.003)a++;const hi=a-1;
+  const edge=(i,inner)=>{const t=i*FILM_DA,mass=massAt(Math.round(i)),bulge=Math.min(4.5,.45+Math.sqrt(mass)*10),depth=1.8+Math.min(6,Math.sqrt(mass)*10);return {x:g.x+(rx+(inner?-5.2:1.8))*Math.cos(t),y:c.rimCy+(c.rimRy+(inner?-1.1:.2))*Math.sin(t)+(inner?-bulge:depth)};};
+  ctx.beginPath();for(let i=lo;i<=hi+1;i++){const b=edge(i-.5,true);if(i===lo)ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}for(let i=hi+1;i>=lo;i--){const b=edge(i-.5,false);ctx.lineTo(b.x,b.y);}ctx.closePath();
+  ctx.fillStyle=lum?p.tint:m.base;ctx.globalAlpha=lum?.63:.53;ctx.fill();
+  ctx.beginPath();for(let i=lo;i<=hi+1;i++){const b=edge(i-.5,true);if(i===lo)ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}ctx.strokeStyle=lum?p.light:m.light;ctx.globalAlpha=.72;ctx.lineWidth=1.15;ctx.stroke();
+ }ctx.restore();
+}
+// Extract a connected wet-region boundary from the two visible half-walls.
+// Per-row interpolation smooths the discrete angular cells into a sheet.
+const filmL=new Float32Array(FILM_Z+1),filmR=new Float32Array(FILM_Z+1),filmM=new Float32Array(FILM_Z+1);
+function paintFilmBand(g,q,from,to,threshold,body,edge,alpha,highlight){
+ const f=q.film;let z=0;
+ while(z<FILM_Z){
+  let lo=z,hi=z-1;
+  for(;z<FILM_Z;z++){let a=from;while(a<=to&&filmThickness(f,a,z)<threshold)a++;if(a>to){if(hi>=lo)break;lo=z+1;continue;}let b=to;while(b>a&&filmThickness(f,b,z)<threshold)b--;
+   let sum=0;for(let i=a;i<=b;i++)sum+=filmThickness(f,i,z);const strength=sum/(b-a+1),swell=Math.min(.65,.22+Math.sqrt(strength)*1.35);
+   filmL[z]=a-swell;filmR[z]=b+swell;filmM[z]=strength;hi=z;
+  }
+  if(hi<lo)continue;
+  filmL[hi+1]=filmL[hi];filmR[hi+1]=filmR[hi];filmM[hi+1]=filmM[hi];
+  ctx.beginPath();for(let j=lo;j<=hi+1;j++){const b=filmPaintPoint(g,filmL[j],j/FILM_Z,filmM[j]);if(j===lo)ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}for(let j=hi+1;j>=lo;j--){const b=filmPaintPoint(g,filmR[j],j/FILM_Z,filmM[j]);ctx.lineTo(b.x,b.y);}ctx.closePath();ctx.globalAlpha=alpha;ctx.fillStyle=body;ctx.fill();
+  // Only the thick outer regions get an edge. No vertical grid lines.
+  if(highlight){ctx.strokeStyle=edge;ctx.globalAlpha=.23;ctx.lineWidth=.65;ctx.stroke();
+   ctx.beginPath();for(let j=lo;j<=hi+1;j++){const a=filmL[j]*.76+filmR[j]*.24,b=filmPaintPoint(g,a,j/FILM_Z,filmM[j]);if(j===lo||(!reduced.matches&&((j+Math.floor(q.now/36))%11)<4))ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}ctx.strokeStyle=highlight;ctx.globalAlpha=.70;ctx.lineWidth=1.35;ctx.stroke();}
+ }
+}
+// A free edge is visible outside the silhouette when the adjacent wet cells
+// carry enough water. Its width changes down the wall with the film density.
+function paintFilmSilhouette(g,q,side,body,edge,light,lum){
+ const f=q.film,a=side>0?0:16,adj=side>0?1:15,back=side>0?31:17;
+ const mass=z=>{const r=Math.min(z,FILM_Z-1)*FILM_A;return f.body[r+a]+.35*(f.body[r+adj]+f.body[r+back]);};
+ let z=0;while(z<FILM_Z){while(z<FILM_Z&&mass(z)<.008)z++;if(z===FILM_Z)break;const lo=z;while(z<FILM_Z&&mass(z)>=.008)z++;const hi=z;
+  const point=(j,outer)=>{const m=mass(j),u=j/FILM_Z,b=filmPoint(g,a,u),wave=reduced.matches?1:1+.14*Math.sin(u*19-q.now*.013),w=Math.min(6.4,.7+Math.sqrt(m)*11)*wave;return {x:b.x+side*(outer?w:-.8),y:b.y};};
+  ctx.beginPath();for(let j=lo;j<=hi;j++){const b=point(j,false);if(j===lo)ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}for(let j=hi;j>=lo;j--){const b=point(j,true);ctx.lineTo(b.x,b.y);}ctx.closePath();ctx.fillStyle=body;ctx.globalAlpha=lum?.48:.43;ctx.fill();
+  ctx.beginPath();for(let j=lo;j<=hi;j++){const b=point(j,true);if(j===lo)ctx.moveTo(b.x,b.y);else ctx.lineTo(b.x,b.y);}ctx.strokeStyle=edge;ctx.globalAlpha=lum?.50:.43;ctx.lineWidth=.75;ctx.stroke();
+  ctx.beginPath();for(let j=lo;j<=hi;j++){const b=point(j,true);const x=b.x-side*1.15;if(j===lo||(!reduced.matches&&(j+Math.floor(q.now/30))%12<4))ctx.moveTo(x,b.y);else ctx.lineTo(x,b.y);}ctx.strokeStyle=light;ctx.globalAlpha=.65;ctx.lineWidth=.9;ctx.stroke();
+ }
+}
+function paintRimSpill(g,q,geo){if(!q||q.spillAt===null||q.caught<cupLimit()-.0001)return;
+ const f=q.film,m=liquidMaterial(),p=emissionPalette(state.turn.player),lum=selectedLiquidStyle()==='luminous',body=lum?p.tint:m.base,edge=lum?p.tint:m.edge,light=lum?p.light:m.highlight;
+ ctx.save();ctx.lineJoin='round';
+ // Broad connected film plus two denser preferential channels. Splitting at
+ // the front midline prevents joining opposite silhouette breaches.
+ for(const [from,to] of [[0,8],[9,16]]){paintFilmBand(g,q,from,to,.003,body,edge,lum?.36:.29,null);paintFilmBand(g,q,from,to,.026,body,edge,lum?.36:.30,light);}
+ paintFilmSilhouette(g,q,-1,body,edge,light,lum);paintFilmSilhouette(g,q,1,body,edge,light,lum);
+ // At the bottom, a small moving wet bead represents the advancing edge of
+ // the film or a newly deposited contact pulse, not additional scored water.
+ if(!reduced.matches&&q.wetAt!==null&&q.now-q.wetAt<160){for(const a of [1,4,12,15]){const v=filmThickness(f,a,FILM_Z-1);if(v<.02)continue;const b=filmPaintPoint(g,a,1,v),k=(q.now*.004+a*.31)%1,r=Math.min(2.6,.6+Math.sqrt(v)*4);ctx.beginPath();ctx.ellipse(b.x+(a<8?1:-1)*k*3,b.y+k*1.5,r*(1+k),r*.46,0,0,Math.PI*2);ctx.globalAlpha=.48*(1-k);ctx.fillStyle=light;ctx.fill();}}
+ ctx.restore();paintFilmCrest(g,q,true);
+}
+function freshSurfaceVisual(){return {key:'',now:null,turnTime:0,caught:0,missed:0,drive:0,hit:.5,packets:[],pulse:-Infinity,kickAt:-Infinity,kick:0,flowing:false,spill:0,spillAt:null,wetAt:null,side:1,pool:0,film:newFilm(),pending:0};}
 let surfaceVisual=freshSurfaceVisual();
 function updateSurfaceVisual(now,t,g,stream,own,revealed){
  const key=streamTurnKey(),v=surfaceVisual,visible=own&&!revealed&&t.phase==='playing'&&(!online.active||online.connected.every(Boolean));
@@ -1174,11 +1278,11 @@ function updateSurfaceVisual(now,t,g,stream,own,revealed){
  else if(strength>.08&&t.caught>0&&now-q.pulse>=125){q.packets.push({at:now,u:q.hit,a:.46+.65*strength});q.pulse=now;}
  q.packets=q.packets.filter(p=>now-p.at<1050).slice(-12);
  const excess=Math.max(0,t.missed-q.missed);
- if(full&&excess>0){if(q.spillAt===null)q.spillAt=now;q.wetAt=now;q.pending+=excess;
+ if(full&&excess>0){if(q.spillAt===null)q.spillAt=now;q.wetAt=now;
   const decay=Math.exp(-Math.max(dt,1/60)*5),rate=excess/Math.max(dt,1/60);
   q.spill=clamp(Math.max(.025,q.spill*decay+rate/(limit/2)*(1-decay)),0,1);
  }else q.spill*=Math.exp(-dt*5);
- stepRivulets(q,g,dt,full,excess,now);
+ stepFilm(q,g,dt,full,excess,now);
  q.now=now;q.turnTime=t.t;q.caught=t.caught;q.missed=t.missed;return q;
 }
 function surfaceAnimationActive(){const q=surfaceVisual;return q.drive>.007||q.packets.length>0||q.spillAt!==null||Math.abs(q.pool-q.missed)>.04||(q.now!==null&&q.now-q.kickAt<950);}
@@ -1227,57 +1331,14 @@ function paintSurfaceTransmission(geo,material,luminous){
  }
 }
 // Fixed wet tracks on the actual exterior, not the interior fill profile.
-function rivuletAngle(side,i){return side>0?[.12,.76,Math.PI-.31][i]:[Math.PI-.12,Math.PI-.76,.31][i];}
-function rivuletPoint(g,side,i,u,strength=0){
- const c=glassCalibration(g),theta=rivuletAngle(side,i),y=c.rimCy+(c.baseCy-c.rimCy)*clamp(u,0,1);
- let radius=exteriorRadius(g,y)+(i===0?1.35:0);
- // Gravity carries a film off a coupe bowl rather than bending it around the stem.
- if(g.style==='coupe'&&u>.39&&i===0){const bowlY=c.rimCy+(c.baseCy-c.rimCy)*.39;radius=Math.max(radius,exteriorRadius(g,bowlY)*(1-.08*(u-.39)));}
- const ry=glassEllipseRy(g,y),foot=clamp((u-.84)/.16,0,1);
- return {x:g.x+radius*Math.cos(theta),y:y+(ry+(c.baseRy-ry)*foot)*Math.sin(theta)};
-}
-function stepRivulets(q,g,dt,full,excess,now){
- const c=glassCalibration(g),span=Math.max(20,c.baseCy-c.rimCy),dry=q.wetAt===null?Infinity:(now-q.wetAt)/1000;
- let arrived=false,active=false;
- for(let i=0;i<3;i++){const r=q.rivs[i],threshold=[0,.18,.55][i],feed=full&&q.spillAt!==null&&(excess>0||dry<.13)&&(i===0||q.spill>threshold||r.wet>.45&&q.spill>threshold*.75);
-  if(feed){if(r.head===0)r.head=.001;r.wet=Math.min(1,r.wet+dt*5);r.tail=0;r.flow+=(Math.max(.025,q.spill)*(i===0?1:i===1?.50:.26)-r.flow)*(1-Math.exp(-dt*12));}
-  else{r.wet*=Math.exp(-dt/.95);r.flow*=Math.exp(-dt*6);}
-  if(feed||r.head>r.tail){const speed=(145+100*Math.sqrt(Math.max(.02,r.flow)))/span;
-   r.head=clamp(r.head+speed*dt,0,1);if(!feed&&dry>.10)r.tail=clamp(r.tail+speed*dt,0,r.head);
-   if(r.head>=.96)arrived=true;
-   if(r.tail>=1){r.head=0;r.tail=0;r.flow=0;}
-   if(r.head>r.tail)active=true;
-  }
- }
- if(arrived&&q.pending>0){const amount=q.pending*(1-Math.exp(-dt*18));q.pool+=amount;q.pending-=amount;}
- if(!active&&q.spillAt!==null&&dry>.13){q.pool+=q.pending;q.pending=0;q.spillAt=null;q.wetAt=null;q.spill=0;}
- if(!full){q.pending=0;q.spill=0;q.spillAt=null;q.wetAt=null;for(const r of q.rivs){r.head=r.tail=r.flow=r.wet=0;}}
- if(q.pending<.04&&q.pool>0){q.pool+=q.pending;q.pending=0;}
- if(q.pending===0&&q.pool>0)q.pool=q.missed+excess;
-}
-function spillCurtainWidth(strength,u,age,still){return (.7+3.4*Math.sqrt(clamp(strength,0,1)))*(.74+.26*Math.exp(-u*3));}
-function spillTrajectory(g,side,u){return rivuletPoint(g,side,0,u);}
-function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true){
+function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true,film=null){
  if(amount<=.025)return;const c=glassCalibration(g),m=liquidMaterial(state,player),p=emissionPalette(player),luminous=selectedLiquidStyle()==='luminous';
- const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+28*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+7*v,x=g.x+side*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
+ let bias=side;if(film){let x=0,n=0;for(let a=0;a<FILM_A;a++){x+=film.land[a]*filmCos[a];n+=film.land[a];}if(n>.001)bias=clamp(x/n,-1,1);}
+ const v=Math.sqrt(clamp(amount/cupLimit(),0,1)),cover=clamp(amount/6,0,1),rx=(c.baseRx*(.22+.78*cover)+40*v)*(reveal?.83:1),ry=c.baseRy*(.40+.60*cover)+10*v,x=g.x+bias*(c.baseRx*.72*(1-cover)+8*v),y=c.baseCy;
  ctx.save();const puddleArc=()=>{ctx.beginPath();if(front){ctx.moveTo(x+rx,y);ctx.bezierCurveTo(x+rx*.90,y+ry*.77,x-rx*.30,y+ry*1.09,x-rx,y);}else{ctx.moveTo(x-rx,y);ctx.bezierCurveTo(x-rx*.8,y-ry*.88,x+rx*.21,y-ry*1.05,x+rx,y);}};puddleArc();
- ctx.fillStyle=luminous?p.tint:m.base;ctx.globalAlpha=(luminous?.38:.29)*clamp(amount/2,.35,1);ctx.fill();
+ ctx.fillStyle=luminous?p.tint:m.base;ctx.globalAlpha=(luminous?.43:.34)*clamp(amount/2,.35,1);ctx.fill();
  if(!luminous){ctx.globalAlpha=.15;ctx.fillStyle=washPattern(m);ctx.fill();}
  puddleArc();ctx.strokeStyle=luminous?p.light:m.dark;ctx.globalAlpha=luminous?.30:.32;ctx.lineWidth=.9;ctx.stroke();ctx.restore();
-}
-function paintRimSpill(g,q,geo){
- if(!q||q.spillAt===null||q.caught<cupLimit()-.0001)return;
- const m=liquidMaterial(),p=emissionPalette(state.turn.player),luminous=selectedLiquidStyle()==='luminous',still=reduced.matches,c=glassCalibration(g);
- ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
- for(let j=0;j<3;j++){const r=q.rivs[j];if(r.head<=r.tail)continue;
-  const w=spillCurtainWidth(r.flow,0,0,still)*(j===0?1.25:.76),start=rivuletPoint(g,q.side,j,r.tail,r.flow);
-  ctx.beginPath();ctx.moveTo(start.x,start.y);
-  for(let i=1;i<=12;i++){const u=r.tail+(r.head-r.tail)*i/12,a=rivuletPoint(g,q.side,j,u,r.flow);ctx.lineTo(a.x,a.y);}
-  ctx.strokeStyle=luminous?p.tint:m.dark;ctx.globalAlpha=luminous?.30:.26;ctx.lineWidth=w+1;ctx.stroke();ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=luminous?.58:.44;ctx.lineWidth=w;ctx.stroke();
-  ctx.strokeStyle=luminous?p.light:m.light;ctx.globalAlpha=luminous?.62:.52;ctx.lineWidth=Math.max(.65,w*.45);ctx.stroke();
-  if(r.tail===0){const a=rivuletPoint(g,q.side,j,0,r.flow),theta=rivuletAngle(q.side,j);ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,theta-.10,theta+.10);ctx.lineWidth=w*1.35;ctx.strokeStyle=luminous?p.tint:m.base;ctx.globalAlpha=.50;ctx.stroke();ctx.beginPath();ctx.ellipse(a.x,a.y,w*.9,w*.52,0,0,Math.PI*2);ctx.fillStyle=luminous?p.light:m.light;ctx.globalAlpha=.37;ctx.fill();}
-  if(!still&&r.head<.98){const a=rivuletPoint(g,q.side,j,r.head,r.flow);ctx.beginPath();ctx.ellipse(a.x,a.y,w*.61,w*1.04,0,0,Math.PI*2);ctx.globalAlpha=.44;ctx.fillStyle=luminous?p.tint:m.base;ctx.fill();}
- }ctx.restore();
 }
 function liquidMotion(t,now,kind,own){
  if(!own||reduced.matches||t.phase!=='playing')return {slope:0,motion:0,time:0};
@@ -1422,12 +1483,13 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  // Airborne samples already terminate on the current liquid plane.
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
  if(!revealed){
- glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false);
+ glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false,surfaceState.film);
  drawGlassSprite(g);
  if(showLiquid)liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});
+ if(own&&surfaceState)paintFilmCrest(g,surfaceState,false);
  if(stream)paintPourStream(stream,now,geo);
  paintGlassFront(g);
- if(own&&surfaceState){paintRimSpill(g,surfaceState,geo);paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,true);}
+ if(own&&surfaceState){paintRimSpill(g,surfaceState,geo);paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,true,surfaceState.film);}
  // The original bottle sprite is flattened; redraw its mouth collar after the
  // body so the lip remains connected to the jet, not hidden behind its art.
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
