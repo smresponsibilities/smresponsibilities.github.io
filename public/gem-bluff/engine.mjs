@@ -24,6 +24,8 @@ function view(s,seat){if(![0,1].includes(seat))throw Error('Invalid seat');const
 
 function choose(v,difficulty='medium',rng=Math.random){const legal=Array.from({length:v.options.colors},(_,i)=>i).filter(c=>!v.misses.includes(c));if(!legal.length)throw Error('No legal colors');const pick=a=>a[Math.floor(rng()*a.length)];if(difficulty==='easy')return pick(legal);if(difficulty==='medium'){const prev=v.history.filter(h=>h.seat===v.turn&&h.hit!==false).at(-1)?.color;return pick(legal.length>1?legal.filter(c=>c!==prev):legal)}const scores=legal.map(()=>0);let accepted=0;const observations=v.history.filter(h=>h.seat===v.turn);for(let k=0;k<192;k++){let row=randomRow(v.options,rng),ok=true;for(const h of observations){const n=row.indexOf(h.color)+1;if((h.hit!==null&&Boolean(n)!==h.hit)||(h.removed!==null&&n!==h.removed)){ok=false;break}if(n)row=row.slice(n)}if(!ok||!row.length||(v.opponentCount!==null&&row.length!==v.opponentCount))continue;accepted++;legal.forEach((c,i)=>{const n=row.indexOf(c)+1;scores[i]+=n+(n===row.length?row.length:0)})}if(!accepted)return choose(v,'medium',rng);const max=Math.max(...scores);return pick(legal.filter((_,i)=>scores[i]===max))}
 
+function replayRows(original,history,step){const rows=original.map(r=>r.slice());for(let i=0;i<Math.min(history.length,Math.max(0,step));i++){const h=history[i];rows[1-h.seat]=rows[1-h.seat].slice(h.removed)}return rows}
+
 function seeded(seed){let a=seed>>>0;return ()=>{a=(Math.imul(1664525,a)+1013904223)>>>0;return a/4294967296}}
 
-export {fillRow,seriesComplete,unavailable,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded};
+export {replayRows,fillRow,seriesComplete,unavailable,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded};
