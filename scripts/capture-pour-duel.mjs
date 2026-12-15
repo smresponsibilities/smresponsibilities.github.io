@@ -42,7 +42,7 @@ try{
   await page.goto('http://127.0.0.1:'+server.address().port+route);
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
-  for(const [i,ticks] of [200,250,310,260].entries()){
+  for(const [i,ticks] of [200,250,310,260,220,270].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);
    await page.screenshot({path:out+'/'+view+'-turn-'+i+'-blind.png',animations:'disabled'});
@@ -54,5 +54,5 @@ try{
   }
   assert.equal(await page.locator('#reveal').getAttribute('data-final'),'true');await page.screenshot({path:out+'/'+view+'-final.png',animations:'disabled'});assert.deepEqual(errors,[]);await context.close();
  }
- assert.equal(manifest.length,8);
+ assert.equal(manifest.length,12);
 }finally{await writeFile(out+'/manifest.json',JSON.stringify({engine,frames:manifest},null,2));await browser?.close();await new Promise(r=>server.close(r));}
