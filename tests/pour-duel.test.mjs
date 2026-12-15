@@ -103,3 +103,19 @@ test('all six bottles stand upright on the glass table, lift without crossing th
   assert.deepEqual(returned,rest);
  }
 });
+
+test('stream enters the center of every glass opening from the actual lifted bottle mouth',()=>{
+ const run=harness();
+ for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');
+  assert.equal(run('streamGeometry(displayBottle({tilt:0}),glass(0),0,120)'),null);
+  for(const tilt of [.8,.9,1])for(const amount of [0,60,120]){
+   const x=JSON.parse(run('JSON.stringify(streamGeometry(displayBottle({tilt:'+tilt+'}),glass(0),'+amount+',120))'));
+   assert.ok(x,'lifted bottle must reach opening: '+glass+'/'+bottle);
+   assert.ok(x.start.y<298&&x.start.x>=253&&x.start.x<=347);
+   assert.equal(x.rim.x,300);assert.equal(x.rim.y,300);assert.equal(x.end.x,300);assert.ok(x.end.y>=x.rim.y&&x.end.y<=433);
+   assert.ok(x.control.x>=x.start.x-1e-6&&x.control.x<=x.rim.x+1e-6);
+  }
+  assert.equal(run('WATER_MATERIAL.base'),'#77b5cc');
+ }
+});

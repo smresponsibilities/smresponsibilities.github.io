@@ -595,7 +595,11 @@ function restoreLocal(){
  localReady=true;localLast='';sync();
 }
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
-function liquidInGlass(t,g,p){if(!t.caught)return;const poly=glassShape(g),surface=glassPlane(g,t.caught),bottom=Math.max(...poly.map(v=>v.y)),rx=Math.max(1,glassHalfWidth(g,surface)*.96),ry=Math.min(6,Math.max(1,bottom-surface)),fill=new Path2D();fill.moveTo(g.x-rx,surface);fill.ellipse(g.x,surface,rx,ry,0,Math.PI,Math.PI*2);fill.lineTo(g.x+g.width,bottom+2);fill.lineTo(g.x-g.width,bottom+2);fill.closePath();ctx.save();ctx.clip(polygon(poly));paint(fill,p,surface,bottom,{x:g.x,y:RIM},1,.72);const top=ellipsePath(g.x,surface,rx,ry);ctx.fillStyle=p.light;ctx.globalAlpha=.4;ctx.fill(top);ctx.strokeStyle=p.glaze;ctx.globalAlpha=.75;ctx.lineWidth=.9;ctx.stroke(top);ctx.restore();}
+function liquidInGlass(t,g){
+ if(t.caught<=0)return;
+ const ratio=clamp(t.caught/VOLUME,0,1);
+ paintWaterVolume(glassShape(g),ratio,glassPlane(g,t.caught));
+}
 function paintGlassFront(g){const p=profileFor(g);const front=new Path2D();front.ellipse(g.x,RIM+1,g.width*.48,p?.ellipse||GLASS_H*.145,0,0,Math.PI);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.5;ctx.lineWidth=.9;ctx.stroke(front);ctx.restore();}
 function streamPoints(t,g){
  const external=t.drops.slice();
@@ -674,14 +678,32 @@ function bottleContactWash(shape){
  wash.addColorStop(0,'rgba(113,93,116,.18)');wash.addColorStop(1,'rgba(113,93,116,0)');
  ctx.globalAlpha=1-shape.k;ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
-function paintBottleLiquid(shape,ratio,p){
+// One natural water material, independent of player/team color. No glow, grain or sparkle.
+const WATER_MATERIAL=Object.freeze({light:'#b5dbe7',base:'#77b5cc',dark:'#5898b1',edge:'#558fa6',highlight:'#d8edf1'});
+function paintWaterVolume(poly,ratio,surface){
  if(ratio<=0)return;
- const poly=shape.poly,water=clamp(ratio,0,1)*.94,y=fillPlane(poly,water),bottom=Math.max(...poly.map(v=>v.y));
- const wet=clipBelow(poly,y);if(wet.length<3)return;
+ const y=surface??fillPlane(poly,clamp(ratio,0,1)),bottom=Math.max(...poly.map(v=>v.y)),wet=clipBelow(poly,y);
+ if(wet.length<3)return;
  ctx.save();ctx.clip(polygon(poly));
- const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,p.light);grad.addColorStop(1,p.base);
- ctx.fillStyle=grad;ctx.globalAlpha=.77;ctx.fill(polygon(wet));
- ctx.globalAlpha=.8;ctx.strokeStyle=p.dark;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.restore();
+ const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,WATER_MATERIAL.light);grad.addColorStop(.5,WATER_MATERIAL.base);grad.addColorStop(1,WATER_MATERIAL.dark);
+ ctx.fillStyle=grad;ctx.globalAlpha=.76;ctx.fill(polygon(wet));
+ ctx.globalAlpha=.85;ctx.strokeStyle=WATER_MATERIAL.edge;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ ctx.globalAlpha=.6;ctx.strokeStyle=WATER_MATERIAL.highlight;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,y+1.5);ctx.lineTo(W,y+1.5);ctx.stroke();ctx.restore();
+}
+function paintBottleLiquid(shape,ratio){paintWaterVolume(shape.poly,clamp(ratio,0,1)*.94);}
+function streamGeometry(shape,g,amount,limit){
+ const start={x:shape.m.x,y:shape.m.y},rim={x:g.x,y:RIM+2};
+ // Only emit after the lifted mouth has reached the opening, never from the upright bottle.
+ if(shape.k<.80||start.y>=RIM-8||Math.abs(start.x-g.x)>g.width*.43)return null;
+ const surface=amount>0?glassPlane(g,Math.round(clamp(amount/limit,0,1)*VOLUME)):Math.max(...glassShape(g).map(v=>v.y))-2;
+ return {start,control:{x:start.x+(rim.x-start.x)*.7,y:start.y+(rim.y-start.y)*.27},rim,end:{x:g.x,y:Math.max(rim.y+1,surface)}};
+}
+function paintPourStream(shape,g,t){
+ const s=streamGeometry(shape,g,t.caught,cupLimit());if(!s)return;
+ // The airborne section terminates at the actual rim center, then continues inside the glass.
+ const path=new Path2D();path.moveTo(s.start.x,s.start.y);path.quadraticCurveTo(s.control.x,s.control.y,s.rim.x,s.rim.y);
+ ctx.save();ctx.globalAlpha=.88;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=WATER_MATERIAL.base;ctx.lineWidth=8;ctx.stroke(path);ctx.strokeStyle=WATER_MATERIAL.light;ctx.lineWidth=2.4;ctx.stroke(path);
+ ctx.clip(polygon(glassShape(g)));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=WATER_MATERIAL.base;ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=WATER_MATERIAL.light;ctx.lineWidth=2.4;ctx.stroke();ctx.restore();
 }
 function draw(){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
@@ -689,18 +711,17 @@ function draw(){
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);bottleContactWash(shape);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
- if(!revealed)paintBottleLiquid(shape,t.water/(state.bottleCapacity??VOLUME),p);
+ if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity);}
  drawGlassSprite(g);
- if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,p);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=p.light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(g.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=WATER_MATERIAL.edge;ctx.globalAlpha=.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,glassTableY(g),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
  if(revealed){
   // Show both filled vessels only after both commits. The two colors use identical scale.
   ctx.clearRect(0,0,W,H);drawPaper();
-  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
-   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
+   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=WATER_MATERIAL.edge;ctx.globalAlpha=.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
- }else if(own&&t.pouring&&t.water>0&&shape.k>.65){
-  const m=shape.m,path=new Path2D();path.moveTo(m.x,m.y);path.quadraticCurveTo(m.x+8,(m.y+RIM)/2,g.x,RIM+8);
-  ctx.save();ctx.globalAlpha=clamp((shape.k-.65)/.25,0,1);ctx.lineCap='round';ctx.strokeStyle=p.base;ctx.lineWidth=11;ctx.stroke(path);ctx.strokeStyle=p.glaze;ctx.lineWidth=3;ctx.stroke(path);ctx.restore();
+ }else if(own&&t.pouring&&t.water>0){
+  paintPourStream(shape,g,t);paintGlassFront(g);
  }
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.
