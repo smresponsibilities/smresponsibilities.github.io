@@ -10,11 +10,13 @@ function newMatch(options={}){return {options:rules(options),round:0,wins:[0,0],
 
 function setRow(s,seat,row){if(![0,1].includes(seat)||s.phase!=='setup'||s.ready[seat]||!validRow(row,s.options))throw Error('Invalid arrangement');s.rows[seat]=row.slice();s.original[seat]=row.slice();s.ready[seat]=true;s.revision++;if(s.ready.every(Boolean))s.phase='playing'}
 
-function unavailable(s,seat){if(!s.options.silent)return s.misses[seat].slice();const counts=Array(s.options.colors).fill(0);for(const h of s.history)if(h.seat===seat)counts[h.color]++;return counts.flatMap((n,c)=>n>=s.options.length?[c]:[])}
+function unavailable(s,seat){return s.options.silent?[]:s.misses[seat].slice()}
 
-function call(s,seat,color,revision=s.revision){if(s.phase!=='playing'||seat!==s.turn||revision!==s.revision||!Number.isInteger(color)||color<0||color>=s.options.colors||unavailable(s,seat).includes(color))throw Error('Invalid or stale call');const target=1-seat,row=s.rows[target],i=row.indexOf(color),removed=i+1;if(i<0){if(!s.misses[seat].includes(color))s.misses[seat].push(color)}else s.rows[target]=row.slice(removed);s.history.push({seat,color,removed,hit:i>=0});s.revision++;if(!s.rows[target].length){s.winner=seat;s.wins[seat]++;s.phase='reveal';s.results.push({winner:seat,original:s.original.map(r=>r.slice()),history:s.history.map(h=>({...h}))});}else s.turn=target;return removed}
+function seriesComplete(s){return s.phase==='reveal'&&(Math.max(...s.wins)>Math.floor(s.options.bestOf/2)||s.round+1>=s.options.bestOf)}
 
-function nextRound(s){if(s.phase!=='reveal'||Math.max(...s.wins)>Math.floor(s.options.bestOf/2))throw Error('Match complete or not ready');s.round++;s.revision++;s.phase='setup';s.ready=[false,false];s.rows=[null,null];s.original=[null,null];s.misses=[[],[]];s.history=[];s.turn=s.round%2;s.winner=null}
+function call(s,seat,color,revision=s.revision){if(s.phase!=='playing'||seat!==s.turn||revision!==s.revision||!Number.isInteger(color)||color<0||color>=s.options.colors||unavailable(s,seat).includes(color))throw Error('Invalid or stale call');const target=1-seat,row=s.rows[target],i=row.indexOf(color),removed=i+1;if(i<0){if(!s.misses[seat].includes(color))s.misses[seat].push(color)}else s.rows[target]=row.slice(removed);s.history.push({seat,color,removed,hit:i>=0});s.revision++;if(!s.rows[target].length||(s.options.silent&&s.history.length>=2*s.options.length*s.options.colors)){s.winner=s.rows[target].length?null:seat;if(s.winner!==null)s.wins[seat]++;s.phase='reveal';s.results.push({winner:s.winner,original:s.original.map(r=>r.slice()),history:s.history.map(h=>({...h}))});}else s.turn=target;return removed}
+
+function nextRound(s){if(s.phase!=='reveal'||seriesComplete(s))throw Error('Match complete or not ready');s.round++;s.revision++;s.phase='setup';s.ready=[false,false];s.rows=[null,null];s.original=[null,null];s.misses=[[],[]];s.history=[];s.turn=s.round%2;s.winner=null}
 
 function view(s,seat){if(![0,1].includes(seat))throw Error('Invalid seat');const reveal=s.phase==='reveal';return {options:{...s.options},round:s.round,wins:s.wins.slice(),revision:s.revision,phase:s.phase,ready:s.ready.slice(),turn:s.turn,winner:s.winner,own:s.rows[seat]?.slice()??null,opponentCount:reveal||s.options.visible?s.rows[1-seat]?.length??null:null,misses:unavailable(s,seat),history:s.history.map(h=>({seat:h.seat,color:h.color,hit:!reveal&&s.options.silent&&h.seat===seat?null:h.hit,removed:reveal||s.options.visible||h.seat!==seat?h.removed:null})),reveal:reveal?s.original.map(r=>r.slice()):null,results:JSON.parse(JSON.stringify(s.results))}}
 
@@ -22,4 +24,4 @@ function choose(v,difficulty='medium',rng=Math.random){const legal=Array.from({l
 
 function seeded(seed){let a=seed>>>0;return ()=>{a=(Math.imul(1664525,a)+1013904223)>>>0;return a/4294967296}}
 
-export {unavailable,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded};
+export {seriesComplete,unavailable,rules,distribution,randomRow,validRow,newMatch,setRow,call,nextRound,view,choose,seeded};
