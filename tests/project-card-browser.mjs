@@ -15,8 +15,9 @@ try {
       await page.goto(base+route,{waitUntil:'domcontentloaded'});
       const cards = page.locator('.printed-project[data-project-name]');
       const count = await cards.count();
-      if (route === '/projects/') assert.equal(count,15);
+      if (route === '/projects/') assert.equal(count,16);
       else assert.ok(count>0,'Homepage cards missing');
+      assert.equal(await cards.filter({has:page.locator('h3',{hasText:'Gem Bluff'})}).count(),1,'Gem Bluff card missing');
       await page.waitForFunction(() => Array.from(document.querySelectorAll('.printed-project')).every(el=>el.dataset.cardReady==='true' && el.dataset.flippable==='true' && el.dataset.cardMode==='holo'));
       assert.equal(await cards.locator('.site-card-front').count(),count,'Card fronts');
       assert.equal(await cards.locator('.site-card-back').count(),count,'Card backs');
@@ -45,7 +46,7 @@ try {
       }
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
-      const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge"];
+      const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge","Gem Bluff"];
       const aliases = {"Terminal Wordle in C":"Terminal Wordle","ClickHouse Ingestion Tool":"ClickHouse Data Ingestion Tool"};
       for (const card of await cards.all()) {
         const name = await card.getAttribute('data-project-name');

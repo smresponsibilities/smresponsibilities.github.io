@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {buildProjectVisuals} from '../src/data/projectCardVisuals.mjs';
-test('all 15 approved cards resolve to local assets and complete visual markup',()=>{const {cards,images}=buildProjectVisuals();assert.equal(Object.keys(cards).length,15);assert.deepEqual(Object.values(cards).map(c=>c.number).sort(),Array.from({length:15},(_,i)=>String(i+1).padStart(3,'0')));for(const card of Object.values(cards)){assert.match(card.art,/<figure/);assert.doesNotMatch(card.art,/data-asset=|data-evidence=/);for(const m of card.art.matchAll(/src="\/projects\/card-visuals\/([^"]+)"/g)){assert.ok(images.get(m[1])?.length>0,m[1]);}}assert.match(cards.QuizDeck.art,/data-answer="true"/);assert.match(cards['TaskFlow & Daily Quotes'].art,/Mark Twain/);});
+test('all 16 project cards resolve to local assets and complete visual markup',()=>{const {cards,images}=buildProjectVisuals();assert.equal(Object.keys(cards).length,16);assert.deepEqual(Object.values(cards).map(c=>c.number).sort(),Array.from({length:16},(_,i)=>String(i+1).padStart(3,'0')));for(const card of Object.values(cards)){assert.match(card.art,/<figure/);assert.doesNotMatch(card.art,/data-asset=|data-evidence=/);for(const m of card.art.matchAll(/src="\/projects\/card-visuals\/([^"]+)"/g)){assert.ok(images.get(m[1])?.length>0,m[1]);}}assert.match(cards.QuizDeck.art,/data-answer="true"/);assert.match(cards['TaskFlow & Daily Quotes'].art,/Mark Twain/);});
 
 test('reviewed previews are interactive, local and accessible',()=>{const {cards}=buildProjectVisuals();const quiz=cards.QuizDeck.art;assert.match(quiz,/persistent two-way connection/);assert.match(quiz,/data-answer="true">WebSocket/);assert.equal([...quiz.matchAll(/data-answer=/g)].length,4);const task=cards['TaskFlow & Daily Quotes'].art;assert.match(task,/class="task-form"/);assert.match(task,/type="reset">Cancel/);assert.match(task,/type="submit">Add Task/);assert.equal([...task.matchAll(/aria-label="Color #/g)].length,8);assert.match(task,/aria-live="polite"/);assert.doesNotMatch(task,/\son(?:click|submit)=|\binert\b/);});
 
@@ -100,3 +100,5 @@ test('native Clickless simulator evidence is the exact macOS QA capture',async()
   assert.equal(createHash('sha256').update(bytes).digest('hex'),'6a6e50ce9c0958e50398601a8a966b04b2305a54f64895baf2f2a63062af1532');
   assert.equal(bytes.readUInt32BE(16),960);assert.equal(bytes.readUInt32BE(20),788);
 });
+
+test('Gem Bluff uses exact photo-derived artwork',async()=>{const {readFileSync}=await import('node:fs');const {cards,images}=buildProjectVisuals();const bytes=images.get('016-gem-bluff.png');assert.deepEqual(bytes,readFileSync('public/gem-bluff/assets/og-gem-bluff.png'));assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);assert.equal(cards['Gem Bluff'].number,'016')});

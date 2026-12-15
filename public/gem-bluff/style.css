@@ -142,3 +142,5 @@ footer summary{min-height:44px;display:flex;align-items:center}
 .palette button{gap:0;padding:3px;font-size:9px}
 .palette .bead{width:38px;height:38px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#share-copy{width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--ink);resize:vertical}#share-copy:not([hidden]){display:block}#share-status:empty{display:none}

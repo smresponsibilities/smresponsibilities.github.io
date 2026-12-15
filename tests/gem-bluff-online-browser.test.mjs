@@ -1,10 +1,10 @@
 import { Miniflare } from 'miniflare';
-import { chromium } from 'playwright-core';
+import { chromium, webkit } from 'playwright-core';
 import { createServer } from 'node:http';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import assert from 'node:assert/strict';
-const root=resolve('public/gem-bluff'), out='gem-bluff-online-evidence';
+const engine=process.env.GEM_BLUFF_BROWSER||'chromium';assert.ok(['chromium','webkit'].includes(engine));const root=resolve('public/gem-bluff'), out='gem-bluff-online-evidence/'+engine;
 await mkdir(out,{recursive:true});
 const http=createServer(async(req,res)=>{
  try{
@@ -20,8 +20,8 @@ const mf=new Miniflare({modules:true,modulesRoot:process.cwd(),scriptPath:'tests
 let browser;
 try{
  const runtime=await mf.ready;const wsOrigin=runtime.origin.replace(/^http/,'ws');
- browser=await chromium.launch();
- const make=async(path='',storageState=undefined)=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;return new target(String(url).replace('wss://test.example',wsOrigin),...rest)}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));page.on('websocket',s=>s.on('framereceived',f=>{if(typeof f.payload==='string')try{frames.push(JSON.parse(f.payload))}catch{}}));await page.goto(origin+path);return {context,page,errors,frames}};
+ browser=await ({chromium,webkit})[engine].launch();
+ const make=async(path='',storageState=undefined)=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce',storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.goto(origin+path);return {context,page,errors,frames}};
  const a=await make();let b;
  const open=async(p)=>{await p.locator('[data-mode=online]').click();await p.locator('.advanced summary').click();await p.locator('#length').selectOption('10');await p.locator('#start').click()};
  await open(a.page);await a.page.locator('#invite').waitFor();const code=new URL(a.page.url()).hash.slice(6);assert.match(code,/^[A-Z2-9]{10}$/);
@@ -41,8 +41,9 @@ try{
  await turn(a);await a.page.locator('[data-call="3"]').dblclick();await turn(b);assert.equal(await b.page.locator('#own .bead').count(),9);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
  for(let i=1;i<10;i++){await call(a,3);if(i<9)await call(b,5)}
  await Promise.all([a.page.locator('.finish h2').waitFor(),b.page.locator('.finish h2').waitFor()]);
- for(const peer of [a,b]){assert.match(await peer.page.locator('.finish h2').textContent(),/Player 1 wins/);assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
+ for(const peer of [a,b]){assert.ok(peer.frames.some(f=>f.type==='delta'),'wire capture must include ordinary deltas');assert.match(await peer.page.locator('.finish h2').textContent(),/Player 1 wins/);assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
  await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});await a.page.locator('#replay-step').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});assert.equal(await a.page.locator('#replay-board .bead').count(),10);await a.page.screenshot({path:out+'/06-replay-end.png',fullPage:true});
- const report={status:'PASS',checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','direct invite card','double-tap call','replay scrubber','own-row updates','private wire projections','final reveal'],frames:[a.frames.length,b.frames.length],limitations:['Chromium only','local ws endpoint test routing','edge limiter stubbed','not deployed']};
+ await a.page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__resultText=t}}})});await a.page.locator('#share-result').click();await a.page.waitForFunction(()=>Boolean(window.__resultText));const shared=await a.page.evaluate(()=>window.__resultText);assert.match(shared,/Gem Bluff · Won in 25 total calls \(Free Bluff\)/);assert.ok(shared.endsWith('https://shivammahajan.com/gem-bluff/'));assert.ok(!shared.includes(code)&&!shared.includes('#room='));
+ const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','direct invite card','double-tap call','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{await browser?.close();await mf.dispose();http.close()}
