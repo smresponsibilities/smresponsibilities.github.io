@@ -44,16 +44,20 @@ test('both results reveal together, and a confirmed result cannot be changed',()
  assert.equal(run("$('reveal').hidden"),false);assert.equal(run("$('reveal-amount0').textContent"),'80 mL');assert.equal(run("$('reveal-amount1').textContent"),'100 mL');
  assert.equal(run('state.wins[1]'),1);
 });
-test('four turns alternate starting player, and final winner depends on rounds not sum',()=>{
- const run=harness();const order=[];for(const ticks of [200,250,275,300]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
- assert.deepEqual(order,[0,1,1,0]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),null);
- assert.equal(run("$('handoff-title').textContent"),'Match drawn');
+test('six turns alternate starting player and decide an odd match by round wins',()=>{
+ const run=harness();const order=[];for(const ticks of [200,250,275,300,200,250]){order.push(run('state.turn.player'));runTurn(run,ticks);run('next()');}
+ assert.deepEqual(order,[0,1,1,0,0,1]);assert.equal(run('state.finished'),true);assert.equal(run('winner(state.wins)'),1);
+ assert.equal(run("$('handoff-title').textContent"),'Coral wins the match');
+});
+test('drawn round replays without awarding points and a local handoff hides the first pour',()=>{
+ const run=harness();runTurn(run,200);run('next()');runTurn(run,200);assert.equal(run("$('action').textContent"),'Replay round');run('next()');assert.equal(run('state.round'),0);assert.equal(run('state.order'),0);assert.equal(run('JSON.stringify(state.pours[0])'),'[null,null]');assert.equal(run('JSON.stringify(state.scores)'),'[0,0]');
+ run('start();setPour(true);for(let i=0;i<100;i++)step(STEP);sync()');assert.equal(run('canSeeOwnPour()'),true);assert.equal(run('publicGame(state,0).turn.caught'),40);assert.equal(run('publicGame(state,1).turn.caught'),0);assert.equal(run('publicGame(state,1).turn.pouring'),false);run('confirmPour()');assert.equal(run('canSeeOwnPour()'),false);assert.equal(run("$(\'volume0\').textContent"),'Hidden until reveal');
 });
 test('checkpoint validates sealed prior result, rejects malformed amount and restores finished match',()=>{
  const run=harness();runTurn(run,200);assert.ok(run('decodeCheckpoint(makeCheckpoint(state))!==null'));
  assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][1]=77;return decodeCheckpoint(c)})()'),null);
  assert.equal(run('(()=>{const c=makeCheckpoint(state);c.pours[0][0]=161;return decodeCheckpoint(c)})()'),null);
- run('next()');runTurn(run,250);run('next()');runTurn(run,250);run('next()');runTurn(run,200);run('next()');
+ run('next()');runTurn(run,250);run('next()');runTurn(run,250);run('next()');runTurn(run,200);run('next()');runTurn(run,200);run('next()');runTurn(run,250);run('next()');
  assert.ok(run('decodeCheckpoint(makeCheckpoint(state)).finished'));
 });
 test('glass mode is fixed and all 36 vessel combinations preserve blind scores',()=>{
@@ -78,6 +82,6 @@ test('share uses public code; canonical game URL retained',()=>{
 
 test('selectable match length, checkpoint and final effects use match winner',()=>{const run=harness();run('fresh(false,"tapered","slender",3)');for(const ticks of [250,200,200,250,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run('state.finished'),true);assert.equal(run('state.totalRounds'),3);assert.equal(run('winner(state.wins)'),0);assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).totalRounds'),3);assert.equal(run("$('reveal-amount0').textContent"),'2 rounds won');assert.equal(run("$('reveal-amount1').textContent"),'1 rounds won');});
 
-test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
+test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
 
 test('real painted raster assets replace generated SVG and procedural backgrounds',()=>{assert.doesNotMatch(html,/content:"♛/);assert.doesNotMatch(html,/data:image\/svg\+xml/);for(const name of ['painted-paper','painted-crown']){assert.ok(html.includes('/pour-duel/assets/'+name+'.webp'));const bytes=readFileSync(new URL('../public/pour-duel/assets/'+name+'.webp',import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');}});
