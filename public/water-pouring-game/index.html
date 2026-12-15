@@ -402,6 +402,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <dialog id="replay-dialog" aria-label="Vertical match replay"><div id="replay-sheet"><span>POUR DUEL · FILL THE CUP</span><strong id="replay-title"></strong><div id="replay-bars"><div class="replay-cup"><div id="replay-blue" class="replay-liquid"></div></div><div class="replay-cup"><div id="replay-coral" class="replay-liquid"></div></div></div><span id="replay-amounts"></span><strong id="replay-score"></strong><span>shivammahajan.com/water-pouring-game/</span></div><div class="replay-controls"><button id="replay-toggle" type="button">Pause</button><button id="replay-close" type="button">Close</button></div></dialog>
 <script type="module">
 const $=id=>document.getElementById(id), canvas=$('scene'),ctx=canvas.getContext('2d');
+const assetRefs=Object.fromEntries(['painted-paper','painted-crown','bottle','glass','background',...['slender','bulb','angular','teardrop','prism','flask'].map(v=>'bottle-'+v),...['cylinder','tapered','faceted','fluted','coupe','round'].map(v=>'glass-'+v)].map(v=>['asset-'+v,$('asset-'+v)]));
 const DURATION=4, VOLUME=160, RATE=48, STEP=1/120, TOTAL_ROUNDS=3, CAPACITY=120, W=600,H=450, RIM=298, FLOOR=433;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const validRounds=n=>[3,5,7,9].includes(n);
@@ -559,7 +560,7 @@ function stream(drops,p,g){
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
 function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes){const k=s.age/.42;ctx.save();ctx.globalAlpha=(1-k)*.5;ctx.strokeStyle=p.dark;ctx.fillStyle=p.light;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x,s.y,3+k*12,1+k*3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++){const dx=(i-1)*(3+12*k),dy=-Math.sin(k*Math.PI)*(s.kind==='catch'?9:6);ctx.beginPath();ctx.ellipse(s.x+dx,s.y+dy,1.4,2.2,.4*(i-1),0,Math.PI*2);ctx.fill();}ctx.restore();}}
 
-function sprite(id,x,y,w,h){const img=$('asset-'+id);if(img?.complete&&img.naturalWidth>0){const source=experimentalLuminous()&&/^(bottle|glass)(-|$)/.test(id)?nightGlassSprite(img):img;ctx.drawImage(source,x,y,w,h);return true;}return false;}
+function sprite(id,x,y,w,h){const img=assetRefs['asset-'+id]||$('asset-'+id);if(img?.complete&&img.naturalWidth>0){const source=experimentalLuminous()&&/^(bottle|glass)(-|$)/.test(id)?nightGlassSprite(img):img;ctx.drawImage(source,x,y,w,h);return true;}return false;}
 let state, accumulator=0,last=0, dragging=null, keys=new Set(), lastUi=0;
 let revealKey='',revealStarted=0;
 function newTurn(round,player){return {round,player,phase:'ready',t:0,settle:0,water:VOLUME,caught:0,missed:0,drops:[],inside:[],splashes:[],burst:0,aim:300,x:300,pouring:false,credit:0,tilt:0};}
@@ -598,6 +599,7 @@ function publicGame(g,seat=null){
 }
 function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
 function sync(){
+ wakeFrame();
  if(fastLocalPourSync&&!online.active){syncPourButton();return;}
  if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
@@ -835,7 +837,7 @@ function configureCanvas(){
  const scale=clamp(cssWidth/W*(window.devicePixelRatio||1),1,lowRenderQuality?1.5:2),w=Math.round(W*scale),h=Math.round(H*scale);
  if(canvas.width===w&&canvas.height===h)return;
  canvas.width=w;canvas.height=h;ctx.setTransform(w/W,0,0,h/H,0,0);
- ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';wakeFrame();
 }
 function drawGlassSprite(g){const p=profileFor(g);if(!p)return sprite('glass',g.x-g.width/2,RIM-GLASS_H*.155,g.width,GLASS_H);const w=g.width*p.scale;return sprite('glass-'+g.style,g.x-w/2,RIM-p.h*p.top,w,p.h);}
 function luminousImpact(t,g,p){
@@ -1526,7 +1528,9 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw(now);}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(qualityResizePending){qualityResizePending=false;configureCanvas();}const started=performance.now();if(online.active)drawOnline(now);else draw(now);if(canSeeOwnPour())noteRenderCost(performance.now()-started);lastRenderKey=key;}feedback(now);if(!online.active&&t.water===0&&!$('pour').disabled)syncPourButton();if(online.active&&now-lastUi>=500){syncOnlineSnapshot();lastUi=now;}}requestAnimationFrame(frame);}
+let frameAuto=false,framePending=false;
+function wakeFrame(){if(frameAuto&&!framePending){framePending=true;requestAnimationFrame(frame);}}
+function frame(now){framePending=false;if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=assetRefs['asset-bottle'],key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?(t.tilt<=.008?0:Math.max(1,Math.round(t.tilt*60))):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,assetRefs['asset-bottle-'+state.bottleStyle]?.complete,assetRefs['asset-bottle-'+state.bottleStyle]?.naturalWidth,state.glassStyle,assetRefs['asset-glass-'+state.glassStyle]?.complete,assetRefs['asset-glass-'+state.glassStyle]?.naturalWidth,b.complete,b.naturalWidth,assetRefs['asset-glass'].complete,assetRefs['asset-glass'].naturalWidth,assetRefs['asset-background'].complete,assetRefs['asset-background'].naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||streamVisual.last!==null||(canSeeOwnPour()&&surfaceAnimationActive())||(canSeeOwnPour()&&!reduced.matches&&t.tilt>.008)||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(qualityResizePending){qualityResizePending=false;configureCanvas();}const started=performance.now();if(online.active)drawOnline(now);else draw(now);if(canSeeOwnPour())noteRenderCost(performance.now()-started);lastRenderKey=key;}feedback(now);if(!online.active&&t.water===0&&!$('pour').disabled)syncPourButton();if(online.active&&now-lastUi>=500){syncOnlineSnapshot();lastUi=now;}}const t=state.turn,transition=state.pours[t.round].every(v=>v!==null)&&revealProgress()<1;if(!document.hidden&&(online.active||t.phase==='playing'||t.phase==='settling'||transition||streamVisual.last!==null||surfaceAnimationActive()||qualityResizePending))wakeFrame();else{last=0;accumulator=0;}}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -1539,7 +1543,7 @@ $('round-count').addEventListener('change',e=>{const n=Number(e.target.value);if
 $('moving-glass').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(e.target.checked);else sync();});
 $('glass-style').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(state.moving,e.target.value);else sync();});
 $('bottle-style').addEventListener('change',e=>{if(!online.active&&(state.finished||(state.round===0&&state.order===0&&state.turn.phase==='ready')))fresh(state.moving,state.glassStyle,e.target.value);else sync();});
-function clearInput(){resetStreamVisual();keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
+function clearInput(){wakeFrame();resetStreamVisual();keys.clear();dragging=null;controlPour(false);last=0;accumulator=0;}
 window.addEventListener('blur',clearInput);document.addEventListener('visibilitychange',clearInput);
 window.addEventListener('keydown',e=>{if(!canControl()||/^(INPUT|BUTTON|A|SUMMARY)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k===' '){e.preventDefault();keys.add(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&!e.repeat)controlPour(true);}});
 window.addEventListener('keyup',e=>{const k=e.key.toLowerCase(),held=keys.has(k);keys.delete(k==='arrowleft'?'ArrowLeft':k==='arrowright'?'ArrowRight':k);if(k===' '&&held)controlPour(false);});
@@ -1576,7 +1580,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){fastLocalPourSync=true;try{setPour(value&&state.turn.water>0);}finally{fastLocalPourSync=false;}return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;syncPourButton();lastRenderKey='';transmitInput(performance.now(),true);}
+function controlPour(value){wakeFrame();if(!online.active){fastLocalPourSync=true;try{setPour(value&&state.turn.water>0);}finally{fastLocalPourSync=false;}return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;syncPourButton();lastRenderKey='';transmitInput(performance.now(),true);}
 function onlineFrame(now,elapsed){
  if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
@@ -1655,7 +1659,7 @@ function connectRoom(action,code){
   roomStatus('Connecting to '+code+'…');const socket=new WebSocket(url+'/room/'+code);online.socket=socket;
   socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',protocol:2,liquidStyle:localLiquidStyle,bottleCapacity:online.capacity,action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle,bottleStyle:state.bottleStyle,totalRounds:state.totalRounds});});
   socket.addEventListener('message',e=>{
-   if(online.socket!==socket||online.epoch!==epoch)return;
+   if(online.socket!==socket||online.epoch!==epoch)return;wakeFrame();
    let m;try{m=JSON.parse(e.data);}catch{return;}
    if(m.type==='welcome'&&(m.seat===0||m.seat===1)){
     online.seat=m.seat;online.action='resume';online.attempt=0;online.revision=-1;online.ticket='';rememberToken(code,online.token);sync();return;
@@ -1732,6 +1736,8 @@ function feedback(now){if(!canSeeOwnPour()){feedbackKey='';feedbackCaught=0;feed
  else if(t.missed>feedbackMissed){tone(145,.08,.016);feedbackAt=now;}
  feedbackCaught=t.caught;feedbackMissed=t.missed;
 }
+for(const img of Object.values(assetRefs)){img?.addEventListener('load',()=>{lastRenderKey='';wakeFrame();});}
+reduced.addEventListener?.('change',()=>{lastRenderKey='';wakeFrame();});
 configureCanvas();
 if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(()=>configureCanvas());observer.observe(canvas);}
 for(const kind of ['glass','bottle']){ $(kind+'-prev').addEventListener('click',()=>cycleVessel(kind,-1));$(kind+'-next').addEventListener('click',()=>cycleVessel(kind,1));}
@@ -1797,7 +1803,7 @@ if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('perf
  window.__pourPerfReport=()=>({method:'CPU submission timings; stage timings overlap; frame interval includes scheduling; click-to-second-rAF is a presentation proxy, not INP',samples:count,drawCount,stages:Object.fromEntries(fields.map(k=>[k,summarize(buf[k])])),eventTimingSupported:eventSupport,events:events.slice(),clickToSecondRaf:summarize(tapFrames),backingStore:[canvas.width,canvas.height],quality:typeof lowRenderQuality==='undefined'?'baseline':lowRenderQuality?'low':'full'});
 }
 // END POUR PERF PROBE
-restoreLocal();requestAnimationFrame(frame);
+frameAuto=true;framePending=true;restoreLocal();requestAnimationFrame(frame);
 if(window.location&&endpoint()){const code=new URL(window.location.href).searchParams.get('room')?.toUpperCase();if(code&&/^[A-Z2-9]{10}$/.test(code))connectRoom('join',code);}
 
 </script>
