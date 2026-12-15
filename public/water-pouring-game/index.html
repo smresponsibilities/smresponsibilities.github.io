@@ -1204,8 +1204,10 @@ function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false){
  const m=liquidMaterial(state,player),luminous=selectedLiquidStyle()==='luminous',end=spillTrajectory(g,side,1);
  // Saturating area response: small spills are beads, large spills spread into
  // an asymmetric painted puddle. The pool persists after the stream stops.
- const v=clamp(amount/cupLimit(),0,1),w=(4+44*Math.sqrt(v))*(reveal?.65:1),h=1.5+7*Math.sqrt(v);
- const x=(reveal?g.x+side*glassHalfWidth(g,RIM+2)*.62:end.x)-side*w*.12,y=end.y+1,p=new Path2D();
+ const v=clamp(amount/cupLimit(),0,1),spread=Math.sqrt(v);
+ const reach=Math.abs(end.x-g.x),w=reveal?(.65*(4+44*spread)):4+(44+reach*.45)*spread,h=1.5+9*spread;
+ // As the spill accumulates, water spreads inward toward the foot as well as outward.
+ const x=(reveal?g.x+side*glassHalfWidth(g,RIM+2)*.62:end.x)-side*w*.32,y=end.y+1,p=new Path2D();
  p.moveTo(x-side*w*.91,y);p.bezierCurveTo(x-side*w*.87,y-h*.78,x-side*w*.32,y-h*.80,x+side*w*.03,y-h*.56);
  p.bezierCurveTo(x+side*w*.38,y-h*.72,x+side*w*.97,y-h*.39,x+side*w,y+h*.06);
  p.bezierCurveTo(x+side*w*.74,y+h*.81,x+side*w*.22,y+h*.64,x-side*w*.10,y+h*.88);
@@ -1215,6 +1217,13 @@ function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false){
  ctx.globalAlpha=(luminous?.68:.61)*clamp(amount/2,.32,1);ctx.fillStyle=grad;ctx.fill(p);
  ctx.clip(p);ctx.globalAlpha=luminous?.22:.24;ctx.fillStyle=luminous?m.light:washPattern(m);ctx.fillRect(x-w-2,y-h-2,2*w+4,2*h+4);ctx.restore();
 }
+// A cheap advected sheet: a broad crest folds over the lip, then stretches
+// under gravity. Two bounded travelling waves modulate the free edge.
+function spillCurtainWidth(strength,u,age,still){
+ const flow=Math.sqrt(clamp(strength,0,1)),base=1.3+19*flow;
+ const pulse=still?1:1+.18*Math.sin(20*age-8*u)+.10*Math.sin(33*age-17*u);
+ return base*(.37+.63*Math.exp(-u*2.5))*pulse;
+}
 function paintRimSpill(g,q,geo){
  if(!q||q.spillAt===null||!geo?.surfacePoints?.length||q.caught<cupLimit()-.0001)return;
  const age=Math.max(0,(q.now-q.spillAt)/1000),dry=Math.max(0,(q.now-q.wetAt)/1000),still=reduced.matches;
@@ -1222,23 +1231,46 @@ function paintRimSpill(g,q,geo){
  const lipX=g.x+side*glassHalfWidth(g,lipY),bottom=glassTableY(g)-3;
  const front=still?1:clamp(.06+age*2.2+age*age*.7,0,1),back=still?0:clamp((dry-.09)*1.7,0,1);
  if(back>=front||q.spill<.008)return;
- const thickness=1.3+7.0*Math.sqrt(q.spill),height=Math.max(8,bottom-lipY);
+ const thickness=spillCurtainWidth(q.spill,0,age,still),height=Math.max(8,bottom-lipY);
  const point=u=>spillTrajectory(g,side,u);
  const sheet=new Path2D(),samples=[];
- for(let i=0;i<=12;i++){const u=back+(front-back)*i/12,p=point(u),w=thickness*(.58+.42*Math.exp(-u*3))*(.72+.28*Math.sin(Math.PI*i/12));samples.push({...p,w});}
- samples.forEach((p,i)=>i?sheet.lineTo(p.x-side*p.w*.35,p.y):sheet.moveTo(p.x-side*p.w*.35,p.y));
- samples.slice().reverse().forEach(p=>sheet.lineTo(p.x+side*p.w,p.y));sheet.closePath();
+ for(let i=0;i<=16;i++){const u=back+(front-back)*i/16,p=point(u),w=spillCurtainWidth(q.spill,u,age,still);
+  const fold=still?0:Math.sin(18*age-11*u)*w*.14;
+  // The crest covers part of the front rim; downstream the curtain detaches.
+  samples.push({...p,w,u,inner:p.x-side*(w*(.42+.78*Math.exp(-u*6))+fold),outer:p.x+side*(w*.68+fold)});
+ }
+ samples.forEach((p,i)=>i?sheet.lineTo(p.inner,p.y):sheet.moveTo(p.inner,p.y));
+ samples.slice().reverse().forEach(p=>sheet.lineTo(p.outer,p.y));sheet.closePath();
  ctx.save();const grad=ctx.createLinearGradient(lipX,lipY,lipX+side*8,bottom);
  grad.addColorStop(0,material.light);grad.addColorStop(.48,material.base);grad.addColorStop(1,material.dark);
  ctx.globalAlpha=(luminous?.88:.78)*Math.min(1,q.spill*3+.18);ctx.fillStyle=grad;ctx.fill(sheet);
- ctx.save();ctx.clip(sheet);ctx.globalAlpha=luminous?.35:.25;ctx.strokeStyle=material.light;ctx.lineWidth=.85;ctx.beginPath();
- samples.forEach((p,i)=>i?ctx.lineTo(p.x+side*p.w*.38,p.y):ctx.moveTo(p.x+side*p.w*.38,p.y));ctx.stroke();ctx.restore();
+ ctx.save();ctx.clip(sheet);
+ if(!luminous){ctx.globalAlpha=.23;ctx.fillStyle=washPattern(material);ctx.fillRect(lipX-48,lipY-4,96,height+12);}
+ // Broken transmission folds, not a single smooth stripe or white outline.
+ for(let j=0;j<3;j++){ctx.globalAlpha=(luminous?.32:.23)*(1-j*.15);ctx.strokeStyle=material.light;ctx.lineWidth=1+j*.45;ctx.beginPath();
+  samples.forEach((p,i)=>{const x=p.inner+(p.outer-p.inner)*(.22+j*.26)+(still?0:Math.sin(age*22-p.u*14+j)*p.w*.09);if(!i||(!still&&Math.sin(age*12-p.u*8+j*2)<-.65))ctx.moveTo(x,p.y);else ctx.lineTo(x,p.y);});ctx.stroke();
+ }ctx.restore();
  if(back===0){
   const rim=new Path2D(),startY=surfaceYAt(geo,lipX)??lipY;
-  rim.moveTo(lipX-side*5,startY+1);rim.quadraticCurveTo(lipX+side*thickness*.7,lipY-2,lipX+side*thickness,lipY+5);
-  rim.quadraticCurveTo(lipX+side*thickness*.45,lipY+9,lipX-side*1,lipY+4);rim.closePath();ctx.fillStyle=material.light;ctx.fill(rim);
+  rim.moveTo(lipX-side*thickness*1.22,startY+1);rim.quadraticCurveTo(lipX-side*thickness*.12,lipY-5,lipX+side*thickness*.40,lipY+1);
+  rim.quadraticCurveTo(lipX+side*thickness*.85,lipY+5,lipX+side*thickness*.55,lipY+10);
+  rim.quadraticCurveTo(lipX-side*thickness*.46,lipY+5,lipX-side*thickness*1.22,startY+1);rim.closePath();ctx.fillStyle=grad;ctx.fill(rim);
  }
  if(!still&&(front<1||dry>.12)){const tip=point(front<1?front:Math.min(1,back+.12)),r=Math.min(2.7,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
+ // A smaller attached rivulet runs along the wet front wall, rather than
+ // forcing every bit of water to detach into the same perfectly straight path.
+ if(q.spill>.09){const rivulet=new Path2D(),end=Math.min(front,.94),r=1.1+thickness*.14;
+  if(end>back){for(let i=0;i<=10;i++){const u=back+(end-back)*i/10,y=point(u).y,x=g.x+side*glassHalfWidth(g,y)*(.70+.10*Math.sin(u*7));if(i)rivulet.lineTo(x,y);else rivulet.moveTo(x,y);}
+   ctx.globalAlpha=(luminous?.53:.45)*Math.min(1,q.spill*2);ctx.strokeStyle=material.base;ctx.lineWidth=r*2;ctx.lineCap='round';ctx.stroke(rivulet);
+   ctx.globalAlpha*=.65;ctx.strokeStyle=material.light;ctx.lineWidth=r*.6;ctx.stroke(rivulet);
+  }
+ }
+ // A shallow contact splash only when the falling sheet actually arrives.
+ if(!still&&front>=1&&q.spill>.035){const p=point(1),k=((age*3.1)%1),h=2+5*Math.sqrt(q.spill),w=4+14*k;
+  ctx.globalAlpha=(luminous?.67:.54)*(1-k);ctx.fillStyle=material.base;const fan=new Path2D();
+  fan.moveTo(p.x-side*3,p.y);fan.quadraticCurveTo(p.x+side*w*.42,p.y-h*(1-k),p.x+side*w,p.y+1);
+  fan.quadraticCurveTo(p.x+side*w*.36,p.y+2,p.x-side*3,p.y);ctx.fill(fan);
+ }
  // A single gravity-driven detached bead when the sheet reaches the foot.
  // Its cadence and size are tied to film strength, and it expires with the film.
  if(!still&&front>.94&&q.spill>.035){const k=((Math.max(0,age-.44)*(2.2+q.spill*2.4))%1),p=point(.88),r=.7+1.5*Math.sqrt(q.spill);ctx.globalAlpha=(luminous?.8:.67)*(1-k*.65);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(p.x+side*(thickness+2+k*5),p.y+k*k*height*.17,r,r*(1.2+k*.6),-side*.18,0,Math.PI*2);ctx.fill();}
