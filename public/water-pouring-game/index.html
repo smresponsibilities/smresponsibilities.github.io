@@ -1032,7 +1032,7 @@ function paintCurrentVolume(fill,wet,geo,fx,player){
  const buf=flowBuffer(),q=buf.getContext('2d'),bw=buf.width,bh=buf.height;
  q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,bw,bh);
  q.setTransform(bw/w,0,0,bh/h,0,0);q.globalCompositeOperation='lighter';q.lineCap='round';q.lineJoin='round';
- const sprite=flowSprite(player),count=Math.min(42,Math.max(8,Math.round(w*h/220)));
+ const sprite=flowSprite(player),count=Math.min(14,Math.max(6,Math.round(w*h/440)));
  // Each luminous filament follows the same smooth velocity field; nearby
  // fine traces converge naturally into brighter coherent turbulent sheets.
  for(let i=0;i<count;i++){
@@ -1311,103 +1311,88 @@ function streamGeometry(shape,g,amount,limit){
  return {start,rim,end,dx,v,acc,rimT};
 }
 function jetPoint(s,u){return {x:s.start.x+s.dx*u,y:s.start.y+s.v*u+s.acc*u*u};}
-const STREAM_TAIL_MS=155;
-let streamVisual={key:'',last:null,stoppedAt:null};
-function streamTail(now,stoppedAt){return clamp((now-stoppedAt)/STREAM_TAIL_MS,0,1);}
+// Fixed presentation-only pools. Every airborne sample is advected; stopping
+// emission never freezes a parabola or pins a shrinking strand to the surface.
+const MAX_JET=36,MAX_JET_DROPS=16,JET_G=1620,JET_INTERVAL=.012;
+const jetNodes=Array.from({length:MAX_JET},()=>({active:false,x:0,y:0,vx:0,vy:0,v0:1,r0:0,age:0,burst:0,serial:0}));
+const jetDrops=Array.from({length:MAX_JET_DROPS},()=>({active:false,x:0,y:0,vx:0,vy:0,r:0,age:0}));
+const jetOrder=new Int16Array(MAX_JET),jetX=new Float32Array(MAX_JET),jetY=new Float32Array(MAX_JET),jetNX=new Float32Array(MAX_JET),jetNY=new Float32Array(MAX_JET),jetR=new Float32Array(MAX_JET);
+const streamVisual={key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null};
 function streamTurnKey(){const t=state.turn;return [online.active?online.epoch:'local',state.protocol??1,t.round,t.player,state.order,t.phase,state.finished,selectedLiquidStyle()].join(':');}
-function resetStreamVisual(){streamVisual={key:'',last:null,stoppedAt:null};}
+function resetStreamVisual(){for(const n of jetNodes)n.active=false;for(const d of jetDrops)d.active=false;Object.assign(streamVisual,{key:'',last:null,stoppedAt:null,now:null,emit:0,head:0,serial:0,burst:0,flowing:false,bead:0,impact:0,count:0,emitter:null});}
+function mouthEmitter(shape,g,t){
+ // The anchor is the painted opening center. Major-axis lower lip comes
+ // from the visible ellipse in the WebP and the actual sprite transform.
+ const major={slender:[-.035,.104],bulb:[-.061,.174],angular:[-.042,.126],teardrop:[-.055,.166],prism:[-.035,.115],flask:[-.057,.165]}[shape.n]||[-.04,.12];
+ const a=major[0]*shape.p.w,b=major[1]*shape.p.h,c=Math.cos(shape.angle),sn=Math.sin(shape.angle),dx=a*c-b*sn,dy=a*sn+b*c,sign=dy>=0?1:-1;
+ const x=shape.m.x+dx*sign*.64,y=shape.m.y+dy*sign*.64,raw=clamp((shape.k-.76)/.10,0,1),strength=raw*raw*(3-2*raw);
+ const surface=t.caught>0?glassPlane(g,Math.round(clamp(t.caught/cupLimit(),0,1)*VOLUME)):Math.max(...glassShape(g).map(v=>v.y))-2;
+ const endY=Math.max(RIM+3,surface),vy=108,flight=Math.max(.04,(Math.sqrt(vy*vy+2*JET_G*Math.max(1,endY-y))-vy)/JET_G);
+ return {x,y,vx:(g.x-x)/flight,vy,strength:shape.k>=.76&&y<RIM-6&&Math.abs(x-g.x)<g.width*.48?strength:0,end:{x:g.x,y:endY}};
+}
+function emitJetNode(e,elapsed=0){
+ let n=null;for(let i=0;i<MAX_JET;i++){const k=(streamVisual.head+i)%MAX_JET;if(!jetNodes[k].active){n=jetNodes[k];streamVisual.head=(k+1)%MAX_JET;break;}}
+ if(!n)return;
+ n.active=true;n.x=e.x+e.vx*elapsed;n.y=e.y+e.vy*elapsed+.5*JET_G*elapsed*elapsed;n.vx=e.vx;n.vy=e.vy+JET_G*elapsed;n.v0=Math.hypot(e.vx,e.vy);n.r0=2.1+2.5*Math.sqrt(e.strength);n.age=elapsed;n.burst=streamVisual.burst;n.serial=++streamVisual.serial;
+}
+function spawnJetDrop(n,index){const d=jetDrops.find(v=>!v.active);if(!d)return;d.active=true;d.x=n.x;d.y=n.y;d.vx=n.vx+(index-1)*7;d.vy=n.vy+index*12;d.r=1.4+index*.23;d.age=0;}
+function advanceJetNodes(dt,surface,g){
+ const v=streamVisual;v.impact*=Math.exp(-dt*13);
+ for(const n of jetNodes){if(!n.active)continue;n.age+=dt;n.x+=n.vx*dt;n.y+=n.vy*dt+.5*JET_G*dt*dt;n.vy+=JET_G*dt;
+  if(n.y>=surface||n.age>.65){n.active=false;if(Math.abs(n.x-g.x)<glassHalfWidth(g,surface))v.impact=Math.min(1,v.impact+.16);}
+ }
+ for(const d of jetDrops){if(!d.active)continue;d.age+=dt;d.x+=d.vx*dt;d.y+=d.vy*dt+.5*JET_G*dt*dt;d.vy+=JET_G*dt;if(d.y>=surface||d.age>.55)d.active=false;}
+}
 function updateStreamVisual(now,shape,g,t,own,revealed){
- const key=streamTurnKey();
- if(streamVisual.key!==key)streamVisual={key,last:null,stoppedAt:null};
+ const key=streamTurnKey(),v=streamVisual;
+ if(v.key!==key||v.now!==null&&now<v.now){resetStreamVisual();v.key=key;}
  if(!own||revealed||t.phase!=='playing'||(online.active&&!online.connected.every(Boolean))){resetStreamVisual();return null;}
- const flowing=t.pouring&&t.water>0&&(!online.active||online.pour);
- if(flowing){
-  const geo=streamGeometry(shape,g,t.caught,cupLimit());
-  if(geo){const strength=state.carryBottle?.78+.22*Math.sqrt(clamp(t.water/(state.bottleCapacity??VOLUME),0,1)):1;streamVisual.last={...geo,strength};streamVisual.stoppedAt=null;return {...streamVisual.last,progress:0};}
-  resetStreamVisual();return null;
+ const e=mouthEmitter(shape,g,t),flowing=t.pouring&&t.water>0&&(!online.active||online.pour)&&e.strength>.015;
+ const first=v.now===null,dt=first?0:clamp((now-v.now)/1000,0,.65);v.now=now;v.emitter=e;
+ if(flowing&&!v.flowing){v.burst++;v.stoppedAt=null;v.emit=JET_INTERVAL;}
+ if(!flowing&&v.flowing){
+  v.stoppedAt=now;v.emit=0;v.bead=reduced.matches?0:1;
+  // Pinch off only the last few samples; the rest of the jet is still falling.
+  if(!reduced.matches){let count=0;for(let k=0;k<MAX_JET&&count<3;k++){const n=jetNodes[(v.head-1-k+MAX_JET)%MAX_JET];if(n.active&&n.burst===v.burst){spawnJetDrop(n,count++);n.active=false;}}}
  }
- if(reduced.matches||!streamVisual.last){resetStreamVisual();return null;}
- if(streamVisual.stoppedAt===null)streamVisual.stoppedAt=now;
- const progress=streamTail(now,streamVisual.stoppedAt);
- if(progress>=1){resetStreamVisual();return null;}
- return {...streamVisual.last,progress};
+ v.flowing=flowing;
+ // A capture or first visible frame may begin after a fully tilted pose.
+ // Populate only the current flight, never historical authoritative water.
+ if(first&&flowing&&shape.k>.92){for(let age=.012;age<.48;age+=JET_INTERVAL){if(e.y+e.vy*age+.5*JET_G*age*age>=e.end.y)break;emitJetNode(e,age);}}
+ // Bound visual catch-up independently of the canonical 120 Hz step.
+ const substeps=Math.max(1,Math.min(3,Math.ceil(dt/(1/60)))),h=dt/substeps;
+ for(let i=0;i<substeps;i++){advanceJetNodes(h,e.end.y,g);if(flowing){v.emit+=h;while(v.emit>=JET_INTERVAL){v.emit-=JET_INTERVAL;emitJetNode(e,v.emit);}}}
+ v.bead=Math.max(0,v.bead-dt*14);
+ let count=0;for(let i=0;i<MAX_JET;i++)if(jetNodes[i].active)jetOrder[count++]=i;
+ // Stable insertion sort of a bounded scratch index (oldest first).
+ for(let i=1;i<count;i++){const a=jetOrder[i];let j=i-1;while(j>=0&&jetNodes[jetOrder[j]].age<jetNodes[a].age){jetOrder[j+1]=jetOrder[j];j--;}jetOrder[j+1]=a;}
+ v.count=count;
+ if(!count&&!flowing&&!jetDrops.some(d=>d.active)&&v.bead<=0){v.last=null;v.stoppedAt=null;return null;}
+ v.last={start:{x:e.x,y:e.y},end:e.end,progress:flowing?0:clamp((now-(v.stoppedAt??now))/300,0,.99),strength:flowing?e.strength:Math.max(.1,1-(now-(v.stoppedAt??now))/300)};
+ return v.last;
 }
-function quadraticPoint(a,b,c,k){const u=1-k;return {x:u*u*a.x+2*u*k*b.x+k*k*c.x,y:u*u*a.y+2*u*k*b.y+k*k*c.y};}
-// Pose-to-pose ribbon: fixed mouth/rim endpoints, tapered silhouette, restrained animated variation.
-// The geometry is purely visual; no additional simulated or scored water.
-function ribbonSamples(s,time,still=false){
- const k=clamp(s.progress??0,0,1),points=[];
- for(let i=0;i<=20;i++){
-  const u=i/20,v=k+(1-k)*u,q=jetPoint(s,v);
-  const envelope=Math.sin(Math.PI*v),sway=still?0:.68*envelope*Math.sin(v*10-time*9);
-  const speed=Math.hypot(s.dx,s.v+2*s.acc*v),initial=Math.hypot(s.dx,s.v);
-  const experimental=experimentalLuminous()||currentLuminous(),variation=still?1:1+(experimental?.15:.07)*envelope*Math.sin(v*17-time*12);
-  const width=Math.min(4.9,(experimental?4.5:4.1)*Math.sqrt(initial/Math.max(initial,speed))*(s.strength??1)*(1-.64*k)*variation);
-  points.push({x:q.x+sway,y:q.y,w:width});
+function jetRadius(n){return clamp(n.r0*Math.sqrt(n.v0/Math.max(n.v0,Math.hypot(n.vx,n.vy))),1.35,4.8);}
+function paintJetGroup(from,to,material,light,luminous){
+ const v=streamVisual,len=to-from;if(len<1)return;
+ for(let i=from;i<to;i++){const n=jetNodes[jetOrder[i]],a=jetNodes[jetOrder[Math.max(from,i-1)]],b=jetNodes[jetOrder[Math.min(to-1,i+1)]];
+  let dx=b.x-a.x,dy=b.y-a.y;if(len===1||Math.hypot(dx,dy)<.01){dx=-n.vx;dy=-n.vy;}const d=Math.hypot(dx,dy)||1;
+  jetX[i]=n.x;jetY[i]=n.y;jetNX[i]=-dy/d;jetNY[i]=dx/d;jetR[i]=jetRadius(n)*(reduced.matches?1:1+.06*Math.sin(n.age*48));
  }
- return points;
-}
-function paintImpact(s,time,still,geo){
- if(!s||s.progress>=1)return;
- const g=glass(0),surface=s.end.y,bottom=Math.max(...glassShape(g).map(v=>v.y));
- if(surface>=bottom-3)return;
- const strength=1-s.progress,material=liquidMaterial(),span=Math.max(0,Math.min(17,glassHalfWidth(g,surface)*.75));
- if(span<2)return;
- ctx.save();ctx.clip(polygon(glassShape(g)));if(geo?.wet?.length>=3)ctx.clip(polygon(geo.wet));
- if(experimentalLuminous()||flowLuminous()){
-  const p=emissionPalette(state.turn.player);ctx.globalCompositeOperation='screen';
-  emissionLobe(s.end.x,surface+2,Math.max(2,span*.8),5,p,.74*strength,0,.74);
-  emissionLobe(s.end.x,surface+8,Math.max(2,span*.47),7,p,.34*strength,.22,.18);
-  ctx.globalCompositeOperation='source-over';
- }
- // Waves are part of the liquid mask, not separate ellipse rings.
- ctx.restore();
+ ctx.beginPath();
+ if(len===1){ctx.ellipse(jetX[from],jetY[from],jetR[from],jetR[from]*1.35,0,0,Math.PI*2);}
+ else{for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i],y=jetY[i]+jetNY[i]*jetR[i];if(i===from)ctx.moveTo(x,y);else ctx.lineTo(x,y);}for(let i=to-1;i>=from;i--)ctx.lineTo(jetX[i]-jetNX[i]*jetR[i],jetY[i]-jetNY[i]*jetR[i]);ctx.closePath();}
+ ctx.fillStyle=material;ctx.globalAlpha=luminous?.52:.40;ctx.fill();
+ ctx.strokeStyle=light;ctx.lineWidth=.8;ctx.globalAlpha=luminous?.58:.48;ctx.stroke();
+ if(len>2){ctx.beginPath();for(let i=from;i<to;i++){const x=jetX[i]+jetNX[i]*jetR[i]*.42,y=jetY[i]+jetNY[i]*jetR[i]*.42;if(i===from||(i-from)%5===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.globalAlpha=luminous?.60:.42;ctx.lineWidth=.9;ctx.stroke();}
 }
 function paintPourStream(s,now=0,geo){
- if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',k=s.progress,time=now/1000;
- const points=ribbonSamples(s,time,reduced.matches);
- const ribbon=new Path2D();ribbon.moveTo(points[0].x-points[0].w,points[0].y);
- for(const q of points.slice(1))ribbon.lineTo(q.x-q.w,q.y);
- for(const q of points.slice().reverse())ribbon.lineTo(q.x+q.w,q.y);
- ribbon.closePath();
- const paint=()=>{
-  if(experimentalLuminous()||flowLuminous()){
-   const p=emissionPalette(state.turn.player),fade=1-.60*k;
-   // A detached, gravity-following tail breaks into a few droplets; no scored
-   // water is emitted by this purely local visual layer.
-   if(k>.48&&!reduced.matches){
-    for(let i=0;i<3;i++){const u=k+(1-k)*(i+1)/4,q=jetPoint(s,u);ctx.globalAlpha=fade*(.82-i*.15);ctx.fillStyle=p.light;ctx.beginPath();ctx.ellipse(q.x,q.y,.65+1.4*(1-k),1.25+3*(1-k),-.12,0,Math.PI*2);ctx.fill();}
-    return;
-   }
-   const liquid=ctx.createLinearGradient(s.start.x,s.start.y,s.end.x,s.end.y);
-   liquid.addColorStop(0,p.tint+'88');liquid.addColorStop(.18,p.light+'cc');liquid.addColorStop(.57,p.tint+'99');liquid.addColorStop(1,p.light+'c0');
-   if(currentLuminous()){
-    ctx.save();ctx.globalAlpha=.23*fade;ctx.shadowColor=p.light;ctx.shadowBlur=7;ctx.fillStyle=p.light;ctx.fill(ribbon);ctx.restore();
-   }
-   ctx.globalAlpha=fade;ctx.fillStyle=liquid;ctx.fill(ribbon);
-   ctx.save();ctx.clip(ribbon);ctx.globalCompositeOperation='screen';
-   if(flowLuminous()){
-    const sprite=flowSprite(state.turn.player);
-    for(let i=0;i<(currentLuminous()?20:14);i++){
-     const u=reduced.matches?(i+.5)/14:((time*1.8+hash01(i,7,991))%1)**1.35;if(u<k)continue;
-     const q=jetPoint(s,u),size=2.2+hash01(i,8,991)*2.4;
-     ctx.globalAlpha=(.4+.55*hash01(i,9,991))*fade;ctx.drawImage(sprite,q.x-size,q.y-size*1.8,size*2,size*3.6);
-    }
-   }
-   for(let i=0;i<3;i++){const u=reduced.matches?(i+.5)/3:(time*1.6+i*.31)%1;if(u<k)continue;const q=jetPoint(s,u);emissionLobe(q.x,q.y,3.1,10+u*5,p,.66*fade,-.18,.62);}
-   ctx.restore();return;
-  }
-  ctx.globalAlpha=.88*(1-.45*k);
-  const grad=ctx.createLinearGradient(s.start.x,s.start.y,s.end.x,s.end.y);
-  grad.addColorStop(0,material.base);grad.addColorStop(.28,material.light);grad.addColorStop(.65,material.base);grad.addColorStop(1,material.light);
-  ctx.fillStyle=grad;if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=5;}ctx.fill(ribbon);ctx.shadowBlur=0;
-  ctx.save();ctx.clip(ribbon);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.highlight;ctx.globalAlpha=luminous?.86:.56;
-  for(let i=0;i<3;i++){const v=reduced.matches?(i+.5)/3:((time*1.3+i/3)%1)**1.5;if(v<k)continue;const a=jetPoint(s,v),b=jetPoint(s,Math.min(1,v+.10));ctx.lineWidth=luminous?1.25:.85;ctx.beginPath();ctx.moveTo(a.x-.65,a.y);ctx.lineTo(b.x-.65,b.y);ctx.stroke();}
-  ctx.restore();
- };
- ctx.save();ctx.beginPath();ctx.rect(0,0,W,RIM+2);ctx.clip();paint();ctx.restore();
- ctx.save();ctx.clip(polygon(glassShape(glass(0))));ctx.beginPath();ctx.rect(0,RIM+2,W,H-RIM-2);ctx.clip();paint();ctx.restore();
- paintImpact(s,time,reduced.matches,geo);
+ if(!s)return;const v=streamVisual,m=liquidMaterial(),p=emissionPalette(state.turn.player),lum=selectedLiquidStyle()==='luminous',body=lum?p.tint:m.base,light=lum?p.light:m.light;
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';
+ // Never join a new burst to an older falling tail after a rapid resume.
+ for(let i=0;i<v.count;){let j=i+1;while(j<v.count&&jetNodes[jetOrder[j]].burst===jetNodes[jetOrder[i]].burst&&Math.hypot(jetNodes[jetOrder[j]].x-jetNodes[jetOrder[j-1]].x,jetNodes[jetOrder[j]].y-jetNodes[jetOrder[j-1]].y)<22)j++;paintJetGroup(i,j,body,light,lum);i=j;}
+ for(const d of jetDrops){if(!d.active)continue;ctx.beginPath();ctx.ellipse(d.x,d.y,d.r,d.r*1.65,Math.atan2(-d.vx,d.vy),0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.60:.44;ctx.fill();ctx.strokeStyle=light;ctx.lineWidth=.7;ctx.stroke();}
+ if(v.flowing||v.bead>0){const e=v.emitter,r=v.flowing?2+2*e.strength:2*v.bead;ctx.beginPath();ctx.ellipse(e.x,e.y,r*1.25,r*.66,0,0,Math.PI*2);ctx.fillStyle=body;ctx.globalAlpha=lum?.64:.46;ctx.fill();}
+ ctx.restore();
 }
 // Fixed camera envelopes: no zoom jumps when tapping, no changes to physics or privacy.
 function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-352*1.82}:{scale:1.17,x:300-198*1.17,y:225-261*1.17};}
@@ -1416,7 +1401,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  const revealed=state.pours[t.round].every(v=>v!==null);let stream=updateStreamVisual(now,shape,g,t,own,revealed);
  const showLiquid=own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player]);
  const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=showLiquid?clamp(t.caught/cupLimit(),0,1):0,geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
- if(stream&&geo?.surfacePoints?.length){const endY=Math.max(RIM+2,surfaceYAt(geo,stream.end.x)),dy=endY-stream.start.y,v=Math.min(dy*.55,Math.abs(stream.dx)*.72+9),acc=dy-v;stream={...stream,end:{...stream.end,y:endY},v,acc,rimT:clamp(2*(RIM+2-stream.start.y)/(v+Math.sqrt(v*v+4*acc*(RIM+2-stream.start.y))),0,1)};}
+ // Airborne samples already terminate on the current liquid plane.
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
  if(!revealed){glassContactWash(g);bottleContactWash(shape);if(own&&surfaceState)paintSpillPool(g,surfaceState.pool,surfaceState.side,t.player,false,false);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
