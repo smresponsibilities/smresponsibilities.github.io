@@ -1,0 +1,39 @@
+name: Gem Bluff exact source and deployment audit export
+on:
+  push:
+    branches: ['evidence/gem-bluff-final-audit-20261216']
+    paths: ['.github/workflows/gem-bluff-final-audit-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Export exact sources and binary-inclusive patches
+        run: |
+          set -eu
+          base=2d137d51bf0daa2d26eeadcefef618b7c9c2f353
+          head=50d4eaa6ab0cee6e0a3e2fb88e9bae9145feeb6d
+          ops=811defa1e53f64131525375b67c1d76085df6580
+          probe=bd8516a3a5c5b635bd0bcde9ee4b364a51e823db
+          mkdir -p audit-export
+          git diff --binary "$base" "$head" > audit-export/implementation.patch
+          git diff --binary "$head" "$ops" > audit-export/deployment.patch
+          git diff --binary "$ops" "$probe" > audit-export/live-probe.patch
+          git diff --name-status "$base" "$head" > audit-export/changed-files.txt
+          git log --reverse --format='%H %s' "$base..$head" > audit-export/commit-history.txt
+          git diff --exit-code "$head" "$probe" -- public server src astro.config.mjs tests
+          git archive --format=zip -o audit-export/pr-source.zip "$head" public/candy-elimination-game server/gem-bluff docs/gem-bluff astro.config.mjs src/pages/index.astro src/pages/projects/index.astro src/data/projectCardVisuals.mjs src/components/ProjectCard.astro public/water-pouring-game/index.html package.json package-lock.json scripts/build-gem-bluff-runtime-assets.py scripts/render-gem-bluff-assets.mjs scripts/bundle-gem-bluff-preview.mjs scripts/gem-bluff-test-html.mjs scripts/test-gem-bluff-browser.mjs scripts/audit-seo.mjs tests/gem-bluff.test.mjs tests/gem-bluff-transport.test.mjs tests/gem-bluff-runtime.test.mjs tests/gem-bluff-runtime-entry.mjs tests/gem-bluff-online-browser.test.mjs tests/gem-bluff-launch.test.mjs tests/ahrefs-audit.test.mjs tests/project-card-browser.mjs tests/project-card-visuals.test.mjs .github/workflows/gem-bluff.yml
+          git archive --format=zip -o audit-export/ops-source.zip "$probe" scripts/deploy-gem-bluff-worker.mjs scripts/probe-gem-bluff-live.mjs .github/workflows/gem-bluff-deploy-final.yml .github/workflows/gem-bluff-live-probe.yml
+          printf 'base=%s\npr=%s\ndeployment=%s\nprobe=%s\n' "$base" "$head" "$ops" "$probe" > audit-export/checkpoints.txt
+          cd audit-export
+          sha256sum * > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gem-bluff-final-audit-source
+          path: audit-export/
