@@ -622,7 +622,7 @@ function drawPaper(){
 }
 function glassContactWash(g){
  // A restrained wet-paper grounding mark, not a tabletop or a hard drop shadow.
- ctx.save();ctx.translate(g.x,RIM+106);ctx.scale(g.width*.45,5);
+ ctx.save();ctx.translate(g.x,glassTableY(g));ctx.scale(g.width*.45,5);
  const wash=ctx.createRadialGradient(0,0,0,0,0,1);wash.addColorStop(0,'rgba(113,93,116,.12)');wash.addColorStop(.55,'rgba(113,93,116,.055)');wash.addColorStop(1,'rgba(113,93,116,0)');
  ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
@@ -648,13 +648,31 @@ function luminousImpact(t,g,p){
  ctx.restore();
 }
 function revealProgress(){if(reduced.matches||state.finished)return 1;const x=clamp((performance.now()-revealStarted-160)/620,0,1);return 1-(1-x)**3;}
-// Presentation geometry: the mouth-to-body axis is horizontal at rest for every approved bottle sprite.
+// Stand on the same surface as the glass. Lift and rotate the existing painted sprite on pour.
+function glassTableY(g){const p=profileFor(g);return p?RIM+p.h*(1-p.top):RIM+GLASS_H*.845;}
 function displayBottle(t){
- const n=state.bottleStyle||'slender',p=BOTTLE_PROFILES[n]||BOTTLE_PROFILES.slender;
- const body=p.poly.filter(([x])=>x<.55),cx=body.reduce((a,v)=>a+v[0],0)/body.length,cy=body.reduce((a,v)=>a+v[1],0)/body.length;
- const tilt=clamp(t.tilt,0,1),angle=-Math.atan2((p.anchor[1]-cy)*p.h,(p.anchor[0]-cx)*p.w)+.58*tilt;
- const m={x:282+18*tilt,y:216+14*tilt},c=Math.cos(angle),s=Math.sin(angle);
- return {m,angle,p,n,poly:p.poly.map(([x,y])=>{x=(x-p.anchor[0])*p.w;y=(y-p.anchor[1])*p.h;return {x:m.x+x*c-y*s,y:m.y+x*s+y*c};})};
+ const g=glass(0),tableY=glassTableY(g),n=state.bottleStyle||'slender',p=BOTTLE_PROFILES[n]||BOTTLE_PROFILES.slender;
+ const body=p.poly.filter(([x])=>x<.35),cx=body.reduce((a,v)=>a+v[0],0)/body.length,cy=body.reduce((a,v)=>a+v[1],0)/body.length;
+ const axis=Math.atan2((p.anchor[1]-cy)*p.h,(p.anchor[0]-cx)*p.w);
+ const restAngle=-Math.PI/2-axis,pourAngle=.58-axis;
+ const raw=clamp(t.tilt,0,1),k=raw<.008?0:raw>.992?1:raw,angle=restAngle+(pourAngle-restAngle)*k;
+ const local=p.poly.map(([x,y])=>[(x-p.anchor[0])*p.w,(y-p.anchor[1])*p.h]);
+ const rotate=(a)=>local.map(([x,y])=>({x:x*Math.cos(a)-y*Math.sin(a),y:x*Math.sin(a)+y*Math.cos(a)}));
+ const rest=rotate(restAngle),left=Math.min(...rest.map(v=>v.x)),right=Math.max(...rest.map(v=>v.x));
+ const restX=g.x-155-(left+right)/2,restY=tableY-Math.max(...rest.map(v=>v.y));
+ const rotated=rotate(angle),bottom=Math.max(...rotated.map(v=>v.y));
+ // A shallow upward arc lifts the bottle before it reaches the glass rim.
+ const m={x:restX+(g.x-restX)*k,y:Math.min(restY+(RIM-68-restY)*k-48*Math.sin(Math.PI*k),tableY-bottom)};
+ return {m,angle,p,n,k,tableY,poly:rotated.map(v=>({x:m.x+v.x,y:m.y+v.y}))};
+}
+function bottleContactWash(shape){
+ if(shape.k>=.98)return;
+ const base=Math.max(...shape.poly.map(v=>v.y)),feet=shape.poly.filter(v=>v.y>=base-18);
+ const x=feet.reduce((a,v)=>a+v.x,0)/feet.length;
+ ctx.save();ctx.translate(x,shape.tableY);ctx.scale(43,5);
+ const wash=ctx.createRadialGradient(0,0,0,0,0,1);
+ wash.addColorStop(0,'rgba(113,93,116,.18)');wash.addColorStop(1,'rgba(113,93,116,0)');
+ ctx.globalAlpha=1-shape.k;ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
 function paintBottleLiquid(shape,ratio,p){
  if(ratio<=0)return;
@@ -668,7 +686,7 @@ function paintBottleLiquid(shape,ratio,p){
 function draw(){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null);
- ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
+ ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);bottleContactWash(shape);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed)paintBottleLiquid(shape,t.water/(state.bottleCapacity??VOLUME),p);
@@ -680,9 +698,9 @@ function draw(){
   for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
    if(amount>cupLimit()){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
- }else if(own&&t.pouring&&t.water>0){
+ }else if(own&&t.pouring&&t.water>0&&shape.k>.65){
   const m=shape.m,path=new Path2D();path.moveTo(m.x,m.y);path.quadraticCurveTo(m.x+8,(m.y+RIM)/2,g.x,RIM+8);
-  ctx.save();ctx.lineCap='round';ctx.strokeStyle=p.base;ctx.lineWidth=11;ctx.shadowBlur=14;ctx.shadowColor=p.light;ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=p.glaze;ctx.lineWidth=3;ctx.stroke(path);ctx.restore();
+  ctx.save();ctx.globalAlpha=clamp((shape.k-.65)/.25,0,1);ctx.lineCap='round';ctx.strokeStyle=p.base;ctx.lineWidth=11;ctx.stroke(path);ctx.strokeStyle=p.glaze;ctx.lineWidth=3;ctx.stroke(path);ctx.restore();
  }
 }
 // Display-only interpolation: authoritative counts, phases and collision results remain untouched.

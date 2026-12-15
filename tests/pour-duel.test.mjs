@@ -85,3 +85,21 @@ test('selectable match length, checkpoint and final effects use match winner',()
 test('P0 sharing and replay are gated on completed matches',()=>{const run=harness();assert.equal(run("$('match-share').hidden"),true);for(const ticks of [200,250,250,200,200,250]){runTurn(run,ticks);run('next()');}assert.equal(run("$('match-share').hidden"),false);run('next()');assert.equal(run("$('match-share').hidden"),true);assert.match(html,/aspect-ratio:9\/16/);assert.match(html,/function resultCanvas/);});
 
 test('real painted raster assets replace generated SVG and procedural backgrounds',()=>{assert.doesNotMatch(html,/content:"♛/);assert.doesNotMatch(html,/data:image\/svg\+xml/);for(const name of ['painted-paper','painted-crown']){assert.ok(html.includes('/pour-duel/assets/'+name+'.webp'));const bytes=readFileSync(new URL('../public/pour-duel/assets/'+name+'.webp',import.meta.url));assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');}});
+
+
+test('all six bottles stand upright on the glass table, lift without crossing the surface, and pour over the rim',()=>{
+ const run=harness();
+ for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');
+  const shapes=JSON.parse(run('JSON.stringify([0,.1,.25,.5,.75,1,0].map(tilt=>displayBottle({tilt})))'));
+  const [rest,,,,,pour,returned]=shapes;
+  const bottom=s=>Math.max(...s.poly.map(v=>v.y));
+  assert.ok(Math.abs(bottom(rest)-rest.tableY)<1e-6,glass+'/'+bottle+' must touch table');
+  assert.ok(rest.m.y<rest.tableY-100,'Mouth must be above the base at rest');
+  assert.ok(Math.max(...rest.poly.map(v=>v.x))<245,'Bottle must stand left of glass');
+  for(const s of shapes){assert.ok(bottom(s)<=s.tableY+1e-6,'Bottle crosses table');assert.ok(s.poly.every(v=>v.x>=0&&v.x<=600&&v.y>=0&&v.y<=450),'Bottle clipped');}
+  assert.ok(pour.m.x===300&&pour.m.y<298,'Pour mouth must be over glass');
+  assert.ok(pour.angle>rest.angle&&bottom(pour)<pour.tableY-30,'Bottle must lift and rotate');
+  assert.deepEqual(returned,rest);
+ }
+});

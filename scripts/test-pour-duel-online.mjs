@@ -34,7 +34,7 @@ const server=createServer((req,res)=>{
 if(!remote)await new Promise(r=>server.listen(8890,'127.0.0.1',r));
 // Compare actual painted glass pixels, not just UI attributes or packet fields.
 const glassPixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(240*x),Math.round(298*y),Math.round(120*x),Math.round(112*y)).data);});
-const bottlePixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(85*x),Math.round(105*y),Math.round(220*x),Math.round(145*y)).data);});
+const bottlePixels=page=>page.locator('#scene').evaluate(c=>{const x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round(55*x),Math.round(150*y),Math.round(185*x),Math.round(285*y)).data);});
 const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();let interruptedPour=null;
 try{
@@ -78,12 +78,13 @@ try{
  for(let i=0;i<rounds;i++){
   for(const [seat,page] of pages.entries()){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#play').getAttribute('data-own-pour'),'true');assert.equal(await page.locator('#pour').isDisabled(),false);const tap=await page.locator('#pour').boundingBox(),confirm=await page.locator('#action').boundingBox();assert.ok(tap.height>=84&&tap.width>=confirm.width-1&&tap.y+tap.height<=confirm.y+1);assert.equal(await page.locator('#reveal').isVisible(),false);const m=perPeer[seat].at(-1);assert.equal(m.game.turn.water,capacity);}
   await Promise.all(pages.map(settled));
+  if(i===0)await p1.screenshot({path:folder+'/bottle-standing-on-table.png',animations:'disabled'});
   if(i!==1){
    const ownBefore=await glassPixels(p1),otherBefore=await glassPixels(p2),bottleBefore=await bottlePixels(p1),opponentBottle=await bottlePixels(p2);
    await p1.locator('#pour').click();await p1.waitForTimeout(350);
-   await p1.locator('#pour').click();await p1.waitForTimeout(150);await Promise.all(pages.map(settled));
+   await p1.locator('#pour').click();await p1.waitForTimeout(750);await Promise.all(pages.map(settled));
    assert.notDeepEqual(await glassPixels(p1),ownBefore,'Owner glass must fill');assert.deepEqual(await glassPixels(p2),otherBefore,'Other glass must remain unchanged');assert.notDeepEqual(await bottlePixels(p1),bottleBefore,'Bottle must visibly deplete');assert.deepEqual(await bottlePixels(p2),opponentBottle,'Other bottle must remain unchanged');
-   if(i===0){await p1.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await p2.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
+   if(i===0){await p1.screenshot({path:folder+'/bottle-returned-to-table.png',animations:'disabled'});await p1.screenshot({path:folder+'/private-pour-owner.png',animations:'disabled'});await p2.screenshot({path:folder+'/private-pour-opponent.png',animations:'disabled'});}
    // Both players pour at the same time, each on their own screen.
    await Promise.all(pages.map(page=>page.locator('#pour').click()));
    await Promise.all(pages.map(page=>page.waitForFunction(()=>document.getElementById('pour').textContent==='Pause pour')));
@@ -100,7 +101,7 @@ try{
    await p2.waitForTimeout(650);
    await p2.locator('#pour').click();
   }
-  if(i===2){await p1.locator('#pour').click();await p1.waitForFunction(()=>document.getElementById('pour').textContent==='Bottle empty',{},{timeout:15000});assert.equal(await p1.locator('#pour').isDisabled(),true);assert.equal(perPeer[0].at(-1).game.turn.water,0);await p1.screenshot({path:folder+'/empty-bottle.png',animations:'disabled'});}
+  if(i===2){await p1.locator('#pour').click();await p1.waitForFunction(()=>document.getElementById('pour').textContent==='Bottle empty',{},{timeout:15000});assert.equal(await p1.locator('#pour').isDisabled(),true);assert.equal(perPeer[0].at(-1).game.turn.water,0);await p1.waitForTimeout(750);await p1.screenshot({path:folder+'/empty-bottle.png',animations:'disabled'});}
   // Round two uses two zero pours to guarantee a draw, which must advance normally.
   await p1.locator('#action').click();await p1.waitForFunction(()=>document.getElementById('action').textContent==='Waiting for friend');
   assert.equal(await p1.locator('#action').isDisabled(),true);assert.equal(await p2.locator('#action').isDisabled(),false);
