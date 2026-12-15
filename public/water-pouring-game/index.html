@@ -1115,7 +1115,7 @@ function updateSurfaceVisual(now,t,g,stream,own,revealed){
  const excess=Math.max(0,t.missed-q.missed),rate=excess/Math.max(dt,1/60);
  if(full&&excess>0){
   if(q.spillAt===null)q.spillAt=now;q.wetAt=now;
-  q.spill=Math.max(q.spill*Math.exp(-dt*5),clamp(rate/(limit/2),.09,1));
+  const decay=Math.exp(-Math.max(dt,1/60)*5);q.spill=clamp(Math.max(.08,q.spill*decay+rate/(limit/2)*(1-decay)),0,1);
  }else q.spill*=Math.exp(-dt*5);
  if(!full||q.wetAt===null||now-q.wetAt>950){q.spill=0;q.spillAt=null;q.wetAt=null;}
  q.now=now;q.turnTime=t.t;q.caught=t.caught;q.missed=t.missed;return q;
@@ -1141,7 +1141,7 @@ function glassSurfaceGeometry(poly,ratio,surface,q){
   values.push(d*scale);
  }
  // Approximate zero-mean displacement; clamp at brim and floor, then clip to vessel.
- const mean=values.reduce((a,b,i)=>a+b*(i===0||i===n?.5:1),0)/n;
+ const mean=values.reduce((a,b,i)=>a+b*((i===0||i===n)?.5:1),0)/n;
  const surfacePoints=values.map((v,i)=>({x:min+w*i/n,y:clamp(y+v-mean,top,bottom-.001)}));
  const outline=[];for(let i=0;i<wet.length;i++){
   const a=wet[i],b=wet[(i+1)%wet.length];
@@ -1189,7 +1189,7 @@ function paintRimSpill(g,q,geo){
   rim.moveTo(lipX-side*5,startY+1);rim.quadraticCurveTo(lipX+side*2,lipY-2,lipX+side*3,lipY+5);
   rim.quadraticCurveTo(lipX+side*1,lipY+7,lipX-side*1,lipY+4);rim.closePath();ctx.fillStyle=material.light;ctx.fill(rim);
  }
- if(!still&&front<1){const tip=point(front),r=Math.min(2.3,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
+ if(!still&&(front<1||dry>.12)){const tip=point(front<1?front:Math.min(1,back+.12)),r=Math.min(2.3,.7+thickness*.34);ctx.fillStyle=material.base;ctx.beginPath();ctx.ellipse(tip.x+side*.5,tip.y+1.7,r,r*1.55,side*-.17,0,Math.PI*2);ctx.fill();}
  ctx.restore();
 }
 function liquidMotion(t,now,kind,own){
@@ -1333,7 +1333,8 @@ function sceneCamera(revealed){return revealed?{scale:1.82,x:300-300*1.82,y:252-
 function draw(now=typeof performance!=='undefined'?performance.now():0){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring&&t.water>0?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null);let stream=updateStreamVisual(now,shape,g,t,own,revealed);
- const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=clamp(t.caught/cupLimit(),0,1),geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
+ const showLiquid=own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player]);
+ const surfaceState=updateSurfaceVisual(now,t,g,stream,own,revealed),ratio=showLiquid?clamp(t.caught/cupLimit(),0,1):0,geo=ratio>0?glassSurfaceGeometry(glassShape(g),ratio,glassPlane(g,Math.round(ratio*VOLUME)),surfaceState):null;
  if(stream&&geo?.surfacePoints?.length){const endY=Math.max(RIM+2,surfaceYAt(geo,stream.end.x)),dy=endY-stream.start.y,v=Math.min(dy*.55,Math.abs(stream.dx)*.72+9),acc=dy-v;stream={...stream,end:{...stream.end,y:endY},v,acc,rimT:clamp(2*(RIM+2-stream.start.y)/(v+Math.sqrt(v*v+4*acc*(RIM+2-stream.start.y))),0,1)};}
  ctx.clearRect(0,0,W,H);drawPaper();const camera=sceneCamera(revealed);canvas.setAttribute('data-camera',[camera.scale,camera.x,camera.y].join(','));ctx.save();ctx.translate(camera.x,camera.y);ctx.scale(camera.scale,camera.scale);
  if(!revealed){glassContactWash(g);bottleContactWash(shape);
@@ -1341,7 +1342,7 @@ function draw(now=typeof performance!=='undefined'?performance.now():0){
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity,liquidMotion(t,now,'bottle',own));}
  drawGlassSprite(g);
- if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintGlassFront(g);if(own)paintRimSpill(g,surfaceState,geo);}
+ if(showLiquid){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,{...liquidMotion(t,now,'glass',own),surfaceState,geo});paintGlassFront(g);if(own)paintRimSpill(g,surfaceState,geo);}
  }
  if(revealed){
   // The two glasses use the same scale, centered under their respective result labels.
