@@ -141,3 +141,40 @@ test('approved current glow is the default and does not enable the rejected nigh
  test('flow light is bounded, fades with age, and activates with agitation',()=>{const run=harness();assert.ok(run('flowLight(0,1,.3)')>run('flowLight(.5,1,.3)'));assert.equal(run('flowLight(0,0,.3)'),.065);for(const motion of [0,.5,1])for(let i=0;i<120;i++){const p=JSON.parse(run('JSON.stringify(flowParticle('+i+',5,'+motion+',1))'));assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&p.alpha>=0&&p.alpha<=1&&p.size>0);}run('luminousPrototype="flow";localLiquidStyle="luminous";fresh()');assert.equal(run('flowLuminous()'),true);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('experimentalLuminous()'),false);});
 
  test('coherent current traces are bounded and deterministic; renderer keeps scoring and privacy',()=>{const run=harness();assert.equal(run('luminousPrototype'),'current');for(const impact of [0,.5,1])for(let i=0;i<40;i++){const expr='JSON.stringify(currentTrace('+((i+.5)/40)+','+((i*17%40+.5)/40)+',3.5,'+impact+'))',a=run(expr);assert.equal(a,run(expr));for(const p of JSON.parse(a))assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);}run('luminousPrototype="current";localLiquidStyle="luminous";fresh()');assert.equal(run('currentLuminous()'),true);assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('publicGame(state).pours[0][0]'),null);});
+
+test('curved glass surface stays finite and bounded across all profiles and fill levels',()=>{
+ const run=harness();
+ const cases=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[.005,.05,.5,.98,1].map(r=>{
+  const poly=glassShape({x:300,width:110,style}),geo=glassSurfaceGeometry(poly,r,fillPlane(poly,r),null);
+  return {style,r,top:Math.min(...poly.map(p=>p.y)),bottom:Math.max(...poly.map(p=>p.y)),target:area(poly)*r,area:area(geo.wet),points:geo.surfacePoints,outline:geo.wet.length};
+ })))`));
+ for(const c of cases){
+  assert.equal(c.points.length,25);assert.ok(c.outline>=25);
+  assert.ok(c.points.every(p=>Number.isFinite(p.x)&&p.y>=c.top&&p.y<=c.bottom));
+  assert.ok(c.points[0].y<=c.points[12].y&&c.points.at(-1).y<=c.points[12].y);
+  assert.ok(c.area>0&&Math.abs(c.area-c.target)<Math.max(120,c.target*.035));
+ }
+});
+test('visual jet depression, wave packets, overflow and settling never mutate authoritative state',()=>{
+ const run=harness();
+ run('start();setPour(true);for(let i=0;i<250;i++)step(STEP)');
+ const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),updateStreamVisual(${now},displayBottle(state.turn),glass(0),state.turn,true,false),true,false))`));
+ const before=run('JSON.stringify(state.turn)');sample(1000);let q=sample(1100);
+ assert.ok(q.drive>.7&&q.packets.length>0);assert.equal(q.spillAt,null);
+ assert.equal(run('JSON.stringify(state.turn)'),before);
+ const points=JSON.parse(run('JSON.stringify(glassSurfaceGeometry(glassShape(glass(0)),.6,fillPlane(glassShape(glass(0)),.6),surfaceVisual).surfacePoints)'));
+ assert.ok(points[12].y>points[3].y);
+ run('for(let i=0;i<50;i++)step(STEP)');q=sample(1116);assert.equal(run('state.turn.caught'),120);assert.equal(q.spillAt,null);
+ run('for(let i=0;i<4;i++)step(STEP)');q=sample(1132);assert.ok(q.spillAt!==null&&q.spill>0);
+ run('setPour(false)');const paused=run('JSON.stringify(state.turn)');sample(1148);q=sample(1300);assert.ok(q.spill>0);
+ q=sample(2500);assert.equal(q.spill,0);assert.equal(q.packets.length,0);assert.equal(run('surfaceAnimationActive()'),false);
+ assert.equal(run('JSON.stringify(state.turn)'),paused);
+ assert.equal(run('updateSurfaceVisual(2516,state.turn,glass(0),null,false,false)'),null);assert.equal(run('surfaceVisual.spillAt'),null);
+});
+test('reduced motion removes animated waves; visual state resets between private turns',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<310;i++)step(STEP);reduced.matches=true');
+ run('updateSurfaceVisual(1000,state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false)');
+ assert.equal(run('surfaceVisual.packets.length'),0);assert.equal(run('surfaceVisual.drive'),0);
+ const old=run('JSON.stringify(state.turn)');run('updateSurfaceVisual(1100,state.turn,glass(0),null,false,false)');assert.equal(run('JSON.stringify(state.turn)'),old);
+ assert.equal(run('surfaceVisual.key'),'');assert.equal(run('surfaceVisual.spillAt'),null);
+});
