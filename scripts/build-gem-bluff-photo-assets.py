@@ -21,14 +21,17 @@ def fetch(key):
     if min(im.size)<500: raise ValueError("not original-size source")
     return im,{"url":url,"page":page,"author":author,"license":license,"sha256":hashlib.sha256(data).hexdigest(),"dimensions":im.size}
 # Coordinates on the 1000x457 preview of the exact 3760x1720 photograph.
-BOXES={"red":(198,61,318,143),"yellow":(312,337,427,425),"green":(760,338,876,423),"blue":(324,58,438,133),"purple":(45,150,158,235),"orange":(489,116,597,195)}
-def extract(im,box):
+BOXES={"red":(198,61,318,143),"yellow":(809,187,924,264),"green":(760,338,876,423),"blue":(721,119,838,198),"purple":(45,150,158,235),"orange":(489,116,597,195)}
+def extract(im,box,color):
     w,h=im.size
     crop=im.crop(tuple(round(n*(w/1000 if i%2==0 else h/457)) for i,n in enumerate(box)))
     a=np.asarray(crop).astype(np.float32)/255
     # Neutral white background vs colored candy: identify largest colored component.
     chroma=a.max(axis=2)-a.min(axis=2)
-    labels,count=ndimage.label(chroma>.055)
+    hsv=np.asarray(crop.convert("HSV")); hue=hsv[:,:,0]; candidate=chroma>.055
+    if color=="blue": candidate &= (hue>=95)&(hue<=180)
+    if color=="yellow": candidate &= (hue>=22)&(hue<=65)
+    labels,count=ndimage.label(candidate)
     sizes=np.bincount(labels.ravel());sizes[0]=0
     if not count or sizes.max()<500: raise ValueError("candy not found")
     mask=ndimage.binary_fill_holes(labels==sizes.argmax())
@@ -48,7 +51,7 @@ manifest={}
 photo,manifest["candy"]=fetch("candy")
 sprites={}
 for color,box in BOXES.items():
-    sprite=extract(photo,box);sprites[color]=sprite
+    sprite=extract(photo,box,color);sprites[color]=sprite
     sprite.save(OUT/f"{color}.png",optimize=True)
     sprite.resize((256,256),Image.Resampling.LANCZOS).save(OUT/f"{color}.webp",quality=92,method=6)
 for key in ("wood","plaster"):
