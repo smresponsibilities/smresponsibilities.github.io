@@ -30,6 +30,26 @@ try{
  const widths=[320,360,375,390,402,430,768,1024,1440,1920];
  for(const width of widths){const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,hasTouch:width<=430,reducedMotion:'reduce'});try{const page=await context.newPage();await page.goto(url);await page.locator('#action').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.getElementById('asset-painted-paper').naturalWidth>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width}px`);const box=await page.locator('#action').boundingBox();assert.ok(box&&box.height>=44,`Undersized primary action at ${width}px`);if(width<=760){const bar=await page.locator('.actions').boundingBox();assert.ok(box.width>=bar.width-2,`Single primary action is not full width at ${width}px`);}if(engine==='chromium')await page.screenshot({path:folder+'/ready-'+width+'.png',animations:'disabled'});}finally{await context.close();}}
 
+ // Compact phones: check controls before scrolling or interacting, then exercise real touch.
+ const mobileLayout=[];
+ for(const [width,height] of [[320,568],[360,640],[375,667],[390,844],[402,874],[430,932]]){
+  const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,hasTouch:true,reducedMotion:'reduce'});
+  try{
+   const page=await context.newPage();await page.goto(url);await page.locator('#action').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.getElementById('asset-painted-paper').naturalWidth>0);
+   const inspect=()=>page.evaluate(()=>{const box=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.x,y:r.y,width:r.width,height:r.height,bottom:r.bottom}};return {viewport:[innerWidth,innerHeight],scrollY,overflow:document.documentElement.scrollWidth>innerWidth,settings:box('match-settings'),action:box('action'),pour:box('pour'),scene:box('scene')}});
+   const ready=await inspect();assert.equal(ready.overflow,false);assert.ok(ready.action.bottom<=height, 'Start below fold '+width+'x'+height+' '+JSON.stringify(ready));
+   const fields=await page.evaluate(()=>['bottle-volume','liquid-style','round-count'].map(id=>{const r=document.getElementById(id).getBoundingClientRect();return [r.x,r.y,r.width,r.height]}));
+   assert.ok(fields.every(f=>f[3]>=44&&Math.abs(f[1]-fields[0][1])<1),'Setup fields must align and remain touch-sized');
+   if(engine==='chromium')await page.screenshot({path:folder+'/phone-'+width+'x'+height+'-ready.png',animations:'disabled'});
+   await page.locator('#action').tap();await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');
+   const active=await inspect();assert.equal(active.overflow,false);assert.equal(active.settings.height,0);assert.ok(active.pour.height>=84&&active.action.height>=52&&active.pour.bottom<=active.action.y+1);assert.ok(active.action.bottom<=height&&active.pour.y>=0,'Gameplay controls below fold '+width+'x'+height+' '+JSON.stringify(active));
+   if(engine==='chromium')await page.screenshot({path:folder+'/phone-'+width+'x'+height+'-playing.png',animations:'disabled'});
+   await page.locator('#pour').tap();await page.waitForTimeout(350);await page.locator('#pour').tap();await page.locator('#action').tap();await page.waitForFunction(()=>document.getElementById('action').textContent==='Next player');
+   const locked=await inspect();assert.equal(locked.overflow,false);assert.equal(locked.settings.height,0);assert.ok(locked.action.bottom<=height,'Next player below fold '+width+'x'+height);
+   mobileLayout.push({width,height,ready,active,locked});
+  }finally{await context.close();}
+ }
+ await writeFile(folder+'/mobile-layout.json',JSON.stringify(mobileLayout,null,2));
  for(const [name,options] of [['desktop',{viewport:{width:1440,height:900}}],['mobile',{viewport:{width:390,height:844},hasTouch:true,deviceScaleFactor:1,reducedMotion:'reduce'}]]){
   const context=await browser.newContext(options),page=await context.newPage(),errors=[];const press=async id=>{const el=page.locator(id);if(name==='mobile')await el.tap();else await el.click();};page.on('pageerror',x=>errors.push(x.message));
   await page.goto(url);await page.locator('#action').waitFor();await page.waitForFunction(()=>document.querySelector('.wordmark img').naturalWidth>0);
