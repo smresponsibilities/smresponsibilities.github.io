@@ -15,6 +15,7 @@ const instrumented=html.replace(entry,`
 fresh();
 window.captureControl={
  style(style){localLiquidStyle=style;fresh();draw();},
+ player(seat){state.turn.player=seat;draw();sync();},
  active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
  stopFrame(ms){if(state.turn.pouring)setPour(false);if(window.stopAt===null||window.stopAt===undefined)window.stopAt=performance.now();const target=Math.round(ms*120/1000);for(let i=window.stopTicks||0;i<target;i++)step(STEP);window.stopTicks=target;draw(window.stopAt+ms);sync();},
  clearStop(){window.stopAt=null;window.stopTicks=0;resetStreamVisual();},
@@ -59,6 +60,8 @@ try{
    await page.evaluate(()=>captureControl.stopFrame(80));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-tail.png',animations:'disabled'});
    await page.evaluate(()=>captureControl.stopFrame(750));await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-settled.png',animations:'disabled'});
    const stopped=await page.evaluate(()=>captureControl.frame());assert.deepEqual([stopped.water,stopped.caught,stopped.missed],samples.at(-1),'Visual tail must not add water');
+   await page.evaluate(style=>{captureControl.style(style);captureControl.player(1);captureControl.active(180);},style);await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-red-active.png',animations:'disabled'});await page.screenshot({path:out+'/'+view+'-'+style+'-red-full.png',animations:'disabled'});
+   await page.evaluate(style=>{captureControl.style(style);captureControl.advance(180);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();},style);await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-blue-red-reveal.png',animations:'disabled'});
   }
   assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');assert.ok(motion.every(m=>m.drawMs.length===90&&m.water===88&&m.caught===72));await writeFile(out+'/'+view+'-material-render-timing.json',JSON.stringify(motion,null,2));
   await page.evaluate(()=>captureControl.style('watercolor'));

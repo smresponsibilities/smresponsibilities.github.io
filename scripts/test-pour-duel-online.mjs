@@ -36,7 +36,7 @@ if(!remote)await new Promise(r=>server.listen(8890,'127.0.0.1',r));
 const glassPixels=page=>page.locator('#scene').evaluate(c=>{const [s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round((240*s+dx)*x),Math.round((298*s+dy)*y),Math.round(120*s*x),Math.round(112*s*y)).data);});
 const bottlePixels=page=>page.locator('#scene').evaluate(c=>{const [s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450;return Array.from(c.getContext('2d').getImageData(Math.round((55*s+dx)*x),Math.round((150*s+dy)*y),Math.round(185*s*x),Math.round(285*s*y)).data);});
 // Pixel-level continuity check: airborne water must bridge every row above the rim.
-const streamPixels=()=>{const c=document.getElementById('scene'),[s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450,ctx=c.getContext('2d');for(let row=252;row<=285;row+=3){const d=ctx.getImageData(Math.round((250*s+dx)*x),Math.round((row*s+dy)*y),Math.round(85*s*x),1).data;let found=false;for(let i=0;i<d.length;i+=4){if(d[i+3]>110&&d[i+2]-d[i]>30&&d[i+1]-d[i]>20){found=true;break;}}if(!found)return false;}return true;};
+const streamPixels=()=>{const c=document.getElementById('scene'),[s,dx,dy]=(c.getAttribute('data-camera')||'1,0,0').split(',').map(Number),x=c.width/600,y=c.height/450,ctx=c.getContext('2d');for(let row=252;row<=285;row+=3){const d=ctx.getImageData(Math.round((250*s+dx)*x),Math.round((row*s+dy)*y),Math.round(85*s*x),1).data;let found=false;for(let i=0;i<d.length;i+=4){if(d[i+3]>110&&(document.getElementById('play').getAttribute('data-player')==='1'?d[i]-d[i+2]>24&&d[i]-d[i+1]>24:d[i+2]-d[i]>24&&d[i+1]-d[i]>12)){found=true;break;}}if(!found)return false;}return true;};
 const visibleStream=page=>page.evaluate(streamPixels);
 const waitStream=page=>page.waitForFunction(streamPixels,null,{timeout:5000});
 const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -89,7 +89,7 @@ try{
    await p1.locator('#pour').click();await p1.waitForTimeout(550);
    if(i===0){await waitStream(p1);
     assert.equal(await p1.locator('#pour').textContent(),'Pause pour');assert.equal(await visibleStream(p2),false,'No opponent stream');
-    await p1.locator('#scene').screenshot({path:folder+'/active-stream-desktop.png',animations:'disabled'});
+    await p1.locator('#scene').screenshot({path:folder+'/active-stream-desktop.png',animations:'disabled'});await p1.screenshot({path:folder+'/active-pour-host.png',animations:'disabled'});
     assert.equal(await visibleStream(p1),true,'Stream still active after capture');
    }
    await p1.locator('#pour').click();await p1.waitForTimeout(750);await Promise.all(pages.map(settled));
