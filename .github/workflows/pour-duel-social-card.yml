@@ -1,0 +1,46 @@
+name: Prepare Pour Duel social card
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - 'scripts/generate-pour-duel-og.mjs'
+      - '.github/workflows/pour-duel-social-card.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'feat/pour-duel-surface-overflow-20261216'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Generate the missing social card from gameplay
+        shell: bash
+        run: |
+          set -euo pipefail
+          file=public/pour-duel/assets/pour-duel-og-1200x630.png
+          if test -f "$file"; then exit 0; fi
+          npm ci
+          npx playwright-core install --with-deps chromium
+          node scripts/generate-pour-duel-og.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$file"
+          test "$(git diff --cached --name-only)" = "$file"
+          git commit -m "Generate Pour Duel social card from actual gameplay"
+          # This one-shot job can only add the missing PNG to the PR branch;
+          # no force push or production branch/deployment.
+          git push origin HEAD:refs/heads/feat/pour-duel-surface-overflow-20261216
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-social-card
+          path: public/pour-duel/assets/pour-duel-og-1200x630.png
+          if-no-files-found: warn
