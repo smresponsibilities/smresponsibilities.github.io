@@ -50,14 +50,14 @@ export class Room {
 // Preserve already-created rooms; new rooms use a 75% glass and a five-second full drain.
 export class SimultaneousRoom {
  constructor(saved,now=Date.now()){
-  this.protocol=2;this.players=saved?.players??[null,null];this.revision=saved?.revision??0;this.generation=saved?.generation??0;this.expires=saved?.expires??now+ROOM_TTL;
+  this.protocol=2;this.liquidStyle=saved?.liquidStyle==='luminous'?'luminous':'watercolor';this.players=saved?.players??[null,null];this.revision=saved?.revision??0;this.generation=saved?.generation??0;this.expires=saved?.expires??now+ROOM_TTL;
   this.totalRounds=saved?.totalRounds??3;this.bottleCapacity=saved?.bottleCapacity??1000;this.cupCapacity=saved?(saved.cupCapacity??120):750;this.flowRate=saved?(saved.flowRate??48):200;this.glassStyle=saved?.glassStyle??'tapered';this.bottleStyle=saved?.bottleStyle??'slender';
   this.resetMatch();if(saved){for(const k of ['stage','round','pours','wins','turns','sealed','ready'])this[k]=structuredClone(saved[k]);this.pauseAll();}
  }
  newTurn(seat,phase){return {...createPhysics().state.turn,round:this.round,player:seat,phase,water:this.bottleCapacity};}
  resetMatch(){this.stage='lobby';this.round=0;this.wins=[0,0];this.pours=Array.from({length:this.totalRounds},()=>[null,null]);this.sealed=[null,null];this.ready=[false,false];this.turns=[this.newTurn(0,'ready'),this.newTurn(1,'ready')];}
  beginRound(){this.stage='playing';this.sealed=[null,null];this.ready=[false,false];this.turns=[this.newTurn(0,'playing'),this.newTurn(1,'playing')];}
- save(){return {protocol:2,players:this.players,revision:this.revision,generation:this.generation,expires:this.expires,totalRounds:this.totalRounds,bottleCapacity:this.bottleCapacity,cupCapacity:this.cupCapacity,flowRate:this.flowRate,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,stage:this.stage,round:this.round,pours:this.pours,wins:this.wins,turns:this.turns,sealed:this.sealed,ready:this.ready};}
+ save(){return {protocol:2,liquidStyle:this.liquidStyle,players:this.players,revision:this.revision,generation:this.generation,expires:this.expires,totalRounds:this.totalRounds,bottleCapacity:this.bottleCapacity,cupCapacity:this.cupCapacity,flowRate:this.flowRate,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,stage:this.stage,round:this.round,pours:this.pours,wins:this.wins,turns:this.turns,sealed:this.sealed,ready:this.ready};}
  hello(msg,now){
   if(msg?.protocol!==2||!['create','join','resume'].includes(msg.action)||typeof msg.token!=='string'||!/^[A-Za-z0-9_-]{43}$/.test(msg.token))throw Error('Invalid room credentials or protocol');
   if(now>=this.expires)throw Error('Room expired');
@@ -66,10 +66,11 @@ export class SimultaneousRoom {
    if(msg.action==='resume')throw Error('Session expired');
    if(msg.action==='create'){
     if(this.players[0])throw Error('Room already exists');
+    if(msg.liquidStyle!==undefined&&!['watercolor','luminous'].includes(msg.liquidStyle))throw Error('Invalid liquid style');
     if(![3,5,7,9].includes(msg.totalRounds??3)||![1000,2000].includes(msg.bottleCapacity??1000))throw Error('Invalid round count or bottle capacity');
     if(msg.glassStyle!==undefined&&!['cylinder','tapered','faceted','fluted','coupe','round'].includes(msg.glassStyle))throw Error('Invalid glass style');
     if(msg.bottleStyle!==undefined&&!['slender','bulb','angular','teardrop','prism','flask'].includes(msg.bottleStyle))throw Error('Invalid bottle style');
-    this.totalRounds=msg.totalRounds??3;this.bottleCapacity=msg.bottleCapacity??1000;this.cupCapacity=this.bottleCapacity*0.75;this.flowRate=this.bottleCapacity/5;this.glassStyle=msg.glassStyle??'tapered';this.bottleStyle=msg.bottleStyle??'slender';this.resetMatch();seat=0;
+    this.liquidStyle=msg.liquidStyle??'watercolor';this.totalRounds=msg.totalRounds??3;this.bottleCapacity=msg.bottleCapacity??1000;this.cupCapacity=this.bottleCapacity*0.75;this.flowRate=this.bottleCapacity/5;this.glassStyle=msg.glassStyle??'tapered';this.bottleStyle=msg.bottleStyle??'slender';this.resetMatch();seat=0;
    }else{if(!this.players[0])throw Error('Room not found');if(this.players[1])throw Error('Room full');seat=1;}
    this.players[seat]=msg.token;
   }
@@ -121,7 +122,7 @@ export class SimultaneousRoom {
   const t=[0,1].includes(seat)?structuredClone(this.turns[seat]):this.newTurn(0,'ready');
   const pairs=this.pours.map(p=>p.slice()),results=pairs.map(p=>p.map(n=>n===null?null:n>this.cupCapacity?0:n));
   const scores=[0,0];for(const p of results)for(let i=0;i<2;i++)scores[i]+=p[i]??0;
-  const game={protocol:2,roomStage:this.stage,bottleCapacity:this.bottleCapacity,cupCapacity:this.cupCapacity,totalRounds:this.totalRounds,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,moving:false,round:this.round,order:['reveal','finished'].includes(this.stage)?1:0,finished:this.stage==='finished',pours:pairs,roundResults:results,scores,wins:this.wins.slice(),turn:t,locked:this.sealed.map(Number.isInteger),ready:this.ready.slice(),privatePour:[0,1].includes(seat)?this.sealed[seat]:null};
+  const game={protocol:2,liquidStyle:this.liquidStyle,roomStage:this.stage,bottleCapacity:this.bottleCapacity,cupCapacity:this.cupCapacity,totalRounds:this.totalRounds,glassStyle:this.glassStyle,bottleStyle:this.bottleStyle,moving:false,round:this.round,order:['reveal','finished'].includes(this.stage)?1:0,finished:this.stage==='finished',pours:pairs,roundResults:results,scores,wins:this.wins.slice(),turn:t,locked:this.sealed.map(Number.isInteger),ready:this.ready.slice(),privatePour:[0,1].includes(seat)?this.sealed[seat]:null};
   return {type:'state',revision:this.revision,ticket:this.ticket(seat),connected,game};
  }
 }

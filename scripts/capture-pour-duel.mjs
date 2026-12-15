@@ -14,6 +14,8 @@ assert.ok(html.includes(entry));
 const instrumented=html.replace(entry,`
 fresh();
 window.captureControl={
+ style(style){localLiquidStyle=style;fresh();draw();},
+ active(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);draw();sync();},
  advance(ticks){start();setPour(true);for(let i=0;i<ticks;i++)step(STEP);setPour(false);draw();sync();},
  confirm(){confirmPour();revealStarted=performance.now()-2000;draw();sync();},
  next(){next();draw();sync();},
@@ -42,6 +44,16 @@ try{
   await page.goto('http://127.0.0.1:'+server.address().port+route);
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
+  const samples=[];
+  for(const style of ['watercolor','luminous']){
+   await page.evaluate(style=>captureControl.style(style),style);
+   await page.evaluate(()=>captureControl.active(180));
+   const m=await page.evaluate(()=>captureControl.frame());samples.push([m.water,m.caught,m.missed]);
+   assert.equal(await page.locator('#liquid-style').inputValue(),style);
+   await page.locator('#scene').screenshot({path:out+'/'+view+'-'+style+'-active.png',animations:'disabled'});
+  }
+  assert.deepEqual(samples[0],samples[1],'Liquid style must not change physics');
+  await page.evaluate(()=>captureControl.style('watercolor'));
   for(const [i,ticks] of [200,250,310,260,220,270].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);

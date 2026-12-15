@@ -119,3 +119,5 @@ test('stream enters the center of every glass opening from the actual lifted bot
   assert.equal(run('WATER_MATERIAL.base'),'#77b5cc');
  }
 });
+
+test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#68ffee');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});

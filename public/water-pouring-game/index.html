@@ -272,6 +272,9 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 #play[data-phase="playing"] #action{grid-column:1;grid-row:2;min-height:52px;width:100%;border:1px solid var(--team)}
 #play[data-phase="playing"] #pour::before{box-shadow:none}
 #play[data-phase="playing"] #pour:disabled{opacity:.55}
+#liquid-style{min-height:44px;font:inherit;border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
+#replay-sheet[data-liquid-style="watercolor"] .replay-liquid{background:linear-gradient(#b5dbe7,#77b5cc,#5898b1);box-shadow:none}
+#replay-sheet[data-liquid-style="luminous"] .replay-liquid{background:radial-gradient(circle at 23% 30%,#dcffff 0 1px,transparent 3px),radial-gradient(circle at 70% 67%,#9cffff 0 1px,transparent 4px),linear-gradient(#25d7e5,#075667,#10374e);background-size:19px 21px,23px 27px,100% 100%;box-shadow:inset 0 0 9px #68ffee}
 </style>
 </head>
 <body>
@@ -283,7 +286,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
 <p id="room-help">Paste a friend’s code or invitation link.</p><p id="room-status" role="status" aria-live="polite">Online server not configured in this build.</p><p id="room-latency" hidden></p>
 </details>
-<div class="room-actions"><label for="bottle-volume">Online bottle capacity</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
+<div class="room-actions"><label for="bottle-volume">Online bottle capacity</label><select id="bottle-volume"><option value="1000">1,000 mL</option><option value="2000">2,000 mL</option></select><label for="liquid-style">Liquid style</label><select id="liquid-style"><option value="watercolor" selected>Watercolor</option><option value="luminous">Luminous</option></select><label for="round-count">Rounds per match</label><select id="round-count"><option value="3" selected>3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option></select></div>
 <section class="scoreboard" aria-label="Match scores">
 <div class="score" id="card0"><small>Player 1 · Blue <span class="turn-tag" id="turn-tag0">Current</span></small><strong id="score0">0</strong> <span>rounds won</span><div class="round-volume" id="volume0">This round: —</div></div>
 <div class="score" id="card1"><small>Player 2 · Coral <span class="turn-tag" id="turn-tag1" hidden>Your turn</span></small><strong id="score1">0</strong> <span>rounds won</span><div class="round-volume" id="volume1">This round: —</div></div>
@@ -508,6 +511,7 @@ function publicGame(g,seat=null){
 }
 function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
 function sync(){
+ if(!online.active)state.liquidStyle=localLiquidStyle;
  const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
  $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-player',String(t.player));
  for(let i=0;i<2;i++){
@@ -519,6 +523,7 @@ function sync(){
  $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+(active?'Private pour':result?'Locked':'Ready');
  $('clock').textContent='';$('time-track').hidden=true;
  $('moving-glass').checked=false;$('moving-glass').disabled=online.active||(!state.finished&&(state.round!==0||state.order!==0||t.phase!=='ready'));
+ $('liquid-style').value=selectedLiquidStyle();$('liquid-style').disabled=$('moving-glass').disabled;
  $('bottle-volume').value=String(state.bottleCapacity??online.capacity);$('bottle-volume').disabled=online.active;
  $('round-count').value=String(state.totalRounds);$('round-count').disabled=$('moving-glass').disabled;
  $('glass-style').value=state.glassStyle;$('glass-style').disabled=$('moving-glass').disabled;
@@ -560,14 +565,16 @@ function displayWinner(pair,g=state){const cap=cupLimit(g),valid=pair.map(n=>n<=
 function syncVessels(){for(const kind of ['glass','bottle']){const id=state[kind+'Style'],el=$(kind+'-style'),swatch=$(kind+'-swatch'),src='/pour-duel/assets/'+kind+'-'+id+'.webp';if(swatch.getAttribute?.('src')!==src)swatch.setAttribute('src',src);$(kind+'-prev').disabled=el.disabled;$(kind+'-next').disabled=el.disabled;}}
 function cycleVessel(kind,delta){if($('moving-glass').disabled)return;const choices=Object.keys(kind==='glass'?GLASS_PROFILES:BOTTLE_PROFILES),n=choices[(choices.indexOf(state[kind+'Style'])+delta+choices.length)%choices.length];if(kind==='glass')fresh(state.moving,n,state.bottleStyle);else fresh(state.moving,state.glassStyle,n);}
 // Persist only completed turn boundaries; reload never resumes an active pour.
-const LOCAL_CHECKPOINT='pour-duel:local:blind:v4';let localReady=false,localLast='';
+const LOCAL_CHECKPOINT='pour-duel:local:blind:v4';let localReady=false,localLast='',localLiquidStyle='watercolor';
+function validLiquidStyle(v){return v==='watercolor'||v==='luminous';}
+function selectedLiquidStyle(g=state){return validLiquidStyle(g?.liquidStyle)?g.liquidStyle:'watercolor';}
 function makeCheckpoint(g){
  if(!g.finished&&!['ready','result'].includes(g.turn.phase))return null;
- return {v:4,totalRounds:g.totalRounds,glassStyle:g.glassStyle,bottleStyle:g.bottleStyle,round:g.turn.round,order:g.finished?1:g.order,finished:g.finished,phase:g.turn.phase,pours:g.pours.map(p=>p.slice())};
+ return {v:4,liquidStyle:selectedLiquidStyle(g),totalRounds:g.totalRounds,glassStyle:g.glassStyle,bottleStyle:g.bottleStyle,round:g.turn.round,order:g.finished?1:g.order,finished:g.finished,phase:g.turn.phase,pours:g.pours.map(p=>p.slice())};
 }
 function decodeCheckpoint(c){
  const totalRounds=c?.totalRounds??TOTAL_ROUNDS;if(!validRounds(totalRounds))return null;
- if(!c||c.v!==4||typeof c.finished!=='boolean'||!Object.hasOwn(GLASS_PROFILES,c.glassStyle)||!Object.hasOwn(BOTTLE_PROFILES,c.bottleStyle)||!Number.isInteger(c.round)||c.round<0||c.round>=totalRounds||![0,1].includes(c.order)||!['ready','result'].includes(c.phase)||!Array.isArray(c.pours)||c.pours.length!==totalRounds)return null;
+ if(!c||c.v!==4||(c.liquidStyle!==undefined&&!validLiquidStyle(c.liquidStyle))||typeof c.finished!=='boolean'||!Object.hasOwn(GLASS_PROFILES,c.glassStyle)||!Object.hasOwn(BOTTLE_PROFILES,c.bottleStyle)||!Number.isInteger(c.round)||c.round<0||c.round>=totalRounds||![0,1].includes(c.order)||!['ready','result'].includes(c.phase)||!Array.isArray(c.pours)||c.pours.length!==totalRounds)return null;
  if(c.finished&&(c.round!==totalRounds-1||c.order!==1||c.phase!=='result'))return null;
  const scores=[0,0],wins=[0,0],results=[],player=c.order===0?c.round%2:1-c.round%2;
  for(let r=0;r<totalRounds;r++){
@@ -581,7 +588,7 @@ function decodeCheckpoint(c){
   results.push(pair);
  }
  const turn=newTurn(c.round,player);if(c.phase==='result'){const n=c.pours[c.round][player];Object.assign(turn,{phase:'result',water:VOLUME-n,caught:Math.min(n,CAPACITY),missed:Math.max(0,n-CAPACITY)});}
- return {blind:4,totalRounds,moving:false,glassStyle:c.glassStyle,bottleStyle:c.bottleStyle,round:c.finished?totalRounds:c.round,order:c.finished?0:c.order,finished:c.finished,pours:c.pours.map(p=>p.slice()),roundResults:results,scores,wins,turn};
+ return {blind:4,liquidStyle:c.liquidStyle??'watercolor',totalRounds,moving:false,glassStyle:c.glassStyle,bottleStyle:c.bottleStyle,round:c.finished?totalRounds:c.round,order:c.finished?0:c.order,finished:c.finished,pours:c.pours.map(p=>p.slice()),roundResults:results,scores,wins,turn};
 }
 function persistLocal(){
  if(!localReady||online.active||typeof localStorage==='undefined')return;
@@ -591,7 +598,7 @@ function persistLocal(){
 }
 function restoreLocal(){
  localReady=false;let saved=null;try{saved=decodeCheckpoint(JSON.parse(localStorage.getItem(LOCAL_CHECKPOINT)||'null'));}catch{}
- fresh();if(saved)state=saved;
+ if(saved)localLiquidStyle=selectedLiquidStyle(saved);fresh();if(saved)state=saved;
  localReady=true;localLast='';sync();
 }
 function ellipsePath(x,y,rx,ry){const path=new Path2D();path.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),0,0,Math.PI*2);return path;}
@@ -679,16 +686,30 @@ function bottleContactWash(shape){
  ctx.globalAlpha=1-shape.k;ctx.fillStyle=wash;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
 // One natural water material, independent of player/team color. No glow, grain or sparkle.
-const WATER_MATERIAL=Object.freeze({light:'#b5dbe7',base:'#77b5cc',dark:'#5898b1',edge:'#558fa6',highlight:'#d8edf1'});
+const WATER_MATERIAL=Object.freeze({light:'#b5dbe7',base:'#77b5cc',dark:'#5898b1',edge:'#558fa6',highlight:'#d8edf1',glaze:'#d8edf1'});
+const LUMINOUS_MATERIAL=Object.freeze({light:'#25d7e5',base:'#168c9c',dark:'#10374e',edge:'#68ffee',highlight:'#efffff',glaze:'#b7ffff'});
+function liquidMaterial(g=state){return selectedLiquidStyle(g)==='luminous'?LUMINOUS_MATERIAL:WATER_MATERIAL;}
+let luminousTile=null;
+function luminousPattern(){
+ if(luminousTile)return luminousTile;
+ const tile=document.createElement('canvas');tile.width=tile.height=96;const q=tile.getContext('2d');
+ for(let i=0;i<48;i++){
+  const x=hash01(i,0,77)*96,y=hash01(i,1,77)*96,r=1.5+hash01(i,2,77)*3;
+  // Draw wraparound halos so the cached repeating tile has no seams.
+  for(const dx of [-96,0,96])for(const dy of [-96,0,96]){const a=x+dx,b=y+dy,glow=q.createRadialGradient(a,b,0,a,b,r*2);glow.addColorStop(0,'rgba(199,255,255,.93)');glow.addColorStop(.35,'rgba(37,255,221,.65)');glow.addColorStop(1,'rgba(37,255,221,0)');q.fillStyle=glow;q.fillRect(a-r*2,b-r*2,r*4,r*4);}
+ }
+ luminousTile=ctx.createPattern(tile,'repeat');return luminousTile;
+}
 function paintWaterVolume(poly,ratio,surface){
  if(ratio<=0)return;
- const y=surface??fillPlane(poly,clamp(ratio,0,1)),bottom=Math.max(...poly.map(v=>v.y)),wet=clipBelow(poly,y);
+ const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous',y=surface??fillPlane(poly,clamp(ratio,0,1)),bottom=Math.max(...poly.map(v=>v.y)),wet=clipBelow(poly,y);
  if(wet.length<3)return;
  ctx.save();ctx.clip(polygon(poly));
- const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,WATER_MATERIAL.light);grad.addColorStop(.5,WATER_MATERIAL.base);grad.addColorStop(1,WATER_MATERIAL.dark);
- ctx.fillStyle=grad;ctx.globalAlpha=.76;ctx.fill(polygon(wet));
- ctx.globalAlpha=.85;ctx.strokeStyle=WATER_MATERIAL.edge;ctx.lineWidth=1.15;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
- ctx.globalAlpha=.6;ctx.strokeStyle=WATER_MATERIAL.highlight;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,y+1.5);ctx.lineTo(W,y+1.5);ctx.stroke();ctx.restore();
+ const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,material.light);grad.addColorStop(.5,material.base);grad.addColorStop(1,material.dark);
+ ctx.fillStyle=grad;ctx.globalAlpha=luminous?.94:.76;const fill=polygon(wet);ctx.fill(fill);
+ ctx.save();ctx.clip(fill);ctx.globalAlpha=luminous?.94:.34;ctx.fillStyle=luminous?luminousPattern():washPattern(material);ctx.fillRect(0,0,W,H);ctx.restore();
+ ctx.globalAlpha=.85;ctx.strokeStyle=material.edge;ctx.lineWidth=luminous?1.6:1.15;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+ ctx.globalAlpha=.6;ctx.strokeStyle=material.highlight;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,y+1.5);ctx.lineTo(W,y+1.5);ctx.stroke();ctx.restore();
 }
 function paintBottleLiquid(shape,ratio){paintWaterVolume(shape.poly,clamp(ratio,0,1)*.94);}
 function streamGeometry(shape,g,amount,limit){
@@ -699,11 +720,11 @@ function streamGeometry(shape,g,amount,limit){
  return {start,control:{x:start.x+(rim.x-start.x)*.7,y:start.y+(rim.y-start.y)*.27},rim,end:{x:g.x,y:Math.max(rim.y+1,surface)}};
 }
 function paintPourStream(shape,g,t){
- const s=streamGeometry(shape,g,t.caught,cupLimit());if(!s)return;
+ const s=streamGeometry(shape,g,t.caught,cupLimit());if(!s)return;const material=liquidMaterial(),luminous=selectedLiquidStyle()==='luminous';
  // The airborne section terminates at the actual rim center, then continues inside the glass.
  const path=new Path2D();path.moveTo(s.start.x,s.start.y);path.quadraticCurveTo(s.control.x,s.control.y,s.rim.x,s.rim.y);
- ctx.save();ctx.globalAlpha=.88;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=WATER_MATERIAL.base;ctx.lineWidth=8;ctx.stroke(path);ctx.strokeStyle=WATER_MATERIAL.light;ctx.lineWidth=2.4;ctx.stroke(path);
- ctx.clip(polygon(glassShape(g)));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=WATER_MATERIAL.base;ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=WATER_MATERIAL.light;ctx.lineWidth=2.4;ctx.stroke();ctx.restore();
+ ctx.save();ctx.globalAlpha=.88;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=material.base;ctx.lineWidth=8;if(luminous){ctx.shadowColor=material.edge;ctx.shadowBlur=6;}ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=material.light;ctx.lineWidth=3.2;ctx.stroke(path);
+ ctx.clip(polygon(glassShape(g)));ctx.beginPath();ctx.moveTo(s.rim.x,s.rim.y);ctx.lineTo(s.end.x,s.end.y);ctx.strokeStyle=material.base;ctx.lineWidth=7;ctx.stroke();ctx.strokeStyle=material.light;ctx.lineWidth=3.2;ctx.stroke();ctx.restore();
 }
 function draw(){
  const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
@@ -713,12 +734,12 @@ function draw(){
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
  if(!revealed){const capacity=state.bottleCapacity??VOLUME;const visible=own||state.protocol===2||t.phase==='ready';paintBottleLiquid(shape,(visible?t.water:capacity)/capacity);}
  drawGlassSprite(g);
- if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=WATER_MATERIAL.edge;ctx.globalAlpha=.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,glassTableY(g),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(g.x,glassTableY(g),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
  if(revealed){
   // Show both filled vessels only after both commits. The two colors use identical scale.
   ctx.clearRect(0,0,W,H);drawPaper();
   for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel);paintGlassFront(vessel);
-   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=WATER_MATERIAL.edge;ctx.globalAlpha=.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=liquidMaterial().edge;ctx.globalAlpha=selectedLiquidStyle()==='luminous'?.6:.28;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(vessel.x,glassTableY(vessel),51,5,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
  }else if(own&&t.pouring&&t.water>0){
   paintPourStream(shape,g,t);paintGlassFront(g);
@@ -739,7 +760,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw();}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[selectedLiquidStyle(),t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -866,7 +887,7 @@ function connectRoom(action,code){
  function open(){
   if(!online.active||online.epoch!==epoch)return;
   roomStatus('Connecting to '+code+'…');const socket=new WebSocket(url+'/room/'+code);online.socket=socket;
-  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',protocol:2,bottleCapacity:online.capacity,action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle,bottleStyle:state.bottleStyle,totalRounds:state.totalRounds});});
+  socket.addEventListener('open',()=>{if(online.socket===socket)sendRoom({type:'hello',protocol:2,liquidStyle:localLiquidStyle,bottleCapacity:online.capacity,action:online.action,token:online.token,moving:state.moving,glassStyle:state.glassStyle,bottleStyle:state.bottleStyle,totalRounds:state.totalRounds});});
   socket.addEventListener('message',e=>{
    if(online.socket!==socket||online.epoch!==epoch)return;
    let m;try{m=JSON.parse(e.data);}catch{return;}
@@ -895,6 +916,7 @@ function connectRoom(action,code){
  }
  open();
 }
+$('liquid-style').addEventListener('change',e=>{if(!online.active&&!$('liquid-style').disabled&&validLiquidStyle(e.target.value)){localLiquidStyle=e.target.value;state.liquidStyle=localLiquidStyle;lastRenderKey='';}sync();});
 $('bottle-volume').addEventListener('change',e=>{if(!online.active&&[1000,2000].includes(Number(e.target.value)))online.capacity=Number(e.target.value);});
 $('room-start').addEventListener('click',()=>sendRoom({type:'next'}));$('room-dialog-close').addEventListener('click',()=>$('room-ready-dialog').close());
 $('room-create').addEventListener('click',()=>{if(!online.active)connectRoom('create',randomCode());});
@@ -971,7 +993,7 @@ async function shareResult(){
 }
 let replayTimer=null,replayFrame=0,replayData=null;
 function replayRender(){
- const g=replayData;if(!g)return;const end=replayFrame>=g.totalRounds,i=Math.min(replayFrame,g.totalRounds-1),p=g.pours[i],rw=displayWinner(p,g);
+ const g=replayData;if(!g)return;$('replay-sheet').setAttribute('data-liquid-style',selectedLiquidStyle(g));const end=replayFrame>=g.totalRounds,i=Math.min(replayFrame,g.totalRounds-1),p=g.pours[i],rw=displayWinner(p,g);
  $('replay-title').textContent=end?(winner(g.wins)===null?'Match drawn':winner(g.wins)===0?'Blue wins!':'Coral wins!'):'Round '+(i+1);
  $('replay-blue').style.height=Math.min(p[0],cupLimit(g))/cupLimit(g)*100+'%';$('replay-coral').style.height=Math.min(p[1],cupLimit(g))/cupLimit(g)*100+'%';
  $('replay-amounts').textContent=p.map(n=>displayAmount(n,g)).join('  /  ');
