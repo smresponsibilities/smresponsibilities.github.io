@@ -814,12 +814,12 @@ const RED_WATER_MATERIAL=Object.freeze({light:'#efb1ae',base:'#d66a71',dark:'#b3
 const RED_LUMINOUS_MATERIAL=Object.freeze({light:'#f89083',base:'#bc3451',dark:'#652445',edge:'#ff9e83',highlight:'#fff0d2',glaze:'#ffc4a8'});
 function liquidMaterial(g=state,player=g.turn?.player??0){return selectedLiquidStyle(g)==='luminous'?(player===1?RED_LUMINOUS_MATERIAL:LUMINOUS_MATERIAL):(player===1?RED_WATER_MATERIAL:WATER_MATERIAL);}
 // Experimental art direction, local to the renderer: never serialized or sent to peers.
-// Owner rejected the night-stage prototypes. Restore the original glowing-plankton direction.
+// Owner approved the coherent-current comparison. Preserve classic as a local fallback.
 // A/B/C remain CI-only comparison candidates.
-let luminousPrototype='classic';
-// Owner-review opt-in. Classic remains the normal default; this never enters
+let luminousPrototype='current';
+// Local comparison override; this never enters
 // checkpoint, match settings, protocol, or invitation URLs.
-try{if(typeof location!=='undefined'){const v=new URLSearchParams(location.search).get('liquid-preview');if(v==='flow'||v==='current')luminousPrototype=v;}}catch{}
+try{if(typeof location!=='undefined'){const v=new URLSearchParams(location.search).get('liquid-preview');if(v==='classic'||v==='flow'||v==='current')luminousPrototype=v;}}catch{}
 function currentLuminous(){return selectedLiquidStyle()==='luminous'&&luminousPrototype==='current';}
 function flowLuminous(){return selectedLiquidStyle()==='luminous'&&['flow','current'].includes(luminousPrototype);}
 const EMISSION_PALETTES=Object.freeze([

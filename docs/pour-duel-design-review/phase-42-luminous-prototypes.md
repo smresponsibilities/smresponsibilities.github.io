@@ -46,3 +46,7 @@ Implemented a distinct hybrid candidate based on real mechanically activated pla
 
 ## Coherent-current candidate after owner rejected primitive dots
 Added opt-in current renderer (?liquid-preview=current) using multiscale analytic divergence-free base velocity field, midpoint RK2 streamline tracing, three-scale colored emission widths, broken fine cores and localized impact injection, with transparent absorption over original artwork. No simulation/scoring changes. Classic stays default; flow retained as prior visual control. Actual matched classic/flow/current blue/red renders and 136-frame current animation per seat required for review. This is a bounded procedural approximation, not a physical Navier–Stokes solver or true optical refraction. No visual acceptance claimed.
+
+
+## Owner visual approval and promotion
+Owner approved the actual Chromium comparison and animation evidence from run 49634471568, artifact 16923924536 (current renderer). Promote exactly that renderer to the luminous-mode default; retain classic/flow via local query override for comparison. Normal capture path now exercises current; existing comparative captures remain. No server, gameplay, watercolor, asset, or protocol changes in this promotion. Approval covers the shown luminous visual, not physical-device performance or the outstanding local transfer/visual timing mismatch. Full CI must pass on the promotion commit before merging. Owner merges manually.

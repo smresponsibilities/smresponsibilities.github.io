@@ -54,7 +54,7 @@ try{
   await page.waitForFunction(()=>window.captureControl&&['asset-bottle-slender','asset-glass-tapered','asset-painted-paper','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
   await page.evaluate(()=>captureControl.highRes());
   const samples=[],motion=[];
-  await page.evaluate(()=>captureControl.renderer('classic'));
+  await page.evaluate(()=>captureControl.renderer('current'));
   for(const style of ['watercolor','luminous']){
    motion.push(await page.evaluate(style=>captureControl.motionFrames(style),style));
    await page.evaluate(style=>captureControl.style(style),style);
@@ -114,7 +114,7 @@ try{
    }
    await page.evaluate(()=>captureControl.highRes());
   }
-  await page.evaluate(()=>{captureControl.renderer('classic');captureControl.style('watercolor');});
+  await page.evaluate(()=>{captureControl.renderer('current');captureControl.style('watercolor');});
   for(const [i,ticks] of [200,250,310,260,220,270].entries()){
    await page.evaluate(n=>captureControl.advance(n),ticks);
    assert.equal(await page.locator('#reveal').isVisible(),false);
