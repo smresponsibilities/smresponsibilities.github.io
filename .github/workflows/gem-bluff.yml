@@ -1,0 +1,70 @@
+name: Gem Bluff independent evidence
+on:
+  pull_request:
+    paths:
+      - 'public/candy-elimination-game/**'
+      - 'server/gem-bluff/**'
+      - 'tests/gem-bluff*.mjs'
+      - 'scripts/test-gem-bluff-browser.mjs'
+      - 'scripts/bundle-gem-bluff-preview.mjs'
+      - 'scripts/gem-bluff-test-html.mjs'
+      - 'scripts/build-gem-bluff-runtime-assets.py'
+      - '.github/workflows/gem-bluff.yml'
+permissions:
+  contents: read
+concurrency:
+  group: gem-bluff-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: node tests/gem-bluff.test.mjs
+      - run: node tests/gem-bluff-transport.test.mjs
+      - name: Check renamed route and stale references
+        run: |
+          test -d public/candy-elimination-game
+          test ! -d public/gem-bluff
+          old=gem-bluff
+          if git grep -n -e "public/$old/" -e "https://shivammahajan.com/$old/" -e "href=\"/$old/" -- public src scripts server astro.config.mjs .github/workflows; then exit 1; fi
+      - run: node tests/gem-bluff-launch.test.mjs
+      - run: npx playwright-core install --with-deps chromium firefox webkit
+      - run: node scripts/test-gem-bluff-browser.mjs
+      - run: node scripts/bundle-gem-bluff-preview.mjs
+      - name: Verify offline bundle disables production endpoint
+        run: node --input-type=module -e 'import {readFileSync} from "node:fs";import assert from "node:assert/strict";const h=readFileSync("gem-bluff-evidence/gem-bluff-standalone.html","utf8");assert.match(h,/name="gem-bluff-worker" content=""/);assert.doesNotMatch(h,/gem-bluff-rooms\.peetal\.workers\.dev/)'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gem-bluff-browser-evidence
+          path: gem-bluff-evidence/
+  websocket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false --ignore-scripts miniflare@4.20260317.3
+      - run: node tests/gem-bluff-runtime.test.mjs
+        if: matrix.browser == 'chromium'
+      - run: npx playwright-core install --with-deps ${{ matrix.browser }}
+      - run: node tests/gem-bluff-online-browser.test.mjs
+        env:
+          GEM_BLUFF_BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gem-bluff-online-evidence-${{ matrix.browser }}
+          path: gem-bluff-online-evidence/
