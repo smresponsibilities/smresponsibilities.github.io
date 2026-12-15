@@ -200,3 +200,22 @@ test('overflow falls outside every vessel and leaves a volume-linked persistent 
  assert.equal(run('JSON.stringify(state.turn)'),mass);
  run('updateSurfaceVisual(3200,state.turn,glass(0),null,false,false)');assert.equal(run('surfaceVisual.pool'),0);
 });
+
+test('pour button updates immediately without full UI synchronization',()=>{
+ const run=harness();run('start();let fullSyncs=0;const originalSync=sync;sync=()=>{fullSyncs++;originalSync();}');
+ run('setPour(true)');assert.equal(run("$('pour').textContent"),'Pause pour');
+ run('setPour(false)');assert.equal(run("$('pour').textContent"),'Tap to pour');
+ assert.equal(run('fullSyncs'),0);
+ run('setPour(true);for(let i=0;i<500;i++)step(STEP);syncPourButton()');
+ assert.equal(run("$('pour').textContent"),'Bottle empty');assert.equal(run("$('pour').disabled"),true);
+ assert.equal(run('state.turn.water'),0);assert.equal(run('state.turn.caught+state.turn.missed'),160);
+});
+test('online UI key ignores continuous private quantities but retains visible transitions',()=>{
+ const run=harness();
+ run('start();online.active=true;online.seat=0;online.connected=[true,true];online.socket={readyState:1};');
+ const key=run('onlineSnapshotKey()');run('state.turn.caught=40;state.turn.water=120;state.turn.t=1;state.turn.tilt=.9;');
+ assert.equal(run('onlineSnapshotKey()'),key);
+ for(const change of ['online.pour=true','online.rtt=80','state.turn.water=0','state.turn.phase="result"','online.connected=[true,false]','state.pours[0]=[40,50]']){
+  const before=run('onlineSnapshotKey()');run(change);assert.notEqual(run('onlineSnapshotKey()'),before);
+ }
+});
