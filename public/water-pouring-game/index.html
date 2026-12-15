@@ -265,6 +265,13 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 /* Post-launch: one full-width action between turns, result before progression. */
 @media(max-width:760px){#play:not([data-phase="playing"]) .actions{grid-template-columns:minmax(0,1fr)}#play[data-finished="true"] .stage canvas{max-height:34svh}#play[data-finished="true"] .hint{display:none}#play[data-finished="true"] #handoff-detail{display:none}#play[data-finished="true"] .blind-reveal{padding-block:8px;gap:8px}}
 #room-ready-dialog{max-width:min(420px,calc(100vw - 32px));border:0;border-radius:18px;padding:24px;background:#fcf1df url("/pour-duel/assets/painted-paper.webp") center/cover;color:#352e3a;box-shadow:0 12px 50px #332d352b}#room-ready-dialog::backdrop{background:#302b3866}#room-ready-dialog h2{font:400 27px Georgia,serif;margin:0 0 10px}#room-ready-dialog button,#bottle-volume{min-height:44px;font:inherit}#bottle-volume{border:0;background:#fff9;border-radius:8px;padding:8px 12px;color:inherit}
+/* Primary gameplay action is a generous, independent touch target. */
+#play[data-phase="playing"] .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#play[data-phase="playing"] #pour{grid-column:1;grid-row:1;min-height:86px;width:100%;font-size:22px;font-weight:600;letter-spacing:.01em;touch-action:manipulation;background:var(--team);color:white}
+#play[data-phase="playing"] #pour[aria-pressed="true"]{background:#fcfaf6;color:var(--team);border:2px solid var(--team)}
+#play[data-phase="playing"] #action{grid-column:1;grid-row:2;min-height:52px;width:100%;border:1px solid var(--team)}
+#play[data-phase="playing"] #pour::before{box-shadow:none}
+#play[data-phase="playing"] #pour:disabled{opacity:.55}
 </style>
 </head>
 <body>
@@ -290,14 +297,14 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <p id="message" role="status" aria-live="polite">Player 1, ready? Each player gets the same challenge.</p><div id="handoff" class="handoff" hidden><strong id="handoff-title"></strong><span id="handoff-detail"></span></div>
 
 <label class="aim" for="aim"><span class="aim-label">Aim <span>← &nbsp; →</span></span><input id="aim" type="range" min="60" max="540" value="300" step="2"></label>
-<p class="hint">Hold the painting or use Add water. Pause anytime. Confirm to lock your pour. The glass holds 120 mL. Only the current player sees the water level.</p>
+<p class="hint" id="pour-hint">Tap to pour, tap again to pause. Confirm to lock your pour. Only you see your water level.</p>
 </div><div class="utility-bar" aria-label="Game settings"><button id="reset">Restart</button><button id="sound-toggle" type="button" aria-pressed="false">Sound off</button><button id="haptic-toggle" type="button" aria-pressed="false">Haptics off</button></div></section>
 <section class="atelier" aria-label="Choose vessels"><div class="atelier-title">Vessels <span>Choose before playing</span></div><div class="vessel-pickers"><div class="vessel-picker"><img id="bottle-swatch" src="/pour-duel/assets/bottle-slender.webp" alt=""><div><label for="bottle-style">Bottle</label><div class="vessel-selector"><button id="bottle-prev" type="button" aria-label="Previous bottle">‹</button><select id="bottle-style"><option value="slender">Slender</option><option value="bulb">Bulb</option><option value="angular">Angular</option><option value="teardrop">Teardrop</option><option value="prism">Prism</option><option value="flask">Flask</option></select><button id="bottle-next" type="button" aria-label="Next bottle">›</button></div></div></div><div class="vessel-picker"><img id="glass-swatch" src="/pour-duel/assets/glass-tapered.webp" alt=""><div><label for="glass-style">Glass</label><div class="vessel-selector"><button id="glass-prev" type="button" aria-label="Previous glass">‹</button><select id="glass-style"><option value="cylinder">Cylinder</option><option value="tapered" selected>Tapered</option><option value="faceted">Faceted</option><option value="fluted">Fluted</option><option value="coupe">Coupe</option><option value="round">Round</option></select><button id="glass-next" type="button" aria-label="Next glass">›</button></div></div></div></div><label class="motion-switch" for="moving-glass"><input id="moving-glass" type="checkbox"> Moving glass <span id="glass-mode">Classic · Still glass</span></label></section><section class="match-recap" aria-label="Round results"><h2>Match progress</h2><div class="round-grid"><div class="round-tile" id="round-tile0"><span>Round 1</span><strong id="round-pair0">— / —</strong><small id="round-outcome0">Ready</small></div><div class="round-tile" id="round-tile1"><span>Round 2</span><strong id="round-pair1">— / —</strong><small id="round-outcome1">Upcoming</small></div><div class="round-tile" id="round-tile2" hidden><span>Round 3</span><strong id="round-pair2">— / —</strong><small id="round-outcome2">Upcoming</small></div><div class="round-tile" id="round-tile3" hidden><span>Round 4</span><strong id="round-pair3">— / —</strong><small id="round-outcome3">Upcoming</small></div><div class="round-tile" id="round-tile4" hidden><span>Round 5</span><strong id="round-pair4">— / —</strong><small id="round-outcome4">Upcoming</small></div><div class="round-tile" id="round-tile5" hidden><span>Round 6</span><strong id="round-pair5">— / —</strong><small id="round-outcome5">Upcoming</small></div><div class="round-tile" id="round-tile6" hidden><span>Round 7</span><strong id="round-pair6">— / —</strong><small id="round-outcome6">Upcoming</small></div><div class="round-tile" id="round-tile7" hidden><span>Round 8</span><strong id="round-pair7">— / —</strong><small id="round-outcome7">Upcoming</small></div><div class="round-tile" id="round-tile8" hidden><span>Round 9</span><strong id="round-pair8">— / —</strong><small id="round-outcome8">Upcoming</small></div></div><p id="round-history" class="round-history">No rounds completed yet.</p></section>
 <h1>Fill the Cup Game — 2 Player Water Pouring</h1>
-<p class="intro">A free two-player private water pouring game. Watch your own glass fill, confirm your pour, then reveal both results. Your opponent's pour stays hidden until both confirm. Closest to 120 mL without overflowing wins each round. Most rounds won wins the match; drawn rounds are replayed.</p>
+<p class="intro">A free two-player private water pouring game. Watch your own glass fill, confirm your pour, then reveal both results. Your opponent's pour stays hidden until both confirm. Closest to a full glass without overflowing wins each round. Online draws count; local draws are replayed.</p>
 <noscript><p>Enable JavaScript in your browser to play. The rules below are available without JavaScript.</p></noscript>
-<section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start your turn. Hold the painting or use Add water; pause whenever you like.</li><li>Watch your own water level, then confirm. Pass to the next player without revealing your amount.</li><li>Both amounts appear together. Higher volume up to 120 mL wins; overflow loses against a valid pour.</li><li>Choose 3, 5, 7 or 9 rounds before playing. Most round wins decide the match. Local drawn rounds are replayed; online draws count as completed rounds, so every completed match has a winner.</li></ol></section>
-<details><summary>Rules & fairness</summary><p>Both players get 160 mL available and the same pour rate. The glass holds 120 mL. Only the current player sees the water level. Both overflow or equal valid amounts tie. No visible timer or volume during play. Only confirmed results count. Rounds have alternating starting players; local play needs no account. Online rooms require a configured server.</p></details>
+<section class="game-guide" aria-labelledby="how-to-play"><h2 id="how-to-play">How to play</h2><ol><li>Start your turn. Hold the painting or use Tap to pour; pause whenever you like.</li><li>Watch your own water level, then confirm. Pass to the next player without revealing your amount.</li><li>Both amounts appear together. Higher volume up to the glass capacity wins; overflow loses against a valid pour.</li><li>Choose 3, 5, 7 or 9 rounds before playing. Most round wins decide the match. Local drawn rounds are replayed; online draws count as completed rounds, so an online match can end in a draw.</li></ol></section>
+<details><summary>Rules & fairness</summary><p>Both players get identical bottle and glass capacities and pour rates. Online choose 1,000 or 2,000 mL, with a glass holding 75% of the bottle. Local play uses 160 mL and a 120 mL glass. Each player sees only their own water level. Both overflow or equal valid amounts tie. No visible timer or volume during play. Only confirmed results count. Rounds have alternating starting players; local play needs no account. Online rooms require a configured server.</p></details>
 <section class="game-guide" aria-labelledby="questions"><h2 id="questions">Frequently asked questions</h2><details><summary>Can we play on the same phone?</summary><p>Yes. Two people share one phone, tablet or computer, taking one turn each per round. There is no app installation or sign-in.</p></details><details><summary>Who wins a round?</summary><p>Both confirmed amounts are revealed together. Higher volume without overflowing wins; if both overflow or pour equal valid amounts, the round is drawn. Online draws count as completed rounds; local games replay them.</p></details><details><summary>Is this a water sorting puzzle?</summary><p>No. It is a bottle pouring and catching challenge. Estimate your pour without seeing the amount, and confirm when ready.</p></details><details><summary>Can we play from different devices?</summary><p>Create a private room, select a 1,000 or 2,000 mL bottle, invite a friend, and start when both connect. Both pour at the same time on their own screens. Confirm to reveal both amounts; both players continue to the next round. Local play remains available.</p></details></section>
 <footer>Created by <a href="/">Shivam Mahajan</a> · <a href="/projects/">More projects</a></footer>
 </main>
@@ -501,12 +508,12 @@ function publicGame(g,seat=null){
 }
 function formatPour(amount){return amount>CAPACITY?amount+' mL · overflow':amount+' mL';}
 function sync(){
- const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?blindWinner(p):null;
+ const t=state.turn,p=state.pours[t.round],revealed=p.every(v=>v!==null),active=t.phase==='playing',result=t.phase==='result',w=revealed?displayWinner(p):null;
  $('play').setAttribute('data-phase',t.phase);$('play').setAttribute('data-own-pour',String(canSeeOwnPour()));$('play').setAttribute('data-finished',String(state.finished));$('play').setAttribute('data-player',String(t.player));
  for(let i=0;i<2;i++){
   $('score'+i).textContent=state.wins[i];$('card'+i).classList.toggle('active',!state.finished&&t.player===i);
   $('turn-tag'+i).hidden=state.finished||t.player!==i;$('turn-tag'+i).textContent=online.active?(online.seat===i?'Your turn':'Their turn'):'Current';
-  $('volume'+i).textContent=revealed?formatPour(p[i]):online.active&&online.seat===i&&Number.isInteger(state.privatePour)?formatPour(state.privatePour)+' · locked':canSeeOwnPour()&&i===t.player?'Your pour · private':'Hidden until reveal';
+  $('volume'+i).textContent=revealed?displayAmount(p[i]):online.active&&online.seat===i&&Number.isInteger(state.privatePour)?displayAmount(state.privatePour)+' · locked':canSeeOwnPour()&&i===t.player?'Your pour · private':'Hidden until reveal';
  }
  $('round').textContent='ROUND '+(t.round+1)+' / '+state.totalRounds;
  $('turn-name').textContent=state.finished?'Match complete':(t.player===0?'Blue':'Coral')+' · '+(active?'Private pour':result?'Locked':'Ready');
@@ -518,25 +525,26 @@ function sync(){
  $('bottle-style').value=state.bottleStyle;$('bottle-style').disabled=$('moving-glass').disabled;
  $('mode-label').textContent=online.active?(online.seat===null?'Connecting':'Room '+online.code):'Local game';
  for(const id of ['remaining','caught','missed'])$(id).textContent='—';
- $('aim').disabled=true;$('pour').disabled=!active;$('pour').textContent=(online.active?online.pour:t.pouring)?'Pause pour':'Add water';
+ $('pour-hint').textContent='Tap to pour, tap again to pause. Confirm to lock your pour. Glass capacity: '+cupLimit()+' mL. Only you see your water level.';
+ $('aim').disabled=true;$('pour').disabled=!active||t.water===0;$('pour').textContent=t.water===0?'Bottle empty':(online.active?online.pour:t.pouring)?'Pause pour':'Tap to pour';
  $('pour').setAttribute('aria-pressed',String(online.active?online.pour:t.pouring));
  $('action').disabled=false;const actionLabel=online.active&&state.protocol===2?simActionLabel():state.finished?'Play again':active?'Confirm pour':result?(state.order===1?(w===null?'Replay round':t.round===state.totalRounds-1?'Show winner':'Next round'):'Next player'):'Start Player '+(t.player+1);if($('action').textContent!==actionLabel)$('action').textContent=actionLabel;
  let msg=state.finished?'Match complete':revealed?(w===null?'Round drawn · replay to decide':(w===0?'Blue':'Coral')+' wins this round'):result?'Pour locked. '+(online.active?'Next player is up.':'Pass the device.'):active?'Watch your water level. Confirm when ready.':'Your opponent’s amount stays hidden until both confirm.';
  $('target-strip').hidden=true;$('flight-note').hidden=true;
  $('handoff').hidden=!result&&!state.finished;
  $('handoff-title').textContent=state.finished?(winner(state.wins)===null?'Match drawn':(winner(state.wins)===0?'Blue':'Coral')+' wins the match'):revealed?(w===null?'Round drawn':(w===0?'Blue':'Coral')+' wins round '+(t.round+1)):'Pour sealed';
- $('handoff-detail').textContent=state.finished?state.wins.join(' – ')+' rounds won':revealed?'Blue '+formatPour(p[0])+' · Coral '+formatPour(p[1]):'Both amounts are revealed together after the next player confirms.';
+ $('handoff-detail').textContent=state.finished?state.wins.join(' – ')+' rounds won':revealed?'Blue '+displayAmount(p[0])+' · Coral '+displayAmount(p[1]):'Both amounts are revealed together after the next player confirms.';
  const effect=state.finished?(winner(state.wins)===null?'draw':winner(state.wins)===0?'blue':'coral'):revealed?(w===null?'draw':w===0?'blue':'coral'):'hidden';
  const rk=revealed?t.round+':'+p.join(':')+':'+state.finished:'';if(rk!==revealKey){revealKey=rk;revealStarted=typeof performance!=='undefined'?performance.now():0;}
  $('match-share').hidden=!state.finished;$('reveal').hidden=effect==='hidden';$('reveal').setAttribute('data-effect',effect);$('reveal').setAttribute('data-final',String(state.finished));
  for(let i=0;i<2;i++){
-  $('reveal-amount'+i).textContent=state.finished?state.wins[i]+' rounds won':revealed?formatPour(p[i]):'';
-  $('reveal-player'+i).setAttribute('data-result',state.finished?(winner(state.wins)===null?'draw':winner(state.wins)===i?'win':'lose'):revealed?(p[i]>CAPACITY?'spill':w===null?'draw':w===i?'win':'lose'):'hidden');
+  $('reveal-amount'+i).textContent=state.finished?state.wins[i]+' rounds won':revealed?displayAmount(p[i]):'';
+  $('reveal-player'+i).setAttribute('data-result',state.finished?(winner(state.wins)===null?'draw':winner(state.wins)===i?'win':'lose'):revealed?(p[i]>cupLimit()?'spill':w===null?'draw':w===i?'win':'lose'):'hidden');
  }
  for(let r=0;r<9;r++){
   $('round-tile'+r).hidden=r>=state.totalRounds;if(r>=state.totalRounds)continue;
-  const q=state.pours[r],done=q.every(v=>v!==null),rw=done?blindWinner(q):null;
-  $('round-pair'+r).textContent=done?q.map(formatPour).join(' / '):'— / —';
+  const q=state.pours[r],done=q.every(v=>v!==null),rw=done?displayWinner(q):null;
+  $('round-pair'+r).textContent=done?q.map(n=>displayAmount(n)).join(' / '):'— / —';
   $('round-outcome'+r).textContent=done?(rw===null?'Draw':rw===0?'Blue wins':'Coral wins'):r===t.round?'Hidden':'Upcoming';
   $('round-tile'+r).classList.toggle('current',!state.finished&&r===t.round);
  }
@@ -546,6 +554,9 @@ function sync(){
  syncVessels();persistLocal();
 }
 function canSeeOwnPour(){const t=state.turn;return t.phase==='playing'&&(!online.active||online.seat===t.player);}
+function cupLimit(g=state){return g.protocol===2?(g.cupCapacity??CAPACITY):CAPACITY;}
+function displayAmount(n,g=state){return n+' mL'+(n>cupLimit(g)?' · overflow':'');}
+function displayWinner(pair,g=state){const cap=cupLimit(g),valid=pair.map(n=>n<=cap);if(!valid[0]&&!valid[1])return null;if(valid[0]!==valid[1])return valid[0]?0:1;return winner(pair);}
 function syncVessels(){for(const kind of ['glass','bottle']){const id=state[kind+'Style'],el=$(kind+'-style'),swatch=$(kind+'-swatch'),src='/pour-duel/assets/'+kind+'-'+id+'.webp';if(swatch.getAttribute?.('src')!==src)swatch.setAttribute('src',src);$(kind+'-prev').disabled=el.disabled;$(kind+'-next').disabled=el.disabled;}}
 function cycleVessel(kind,delta){if($('moving-glass').disabled)return;const choices=Object.keys(kind==='glass'?GLASS_PROFILES:BOTTLE_PROFILES),n=choices[(choices.indexOf(state[kind+'Style'])+delta+choices.length)%choices.length];if(kind==='glass')fresh(state.moving,n,state.bottleStyle);else fresh(state.moving,state.glassStyle,n);}
 // Persist only completed turn boundaries; reload never resumes an active pour.
@@ -637,20 +648,37 @@ function luminousImpact(t,g,p){
  ctx.restore();
 }
 function revealProgress(){if(reduced.matches||state.finished)return 1;const x=clamp((performance.now()-revealStarted-160)/620,0,1);return 1-(1-x)**3;}
+// Presentation geometry: the mouth-to-body axis is horizontal at rest for every approved bottle sprite.
+function displayBottle(t){
+ const n=state.bottleStyle||'slender',p=BOTTLE_PROFILES[n]||BOTTLE_PROFILES.slender;
+ const body=p.poly.filter(([x])=>x<.55),cx=body.reduce((a,v)=>a+v[0],0)/body.length,cy=body.reduce((a,v)=>a+v[1],0)/body.length;
+ const tilt=clamp(t.tilt,0,1),angle=-Math.atan2((p.anchor[1]-cy)*p.h,(p.anchor[0]-cx)*p.w)+.58*tilt;
+ const m={x:282+18*tilt,y:216+14*tilt},c=Math.cos(angle),s=Math.sin(angle);
+ return {m,angle,p,n,poly:p.poly.map(([x,y])=>{x=(x-p.anchor[0])*p.w;y=(y-p.anchor[1])*p.h;return {x:m.x+x*c-y*s,y:m.y+x*s+y*c};})};
+}
+function paintBottleLiquid(shape,ratio,p){
+ if(ratio<=0)return;
+ const poly=shape.poly,water=clamp(ratio,0,1)*.94,y=fillPlane(poly,water),bottom=Math.max(...poly.map(v=>v.y));
+ const wet=clipBelow(poly,y);if(wet.length<3)return;
+ ctx.save();ctx.clip(polygon(poly));
+ const grad=ctx.createLinearGradient(0,y,0,Math.max(y+1,bottom));grad.addColorStop(0,p.light);grad.addColorStop(1,p.base);
+ ctx.fillStyle=grad;ctx.globalAlpha=.77;ctx.fill(polygon(wet));
+ ctx.globalAlpha=.8;ctx.strokeStyle=p.dark;ctx.lineWidth=1.1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();ctx.restore();
+}
 function draw(){
- const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=bottleShape({...t,x:240,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
+ const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=displayBottle({...t,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null);
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
  sprite('bottle-'+shape.n,-shape.p.anchor[0]*shape.p.w,-shape.p.anchor[1]*shape.p.h,shape.p.w,shape.p.h);ctx.restore();
- if(state.protocol===2&&!revealed&&['lobby','playing'].includes(state.roomStage))waterSurface(shape.poly,t.water/state.bottleCapacity,0,p,{x:shape.m.x,y:shape.m.y});
+ if(!revealed)paintBottleLiquid(shape,t.water/(state.bottleCapacity??VOLUME),p);
  drawGlassSprite(g);
- if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/CAPACITY)},g,p);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=p.light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(g.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+ if(own||(state.protocol===2&&state.roomStage==='playing'&&state.locked[t.player])){liquidInGlass({...t,caught:Math.round(t.caught*VOLUME/cupLimit())},g,p);paintGlassFront(g);if(t.missed>0){ctx.save();ctx.strokeStyle=p.light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(g.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}
  if(revealed){
   // Show both filled vessels only after both commits. The two colors use identical scale.
   ctx.clearRect(0,0,W,H);drawPaper();
-  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,CAPACITY)*VOLUME/CAPACITY*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
-   if(amount>CAPACITY){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
+  for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,cupLimit())*VOLUME/cupLimit()*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
+   if(amount>cupLimit()){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
  }else if(own&&t.pouring&&t.water>0){
   const m=shape.m,path=new Path2D();path.moveTo(m.x,m.y);path.quadraticCurveTo(m.x+8,(m.y+RIM)/2,g.x,RIM+8);
@@ -662,7 +690,7 @@ function blendTurn(a,b,k){
  if(!a||a.round!==b.round||a.player!==b.player||a.phase!==b.phase)return b;
  const mix=(x,y)=>x+(y-x)*k;
  const blend=(old,current,fields)=>{const byId=new Map(old.map(d=>[d.id,d]));return current.map(d=>{const q=byId.get(d.id);if(!q||q.burst!==d.burst)return d;const v={...d};for(const f of fields)v[f]=mix(q[f],d[f]);return v;});};
- return {...b,caught:mix(a.caught,b.caught),x:mix(a.x,b.x),tilt:mix(a.tilt,b.tilt),t:mix(a.t,b.t),settle:mix(a.settle,b.settle),drops:blend(a.drops,b.drops,['x','y']),inside:blend(a.inside,b.inside,['u','y'])};
+ return {...b,water:mix(a.water,b.water),caught:mix(a.caught,b.caught),x:mix(a.x,b.x),tilt:mix(a.tilt,b.tilt),t:mix(a.t,b.t),settle:mix(a.settle,b.settle),drops:blend(a.drops,b.drops,['x','y']),inside:blend(a.inside,b.inside,['u','y'])};
 }
 let visualPrevious=null,visualAt=0;
 function drawOnline(now){
@@ -672,7 +700,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw();}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.pouring,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.pouring,state.bottleCapacity??VOLUME,t.water,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&(visualPrevious.water!==t.water||visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -722,7 +750,7 @@ function transmitInput(now,force=false){
  if(signature===online.lastInput&&!force&&(!online.pour||now-online.lastSent<250))return;
  if(sendRoom(msg)){online.lastInput=signature;online.lastSent=now;}
 }
-function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value;transmitInput(performance.now(),true);sync();}
+function controlPour(value){if(!online.active){setPour(value);return;}if(!canControl())return;online.pour=!!value&&state.turn.water>0;transmitInput(performance.now(),true);sync();}
 function onlineFrame(now,elapsed){
  if(canControl()&&online.pour&&now-online.pingAt>=1500){if(sendRoom({type:'ping',sent:now}))online.pingAt=now;}
  if(!canControl())return;
@@ -763,9 +791,9 @@ function syncOnlineControls(msg){
  if(!online.active)return msg;
  const t=state.turn,connected=online.socket?.readyState===1&&online.seat!==null&&online.connected.every(Boolean);
  const can=canControl();
- $('aim').disabled=true;$('pour').disabled=!can;$('reset').disabled=true;
+ $('aim').disabled=true;$('pour').disabled=!can||t.water===0;$('reset').disabled=true;
  $('aim').value=String(can?online.aim:t.aim);
- $('pour').textContent=(can?online.pour:t.pouring)?'Pause pour':'Add water';
+ $('pour').textContent=t.water===0?'Bottle empty':(can?online.pour:t.pouring)?'Pause pour':'Tap to pour';
  $('pour').setAttribute('aria-pressed',String(can?online.pour:t.pouring));
  if(state.protocol===2){
   const seat=online.seat,stage=state.roomStage;
@@ -892,7 +920,7 @@ function resultCanvas(g){
  if(w!==null){const crown=$('asset-painted-crown');if(crown?.complete&&crown.naturalWidth){const width=170,height=width*crown.naturalHeight/crown.naturalWidth;x.drawImage(crown,(1080-width)/2,370,width,height);}}
  label(w===null?'MATCH DRAWN':w===0?'BLUE WINS':'CORAL WINS',575,76);
  label(g.wins.join(' — '),830,180);label(g.totalRounds+' rounds · private pouring',955,44);
- for(let i=0;i<g.totalRounds;i++){const pair=g.pours[i];label('Round '+(i+1)+'  ·  '+pair.map(formatPour).join(' / '),1090+i*62,39);}
+ for(let i=0;i<g.totalRounds;i++){const pair=g.pours[i];label('Round '+(i+1)+'  ·  '+pair.map(n=>displayAmount(n,g)).join(' / '),1090+i*62,39);}
  label('shivammahajan.com/water-pouring-game/',1840,35);return c;
 }
 async function shareResult(){
@@ -904,11 +932,11 @@ async function shareResult(){
 }
 let replayTimer=null,replayFrame=0,replayData=null;
 function replayRender(){
- const g=replayData;if(!g)return;const end=replayFrame>=g.totalRounds,i=Math.min(replayFrame,g.totalRounds-1),p=g.pours[i],rw=blindWinner(p);
+ const g=replayData;if(!g)return;const end=replayFrame>=g.totalRounds,i=Math.min(replayFrame,g.totalRounds-1),p=g.pours[i],rw=displayWinner(p,g);
  $('replay-title').textContent=end?(winner(g.wins)===null?'Match drawn':winner(g.wins)===0?'Blue wins!':'Coral wins!'):'Round '+(i+1);
- $('replay-blue').style.height=Math.min(p[0],CAPACITY)/CAPACITY*100+'%';$('replay-coral').style.height=Math.min(p[1],CAPACITY)/CAPACITY*100+'%';
- $('replay-amounts').textContent=p.map(formatPour).join('  /  ');
- const score=[0,0];for(let j=0;j<=i;j++){const w=blindWinner(g.pours[j]);if(w!==null)score[w]++;}
+ $('replay-blue').style.height=Math.min(p[0],cupLimit(g))/cupLimit(g)*100+'%';$('replay-coral').style.height=Math.min(p[1],cupLimit(g))/cupLimit(g)*100+'%';
+ $('replay-amounts').textContent=p.map(n=>displayAmount(n,g)).join('  /  ');
+ const score=[0,0];for(let j=0;j<=i;j++){const w=displayWinner(g.pours[j],g);if(w!==null)score[w]++;}
  $('replay-score').textContent=end?g.wins.join(' — '):score.join(' — ')+' · '+(rw===null?'Draw':rw===0?'Blue wins':'Coral wins');
  if(end){clearInterval(replayTimer);replayTimer=null;$('replay-toggle').textContent='Replay';}
 }

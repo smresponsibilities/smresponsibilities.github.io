@@ -50,7 +50,7 @@ test('simultaneous private rooms enforce lobby start, capacity, sealed reveals, 
   r.hello({protocol:2,action:'create',token:tokens[0],totalRounds:n,bottleCapacity:capacity},1000);
   r.hello({protocol:2,action:'join',token:tokens[1],totalRounds:9,bottleCapacity:capacity===1000?2000:1000},1000);
   const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(seat),...fields},both,1001);
-  assert.equal(r.bottleCapacity,capacity);assert.equal(r.totalRounds,n);
+  assert.equal(r.bottleCapacity,capacity);assert.equal(r.cupCapacity,capacity*.75);assert.equal(r.flowRate,capacity/5);assert.equal(r.totalRounds,n);
   assert.throws(()=>cmd(1,'next'),/Host/);assert.throws(()=>cmd(0,'input',{pour:true}),/Invalid/);
   assert.throws(()=>r.acceptCommand(0,{type:'next',ticket:r.ticket(0)},[true,false],1001),/Both/);
   cmd(0,'next');assert.equal(r.stage,'playing');
@@ -58,7 +58,7 @@ test('simultaneous private rooms enforce lobby start, capacity, sealed reveals, 
    for(const seat of [0,1])assert.equal(r.turns[seat].water,capacity);
    const old=r.ticket(0);
    cmd(0,'input',{pour:true});cmd(1,'input',{pour:true});r.tick(100);
-   assert.equal(r.turns[0].caught,40);assert.equal(r.turns[1].caught,40);
+   assert.equal(r.turns[0].caught,Math.floor(capacity/6));assert.equal(r.turns[1].caught,Math.floor(capacity/6));
    if(round%3===0){cmd(0,'input',{pour:false});r.tick(100);}
    else if(round%3===1){cmd(1,'input',{pour:false});r.tick(100);}
    const amount=r.turns.map(x=>capacity-x.water);
@@ -82,6 +82,8 @@ test('simultaneous bottle limits, own volume conservation, and overflow draws',(
  const r=new SimultaneousRoom(undefined,1000);r.hello({protocol:2,action:'create',token:tokens[0],bottleCapacity:1000},1000);r.hello({protocol:2,action:'join',token:tokens[1]},1000);
  const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(seat),...fields},both,1001);
  cmd(0,'next');for(const seat of [0,1])cmd(seat,'input',{pour:true});r.tick(6000);
- for(const seat of [0,1]){const x=r.turns[seat];assert.equal(x.water,0);assert.equal(x.caught,120);assert.equal(x.missed,880);assert.equal(x.water+x.caught+x.missed,1000);assert.equal(x.pouring,false);cmd(seat,'confirm');}
+ for(const seat of [0,1]){const x=r.turns[seat];assert.equal(x.water,0);assert.equal(x.caught,750);assert.equal(x.missed,250);assert.equal(x.water+x.caught+x.missed,1000);assert.equal(x.pouring,false);cmd(seat,'confirm');}
  assert.deepEqual(r.pours[0],[1000,1000]);assert.deepEqual(r.wins,[0,0]);
 });
+
+test('litre bottles drain in five seconds and retain their exact independent cup limit',()=>{for(const capacity of [1000,2000]){const r=new SimultaneousRoom(undefined,1000);r.hello({protocol:2,action:'create',token:tokens[0],bottleCapacity:capacity},1000);r.hello({protocol:2,action:'join',token:tokens[1]},1000);const cmd=(seat,type,fields={})=>r.acceptCommand(seat,{type,ticket:r.ticket(seat),...fields},both,1001);cmd(0,'next');cmd(0,'input',{pour:true});r.tick(300);assert.equal(r.turns[0].water,capacity/2);assert.equal(r.turns[1].water,capacity);assert.equal(r.snapshot(both,0).game.cupCapacity,capacity*.75);r.tick(300);assert.equal(r.turns[0].water,0);assert.equal(r.turns[0].caught,capacity*.75);assert.equal(r.turns[0].missed,capacity*.25);assert.equal(r.turns[0].pouring,false);}});
