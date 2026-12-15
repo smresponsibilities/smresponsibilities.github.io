@@ -1692,6 +1692,30 @@ $('open-replay').addEventListener('click',()=>{if(!state.finished)return;replayD
 $('replay-toggle').addEventListener('click',()=>{if(replayTimer){clearInterval(replayTimer);replayTimer=null;$('replay-toggle').textContent='Play';}else{if(replayFrame>=replayData.totalRounds)replayFrame=0;replayRender();replayPlay();}});
 $('replay-close').addEventListener('click',()=>$('replay-dialog').close());
 $('replay-dialog').addEventListener('close',()=>{clearInterval(replayTimer);replayTimer=null;});
+// BEGIN POUR PERF PROBE — opt-in, also injected into the exact CI baseline.
+if(typeof location!=='undefined'&&new URLSearchParams(location.search).get('perf')==='1'){
+ const N=480,fields=['total','render','sim','liquid','luminous','overflow','jet','interval'],buf=Object.fromEntries(fields.map(k=>[k,new Float32Array(N)]));
+ const events=[],tapFrames=[],row=Object.fromEntries(fields.map(k=>[k,0]));
+ let cursor=0,count=0,drawCount=0,previousFrame=null,insideFrame=false;
+ const clock=()=>performance.now(),measure=(key,fn)=>function(...args){if(!insideFrame)return fn(...args);const t=clock();try{return fn(...args);}finally{row[key]+=clock()-t;}};
+ step=measure('sim',step);draw=measure('render',draw);paintWaterVolume=measure('liquid',paintWaterVolume);
+ paintCurrentVolume=measure('luminous',paintCurrentVolume);paintRimSpill=measure('overflow',paintRimSpill);
+ paintSpillPool=measure('overflow',paintSpillPool);paintPourStream=measure('jet',paintPourStream);
+ const originalFrame=frame;
+ frame=function(now){for(const k of fields)row[k]=0;row.interval=previousFrame===null?0:now-previousFrame;previousFrame=now;
+  const start=clock();insideFrame=true;try{originalFrame(now);}finally{insideFrame=false;row.total=clock()-start;if(row.render>0)drawCount++;
+   for(const k of fields)buf[k][cursor]=row[k];cursor=(cursor+1)%N;count=Math.min(count+1,N);
+  }
+ };
+ let eventSupport=false;
+ if(typeof PerformanceObserver!=='undefined'&&PerformanceObserver.supportedEntryTypes?.includes('event'))try{
+  new PerformanceObserver(list=>{for(const e of list.getEntries()){events.push({name:e.name,duration:e.duration,inputDelay:Math.max(0,e.processingStart-e.startTime),processing:Math.max(0,e.processingEnd-e.processingStart),presentation:Math.max(0,e.startTime+e.duration-e.processingEnd)});if(events.length>64)events.shift();}}).observe({type:'event',buffered:true,durationThreshold:16});eventSupport=true;
+ }catch{}
+ document.addEventListener('click',e=>{if(!e.target?.closest?.('#pour,#action'))return;const t=clock();requestAnimationFrame(()=>requestAnimationFrame(()=>{tapFrames.push(clock()-t);if(tapFrames.length>64)tapFrames.shift();}));},true);
+ const summarize=a=>{const v=Array.from(a).filter(x=>x>0).sort((a,b)=>a-b);const pct=p=>v.length?+v[Math.ceil(v.length*p)-1].toFixed(3):null;return {samples:v.length,p50:pct(.5),p95:pct(.95),max:v.length?+v.at(-1).toFixed(3):null};};
+ window.__pourPerfReport=()=>({method:'CPU submission timings; stage timings overlap; frame interval includes scheduling; click-to-second-rAF is a presentation proxy, not INP',samples:count,drawCount,stages:Object.fromEntries(fields.map(k=>[k,summarize(buf[k])])),eventTimingSupported:eventSupport,events:events.slice(),clickToSecondRaf:summarize(tapFrames),backingStore:[canvas.width,canvas.height]});
+}
+// END POUR PERF PROBE
 restoreLocal();requestAnimationFrame(frame);
 if(window.location&&endpoint()){const code=new URL(window.location.href).searchParams.get('room')?.toUpperCase();if(code&&/^[A-Z2-9]{10}$/.test(code))connectRoom('join',code);}
 
