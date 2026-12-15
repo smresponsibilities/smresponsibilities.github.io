@@ -634,7 +634,7 @@ function luminousImpact(t,g,p){
 }
 function revealProgress(){if(reduced.matches||state.finished)return 1;const x=clamp((performance.now()-revealStarted-160)/620,0,1);return 1-(1-x)**3;}
 function draw(){
- const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=bottleShape({...t,x:240,tilt:own?t.tilt:0});
+ const t=state.turn,g=glass(0),p=pigments[t.player],own=canSeeOwnPour(),shape=bottleShape({...t,x:240,tilt:own?(reduced.matches?(t.pouring?1:0):t.tilt):0});
  const revealed=state.pours[t.round].every(v=>v!==null);
  ctx.clearRect(0,0,W,H);drawPaper();glassContactWash(g);
  ctx.save();ctx.translate(shape.m.x,shape.m.y);ctx.rotate(shape.angle);
@@ -647,7 +647,7 @@ function draw(){
   for(let i=0;i<2;i++){const amount=state.pours[t.round][i],vessel={...g,x:i===0?195:405},view={...t,player:i,caught:Math.round(Math.min(amount,CAPACITY)*VOLUME/CAPACITY*revealProgress()),splashes:[]};glassContactWash(vessel);drawGlassSprite(vessel);liquidInGlass(view,vessel,pigments[i]);paintGlassFront(vessel);
    if(amount>CAPACITY){ctx.save();ctx.strokeStyle=pigments[i].light;ctx.globalAlpha=.65;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(vessel.x,RIM+110,51,9,0,0,Math.PI*2);ctx.stroke();ctx.restore();}
   }
- }else if(own&&t.pouring){
+ }else if(own&&t.pouring&&t.water>0){
   const m=shape.m,path=new Path2D();path.moveTo(m.x,m.y);path.quadraticCurveTo(m.x+8,(m.y+RIM)/2,g.x,RIM+8);
   ctx.save();ctx.lineCap='round';ctx.strokeStyle=p.base;ctx.lineWidth=11;ctx.shadowBlur=14;ctx.shadowColor=p.light;ctx.stroke(path);ctx.shadowBlur=0;ctx.strokeStyle=p.glaze;ctx.lineWidth=3;ctx.stroke(path);ctx.restore();
  }
@@ -657,7 +657,7 @@ function blendTurn(a,b,k){
  if(!a||a.round!==b.round||a.player!==b.player||a.phase!==b.phase)return b;
  const mix=(x,y)=>x+(y-x)*k;
  const blend=(old,current,fields)=>{const byId=new Map(old.map(d=>[d.id,d]));return current.map(d=>{const q=byId.get(d.id);if(!q||q.burst!==d.burst)return d;const v={...d};for(const f of fields)v[f]=mix(q[f],d[f]);return v;});};
- return {...b,x:mix(a.x,b.x),tilt:mix(a.tilt,b.tilt),t:mix(a.t,b.t),settle:mix(a.settle,b.settle),drops:blend(a.drops,b.drops,['x','y']),inside:blend(a.inside,b.inside,['u','y'])};
+ return {...b,caught:mix(a.caught,b.caught),x:mix(a.x,b.x),tilt:mix(a.tilt,b.tilt),t:mix(a.t,b.t),settle:mix(a.settle,b.settle),drops:blend(a.drops,b.drops,['x','y']),inside:blend(a.inside,b.inside,['u','y'])};
 }
 let visualPrevious=null,visualAt=0;
 function drawOnline(now){
@@ -667,7 +667,7 @@ function drawOnline(now){
  try{state={...authoritative,turn};draw();}finally{state=authoritative;}
 }
 let lastRenderKey='';
-function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.pouring,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');if(t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
+function frame(now){if(!last)last=now;const elapsed=Math.min(.1,(now-last)/1000);last=now;if(!document.hidden){if(online.active){onlineFrame(now,elapsed);}else{accumulator+=elapsed;while(accumulator>=STEP){step(STEP);accumulator-=STEP;}}const t=state.turn,b=$('asset-bottle'),key=[t.round,t.player,t.phase,t.pouring,canSeeOwnPour()?t.caught:0,canSeeOwnPour()?t.missed:0,canSeeOwnPour()?Math.round(t.tilt*60):0,state.finished,state.pours[t.round].every(v=>v!==null)?Math.floor(revealProgress()*14):0,state.bottleStyle,$('asset-bottle-'+state.bottleStyle)?.complete,$('asset-bottle-'+state.bottleStyle)?.naturalWidth,state.glassStyle,$('asset-glass-'+state.glassStyle)?.complete,$('asset-glass-'+state.glassStyle)?.naturalWidth,b.complete,b.naturalWidth,$('asset-glass').complete,$('asset-glass').naturalWidth,$('asset-background').complete,$('asset-background').naturalWidth,t.splashes.length,].join(':');const interpolating=online.active&&canSeeOwnPour()&&!reduced.matches&&visualPrevious&&now-visualAt<66&&(visualPrevious.caught!==t.caught||Math.abs(visualPrevious.tilt-t.tilt)>.002);if(interpolating||t.phase==='settling'||t.splashes.length||key!==lastRenderKey){if(online.active)drawOnline(now);else draw();lastRenderKey=key;}feedback(now);if(online.active&&now-lastUi>=500){sync();lastUi=now;}}requestAnimationFrame(frame);}
 function pointerAim(worldX){return clamp(worldX-(mouth({x:0,tilt:1}).x),60,540);}
 function aimPointer(e){const rect=canvas.getBoundingClientRect();if(rect.width>0)controlAim(pointerAim((e.clientX-rect.left)*W/rect.width));}
 canvas.addEventListener('pointerdown',e=>{if(!canControl()||dragging!==null||e.isPrimary===false||e.button!==0)return;e.preventDefault();dragging=e.pointerId;canvas.setPointerCapture(e.pointerId);controlPour(true);});
@@ -826,11 +826,11 @@ $('haptic-toggle').addEventListener('click',()=>{
  if(typeof navigator==='undefined'||!navigator.vibrate){$('haptic-toggle').textContent='Haptics unavailable';return;}
  hapticOn=!hapticOn;$('haptic-toggle').textContent=hapticOn?'Haptics on':'Haptics off';$('haptic-toggle').setAttribute('aria-pressed',String(hapticOn));
 });
-function feedback(now){if(state.turn.phase==='playing'||!state.pours[state.turn.round].every(v=>v!==null))return;
+function feedback(now){if(!canSeeOwnPour()){feedbackKey='';feedbackCaught=0;feedbackMissed=0;return;}
  const t=state.turn,key=t.round+':'+t.player;
  if(key!==feedbackKey||t.caught<feedbackCaught||t.missed<feedbackMissed){feedbackKey=key;feedbackCaught=t.caught;feedbackMissed=t.missed;return;}
  if(now-feedbackAt<130)return;
- if(t.caught>feedbackCaught){tone(480+Math.min(220,t.caught*1.4),.10,.035);if(hapticOn&&typeof navigator!=='undefined'&&(!online.active||online.seat===t.player))navigator.vibrate?.(10);feedbackAt=now;}
+ if(t.caught>feedbackCaught){tone(480,.10,.035);if(hapticOn&&typeof navigator!=='undefined'&&(!online.active||online.seat===t.player))navigator.vibrate?.(10);feedbackAt=now;}
  else if(t.missed>feedbackMissed){tone(145,.08,.016);feedbackAt=now;}
  feedbackCaught=t.caught;feedbackMissed=t.missed;
 }
