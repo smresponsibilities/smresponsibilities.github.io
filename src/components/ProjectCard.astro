@@ -23,13 +23,13 @@ const flower = ['chrysanthemum','rose','peony','lotus','dahlia','poppy'][Math.ma
       
     </div>
     <div class="printed-paper">
-      <p class="printed-meta">{stack}<span>SHIVAM MAHAJAN</span></p>
+      <p class="printed-meta">{stack} <span data-nosnippet aria-hidden="true">SHIVAM MAHAJAN</span></p>
       <div class="printed-details"><slot name="summary" />
         <slot />
       </div>
     </div>
   </div>
-  <footer class="printed-footer"><span>DESIGNED & BUILT BY SHIVAM MAHAJAN</span><img src="/favicon-sm-complete.svg" alt="" width="16" height="16" /></footer>
+  <footer class="printed-footer"><span data-nosnippet aria-hidden="true">DESIGNED & BUILT BY SHIVAM MAHAJAN</span><img src="/favicon-sm-complete.svg" alt="" width="16" height="16" /></footer>
   <div class="chapter-flowers printed-flowers" aria-hidden="true"><img class="flower-tr" src={`/floral/${flower}.svg`} alt="" width="150" height="150" loading="lazy"/><img class="flower-bl" src={`/floral/${flower}.svg`} alt="" width="150" height="150" loading="lazy"/></div>
 </article>
 <style is:global>
