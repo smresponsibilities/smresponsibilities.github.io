@@ -228,6 +228,18 @@ if (!/<div\b[^>]*data-nosnippet[^>]*class=["']submission-snippet-content["']/.te
   console.error('Roster submission snippet protection missing');
 }
 
+// Verify Clickless landing pages using distinct referring pages, not self-links.
+const clicklessRoutes = ['/clickless/', '/clickless/install/', '/clickless/warpd-alternative-for-windows/', '/clickless/mouseless-alternative/', '/clickless/how-to-control-mouse-with-keyboard-on-windows/'];
+for (const route of clicklessRoutes) {
+  const html = pagesByRoute.get(route)?.html ?? '';
+  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+  const sources = [...pagesByRoute].filter(([source, page]) => source !== route && [...page.html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].some(([, href]) => href.split(/[?#]/)[0] === route));
+  if (canonical !== 'https://shivammahajan.com' + route || /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html) || sources.length < 2 || !fs.existsSync(sitemapPath) || !fs.readFileSync(sitemapPath, 'utf8').includes('<loc>https://shivammahajan.com' + route + '</loc>')) {
+    hasErrors = true;
+    console.error('Clickless canonical, indexability, sitemap or inbound-link check failed:', route, sources.length);
+  }
+}
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
