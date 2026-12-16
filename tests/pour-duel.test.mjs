@@ -343,3 +343,18 @@ test('hidden surface reset retains all film arrays and clears private residuals 
  run('online.pour=true');assert.equal(run('needsFrame(1000)'),true);
  run('document.hidden=true');assert.equal(run('needsFrame(1000)'),false);
 });
+
+// Exercise the actual browser predicate, not a second implementation of it.
+test('stream continuity detects the approved translucent body and rejects gaps, faint pixels and wrong player hue',()=>{
+ const source=readFileSync(new URL('../scripts/test-pour-duel-online.mjs',import.meta.url),'utf8');
+ const predicate=source.match(/^const streamPixels=(.*);$/m)[1];
+ const check=(seat,rgba,gap=-1)=>{let row=0;const canvas={width:600,height:450,getAttribute:()=> '1,0,0',getContext:()=>({getImageData:()=>({data:new Uint8ClampedArray(row++===gap?[0,0,0,0]:rgba)})})};
+  return vm.runInNewContext('('+predicate+')()', {document:{getElementById:id=>id==='scene'?canvas:{getAttribute:()=>String(seat)}}});};
+ for(const [seat,rgb] of [[0,[54,125,175]],[1,[215,105,112]]]){
+  assert.equal(check(seat,[...rgb,102]),true);
+  assert.equal(check(seat,[...rgb,96]),false);
+  assert.equal(check(seat,[...rgb,102],5),false);
+  assert.equal(check(1-seat,[...rgb,102]),false);
+  assert.equal(check(seat,[0,0,0,0]),false);
+ }
+});
