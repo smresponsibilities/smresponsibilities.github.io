@@ -71,12 +71,18 @@ try{
  await a.page.locator('.gem-burst').waitFor({state:'detached'});
  await a.page.getByRole('button',{name:'Throw party popper'}).click();
  assert.match(await a.page.locator('.reaction-message').textContent(),/That’s a wrap/);
- assert.equal(await b.page.locator('.reaction-message').textContent(),'');
+ await b.page.waitForFunction(()=>document.querySelector('.reaction-message')?.textContent.includes('Rival · 🎉'));
+ assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
+ await a.page.waitForTimeout(850);
  await a.page.getByLabel('Add a comment').fill('Good game! <b>Rematch?</b>');
  await a.page.getByRole('button',{name:'Post',exact:true}).click();
  assert.equal(await a.page.locator('.reaction-message').textContent(),'Good game! <b>Rematch?</b>');
  assert.equal(await a.page.locator('.reaction-message b').count(),0);
- assert.equal(await b.page.locator('.reaction-message').textContent(),'');
+ await b.page.waitForFunction(()=>document.querySelector('.reaction-message')?.textContent==='Rival · Good game! <b>Rematch?</b>');
+ assert.equal(await b.page.locator('.reaction-message b').count(),0);
+ await b.page.getByRole('button',{name:'Throw fire'}).click();
+ await a.page.waitForFunction(()=>document.querySelector('.reaction-message')?.textContent.includes('Rival · 🔥'));
+ assert.ok(a.frames.some(f=>f.type==='reaction'&&f.emoji==='🔥'&&f.seat===1));
 
  for(const peer of [a,b]){assert.ok(peer.frames.some(f=>f.type==='delta'),'wire capture must include ordinary deltas');assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
  await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});await a.page.locator('#replay-step').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});assert.equal(await a.page.locator('#replay-board .bead').count(),10);await a.page.screenshot({path:out+'/06-replay-end.png',fullPage:true});
@@ -85,6 +91,6 @@ try{
  await b.page.locator('#next').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
  await a.page.screenshot({path:out+'/07-rematch.png',fullPage:true});
- const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
+ const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','bidirectional reaction relay','escaped remote comments','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{await browser?.close();await mf.dispose();http.close()}
