@@ -5,6 +5,17 @@ const read = (path) => {
   assert.ok(existsSync(path), `required build output missing: ${path}`);
   return readFileSync(path, 'utf8');
 };
+const socket = read('dist/water-pouring-game/index.html').match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
+// Preview builds must remain offline. The Pages workflow supplies the exact
+// origin reported by its verified Worker step before configuring the HTML.
+const expectedSocket = process.env.POUR_DUEL_EXPECTED_SOCKET ?? '';
+if (expectedSocket) {
+  assert.match(expectedSocket, /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/,
+    'Expected socket must be a Pour Duel production Worker origin');
+}
+assert.equal(socket, expectedSocket, expectedSocket
+  ? 'Built Pour Duel socket must match the verified deployment endpoint'
+  : 'Preview build must keep the Pour Duel socket unconfigured');
 const hubPath = 'dist/games/index.html';
 const hub = read(hubPath);
 assert.match(hub, /<title>Free Two-Player Browser Games \| Pour Duel &amp; Gem Bluff<\/title>/);
@@ -17,8 +28,15 @@ const cards = [...hub.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map((m
 assert.equal(cards.length, 2, 'exactly two game cards are expected');
 assert.equal((hub.match(/class="game-card"/g) || []).length, 2, "both game-card class markers must be present");
 assert.match(cards[0], /Pour Duel/);
-assert.doesNotMatch(cards[0], /online|private room|different devices|multi-device/i,
-  'Pour Duel card must not imply online or multi-device play while its socket is empty');
+assert.match(cards[0], /Local pass-and-play/i);
+if (expectedSocket) {
+  assert.match(cards[0], /Private two-device online rooms/i);
+  assert.doesNotMatch(hub, /Pour Duel is local pass-and-play only/i);
+} else {
+  assert.doesNotMatch(cards[0], /online|private room|different devices|multi-device/i,
+    'Pour Duel card must not imply online or multi-device play while its socket is empty');
+  assert.match(hub, /Pour Duel is local pass-and-play only/i);
+}
 assert.match(cards[1], /Gem Bluff/);
 assert.match(cards[1], /private two-device online rooms/i);
 const schemaMatch = hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
@@ -26,8 +44,13 @@ assert.ok(schemaMatch, 'CollectionPage JSON-LD must exist');
 const schema = JSON.parse(schemaMatch[1]);
 const collection = schema['@graph'].find((node) => node['@type'] === 'CollectionPage');
 assert.ok(collection);
-assert.match(collection.description, /Pour Duel locally on one shared device/i);
-assert.match(collection.description, /Gem Bluff for solo, pass-and-play and private two-device online rooms/i);
+if (expectedSocket) {
+  assert.match(collection.description, /Pour Duel or Gem Bluff on one shared device or in a private two-device online room/i);
+  assert.match(hub, /Both games support private two-device rooms/i);
+} else {
+  assert.match(collection.description, /Pour Duel locally on one shared device/i);
+  assert.match(collection.description, /Gem Bluff for solo, pass-and-play and private two-device online rooms/i);
+}
 assert.equal(collection.mainEntity.itemListElement.length, 2);
 assert.deepEqual(collection.mainEntity.itemListElement.map((item) => item.name), ['Pour Duel', 'Gem Bluff']);
 
@@ -52,17 +75,6 @@ for (const path of ['dist/index.html', 'dist/games/index.html']) {
   assert.match(html, /<dialog[^>]*id="site-drawer"[^>]*data-nosnippet|<dialog[^>]*data-nosnippet[^>]*id="site-drawer"/);
   assert.ok(html.includes('href="/games/"'), `${path}: drawer must link to /games/`);
 }
-const socket = read('dist/water-pouring-game/index.html').match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
-// Preview builds must remain offline. The Pages workflow supplies the exact
-// origin reported by its verified Worker step before configuring the HTML.
-const expectedSocket = process.env.POUR_DUEL_EXPECTED_SOCKET ?? '';
-if (expectedSocket) {
-  assert.match(expectedSocket, /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/,
-    'Expected socket must be a Pour Duel production Worker origin');
-}
-assert.equal(socket, expectedSocket, expectedSocket
-  ? 'Built Pour Duel socket must match the verified deployment endpoint'
-  : 'Preview build must keep the Pour Duel socket unconfigured');
 const gem = read('dist/candy-elimination-game/index.html');
 assert.match(gem, /<meta name="gem-bluff-worker" content="wss:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);
 assert.match(gem, /<link rel="preconnect" href="https:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);

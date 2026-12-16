@@ -33,14 +33,23 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
  const socket=html.match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
- assert.equal(socket,'','Pour Duel must not advertise online rooms without a configured socket.');
- assert.doesNotMatch(html,/private room invitation|play online|online multiplayer/i);
- assert.match(html,/Online rooms are not configured in this build/i);
+ const expectedSocket=process.env.POUR_DUEL_EXPECTED_SOCKET??'';
+ if(expectedSocket) assert.match(expectedSocket,/^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/);
+ assert.equal(socket,expectedSocket,'Built socket must agree with the selected capability');
+ if(expectedSocket){
+   assert.match(d,/on one device or in a private online room/i);
+   assert.match(html,/<summary>Private online rooms/);
+   assert.match(html,/<summary>Can we play from different devices\?<\/summary><p>Yes\./);
+   assert.doesNotMatch(html,/Online rooms \(not configured\)|Online server not configured|Online rooms are (?:not configured|disabled)|Not available in this build/i);
+ }else{
+   assert.doesNotMatch(html,/private room invitation|play online|online multiplayer/i);
+   assert.match(html,/Online rooms are not configured in this build/i);
+   assert.match(d,/one phone or tablet/i);
+ }
  const title=html.match(/<title>([^<]+)<\/title>/)[1];
  assert.match(d,/fill the cup game/i);
  assert.match(d,/private turns/i);
  assert.match(d,/3, 5, 7 or 9 rounds/);
- assert.match(d,/one phone or tablet/i);
  assert.ok(d.length>=110&&d.length<=160);
  for(const [attr,key] of [['property','og:description'],['name','twitter:description']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],d);
  for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],title);
@@ -49,6 +58,7 @@ test('search metadata accurately describes the selectable blind game',()=>{
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
  assert.equal(page.name,title);assert.equal(page.description,d);assert.equal(game.description,d);
  assert.ok(game.featureList.includes('Private pouring'));
+ assert.equal(game.featureList.includes('Private two-device online rooms with an invite code'),Boolean(expectedSocket));
  assert.ok(game.featureList.includes('Selectable 3, 5, 7 or 9 round matches'));
  assert.ok(!game.aggregateRating);
 });
