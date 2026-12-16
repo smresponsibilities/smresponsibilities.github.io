@@ -13,7 +13,7 @@ const http=createServer(async(req,res)=>{
   if(!/^(?:assets\/)?[a-z0-9.-]+$/.test(path))throw Error('invalid path');
   let body=await readFile(resolve(root,path));
   if(path==='index.html')body=isolateGemBluffHtml(body.toString(),'wss://test.example');
-  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':'text/html');res.end(body);
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':path.endsWith('.woff2')?'font/woff2':'text/html');res.end(body);
  }catch{res.statusCode=404;res.end()}
 });
 await new Promise(r=>http.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+http.address().port;
@@ -37,11 +37,12 @@ try{
  await a.page.locator('#invite').click();
  await a.page.waitForFunction(()=>Boolean(window.__invite));
  assert.equal(await a.page.evaluate(()=>window.__invite),invite);
+ assert.match(await a.page.locator('.room-seats').innerText(),/Waiting to join/);
  await a.page.screenshot({path:out+'/00-share-room.png',fullPage:true});
  b=await make('/#room='+code);await b.page.getByRole('heading',{name:'You’re invited.'}).waitFor();await b.page.locator('#join').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
  for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+color+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
- await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.').waitFor();await b.page.locator('#lock').click();
+ await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.',{exact:true}).waitFor();await b.page.locator('.room-seat[data-state=sealed]').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
  await turn(a);await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
@@ -55,6 +56,7 @@ try{
  for(let i=1;i<10;i++){await call(a,3);if(i<9)await call(b,5)}
  await Promise.all([a.page.locator('.finish h2').waitFor(),b.page.locator('.finish h2').waitFor()]);
  assert.equal(await a.page.locator('.finish h2').textContent(),'You won!');
+ assert.equal(await a.page.locator('.result-call').innerText(),'Blue cleared the last gem.');
  assert.equal(await b.page.locator('.finish h2').textContent(),'Your rival won.');
  assert.equal(await a.page.locator('.gem-burst > span').count(),24);
  assert.ok((await a.page.locator('.bead').allTextContents()).every(text=>text===''));

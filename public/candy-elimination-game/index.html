@@ -22,7 +22,7 @@
 <body>
 <main>
   <header class="site-header">
-    <h1>Gem Bluff<span class="sr-only"> — free two-player candy elimination game</span></h1>
+    <h1>Gem <em>Bluff</em><span class="sr-only"> — free two-player candy elimination game</span></h1>
     <nav aria-label="Game navigation">
       <a href="/water-pouring-game/">Pour Duel</a>
       <a href="#guide">Rules</a>
@@ -31,7 +31,7 @@
   <section id="screen" aria-label="Game">
     <section class="setup setup-home">
       <div class="setup-controls">
-        <h3>Choose an opponent</h3>
+        <h2>Play a duel</h2>
         <div class="modepick" role="group" aria-label="Opponent">
           <button data-mode="online" aria-pressed="true">Online<small>Invite a friend</small></button>
           <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
@@ -93,8 +93,8 @@
     </section>
   </section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>
 <footer id="guide">
-  <section class="guide-copy" aria-labelledby="rules-heading">
-    <h2 id="rules-heading">How to play Gem Bluff</h2>
+  <details class="guide-copy" id="game-rules">
+    <summary>How to play Gem Bluff</summary>
     <ol>
       <li><strong>Build in secret.</strong> Put each new gem on top of your tower. Free Bluff lets you use any mix of colors. Balanced Duel sets a quota for each color.</li>
       <li><strong>Take turns calling colors.</strong> The first matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
@@ -108,7 +108,7 @@
       <summary>Can I play with a friend on another device?</summary>
       <p>Yes. Choose Online and create a room, then share the invitation link or room code. Choose Pass &amp; play to share one device, or Solo to play against the computer.</p>
     </details>
-  </section>
+  </details>
   <a href="/">SM’S DEX</a>
 </footer>
 </main><script type="module" src="app.mjs"></script></body></html>
