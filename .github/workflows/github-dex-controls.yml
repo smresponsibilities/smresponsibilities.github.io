@@ -1,0 +1,34 @@
+name: GitHub Dex controls
+on:
+  pull_request:
+    paths:
+      - 'public/generation-device/**'
+      - 'tests/github-dex-entry.test.mjs'
+      - 'scripts/check-github-dex-controls.mjs'
+      - 'scripts/check-dex-touch-slider.mjs'
+      - '.github/workflows/github-dex-controls.yml'
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: node --test tests/github-dex-entry.test.mjs
+      - run: npx playwright-core install --with-deps chromium
+      - run: |
+          python3 -m http.server 4173 --directory public > /tmp/dex-server.log 2>&1 &
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:4173/generation-device/ >/dev/null && break; sleep 1; done
+          node scripts/check-github-dex-controls.mjs
+          node scripts/check-dex-touch-slider.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: github-dex-proof
+          path: .scratch/github-dex-proof/
+          if-no-files-found: warn

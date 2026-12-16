@@ -13,6 +13,8 @@ The published files live in https://github.com/smresponsibilities/smresponsibili
 - `dex-preview.svg` is the animated image.
 - `dex-preview.png` is the reduced-motion fallback.
 
+The expanded profile gallery is now maintained in the profile repository (see [interaction handoff](INTERACTION-HANDOFF.md)). The existing animated preview is retained. Do not overwrite the generated gallery or its `dex-assets/` directory with the historical text-only template.
+
 The `<picture>` source is required. Chromium did not reliably update the reduced-motion
 media query inside an SVG used as an image; selecting the PNG in the containing document
 works on the live GitHub profile, including when the preference changes after load.
@@ -27,9 +29,7 @@ Run `node scripts/check-github-preview.mjs` and inspect
 `.scratch/sm-dex/github-preview/contact-sheet.png`. Copy the two image files to the
 profile repository, then commit and push there.
 
-`profile-README.md` is maintained separately and is never overwritten by the image exporter.
-For text updates, edit it here and copy it to `README.md` in the profile repository after
-checking for any newer profile edits. The resume content was supplied by Shivam in ticket 98.
+`profile-README.md` is a historical source snapshot and is never overwritten by the image exporter. For profile text edits, use the live profile repository README and preserve its generated gallery markers. For gallery refresh, use the locked manifest and generator described in [INTERACTION-HANDOFF.md](INTERACTION-HANDOFF.md). The resume content was supplied by Shivam in ticket 98.
 
 The capture uses the main menu, which contains no personal avatar images. It only changes
 styles in the capture browser. It does not change the website or run on a schedule.

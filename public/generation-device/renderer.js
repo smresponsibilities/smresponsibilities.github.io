@@ -1,3 +1,19 @@
+export const controlDescriptions=Object.freeze({
+  up:'Move to the previous item. Wrap to the last item at the top.',
+  down:'Move to the next item. Wrap to the first item at the bottom.',
+  left:'Select the previous section, or switch detail pages inside an entry.',
+  right:'Select the next section, or switch detail pages inside an entry.',
+  page:'Switch description and facts pages; otherwise select the next section.',
+  confirm:'Open the selected section or entry.',
+  back:'Return from an entry to its list, or from the list to the main menu.',
+  menu:'Return to the five-section main menu.',
+  power:'Turn the screen on or off without losing the selected entry.',
+  'section-0':'Open Profile: biography and numbers.',
+  'section-1':'Open Moves: software projects.',
+  'section-2':'Open Encounters: work experience.',
+  'section-3':'Open Ribbons: achievements.',
+  'section-4':'Open Dex: developer entries.'
+});
 export const svg = (device, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${device.width} ${device.height}" fill="none">${body}</svg>`;
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 
@@ -32,7 +48,7 @@ export function createDevice(device,host,onControl){
     host.append(el);layers.set(layer.id,{el,inner,definition:layer});
   }
   for(const c of device.controls){
-    const button=document.createElement('button');button.type='button';button.className=`hardware ${c.shape}`;button.dataset.control=c.id;button.dataset.action=c.action;button.dataset.finish='original-flat';button.dataset.tooltip=`${c.label}: ${({up:'move to the previous entry',down:'move to the next entry',left:'show the previous page',right:'show the next page',confirm:'open the selected entry',back:'return to the previous screen',menu:'open the main menu',power:'turn the screen on or off'})[c.action]||'use this device control'}`;button.setAttribute('aria-label',c.label);
+    const button=document.createElement('button');button.type='button';button.className=`hardware ${c.shape}`;button.dataset.control=c.id;button.dataset.action=c.action;button.dataset.finish='original-flat';button.dataset.tooltip=c.label;button.dataset.tooltipDetail=controlDescriptions[c.action];button.setAttribute('aria-label',c.label);
     if(device.id==='red'){button.dataset.kind=c.kind;button.dataset.finish='original-flat';}
     else button.dataset.kind=['#e2e4df','#f6f8ee','#f1f0e7','#e5e5d9'].includes(c.fill)?'white':['#65bb55','#43d053','#199b59'].includes(c.fill)?'green':'dark';
     button.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px;--cap:${c.fill}`;
