@@ -105,19 +105,29 @@ main:not(:has(.setup-home)) footer .guide-copy{display:none}
 main:not(:has(.setup-home)) footer{margin-top:22px}
 @media(max-width:420px){.finish.win h2{padding-right:57px;min-height:54px;background-size:48px auto}}
 
-/* Horizontal physical row: never wrap, reverse or shrink the order. */
+/* Five-piece physical slabs: one logical row, read across then down. */
 .row-meta{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.row-meta span:last-child{text-align:right}
 #build-count{font-size:19px;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
-.row-window{position:relative;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#998d75 transparent;touch-action:pan-x pan-y;padding:5px 4px 8px}
+.row-window{position:relative;min-width:0;max-width:100%;overflow:hidden;padding:5px 6px 8px}
 .row-window:focus-visible{outline:3px solid var(--ink);outline-offset:2px;border-radius:6px}
-.gem-row{display:flex;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;align-items:center;width:max-content;min-width:100%;gap:4px;min-height:calc(var(--bead) + 8px)}
-.gem-row .slot{flex:0 0 var(--bead);width:var(--bead);height:var(--bead);min-height:var(--bead);overflow:visible}
+.gem-row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;width:100%;max-width:420px;margin-inline:auto}
+.gem-slab{display:grid;grid-template-columns:26px minmax(0,1fr);gap:5px;align-items:center;background:#f8f1df;border:1px solid #b5ab96;border-radius:7px;box-shadow:inset 0 2px 0 #d5c9b0;padding:3px 5px}
+.slab-index{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;font-weight:700;line-height:1.1;color:#53616a;font-variant-numeric:tabular-nums}.slab-index span{font-size:14px}
+.slab-cells{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;align-items:center}
+.gem-row .slot{width:100%;height:var(--bead);min-height:var(--bead);overflow:visible}
 .build .gem-row .slot{height:max(44px,var(--bead));min-height:44px}
-.build .row-window{background:#f8f1df;border:1px solid #b5ab96;border-radius:7px;box-shadow:inset 0 3px 0 #d5c9b0}
+.build .gem-slab.active-slab{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary)}.build .active-slab .slab-index{color:var(--primary)}
+.build .row-window{background:transparent;border:0;box-shadow:none}
+@media(min-width:701px){.gem-row{--bead:40px}.revealpair{grid-template-columns:repeat(2,minmax(0,1fr))}.revealpair .gem-row{--bead:36px}}
+@media(max-width:350px){.gem-slab{grid-template-columns:20px minmax(0,1fr);gap:3px;padding-inline:3px}.gem-row{--bead:32px}}
+
 .row-hint{font-size:11px;color:var(--muted);margin:0;text-align:center}
 .track .row-window{align-self:center}
-.track .covered{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;min-height:54px}.unknown{flex:none}
+.unknown{flex:none;width:calc(var(--bead)*.72);height:calc(var(--bead)*.72)}
 .reveal-caption{display:flex;justify-content:space-between;gap:6px}.reveal-caption span{font-size:10px;color:var(--muted)}
 .replay-ghost{position:absolute;display:block;z-index:2;background-size:600% 100%;background-repeat:no-repeat;pointer-events:none}
 @media(min-width:701px){.buildspace .picklist{grid-template-columns:repeat(6,minmax(0,1fr))}.picklist button{flex-direction:column;gap:2px;min-height:66px}}
 @media(max-width:420px){.picklist button{min-height:48px;gap:4px;font-size:12px}.gem-row{gap:3px}.row-meta .small{font-size:10px}}
+
+/* Full board on narrow phones; no horizontal panning. */
+@media(max-width:420px){.row-window{padding:3px}.gem-row{gap:4px}.gem-slab{padding-block:2px}.build .gem-row .slot{min-height:44px}}
