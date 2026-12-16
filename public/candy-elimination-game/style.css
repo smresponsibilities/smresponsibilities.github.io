@@ -30,7 +30,6 @@
   --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --mono: "Departure Mono", "Courier New", monospace;
   --bezel: #e6d8bb;
-  --gem-cut: polygon(24% 0, 76% 0, 100% 30%, 100% 70%, 76% 100%, 24% 100%, 0 70%, 0 30%);
 
 }
 * { box-sizing: border-box; }
@@ -181,7 +180,7 @@ select, input { width: 100%; min-width: 0; }
   content: "";
   position: absolute;
   inset: calc(50% - var(--gem-size) * .29) calc(50% - var(--gem-size) * .41);
-  clip-path: var(--gem-cut);
+  border-radius: 50%;
   background: #e1d4b8;
   box-shadow: inset 0 1px #ab987a;
   visibility: hidden;
@@ -368,19 +367,14 @@ summary::-webkit-details-marker { display: none; }
   flex: none;
   width: var(--gem-size, 42px);
   height: var(--gem-size, 42px);
+  background: var(--gem-image) center / contain no-repeat;
 }
-.bead::before, .bead::after { content: ""; position: absolute; clip-path: var(--gem-cut); }
-.bead::before { inset: 21% 9%; background: var(--gem-rim); }
-.bead::after {
-  inset: calc(21% + 1px) calc(9% + 1px) calc(21% + 3px);
-  background: linear-gradient(153deg, var(--gem-light) 27%, var(--gem-face) 27% 74%, var(--gem-edge) 74%);
-}
-.c0 { --gem-face: #bf3e42; --gem-light: #ed7770; --gem-edge: #a62931; --gem-rim: #75242d; }
-.c1 { --gem-face: #e8b433; --gem-light: #ffdf72; --gem-edge: #c38f25; --gem-rim: #85601e; }
-.c2 { --gem-face: #4b926a; --gem-light: #84c992; --gem-edge: #327651; --gem-rim: #25513a; }
-.c3 { --gem-face: #427dbb; --gem-light: #80b6e4; --gem-edge: #3165a1; --gem-rim: #234a79; }
-.c4 { --gem-face: #9062b0; --gem-light: #c69bdf; --gem-edge: #714a95; --gem-rim: #593873; }
-.c5 { --gem-face: #dc793e; --gem-light: #ffa976; --gem-edge: #bb5830; --gem-rim: #853e27; }
+.c0 { --gem-image: url('./assets/gem-red.png'); }
+.c1 { --gem-image: url('./assets/gem-yellow.png'); }
+.c2 { --gem-image: url('./assets/gem-green.png'); }
+.c3 { --gem-image: url('./assets/gem-blue.png'); }
+.c4 { --gem-image: url('./assets/gem-purple.png'); }
+.c5 { --gem-image: url('./assets/gem-orange.png'); }
 .build .slot { border: 0; padding: 0; min-height: 0; background: transparent; border-radius: 5px; }
 .build .slot.empty:disabled { opacity: 1; }
 .build .slot:enabled:hover { background: #fcfff1; }
