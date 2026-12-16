@@ -655,3 +655,7 @@ button.primary:disabled { opacity:1; background:#e4d6c6; border-color:#bdad9b; c
  .arena { --slot-height:30px; }
  .arena .tower { --gem-size:32px; }
 }
+
+/* The approved sealed cover is decorative; the hidden-state label remains text. */
+.privacy-cover { background:#17364e; overflow:hidden; }
+.privacy-cover img { display:block; width:100%; max-width:190px; max-height:100%; object-fit:contain; }

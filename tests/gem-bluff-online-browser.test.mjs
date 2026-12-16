@@ -45,7 +45,7 @@ try{
  await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.',{exact:true}).waitFor();await b.page.locator('.room-seat[data-state=sealed]').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
- await turn(a);await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
+ await turn(a);const cover=a.page.locator('#opponent .privacy-cover img');await cover.evaluate(img=>img.decode());assert.equal(await cover.getAttribute('aria-hidden'),'true');assert.equal(await a.page.locator('#opponent .privacy-cover strong').textContent(),'Tower hidden');await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
  // Repeated absent guesses, both sides. All six stay available.
  for(let i=0;i<3;i++){await call(a,5);await call(b,5)}
  await turn(a);await a.page.screenshot({path:out+'/03-all-six-after-repeated-misses.png',fullPage:true});
