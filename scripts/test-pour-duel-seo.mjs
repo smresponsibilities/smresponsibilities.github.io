@@ -1,6 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {decodeSocialPng} from './optimize-pour-duel-og.mjs';
 
 const url='https://shivammahajan.com/water-pouring-game/';
 const path='dist/water-pouring-game/index.html';
@@ -32,7 +33,7 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
  assert.match(d,/fill the cup game/);assert.match(d,/3, 5, 7 or 9 rounds/);
- assert.match(d,/keep your pour private/);
+ assert.match(d,/keep your pour private/i);assert.match(d,/no download/);assert.match(d,/one phone or online rooms/);
  assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
  assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -48,3 +49,29 @@ test('six glass sprites are included in the built playable route',()=>{for(const
 test('six bottle sprites are present in build',()=>{for(const n of ["slender","bulb","angular","teardrop","prism","flask"])assert.ok(existsSync('dist/pour-duel/assets/bottle-'+n+'.webp'));});
 
 test('built site includes both generated artwork assets',()=>{for(const name of ['painted-paper','painted-crown'])assert.ok(existsSync('dist/pour-duel/assets/'+name+'.webp'));});
+
+test('actual game sharing preview and schema point to a valid 1200x630 PNG',()=>{
+ const image='https://shivammahajan.com/pour-duel/assets/pour-duel-og-1200x630.png';
+ for(const [attr,key] of [['property','og:image'],['name','twitter:image']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+image+'">'));
+ assert.ok(html.includes('Pour Duel two-player watercolor bottle and glass pouring game'));
+ const png=readFileSync('dist'+new URL(image).pathname);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert.ok(png.length<180000);const decoded=decodeSocialPng(png);assert.deepEqual([decoded.width,decoded.height],[1200,630]);
+ const game=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x=>Array.isArray(x['@type'])&&x['@type'].includes('VideoGame'));
+ assert.equal(game.image,image);assert.equal(game.screenshot,image);assert.ok(!game.aggregateRating);
+ assert.match(html,/<h1>Pour Duel — Fill the Cup Game for 2 Players<\/h1>/);
+ assert.ok(html.search(/<h1\b/)<html.search(/<h2\b/));
+ for(const asset of ['painted-paper.webp','bottle-slender.webp','glass-tapered.webp'])assert.ok(html.includes('rel="preload" as="image" href="/pour-duel/assets/'+asset+'"'));
+});
+
+ test('search title, page image, sitemap date and descriptive anchors agree',()=>{
+ const title='Fill the Cup Game for 2 Players - Pour Duel';
+ assert.ok(html.includes('<title>'+title+'</title>'));
+ for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+title+'">'));
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const page=schema['@graph'].find(x=>x['@type']==='WebPage'),game=schema['@graph'].find(x=>Array.isArray(x['@type'])&&x['@type'].includes('VideoGame'));
+ assert.equal(page.name,title);assert.equal(page.description,game.description);assert.equal(page.primaryImageOfPage.url,game.image);
+ assert.deepEqual(game['@type'],['VideoGame','WebApplication','SoftwareApplication']);assert.ok(!game.aggregateRating);
+ const sitemap=readFileSync('dist/sitemap-0.xml','utf8'),entry=sitemap.match(/<url>\s*<loc>https:\/\/shivammahajan\.com\/water-pouring-game\/<\/loc>[\s\S]*?<\/url>/)?.[0];
+ assert.ok(entry);assert.match(entry,/<lastmod>2026-12-16(?:T[^<]+)?<\/lastmod>/);
+ for(const path of ['dist/index.html','dist/projects/index.html'])assert.match(readFileSync(path,'utf8'),/href="\/water-pouring-game\/"[^>]*>Pour Duel — 2-Player Fill the Cup Game<\/a>/);
+ assert.ok(html.includes('Can we play without downloading an app or creating an account?'));
+});

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import {extractPhysics} from '../server/pour-duel/generate-physics.mjs';
 
 const html = readFileSync(new URL('../public/water-pouring-game/index.html', import.meta.url), 'utf8');
 const script = html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
@@ -122,10 +123,28 @@ test('stream enters the center of every glass opening from the actual lifted bot
 
 test('liquid preference persists in local checkpoints and rematches without affecting scores',()=>{const run=harness();assert.equal(run('selectedLiquidStyle()'),'watercolor');run('localLiquidStyle="luminous";sync()');assert.equal(run('selectedLiquidStyle()'),'luminous');assert.equal(run('liquidMaterial().edge'),'#91e2ff');assert.equal(run('decodeCheckpoint(makeCheckpoint(state)).liquidStyle'),'luminous');assert.equal(run('decodeCheckpoint({...makeCheckpoint(state),liquidStyle:"invalid"})'),null);run('fresh()');assert.equal(run('selectedLiquidStyle()'),'luminous');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);run('localLiquidStyle="watercolor";fresh()');runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);});
 
-test('pause tail ends in 155ms and never mutates scored volume or survives another turn',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const before=run('JSON.stringify(state.turn)');assert.equal(run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.equal(run('JSON.stringify(state.turn)'),before);run('setPour(false)');assert.equal(run('updateStreamVisual(1010,displayBottle(state.turn),glass(0),state.turn,true,false).progress'),0);assert.ok(run('updateStreamVisual(1080,displayBottle(state.turn),glass(0),state.turn,true,false).progress')>.4);assert.equal(run('updateStreamVisual(1165,displayBottle(state.turn),glass(0),state.turn,true,false)'),null);assert.equal(run('state.turn.water'),88);run('setPour(true);for(let i=0;i<100;i++)step(STEP);updateStreamVisual(1200,displayBottle(state.turn),glass(0),state.turn,true,false);setPour(false);confirmPour()');assert.equal(run('updateStreamVisual(1210,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);});
-
-test('art-directed water ribbon is connected, bounded, tapers on pause and is static under reduced motion',()=>{const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');const geometry='({...streamGeometry(displayBottle(state.turn),glass(0),state.turn.caught,120),progress:0})';const get=(time,still,k=0)=>JSON.parse(run('JSON.stringify(ribbonSamples({...'+geometry+',progress:'+k+'},'+time+','+still+'))'));const a=get(0,false),b=get(1,false);assert.equal(a.length,21);assert.deepEqual(a[0],b[0]);assert.deepEqual(a.at(-1),b.at(-1));assert.notDeepEqual(a.slice(1,-1),b.slice(1,-1));assert.deepEqual(get(0,true),get(10,true));const tail=get(1,false,.8);assert.ok(tail[0].y>a[0].y);assert.equal(tail.at(-1).y,a.at(-1).y);assert.ok(tail[0].w<a[0].w);assert.ok(a.at(-1).w<a[0].w);for(const sample of [a,b,tail])for(let i=0;i<sample.length;i++){assert.ok(sample[i].w>0&&sample[i].w<5);if(i)assert.ok(sample[i].y>=sample[i-1].y);}assert.equal(run('state.turn.water'),88);});
-
+test('gravity-advected cutoff clears every airborne node without touching authoritative water',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<180;i++)step(STEP)');
+ const sample=now=>run(`updateStreamVisual(${now},displayBottle(state.turn),glass(0),state.turn,true,false)`);
+ const mass=run('JSON.stringify(state.turn)');sample(1000);assert.ok(run('streamVisual.count')>1);assert.equal(run('JSON.stringify(state.turn)'),mass);
+ run('setPour(false)');sample(1008);const before=JSON.parse(run('JSON.stringify(jetNodes.filter(n=>n.active).map(n=>({serial:n.serial,y:n.y,vy:n.vy})))'));
+ sample(1040);const after=JSON.parse(run('JSON.stringify(jetNodes.filter(n=>n.active).map(n=>({serial:n.serial,y:n.y,vy:n.vy})))'));
+ for(const n of after){const old=before.find(v=>v.serial===n.serial);assert.ok(old&&n.y>old.y&&n.vy>old.vy);}
+ for(let now=1056;now<=1504;now+=16)sample(now);
+ assert.equal(run('streamVisual.count'),0);assert.equal(run('jetDrops.some(d=>d.active)'),false);assert.equal(run('streamVisual.last'),null);assert.equal(run('state.turn.water'),88);
+ run('setPour(true);confirmPour()');assert.equal(run('updateStreamVisual(1520,displayBottle(state.turn),glass(0),state.turn,false,false)'),null);
+ assert.equal(run('jetNodes.some(n=>n.active)'),false);
+});
+test('sprite lip and fixed jet pool stay bounded across all bottle shapes',()=>{
+ const run=harness();for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){
+  run('fresh(false,"tapered",'+JSON.stringify(bottle)+');resetStreamVisual();start();setPour(true);for(let i=0;i<180;i++)step(STEP)');
+  const e=JSON.parse(run('JSON.stringify(mouthEmitter(displayBottle(state.turn),glass(0),state.turn))'));
+  assert.ok(e.strength>.9&&e.y<298&&Math.abs(e.x-300)<53);
+  run('updateStreamVisual(1000,displayBottle(state.turn),glass(0),state.turn,true,false)');
+  assert.ok(run('streamVisual.count')<=36&&run('streamVisual.count')>1);
+  assert.ok(run('jetNodes.filter(n=>n.active).every(n=>jetRadius(n)>=1.35&&jetRadius(n)<=4.8&&Number.isFinite(n.x)&&Number.isFinite(n.y))'));
+ }
+});
 test('art-directed sloshing preserves the exact rendered area and stops in the resting pose',()=>{const run=harness();for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,"tapered",'+JSON.stringify(bottle)+')');for(const k of [0,.25,.8,1])for(const ratio of [.05,.25,.5,.75,.94])for(const slope of [-.06,0,.06]){const error=run('(()=>{const p=displayBottle({tilt:'+k+',water:100}).poly,q=liquidSurfaceGeometry(p,'+ratio+','+slope+');return Math.abs(area(q.wet)/area(p)-'+ratio+')})()');assert.ok(error<.00002,'rendered area changed');}}run('start();setPour(true);for(let i=0;i<180;i++)step(STEP);setPour(false);for(let i=0;i<120;i++)step(STEP)');assert.equal(run('liquidMotion(state.turn,2000,"bottle",true).slope'),0);assert.equal(run('liquidMotion(state.turn,2000,"glass",false).motion'),0);assert.equal(run('state.turn.water'),88);});
 
 test('fixed scene camera fits all vessel sprites without clipping and aligns revealed glasses',()=>{const run=harness();for(const glass of ['cylinder','tapered','faceted','fluted','coupe','round'])for(const bottle of ['slender','bulb','angular','teardrop','prism','flask']){run('fresh(false,'+JSON.stringify(glass)+','+JSON.stringify(bottle)+')');const result=JSON.parse(run('JSON.stringify((()=>{const camera=sceneCamera(false),inside=(x,y)=>x*camera.scale+camera.x>=0&&x*camera.scale+camera.x<=W&&y*camera.scale+camera.y>=0&&y*camera.scale+camera.y<=H;let n=0;for(const water of [0,160])for(let j=0;j<=100;j++){const s=displayBottle({tilt:j/100,water}),p=s.p;for(const x of [0,p.w])for(const y of [0,p.h]){const a=x-p.anchor[0]*p.w,b=y-p.anchor[1]*p.h;if(!inside(s.m.x+a*Math.cos(s.angle)-b*Math.sin(s.angle),s.m.y+a*Math.sin(s.angle)+b*Math.cos(s.angle)))return {ok:false,water,j};n++;}}const g=glass(0),p=profileFor(g);for(const x of [g.x-g.width*p.scale/2,g.x+g.width*p.scale/2])for(const y of [RIM-p.h*p.top,RIM+p.h*(1-p.top)])if(!inside(x,y))return {ok:false,glass:true};const v=sceneCamera(true),aligned=[-150,150].map(d=>(300+d/v.scale)*v.scale+v.x);return {ok:true,n,aligned}})())'));assert.ok(result.ok,glass+'/'+bottle+' '+JSON.stringify(result));assert.equal(result.n,808);assert.ok(Math.abs(result.aligned[0]-150)<1e-9&&Math.abs(result.aligned[1]-450)<1e-9);}});
@@ -141,3 +160,189 @@ test('approved current glow is the default and does not enable the rejected nigh
  test('flow light is bounded, fades with age, and activates with agitation',()=>{const run=harness();assert.ok(run('flowLight(0,1,.3)')>run('flowLight(.5,1,.3)'));assert.equal(run('flowLight(0,0,.3)'),.065);for(const motion of [0,.5,1])for(let i=0;i<120;i++){const p=JSON.parse(run('JSON.stringify(flowParticle('+i+',5,'+motion+',1))'));assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1&&p.alpha>=0&&p.alpha<=1&&p.size>0);}run('luminousPrototype="flow";localLiquidStyle="luminous";fresh()');assert.equal(run('flowLuminous()'),true);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('experimentalLuminous()'),false);});
 
  test('coherent current traces are bounded and deterministic; renderer keeps scoring and privacy',()=>{const run=harness();assert.equal(run('luminousPrototype'),'current');for(const impact of [0,.5,1])for(let i=0;i<40;i++){const expr='JSON.stringify(currentTrace('+((i+.5)/40)+','+((i*17%40+.5)/40)+',3.5,'+impact+'))',a=run(expr);assert.equal(a,run(expr));for(const p of JSON.parse(a))assert.ok(p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1);}run('luminousPrototype="current";localLiquidStyle="luminous";fresh()');assert.equal(run('currentLuminous()'),true);assert.equal(run('experimentalLuminous()'),false);runTurn(run,200);assert.equal(run('state.pours[0][0]'),80);assert.equal(run('publicGame(state).pours[0][0]'),null);});
+
+test('curved glass surface stays finite and bounded across all profiles and fill levels',()=>{
+ const run=harness();
+ const cases=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[.005,.05,.5,.98,1].map(r=>{
+  const poly=glassShape({x:300,width:110,style}),geo=glassSurfaceGeometry(poly,r,fillPlane(poly,r),null);
+  return {style,r,top:Math.min(...poly.map(p=>p.y)),bottom:Math.max(...poly.map(p=>p.y)),target:area(poly)*r,area:area(geo.wet),points:geo.surfacePoints,outline:geo.wet.length};
+ })))`));
+ for(const c of cases){
+  assert.equal(c.points.length,25);assert.ok(c.outline>=25);
+  assert.ok(c.points.every(p=>Number.isFinite(p.x)&&p.y>=c.top&&p.y<=c.bottom));
+  assert.ok(c.points[0].y<=c.points[12].y&&c.points.at(-1).y<=c.points[12].y);
+  assert.ok(c.area>0&&Math.abs(c.area-c.target)<Math.max(120,c.target*.035));
+ }
+});
+test('visual jet depression, wave packets, overflow and settling never mutate authoritative state',()=>{
+ const run=harness();
+ run('start();setPour(true);for(let i=0;i<250;i++)step(STEP)');
+ const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),updateStreamVisual(${now},displayBottle(state.turn),glass(0),state.turn,true,false),true,false))`));
+ const before=run('JSON.stringify(state.turn)');sample(1000);let q=sample(1100);
+ assert.ok(q.drive>.7&&q.packets.length>0);assert.equal(q.spillAt,null);
+ assert.equal(run('JSON.stringify(state.turn)'),before);
+ const points=JSON.parse(run('JSON.stringify(glassSurfaceGeometry(glassShape(glass(0)),.6,fillPlane(glassShape(glass(0)),.6),surfaceVisual).surfacePoints)'));
+ assert.ok(points[12].y>points[3].y);
+ run('for(let i=0;i<50;i++)step(STEP)');q=sample(1116);assert.equal(run('state.turn.caught'),120);assert.equal(q.spillAt,null);
+ run('for(let i=0;i<4;i++)step(STEP)');q=sample(1132);assert.ok(q.spillAt!==null&&q.spill>0);
+ run('setPour(false)');const paused=run('JSON.stringify(state.turn)');sample(1148);q=sample(1300);assert.ok(q.spill>0);
+ q=sample(2500);assert.equal(q.spill,0);assert.equal(q.packets.length,0);assert.equal(run('surfaceAnimationActive()'),false);
+ assert.equal(run('JSON.stringify(state.turn)'),paused);
+ assert.equal(run('updateSurfaceVisual(2516,state.turn,glass(0),null,false,false)'),null);assert.equal(run('surfaceVisual.spillAt'),null);
+});
+test('reduced motion removes animated waves; visual state resets between private turns',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<310;i++)step(STEP);reduced.matches=true');
+ run('updateSurfaceVisual(1000,state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false)');
+ assert.equal(run('surfaceVisual.packets.length'),0);assert.equal(run('surfaceVisual.drive'),0);
+ const old=run('JSON.stringify(state.turn)');run('updateSurfaceVisual(1100,state.turn,glass(0),null,false,false)');assert.equal(run('JSON.stringify(state.turn)'),old);
+ assert.equal(run('surfaceVisual.key'),'');assert.equal(run('surfaceVisual.spillAt'),null);
+});
+
+test('sprite-calibrated film deposit actual excess at the base and clear after settling',()=>{
+ const run=harness();
+ const cases=JSON.parse(run(`JSON.stringify(Object.keys(GLASS_PROFILES).flatMap(style=>[-1,1].map(side=>{
+  const g={x:300,width:110,style},c=glassCalibration(g);
+  return {style,side,c,points:Array.from({length:25},(_,i)=>filmPoint(g,side>0?1:15,i/24)),radius:exteriorRadius(g,c.rimCy)};
+ })))`));
+ for(const v of cases){assert.ok(v.c.rimRy>0&&v.c.baseRy>0&&v.c.baseCy>v.c.rimCy);
+  assert.ok(Math.abs(v.points[0].x-300)<=v.radius+1);
+  assert.ok(Math.abs(v.points.at(-1).y-v.c.baseCy)<v.c.baseRy+1);
+  assert.ok(v.points.every(p=>Number.isFinite(p.x)&&Number.isFinite(p.y)));
+ }
+ run('start();setPour(true);for(let i=0;i<300;i++)step(STEP)');
+ const sample=now=>JSON.parse(run(`JSON.stringify(updateSurfaceVisual(${now},state.turn,glass(0),{start:{x:284,y:230},end:{x:300,y:300},progress:0},true,false))`));
+ assert.equal(sample(1000).pool,0);let q;
+ for(let i=1;i<=45;i++){run('step(STEP);step(STEP)');q=sample(1000+i*1000/60);if(q.pool>0)assert.ok(q.film.arrived);else assert.ok(q.pending>=0);}
+ assert.ok(q.pool>0&&q.pool<=q.missed);
+ run('setPour(false)');const mass=run('JSON.stringify(state.turn)');
+ for(let i=1;i<=120;i++)run(`updateSurfaceVisual(${1750+i*1000/60},state.turn,glass(0),null,true,false)`);
+ assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
+ assert.equal(run('surfaceVisual.spillAt'),null);assert.equal(run('surfaceAnimationActive()'),false);
+ assert.equal(run('JSON.stringify(state.turn)'),mass);
+ run('updateSurfaceVisual(3800,state.turn,glass(0),null,false,false)');assert.equal(run('surfaceVisual.pool'),0);
+});
+
+test('pour button updates immediately without full UI synchronization',()=>{
+ const run=harness();run('start();globalThis.fullSyncs=0;const originalSync=syncVessels;syncVessels=()=>{globalThis.fullSyncs++;originalSync();}');
+ run('controlPour(true)');assert.equal(run("$('pour').textContent"),'Pause pour');
+ run('controlPour(false)');assert.equal(run("$('pour').textContent"),'Tap to pour');
+ assert.equal(run('globalThis.fullSyncs'),0);
+ run('controlPour(true);for(let i=0;i<500;i++)step(STEP);syncPourButton()');
+ assert.equal(run("$('pour').textContent"),'Bottle empty');assert.equal(run("$('pour').disabled"),true);
+ assert.equal(run('state.turn.water'),0);assert.equal(run('state.turn.caught+state.turn.missed'),160);
+});
+test('online UI key ignores continuous private quantities but retains visible transitions',()=>{
+ const run=harness();
+ run('start();online.active=true;online.seat=0;online.connected=[true,true];online.socket={readyState:1};');
+ const key=run('onlineSnapshotKey()');run('state.turn.caught=40;state.turn.water=120;state.turn.t=1;state.turn.tilt=.9;');
+ assert.equal(run('onlineSnapshotKey()'),key);
+ for(const change of ['online.pour=true','online.rtt=80','state.turn.water=0','state.turn.phase="result"','online.connected=[true,false]','state.pours[0]=[40,50]']){
+  const before=run('onlineSnapshotKey()');run(change);assert.notEqual(run('onlineSnapshotKey()'),before);
+ }
+});
+
+test('film grid conserves excess, responds to flow and never invents water',()=>{
+ const run=harness();run('start();setPour(true);for(let i=0;i<300;i++)step(STEP);updateSurfaceVisual(1000,state.turn,glass(0),null,true,false)');
+ assert.equal(run('surfaceVisual.film.body.length'),768);
+ assert.equal(run('surfaceVisual.pool'),0);
+ for(let i=1;i<=90;i++){
+  run('step(STEP);updateSurfaceVisual('+ (1000+i*1000/120)+',state.turn,glass(0),null,true,false)');
+  assert.ok(run('Math.abs(surfaceVisual.pending+surfaceVisual.pool-state.turn.missed)<1e-8'));
+  assert.ok(run('surfaceVisual.film.body.every(v=>v>=0&&Number.isFinite(v))'));
+ }
+ assert.ok(run('surfaceVisual.film.weights.filter(v=>v>0).length')>3);
+ assert.ok(run('surfaceVisual.film.arrived'));
+ run('setPour(false)');for(let i=91;i<=330;i++)run('updateSurfaceVisual('+(1000+i*1000/120)+',state.turn,glass(0),null,true,false)');
+ assert.equal(run('surfaceVisual.pending'),0);assert.equal(run('surfaceVisual.pool'),run('state.turn.missed'));
+ assert.equal(run('surfaceAnimationActive()'),false);
+});
+
+test('hybrid transport conserves authoritative volume and lands before puddle deposition across 36 vessel pairs',()=>{
+ const run=harness();
+ const cases=JSON.parse(run(`JSON.stringify((()=>{
+  const results=[];
+  for(const style of Object.keys(GLASS_PROFILES))for(const bottle of Object.keys(BOTTLE_PROFILES)){
+   fresh(false,style,bottle);resetStreamVisual();surfaceVisual=freshSurfaceVisual();start();
+   let now=10000,peak=0,arrival=-1,firstPool=-1,ok=true;
+   for(let i=0;i<572;i++){
+    if(i===0)setPour(true);if(i===380)setPour(false);
+    step(STEP);now+=1000/120;
+    const g=glass(0),t=state.turn,jet=updateStreamVisual(now,displayBottle(t),g,t,true,false),q=updateSurfaceVisual(now,t,g,jet,true,false);
+    peak=Math.max(peak,streamVisual.count);
+    if(q.film.arrived&&arrival<0)arrival=i;
+    if(q.pool>0&&firstPool<0)firstPool=i;
+    ok=ok&&t.water+t.caught+t.missed===160&&Number.isFinite(q.pool)&&q.pool>=0&&q.pool<=t.missed+.001&&Math.abs(q.pool+q.pending-t.missed)<1e-8;
+   }
+   results.push({style,bottle,peak,arrival,firstPool,ok,settled:!streamVisual.count&&!streamVisual.last&&!surfaceAnimationActive(),pool:surfaceVisual.pool,missed:state.turn.missed});
+  }return results;
+ })())`));
+ assert.equal(cases.length,36);
+ for(const c of cases){assert.ok(c.ok,c.style+'/'+c.bottle);assert.ok(c.peak>0&&c.peak<=36);assert.ok(c.arrival>=0&&c.firstPool>=c.arrival);assert.ok(c.settled);assert.equal(c.pool,c.missed);}
+});
+
+test('calibrated surface projection and adaptive quality stay bounded and do not alter physics',()=>{
+ const run=harness();
+ for(const style of ['cylinder','tapered','faceted','fluted','coupe','round']){
+  run('fresh(false,'+JSON.stringify(style)+')');
+  for(const amount of [1,30,60,119,120]){
+   const x=JSON.parse(run(`JSON.stringify((()=>{const g=glass(0),poly=glassShape(g),geo=glassSurfaceGeometry(poly,${amount}/120,glassPlane(g,Math.round(${amount}/120*160)),null),p=projectGlassVolume(g,geo);return {ry:p.ellipseRy,points:p.frontPoints,original:p.surfacePoints,bottom:Math.max(...poly.map(v=>v.y))};})())`));
+   assert.ok(x.ry>0&&Number.isFinite(x.ry));
+   assert.equal(x.points.length,25);
+   assert.ok(x.points.every((p,i)=>Number.isFinite(p.y)&&p.y>=x.original[i].y-1e-6&&p.y<=x.bottom));
+  }
+ }
+ const before=run('JSON.stringify(state.turn)');
+ run('for(let i=0;i<60;i++)noteRenderCost(12)');
+ assert.equal(run('lowRenderQuality'),true);
+ assert.equal(run('qualityResizePending'),true);
+ assert.equal(run('JSON.stringify(state.turn)'),before);
+});
+
+test('canonical browser physics regenerates the checked-in server module byte-for-byte',()=>{
+ const generated=extractPhysics(html);
+ const checkedIn=readFileSync(new URL('../server/pour-duel/physics.mjs',import.meta.url),'utf8');
+ assert.equal(generated,checkedIn,'Renderer changes must not drift canonical server physics');
+});
+
+test('watercolor cached gradients never append duplicate stops across repeated frames',()=>{
+ const run=harness();
+ const result=JSON.parse(run(`JSON.stringify((()=>{
+  state.liquidStyle='watercolor';volumeGradientCache.clear();
+  let created=0,stops=0;
+  ctx.createLinearGradient=()=>{created++;return {addColorStop(){stops++;}};};
+  ctx.save=ctx.restore=ctx.fill=()=>{};
+  polygon=()=>({});washPattern=()=>({});
+  const poly=[{x:0,y:0},{x:20,y:0},{x:20,y:20},{x:0,y:20}];
+  const fx={glass:true,geo:{y:10,wet:poly}};
+  for(let i=0;i<1000;i++)paintWaterVolume(poly,.5,10,fx,0);
+  return {created,stops,cache:volumeGradientCache.size};
+ })())`));
+ assert.deepEqual(result,{created:1,stops:3,cache:1});
+});
+
+test('hidden surface reset retains all film arrays and clears private residuals in place',()=>{
+ const run=harness();
+ assert.equal(run(`(()=>{
+  start();setPour(true);for(let i=0;i<330;i++)step(STEP);
+  updateSurfaceVisual(1000,state.turn,glass(0),null,true,false);
+  updateSurfaceVisual(1050,state.turn,glass(0),null,true,false);
+  const original=surfaceVisual,film=original.film,arrays=[film.rim,film.body,film.wet,film.weights,film.land];
+  for(let i=0;i<100;i++)updateSurfaceVisual(1100+i,state.turn,glass(0),null,false,false);
+  return surfaceVisual===original&&surfaceVisual.film===film&&arrays.every((a,i)=>a===[film.rim,film.body,film.wet,film.weights,film.land][i]&&a.every(v=>v===0))&&surfaceVisual.key===''&&surfaceVisual.pool===0&&surfaceVisual.pending===0;
+ })()`),true);
+});
+
+// Exercise the actual browser predicate, not a second implementation of it.
+test('stream continuity detects the approved translucent body and rejects gaps, faint pixels and wrong player hue',()=>{
+ const source=readFileSync(new URL('../scripts/test-pour-duel-online.mjs',import.meta.url),'utf8');
+ const predicate=source.match(/^const streamPixels=(.*);$/m)[1];
+ const check=(seat,rgba,gap=-1)=>{let row=0;const canvas={width:600,height:450,getAttribute:()=> '1,0,0',getContext:()=>({getImageData:()=>({data:new Uint8ClampedArray(row++===gap?[0,0,0,0]:rgba)})})};
+  return vm.runInNewContext('('+predicate+')()', {document:{getElementById:id=>id==='scene'?canvas:{getAttribute:()=>String(seat)}}});};
+ for(const [seat,rgb] of [[0,[54,125,175]],[1,[215,105,112]]]){
+  assert.equal(check(seat,[...rgb,102]),true);
+  assert.equal(check(seat,[...rgb,96]),false);
+  assert.equal(check(seat,[...rgb,102],5),false);
+  assert.equal(check(1-seat,[...rgb,102]),false);
+  assert.equal(check(seat,[0,0,0,0]),false);
+ }
+});

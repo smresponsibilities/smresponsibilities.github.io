@@ -7,6 +7,8 @@ on:
       - 'tests/pour-duel.test.mjs'
       - 'scripts/test-pour-duel-browser.mjs'
       - 'scripts/capture-pour-duel.mjs'
+      - 'scripts/generate-pour-duel-og.mjs'
+      - 'scripts/optimize-pour-duel-og.mjs'
       - 'server/pour-duel/**'
       - 'tests/pour-duel-rooms.test.mjs'
       - 'tests/pour-duel-stress.test.mjs'
@@ -38,6 +40,39 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs tests/pour-duel-stress.test.mjs
+      - name: Verify generated server physics and report obsolete asset references
+        run: |
+          node server/pour-duel/generate-physics.mjs
+          git diff --exit-code server/pour-duel/physics.mjs
+          mkdir -p artifacts/pour-duel
+          for name in arena bottle cover glass icon; do
+            echo "=== $name.svg ==="
+            git grep -n -F "pour-duel/assets/$name.svg" -- . ':!docs/**' || test "$?" -eq 1
+          done > artifacts/pour-duel/legacy-svg-references.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pour-duel-renderer-source
+          path: |
+            public/water-pouring-game/index.html
+            public/pour-duel/assets/
+            scripts/*pour-duel*.mjs
+            tests/pour-duel*.mjs
+            server/pour-duel/
+            docs/pour-duel-design-review/
+            .github/workflows/pour-duel.yml
+            .github/workflows/deploy.yml
+            astro.config.mjs
+            package.json
+            package-lock.json
+            src/styles/tokens.css
+            src/pages/index.astro
+            src/pages/projects/index.astro
+            public/robots.txt
+            public/peony-gold-1200x630.png
+            artifacts/pour-duel/legacy-svg-references.txt
+          include-hidden-files: true
+          if-no-files-found: error
   built-seo:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -63,7 +98,13 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Fetch exact pre-change visual baseline
+        run: |
+          git fetch --no-tags --depth=1 origin df605244acf984f33e5f5d468357bc762f351f3e
+          git fetch --no-tags --depth=1 origin 5bae7229ea5fb0fea2f6a880b69546bec291e1b7
       - run: node scripts/capture-pour-duel.mjs ${{ matrix.engine }}
+        env:
+          POUR_DUEL_BASELINE_REF: ${{ github.head_ref == 'feat/pour-duel-phase2-cleanup-20261216' && '5bae7229ea5fb0fea2f6a880b69546bec291e1b7' || 'df605244acf984f33e5f5d468357bc762f351f3e' }}
       - run: node scripts/test-pour-duel-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
@@ -102,7 +143,7 @@ jobs:
           if-no-files-found: warn
 
   deploy-preview-worker:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215')
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215' || github.head_ref == 'feat/pour-duel-surface-overflow-20261216')
     needs: [game-rules, built-seo, browser, online-room]
     runs-on: ubuntu-latest
     timeout-minutes: 8
