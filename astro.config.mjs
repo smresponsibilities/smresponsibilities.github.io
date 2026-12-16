@@ -14,6 +14,10 @@ export default defineConfig({
     sitemap({
       customPages: ['https://shivammahajan.com/water-pouring-game/', 'https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/', 'https://shivammahajan.com/clickless/warpd-alternative-for-windows/', 'https://shivammahajan.com/clickless/install/', 'https://shivammahajan.com/clickless/mouseless-alternative/'],
       serialize(item) {
+        // Update only when the game content or structured data changes materially.
+        if (new URL(item.url).pathname === '/water-pouring-game/') {
+          return { ...item, lastmod: '2026-12-16' };
+        }
         if (hiringPaths.has(new URL(item.url).pathname)) {
           return { ...item, lastmod: hiringProfilesUpdated };
         }
