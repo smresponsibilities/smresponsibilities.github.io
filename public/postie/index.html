@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postie | Browser HTTP API Client</title>
+    <link rel="canonical" href="https://shivammahajan.com/postie/">
+    <meta name="description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+    <style>
+        body {
+            background-image: url('assets/images/backgroundgrid.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+    </style>
+    <meta property="og:site_name" content="SM’S DEX">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Postie | Browser HTTP API Client">
+    <meta property="og:description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
+    <meta property="og:image" content="https://shivammahajan.com/postie/assets/images/logo.png">
+    <meta property="og:url" content="https://shivammahajan.com/postie/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Postie | Browser HTTP API Client">
+    <meta name="twitter:description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
+    <meta name="twitter:image" content="https://shivammahajan.com/postie/assets/images/logo.png">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="Postie logo">
+            Postie
+        </div>
+        <button class="history-btn glow" onclick="showHistory()">
+            History
+            <img src="assets/images/historylogo.png" alt="History icon" class="history-icon">
+        </button>
+    </nav>
+
+    <main class="container">
+        <h1>Postie HTTP API Client</h1>
+        <div class="url-input-group">
+            <div class="custom-select">
+                <div class="select-selected">GET</div>
+                <div class="select-items select-hide">
+                    <div>GET</div>
+                    <div>POST</div>
+                    <div>PUT</div>
+                    <div>PATCH</div>
+                    <div>DELETE</div>
+                </div>
+            </div>
+            <input type="text" id="url" class="glow" placeholder="Enter API URL" />
+            <button class="send-btn glow" onclick="sendRequest()">
+                Send
+                <img src="assets/images/sendlogo.png" alt="Send icon" class="send-icon">
+            </button>
+        </div>
+
+        <div class="request-panel opaque-bg">
+            <div class="tabs">
+                <div class="tab glow active" onclick="showTab(this, 'query-params')">Query Params</div>
+                <div class="tab glow" onclick="showTab(this, 'headers')">Headers</div>
+                <div class="tab glow" onclick="showTab(this, 'request-body')">Body</div>
+            </div>
+            <div class="content-area">
+                <div class="tab-content" id="query-params">
+                    <div class="scrollable-content">
+                        <div class="key-value-pairs"></div>
+                    </div>
+                    <button class="add-param-btn glow" onclick="addKeyValuePair('query-params')">Add Query Param</button>
+                </div>
+                <div class="tab-content" id="headers" style="display: none;">
+                    <div class="scrollable-content">
+                        <div class="key-value-pairs"></div>
+                    </div>
+                    <button class="add-param-btn glow" onclick="addKeyValuePair('headers')">Add Header</button>
+                </div>
+                <div class="tab-content" id="request-body" style="display: none;">
+                    <div class="line-numbers" id="inputLineNumbers"></div>
+                    <div class="text-content" id="bodyContent" contenteditable="true"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="response">
+            <h2>Response</h2>
+            <div class="response-info">
+                <span id="status">Status: -</span>
+                <span class="separator">|</span>
+                <span id="time">Time: -</span>
+                <span class="separator">|</span>
+                <span id="size">Size: -</span>
+            </div>
+            <div class="response-panel opaque-bg">
+                <div class="tabs">
+                    <div class="tab glow active" onclick="showResponseTab(this, 'response-body')">Response Body</div>
+                    <div class="tab glow" onclick="showResponseTab(this, 'response-header')">Response Header</div>
+                </div>
+                <div class="content-area">
+                    <div class="tab-content" id="response-body">
+                        <div class="text-content" id="responseBodyContent"></div>
+                    </div>
+                    <div class="tab-content" id="response-header" style="display: none;">
+                        <div class="text-content" id="responseHeaderContent"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const bodyContent = document.getElementById('bodyContent');
+            const savedState = localStorage.getItem('postie:currentState');
+            if (savedState) {
+                const state = JSON.parse(savedState);
+                bodyContent.textContent = state.body || '';
+            }
+        });
+    </script>
+    <script src="scripts/script.js"></script>
+</body>
+</html>
