@@ -52,8 +52,17 @@ for (const path of ['dist/index.html', 'dist/games/index.html']) {
   assert.match(html, /<dialog[^>]*id="site-drawer"[^>]*data-nosnippet|<dialog[^>]*data-nosnippet[^>]*id="site-drawer"/);
   assert.ok(html.includes('href="/games/"'), `${path}: drawer must link to /games/`);
 }
-const emptySocket = read('dist/water-pouring-game/index.html').match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
-assert.equal(emptySocket, '', 'Pour Duel socket should remain intentionally unconfigured');
+const socket = read('dist/water-pouring-game/index.html').match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
+// Preview builds must remain offline. The Pages workflow supplies the exact
+// origin reported by its verified Worker step before configuring the HTML.
+const expectedSocket = process.env.POUR_DUEL_EXPECTED_SOCKET ?? '';
+if (expectedSocket) {
+  assert.match(expectedSocket, /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/,
+    'Expected socket must be a Pour Duel production Worker origin');
+}
+assert.equal(socket, expectedSocket, expectedSocket
+  ? 'Built Pour Duel socket must match the verified deployment endpoint'
+  : 'Preview build must keep the Pour Duel socket unconfigured');
 const gem = read('dist/candy-elimination-game/index.html');
 assert.match(gem, /<meta name="gem-bluff-worker" content="wss:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);
 assert.match(gem, /<link rel="preconnect" href="https:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);
