@@ -90,6 +90,11 @@ try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/
 if(baseline)assert.ok(baseline.includes(entry),'Baseline capture hook must exist');
 const files=new Map([[route,{bytes:instrument(html),type:'text/html; charset=utf-8'}]]);
 if(baseline)files.set(baselineRoute,{bytes:instrument(baseline),type:'text/html; charset=utf-8'});
+const cssBaselineRoute='/water-pouring-game/css-baseline/';
+if(exactCleanup&&baseline){
+ const css=baseline.match(/<style>([\s\S]*?)<\/style>/)[1],current=html.match(/<style>([\s\S]*?)<\/style>/)[1];
+ files.set(cssBaselineRoute,{bytes:instrument(html.replace(current,css)),type:'text/html; charset=utf-8'});
+}
 const perfProbe=html.slice(html.indexOf('// BEGIN POUR PERF PROBE'),html.indexOf('// END POUR PERF PROBE'));
 assert.ok(perfProbe.includes('__pourPerfReport'));
 const perfBefore='/water-pouring-game/perf-before/',perfAfter='/water-pouring-game/perf-after/';
@@ -116,6 +121,45 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 let browser;const manifest=[];
 try{
  browser=await engines[engine].launch();
+ if(engine==='chromium'&&exactCleanup&&baseline){
+  // Isolate CSS: both sides use exactly the candidate JS, DOM, assets and deterministic clock.
+  const dir=out+'/css-parity';await mkdir(dir,{recursive:true});const results=[];
+  const states={
+   ready:"captureControl.style('watercolor');",
+   'luminous-ready':"captureControl.style('luminous');",
+   pouring:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);",
+   locked:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);captureControl.confirm();",
+   reveal:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();",
+   finished:"captureControl.style('watercolor');for(let i=0;i<3;i++){captureControl.advance(200);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();if(i<2)captureControl.next();}"
+  };
+  for(const [width,height] of [[320,640],[390,844],[1200,950]])for(const [state,code] of Object.entries(states)){
+   const images=[],metrics=[];
+   for(const [version,path] of [['before',cssBaselineRoute],['after',route]]){
+    const context=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce',hasTouch:width<600});
+    try{const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+     await page.goto('http://127.0.0.1:'+server.address().port+path);
+     await page.waitForFunction(()=>window.captureControl&&['asset-painted-paper','asset-bottle-slender','asset-glass-tapered','asset-painted-crown'].every(n=>document.getElementById(n).naturalWidth>0));
+     await page.evaluate(code);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(150);await page.evaluate(()=>captureControl.redraw());await page.waitForTimeout(50);
+     metrics.push(await page.locator('#play').evaluate(n=>({phase:n.dataset.phase,revealed:n.dataset.revealed,finished:n.dataset.finished})));
+     if(state==='finished')assert.equal(metrics.at(-1).finished,'true');
+     if(state==='reveal')assert.equal(metrics.at(-1).revealed,'true');
+     const bytes=await page.screenshot({fullPage:true,animations:'disabled',path:dir+'/'+width+'-'+state+'-'+version+'.png'});
+     images.push('data:image/png;base64,'+bytes.toString('base64'));assert.deepEqual(errors,[]);
+    }finally{await context.close();}
+   }
+   assert.deepEqual(metrics[0],metrics[1]);const compare=await browser.newPage();
+   try{const diff=await compare.evaluate(async urls=>{
+    const images=await Promise.all(urls.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;})));
+    const [w,h]=[images[0].width,images[0].height];if(images[1].width!==w||images[1].height!==h)return {sizeMismatch:true,before:[w,h],after:[images[1].width,images[1].height]};
+    const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+    const [a,b]=images.map(img=>{g.clearRect(0,0,w,h);g.drawImage(img,0,0);return g.getImageData(0,0,w,h).data;});let changedPixels=0,maxDelta=0;
+    for(let i=0;i<a.length;i+=4){let d=0;for(let j=0;j<4;j++)d=Math.max(d,Math.abs(a[i+j]-b[i+j]));if(d)changedPixels++;maxDelta=Math.max(maxDelta,d);}
+    return {width:w,height:h,changedPixels,maxDelta};
+   },images);results.push({viewport:[width,height],state,metrics,...diff});await writeFile(dir+'/report.json',JSON.stringify({baselineRef,results},null,2));assert.ok(!diff.sizeMismatch&&diff.changedPixels===0,'CSS full-page parity: '+JSON.stringify(results.at(-1)));
+   }finally{await compare.close();}
+  }
+  assert.equal(results.length,18);
+ }
  const perfResults=[];
  if(engine==='chromium'&&baseline){
   const results=[];
