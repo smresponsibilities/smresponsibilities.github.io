@@ -46,7 +46,7 @@ const allHtmlFiles = getAllHtmlFiles(distDir);
 const cardRedirectPath = path.join(distDir, 'card-flip', 'index.html');
 const publicHtmlFiles = allHtmlFiles.filter(f => {
   // This exact legacy URL is a non-indexable redirect; validate its contract separately.
-  if (f === cardRedirectPath) return false;
+  if (f === cardRedirectPath || f === path.join(distDir, 'postie', 'history.html')) return false;
   const rel = path.relative(distDir, f).replace(/\\/g, '/');
   return !rel.includes('casing-proto') && !rel.includes('generation-device') && !rel.includes('timelines') && !rel.includes('productivity-caller-simulator') && !rel.includes('wordle-simulator') && !rel.includes('ticket-35-flat-threejs') && !rel.includes('Postie') && !rel.includes('FEETODOWEBSITE') && !rel.includes('Wordle') && !rel.includes('Gamehub') && !rel.includes('flower-name-lab') && !rel.includes('404');
 });
@@ -357,3 +357,13 @@ test('Gem Bluff built social card and Worker endpoint are consistent',()=>{
 });
 
 test('Candy elimination launch has one public route and no old sitemap URL',()=>{assert.ok(!fs.existsSync(path.join(distDir,'gem-bluff/index.html')));const xml=fs.readFileSync(path.join(distDir,'sitemap-0.xml'),'utf8');assert.ok(xml.includes('<loc>https://shivammahajan.com/candy-elimination-game/</loc>'));assert.ok(!xml.includes('<loc>https://shivammahajan.com/gem-bluff/</loc>'))});
+
+test('Postie serves only the lowercase app as indexable', () => {
+  const rel = (file) => fs.readFileSync(path.join(distDir, file), 'utf8');
+  assert.match(rel('Postie/index.html'), /http-equiv="refresh" content="0; url=\/postie\/"/);
+  assert.match(rel('Postie/index.html'), /content="noindex, follow"/);
+  assert.match(rel('postie/history.html'), /content="noindex, follow"/);
+  const sitemap = rel('sitemap-0.xml');
+  assert.equal(sitemap.split('<loc>https://shivammahajan.com/postie/</loc>').length - 1, 1);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/shivammahajan\.com\/(?:Postie\/|postie\/history\.html)<\/loc>/);
+});
