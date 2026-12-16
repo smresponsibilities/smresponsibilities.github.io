@@ -9,6 +9,7 @@ const socket=process.env.POUR_DUEL_SOCKET||'ws://127.0.0.1:8787',remote=socket.s
 assert.ok(socket==='ws://127.0.0.1:8787'||/^wss:\/\/pour-duel-rooms(?:-preview)?\.[a-z0-9-]+\.workers\.dev$/.test(socket),'Unexpected socket origin');
 assert.ok(!published||remote,'Published site requires remote Worker');
 const rounds=Number(process.env.POUR_DUEL_ROUNDS||3),guestEngine=process.env.POUR_DUEL_GUEST||'firefox';
+const crossBrowser=remote||Boolean(process.env.POUR_DUEL_GUEST);
 assert.ok([3,5,7,9].includes(rounds));assert.ok(['firefox','webkit'].includes(guestEngine));
 const html=original.replace(/name="pour-duel-socket" content="[^"]*"/,'name="pour-duel-socket" content="'+socket+'"');
 assert.ok(html.includes('name="pour-duel-socket" content="'+socket+'"'));
@@ -45,7 +46,7 @@ const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame
 let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();let interruptedPour=null;const streamEvidence=[];
 try{
  browser=await chromium.launch();
- guestBrowser=remote?await ({firefox,webkit}[guestEngine]).launch():browser;
+ guestBrowser=crossBrowser?await ({firefox,webkit}[guestEngine]).launch():browser;
  const contexts=[await browser.newContext({viewport:{width:1100,height:950},serviceWorkers:'block'}),await guestBrowser.newContext({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'block'})];
  // Preview serves the exact PR HTML and assets under the allowed origin; WSS is never mocked.
  if(remote&&!published)for(const context of contexts)await context.route('https://shivammahajan.com/**',async route=>{
@@ -161,5 +162,5 @@ try{
  assert.deepEqual(final.game.pours[1],[0,0]);assert.ok(final.game.wins[0]+final.game.wins[1]<rounds);
  for(const page of pages)await page.waitForFunction(()=>[0,1].every(i=>Number(getComputedStyle(document.getElementById('reveal-amount'+i)).opacity)>=.98));
  await p1.screenshot({path:folder+'/final.png',fullPage:true,animations:'disabled'});for(const [i,page] of pages.entries()){await page.locator('#reveal').scrollIntoViewIfNeeded();await page.screenshot({path:folder+'/player-'+(i+1)+'-result-viewport.png',animations:'disabled'});}await p1.locator('#action').click();for(const page of pages){await page.waitForFunction(()=>document.getElementById('action').textContent==='Confirm pour');assert.equal(await page.locator('#round-count').inputValue(),String(rounds));assert.equal(await page.locator('#liquid-style').inputValue(),liquidStyle);assert.equal(await page.locator('#room-code').inputValue(),code);}assert.deepEqual(errors,[]);
- await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:remote?['chromium',guestEngine]:['chromium','chromium'],packets:packets.length,rounds,liquidStyle,bottleCapacity:capacity,simultaneous:true,drawAdvances:true,readyBarrier:true,carryBottle:true,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,activeStreamContinuityChecked:true,streamEvidence,pauseSettledPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
+ await writeFile(folder+'/result.json',JSON.stringify({transport:remote?'public-wss':'local-ws',publishedSite:published,browsers:['chromium',crossBrowser?guestEngine:'chromium'],packets:packets.length,rounds,liquidStyle,bottleCapacity:capacity,simultaneous:true,drawAdvances:true,readyBarrier:true,carryBottle:true,turns:2*rounds,wire,elapsedMs:Math.round(performance.now()-started),peerFinalAgreement:true,interruptedPour,publishedAssetCount:published?assets.size:0,reconnected:true,redactionChecked:true,privateGlassPixelsChecked:true,activeStreamContinuityChecked:true,streamEvidence,pauseSettledPixelsChecked:true,privateLockedAmountChecked:true,thirdSeatRejected:true,originRejected:remote,rematch:true,finalScores:final.game.wins},null,2));
 }finally{if(guestBrowser&&guestBrowser!==browser)await guestBrowser.close();await browser?.close();if(server.listening)await new Promise(r=>server.close(r));}
