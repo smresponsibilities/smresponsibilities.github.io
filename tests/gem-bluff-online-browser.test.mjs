@@ -73,7 +73,10 @@ try{
  assert.match(await a.page.locator('.reaction-message').textContent(),/That’s a wrap/);
  await b.page.waitForFunction(()=>document.querySelector('.reaction-message')?.textContent.includes('Rival · 🎉'));
  assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
- await a.page.waitForTimeout(850);
+ await a.page.evaluate(()=>{const input=document.querySelector('#round-comment');input.value='Keep this draft';input.form.requestSubmit()});
+ assert.equal(await a.page.locator('#round-comment').inputValue(),'Keep this draft');
+ assert.match(await a.page.locator('.reaction-message').textContent(),/Wait a moment/);
+ await a.page.waitForTimeout(950);
  await a.page.getByLabel('Add a comment').fill('Good game! <b>Rematch?</b>');
  await a.page.getByRole('button',{name:'Post',exact:true}).click();
  assert.equal(await a.page.locator('.reaction-message').textContent(),'Good game! <b>Rematch?</b>');
