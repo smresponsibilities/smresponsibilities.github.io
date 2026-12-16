@@ -35,7 +35,7 @@
 <style>
 /* Mirrors src/styles/tokens.css and global.css: standalone static route. */
 :root{color-scheme:dark;--bg:#0B0E12;--panel:#161B22;--border:#30363D;--ink:#E6EDF3;--dim:#F5F1DC;--screen:#0D1117;--t-water:#6390F0;--t-fire:#EE8130;--p1:var(--t-water);--p2:var(--t-fire);--accent:var(--t-water);--focus:var(--accent);--radius:4px;--border-w:2px;--gap:12px;--tap:44px;--font:"Departure Mono",ui-monospace,monospace;--fs-label:12px;--fs-body:16px;--fs-head:24px;--fs-name:40px;--fs-mega:72px;--dur-fast:100ms}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score:first-child{color:var(--p1)}.score:last-child{color:var(--p2)}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/450;touch-action:none;background:var(--screen);cursor:default}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}[hidden]{display:none!important}::selection{background:var(--accent);color:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs-body)/1.5 var(--font)}main{max-width:900px;margin:auto;padding:24px clamp(12px,4vw,28px) 48px}a{color:var(--accent);text-underline-offset:4px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 16px;border-bottom:2px solid var(--border);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}header a{min-height:var(--tap);display:flex;align-items:center}h1{font-size:var(--fs-name);font-weight:400;line-height:1.25;margin:14px 0 8px}.eyebrow{font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:20px}p{margin:8px 0;color:var(--dim)}.scoreboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin:20px 0 12px}.score{position:relative;border:2px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--panel);min-width:0}.score.active{border-color:currentColor;box-shadow:inset 0 3px currentColor}.score small{display:block;font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase}.score strong{display:inline-block;font-size:var(--fs-head);font-weight:400;font-variant-numeric:tabular-nums}.score span{font-size:var(--fs-label);color:var(--ink)}.panel{background:var(--panel);border:2px solid var(--border);border-radius:var(--radius);overflow:hidden}.topline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;font-size:var(--fs-label);letter-spacing:.08em;border-bottom:2px solid var(--border)}.stage{position:relative}canvas{display:block;width:100%;height:auto;aspect-ratio:600/450;touch-action:none;background:var(--screen);cursor:default}.controls{padding:16px;display:grid;gap:var(--gap);border-top:2px solid var(--border)}.actions{display:flex;gap:8px;flex-wrap:wrap}button{font:inherit;border:2px solid var(--border);border-radius:var(--radius);padding:10px 12px;min-height:var(--tap);background:var(--screen);color:var(--ink);cursor:pointer;transition:border-color var(--dur-fast),background var(--dur-fast)}button.primary{background:var(--p1);border-color:var(--p1);color:var(--bg);flex:1 1 150px}button:not(:disabled):hover{border-color:var(--accent)}button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid var(--focus);outline-offset:3px}.aim{display:flex;align-items:center;gap:var(--gap);font-size:var(--fs-label)}.aim input{flex:1;min-width:0;accent-color:var(--p1);height:var(--tap)}.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-label);font-variant-numeric:tabular-nums}.stats b{color:var(--ink)}#message{min-height:3em;margin:0;color:var(--ink)}.hint{font-size:var(--fs-label)}details{margin-top:20px;border:2px solid var(--border);padding:12px;background:var(--panel)}summary{cursor:pointer;min-height:var(--tap);display:flex;align-items:center}footer{font-size:var(--fs-label);margin-top:26px;color:var(--dim)}::selection{background:var(--accent);color:var(--bg)}
 @media(max-width:760px){:root{--fs-label:14px;--fs-body:18px;--fs-head:28px;--fs-name:38px;--tap:48px}.controls{padding:12px}.score span{display:block}.topline{padding:10px}.actions button{font-size:var(--fs-label)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 /* Game art is distinct from the portfolio chrome; rejected tabletop artwork is not used. */
@@ -66,7 +66,7 @@ p{color:#625c6d}.intro{font-family:system-ui,sans-serif;font-size:14px;line-heig
 .score small{font:600 12px system-ui,sans-serif;letter-spacing:0;text-transform:none;color:var(--team)}
 .score strong{font:600 27px/1.3 system-ui,sans-serif;color:var(--team)}
 .score span,.round-volume{font:12px system-ui,sans-serif;color:#625c6d}
-.score span{display:inline}.round-volume{margin-top:3px}
+.score span{display:inline}
 .turn-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--team)}
 .panel{--team:#37688c;background:#fffdf9;border:1px solid #dcd5d0;border-radius:14px;box-shadow:0 6px 24px #483e4910}
 .panel[data-player="1"]{--team:#a95750}
@@ -74,7 +74,7 @@ p{color:#625c6d}.intro{font-family:system-ui,sans-serif;font-size:14px;line-heig
 #turn-name{color:var(--team);font-weight:700;letter-spacing:0}
 #clock{font-size:19px;font-variant-numeric:tabular-nums;color:#35303e;min-width:56px;text-align:right}
 .time-track{height:5px;display:block;width:100%;appearance:none;border:0;background:#eee8e2;color:var(--team)}
-.time-track::-webkit-progress-bar{background:#eee8e2}.time-track::-webkit-progress-value{background:var(--team)}.time-track::-moz-progress-bar{background:var(--team)}
+.time-track::-webkit-progress-bar{background:#eee8e2}
 .start-bar{padding:10px 12px;border-bottom:1px solid #e9e3de}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 button{font:600 14px system-ui,sans-serif;border:1px solid #d6cfc9;border-radius:8px;background:#fffdf9;color:#3d3545;min-height:44px;transition:none}
@@ -86,7 +86,7 @@ button:disabled{opacity:.58}button:focus-visible,a:focus-visible,input:focus-vis
 .stats{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:6px;text-align:center}
 .stats span{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:3px;padding:7px 4px;font:12px system-ui,sans-serif;color:#655e6e;background:#f6f2ee;border-radius:8px}
 .stats span:nth-child(2){background:#eee9e5}.stats b,.stats #caught,.panel[data-player="1"] .stats #caught{font:700 clamp(19px,4vw,27px)/1.1 system-ui,sans-serif;color:#3d3545;font-variant-numeric:tabular-nums}
-.stats #caught,.panel[data-player="1"] .stats #caught{color:var(--team)}
+
 #message{font:600 14px/1.4 system-ui,sans-serif;color:#463d50;min-height:2.8em;margin:0}
 .aim{font:600 13px system-ui,sans-serif;color:#655e6e}.aim input,.panel[data-player="1"] input{accent-color:var(--team)}
 .hint{font:12px/1.45 system-ui,sans-serif;margin:0}
@@ -184,7 +184,7 @@ h1{font:400 clamp(23px,5vw,30px)/1.2 Georgia,serif;letter-spacing:-.03em;color:#
 .mode-strip input{width:18px;height:18px;accent-color:#315f7d}
 .round-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.round-tile strong{font-size:15px}
 @media(max-width:480px){.round-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.round-tile strong{font-size:13px;overflow-wrap:anywhere}.round-tile small{font-size:10px}}
-.mode-strip{flex-wrap:wrap;gap:4px 12px}.mode-strip select{font:inherit;color:#423a39;background:transparent;border:1px solid #bfb4a9;border-radius:3px;min-height:36px;padding:4px 6px}.sr-glass-mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.mode-strip select{font:inherit;color:#423a39;background:transparent;border:1px solid #bfb4a9;border-radius:3px;min-height:36px;padding:4px 6px}.sr-glass-mode{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .mode-strip{flex-wrap:wrap;gap:4px 12px}.mode-strip label{white-space:nowrap}.mode-strip select{font:inherit;color:inherit;background:transparent;border:1px solid #c9c0ba;border-radius:3px;min-height:38px;max-width:120px}
 
 /* Tactile controls; artwork stays the focus. */
@@ -422,16 +422,6 @@ const pigments=[
  {base:'#cb786b',dark:'#a95356',light:'#edb1a0',glaze:'#f9e0c8'}
 ];
 const paper='#fcfaf6';
-let grainCanvas=null, grainPattern=null;
-function grain(){
- if(grainPattern)return grainPattern;
- grainCanvas=document.createElement('canvas');grainCanvas.width=128;grainCanvas.height=128;
- const g=grainCanvas.getContext('2d');let seed=1917;
- function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
- for(let i=0;i<2600;i++){const x=rnd()*128,y=rnd()*128;g.fillStyle=i%3?'rgba(89,65,62,.065)':'rgba(255,255,255,.13)';g.fillRect(x,y,1+rnd()*2,1);}
- for(let i=0;i<26;i++){const x=rnd()*128,y=rnd()*128;const r=8+rnd()*17;const wash=g.createRadialGradient(x,y,0,x,y,r);wash.addColorStop(0,'rgba(89,65,62,.10)');wash.addColorStop(1,'rgba(89,65,62,0)');g.fillStyle=wash;g.fillRect(x-r,y-r,r*2,r*2);}
- grainPattern=ctx.createPattern(grainCanvas,'repeat');return grainPattern;
-}
 // Procedural watercolor: periodic pigment density at multiple spatial scales.
 const WASH_SIZE=256, washPatterns=new Map();
 function hash01(x,y,seed){
@@ -463,40 +453,6 @@ function washPattern(p){
  for(let y=0;y<WASH_SIZE;y++)for(let x=0;x<WASH_SIZE;x++)image.data.set(washPixel(x/WASH_SIZE,y/WASH_SIZE,p),(y*WASH_SIZE+x)*4);
  g.putImageData(image,0,0);const pattern=ctx.createPattern(tile,'repeat');washPatterns.set(p.base,pattern);return pattern;
 }
-function luminousPaint(path,p,top,bottom,anchor={x:0,y:0},strength=1){
- const blue=p===pigments[0],rgb=blue?'37,255,221':'255,183,72',core=blue?'#efffff':'#fff9d8';
- const turn=state.turn,t=turn.t+turn.settle,moving=turn.phase==='playing'||turn.phase==='settling';
- ctx.save();ctx.clip(path);
- const wash=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));
- wash.addColorStop(0,blue?'#168d98':'#c55b48');wash.addColorStop(.48,blue?'#075667':'#a43e35');wash.addColorStop(1,blue?'#10374e':'#672b42');
- ctx.globalAlpha=.88;ctx.fillStyle=wash;ctx.fillRect(0,0,W,H);
- // Stable luminous plankton, advected through the actual liquid mask.
- const spacing=5.8,offset=moving&&!reduced.matches?t*24:0;
- for(let iy=Math.floor((top-anchor.y-7)/spacing);iy<=Math.ceil((bottom-anchor.y+7)/spacing);iy++)for(let ix=Math.floor(-anchor.x/spacing);ix<=Math.ceil((W-anchor.x)/spacing);ix++){
-  const n=hash01(ix,iy,177);if(n>.37)continue;
-  const x=anchor.x+ix*spacing+hash01(ix,iy,31)*spacing,y=anchor.y+iy*spacing+((hash01(ix,iy,83)*spacing+offset)%spacing);
-  if(!ctx.isPointInPath(path,x*canvas.width/W,y*canvas.height/H))continue;
-  const pulse=reduced.matches||!moving?.9:.65+.35*Math.sin(t*5+hash01(ix,iy,11)*Math.PI*2)**2;
-  const r=2.3+3.8*hash01(ix,iy,29),halo=ctx.createRadialGradient(x,y,0,x,y,r*1.9);
-  halo.addColorStop(0,'rgba('+rgb+',1)');halo.addColorStop(.25,'rgba('+rgb+',.78)');halo.addColorStop(.58,'rgba('+rgb+',.28)');halo.addColorStop(1,'rgba('+rgb+',0)');
-  ctx.globalAlpha=pulse;ctx.fillStyle=halo;ctx.fillRect(x-r*1.9,y-r*1.9,r*3.8,r*3.8);
-  ctx.globalAlpha=.95;ctx.fillStyle=core;ctx.beginPath();ctx.arc(x,y,.65+hash01(ix,iy,61)*.85,0,Math.PI*2);ctx.fill();
- }
- ctx.globalAlpha=.62;ctx.strokeStyle=blue?'#68ffee':'#ffd88c';ctx.lineWidth=1.4;ctx.stroke(path);ctx.restore();
-}
-function paint(path,p,top,bottom,anchor={x:0,y:0},edge=1,opacity=1){
- ctx.save();ctx.clip(path);
- ctx.fillStyle=p.base;ctx.globalAlpha=.76*opacity;ctx.fillRect(0,0,W,H);
- const glaze=ctx.createLinearGradient(0,top,0,Math.max(top+1,bottom));
- glaze.addColorStop(0,p.glaze);glaze.addColorStop(.28,p.light);glaze.addColorStop(.60,p.base);glaze.addColorStop(1,p.dark);
- ctx.globalAlpha=.38*opacity;ctx.fillStyle=glaze;ctx.fillRect(0,0,W,H);
- // Stable cached pigment field, translated with each vessel.
- ctx.save();ctx.translate(anchor.x,anchor.y);ctx.globalAlpha=opacity;ctx.fillStyle=washPattern(p);ctx.fillRect(-anchor.x,-anchor.y,W,H);ctx.restore();
- // Layered interior wet edge, rather than an external vector outline.
- ctx.strokeStyle=p.dark;ctx.lineJoin='round';ctx.globalAlpha=.11*opacity;ctx.lineWidth=5*edge;ctx.stroke(path);
- ctx.globalAlpha=.16*opacity;ctx.lineWidth=2.2*edge;ctx.stroke(path);
- ctx.globalAlpha=.19*opacity;ctx.lineWidth=.9*edge;ctx.stroke(path);luminousPaint(path,p,top,bottom,anchor,opacity);ctx.restore();
-}
 function mouth(t){return {x:t.x+24+t.tilt*13,y:146+t.tilt*6};}
 function clipBelow(poly,y){
  const out=[];for(let i=0;i<poly.length;i++){const a=poly[i],b=poly[(i+1)%poly.length],ina=a.y>=y,inb=b.y>=y;if(ina)out.push(a);if(ina!==inb){const q=(y-a.y)/(b.y-a.y);out.push({x:a.x+(b.x-a.x)*q,y});}}return out;
@@ -506,14 +462,8 @@ function fillPlane(poly,ratio){let lo=Math.min(...poly.map(p=>p.y)),hi=Math.max(
 function polygon(poly){const path=new Path2D();if(poly.length){path.moveTo(poly[0].x,poly[0].y);for(const p of poly.slice(1))path.lineTo(p.x,p.y);path.closePath();}return path;}
 // Approved empty-vessel rasters. Mouth and interior masks use the same coordinate system as each sprite.
 const BOTTLE_W=176,BOTTLE_H=135,BOTTLE_AX=.937,BOTTLE_AY=.89,GLASS_H=128;
-const bottleContour=[[.10,.10],[.20,.035],[.34,.065],[.49,.18],[.57,.31],[.63,.47],[.73,.58],[.87,.70],[.95,.75],[.98,.81],[.96,.90],[.92,.95],[.85,.85],[.74,.78],[.62,.72],[.53,.70],[.43,.73],[.31,.71],[.19,.60],[.08,.47],[.027,.36],[.045,.22]];
 // Exact cutouts from the approved six-bottle sheet. Individual inset masks and mouth anchors.
 const BOTTLE_PROFILES={"slender":{"w":176,"h":132.765,"anchor":[0.9391,0.8847],"poly":[[0.087,0.1383],[0.0435,0.2478],[0.0239,0.3689],[0.0413,0.4207],[0.1043,0.487],[0.25,0.6052],[0.4,0.6974],[0.4957,0.7349],[0.6348,0.7608],[0.7348,0.8069],[0.8674,0.9049],[0.9065,0.9654],[0.9522,0.9078],[0.9761,0.8271],[0.9674,0.8012],[0.8783,0.7666],[0.7696,0.6686],[0.7,0.5706],[0.6,0.3862],[0.4609,0.2334],[0.2957,0.0951],[0.1978,0.0317],[0.1435,0.0605]]},"bulb":{"w":176,"h":128,"anchor":[0.9161,0.7788],"poly":[[0.1166,0.234],[0.0443,0.4391],[0.0256,0.6154],[0.0396,0.6891],[0.0793,0.7788],[0.1678,0.8814],[0.2354,0.9231],[0.3217,0.9359],[0.4103,0.9038],[0.5828,0.7949],[0.6993,0.7821],[0.8019,0.8333],[0.8322,0.8814],[0.8508,0.9519],[0.8648,0.9583],[0.8974,0.9167],[0.9394,0.8237],[0.972,0.6795],[0.9627,0.6058],[0.9487,0.5962],[0.9068,0.6282],[0.8485,0.6282],[0.7855,0.5994],[0.7389,0.5577],[0.6597,0.4327],[0.5641,0.1891],[0.5291,0.1346],[0.4662,0.0737],[0.3753,0.0353],[0.289,0.0481],[0.1865,0.1282]]},"angular":{"w":176,"h":123.965,"anchor":[0.937,0.8148],"poly":[[0.1217,0.2068],[0.0239,0.5988],[0.0283,0.6358],[0.05,0.6636],[0.5217,0.963],[0.5848,0.9228],[0.6804,0.8333],[0.7304,0.8086],[0.8217,0.8302],[0.8587,0.858],[0.8978,0.9198],[0.9261,0.892],[0.95,0.8426],[0.9717,0.7593],[0.9696,0.713],[0.9543,0.6944],[0.8913,0.6914],[0.8261,0.642],[0.7935,0.5864],[0.7239,0.3673],[0.7022,0.3364],[0.2478,0.034],[0.1978,0.071]]},"teardrop":{"w":176,"h":125.499,"anchor":[0.9186,0.8138],"poly":[[0.0985,0.1562],[0.0664,0.2312],[0.0343,0.3544],[0.0214,0.5255],[0.0364,0.6246],[0.0621,0.6997],[0.1478,0.8138],[0.2398,0.8619],[0.3233,0.8709],[0.5696,0.7868],[0.6681,0.7778],[0.7238,0.7898],[0.7794,0.8228],[0.8458,0.9009],[0.8737,0.961],[0.9186,0.8949],[0.9636,0.7538],[0.97,0.6517],[0.9593,0.6396],[0.9101,0.6667],[0.8351,0.6667],[0.7388,0.6156],[0.6552,0.5165],[0.5011,0.2372],[0.4304,0.1411],[0.3662,0.0781],[0.2784,0.033],[0.2206,0.036],[0.1627,0.0691]]},"prism":{"w":176,"h":123.918,"anchor":[0.9429,0.8783],"poly":[[0.1082,0.1362],[0.0469,0.3072],[0.0224,0.4696],[0.0531,0.5188],[0.1878,0.6522],[0.2939,0.742],[0.4837,0.8667],[0.6265,0.8087],[0.7102,0.8058],[0.7796,0.829],[0.8735,0.8986],[0.9082,0.9652],[0.949,0.9014],[0.9735,0.8203],[0.9735,0.7855],[0.9592,0.771],[0.9041,0.771],[0.798,0.6783],[0.7367,0.5768],[0.6347,0.3217],[0.4,0.1449],[0.2122,0.0319],[0.1633,0.058]]},"flask":{"w":176,"h":128.212,"anchor":[0.9272,0.8061],"poly":[[0.117,0.1788],[0.0596,0.3212],[0.0221,0.503],[0.0287,0.5909],[0.0839,0.6727],[0.3687,0.8576],[0.5232,0.9424],[0.5872,0.9333],[0.702,0.8273],[0.7594,0.8303],[0.8146,0.8636],[0.8344,0.8909],[0.8477,0.9455],[0.8653,0.9636],[0.9139,0.9],[0.9581,0.7818],[0.9735,0.6758],[0.9492,0.6394],[0.8808,0.6515],[0.8168,0.6061],[0.7903,0.5455],[0.7748,0.4182],[0.713,0.3273],[0.2804,0.0333],[0.2031,0.0636]]}};
-function bottleShape(t){
- const n=state.bottleStyle||'slender',p=BOTTLE_PROFILES[n]||BOTTLE_PROFILES.slender,m=mouth(t),angle=-.64*(1-t.tilt),c=Math.cos(angle),s=Math.sin(angle);
- const local=p.poly.map(([x,y])=>[(x-p.anchor[0])*p.w,(y-p.anchor[1])*p.h]);
- return {m,angle,p,n,poly:local.map(([x,y])=>({x:m.x+x*c-y*s,y:m.y+x*s+y*c}))};
-}
 // Six glass profiles: normalized half-widths relative to the mouth. Rim is fixed.
 const GLASS_PROFILES={
  cylinder:{h:112,top:.075,scale:1,ellipse:6,profile:[[2,.46],[38,.45],[78,.43],[91,.39],[99,.28]]},
@@ -528,47 +478,9 @@ function glassShape(g){const w=g.width,x=g.x,p=profileFor(g)?.profile||[[2,.45],
 const glassPlanes=new Map();
 function glassPlane(g,caught){const key=(g.style||'legacy')+':'+g.width+':'+caught;if(!glassPlanes.has(key))glassPlanes.set(key,fillPlane(glassShape({x:0,width:g.width,style:g.style}),caught/VOLUME));return glassPlanes.get(key);}
 function glassHalfWidth(g,y){const p=profileFor(g)?.profile||[[2,.45],[64,.36],[89,.31],[96,.20]];const yy=y-RIM;for(let i=1;i<p.length;i++){if(yy<=p[i][0]){const a=p[i-1],b=p[i],k=clamp((yy-a[0])/(b[0]-a[0]),0,1);return g.width*(a[1]+(b[1]-a[1])*k);}}return g.width*p.at(-1)[1];}
-function waterSurface(poly,ratio,t,p,anchor,surface){
- if(ratio<=0)return;const y=surface??fillPlane(poly,ratio),min=Math.min(...poly.map(v=>v.x)),max=Math.max(...poly.map(v=>v.x)),bottom=Math.max(...poly.map(v=>v.y));
- ctx.save();ctx.clip(polygon(poly));const path=new Path2D(),wave=reduced.matches?0:Math.min(1.8,ratio*8,(1-ratio)*8);
- path.moveTo(min-2,y);for(let x=min-2;x<=max+3;x+=2)path.lineTo(x,y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3));path.lineTo(max+4,bottom+3);path.lineTo(min-4,bottom+3);path.closePath();paint(path,p,y,bottom,anchor,1,.68);
- // Darker pigment adheres to the submerged vessel boundary only.
- ctx.save();ctx.clip(path);ctx.strokeStyle=p.dark;ctx.lineJoin='round';ctx.globalAlpha=.14;ctx.lineWidth=5;ctx.stroke(polygon(poly));ctx.globalAlpha=.20;ctx.lineWidth=1.5;ctx.stroke(polygon(poly));ctx.restore();
- ctx.strokeStyle=p.dark;ctx.globalAlpha=.55;ctx.lineWidth=1.2;ctx.beginPath();for(let x=min-2;x<=max+3;x+=2){const yy=y+wave*Math.sin(x*.095+t*7)+wave*.35*Math.sin(x*.23-t*3);if(x===min-2)ctx.moveTo(x,yy);else ctx.lineTo(x,yy);}ctx.stroke();
- ctx.strokeStyle=p.glaze;ctx.globalAlpha=.7;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(min+7,y+2);ctx.quadraticCurveTo((min+max)/2,y+4,max-8,y+2);ctx.stroke();ctx.restore();
-}
-function smoothRibbon(points){const path=new Path2D();path.moveTo((points.at(-1).x+points[0].x)/2,(points.at(-1).y+points[0].y)/2);for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];path.quadraticCurveTo(a.x,a.y,(a.x+b.x)/2,(a.y+b.y)/2);}path.closePath();return path;}
-function streamGroups(drops,g){
- const groups=[];
- for(const d of drops){
-  const last=groups.at(-1),prev=last?.at(-1);
-  // A caught-to-air join must cross the actual opening; never connect a missed drop below it.
-  const crossing=prev&&g&&!!prev.inside!==!!d.inside;
-  const air=crossing?(prev.inside?d:prev):null;
-  const validCrossing=!crossing||(air.y<=RIM+2&&Math.abs(air.x-g.x)<g.width*.48);
-  if(prev&&validCrossing&&d.burst===prev.burst&&(d.id==null||prev.id==null||d.id===prev.id+1)&&Math.hypot(d.x-prev.x,d.y-prev.y)<26)last.push(d);else groups.push([d]);
- }
- return groups;
-}
-function stream(drops,p,g){
- if(!drops.length)return;
- const groups=streamGroups(drops,g);
- for(const group of groups){const path=new Path2D();if(group.length===1){const d=group[0];path.ellipse(d.x,d.y,2.6,4.5,Math.atan2(-d.vx,d.vy),0,Math.PI*2);}
- else{const sides=group.map((d,i)=>{const a=group[Math.max(0,i-1)],b=group[Math.min(group.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1;// Jet starts broader at the lip, then contracts as gravity accelerates the water.
- const speed=Math.hypot(d.vx||38,d.vy||65);
- const w=clamp(7.2*Math.sqrt(76/Math.max(76,speed)),3.25,7.2)+.28*Math.sin((d.id??i)*.19);return [{x:d.x-dy/len*w,y:d.y+dx/len*w},{x:d.x+dy/len*w,y:d.y-dx/len*w}];});const outline=sides.map(v=>v[0]).concat(sides.map(v=>v[1]).reverse());const q=smoothRibbon(outline);path.addPath(q);}
- const top=Math.min(...group.map(d=>d.y))-5,bottom=Math.max(...group.map(d=>d.y))+5;
- paint(path,p,top,bottom,{x:0,y:0},.55);
- if(group.length>2){
-   ctx.save();ctx.clip(path);ctx.strokeStyle=p.glaze;ctx.lineCap='round';
-   // Broken, tapered pigment highlights, not a continuous plastic-looking specular line.
-   for(let i=1;i<group.length-1;i+=4){const a=group[i],b=group[Math.min(i+2,group.length-1)],seed=a.id??i;ctx.globalAlpha=.17+.13*hash01(seed,3,9);ctx.lineWidth=1.4+hash01(seed,7,2)*1.3;ctx.beginPath();ctx.moveTo(a.x-1,a.y);ctx.quadraticCurveTo((a.x+b.x)/2-1.5,(a.y+b.y)/2,b.x-.8,b.y);ctx.stroke();}
-   ctx.restore();
- }
- }
-}
+// END_CANONICAL_GLASS_GEOMETRY
 function splash(t,x,y,kind){t.splashes.push({x,y,age:0,kind,u:kind==='catch'?(x-glass(t.t+t.settle).x)/glass(t.t+t.settle).width:0});if(t.splashes.length>36)t.splashes.shift();}
-function paintSplashes(t,p){if(reduced.matches)return;for(const s of t.splashes){const k=s.age/.42;ctx.save();ctx.globalAlpha=(1-k)*.5;ctx.strokeStyle=p.dark;ctx.fillStyle=p.light;ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(s.x,s.y,3+k*12,1+k*3,0,0,Math.PI*2);ctx.stroke();for(let i=0;i<3;i++){const dx=(i-1)*(3+12*k),dy=-Math.sin(k*Math.PI)*(s.kind==='catch'?9:6);ctx.beginPath();ctx.ellipse(s.x+dx,s.y+dy,1.4,2.2,.4*(i-1),0,Math.PI*2);ctx.fill();}ctx.restore();}}
+// END_CANONICAL_SPLASH
 
 function ensureAsset(img){const url=img?.getAttribute?.('data-src');if(url&&!img.getAttribute('src'))img.setAttribute('src',url);return img;}
 function sprite(id,x,y,w,h){const img=ensureAsset(assetRefs['asset-'+id]||$('asset-'+id));if(img?.complete&&img.naturalWidth>0){const source=experimentalLuminous()&&/^(bottle|glass)(-|$)/.test(id)?nightGlassSprite(img):img;ctx.drawImage(source,x,y,w,h);return true;}return false;}
@@ -777,22 +689,6 @@ function paintEllipticalSurface(g,geo,player){
  ctx.restore();
 }
 function paintGlassFront(g){const c=glassCalibration(g);ctx.save();ctx.strokeStyle='#a5a2b2';ctx.globalAlpha=.58;ctx.lineWidth=.9;ctx.beginPath();ctx.ellipse(g.x,c.rimCy,exteriorRadius(g,c.rimCy),c.rimRy,0,0,Math.PI);ctx.stroke();ctx.restore();}
-function streamPoints(t,g){
- const external=t.drops.slice();
- // A virtual rendering endpoint joins the newest emitted drop to the mouth. It carries no volume.
- if(t.pouring&&t.water&&external.length){const p=external.at(-1),m=mouth(t);if(p.burst===t.burst&&Math.hypot(p.x-m.x,p.y-m.y)<25)external.push({id:p.id+1,burst:p.burst,x:m.x,y:m.y,vx:38,vy:65});}
- const internal=t.inside.map(d=>({id:d.id,burst:d.burst,inside:true,x:g.x+clamp(d.u*g.width,-glassHalfWidth(g,d.y)*.94,glassHalfWidth(g,d.y)*.94),y:d.y,vx:0,vy:d.vy})).sort((a,b)=>(a.id??0)-(b.id??0));
- return {external,internal};
-}
-function joinedStreamPoints(t,g){
- const {external,internal}=streamPoints(t,g),surface=glassPlane(g,t.caught),incoming=internal.slice();
- // Extend an already accepted droplet to the water surface for rendering only.
- // Do not reuse an existing emission ID or fabricate a connection to a miss.
- if(incoming.length){const first=incoming[0];if(surface-first.y>0&&surface-first.y<26&&!external.some(d=>d.id===first.id-1))incoming.unshift({...first,id:first.id-1,y:surface+1});}
- return [...incoming,...external].sort((a,b)=>(a.id??0)-(b.id??0));
-}
-// Small deterministic impact waves, clipped to the actual glass interior.
-function surfaceImpact(t){return reduced.matches?0:Math.min(3,t.splashes.filter(s=>s.kind==='catch').reduce((v,s)=>v+Math.exp(-s.age*9)*Math.sin(s.age*32)*.65,0));}
 // Preserve the approved wash's aspect ratio, fade its edges into the page,
 // and cache the paper layer so no background noise changes from frame to frame.
 let paperCache=null,paperCacheKey='';
@@ -852,17 +748,6 @@ function configureCanvas(){
  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;lastRenderKey='';wakeFrame();
 }
 function drawGlassSprite(g){const p=profileFor(g);if(!p)return sprite('glass',g.x-g.width/2,RIM-GLASS_H*.155,g.width,GLASS_H);const w=g.width*p.scale;return sprite('glass-'+g.style,g.x-w/2,RIM-p.h*p.top,w,p.h);}
-function luminousImpact(t,g,p){
- if(!t.caught)return;
- const blue=p===pigments[0],rgb=blue?'26,255,217':'255,173,52',surface=glassPlane(g,t.caught);
- ctx.save();ctx.clip(polygon(glassShape(g)));
- for(const s of t.splashes.filter(s=>s.kind==='catch')){
-  const k=clamp(s.age/.42,0,1),x=g.x+clamp(s.u??0,-.35,.35)*g.width,r=5+k*18,halo=ctx.createRadialGradient(x,surface,0,x,surface,r);
-  halo.addColorStop(0,'rgba('+rgb+',1)');halo.addColorStop(.4,'rgba('+rgb+',.55)');halo.addColorStop(1,'rgba('+rgb+',0)');
-  ctx.globalAlpha=(1-k)*.9;ctx.fillStyle=halo;ctx.fillRect(x-r,surface-r,r*2,r*2);
- }
- ctx.restore();
-}
 function revealProgress(){if(reduced.matches||state.finished)return 1;const x=clamp((performance.now()-revealStarted-160)/620,0,1);return 1-(1-x)**3;}
 // Stand on the same surface as the glass. Lift and rotate the existing painted sprite on pour.
 function glassTableY(g){const p=profileFor(g);return p?RIM+p.h*(1-p.top):RIM+GLASS_H*.845;}
@@ -1334,21 +1219,6 @@ function glassSurfaceGeometry(poly,ratio,surface,q){
   else if(Math.abs(a.y-y)>=.001)outline.push(a);
  }
  return {y,min,max,center,slope:0,wet:outline.length>=3?outline:wet,surfacePoints};
-}
-function surfaceYAt(geo,x){
- const pts=geo?.surfacePoints;if(!pts?.length)return geo?.y;
- const f=clamp((x-geo.min)/Math.max(.001,geo.max-geo.min),0,1)*(pts.length-1),i=Math.min(pts.length-2,Math.floor(f));
- return pts[i].y+(pts[i+1].y-pts[i].y)*(f-i);
-}
-function paintSurfaceTransmission(geo,material,luminous){
- const points=geo.surfacePoints;if(!points?.length)return;
- // Colored translucent band follows the exact mask; no white contour.
- for(let j=0;j<3;j++){
-  const depth=j*1.15,band=new Path2D();
-  points.forEach((p,i)=>i?band.lineTo(p.x,p.y+depth):band.moveTo(p.x,p.y+depth));
-  points.slice().reverse().forEach(p=>band.lineTo(p.x,p.y+depth+1.25));band.closePath();
-  ctx.globalAlpha=(luminous?[.30,.16,.07]:[.24,.13,.07])[j];ctx.fillStyle=luminous?material.light:material.edge;ctx.fill(band);
- }
 }
 // Fixed wet tracks on the actual exterior, not the interior fill profile.
 function paintSpillPool(g,amount,side,player=state.turn.player,reveal=false,front=true,film=null){
