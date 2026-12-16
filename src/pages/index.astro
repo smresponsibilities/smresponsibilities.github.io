@@ -536,8 +536,8 @@ const projects = [
   </dialog>
 
   <dialog id="submission-dialog" aria-labelledby="submission-heading">
-    <div class="dialog-heading"><div><span class="eyebrow">Public Roster</span><h2 id="submission-heading">Add Your Pokémon</h2></div><button class="close-button" id="close-submission" type="button" aria-label="Close submission form" data-tooltip="Close the roster form">×</button></div>
-    <p class="dialog-copy">Fill your dex entry. Please don't use AI as I will be stringent in reviewing. Submitting opens a GitHub issue. After review, the roster workflow creates the pull request.</p>
+    <div class="dialog-heading" data-nosnippet><div><span class="eyebrow">Public Roster</span><h2 id="submission-heading">Add Your Pokémon</h2></div><button class="close-button" id="close-submission" type="button" aria-label="Close submission form" data-tooltip="Close the roster form">×</button></div>
+    <p class="dialog-copy"><span data-nosnippet>Fill your dex entry. Please don't use AI as I will be stringent in reviewing. Submitting opens a GitHub issue. After review, the roster workflow creates the pull request.</span></p>
     <form
       id="submission-form"
       toolname="submitRosterEntry"
@@ -545,6 +545,7 @@ const projects = [
       action="https://github.com/smresponsibilities/smresponsibilities.github.io/issues/new"
       method="GET"
     >
+      <div data-nosnippet class="submission-snippet-content" style="display:contents">
       <div class="field-grid">
         <label for="submission-github">GitHub Username <input id="submission-github" name="github" type="text" required maxlength="39" autocomplete="off" spellcheck="false" placeholder="SM" pattern="[A-Za-z0-9](?:[A-Za-z0-9\-]{0,37}[A-Za-z0-9])?" toolparamdescription="GitHub username without @ symbol (required)" /><span class="field-hint">Your GitHub handle. No @ symbol.</span></label>
         <label for="submission-species">Species <input id="submission-species" name="species" type="text" required maxlength="24" autocomplete="off" placeholder="Builder Pokémon" toolparamdescription="Role-like Pokémon species title (max 24 characters, required)" /><span class="field-hint">A short role-like Pokémon species.</span></label>
@@ -590,6 +591,7 @@ const projects = [
       <label for="submission-fact">Fact / Tip <input id="submission-fact" name="fact" type="text" maxlength="100" autocomplete="off" placeholder="Optional short fact about you like I like paneer" toolparamdescription="Optional short personal fact or tip, 100 characters max" /><span class="field-hint">Optional. 100 characters max.</span></label>
       <div class="form-actions"><button class="secondary-button" id="cancel-submission" type="button" data-tooltip="Close without opening an issue">Cancel</button><button class="submit-button" type="submit" data-tooltip="Open a prefilled GitHub issue for review">Open GitHub Issue</button></div>
       <p id="submission-status" class="form-status" aria-live="polite"></p>
+    </div>
     </form>
   </dialog>
 
