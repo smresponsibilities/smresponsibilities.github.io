@@ -26,6 +26,17 @@ export class GemBluffRoom extends DurableObject{
     a.seat=seat;w.serializeAttachment(a);this.broadcast();return
    }
    if(m.type==='sync'){this.send(w,this.room.snapshot(a.seat,this.connected()));return}
+   if(m.type==='reaction'){
+    const d=this.room.data;
+    if(d.match.phase!=='reveal'||m.epoch!==d.epoch||m.round!==d.match.round||!this.connected().every(Boolean))return;
+    if(now-(a.lastReaction??0)<750)return;
+    const emoji=typeof m.emoji==='string'&&['🎉','😮','👏','🔥','😂','😭','😏','💎','👀','💀'].includes(m.emoji)?m.emoji:null;
+    const comment=typeof m.comment==='string'?m.comment.trim().slice(0,120):'';
+    if(Boolean(emoji)===Boolean(comment))return;
+    a.lastReaction=now;w.serializeAttachment(a);
+    for(const peer of this.peers())if(peer!==w)this.send(peer,{type:'reaction',epoch:d.epoch,round:d.match.round,seat:a.seat,emoji,comment});
+    return;
+   }
    const base=this.room.data.match.revision,next=new GemRoom(this.room.data);next.command(a.seat,m,this.connected(),now);
    await this.commit(next);this.broadcast(m.type==='call'?base:null)
   }catch(e){this.send(w,{type:'error',seq:Number.isSafeInteger(m.seq)?m.seq:null,message:'Command rejected'});if(a.seat===null)w.close(1008,'Authentication rejected');else this.send(w,this.room.snapshot(a.seat,this.connected()))}
