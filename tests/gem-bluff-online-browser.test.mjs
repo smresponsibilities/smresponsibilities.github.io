@@ -13,7 +13,7 @@ const http=createServer(async(req,res)=>{
   if(!/^(?:assets\/)?[a-z0-9.-]+$/.test(path))throw Error('invalid path');
   let body=await readFile(resolve(root,path));
   if(path==='index.html')body=isolateGemBluffHtml(body.toString(),'wss://test.example');
-  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':path.endsWith('.woff2')?'font/woff2':'text/html');res.end(body);
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':path.endsWith('.ttf')?'font/ttf':path.endsWith('.woff2')?'font/woff2':'text/html');res.end(body);
  }catch{res.statusCode=404;res.end()}
 });
 await new Promise(r=>http.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+http.address().port;
