@@ -331,3 +331,15 @@ test('hidden surface reset retains all film arrays and clears private residuals 
   return surfaceVisual===original&&surfaceVisual.film===film&&arrays.every((a,i)=>a===[film.rim,film.body,film.wet,film.weights,film.land][i]&&a.every(v=>v===0))&&surfaceVisual.key===''&&surfaceVisual.pool===0&&surfaceVisual.pending===0;
  })()`),true);
 });
+
+ test('idle scheduler stops settled frames but keeps active pours, pending network stops and interpolation alive',()=>{
+ const run=harness();
+ assert.equal(run('needsFrame(1000)'),false);run('start()');assert.equal(run('needsFrame(1000)'),false);
+ run('setPour(true)');assert.equal(run('needsFrame(1000)'),true);
+ run('step(STEP);setPour(false)');assert.equal(run('needsFrame(1000)'),true);
+ run('for(let i=0;i<150;i++)step(STEP)');assert.equal(run('needsFrame(1000)'),false);
+ run('online.active=true;online.seat=state.turn.player;online.connected=[true,true];online.socket={readyState:1};online.pour=false;online.lastInput=""');assert.equal(run('needsFrame(1000)'),true);
+ run('online.lastInput=JSON.stringify({type:"input",pour:false})');assert.equal(run('needsFrame(1000)'),false);
+ run('online.pour=true');assert.equal(run('needsFrame(1000)'),true);
+ run('document.hidden=true');assert.equal(run('needsFrame(1000)'),false);
+});
