@@ -32,11 +32,15 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
+ const socket=html.match(/<meta name="pour-duel-socket" content="([^"]*)"/i)?.[1] ?? null;
+ assert.equal(socket,'','Pour Duel must not advertise online rooms without a configured socket.');
+ assert.doesNotMatch(html,/private room invitation|play online|online multiplayer/i);
+ assert.match(html,/Online rooms are not configured in this build/i);
  const title=html.match(/<title>([^<]+)<\/title>/)[1];
  assert.match(d,/fill the cup game/i);
  assert.match(d,/private turns/i);
  assert.match(d,/3, 5, 7 or 9 rounds/);
- assert.match(d,/one phone or online/i);
+ assert.match(d,/one phone or tablet/i);
  assert.ok(d.length>=110&&d.length<=160);
  for(const [attr,key] of [['property','og:description'],['name','twitter:description']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],d);
  for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],title);
