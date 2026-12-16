@@ -8,6 +8,7 @@ on:
       - 'scripts/test-pour-duel-browser.mjs'
       - 'scripts/capture-pour-duel.mjs'
       - 'scripts/generate-pour-duel-og.mjs'
+      - 'scripts/optimize-pour-duel-og.mjs'
       - 'server/pour-duel/**'
       - 'tests/pour-duel-rooms.test.mjs'
       - 'tests/pour-duel-stress.test.mjs'

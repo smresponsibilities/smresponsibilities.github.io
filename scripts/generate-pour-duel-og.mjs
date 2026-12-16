@@ -3,6 +3,7 @@ import {chromium} from 'playwright-core';
 import {readFile,readdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import assert from 'node:assert/strict';
+import {optimizeSocialPng} from './optimize-pour-duel-og.mjs';
 const root=resolve('public'),assetDir=resolve(root,'pour-duel/assets');
 const entry='restoreLocal();requestAnimationFrame(frame);';
 let html=await readFile(resolve(root,'water-pouring-game/index.html'),'utf8');
@@ -26,6 +27,7 @@ try{
  await page.setContent('<!doctype html><html><head><style>*{box-sizing:border-box}body{margin:0;background:#fcf6eb;color:#352e31;font-family:Georgia,serif}main{width:1200px;height:630px;padding:35px 40px;overflow:hidden}h1{font-size:60px;font-weight:400;margin:0;line-height:1.1}p{font:400 23px system-ui,sans-serif;margin:8px 0 21px;color:#635652}.views{display:flex;gap:20px}.view{width:550px}.view img{width:550px;height:412px;display:block;object-fit:contain;border:1px solid #d9cbbd;border-radius:10px}.label{font:600 17px system-ui,sans-serif;margin-top:9px;color:#504742}footer{position:absolute;bottom:22px;right:40px;font:500 16px system-ui,sans-serif;color:#635652}</style></head><body><main><h1>Pour Duel · Fill the Cup</h1><p>Two players. Private pours. Closest to full wins.</p><div class="views"><div class="view"><img src="'+a+'"><div class="label">Pour privately</div></div><div class="view"><img src="'+b+'"><div class="label">Reveal together</div></div></div><footer>shivammahajan.com/water-pouring-game/</footer></main></body></html>',{waitUntil:'load'});
  await page.evaluate(()=>document.fonts.ready);
  const png=await page.screenshot({animations:'disabled',type:'png'});assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
- await writeFile(resolve(assetDir,'pour-duel-og-1200x630.png'),png);
- console.log('Generated actual game social card: '+png.length+' bytes, 1200x630');
+ const optimized=optimizeSocialPng(png);
+ await writeFile(resolve(assetDir,'pour-duel-og-1200x630.png'),optimized.png);
+ console.log('Generated actual game social card, 1200x630: '+JSON.stringify(optimized.report));
 }finally{await browser.close();}

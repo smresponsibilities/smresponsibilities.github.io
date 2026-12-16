@@ -1,6 +1,7 @@
 import {readFileSync,existsSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {decodeSocialPng} from './optimize-pour-duel-og.mjs';
 
 const url='https://shivammahajan.com/water-pouring-game/';
 const path='dist/water-pouring-game/index.html';
@@ -53,7 +54,7 @@ test('actual game sharing preview and schema point to a valid 1200x630 PNG',()=>
  const image='https://shivammahajan.com/pour-duel/assets/pour-duel-og-1200x630.png';
  for(const [attr,key] of [['property','og:image'],['name','twitter:image']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+image+'">'));
  assert.ok(html.includes('Pour Duel two-player watercolor bottle and glass pouring game'));
- const png=readFileSync('dist'+new URL(image).pathname);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);
+ const png=readFileSync('dist'+new URL(image).pathname);assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),1200);assert.equal(png.readUInt32BE(20),630);assert.ok(png.length<180000);const decoded=decodeSocialPng(png);assert.deepEqual([decoded.width,decoded.height],[1200,630]);
  const game=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].find(x=>Array.isArray(x['@type'])&&x['@type'].includes('VideoGame'));
  assert.equal(game.image,image);assert.equal(game.screenshot,image);assert.ok(!game.aggregateRating);
  assert.match(html,/<h1>Pour Duel — Fill the Cup Game for 2 Players<\/h1>/);
