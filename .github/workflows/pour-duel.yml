@@ -39,6 +39,15 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/pour-duel.test.mjs tests/pour-duel-rooms.test.mjs tests/pour-duel-stress.test.mjs
+      - name: Verify generated server physics and report obsolete asset references
+        run: |
+          node server/pour-duel/generate-physics.mjs
+          git diff --exit-code server/pour-duel/physics.mjs
+          mkdir -p artifacts/pour-duel
+          for name in arena bottle cover glass icon; do
+            echo "=== $name.svg ==="
+            git grep -n -F "pour-duel/assets/$name.svg" -- . ':!docs/**' || test "$?" -eq 1
+          done > artifacts/pour-duel/legacy-svg-references.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -60,6 +69,7 @@ jobs:
             src/pages/projects/index.astro
             public/robots.txt
             public/peony-gold-1200x630.png
+            artifacts/pour-duel/legacy-svg-references.txt
           include-hidden-files: true
           if-no-files-found: error
   built-seo:
@@ -88,8 +98,12 @@ jobs:
       - run: npm ci
       - run: npx playwright-core install --with-deps ${{ matrix.engine }}
       - name: Fetch exact pre-change visual baseline
-        run: git fetch --no-tags --depth=1 origin df605244acf984f33e5f5d468357bc762f351f3e
+        run: |
+          git fetch --no-tags --depth=1 origin df605244acf984f33e5f5d468357bc762f351f3e
+          git fetch --no-tags --depth=1 origin 5bae7229ea5fb0fea2f6a880b69546bec291e1b7
       - run: node scripts/capture-pour-duel.mjs ${{ matrix.engine }}
+        env:
+          POUR_DUEL_BASELINE_REF: ${{ github.head_ref == 'feat/pour-duel-phase2-cleanup-20261216' && '5bae7229ea5fb0fea2f6a880b69546bec291e1b7' || 'df605244acf984f33e5f5d468357bc762f351f3e' }}
       - run: node scripts/test-pour-duel-browser.mjs ${{ matrix.engine }}
       - uses: actions/upload-artifact@v4
         if: always()
