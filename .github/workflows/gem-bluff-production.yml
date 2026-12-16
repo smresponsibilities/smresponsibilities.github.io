@@ -6,6 +6,11 @@ on:
         description: Optional expected live Gem Bluff version UUID (normally leave blank)
         required: false
         type: string
+      use_legacy_credentials:
+        description: Allow the existing CLOUDFARE account/token pair if dedicated Gem Bluff secrets are absent
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 concurrency:
@@ -43,19 +48,32 @@ jobs:
           PY
           node tests/gem-bluff.test.mjs
           node tests/gem-bluff-transport.test.mjs
+          node tests/gem-bluff-deploy-credentials.test.mjs
       - run: npm ci
       - name: Check live health, verify rollback version, deploy and verify
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.GEM_BLUFF_CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.GEM_BLUFF_CLOUDFLARE_ACCOUNT_ID }}
+          GEM_TOKEN: ${{ secrets.GEM_BLUFF_CLOUDFLARE_API_TOKEN }}
+          GEM_ACCOUNT: ${{ secrets.GEM_BLUFF_CLOUDFLARE_ACCOUNT_ID }}
+          LEGACY_TOKEN: ${{ secrets.CLOUDFARE_API_TOKEN }}
+          LEGACY_ACCOUNT: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
+          USE_LEGACY_CREDENTIALS: ${{ inputs.use_legacy_credentials }}
           EXPECTED_VERSION: ${{ inputs.current_version }}
           WRANGLER_SEND_METRICS: 'false'
         shell: bash
         run: |
           die() { printf '::error::%s\n' "$*" >&2; exit 1; }
           uuid='^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
-          test -n "$CLOUDFLARE_API_TOKEN" || die "GEM_BLUFF_CLOUDFLARE_API_TOKEN is missing from the protected environment."
-          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]] || die "GEM_BLUFF_CLOUDFLARE_ACCOUNT_ID is missing or malformed."
+          if [[ -n "$GEM_TOKEN" || -n "$GEM_ACCOUNT" ]]; then
+            [[ -n "$GEM_TOKEN" && -n "$GEM_ACCOUNT" ]] || die "The dedicated Gem Bluff credentials are incomplete. Set both dedicated secrets or remove both to use the existing CLOUDFARE pair."
+            export CLOUDFLARE_API_TOKEN="$GEM_TOKEN" CLOUDFLARE_ACCOUNT_ID="$GEM_ACCOUNT"
+          elif [[ "$USE_LEGACY_CREDENTIALS" == true ]]; then
+            [[ -n "$LEGACY_TOKEN" && -n "$LEGACY_ACCOUNT" ]] || die "Set both dedicated Gem Bluff credentials or both CLOUDFARE_API_TOKEN and CLOUDFARE_ACCOUNT_ID."
+            export CLOUDFLARE_API_TOKEN="$LEGACY_TOKEN" CLOUDFLARE_ACCOUNT_ID="$LEGACY_ACCOUNT"
+          else
+            die "Dedicated Gem Bluff secrets are absent. Set both, or explicitly enable use_legacy_credentials for this run."
+          fi
+          unset GEM_TOKEN GEM_ACCOUNT LEGACY_TOKEN LEGACY_ACCOUNT
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]] || die "The selected Cloudflare account ID is malformed."
           [[ -z "$EXPECTED_VERSION" || "$EXPECTED_VERSION" =~ $uuid ]] || die "The optional expected version is not a lowercase UUID."
           gem=https://gem-bluff-rooms.peetal.workers.dev/health
           pour=https://pour-duel-rooms.peetal.workers.dev/health
