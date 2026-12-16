@@ -670,3 +670,29 @@ button.primary:disabled { opacity:1; background:#e4d6c6; border-color:#bdad9b; c
 .palette button:focus-visible { outline:3px solid #ad3f2b; outline-offset:2px; }
 .palette button:disabled { opacity:.7; }
 @media (max-width:400px) { .palette button { font-size:13px; min-height:72px; } .palette button .bead { --gem-size:39px; } }
+
+/* Setup and building share the same compact game-kit hierarchy. */
+:root { --heading:'Bricolage Grotesque',sans-serif; }
+h2,.setup-controls h2,.callheading h2 { font:750 clamp(30px,3.3vw,43px)/1.04 var(--heading); letter-spacing:-.035em; }
+.demo-heading h2 { font:750 clamp(34px,4.6vw,55px)/1.02 var(--heading); letter-spacing:-.04em; }
+.privacy-cover strong { font-family:var(--body); }
+.setup-kicker { color:#a43d2a; font:700 10px/1.2 var(--mono); letter-spacing:.06em; margin:0 0 7px; }
+.setup-controls h2 { font-size:clamp(26px,3vw,34px); }
+.modepick { margin-block:14px; }
+.modepick button { font-size:14px; }
+.modepick small { font:600 12px/1.2 var(--body); text-transform:none; letter-spacing:0; }
+.setup-controls #start { margin-top:2px; }
+.rulepick button { min-height:44px; }
+.build h2 { margin-bottom:8px; }
+.build > .muted { max-width:42ch; line-height:1.5; }
+.buildspace { margin-top:14px; }
+.picklist { gap:0; background:#e9ddc8; border:1px solid #b49d7c; }
+.picklist button { min-height:48px; border:0; border-bottom:1px solid #c9baa2; background:transparent; font-size:13px; }
+.picklist button:last-child { border-bottom:0; }
+.picklist button:enabled:hover { background:#f9f2e4; }
+.picklist button:focus-visible { position:relative; z-index:1; }
+.build #lock { margin-top:14px; }
+.actions { margin:12px 0 0; }
+.finish h2 { font:750 clamp(38px,5vw,64px)/1 var(--heading); letter-spacing:-.04em; }
+@media (max-width:760px) { .modepick button { min-height:62px; } .modepick small { font-size:11px; } }
+@media (max-width:400px) { .setup-controls h2 { font-size:26px; } .modepick button { font-size:13px; } .modepick small { font-size:11px; } .demo-heading h2 { font-size:34px; } }
