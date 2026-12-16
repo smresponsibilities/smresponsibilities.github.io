@@ -64,14 +64,14 @@
           <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
           <button data-mode="solo" aria-pressed="false">Solo<small>Computer</small></button>
         </div>
-        <select id="mode" hidden aria-label="Mode">
+        <div hidden data-nosnippet><select id="mode" hidden aria-label="Mode">
           <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
-        </select>
+        </select></div>
         <div class="rulepick" role="group" aria-label="Rules">
           <button data-rule="false" aria-pressed="true">Free Bluff</button>
           <button data-rule="true" aria-pressed="false">Balanced Duel</button>
         </div>
-        <select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select>
+        <div hidden data-nosnippet><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select></div>
         <p id="rule-note" class="muted">Any arrangement, including a single-color row.</p>
         <details class="advanced">
           <summary>Game settings <span id="settings-summary">15 gems · 6 colors</span></summary>
@@ -113,6 +113,6 @@
       <p>Yes. Choose Online and create a room, then share the invitation link or room code. Choose Pass &amp; play to share one device, or Solo to play against the computer.</p>
     </details>
   </section>
-  <a href="/">SM’S DEX</a>
+  <a href="/water-pouring-game/">Play Pour Duel, a two-player water pouring game</a> · <a href="/">SM’S DEX</a>
 </footer>
 </main><script type="module" src="app.mjs"></script></body></html>
