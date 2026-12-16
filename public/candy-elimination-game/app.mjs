@@ -4,11 +4,98 @@ import {builder,play,reveal,tower} from './tower.mjs';
 const screen=document.querySelector('#screen'),$=s=>screen.querySelector(s);
 const setupTemplate=document.createElement('template');setupTemplate.innerHTML=screen.innerHTML;
 let match=null,mode='local',custom=true,difficulty='medium',timer=0;
-function settings(){clearTimeout(timer);match=null;if(!$('#mode'))screen.replaceChildren(setupTemplate.content.cloneNode(true));
- const ruleSync=()=>{const balanced=$('#balanced').value==='true';screen.querySelectorAll('[data-rule]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.rule===String(balanced))));$('#rule-note').textContent=balanced?'Fixed color quotas, differing by at most one. More varied play.':'Any arrangement, including a single-color row.'};screen.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>{$('#balanced').value=b.dataset.rule;ruleSync()});const sync=()=>{$('#balanced').value=$('#mode').value==='solo'?'true':'false';ruleSync();screen.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===$('#mode').value)));$('#difficulty-label').hidden=$('#mode').value!=='solo';const isOnline=$('#mode').value==='online';$('#join-home').hidden=!isOnline;$('#start').textContent=isOnline?'Create online room':'Start game'};screen.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{$('#mode').value=b.dataset.mode;sync()});$('#mode').onchange=sync;ruleSync();$('#join').onclick=()=>{const code=$('#roomcode').value.trim().toUpperCase();if(!/^[A-Z2-9]{10}$/.test(code)){$('#join-note').textContent='Enter a valid ten-character room code.';return}online({screen,custom:true,onExit:settings,initialAction:'join',initialRoom:code})};$('#start').onclick=()=>{mode=$('#mode').value;custom=$('#custom').value==='true';difficulty=$('#difficulty').value;const info=$('#visible').value;match=newMatch({length:+$('#length').value,colors:+$('#colors').value,bestOf:+$('#bestOf').value,balanced:$('#balanced').value==='true',visible:info==='true',silent:info==='silent'});if(mode==='online'){online({screen,options:match.options,custom,onExit:settings,initialAction:'create'});return}startRound()}}
-function privateStep(p,action,label='Take the device'){screen.innerHTML='<div class="handoff"><div class="eyebrow">PLAYER '+(p+1)+'</div><h2>'+label+'</h2><p class="muted">Make sure your rival is looking away.</p><button class="primary" id="continue">Ready</button></div>';$('#continue').onclick=action}
+function settings() {
+  clearTimeout(timer);
+  match = null;
+  if (!$('#mode')) screen.replaceChildren(setupTemplate.content.cloneNode(true));
+
+  const modeField = $('#mode');
+  const onlineConfigured = /^wss:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(document.querySelector('meta[name="gem-bluff-worker"]')?.content ?? '');
+  if (!onlineConfigured) {
+    $('[data-mode="online"]').hidden = true;
+    modeField.value = 'local';
+  }
+  const ruleField = $('#balanced');
+  const lengthField = $('#length');
+  const colorsField = $('#colors');
+  const roomCode = $('#roomcode');
+  const joinNote = $('#join-note');
+  const modeButtons = screen.querySelectorAll('[data-mode]');
+  const ruleButtons = screen.querySelectorAll('[data-rule]');
+  const start = $('#start');
+
+  function syncRules() {
+    const balanced = ruleField.value === 'true';
+    ruleButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.rule === ruleField.value)));
+    $('#rule-note').textContent = balanced ? 'Every color has a fixed quota.' : 'Any arrangement, including a single-color row.';
+  }
+
+  function syncMode() {
+    const solo = modeField.value === 'solo';
+    const isOnline = modeField.value === 'online';
+    ruleField.value = String(solo);
+    syncRules();
+    modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === modeField.value)));
+    $('#difficulty-label').hidden = !solo;
+    $('#join-home').hidden = !isOnline;
+    start.textContent = isOnline ? 'Start online duel' : 'Start duel';
+  }
+
+  function syncSettingsSummary() {
+    $('#settings-summary').textContent = lengthField.value + ' gems · ' + colorsField.value + ' colors';
+  }
+
+  for (const button of ruleButtons) {
+    button.onclick = () => {
+      ruleField.value = button.dataset.rule;
+      syncRules();
+    };
+  }
+  for (const button of modeButtons) {
+    button.onclick = () => {
+      modeField.value = button.dataset.mode;
+      syncMode();
+    };
+  }
+  modeField.onchange = syncMode;
+  lengthField.onchange = syncSettingsSummary;
+  colorsField.onchange = syncSettingsSummary;
+  roomCode.oninput = () => { joinNote.textContent = ''; };
+  $('.join-form').onsubmit = event => {
+    event.preventDefault();
+    const code = roomCode.value.trim().toUpperCase();
+    if (!/^[A-Z2-9]{10}$/.test(code)) {
+      joinNote.textContent = 'Enter a valid ten-character room code.';
+      roomCode.focus();
+      return;
+    }
+    online({screen, custom: true, onExit: settings, initialAction: 'join', initialRoom: code});
+  };
+  start.onclick = () => {
+    mode = modeField.value;
+    custom = $('#custom').value === 'true';
+    difficulty = $('#difficulty').value;
+    const info = $('#visible').value;
+    match = newMatch({
+      length: Number(lengthField.value),
+      colors: Number(colorsField.value),
+      bestOf: Number($('#bestOf').value),
+      balanced: ruleField.value === 'true',
+      visible: info === 'true',
+      silent: info === 'silent',
+    });
+    if (mode === 'online') {
+      online({screen, options: match.options, custom, onExit: settings, initialAction: 'create'});
+      return;
+    }
+    startRound();
+  };
+  syncMode();
+}
+
+function privateStep(p,action,label='Take the device'){screen.innerHTML='<div class="handoff"><div class="eyebrow">PLAYER '+(p+1)+'</div><h2>'+label+'</h2><p class="muted">Make sure your rival is looking away.</p><button class="primary" id="continue">Ready</button></div>';$('#continue').onclick=action;$('#continue').focus()}
 function startRound(){if(!custom){setRow(match,0,randomRow(match.options));setRow(match,1,randomRow(match.options));render();return}const edit=p=>builder(screen,match.options,row=>{setRow(match,p,row);if(p===0){if(mode==='solo'){setRow(match,1,randomRow(match.options));render()}else privateStep(1,()=>edit(1),'Build your tower')}else render()});if(mode==='local')privateStep(0,()=>edit(0),'Build your tower');else edit(0)}
 function render(){clearTimeout(timer);if(match.phase==='reveal'){reveal(screen,view(match,0),{seat:mode==='solo'?0:null,onExit:settings,onNext:()=>{if(seriesComplete(match))match=newMatch(match.options,1-(((match.starter??0)+match.round)%2));else nextRound(match);startRound()}});return}const seat=mode==='local'?match.turn:0,v=view(match,seat);
- play(screen,v,seat,{local:mode==='local',onCall:color=>{call(match,seat,color,v.revision);render()},onPeek:()=>privateStep(seat,()=>{screen.innerHTML='<h2>Your private tower</h2>'+tower(view(match,seat).own)+'<button class="primary" id="hide">Hide and return</button>';$('#hide').onclick=render})});
+ play(screen,v,seat,{local:mode==='local',onCall:color=>{call(match,seat,color,v.revision);render()},onPeek:()=>privateStep(seat,()=>{screen.innerHTML='<section class="handoff"><h2>Your private tower</h2><div class="private-tower">'+tower(view(match,seat).own,match.options.length)+'</div><button class="primary" id="hide">Hide and return</button></section>';$('#hide').onclick=render;$('#hide').focus()})});
  if(mode==='solo'&&match.turn===1)timer=setTimeout(()=>{if(match.phase==='playing'&&match.turn===1){call(match,1,choose(view(match,1),difficulty));render()}},350)}
 settings();if(/^#room=[A-Z2-9]{10}$/.test(location.hash)){online({screen,custom:true,onExit:settings,initialRoom:location.hash.slice(6)})}
