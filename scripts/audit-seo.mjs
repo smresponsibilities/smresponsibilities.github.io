@@ -202,6 +202,21 @@ if (!sitemapOrphans.length && !sitemapPaginated.length) {
   console.log(`✅ Sitemap contains only valid, reachable canonical URLs (0 errors).`);
 }
 
+// Decorative branding must not become eligible snippet text.
+const catalog = pagesByRoute.get('/projects/')?.html;
+if (!catalog) {
+  hasErrors = true;
+  console.error('Missing project catalog');
+} else {
+  const branding = [...catalog.matchAll(/<span\b([^>]*)>\s*(?:DESIGNED & (?:amp;)?BUILT BY SHIVAM MAHAJAN|SHIVAM MAHAJAN)\s*<\/span>/gi)];
+  for (const [, attrs] of branding) {
+    if (!/\bdata-nosnippet\b/.test(attrs) || !/\baria-hidden=["']true["']/.test(attrs)) {
+      hasErrors = true;
+      console.error('Project catalog contains unprotected decorative branding');
+    }
+  }
+}
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
