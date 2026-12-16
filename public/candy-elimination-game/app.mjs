@@ -90,6 +90,15 @@ function settings() {
     }
     startRound();
   };
+  const demo = $('.table-demo');
+  const tryCall = $('#try-call');
+  tryCall.hidden = false;
+  tryCall.onclick = () => {
+    const called = demo.classList.toggle('demo-called');
+    $('#demo-before-label').textContent = called ? 'Blue called' : 'Before calling blue';
+    tryCall.textContent = called ? 'Reset example' : 'Try calling blue';
+    $('#demo-status').textContent = called ? 'Blue and the red gem above it are gone. Yellow and green stay.' : 'Example tower reset.';
+  };
   syncMode();
 }
 

@@ -30,33 +30,6 @@
   </header>
   <section id="screen" aria-label="Game">
     <section class="setup setup-home">
-      <div class="table-demo">
-        <div class="demo-heading">
-          <h2>Clear their tower.</h2>
-          <p>Call a color to remove its first match and every gem above it.</p>
-        </div>
-        <div class="demo-board" aria-hidden="true">
-          <div class="demo-tray">
-            <span>Before calling blue</span>
-            <div class="demo-gems">
-              <i class="bead c0"></i>
-              <i class="bead c3 demo-match"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
-            </div>
-          </div>
-          <div class="demo-arrow">→</div>
-          <div class="demo-tray">
-            <span>After calling blue</span>
-            <div class="demo-gems">
-              <i class="demo-empty"></i>
-              <i class="demo-empty"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="setup-controls">
         <h3>Choose an opponent</h3>
         <div class="modepick" role="group" aria-label="Opponent">
@@ -67,6 +40,15 @@
         <select id="mode" hidden aria-label="Mode">
           <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
         </select>
+        <button id="start" class="primary">Start online duel</button>
+        <details id="join-home" class="join-home">
+          <summary>Join with a room code</summary>
+          <form class="join-form">
+          <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <button id="join" type="submit">Join duel</button>
+          <p id="join-note" class="muted" role="status"></p>
+          </form>
+        </details>
         <div class="rulepick" role="group" aria-label="Rules">
           <button data-rule="false" aria-pressed="true">Free Bluff</button>
           <button data-rule="true" aria-pressed="false">Balanced Duel</button>
@@ -84,15 +66,35 @@
             <label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
           </div>
         </details>
-        <button id="start" class="primary">Start online duel</button>
-        <details id="join-home" class="join-home">
-          <summary>Join with a room code</summary>
-          <form class="join-form">
-          <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-          <button id="join" type="submit">Join duel</button>
-          <p id="join-note" class="muted" role="status"></p>
-          </form>
-        </details>
+      </div>
+      <div class="table-demo">
+        <div class="demo-heading">
+          <h2>Clear their tower.</h2>
+          <p>Call a color to remove its first match and every gem above it.</p>
+        </div>
+        <div class="demo-board" aria-hidden="true">
+          <div class="demo-tray">
+            <span id="demo-before-label">Before calling blue</span>
+            <div class="demo-gems demo-before">
+              <i class="bead c0"></i>
+              <i class="bead c3 demo-match"></i>
+              <i class="bead c1"></i>
+              <i class="bead c2"></i>
+            </div>
+          </div>
+          <div class="demo-arrow">→</div>
+          <div class="demo-tray">
+            <span>After calling blue</span>
+            <div class="demo-gems">
+              <i class="demo-empty"></i>
+              <i class="demo-empty"></i>
+              <i class="bead c1"></i>
+              <i class="bead c2"></i>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="try-call" hidden>Try calling blue</button>
+        <p id="demo-status" class="sr-only" role="status"></p>
       </div>
     </section>
   </section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>

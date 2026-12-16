@@ -24,6 +24,11 @@ try{
  browser=await ({chromium,webkit})[engine].launch();
  const make=async(path='',storageState=undefined,reducedMotion='reduce')=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion,storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;if(!/^wss:\/\/test\.example\/room\/[A-Z2-9]{10}$/.test(String(url)))throw Error('Unexpected external WebSocket blocked');const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort('blockedbyclient'));await page.goto(origin+path);assert.equal(await page.locator('meta[name="gem-bluff-worker"]').getAttribute('content'),'wss://test.example');return {context,page,errors,frames}};
  const a=await make('',undefined,'no-preference');let b;
+ await a.page.setViewportSize({width:320,height:568});
+ const startBox=await a.page.locator('#start').boundingBox();
+ const joinBox=await a.page.locator('.join-home summary').boundingBox();
+ assert(startBox.y+startBox.height<568&&joinBox.y+joinBox.height<568);
+ await a.page.setViewportSize({width:390,height:844});
  const open=async(p)=>{assert.equal(await p.locator('[data-mode=online]').getAttribute('aria-pressed'),'true');await p.locator('.advanced summary').click();await p.locator('#length').selectOption('10');await p.locator('#start').click()};
  await open(a.page);await a.page.locator('#invite').waitFor();const code=new URL(a.page.url()).hash.slice(6);assert.match(code,/^[A-Z2-9]{10}$/);
  const invite=await a.page.locator('#invite-link').inputValue();
