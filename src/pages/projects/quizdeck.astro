@@ -34,6 +34,15 @@ const structuredData = {
     <p>The room state lives in a JavaScript object in the server process, so an active game is lost if that process restarts. To recover an in-progress game, I’d persist the room state and send a snapshot of the active question and score when the player rejoins.</p>
   </section>
   <section>
+    <h2>What the load-test figures mean</h2>
+    <p>The project README reports tests with up to 500 concurrent WebSocket clients, an average broadcast-to-render latency of 31 ms, and heap use below 80 MB during the stated 500-player run. Those figures describe the repository's reported test run; this case study does not claim that the same numbers have been reproduced on the current deployment.</p>
+    <p>For a useful comparison, a benchmark should record the runner hardware, client ramp-up, message rate, room size, duration, percentile latency and error count. An average alone can hide slow outliers. The <a href={`${repository}/blob/HEAD/README.md#performance--benchmark-results`}>README benchmark notes</a> are the starting evidence, not a substitute for publishing the full test setup.</p>
+  </section>
+  <section>
+    <h2>Scaling boundary</h2>
+    <p>The current room state is held in the server process. That makes room updates straightforward on one instance, but a process restart loses active rooms and multiple instances need shared state and coordinated socket delivery. Redis-backed room state and a Socket.IO adapter are sensible next steps; they are not described as implemented here.</p>
+  </section>
+  <section>
     <h2>Where this fits in my portfolio</h2>
     <p>My <a href="/blog/best-way-to-test-a-websocket-quiz/">WebSocket quiz test plan</a> covers room isolation, scoring and what to expect after a reconnect. For HTTP APIs, <a href="/projects/postie/">Postie</a> shows how I built a browser client to inspect requests and responses.</p>
   </section>

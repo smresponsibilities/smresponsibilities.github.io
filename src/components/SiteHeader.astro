@@ -34,6 +34,7 @@ const { showBio = true } = Astro.props;
       <a class={`nav-btn nav-btn-home ${currentPath === '/' ? 'is-active' : ''}`} href="/">Home</a>
       <a class={`nav-btn nav-btn-secondary ${(currentPath === '/projects' || currentPath.startsWith('/projects/')) ? 'is-active' : ''}`} href="/projects/">Projects</a>
       <a class={`nav-btn nav-btn-secondary ${(currentPath === '/games' || currentPath.startsWith('/games/')) ? 'is-active' : ''}`} href="/games/">Games</a>
+      <a class={`nav-btn nav-btn-secondary ${(currentPath === '/tools' || currentPath.startsWith('/tools/')) ? 'is-active' : ''}`} href="/tools/">Tools</a>
       <a class={`nav-btn nav-btn-secondary ${(currentPath === '/blog' || currentPath.startsWith('/blog/')) ? 'is-active' : ''}`} href="/blog/">Blog</a>
       <a class={`nav-btn nav-btn-resume ${currentPath.startsWith('/resume') ? 'is-active' : ''}`} data-resume href="/resume/" aria-current={currentPath === "/resume" ? "page" : undefined}>Resume</a>
       <a class="nav-btn nav-btn-secondary" href="mailto:shivammahajan.mail@gmail.com">Contact</a>
