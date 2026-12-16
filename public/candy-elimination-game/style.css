@@ -270,12 +270,6 @@ summary::-webkit-details-marker { display: none; }
   65% { opacity: 1; }
   100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(.7); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .gem-burst { display: none; }
-  .demo-before .bead:nth-child(-n+2) { transition: none; }
-  .build .slot .bead { animation: none; }
-  button:enabled:active { transform: none; }
-}
 .private-tower { margin-top: 18px; background: var(--paper); border-radius: 10px; padding: 10px; }
 .buildspace {
   display: grid;
@@ -491,4 +485,11 @@ footer > details > p, .guide-copy { max-width: 70ch; }
   .arena, .revealpair { gap: 4px; padding: 5px; }
   .arena { grid-template-columns: minmax(0, 1fr) 12px minmax(0, 1fr); }
   .arena .own, .arena .opponent, .revealpair > div { padding-inline: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gem-burst { display: none; }
+  .demo-before .bead:nth-child(-n+2) { transition: none; }
+  .build .slot .bead { animation: none; }
+  button:enabled:active { transform: none; }
 }
