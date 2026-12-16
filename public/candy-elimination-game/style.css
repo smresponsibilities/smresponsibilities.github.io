@@ -677,12 +677,6 @@ button.primary:disabled { opacity: 1; background: #353535; color: #bdbdbd; borde
 .finish.win h2 { color: #aad2ff; }
 .revealpair { border-color: var(--line); background: #202020; box-shadow: none; }
 .network-notice { background: #333; }
-@media (min-width: 761px) {
-  .finish { max-width: 850px; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 10px 18px; align-items: start; }
-  .reveal-stage { grid-column: 2; grid-row: 1 / span 2; }
-  .reactions { grid-column: 1; }
-  .result-actions { grid-column: 1 / -1; }
-}
 @media (max-width: 760px) {
   .setup-home { grid-template-areas: "controls" "demo"; }
 }
@@ -779,8 +773,8 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 }
 .reactions h3 { font: 750 17px/1.2 var(--display); }
 .reactions .muted { margin-top: 4px; }
-.reaction-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-.reaction-picks button { min-width: 44px; padding: 3px; font-size: 22px; }
+.reaction-picks { display: grid; grid-template-columns: repeat(auto-fit,minmax(max(44px,calc((100% - 24px) / 5)),1fr)); gap: 6px; margin: 10px 0; }
+.reaction-picks button { min-width: 44px; min-height: 44px; padding: 3px; border-radius: 10px; font-size: 22px; }
 .reaction-compose { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; margin-top: 5px; }
 .reaction-message { margin-top: 8px; overflow-wrap: anywhere; }
 .reaction-message:empty { display: none; }
@@ -806,25 +800,35 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
   .reaction-stage span { animation: none; font-size: 29px; margin: 7px; }
 }
 
-/* Result hierarchy and compact reaction tray. */
+/* Follow reading and focus order: outcome, towers/replay, reactions, then sharing. */
+.finish { display: grid; gap: 16px; }
+@media (min-width: 761px) {
+  .finish {
+    max-width: 850px;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+    gap: 16px 20px;
+    align-items: start;
+  }
+  .reactions, .result-actions { grid-column: 1 / -1; }
+  .reactions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; }
+  .reactions h3, .reactions .muted, .reaction-message { grid-column: 1 / -1; }
+  .reaction-form { align-self: center; }
+}
 .result-banner { display: grid; gap: 10px; }
 .result-banner h2, .result-banner #result-detail, .result-banner .result-call { margin: 0; }
-.result-banner #next { margin-top: 4px; }
+.result-banner #next { min-height: 44px; margin-top: 4px; }
 .reveal-heading { font-size: 20px; line-height: 1.25; }
 .reveal-stage .revealpair { margin-top: 12px; }
+.reveal-stage #replay { min-height: 44px; }
 .reactions { margin-top: 0; padding: 14px; }
-.reaction-picks { display: grid; grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); gap: 6px; }
-.reaction-picks button { min-height: 44px; border-radius: 10px; }
-.reaction-compose input { min-width: 0; width: 100%; }
+.reaction-compose input { min-width: 0; width: 100%; font-size: max(16px, 1em); }
+.reaction-compose > * { min-height: 44px; }
 .reaction-message:not(:empty) { background: var(--well); border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; padding: 10px 12px; line-height: 1.45; }
 .reaction-stage { z-index: 2; }
 @media (max-width: 760px) {
- .finish { display: grid; gap: 16px; }
  .reveal-stage, .result-actions { margin-top: 0; }
 }
 @media (max-width: 400px) {
- .reaction-picks { grid-template-columns: repeat(5,minmax(0,1fr)); }
- .reaction-picks button { min-width: 0; }
  .reactions { padding: 10px; }
  .result-banner { padding: 14px; }
 }
