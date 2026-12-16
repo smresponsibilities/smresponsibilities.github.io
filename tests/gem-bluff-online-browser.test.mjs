@@ -69,6 +69,15 @@ try{
  await a.page.waitForFunction(()=>document.querySelector('.gem-burst > span')?.getAnimations()[0]?.currentTime>180);
  await a.page.locator('.finish').screenshot({path:out+'/05-winner-gem-burst.png'});
  await a.page.locator('.gem-burst').waitFor({state:'detached'});
+ await a.page.getByRole('button',{name:'Throw party popper'}).click();
+ assert.match(await a.page.locator('.reaction-message').textContent(),/That’s a wrap/);
+ assert.equal(await b.page.locator('.reaction-message').textContent(),'');
+ await a.page.getByLabel('Add a comment').fill('Good game! <b>Rematch?</b>');
+ await a.page.getByRole('button',{name:'Post',exact:true}).click();
+ assert.equal(await a.page.locator('.reaction-message').textContent(),'Good game! <b>Rematch?</b>');
+ assert.equal(await a.page.locator('.reaction-message b').count(),0);
+ assert.equal(await b.page.locator('.reaction-message').textContent(),'');
+
  for(const peer of [a,b]){assert.ok(peer.frames.some(f=>f.type==='delta'),'wire capture must include ordinary deltas');assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
  await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});await a.page.locator('#replay-step').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});assert.equal(await a.page.locator('#replay-board .bead').count(),10);await a.page.screenshot({path:out+'/06-replay-end.png',fullPage:true});
  await a.page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__resultText=t}}})});await a.page.locator('#share-result').click();await a.page.waitForFunction(()=>Boolean(window.__resultText));const shared=await a.page.evaluate(()=>window.__resultText);assert.match(shared,/Gem Bluff · Won in 9 total calls \(Free Bluff\)/);assert.ok(shared.endsWith('https://shivammahajan.com/candy-elimination-game/'));assert.ok(!shared.includes(code)&&!shared.includes('#room='));

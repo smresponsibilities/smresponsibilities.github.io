@@ -33,32 +33,69 @@ export function resultText(v,seat=null){
  const result=winner===null?(series?'Series tied':'Drew after'):seat===null?'Player '+(winner+1)+' won'+(series?' the series':' in'):winner===seat?(series?'Won the series':'Won in'):(series?'Lost the series':'Lost in');
  return 'Gem Bluff · '+result+(series?' · Series score '+v.wins.join(' – '):' '+v.history.length+' total call'+(v.history.length===1?'':'s'))+' ('+(v.options.balanced?'Balanced Duel':'Free Bluff')+')\nChallenge a friend: https://shivammahajan.com/candy-elimination-game/';
 }
-function blastGems(root) {
+function rainGems(root) {
  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
- const burst=document.createElement('div');
- burst.className='gem-burst';
- burst.setAttribute('aria-hidden','true');
+ const rain=document.createElement('div');
+ rain.className='gem-burst gem-rain';
+ rain.setAttribute('aria-hidden','true');
  for (let i=0;i<24;i++) {
-  const angle=i*2.39996,radius=84+(i%6)*24;
   const particle=document.createElement('span');
-  particle.style.setProperty('--x',Math.round(Math.cos(angle)*radius)+'px');
-  particle.style.setProperty('--y',Math.round(Math.sin(angle)*radius)+'px');
-  particle.style.setProperty('--spin',(i%2===0?160:-160)+'deg');
-  particle.style.setProperty('--delay',i%5*24+'ms');
+  particle.style.setProperty('--lane', (4+i*37%92)+'%');
+  particle.style.setProperty('--drift', (i%2===0?1:-1)*(12+i%5*7)+'px');
+  particle.style.setProperty('--spin', (i%2===0?1:-1)*(85+i%5*38)+'deg');
+  particle.style.setProperty('--delay', i%8*64+'ms');
+  particle.style.setProperty('--fall-time', 1000+i%6*85+'ms');
   particle.innerHTML=gem(i%names.length,true);
-  burst.append(particle);
+  rain.append(particle);
  }
- root.append(burst);
- setTimeout(()=>burst.remove(),1350);
+ root.append(rain);
+ setTimeout(()=>rain.remove(),2000);
 }
+
+const reactions=[
+ ['🎉','Party popper','That’s a wrap!'],
+ ['😮','Surprised face','I didn’t see that coming.'],
+ ['👏','Applause','Well played!'],
+ ['🔥','Fire','That call was on fire.'],
+];
+
+function wireReactions(panel) {
+ const message=panel.querySelector('.reaction-message');
+ const stage=panel.querySelector('.reaction-stage');
+ panel.querySelectorAll('[data-reaction]').forEach(button=>{
+  button.onclick=()=>{
+   const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
+   message.textContent=label+' · '+comment;
+   stage.replaceChildren();
+   const sticker=document.createElement('span');
+   sticker.textContent=emoji;
+   stage.append(sticker);
+   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    sticker.addEventListener('animationend',()=>sticker.remove(),{once:true});
+   }
+  };
+ });
+ panel.querySelector('form').onsubmit=event=>{
+  event.preventDefault();
+  const input=event.currentTarget.elements.comment;
+  const comment=input.value.trim();
+  if(!comment)return;
+  message.textContent=comment;
+  input.value='';
+  input.focus();
+ };
+}
+
 export function reveal(root,v,{onNext,onExit,pending=false,seat=null,celebrate=true}={}){
  const complete=seriesComplete(v),outcome=revealOutcome(v),pair=rows=>rows.map((r,i)=>'<div><div class="seatlabel">Player '+(i+1)+' <span>'+r.length+' gems</span></div>'+tower(r,v.options.length)+'</div>').join('');
  const last=v.history.at(-1);
  const closingCall=v.winner!==null&&last?.removed>0?'<p class="result-call">'+names[last.color]+' cleared the last gem.</p>':'';
  const won=outcome.winner!==null&&(seat===null||outcome.winner===seat);
+ const reactionPanel='<section class="reactions" aria-labelledby="reactions-heading"><h3 id="reactions-heading">React to the result</h3><p class="muted">Reactions and comments appear on this screen.</p><div class="reaction-picks">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><form class="reaction-form"><label for="round-comment">Add a comment</label><div class="reaction-compose"><input id="round-comment" name="comment" maxlength="120" required placeholder="Good game!"><button type="submit">Post</button></div></form><p class="reaction-message" role="status"></p></section>';
  const headline=seat===null||outcome.winner===null?outcome.headline:won?(outcome.series?'You won the series!':'You won!'):(outcome.series?'Your rival won the series.':'Your rival won.');
- root.innerHTML='<section class="finish'+(won?' win':'')+'"><div class="result-banner"><div class="eyebrow">'+(outcome.series?'SERIES COMPLETE':complete?'DUEL COMPLETE':'ROUND REVEAL')+'</div><h2>'+headline+'</h2><p id="result-detail" class="muted">'+outcome.detail+'</p>'+closingCall+'<button id="next" class="primary" '+(pending?'disabled':'')+'>'+(complete?'Rematch':'Next duel')+'</button></div><div class="reveal-stage"><h3 class="reveal-heading">Behind the divider</h3><div class="revealpair" id="replay-board">'+pair(v.reveal)+'</div><div class="replay-controls"><button id="replay" type="button">Replay duel</button><label for="replay-step">Call by call <input id="replay-step" type="range" min="0" max="'+v.history.length+'" value="0"></label><p id="replay-status" class="muted">Original towers · 0 / '+v.history.length+'</p></div><details class="calls"><summary>Full call history</summary><ol>'+v.history.map(h=>'<li>Player '+(h.seat+1)+' · '+names[h.color]+' · '+h.removed+' removed</li>').join('')+'</ol></details></div><button id="share-result" class="quiet" type="button">Share result</button><p id="share-status" role="status" class="muted"></p><textarea id="share-copy" aria-label="Result to copy" rows="3" readonly hidden></textarea><button id="exit" class="quiet">Leave match</button></section>';
- if(won&&celebrate)blastGems(root.querySelector('.finish'));
+ root.innerHTML='<section class="finish'+(won?' win':'')+'"><div class="result-banner"><div class="eyebrow">'+(outcome.series?'SERIES COMPLETE':complete?'DUEL COMPLETE':'ROUND REVEAL')+'</div><h2>'+headline+'</h2><p id="result-detail" class="muted">'+outcome.detail+'</p>'+closingCall+'<button id="next" class="primary" '+(pending?'disabled':'')+'>'+(complete?'Rematch':'Next duel')+'</button></div>'+reactionPanel+'<div class="reveal-stage"><h3 class="reveal-heading">Behind the divider</h3><div class="revealpair" id="replay-board">'+pair(v.reveal)+'</div><div class="replay-controls"><button id="replay" type="button">Replay duel</button><label for="replay-step">Call by call <input id="replay-step" type="range" min="0" max="'+v.history.length+'" value="0"></label><p id="replay-status" class="muted">Original towers · 0 / '+v.history.length+'</p></div><details class="calls"><summary>Full call history</summary><ol>'+v.history.map(h=>'<li>Player '+(h.seat+1)+' · '+names[h.color]+' · '+h.removed+' removed</li>').join('')+'</ol></details></div><div class="result-actions"><button id="share-result" class="quiet" type="button">Share result</button><p id="share-status" role="status" class="muted"></p><textarea id="share-copy" aria-label="Result to copy" rows="3" readonly hidden></textarea><button id="exit" class="quiet">Leave match</button></div></section>';
+ wireReactions(root.querySelector('.reactions'));
+ if(won&&celebrate)rainGems(root.querySelector('.finish'));
  const q=s=>root.querySelector(s),slider=q('#replay-step'),button=q('#replay');let timer=0,step=0;
  function stop(){clearInterval(timer);timer=0;button.textContent='Replay duel'}
  function draw(n){step=n;slider.value=String(n);q('#replay-board').innerHTML=pair(replayRows(v.reveal,v.history,n));const h=v.history[n-1];q('#replay-status').textContent=n?(n+' / '+v.history.length+' · Player '+(h.seat+1)+' called '+names[h.color]+' · '+h.removed+' removed'):('Original towers · 0 / '+v.history.length)}

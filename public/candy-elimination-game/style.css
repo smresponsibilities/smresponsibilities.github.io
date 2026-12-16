@@ -303,18 +303,18 @@ summary::-webkit-details-marker { display: none; }
 .finish.win { border-color: #b77934; box-shadow: inset 0 5px var(--coral), 0 3px #d8b17b; }
 .reveal-heading { font-size: 17px; margin-top: 24px; }
 .gem-burst { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
-.gem-burst > span {
+.gem-rain > span {
   position: absolute;
-  left: 50%;
-  top: 108px;
-  opacity: 0;
-  animation: gem-blast 1070ms cubic-bezier(.15,.65,.38,1) var(--delay) both;
+  left: var(--lane);
+  top: -42px;
+  animation: gem-fall var(--fall-time) cubic-bezier(.34,.12,.65,.94) var(--delay) both;
 }
-.gem-burst .bead { --gem-size: 36px; }
-@keyframes gem-blast {
-  0% { opacity: 1; transform: translate(-50%,-50%) scale(.35); }
-  65% { opacity: 1; }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(.7); }
+.gem-rain .bead { --gem-size: clamp(21px, 4vw, 37px); }
+.gem-rain > span:nth-child(3n) .bead { --gem-size: clamp(17px, 3vw, 27px); }
+@keyframes gem-fall {
+  0% { opacity: 0; transform: translateX(-50%) rotate(0); }
+  13%, 72% { opacity: .92; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--drift)), 75vh) rotate(var(--spin)); }
 }
 .buildspace {
   display: grid;
@@ -679,7 +679,9 @@ button.primary:disabled { opacity: 1; background: #353535; color: #bdbdbd; borde
 .network-notice { background: #333; }
 @media (min-width: 761px) {
   .finish { max-width: 850px; display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); gap: 10px 18px; align-items: start; }
-  .reveal-stage { grid-column: 2; grid-row: 1 / span 5; }
+  .reveal-stage { grid-column: 2; grid-row: 1 / span 2; }
+  .reactions { grid-column: 1; }
+  .result-actions { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .setup-home { grid-template-areas: "controls" "demo"; }
@@ -759,4 +761,47 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
   .demo-heading h2 { font-size: clamp(28px, 8vw, 36px); }
   .picklist button, .palette button { gap: 5px; padding-inline: 5px; }
   .build, .finish, .handoff, .setup:not(.setup-home) { padding: 14px; }
+}
+
+.reveal-stage { min-width: 0; }
+.reveal-heading { margin-top: 0; }
+.result-banner h2 { font-size: clamp(36px, 5.5vw, 62px); }
+.result-banner #next { margin-top: 8px; }
+.result-actions { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.result-actions #share-status { align-self: center; }
+.result-actions #share-copy { flex-basis: 100%; }
+.reactions {
+  position: relative;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.reactions h3 { font: 750 17px/1.2 var(--display); }
+.reactions .muted { margin-top: 4px; }
+.reaction-picks { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.reaction-picks button { min-width: 44px; padding: 3px; font-size: 22px; }
+.reaction-compose { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px; margin-top: 5px; }
+.reaction-message { margin-top: 8px; overflow-wrap: anywhere; }
+.reaction-message:empty { display: none; }
+.reaction-stage { position: absolute; inset: 0; display: grid; place-items: start end; pointer-events: none; }
+.reaction-stage span { display: block; font-size: 44px; line-height: 1; animation: toss-reaction .65s ease-out both; }
+@keyframes toss-reaction {
+  from { opacity: 0; transform: translate(-42px,42px) scale(.65) rotate(-30deg); }
+  25%, 70% { opacity: 1; }
+  to { opacity: 0; transform: translate(0,-64px) rotate(20deg); }
+}
+@media (max-width: 760px) {
+  .reveal-stage { margin-top: var(--space-3); }
+  .result-actions { margin-top: var(--space-1); }
+}
+@media (max-width: 400px) {
+  .duel .callarea { padding: 9px; }
+  .duel .call-preview { min-height: 68px; margin: 8px 0; padding: 5px; }
+  .duel .call-preview .bead { --gem-size: 42px; }
+  .duel .callarea .primary { padding-inline: 6px; }
+  .replay-controls { grid-template-columns: minmax(0,1fr); gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reaction-stage span { animation: none; font-size: 29px; margin: 7px; }
 }
