@@ -142,7 +142,7 @@ jobs:
           if-no-files-found: warn
 
   deploy-preview-worker:
-    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215')
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'feat/pour-duel-portfolio' || github.head_ref == 'feat/pour-duel-post-launch-20261215' || github.head_ref == 'feat/pour-duel-surface-overflow-20261216')
     needs: [game-rules, built-seo, browser, online-room]
     runs-on: ubuntu-latest
     timeout-minutes: 8

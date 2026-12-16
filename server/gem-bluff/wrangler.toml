@@ -1,0 +1,20 @@
+name = "gem-bluff-rooms"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+[vars]
+ALLOWED_ORIGINS = "https://shivammahajan.com"
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "GemBluffRoom"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GemBluffRoom"]
+# Confirm this namespace ID is unused in the target account before owner-approved deployment.
+[[ratelimits]]
+name = "ROOM_CONNECT_LIMIT"
+namespace_id = "812164"
+[ratelimits.simple]
+limit = 60
+period = 60
