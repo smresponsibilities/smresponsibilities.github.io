@@ -97,3 +97,14 @@ footer{max-width:660px;margin:30px auto 0;border-top:2px solid var(--ink);paddin
 @media(max-width:420px){:root{--cell:32px;--bead:35px;--row:29px}main{padding-inline:max(12px,env(safe-area-inset-left))}.arena{gap:5px;padding:7px;grid-template-columns:minmax(0,1fr) 9px minmax(0,1fr)}.buildspace{grid-template-columns:minmax(0,1fr) 112px;gap:8px}.picklist button{font-size:11px;--bead:30px;padding:3px 4px}.seatlabel{font-size:12px}.seatlabel span{font-size:10px}.privacy-cover strong{font-size:13px}.palette button{--bead:35px;font-size:11px}.revealpair{gap:7px}.revealpair>div{padding:7px 3px}.intro .hero-meta{letter-spacing:.045em}}
 @media(max-width:350px){:root{--cell:29px;--bead:32px;--row:27px}main{padding-inline:10px}.modepick button{padding:7px 5px;font-size:12px}.modepick small{font-size:10px}.buildspace{grid-template-columns:minmax(0,1fr) 102px;gap:7px}.stack{padding-inline:3px}.palette button{--bead:31px;gap:2px}.actions button{font-size:11px}.seatlabel span{font-size:9px}.brand-mark{width:31px;height:31px}header a{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Evidence-led refinement: compact rows, focus on the game, and a physical result marker. */
+:root{--victory:url("./assets/tabletop-victory.webp")}
+.stack .small:first-child{text-align:center;letter-spacing:.06em;font-size:10px}
+.finish.win h2{padding-right:76px;min-height:66px;background:var(--victory) right 4px center/64px auto no-repeat}
+.finish.draw h2{padding-right:0}
+.finish #result-detail{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.reveal-caption{margin-top:18px}
+main:not(:has(.setup-home)) footer .guide-copy{display:none}
+main:not(:has(.setup-home)) footer{margin-top:22px}
+@media(max-width:420px){.finish.win h2{padding-right:57px;min-height:54px;background-size:48px auto}.stack .small:first-child{font-size:9px}}
