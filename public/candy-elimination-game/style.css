@@ -151,15 +151,23 @@ select, input { width: 100%; min-width: 0; }
 .demo-tray .privacy-cover { margin: 2px 0 0; }
 .demo-gems {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
   place-items: center;
   padding: clamp(2px, 1vw, 9px);
   background: #192e34;
   border: 1px solid #10171d;
   box-shadow: inset 0 4px 9px #02080ccc;
 }
-.demo-gems .bead { --gem-size: clamp(23px, 4.3vw, 62px); font-style: normal; }
+.demo-gems .bead { --gem-size: clamp(27px, 4.1vw, 53px); font-style: normal; }
+.demo-match { outline: 1px solid #78b9d3; outline-offset: -5px; border-radius: 50%; }
+.demo-empty {
+  width: clamp(17px, 3vw, 34px);
+  height: clamp(10px, 1.7vw, 19px);
+  border-radius: 50%;
+  background: #0f2127;
+  box-shadow: inset 0 2px 4px #050c0f, 0 1px #415356;
+}
+.demo-arrow { display: grid; place-items: center; color: #fff0c8; font: 16px var(--mono); }
 .setup-controls {
   align-self: stretch;
   min-width: 0;
@@ -409,13 +417,16 @@ footer { border-top: 1px solid var(--line); margin-top: 26px; color: var(--muted
 footer > details > p, .guide-copy { max-width: 70ch; }
 .guide-copy { padding: 10px 0 18px; }
 .guide-copy h2 { font-size: 23px; }
-.guide-copy h3 { font-size: 14px; color: var(--ink); margin: 14px 0 4px; }
+.guide-copy ol { padding-left: 23px; }
+.guide-copy li { margin-bottom: 7px; }
+.guide-copy details { border-top: 1px solid var(--line); }
 .guide-copy p { line-height: 1.65; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
   .site-header { min-height: 60px; margin-bottom: 14px; }
   .setup-home, .duel { grid-template-columns: minmax(0, 1fr); }
-  .demo-board { min-height: 132px; margin-top: 12px; }
+  .demo-board { min-height: 138px; max-height: 156px; margin-top: 12px; }
+  .demo-gems .bead { --gem-size: 29px; }
   .demo-heading p { font-size: 13px; }
   .demo-tray > span { font-size: 9px; }
   .setup-controls { padding: 18px 22px 22px; }
