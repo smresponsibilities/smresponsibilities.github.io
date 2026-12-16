@@ -634,3 +634,5 @@ footer { color:#cad8c6; border-color:#557361; }
 .palette button[aria-pressed="true"] .bead { animation:call-chosen .25s ease-out; }
 @keyframes call-chosen { 50% { transform:scale(1.16) rotate(-7deg); } }
 @media (prefers-reduced-motion:reduce) { .palette button[aria-pressed="true"] .bead { animation:none; } .palette button[aria-pressed="true"] { transform:none; } }
+
+/* End night-table system. */
