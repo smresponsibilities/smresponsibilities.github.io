@@ -78,7 +78,7 @@ export function online({screen,options,custom,onExit,initialAction=null,initialR
  if(v.phase==='setup'){if(v.ready[p])screen.innerHTML='<div class="handoff"><h2>Tower sealed.</h2><p class="muted">Waiting for your rival to finish.</p></div>';else if(custom)builder(screen,v.options,row=>command('ready',{row}),{initial:draft,onDraft:r=>draft=r,pending:pending!==null});else{screen.innerHTML='<div class="handoff"><h2>Random tower</h2><button id="ready" class="primary" '+(pending!==null?'disabled':'')+'>Seal random tower</button></div>';$('#ready').onclick=()=>command('ready',{row:null})}}
  else if(v.phase==='playing')play(screen,v,p,{pending:pending!==null,onCall:color=>command('call',{color,revision:v.revision})});
  else {
-  reveal(screen,v,{seat:p,celebrate:celebratedRound!==id,pending:pending!==null||state.readyNext[p],onNext:()=>command('next'),onExit:leave,onReaction:payload=>{const now=Date.now();if(socket?.readyState!==1||now-lastReaction<750||state?.game.phase!=='reveal')return;lastReaction=now;socket.send(JSON.stringify({type:'reaction',epoch:state.epoch,round:state.game.round,...payload}))}});
+  reveal(screen,v,{seat:p,celebrate:celebratedRound!==id,pending:pending!==null||state.readyNext[p],onNext:()=>command('next'),onExit:leave,onReaction:payload=>{const now=Date.now();if(socket?.readyState!==1||now-lastReaction<850||state?.game.phase!=='reveal'||!state.connected.every(Boolean))return false;lastReaction=now;socket.send(JSON.stringify({type:'reaction',epoch:state.epoch,round:state.game.round,...payload}));return true}});
   celebratedRound=id;
  }
  if(v.phase==='setup')syncSeats();
