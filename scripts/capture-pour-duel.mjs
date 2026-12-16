@@ -16,11 +16,14 @@ assert.ok(html.includes(entry));
 const instrument=source=>source.replace(entry,`
 if(typeof frameAuto!=='undefined'){frameAuto=false;framePending=false;}
 fresh();
+// Keep deterministic scene snapshots independent of asynchronous CSS layout/ResizeObserver.
+const captureConfigureCanvas=configureCanvas;let captureFixedBacking=false;
+configureCanvas=()=>{if(!captureFixedBacking)captureConfigureCanvas();};
 window.captureControl={
  surfaceStart(style,glassStyle='tapered',bottleStyle='slender',seat=0){
   localLiquidStyle=style;luminousPrototype='current';fresh(false,glassStyle,bottleStyle);state.turn.player=seat;resetStreamVisual();
   if(typeof surfaceVisual!=='undefined')surfaceVisual=freshSurfaceVisual();
-  window.surfaceClock=10000;canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);paperCache=null;
+  captureFixedBacking=true;window.surfaceClock=10000;canvas.width=W;canvas.height=H;ctx.setTransform(1,0,0,1,0,0);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';paperCache=null;
   start();draw(window.surfaceClock);sync();return this.surfaceFrame();
  },
  surfaceAdvance(ticks,pour){
@@ -179,7 +182,7 @@ try{
     const dir=evidence+'/'+version+'-'+style;await mkdir(dir,{recursive:true});
     const rows=[],advance=(ticks,pour)=>page.evaluate(([n,p])=>captureControl.surfaceAdvance(n,p),[ticks,pour]);
     const start=()=>page.evaluate(style=>captureControl.surfaceStart(style),style);
-    const capture=async(name,frame)=>{assert.equal(frame.water+frame.caught+frame.missed,160);rows.push({name,...frame});await page.locator('#scene').screenshot({path:dir+'/'+name+'.png',animations:'disabled'});};
+    const capture=async(name,frame)=>{assert.equal(frame.water+frame.caught+frame.missed,160);rows.push({name,...frame});const raw=await page.evaluate(()=>captureControl.surfacePNG());await writeFile(dir+'/'+name+'-raw.png',Buffer.from(raw.split(',')[1],'base64'));await page.locator('#scene').screenshot({path:dir+'/'+name+'.png',animations:'disabled'});};
     await start();await advance(90,true);
     let frame=await advance(168,false);await capture('01-calm-surface',frame);
     if(frame.visual){assert.ok(!frame.visual.active);assert.ok(frame.visual.points.length>0);}
@@ -224,8 +227,8 @@ try{
    const comparisons=[];
    for(const style of ['watercolor','luminous']){
     const rows=evidenceManifest.find(x=>x.version==='after'&&x.style===style).rows;
-    for(const {name} of rows){
-     const urls=await Promise.all(['before','after'].map(async version=>'data:image/png;base64,'+(await readFile(evidence+'/'+version+'-'+style+'/'+name+'.png')).toString('base64')));
+    for(const {name} of rows)for(const captureKind of ['raw','composited']){
+     const urls=await Promise.all(['before','after'].map(async version=>'data:image/png;base64,'+(await readFile(evidence+'/'+version+'-'+style+'/'+name+(captureKind==='raw'?'-raw':'')+'.png')).toString('base64')));
      const diff=await page.evaluate(async urls=>{
       const images=await Promise.all(urls.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;})));
       const [w,h]=[images[0].width,images[0].height];
@@ -241,11 +244,16 @@ try{
       const n=w*h;meanA/=n;meanB/=n;const va=sqA/n-meanA*meanA,vb=sqB/n-meanB*meanB,cov=cross/n-meanA*meanB,c1=6.5025,c2=58.5225;
       return {width:w,height:h,changedPixels:changed,changedFraction:changed/n,maxChannelDelta:maxDelta,meanAbsoluteChannelDelta:totalDelta/(n*4),globalLuminanceSSIM:((2*meanA*meanB+c1)*(2*cov+c2))/((meanA*meanA+meanB*meanB+c1)*(va+vb+c2))};
      },urls);
-     comparisons.push({style,name,...diff});
+     comparisons.push({style,name,captureKind,...diff});
     }
    }
    await writeFile(evidence+'/pixel-diff.json',JSON.stringify({baselineRef,exactCleanup,comparisons},null,2));
-   if(exactCleanup)for(const row of comparisons)assert.ok(!row.sizeMismatch&&row.changedPixels===0,'Cleanup changed canvas pixels: '+JSON.stringify(row));
+   if(exactCleanup)for(const row of comparisons){
+    // Raw backing pixels must be exact. Compositor screenshots remain evidence,
+    // since browser resampling can vary even for an identical backing bitmap.
+    if(row.captureKind==='raw')assert.ok(!row.sizeMismatch&&row.changedPixels===0,'Cleanup changed raw canvas pixels: '+JSON.stringify(row));
+    else assert.ok(!row.sizeMismatch&&row.changedFraction<=0.0001&&row.maxChannelDelta<=4,'Cleanup changed composited canvas: '+JSON.stringify(row));
+   }
   }
   if(engine==='chromium'&&view==='mobile'){
    await page.goto('http://127.0.0.1:'+server.address().port+route);await page.waitForFunction(()=>['cylinder','tapered','faceted','fluted','coupe','round'].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0)&&['slender','bulb','angular','teardrop','prism','flask'].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
