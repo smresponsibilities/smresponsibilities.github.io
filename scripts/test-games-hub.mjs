@@ -13,8 +13,9 @@ assert.match(hub, /<h1[^>]*>Two-player games\. One browser\.<\/h1>/);
 for (const href of ['/water-pouring-game/', '/candy-elimination-game/', '/projects/']) {
   assert.ok(hub.includes('href="' + href + '"'), 'hub must link to ' + href);
 }
-const cards = [...hub.matchAll(/<article\\b(?=[^>]*class=["'][^"']*\\bgame-card\\b[^"']*["'])[^>]*>([\\s\\S]*?)<\\/article>/g)].map((match) => match[1]);
+const cards = [...hub.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].map((match) => match[1]);
 assert.equal(cards.length, 2, 'exactly two game cards are expected');
+assert.equal((hub.match(/class="game-card"/g) || []).length, 2, "both game-card class markers must be present");
 assert.match(cards[0], /Pour Duel/);
 assert.doesNotMatch(cards[0], /online|private room|different devices|multi-device/i,
   'Pour Duel card must not imply online or multi-device play while its socket is empty');
