@@ -29,3 +29,9 @@ This is a product-pattern comparison, not a claim that Gem Bluff reproduces thes
 - Rafter Five and Oink digital-game claims above are based on the publisher's current product pages. Kahoot claims are based on its official help articles. Toy Story Mania claims are based on Disney's official attraction page.
 - The live shivammahajan.com/candy-elimination-game/ production page was not successfully inspected in the prior browser run. This comparison therefore validates design decisions against public references and the PR's local build only; it does not certify production parity.
 - No user study, session analytics, conversion uplift, or measured retention improvement is claimed. The next acceptance step is a live production visual and interaction check after deployment, not an inference from these references.
+
+## Call rack study
+
+Itten's Naotaka Shimamoto describes designing objects that have a role in the shared space, so the interaction itself creates visual tension ([interview](https://mojo-nation.com/ittens-naotaka-shimamoto-tokyo-highway-crash-octopus-creating-games-look-like-nothing-else-around)). Oink Games' digital designer notes describe adapting the experience for online play rather than merely copying a physical game ([designer notes](https://note.com/oinkgames/n/n89636f1dae93?hl=en)). These are individual designers' approaches, not a general rule about Japanese design.
+
+The color picker now presents the existing pieces as a rack of choices instead of six bordered boxes. Selection has a ring, background and underline in addition to the accessible pressed state; the confirm button names the selected color and action. This does not alter the colors available, double-tap behavior or private information. The rack was inspected at 320 CSS pixels and at 390 CSS pixels with a 2× device scale, including the selected state.

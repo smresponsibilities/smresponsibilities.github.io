@@ -659,3 +659,14 @@ button.primary:disabled { opacity:1; background:#e4d6c6; border-color:#bdad9b; c
 /* The approved sealed cover is decorative; the hidden-state label remains text. */
 .privacy-cover { background:#17364e; overflow:hidden; }
 .privacy-cover img { display:block; width:100%; max-width:190px; max-height:100%; object-fit:contain; }
+
+/* The call rack: six separate choices, using the original pieces as the controls. */
+.palette { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px 8px; margin:18px 0 16px; padding:10px 4px; border-block:1px solid #a8a99c; }
+.palette button { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:2px; min-height:76px; padding:4px; border:0; border-radius:2px; background:transparent; box-shadow:none; color:#1c3348; font-size:13px; }
+.palette button:enabled:hover { background:#e8e5d8; }
+.palette button .bead { --gem-size:42px; border-radius:50%; }
+.palette button[aria-pressed="true"] { outline:0; background:#e0e8e2; box-shadow:inset 0 -3px #c34b30; }
+.palette button[aria-pressed="true"] .bead { outline:2px solid #25465a; outline-offset:1px; }
+.palette button:focus-visible { outline:3px solid #ad3f2b; outline-offset:2px; }
+.palette button:disabled { opacity:.7; }
+@media (max-width:400px) { .palette button { font-size:13px; min-height:72px; } .palette button .bead { --gem-size:39px; } }
