@@ -43,6 +43,7 @@ jobs:
           PY
           node tests/gem-bluff.test.mjs
           node tests/gem-bluff-transport.test.mjs
+      - run: npm ci
       - name: Check live health, verify rollback version, deploy and verify
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.GEM_BLUFF_CLOUDFLARE_API_TOKEN }}
@@ -78,4 +79,13 @@ jobs:
           printf 'Gem health after: %s\nPour health after: %s\n' "$gem_after" "$pour_after" | tee -a "$GITHUB_STEP_SUMMARY"
           jq -e '.protocol == 1' <<< "$gem_after" >/dev/null
           test "$pour_before" = "$pour_after"
-          echo 'Health and version only. Verify a full two-phone match before indexing.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Check public WebSocket rules, reactions, and reconnect
+        shell: bash
+        run: |
+          code="$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{http_code}' --http1.1 \
+            -H 'Origin: https://example.invalid' -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
+            -H 'Sec-WebSocket-Version: 13' -H "Sec-WebSocket-Key: $(openssl rand -base64 16)" \
+            https://gem-bluff-rooms.peetal.workers.dev/room/ORIGINCHEK)"
+          test "$code" = 403
+          node scripts/test-gem-bluff-public-worker.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          echo 'Physical two-phone acceptance is still required before indexing.' >> "$GITHUB_STEP_SUMMARY"
