@@ -805,3 +805,26 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 @media (prefers-reduced-motion: reduce) {
   .reaction-stage span { animation: none; font-size: 29px; margin: 7px; }
 }
+
+/* Result hierarchy and compact reaction tray. */
+.result-banner { display: grid; gap: 10px; }
+.result-banner h2, .result-banner #result-detail, .result-banner .result-call { margin: 0; }
+.result-banner #next { margin-top: 4px; }
+.reveal-heading { font-size: 20px; line-height: 1.25; }
+.reveal-stage .revealpair { margin-top: 12px; }
+.reactions { margin-top: 0; padding: 14px; }
+.reaction-picks { display: grid; grid-template-columns: repeat(auto-fit,minmax(44px,1fr)); gap: 6px; }
+.reaction-picks button { min-height: 44px; border-radius: 10px; }
+.reaction-compose input { min-width: 0; width: 100%; }
+.reaction-message:not(:empty) { background: var(--well); border: 1px solid var(--line); border-radius: 10px 10px 10px 2px; padding: 10px 12px; line-height: 1.45; }
+.reaction-stage { z-index: 2; }
+@media (max-width: 760px) {
+ .finish { display: grid; gap: 16px; }
+ .reveal-stage, .result-actions { margin-top: 0; }
+}
+@media (max-width: 400px) {
+ .reaction-picks { grid-template-columns: repeat(5,minmax(0,1fr)); }
+ .reaction-picks button { min-width: 0; }
+ .reactions { padding: 10px; }
+ .result-banner { padding: 14px; }
+}
