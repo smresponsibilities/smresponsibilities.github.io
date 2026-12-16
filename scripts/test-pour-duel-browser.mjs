@@ -26,6 +26,22 @@ await mkdir(folder,{recursive:true});
 let browser;const frameEvidence=[];
 try{
  browser=await engines[engine].launch();
+ // Real rAF callback counts, not only draw counts: a stationary private turn must sleep.
+ const idleContext=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true});
+ try{
+  const page=await idleContext.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.addInitScript(()=>{window.idleRafCount=0;const original=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=fn=>original(t=>{window.idleRafCount++;fn(t);});});
+  await page.goto(url);
+  await page.waitForFunction(()=>['slender','bulb','angular','teardrop','prism','flask'].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0)&&['cylinder','tapered','faceted','fluted','coupe','round'].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0));
+  const counts={};const measure=async(name,ms=500)=>{const a=await page.evaluate(()=>window.idleRafCount);await page.waitForTimeout(ms);return counts[name]=(await page.evaluate(()=>window.idleRafCount))-a;};
+  await page.waitForTimeout(400);assert.ok(await measure('ready')<=2);
+  await page.locator('#action').tap();await page.waitForTimeout(250);assert.ok(await measure('beforePour')<=2);
+  await page.locator('#pour').tap();assert.ok(await measure('active',400)>2);
+  await page.locator('#pour').tap();await page.waitForTimeout(2400);assert.ok(await measure('paused')<=2);
+  await page.locator('#pour').tap();assert.ok(await measure('resumed',300)>2);
+  await page.locator('#pour').tap();await page.locator('#action').tap();await page.waitForTimeout(300);assert.ok(await measure('locked')<=2);
+  assert.deepEqual(errors,[]);await writeFile(folder+'/idle-raf.json',JSON.stringify({engine,counts},null,2));
+ }finally{await idleContext.close();}
  // Real DOM layout checks at all requested widths; no instrumented game state.
  const widths=[320,360,375,390,402,430,768,1024,1440,1920];
  for(const width of widths){const context=await browser.newContext({viewport:{width,height:844},deviceScaleFactor:1,hasTouch:width<=430,reducedMotion:'reduce'});try{const page=await context.newPage();await page.goto(url);await page.locator('#action').waitFor();await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.getElementById('asset-painted-paper').naturalWidth>0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Horizontal overflow at ${width}px`);const box=await page.locator('#action').boundingBox();assert.ok(box&&box.height>=44,`Undersized primary action at ${width}px`);if(width<=760){const bar=await page.locator('.actions').boundingBox();assert.ok(box.width>=bar.width-2,`Single primary action is not full width at ${width}px`);}if(engine==='chromium')await page.screenshot({path:folder+'/ready-'+width+'.png',animations:'disabled'});}finally{await context.close();}}
