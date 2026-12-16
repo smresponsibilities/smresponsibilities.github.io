@@ -217,6 +217,17 @@ if (!catalog) {
   }
 }
 
+const home = pagesByRoute.get('/')?.html ?? '';
+const drawer = home.match(/<dialog\b[^>]*id=["']site-drawer["'][^>]*>[\s\S]*?<\/dialog>/i);
+if (!drawer || drawer.index < home.indexOf('</footer>') || !/<div\b[^>]*class=["']drawer-body["'][^>]*data-nosnippet/.test(drawer[0])) {
+  hasErrors = true;
+  console.error('Homepage drawer must follow the footer and protect navigation copy from snippets');
+}
+if (!/<div\b[^>]*data-nosnippet[^>]*class=["']submission-snippet-content["']/.test(home)) {
+  hasErrors = true;
+  console.error('Roster submission snippet protection missing');
+}
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
