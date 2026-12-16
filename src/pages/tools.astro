@@ -1,0 +1,23 @@
+---
+import EditorialShell from '../components/EditorialShell.astro';
+const items = [["Clickless","/clickless/","Practice keyboard-driven mouse control in a simulated desktop."],["Phone Call Reminder Simulator","/productivity-caller-simulator/","Explore scheduled call reminders and task input."],["LinkedIn Business Card Animator","/linkedin-business-card-animation/","Animate both sides of a business card for sharing."]];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: "Interactive tools and software demos",
+  url: 'https://shivammahajan.com/tools/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map(([name, path], i) => ({
+      '@type': 'ListItem', position: i + 1, name, url: new URL(path, 'https://shivammahajan.com').href
+    }))
+  }
+};
+---
+<EditorialShell title="Interactive Browser Tools and Software Demos" description="Try interactive software demos, including the Clickless keyboard mouse controller, Productivity Caller reminder simulator and business card animator." eyebrow="Explore / tools" heading="Interactive tools and software demos" intro="Try these tools directly in your browser before exploring their source code or native apps." structuredData={structuredData}>
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Interactive tools and software demos</span></nav>
+  {items.map(([name, path, description]) => (
+    <section><h2><a href={path}>{name}</a></h2><p>{description}</p></section>
+  ))}
+  <p><a href="/games/">Explore browser games</a> · <a href="/projects/">All software projects</a></p>
+</EditorialShell>
