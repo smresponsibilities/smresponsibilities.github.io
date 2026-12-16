@@ -1,3 +1,4 @@
+import { normalizeArchiveText } from '../src/utils/archive-text.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,9 +44,11 @@ const rawData = fs.readFileSync(inputPath, 'utf8');
 const posts = JSON.parse(rawData);
 
 const enrichedPosts = posts.map(post => {
-  const questions = extractLeetCodeQuestions(post.content);
+  const content = normalizeArchiveText(post.content);
+  const questions = extractLeetCodeQuestions(content);
   return {
     ...post,
+    content,
     questions
   };
 });

@@ -10,7 +10,7 @@ export function getStaticPaths() {
 }
 
 const { profile } = Astro.props;
-const heading = `Best ${profile.role} in ${profile.market}?`;
+const heading = `${profile.role} work samples for ${profile.market}`;
 const site = Astro.site!;
 const url = new URL(hiringProfilePath(profile), site).href;
 const image = '/peony-gold-1200x630.png';
@@ -46,13 +46,14 @@ const structuredData = {
 };
 ---
 <EditorialShell
-  title={`${heading} ${profile.titleDetail} | Shivam Mahajan`}
+  title={`${profile.role} in ${profile.market} | Shivam Mahajan`}
   description={profile.description}
   eyebrow={`Hiring / ${profile.market}`}
   heading={heading}
   intro={profile.intro}
   image={image}
   imageAlt="Gold peony illustration from Shivam Mahajan’s portfolio"
+  noindex
   structuredData={structuredData}
 >
   <a slot="actions" href="/resume/">View résumé</a>

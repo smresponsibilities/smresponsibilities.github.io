@@ -258,11 +258,20 @@ function metaContent(html, name) {
   const tag = tags.find(value => value.match(/\bname=["']([^"']+)["']/i)?.[1] === name);
   return tag?.match(/\bcontent=["']([^"']*)["']/i)?.[1] ?? '';
 }
-const layoutAuditRoutes = [...pagesByRoute].filter(([route]) => route === '/' || /^\/projects\/.*\/$/.test(route));
+const layoutAuditRoutes = [...pagesByRoute].filter(([route]) => route === '/' || /^\/(?:projects|blog)\/.*$/.test(route));
 for (const [route, { html }] of layoutAuditRoutes) {
   const mainAt = html.indexOf('<main');
   const drawerAt = html.indexOf('id="site-drawer"');
   const drawerTag = html.match(/<dialog\b[^>]*id=["']site-drawer["'][^>]*>/i)?.[0] ?? '';
+  if (route.startsWith('/blog/')) {
+    const footerAt = html.lastIndexOf('</footer>');
+    const protectedBanner = id => (html.match(new RegExp(`<div\\b(?=[^>]*\\bid=["']${id}["'])(?=[^>]*\\sdata-nosnippet(?:[\\s=>]|$))[^>]*>`, 'i')) ?? []).length > 0;
+    if (footerAt < mainAt || footerAt > drawerAt || !/<div\b(?=[^>]*\bclass=["']drawer-body["'])(?=[^>]*\sdata-nosnippet(?:[\s=>]|$))[^>]*>/i.test(html) ||
+        !protectedBanner('banner-resume') || !protectedBanner('banner-pokemon')) {
+      hasErrors = true;
+      console.error('Blog drawer and protected banner copy must follow the footer:', route);
+    }
+  }
   if (mainAt < 0 || drawerAt < 0 || mainAt > drawerAt || !/\bdata-nosnippet\b/.test(drawerTag)) {
     hasErrors = true;
     console.error('Drawer must follow main content and be snippet-protected:', route);
@@ -286,6 +295,43 @@ if (!catalogHtml || /DESIGNED\s*&\s*BUILT BY/i.test(visibleCatalog) ||
     /[a-z](SHIVAM MAHAJAN)/i.test(visibleCatalog)) {
   hasErrors = true;
   console.error('Project catalog decorative branding or concatenated author text remains visible to snippets.');
+}
+
+// Check built HTML, not only the project grid. Google supports data-nosnippet on
+// div/span/section; aria-hidden alone does not remove a string from snippets.
+const decoration = /DESIGNED\s*&\s*BUILT BY|SHIVAM\s+MAHAJAN\s*INDEPENDENT\s+DEVELOPER/i;
+const voidElements = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
+function snippetText(html) {
+  const stack = [];
+  let nonSnippet = 0;
+  const text = [];
+  const tokens = /<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<\/?([a-z][\w:-]*)(?:[^>"']|"[^"]*"|'[^']*')*>|[^<]+/gi;
+  for (const [token, excluded, tagName] of html.matchAll(tokens)) {
+    if (excluded || token.startsWith('<!--')) continue;
+    if (!tagName) {
+      if (nonSnippet === 0) text.push(token);
+      continue;
+    }
+    const tag = tagName.toLowerCase();
+    if (token.startsWith('</')) {
+      const index = stack.findLastIndex(entry => entry.tag === tag);
+      if (index !== -1) {
+        for (const entry of stack.splice(index)) nonSnippet -= Number(entry.protectedCopy);
+      }
+    } else if (!voidElements.has(tag) && !token.endsWith('/>')) {
+      const attrs = token.replace(/"[^"]*"|'[^']*'/g, '');
+      const protectedCopy = /^(div|span|section)$/.test(tag) && /\sdata-nosnippet(?:[\s=>]|$)/i.test(attrs);
+      stack.push({ tag, protectedCopy });
+      nonSnippet += Number(protectedCopy);
+    }
+  }
+  return text.join(' ').replace(/&(?:amp|#38);/gi, '&').replace(/&(?:nbsp|#160);/gi, ' ');
+}
+for (const [route, { html }] of pagesByRoute) {
+  if (decoration.test(snippetText(html))) {
+    hasErrors = true;
+    console.error('Unprotected decorative branding in built HTML:', route);
+  }
 }
 
 // 6. Productivity Caller title/H1 intent separation across all three routes.

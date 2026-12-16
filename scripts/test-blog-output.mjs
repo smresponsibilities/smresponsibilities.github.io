@@ -94,3 +94,30 @@ for(const chapter of editorial.chapters) {
   assert.ok(existsSync(archive),'Missing archive for day '+chapter.lo);
 }
 console.log('Blog output regression checks passed: ' + renderedDays.length + ' stable day permalinks, ' + collisions + ' same-day archives.');
+
+// Imported presentation text is repaired without rewriting the evidence source.
+const september = readFileSync(path.join(blogDir, 'month', '2025-09', 'index.html'), 'utf8');
+assert.match(september, /Did this by my usual lru cache method/);
+assert.doesNotMatch(september, /[\u{1D400}-\u{1D7FF}]/u);
+const day871 = readFileSync(path.join(blogDir, 'day-871', 'index.html'), 'utf8');
+assert.match(day871, /Climbing Stairs II/);
+assert.match(day871, /Did this by my usual lru cache method/);
+const { normalizeArchiveText, clipArchiveText } = await import('../src/utils/archive-text.mjs');
+assert.equal(clipArchiveText('x🎯y', 2), 'x');
+assert.equal(clipArchiveText('x🎯y', 3), 'x🎯');
+assert.doesNotMatch(september, /\uFFFD/);
+const prose = 'return "x" + "y"; Ⅳ ½ 𝟐 🎯';
+assert.equal(normalizeArchiveText(prose), 'return "x" + "y"; Ⅳ ½ 2 🎯');
+const original871 = posts.find(post => post.day === 871).content;
+assert.match(original871, /𝐃𝐢𝐝/);
+assert.match(normalizeArchiveText(original871), /\nLeetcode:\n3693\. Climbing Stairs II\n/i);
+const apiPosts = JSON.parse(readFileSync('dist/api/posts.json','utf8'));
+assert.ok(apiPosts.find(post => post.day === 871).questions.some(q => q.number === 3693));
+const profile = readFileSync(path.join(blogDir, 'shivam-mahajan', 'index.html'), 'utf8');
+assert.doesNotMatch(profile, /FAQPage|Who is Shivam Mahajan\?|2,680\+|1,250\+/);
+const hiringAlias = readFileSync(path.join(blogDir, 'best-software-engineer-in-india', 'index.html'), 'utf8');
+assert.match(hiringAlias, /<meta name="robots" content="noindex, follow">/);
+assert.doesNotMatch(readFileSync('dist/sitemap-0.xml','utf8'), /\/blog\/best-software-engineer-in-india\//);
+const cardFinishes = readFileSync('src/components/CardFinishes.astro','utf8');
+assert.match(cardFinishes, /back\.setAttribute\('aria-hidden', 'true'\)/);
+assert.match(cardFinishes, /back\.setAttribute\('data-nosnippet', ''\)/);

@@ -51,6 +51,24 @@ const publicHtmlFiles = allHtmlFiles.filter(f => {
   return !rel.includes('casing-proto') && !rel.includes('generation-device') && !rel.includes('timelines') && !rel.includes('productivity-caller-simulator') && !rel.includes('wordle-simulator') && !rel.includes('ticket-35-flat-threejs') && !rel.includes('Postie') && !rel.includes('FEETODOWEBSITE') && !rel.includes('Wordle') && !rel.includes('Gamehub') && !rel.includes('flower-name-lab') && !rel.includes('404');
 });
 
+// Role/location variants stay usable at existing URLs but are intentionally not indexable.
+const hiringVariantRoutes = ['bengaluru', 'india'].flatMap(market =>
+  ['backend', 'data', 'software'].map(role => `/blog/best-${role}-engineer-in-${market}/`));
+const hiringVariantFiles = new Set(hiringVariantRoutes.map(route =>
+  path.join(distDir, route.slice(1), 'index.html')));
+const indexableHtmlFiles = publicHtmlFiles.filter(file => !hiringVariantFiles.has(file));
+test('Hiring variants are noindex and absent from XML, while the work-sample guide stays indexable', () => {
+  const site = 'https://shivammahajan.com';
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+  for (const route of hiringVariantRoutes) {
+    const html = fs.readFileSync(path.join(distDir, route.slice(1), 'index.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, route);
+    assert.doesNotMatch(html, /<link rel="canonical"/, route);
+    assert.ok(!sitemap.includes(`<loc>${site}${route}</loc>`), route);
+  }
+  assert.ok(sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
+});
+
 test('Business card animator legacy redirect points only to the new canonical page', () => {
   const redirect = fs.readFileSync(cardRedirectPath, 'utf8');
   const target = 'https://shivammahajan.com/linkedin-business-card-animation/';
@@ -86,8 +104,8 @@ test('Ahrefs: zero HTTPS/HTTP mixed content across all pages', () => {
 
 // ── 2. INDEXABILITY & CANONICAL INTEGRITY ────────────────────────────────────
 
-test('Ahrefs: every public page has exactly one valid canonical URL matching its route', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: every indexable page has exactly one valid canonical URL matching its route', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file).replace(/\\/g, '/');
     const canonicalMatches = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/gi)];
@@ -105,8 +123,8 @@ test('Ahrefs: every public page has exactly one valid canonical URL matching its
   }
 });
 
-test('Ahrefs: public pages never have noindex or nofollow meta tags', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: indexable pages never have noindex or nofollow meta tags', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file);
     assert.doesNotMatch(html, /<meta[^>]*robots[^>]*noindex/i, `${rel} has forbidden noindex meta`);
@@ -225,8 +243,8 @@ test('Ahrefs: every public page has exactly one non-empty H1 tag', () => {
 
 // ── 6. SOCIAL TAGS (OPEN GRAPH & TWITTER) ────────────────────────────────────
 
-test('Ahrefs: every public page has complete Open Graph tags and og:url matches canonical', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: every indexable page has complete Open Graph tags and og:url matches canonical', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file);
 
