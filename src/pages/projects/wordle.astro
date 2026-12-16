@@ -43,36 +43,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/wordle/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How does the terminal Wordle engine track duplicate letters?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The engine uses a two-pass algorithm: the first pass identifies exact positional green matches and decrements target letter counts; the second pass assigns yellow states only if remaining counts exceed zero.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does dictionary lookup operate without external databases?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Dictionary validity is verified using an in-memory polynomial rolling hash table with deterministic bucketing, delivering O(1) average lookup times.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can this C Wordle engine run in a web browser?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. The C source compiles directly to a 2.4 KB WebAssembly (.wasm) bytecode module via Emscripten, executing natively in client browsers with zero server hosting costs.'
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': 'https://shivammahajan.com/projects/wordle/#breadcrumb',
       itemListElement: [

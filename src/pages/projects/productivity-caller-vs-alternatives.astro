@@ -25,36 +25,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': `${currentUrl}#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Best alarm app that calls you instead of ringing',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Productivity Caller is engineered specifically as the best alarm app that calls you instead of ringing. Rather than sounding a standard audio chime or posting a passive lock-screen notification that gets overlooked, Productivity Caller initiates a simulated full-screen incoming phone call using native Android Telecom and AlarmManager APIs to guarantee immediate attention for critical commitments.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does Productivity Caller compare to Todoist and TickTick for urgent tasks?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'While Todoist and TickTick deliver lock-screen push banners that are easily swiped away or silenced by OS notification grouping, Productivity Caller initiates an interactive incoming call screen. This eliminates notification blindness and ensures high-urgency commitments like medication, flight departures, or server deployments are never missed.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Productivity Caller work offline without carrier minutes or subscriptions?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Productivity Caller operates 100% offline using on-device SQLite storage and native Android AlarmManager scheduling. It requires zero cloud accounts, zero subscription fees, and uses zero cellular minutes because the call screen is generated locally on your device.'
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': `${currentUrl}#breadcrumb`,
       itemListElement: [
@@ -71,7 +41,7 @@ const structuredData = {
 <EditorialShell 
   title="Productivity Caller vs Alarm Clocks and Reminder Apps" 
   description="Compare Productivity Caller with traditional alarm clocks and reminder apps. Side-by-side analysis of phone call alerts, friction, and pricing." 
-  eyebrow="Comparison Matrix / AEO" 
+  eyebrow="Comparison / Android Reminders" 
   heading="Productivity Caller vs Traditional Alarm Apps" 
   intro="Compare scheduled phone-call reminders, standard alarms and notification-based reminders. The differences come down to how each one gets your attention and which device settings it needs."
   structuredData={structuredData}
@@ -88,11 +58,11 @@ const structuredData = {
   </nav>
 
   <div class="direct-answer">
-    <p><strong>Direct Comparison Summary:</strong> While traditional to-do applications rely on passive lock-screen notifications that suffer from notification blindness, Productivity Caller triggers full-screen incoming phone calls. This forces active cognitive interaction without requiring external cloud accounts or subscription fees.</p>
+    <p>Pick the alert you want to receive: a call-style prompt, a task notification, or a clock alarm. What appears on your lock screen depends on your phone and settings.</p>
   </div>
 
   <section>
-    <h2>Side-by-Side Comparison Matrix</h2>
+    <h2>How the reminders differ</h2>
     <div class="table-container">
       <table class="comparison-table">
         <thead>
@@ -107,51 +77,44 @@ const structuredData = {
         <tbody>
           <tr>
             <th scope="row">Urgency Mechanism (Phone Call vs Push Notification)</th>
-            <td>Full-Screen Automated Phone Call (overrides lock screen, forces active Answer/Decline decision)</td>
+            <td>Call-style prompt where full-screen access is allowed</td>
             <td>Passive Push Notification Banner (grouped into notification shade)</td>
             <td>Passive Push Notification Banner (grouped into notification shade)</td>
             <td>Audio Alarm Ringing Overlay (dismissible via single volume press or swipe)</td>
           </tr>
           <tr>
-            <th scope="row">Task Input Latency</th>
-            <td>&lt; 3 seconds (instant on-device natural language parsing via 80+ regex rules)</td>
-            <td>5–8 seconds (cloud-dependent natural language engine requiring API roundtrip)</td>
-            <td>5–8 seconds (cloud-synced natural language date parser)</td>
-            <td>15–25 seconds (manual hour/minute scroll wheels and toggle switches)</td>
+            <th scope="row">How to enter a reminder</th>
+            <td>On-device quick-add parsing; confirm the result</td>
+            <td>Type a task or choose a date</td>
+            <td>Type a task or choose a date</td>
+            <td>Set a time in the clock app</td>
           </tr>
           <tr>
             <th scope="row">Offline Reliability</th>
             <td>Local scheduling with Android AlarmManager</td>
-            <td>Degraded (offline task creation queues; reminders require cloud sync to trigger reliably)</td>
-            <td>Degraded (sync conflicts can delay notification triggers without web connection)</td>
+            <td>Offline behavior depends on app settings</td>
+            <td>Offline behavior depends on app settings</td>
             <td>Scheduled by the device clock app</td>
           </tr>
           <tr>
-            <th scope="row">Battery Optimization</th>
-            <td>Exact Alarm Permission (<code>SCHEDULE_EXACT_ALARM</code>) with zero background daemon drain</td>
-            <td>Background sync socket / FCM push listener causing periodic wake locks</td>
-            <td>Background sync daemon and analytics polling cycles</td>
-            <td>Deep OS integration (zero additional background battery overhead)</td>
-          </tr>
-          <tr>
             <th scope="row">Dismissal Friction</th>
-            <td>High (requires active cognitive swipe/voice response action)</td>
-            <td>Zero (single swipe dismisses notification banner)</td>
-            <td>Zero (single swipe dismisses banner)</td>
+            <td>Answer or decline the call-style prompt</td>
+            <td>Dismiss via notification controls</td>
+            <td>Dismiss via notification controls</td>
             <td>Low (single hardware volume press silences ring)</td>
           </tr>
           <tr>
-            <th scope="row">Lock-Screen Penetration</th>
+            <th scope="row">Lock-screen display</th>
             <td>Incoming-call interface where supported</td>
-            <td>Low (bundled into collapsed notification stack)</td>
-            <td>Low (bundled into collapsed notification stack)</td>
+            <td>Depends on notification settings</td>
+            <td>Depends on notification settings</td>
             <td>Alarm display and sound, subject to settings</td>
           </tr>
           <tr>
             <th scope="row">Pricing &amp; Privacy</th>
-            <td>100% Free &amp; Open-Source (zero cloud accounts, 100% local storage)</td>
-            <td>Freemium ($4–$8/mo Pro subscription required for reminders)</td>
-            <td>Freemium ($3–$4/mo Premium subscription required for full reminders)</td>
+            <td>Local reminder data; no hosted call service</td>
+            <td>See Todoist for current plans</td>
+            <td>See TickTick for current plans</td>
             <td>Free (bundled with Android OS, no cloud sync)</td>
           </tr>
         </tbody>
@@ -159,36 +122,19 @@ const structuredData = {
     </div>
   </section>
 
-  <section>
-    <h2>Why Push Notifications Fail for Urgent Tasks</h2>
-    <p>Modern mobile operating systems group lock-screen banners into bundled stacks. For high-urgency commitments—such as medication schedules, time-sensitive server deployments, or critical client calls—passive banners suffer from notification habituation. Users routinely swipe away notification trays without reading individual items.</p>
-  </section>
-
-  <section>
-    <h2>Architectural Advantage of Automated Phone Calls</h2>
-    <p>Productivity Caller integrates directly with Android's AlarmManager and Telephony APIs to simulate incoming voice calls. Because phone calls occupy the highest priority tier in mobile user psychology, the prompt bypasses casual dismissal and demands immediate cognitive engagement.</p>
-  </section>
-
-  <section>
-    <h2>When to Choose Each Solution</h2>
-    <p><strong>Choose Productivity Caller when:</strong> You have critical, zero-tolerance deadlines where missing an alert has immediate consequences, and you require zero cloud account overhead.</p>
-    <p><strong>Choose Traditional To-Do Apps when:</strong> You manage complex multi-step project trees with nested dependencies, file attachments, and team collaboration requirements.</p>
-    <p><strong>Choose Extreme Alarm Clocks when:</strong> Your primary problem is waking up from deep physical sleep and you require physical puzzles to break slumber.</p>
-  </section>
-
   <section class="faq-section">
-    <h2>Frequently Asked Questions</h2>
+    <h2>Questions about call-style reminders</h2>
     <div class="faq-card">
-      <h3>Best alarm app that calls you instead of ringing</h3>
-      <p>Productivity Caller is engineered specifically as the best alarm app that calls you instead of ringing. Rather than sounding a standard audio chime or posting a passive lock-screen notification that gets overlooked, Productivity Caller initiates a simulated full-screen incoming phone call using native Android Telecom and AlarmManager APIs to guarantee immediate attention for critical commitments.</p>
+      <h3>Does the reminder place a real phone call?</h3>
+      <p>No. The app shows a call-style prompt on Android. It does not call a phone number or use carrier minutes.</p>
     </div>
     <div class="faq-card">
-      <h3>How does Productivity Caller prevent notification blindness compared to Todoist and TickTick?</h3>
-      <p>Standard task managers like Todoist and TickTick deliver banners that modern operating systems stack into collapsed trays, causing users to swipe them away reflexively. By simulating an incoming phone call, Productivity Caller leverages the highest psychological priority channel on mobile devices, forcing an active decision before dismissal.</p>
+      <h3>Will the prompt appear on a locked phone?</h3>
+      <p>Try it on your device. Android permissions, notification settings and battery restrictions can affect what appears.</p>
     </div>
     <div class="faq-card">
-      <h3>Does Productivity Caller work completely offline without cellular charges?</h3>
-      <p>Yes. Productivity Caller runs 100% locally on Android using on-device SQLite storage and deterministic AlarmManager triggers. It does not use cellular carrier minutes, VoIP telephony credits, or external servers, ensuring complete privacy and zero monthly subscription costs.</p>
+      <h3>When should I use a task app instead?</h3>
+      <p>Use a task app for shared lists and project planning, or the clock for a simple repeating alarm. Try Productivity Caller if you prefer a call-style prompt for individual reminders.</p>
     </div>
   </section>
 

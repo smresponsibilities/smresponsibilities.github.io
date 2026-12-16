@@ -36,36 +36,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/productivity-caller/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How does Productivity Caller trigger incoming calls without cellular minutes?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Productivity Caller uses native Android AlarmManager and Telecom APIs to render a full-screen incoming call interface locally on the device, requiring zero cellular minutes or cloud VoIP servers.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does the natural language parser extract task deadlines?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The on-device parser evaluates task strings across 80+ temporal regex patterns, automatically resolving expressions like "tomorrow at 3pm" into ISO timestamps.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Productivity Caller require cloud accounts or subscriptions?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. The app operates 100% offline using local SQLite database storage, with zero tracking, zero accounts, and zero recurring fees.'
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': 'https://shivammahajan.com/projects/productivity-caller/#breadcrumb',
       itemListElement: [
@@ -85,7 +55,7 @@ const structuredData = {
   intro="Productivity Caller schedules Android reminders that appear as phone calls. The Kotlin app also parses dates and times from typed tasks."
   structuredData={structuredData}
 >
-  <a slot="actions" href="/productivity-caller-simulator/">Try Simulator ↗</a>
+  <a slot="actions" href="/productivity-caller-simulator/">Try the phone-call reminder simulator ↗</a>
   <a slot="actions" href="/projects/productivity-caller-vs-alternatives/">Compare Alternatives</a>
   <a slot="actions" href="https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing" target="_blank" rel="noopener noreferrer">Watch Demo ↗</a>
   <a slot="actions" href="/resume/">View Resume</a>
@@ -114,8 +84,8 @@ const structuredData = {
   <!-- Hard Quantitative Statistics (Tactic #3 & Tactic #69) -->
   <div class="metrics-strip">
     <div class="metric-pill">
-      <span class="metric-label">Parser Patterns</span>
-      <span class="metric-value">80+ Formats</span>
+      <span class="metric-label">Quick add</span>
+      <span class="metric-value">On-device parsing</span>
     </div>
     <div class="metric-pill">
       <span class="metric-label">UI Architecture</span>
@@ -131,11 +101,11 @@ const structuredData = {
     </div>
   </div>
 
-  <section><h2>What it does</h2><p>Instead of a standard push notification, a scheduled reminder utilizes a direct phone call interface. The demo shows the app's user flow, ensuring high-priority tasks successfully grab the user's immediate attention.</p></section>
-  <section><h2>My contribution</h2><p>Shivam architected and built the entire Android application utilizing Kotlin and Jetpack Compose for the modern declarative UI. He also engineered a pattern-based parser for entering tasks accurately using natural language.</p></section>
-  <section><h2>Parsing reminders</h2><p>The custom natural-language parser algorithm successfully recognizes more than 80 distinct input patterns and date-time permutations, according to the project resume. Its exact coverage and automated evaluation methods ensure users can quickly type complex recurring schedules.</p></section>
-  <section><h2>Calls and platform constraints</h2><p>Phone calls are central to the reminder experience. Handling strict Android device permissions, varied operating-system behavior, background execution limits, and delivery reliability required deep integration with Android's Telephony and AlarmManager APIs.</p></section>
-  <section><h2>Testing and limitations</h2><p>The project resume reports extensive unit testing to validate the parsing engine logic. Robust test suites verify the date manipulations and lifecycle states, providing confidence in the production release candidate.</p></section>
+  <section><h2>What it does</h2><p>I built an Android reminder that looks like an incoming call. The browser simulator shows that interaction; it does not schedule a real Android alarm.</p></section>
+  <section><h2>My contribution</h2><p>I built the Android app with Kotlin and Jetpack Compose. I also wrote the quick-add parser so you can type a task and its time in one field.</p></section>
+  <section><h2>Parsing reminders</h2><p>The parser runs on the device. Try a phrase such as tomorrow at 3 pm, then confirm what the app understood before saving.</p></section>
+  <section><h2>Calls and platform constraints</h2><p>Android schedules the reminder, then the app displays a call-style prompt when the device allows it. Exact alarm permission, lock-screen settings and background limits can affect delivery.</p></section>
+  <section><h2>Testing and limitations</h2><p>The parser and alarm lifecycle need separate tests: a phrase can resolve to the right time even when the operating system later blocks the alert. Check the app on your device before relying on it.</p></section>
   <section>
     <h2>Architecture &amp; Capability Breakdown</h2>
     <table class="comparison-table">
@@ -150,17 +120,17 @@ const structuredData = {
         <tr>
           <th scope="row">Urgency Channel</th>
           <td>Passive lock-screen banner easily dismissed or silenced</td>
-          <td>Simulated full-screen incoming call bypassing notification grouping</td>
+          <td>Call-style reminder where Android permissions allow it</td>
         </tr>
         <tr>
           <th scope="row">Task Input</th>
           <td>Manual date pickers and multi-step drop-down menus</td>
-          <td>Natural language engine parsing 80+ datetime permutations in real time</td>
+          <td>On-device parsing for supported phrases</td>
         </tr>
         <tr>
           <th scope="row">Privacy &amp; Offline</th>
-          <td>Mandatory cloud account; data stored on vendor servers</td>
-          <td>100% on-device SQLite storage; zero internet required</td>
+          <td>Account and sync requirements vary by app</td>
+          <td>Reminders are stored locally</td>
         </tr>
       </tbody>
     </table>
@@ -174,11 +144,11 @@ const structuredData = {
     </div>
     <div class="faq-item">
       <h3>How does the natural language parser extract task deadlines?</h3>
-      <p>The on-device parser evaluates task strings across 80+ temporal regex patterns, automatically resolving expressions like "tomorrow at 3pm" into ISO timestamps.</p>
+      <p>Quick add extracts a supported date and time from the phrase. Review the parsed time before saving.</p>
     </div>
     <div class="faq-item">
       <h3>Does Productivity Caller require cloud accounts or subscriptions?</h3>
-      <p>No. The app operates 100% offline using local SQLite database storage, with zero tracking, zero accounts, and zero recurring fees.</p>
+      <p>The native reminder workflow stores data locally and does not need a hosted call service.</p>
     </div>
   </section>
 

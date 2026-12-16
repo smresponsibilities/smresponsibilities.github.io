@@ -830,7 +830,7 @@ html[data-paused] *,html[data-paused] *::before,html[data-paused] *::after{anima
   <a class="cta" href="https://shivammahajan.com/projects/productivity-caller/" target="_blank" rel="noopener">See Official Case Study &rarr;</a>
 
   <nav class="anchors" aria-label="On this page">
-    <a href="#problem">The Core Problem &amp; Simulator</a>
+    <a href="#simulator">Try the reminder demo</a>
     <a href="#comparison">Feature Matrix</a>
     <a href="#technical">Technical Specs</a>
     <a href="#author">Author &amp; Sources</a>
@@ -1021,27 +1021,20 @@ html[data-paused] *,html[data-paused] *::before,html[data-paused] *::after{anima
     </div>
   </section>
 
-  <h2 id="comparison">Feature Comparison Matrix</h2>
+  <h2 id="comparison">Compare Android reminders</h2>
   <p class="sub">Select a priority to highlight relevant rows. Capabilities are based on architectural specifications and published platform documentation.</p>
   <div class="chips" id="prefs" role="group" aria-label="Filter feature comparison"></div>
 
-  <div class="scroll" role="region" aria-label="Feature comparison matrix" tabindex="0">
+  <div class="scroll" role="region" aria-label="Comparison of reminder features" tabindex="0">
     <table id="tbl"></table>
   </div>
 
-  <h2 id="technical">Under the Hood &amp; Technical Metrics</h2>
-  <p class="sub">Author-supplied implementation snapshot. Everything runs locally on device without cloud servers.</p>
-
-  <div class="specs-grid">
-    <div class="spec-box"><div class="val">25,310</div><div class="lbl">Lines of 100% Kotlin · 76 files · 2 modules</div></div>
-    <div class="spec-box"><div class="val">101</div><div class="lbl">Jetpack Compose functions</div></div>
-    <div class="spec-box"><div class="val">425+</div><div class="lbl">Unit &amp; integration tests across 15 files</div></div>
-    <div class="spec-box"><div class="val">&lt;3 ms</div><div class="lbl">Deterministic regex NLP parse latency</div></div>
-  </div>
+  <h2 id="technical">How the Android app schedules reminders</h2>
+  <p class="sub">The browser simulator illustrates the prompt. The installed app handles scheduling on Android.</p>
 
   <details>
     <summary>See parsing examples and scheduling architecture</summary>
-    <p>Quick add parsing examples: "Call dentist tomorrow at 4:30 pm", "Review PR in 45m", "#work call mum !!!". Parsing runs strictly on-device through 55 compiled regex patterns without cloud AI roundtrips.</p>
+    <p>Quick add parsing examples: "Call dentist tomorrow at 4:30 pm", "Review PR in 45m", "#work call mum !!!". Parsing runs on the device. Check the parsed time before saving.</p>
     <p>Exact alarms support scheduled reminders when Android grants alarms permission. Reboot receivers automatically reschedule pending alarms via Room DB persistence.</p>
   </details>
 
@@ -1071,7 +1064,7 @@ html[data-paused] *,html[data-paused] *::before,html[data-paused] *::after{anima
     {k:'alert', l:'Alert Type', v:['Incoming phone call via Android Telecom', 'Push banner; additional reminder modes available', 'Push banner', 'Push banner'], g:'call'},
     {k:'wake', l:'Lockscreen Wake', v:['Call / full-screen presentation when permitted', 'Notification / alert settings dependent', 'Notification settings dependent', 'Notification settings dependent'], g:'call'},
     {k:'offline', l:'100% Offline / No Account', v:['Yes, author-reported; local storage and parsing', 'Offline use available; account-free scope varies', 'Offline use with a Todoist account', 'Google account required'], g:'priv'},
-    {k:'nlp', l:'Natural Language Parsing (80+ Regex Patterns)', v:['Reported 80+ forms; 55 compiled regex patterns', 'Natural-language date input', 'Natural-language date input', 'No comparable free-text date parser'], g:'fast'},
+    {k:'nlp', l:'On-device date and time parsing', v:['Supported phrases parsed locally', 'Natural-language date input', 'Natural-language date input', 'No comparable free-text date parser'], g:'fast'},
     {k:'cost', l:'Subscription Cost', v:['Current pricing: see official case study', 'Free tier; optional Premium subscription', 'Free tier; optional paid subscriptions', 'Free with Google account'], g:'cost'},
     {k:'org', l:'Best-fit workflow', v:['Android call-based task reminders', 'Tasks, habits and planning', 'Projects and collaborative task management', 'Simple tasks within Google tools'], g:'org'}
   ];
