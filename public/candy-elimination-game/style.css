@@ -545,3 +545,92 @@ footer > details > p, .guide-copy { max-width: 70ch; }
   .build .slot .bead, .duel.is-your-turn .lastgem, .finish .revealpair > div { animation: none; }
   button:enabled:active { transform: none; }
 }
+
+/* Night table: a single playing field with paper trays and a sealed screen. */
+:root { --ink:#f8f2e4; --muted:#c3d2bf; --paper:#f6f0e2; --line:#607b6b; --accent:#264b3b; --bezel:#1d3b30; --well:#e2eadb; --rim:#10281f; --coral:#d09b71; --gold:#f2ce65; }
+body { background:#102a21; color:var(--ink); }
+main { max-width:1160px; }
+a { color:#f3d776; }
+.site-header { border-color:#557361; }
+.site-header h1 em { color:#e5c667; }
+.site-header a { color:#e7ead9; }
+button, select, input, textarea { color:#1b3027; background:#faf5e9; border-color:#a1af9c; border-radius:3px; }
+button:enabled:hover { background:#e6edda; border-color:#40634e; }
+button.primary { background:#f2cd62; border-color:#d2a938; color:#203329; box-shadow:inset 0 1px #fff1b6,0 4px #9a7429; border-radius:3px; }
+button.primary:enabled:hover { background:#ffdc75; }
+button.quiet { color:#f1d477; }
+:focus-visible { outline-color:#f4d36b; }
+.setup-home { grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr); grid-template-areas:'demo controls'; gap:0; border:1px solid #668570; box-shadow:0 12px 35px #06180f66; }
+.table-demo { border:0; border-radius:0; background:#234a39; color:#fff8e8; }
+.demo-heading p { color:#d8e6d3; font-size:16px; }
+.demo-board { border-radius:2px; background:#d9af7b; border-color:#9c704e; box-shadow:0 4px #132b20; }
+.demo-edge { color:#382919; }
+.demo-gems { background:#f8f1df; border-radius:1px; }
+.demo-match { background:#e1ebda; }
+.demo-slot::before { background:#cdd7be; }
+.setup-controls { border:0; border-left:1px solid #65816d; border-radius:0; box-shadow:none; background:#f6f0e2; color:#1b3027; }
+.setup-controls .muted { color:#556258; }
+.setup-controls .join-home summary { color:#284e3c; }
+.modepick { background:#dedfce; box-shadow:inset 0 2px 5px #2a403a33; border-radius:2px; }
+.modepick small { color:#566358; }
+.modepick button[aria-pressed="true"], .rulepick button[aria-pressed="true"], .palette button[aria-pressed="true"] { background:#d5e6d0; color:#163c2b; border-color:#285b40; box-shadow:inset 0 -4px #285b40; }
+.advanced summary span { color:#526358; }
+.build, .finish, .duel, .handoff, .setup:not(.setup-home) { border:1px solid #63816d; border-radius:2px; background:#1d3b30; box-shadow:inset 0 1px #9db8a04d,0 8px 0 #0a2118; }
+.handoff { text-align:left; }
+.handoff .muted, .build .muted, .finish .muted { color:#c4d2be; }
+.room-code { padding:15px; background:#102b21; border-left:4px solid #eac960; }
+.room-code strong { color:#fff4c9; }
+.room-seat { background:#f2eddf; color:#1b3027; border-radius:2px; border-color:#c4cdb7; }
+.room-seat span { color:#536459; }
+.room-seat[data-state="sealed"], .room-seat[data-state="connected"] { background:#cfdfc8; border-color:#a8bea2; }
+.room-seat[data-state="sealed"] span, .room-seat[data-state="connected"] span { color:#1e5238; }
+.buildspace { border-radius:2px; border-color:#9a8060; background:#b48c62; box-shadow:inset 0 2px 7px #533d2855,0 4px #10281f; }
+.stack, .arena .own, .arena .opponent, .revealpair > div { border-radius:2px; color:#1a3025; background:#f6f0e2; }
+.stack progress { accent-color:#345e42; }
+.slot.empty::after { background:#dce4d3; }
+.duel { gap:16px 24px; }
+.turnline { color:#d9e7d2; border-bottom:1px solid #6b8974; padding-bottom:12px; }
+.duel .callarea, .duel.is-your-turn .callarea { background:transparent; box-shadow:none; padding:8px 0; }
+.duel .callfeedback, .silent-note { color:#d4dfcf; }
+.arena, .revealpair { background:#bc936a; border-color:#d0ad80; border-radius:2px; box-shadow:0 4px #10261c; }
+.arena .own, .arena .opponent, .revealpair > div { box-shadow:none; }
+.seatlabel span { color:#596a5d; }
+.track { border-radius:0; background:#e4ebda; }
+.wall { background:#a76e4d; border-radius:0; box-shadow:inset 1px 0 #ebc695, 2px 0 2px #52392955; }
+.privacy-cover { border:0; border-radius:0; background:repeating-linear-gradient(135deg,#355e4b 0 12px,#294d3d 12px 24px); box-shadow:inset 0 2px 5px #10271e88; }
+.privacy-cover strong { font-weight:700; }
+.palette { padding:0; gap:6px; background:transparent; box-shadow:none; }
+.palette button { background:#f4f0e4; border:1px solid #d2d8c8; border-radius:2px; }
+.duel .calls { color:#d6e2d1; border-color:#77927e; }
+.finish.win { border-color:#d4b35a; box-shadow:inset 0 5px #e0bd59,0 8px #0a2118; }
+.finish.win h2 { color:#ffe08a; }
+.result-call { font-size:18px; }
+.reveal-heading { margin-top:28px; }
+.replay-controls input { accent-color:#e9c65e; }
+footer { color:#cad8c6; border-color:#557361; }
+.guide-copy > summary { color:#f8f2e4; }
+.network-notice { color:#25382a; }
+@media (max-width:760px) {
+ .setup-home { grid-template-columns:minmax(0,1fr); grid-template-areas:'controls' 'demo'; }
+ .setup-controls { border-left:0; border-bottom:1px solid #668570; }
+ .duel .callarea { grid-row:2; }
+ .duel .arena { grid-row:3; }
+}
+/* Result reads as an announcement beside the opened board on wide screens. */
+@media (min-width:761px) {
+ .finish { max-width:1000px; display:grid; grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr); gap:12px 32px; align-items:start; }
+ .result-banner { position:sticky; top:24px; padding:8px 0; }
+ .result-banner h2 { font-size:clamp(42px,5vw,65px); }
+ .result-banner .result-call { margin:18px 0; }
+ .reveal-stage { grid-column:2; grid-row:1 / span 4; }
+ .reveal-stage .reveal-heading { margin-top:8px; }
+ .finish > #share-result, .finish > #exit { justify-self:start; }
+}
+.build .room-seats { border-block:1px solid #63816d; gap:0; }
+.build .room-seat { border:0; border-radius:0; background:transparent; color:#f8f2e4; padding:8px 0; }
+.build .room-seat + .room-seat { border-left:1px solid #63816d; padding-left:14px; }
+.build .room-seat span, .build .room-seat[data-state="sealed"] span, .build .room-seat[data-state="connected"] span { color:#c4d9be; }
+.palette button[aria-pressed="true"] { outline:3px solid #f2ce65; outline-offset:2px; transform:translateY(-2px); }
+.palette button[aria-pressed="true"] .bead { animation:call-chosen .25s ease-out; }
+@keyframes call-chosen { 50% { transform:scale(1.16) rotate(-7deg); } }
+@media (prefers-reduced-motion:reduce) { .palette button[aria-pressed="true"] .bead { animation:none; } .palette button[aria-pressed="true"] { transform:none; } }
