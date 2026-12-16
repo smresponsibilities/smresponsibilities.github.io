@@ -332,6 +332,18 @@ test('hidden surface reset retains all film arrays and clears private residuals 
  })()`),true);
 });
 
+ test('idle scheduler stops settled frames but keeps active pours, pending network stops and interpolation alive',()=>{
+ const run=harness();
+ assert.equal(run('needsFrame(1000)'),false);run('start()');assert.equal(run('needsFrame(1000)'),false);
+ run('setPour(true)');assert.equal(run('needsFrame(1000)'),true);
+ run('step(STEP);setPour(false)');assert.equal(run('needsFrame(1000)'),true);
+ run('for(let i=0;i<150;i++)step(STEP)');assert.equal(run('needsFrame(1000)'),false);
+ run('online.active=true;online.seat=state.turn.player;online.connected=[true,true];online.socket={readyState:1};online.pour=false;online.lastInput=""');assert.equal(run('needsFrame(1000)'),true);
+ run('online.lastInput=JSON.stringify({type:"input",pour:false})');assert.equal(run('needsFrame(1000)'),false);
+ run('online.pour=true');assert.equal(run('needsFrame(1000)'),true);
+ run('document.hidden=true');assert.equal(run('needsFrame(1000)'),false);
+});
+
 // Exercise the actual browser predicate, not a second implementation of it.
 test('stream continuity detects the approved translucent body and rejects gaps, faint pixels and wrong player hue',()=>{
  const source=readFileSync(new URL('../scripts/test-pour-duel-online.mjs',import.meta.url),'utf8');
