@@ -18,11 +18,11 @@
 <meta name="twitter:image:alt" content="Gem Bluff game board showing a gem tower beside a sealed rival tray">
 <meta name="gem-bluff-worker" content="wss://gem-bluff-rooms.peetal.workers.dev">
 <link rel="preconnect" href="https://gem-bluff-rooms.peetal.workers.dev">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play Gem Bluff, a free candy elimination game. Build a secret gem tower and call colors to clear your rival’s tower. Play online, on one device, or solo.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png"}</script><link rel="preload" as="image" href="./assets/photo-atlas.webp" imagesrcset="./assets/photo-atlas.webp 1x, ./assets/photo-atlas-2x.webp 2x" type="image/webp"><link rel="stylesheet" href="style.css"></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play Gem Bluff, a free candy elimination game. Build a secret gem tower and call colors to clear your rival’s tower. Play online, on one device, or solo.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png"}</script><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
   <header class="site-header">
-    <h1>Gem Bluff<span class="sr-only"> — free two-player candy elimination game</span></h1>
+    <h1>Gem <em>Bluff</em><span class="sr-only"> — free two-player candy elimination game</span></h1>
     <nav aria-label="Game navigation">
       <a href="/water-pouring-game/">Pour Duel</a>
       <a href="#guide">Rules</a>
@@ -30,48 +30,31 @@
   </header>
   <section id="screen" aria-label="Game">
     <section class="setup setup-home">
-      <div class="table-demo">
-        <div class="demo-heading">
-          <h2>Clear their tower.</h2>
-          <p>Call a color to remove its first match and every gem above it.</p>
-        </div>
-        <div class="demo-board" aria-hidden="true">
-          <div class="demo-tray">
-            <span>Before calling blue</span>
-            <div class="demo-gems">
-              <i class="bead c0"></i>
-              <i class="bead c3 demo-match"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
-            </div>
-          </div>
-          <div class="demo-arrow">→</div>
-          <div class="demo-tray">
-            <span>After calling blue</span>
-            <div class="demo-gems">
-              <i class="demo-empty"></i>
-              <i class="demo-empty"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="setup-controls">
-        <h3>Choose an opponent</h3>
+
+        <h2>Choose your rival</h2>
         <div class="modepick" role="group" aria-label="Opponent">
           <button data-mode="online" aria-pressed="true">Online<small>Invite a friend</small></button>
           <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
           <button data-mode="solo" aria-pressed="false">Solo<small>Computer</small></button>
         </div>
-        <div hidden data-nosnippet><select id="mode" hidden aria-label="Mode">
+        <span data-nosnippet aria-hidden="true"><select id="mode" hidden aria-label="Mode">
           <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
-        </select></div>
+        </select></span>
+        <button id="start" class="primary">Start online duel</button>
+        <details id="join-home" class="join-home">
+          <summary>Join with a room code</summary>
+          <form class="join-form">
+          <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <button id="join" type="submit">Join duel</button>
+          <p id="join-note" class="muted" role="status"></p>
+          </form>
+        </details>
         <div class="rulepick" role="group" aria-label="Rules">
           <button data-rule="false" aria-pressed="true">Free Bluff</button>
           <button data-rule="true" aria-pressed="false">Balanced Duel</button>
         </div>
-        <div hidden data-nosnippet><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select></div>
+        <span data-nosnippet aria-hidden="true"><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select></span>
         <p id="rule-note" class="muted">Any arrangement, including a single-color row.</p>
         <details class="advanced">
           <summary>Game settings <span id="settings-summary">15 gems · 6 colors</span></summary>
@@ -84,25 +67,41 @@
             <label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
           </div>
         </details>
-        <button id="start" class="primary">Start online duel</button>
-        <details id="join-home" class="join-home">
-          <summary>Join with a room code</summary>
-          <form class="join-form">
-          <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
-          <button id="join" type="submit">Join duel</button>
-          <p id="join-note" class="muted" role="status"></p>
-          </form>
-        </details>
+      </div>
+      <div class="table-demo">
+        <div class="demo-heading">
+          <h2>Clear their tower.</h2>
+          <p>Call a color to remove its lowest match and every gem above it.</p>
+        </div>
+        <div class="practice">
+          <div class="demo-board" aria-hidden="true">
+            <span class="demo-edge">Top</span>
+            <div class="demo-gems">
+              <div class="demo-slot"><i class="bead c0"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c4"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c1"></i></div>
+              <div class="demo-slot"><i class="bead c2"></i></div>
+            </div>
+            <span class="demo-edge">Bottom</span>
+          </div>
+          <div class="demo-action">
+            <p id="demo-caption">Call blue. Both blue gems and everything above the lower one come off.</p>
+            <button type="button" id="try-call" hidden>Try calling blue</button>
+          </div>
+        </div>
+        <p id="demo-status" class="sr-only" role="status"></p>
       </div>
     </section>
   </section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>
 <footer id="guide">
-  <a href="/games/">More two-player browser games</a> · 
+  <a href="/games/">More two-player browser games</a>
   <section class="guide-copy" aria-labelledby="rules-heading">
     <h2 id="rules-heading">How to play Gem Bluff</h2>
-    <ol>
+    <ol class="quickrules">
       <li><strong>Build in secret.</strong> Put each new gem on top of your tower. Free Bluff lets you use any mix of colors. Balanced Duel sets a quota for each color.</li>
-      <li><strong>Take turns calling colors.</strong> The first matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
+      <li><strong>Take turns calling colors.</strong> The lowest matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
       <li><strong>Clear the rival’s tower first.</strong> In Final Reveal mode you can repeat calls, and both towers are revealed when the duel ends.</li>
     </ol>
     <details>

@@ -53,6 +53,7 @@ function settings() {
   }
   for (const button of modeButtons) {
     button.onclick = () => {
+      if (modeField.value === button.dataset.mode) return;
       modeField.value = button.dataset.mode;
       syncMode();
     };
@@ -90,6 +91,15 @@ function settings() {
     }
     startRound();
   };
+  const demo = $('.table-demo');
+  const tryCall = $('#try-call');
+  tryCall.hidden = false;
+  tryCall.onclick = () => {
+    const called = demo.classList.toggle('demo-called');
+    $('#demo-caption').textContent = called ? 'Yellow and green stay in the tower.' : 'Call blue. Both blue gems and everything above the lower one come off.';
+    tryCall.textContent = called ? 'Reset example' : 'Try calling blue';
+    $('#demo-status').textContent = called ? 'Both blue gems and the two gems above the lower match are gone. Yellow and green stay.' : 'Example tower reset.';
+  };
   syncMode();
 }
 
@@ -98,4 +108,7 @@ function startRound(){if(!custom){setRow(match,0,randomRow(match.options));setRo
 function render(){clearTimeout(timer);if(match.phase==='reveal'){reveal(screen,view(match,0),{seat:mode==='solo'?0:null,onExit:settings,onNext:()=>{if(seriesComplete(match))match=newMatch(match.options,1-(((match.starter??0)+match.round)%2));else nextRound(match);startRound()}});return}const seat=mode==='local'?match.turn:0,v=view(match,seat);
  play(screen,v,seat,{local:mode==='local',onCall:color=>{call(match,seat,color,v.revision);render()},onPeek:()=>privateStep(seat,()=>{screen.innerHTML='<section class="handoff"><h2>Your private tower</h2><div class="private-tower">'+tower(view(match,seat).own,match.options.length)+'</div><button class="primary" id="hide">Hide and return</button></section>';$('#hide').onclick=render;$('#hide').focus()})});
  if(mode==='solo'&&match.turn===1)timer=setTimeout(()=>{if(match.phase==='playing'&&match.turn===1){call(match,1,choose(view(match,1),difficulty));render()}},350)}
+const guide=document.querySelector('#game-rules');
+document.querySelector('a[href="#guide"]').addEventListener('click',()=>{guide.open=true});
+if(location.hash==='#guide')guide.open=true;
 settings();if(/^#room=[A-Z2-9]{10}$/.test(location.hash)){online({screen,custom:true,onExit:settings,initialRoom:location.hash.slice(6)})}
