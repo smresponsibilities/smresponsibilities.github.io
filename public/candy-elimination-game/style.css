@@ -17,6 +17,7 @@
   --serif: "Trebuchet MS", sans-serif;
   --mono: "Departure Mono", "Courier New", monospace;
   --bezel: #e6d8bb;
+  --gem-cut: polygon(24% 0, 76% 0, 100% 30%, 100% 70%, 76% 100%, 24% 100%, 0 70%, 0 30%);
 
 }
 * { box-sizing: border-box; }
@@ -165,11 +166,13 @@ select, input { width: 100%; min-width: 0; }
 .demo-slot::before {
   content: "";
   position: absolute;
-  inset: 24% calc(50% - var(--gem-size) * .43);
-  border-radius: 4px;
+  inset: calc(50% - var(--gem-size) * .29) calc(50% - var(--gem-size) * .41);
+  clip-path: var(--gem-cut);
   background: #e1d4b8;
   box-shadow: inset 0 1px #ab987a;
+  visibility: hidden;
 }
+.demo-called .demo-slot:nth-child(-n+2)::before { visibility: visible; }
 .demo-match { background: #e0e8ee; }
 .demo-action p { font-weight: 650; }
 #try-call { margin-top: 11px; }
@@ -315,14 +318,13 @@ summary::-webkit-details-marker { display: none; }
   box-shadow: inset 0 1px 4px #242e2633;
 }
 .bead {
-  --cut: polygon(24% 0, 76% 0, 100% 30%, 100% 70%, 76% 100%, 24% 100%, 0 70%, 0 30%);
   display: block;
   position: relative;
   flex: none;
   width: var(--gem-size, 42px);
   height: var(--gem-size, 42px);
 }
-.bead::before, .bead::after { content: ""; position: absolute; clip-path: var(--cut); }
+.bead::before, .bead::after { content: ""; position: absolute; clip-path: var(--gem-cut); }
 .bead::before { inset: 21% 9%; background: var(--gem-rim); }
 .bead::after {
   inset: calc(21% + 1px) calc(9% + 1px) calc(21% + 3px);
