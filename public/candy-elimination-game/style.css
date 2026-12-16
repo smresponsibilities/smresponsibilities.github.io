@@ -131,3 +131,59 @@ main:not(:has(.setup-home)) footer{margin-top:22px}
 
 /* Full board on narrow phones; no horizontal panning. */
 @media(max-width:420px){.row-window{padding:3px}.gem-row{gap:4px}.gem-slab{padding-block:2px}.build .gem-row .slot{min-height:44px}}
+
+/* Pocket-box identity, distinct from the board itself. Original artwork, no borrowed marks. */
+@font-face{font-family:Lilita One;src:url("./assets/lilita-one.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+:root{--paper:#f4edda;--cream:#fff9e9;--ink:#263c38;--muted:#53635b;--primary:#b8322b;--coral:#d24d3c;--yellow:#e9b948;--line:#c7c3ac;--teal:#266b62;--seat-one:#b8322b;--seat-two:#266b62}
+body{font-size:15px;line-height:1.52}
+header{border-bottom:1px solid var(--ink);padding-bottom:11px;margin-bottom:22px}
+.brand-mark{width:47px;height:33px;color:var(--ink)}
+header h1{font:400 29px/.95 "Lilita One","Space Grotesk",sans-serif;letter-spacing:0}
+header a{font-size:12px;text-decoration:none;border:0;font-weight:700}
+h2{font:400 clamp(33px,6vw,48px)/1.04 "Lilita One","Space Grotesk",sans-serif;letter-spacing:0}
+.eyebrow,.section-label,.small,.turnline,.reveal-caption{letter-spacing:.075em}
+button,select,input,textarea{border-radius:5px;border-width:1px}
+button{box-shadow:0 2px 0 var(--ink);font-weight:700}
+button.primary{border-radius:5px;background:var(--primary);border:1px solid #79221c;box-shadow:0 3px 0 #79221c;color:#fff9e9;font-size:17px}
+button.primary:disabled{background:#e0d7c4;color:#665f52;border-color:#bcb29d}
+.setup-home{display:block;max-width:760px;margin-inline:auto}
+#screen:has(.setup-home){max-width:820px}
+.intro.title-screen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:30px;align-items:center;background:transparent;border:0;padding:0;border-radius:0;overflow:visible}
+.box-cover{background:#b8322b;color:#fff6df;position:relative;overflow:hidden;border:1px solid #79221c;padding:20px 22px 16px;border-radius:3px;box-shadow:5px 6px 0 #79221c;min-width:0}
+.cover-top,.cover-bottom{display:flex;justify-content:space-between;gap:10px;font-size:10px;font-weight:700;letter-spacing:.065em;line-height:1.25}
+.cover-top{padding-bottom:11px;border-bottom:1px solid #fff6df88}
+.cover-bottom{padding-top:10px;border-top:1px solid #fff6df88}
+.intro .cover-title{font:400 clamp(64px,9vw,110px)/.81 "Lilita One","Space Grotesk",sans-serif;letter-spacing:-.045em;margin:24px 0 21px;display:flex;flex-direction:column;align-items:flex-start;color:#fff6df}
+.title-period{color:#e9b948}
+.cover-art{margin:8px 0 22px;padding:12px 10px;background:#f4edda;border-radius:3px;color:#263c38;transform:rotate(-3deg);box-shadow:2px 3px 0 #79221c}
+.cover-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:center;padding:4px}
+.cover-dot{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;border:1.5px solid #263c38}
+.cover-dot.ink{background:#263c38}.cover-dot.gold{background:#e9b948}.cover-dot.cream{background:#fff9e9}.cover-dot.teal{background:#266b62}
+.cover-dot.mystery{background:#263c38;color:#fff6df;font:400 clamp(17px,4vw,32px)/1 "Lilita One",sans-serif}
+.cover-divider{height:9px;position:relative;margin:5px -4px;background:#263c38;border-radius:1px;box-shadow:0 3px 0 #9f9e88}.cover-divider span{position:absolute;inset:3px -5px;background:#263c38}
+.title-actions{padding:8px 0;color:var(--ink);min-width:0}
+.title-actions h3{font:400 clamp(32px,5vw,47px)/1.04 "Lilita One","Space Grotesk",sans-serif;margin:12px 0;letter-spacing:0}
+.title-actions p:not(.eyebrow){max-width:30ch;color:var(--muted)}
+.title-actions #begin{margin-top:18px;display:flex;justify-content:space-between;padding-inline:18px;align-items:center;font-size:21px;min-height:54px}
+.title-rules{display:block;text-align:center;color:var(--ink);margin:15px 0 0;font-size:13px;font-weight:700;text-underline-offset:3px}
+.setup-choices{max-width:540px;margin:auto;padding:0}
+#back-title{margin-bottom:10px;text-decoration:none;font-size:13px;min-height:36px}
+.setup-choices h2{margin:5px 0 25px}
+.modepick button{min-height:95px;padding:10px;font-size:15px;box-shadow:none;border:1px solid var(--ink);border-radius:4px}
+.mode-symbol{display:block;font-size:20px;letter-spacing:.015em;line-height:1.2;color:var(--primary);margin-bottom:9px}
+.modepick button[aria-pressed=true],.rulepick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);box-shadow:none}
+.modepick button[aria-pressed=true] .mode-symbol{color:var(--yellow)}
+.rulepick button{box-shadow:none;border-radius:4px}
+.stack,.inspect-tray,.revealpair>div,.arena{background:#e5dfca;border:1px solid #a29b82;border-radius:6px;box-shadow:none}
+.gem-slab{background:#fff6df;border-color:#b9b096;border-radius:5px;box-shadow:inset 0 2px 0 #ded3b8}
+.track{background:#eee6d0;border:1px solid #b9b096;box-shadow:none}
+.build[data-seat="0"] .eyebrow,.arena[data-seat="0"] .own .seatlabel{color:var(--seat-one)}
+.build[data-seat="1"] .eyebrow,.arena[data-seat="1"] .own .seatlabel{color:var(--seat-two)}
+.arena .wall{background:#a92f28;border:0;box-shadow:0 2px 0 #79221c;min-height:22px;border-radius:2px}
+.privacy-cover{background:#344940;border-color:#263c38;box-shadow:none;border-radius:4px}.privacy-cover.far{background:#344940}
+.palette button[aria-pressed=true]{background:var(--yellow);outline:2px solid var(--ink);outline-offset:-2px}
+.callheading h2,.finish h2,.handoff h2{font-family:"Lilita One","Space Grotesk",sans-serif;font-weight:400;letter-spacing:0}
+.finish .eyebrow{border:0;border-radius:2px;background:var(--yellow);color:var(--ink)}
+footer{border-top:1px solid var(--ink)}
+@media(max-width:700px){.intro.title-screen{grid-template-columns:minmax(0,1fr);gap:17px;max-width:390px;margin:auto}.box-cover{max-width:330px;margin-inline:auto;width:100%;padding:15px 17px 12px;box-shadow:4px 5px 0 #79221c}.intro .cover-title{font-size:clamp(65px,19vw,84px);margin:17px 0 17px}.cover-art{margin:7px 0 17px;padding:8px}.cover-row{gap:7px}.cover-dot{max-width:42px}.cover-top,.cover-bottom{font-size:9px}.title-actions{padding:0 3px}.title-actions h3{font-size:32px;line-height:1.06;margin:8px 0}.title-actions h3 br{display:none}.title-actions p:not(.eyebrow){max-width:none;margin:6px 0;font-size:14px}.title-actions #begin{margin-top:12px;min-height:50px}.title-rules{margin-top:11px}.brand-mark{width:39px;height:28px}header h1{font-size:25px}header{margin-bottom:17px}.modepick button{min-height:88px;padding:8px 6px;font-size:13px}.mode-symbol{font-size:17px}.setup-choices h2{margin-bottom:18px}}
+@media(max-width:350px){.box-cover{padding:12px 14px}.intro .cover-title{font-size:60px}.cover-art{margin-bottom:13px}.title-actions h3{font-size:28px}.title-actions p:not(.eyebrow){font-size:13px}}
