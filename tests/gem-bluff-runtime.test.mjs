@@ -26,6 +26,23 @@ try{
  // Explicit sync carries the full private projection; no mutation.
  const seq=a.state.seq,rev=a.state.game.revision;a.send({type:'sync'});await state(a,s=>s.seq===seq&&s.game.revision===rev);assert.equal(a.state.game.reveal,null);
  send(a,'call',{color:2,revision:a.state.game.revision});await state(a,s=>s.game.phase==='reveal');await state(b2,s=>s.game.phase==='reveal');assert.equal(a.state.game.winner,0);assert.deepEqual(a.state.game.reveal,b2.state.game.reveal);assert.equal(a.state.game.reveal[1].length,10);
+ const reaction={type:'reaction',epoch:a.state.epoch,round:a.state.game.round};
+ a.send({...reaction,emoji:'invalid'});
+ a.send({...reaction,comment:'x'.repeat(121)});
+ a.send({...reaction,emoji:'🔥',comment:'both'});
+ a.send({...reaction,epoch:reaction.epoch+1,emoji:'🔥'});
+ a.send({...reaction,emoji:'🎉'});
+ const relay=await receive(b2,f=>f.type==='reaction');
+ assert.deepEqual(relay,{...reaction,seat:0,emoji:'🎉',comment:''});
+ a.send({...reaction,emoji:'🔥'});
+ a.send({type:'sync'});
+ await state(a,s=>s.game.phase==='reveal');
+ await delay(100);
+ assert.equal(b2.inbox.length,0,'invalid or cooldown reactions must not relay');
+ await delay(800);
+ a.send({...reaction,comment:'Good game'});
+ assert.equal((await receive(b2,f=>f.type==='reaction')).comment,'Good game');
+ assert.equal(a.state.seq,seq+1,'reactions must not consume game sequence');
  send(a,'next');await state(a,s=>s.readyNext[0]);await state(b2,s=>s.readyNext[0]);send(b2,'next');await state(a,s=>s.epoch===1);await state(b2,s=>s.epoch===1);assert.equal(a.state.game.phase,'setup');assert.equal(a.state.game.turn,1);assert.equal(a.state.game.reveal,null);
  console.log('PASS real workerd WebSocket: origin rejection, two seats, third-seat denial, ready barrier, private deltas, duplicate, disconnect/resume, sync, reveal and rematch');
 }finally{for(const s of sockets)try{s.close(1000,'done')}catch{}await mf.dispose()}
