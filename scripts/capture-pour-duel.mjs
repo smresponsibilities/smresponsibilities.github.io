@@ -2,6 +2,7 @@ import {chromium,firefox,webkit} from 'playwright-core';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {execFileSync} from 'node:child_process';
+import {gzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 const engine=process.argv[2]||'chromium',engines={chromium,firefox,webkit};
 assert.ok(engines[engine]);
@@ -35,6 +36,14 @@ window.captureControl={
   return {...frame,clock:window.surfaceClock,visual:q?{drive:q.drive,packets:q.packets.length,spill:q.spill,pool:q.pool,spillActive:q.spillAt!==null,side:q.side,active:surfaceAnimationActive(),film:q.film?{pending:q.pending,arrived:q.film.arrived,wetSectors:q.film.weights.filter(v=>v>0).length,wetCells:q.film.body.filter(v=>v>.003).length}:null,points:geometry?.surfacePoints??[]}:null};
  },
  surfacePNG(){return canvas.toDataURL('image/png');},
+ overflowBenchmark(style){
+  this.surfaceStart(style);this.surfaceAdvance(300,true);
+  const drawMs=[];for(let i=0;i<40;i++){
+   step(STEP);step(STEP);window.surfaceClock+=1000/60;
+   const at=performance.now();draw(window.surfaceClock);drawMs.push(performance.now()-at);
+  }
+  return {style,drawMs,water:state.turn.water,caught:state.turn.caught,missed:state.turn.missed};
+ },
  calibrationProof(){
   if(typeof GLASS_CALIBRATION==='undefined')return null;
   return Object.keys(GLASS_CALIBRATION).map(style=>{
@@ -67,7 +76,8 @@ window.captureControl={
  highRes(){canvas.width=W*2;canvas.height=H*2;ctx.setTransform(2,0,0,2,0,0);paperCache=null;draw();}
 };
 `);
-const baselineRef='df605244acf984f33e5f5d468357bc762f351f3e';
+const baselineRef=process.env.POUR_DUEL_BASELINE_REF||'df605244acf984f33e5f5d468357bc762f351f3e';
+const exactCleanup=baselineRef==='5bae7229ea5fb0fea2f6a880b69546bec291e1b7';
 const baselineRoute='/water-pouring-game/baseline/';
 let baseline=null;
 try{baseline=execFileSync('git',['show',baselineRef+':public/water-pouring-game/index.html'],{encoding:'utf8',maxBuffer:4*1024*1024});}catch(error){
@@ -81,7 +91,13 @@ const perfProbe=html.slice(html.indexOf('// BEGIN POUR PERF PROBE'),html.indexOf
 assert.ok(perfProbe.includes('__pourPerfReport'));
 const perfBefore='/water-pouring-game/perf-before/',perfAfter='/water-pouring-game/perf-after/';
 files.set(perfAfter,{bytes:html,type:'text/html; charset=utf-8'});
-if(baseline)files.set(perfBefore,{bytes:baseline.replace(entry,perfProbe+'\n'+entry),type:'text/html; charset=utf-8'});
+if(baseline){
+ const begin=baseline.indexOf('// BEGIN POUR PERF PROBE'),end=baseline.indexOf('// END POUR PERF PROBE');
+ const clean=begin>=0&&end>begin?baseline.slice(0,begin)+baseline.slice(end+'// END POUR PERF PROBE'.length):baseline;
+ files.set(perfBefore,{bytes:clean.replace(entry,perfProbe+'\n'+entry),type:'text/html; charset=utf-8'});
+}
+const bytesOf=source=>({raw:Buffer.byteLength(source),gzip:gzipSync(source,{level:9}).length});
+await writeFile(out+'/payload.json',JSON.stringify({baselineRef,before:baseline?bytesOf(baseline):null,after:bytesOf(html)},null,2));
 for(const n of ['bottle','glass','background']){
  const p='/pour-duel/assets/wash-'+n+'.webp';
  files.set(p,{bytes:await readFile(new URL('../public'+p,import.meta.url)),type:'image/webp'});
@@ -98,6 +114,26 @@ let browser;const manifest=[];
 try{
  browser=await engines[engine].launch();
  const perfResults=[];
+ if(engine==='chromium'&&baseline){
+  const results=[];
+  for(const [version,path] of [['before',baselineRoute],['after',route]])for(const style of ['watercolor','luminous']){
+   const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true});
+   try{const page=await context.newPage(),cdp=await context.newCDPSession(page);
+    await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
+    await page.goto('http://127.0.0.1:'+server.address().port+path);
+    await page.waitForFunction(()=>window.captureControl&&['asset-glass-tapered','asset-bottle-slender','asset-painted-paper','asset-painted-crown'].every(id=>document.getElementById(id).naturalWidth>0));
+    const data=await page.evaluate(style=>captureControl.overflowBenchmark(style),style),sorted=[...data.drawMs].sort((a,b)=>a-b);
+    assert.equal(sorted.length,40);assert.equal(data.water+data.caught+data.missed,160);
+    results.push({version,...data,p50:sorted[Math.ceil(sorted.length*.5)-1],p95:sorted[Math.ceil(sorted.length*.95)-1],max:sorted.at(-1)});
+   }finally{await context.close();}
+  }
+  for(const style of ['watercolor','luminous']){
+   const a=results.find(x=>x.version==='before'&&x.style===style),b=results.find(x=>x.version==='after'&&x.style===style);
+   assert.deepEqual([a.water,a.caught,a.missed],[b.water,b.caught,b.missed]);
+  }
+  const luminous=results.find(x=>x.version==='after'&&x.style==='luminous');
+  await writeFile(out+'/matched-overflow-4x.json',JSON.stringify({baselineRef,method:'40 deterministic draw submissions, mobile DPR1, 4x Chromium CPU throttling; not GPU or real-device INP',targetMs:8,targetMet:luminous.p95<8,results},null,2));
+ }
  // Actual rAF and touch/click benchmark on matched source revisions. The
  // event and render measurements are separate; CPU throttling is a proxy.
  for(const mode of [{view:'desktop',viewport:{width:1200,height:950},rate:1},{view:'mobile',viewport:{width:390,height:844},rate:1},...(engine==='chromium'?[{view:'mobile-4x',viewport:{width:390,height:844},rate:4}]:[])]){
@@ -184,6 +220,33 @@ try{
    if(b)assert.deepEqual(a.rows.map(x=>[x.name,x.water,x.caught,x.missed]),b.rows.map(x=>[x.name,x.water,x.caught,x.missed]),'Baseline/candidate mass parity');
   }
   await writeFile(evidence+'/manifest.json',JSON.stringify({engine,view,baselineRef:baseline?baselineRef:null,scenarios:evidenceManifest},null,2));
+  if(baseline){
+   const comparisons=[];
+   for(const style of ['watercolor','luminous']){
+    const rows=evidenceManifest.find(x=>x.version==='after'&&x.style===style).rows;
+    for(const {name} of rows){
+     const urls=await Promise.all(['before','after'].map(async version=>'data:image/png;base64,'+(await readFile(evidence+'/'+version+'-'+style+'/'+name+'.png')).toString('base64')));
+     const diff=await page.evaluate(async urls=>{
+      const images=await Promise.all(urls.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;})));
+      const [w,h]=[images[0].width,images[0].height];
+      if(images[1].width!==w||images[1].height!==h)return {sizeMismatch:true,before:[w,h],after:[images[1].width,images[1].height]};
+      const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});
+      const pixels=images.map(img=>{g.clearRect(0,0,w,h);g.drawImage(img,0,0);return g.getImageData(0,0,w,h).data;});
+      const [a,b]=pixels;let changed=0,maxDelta=0,totalDelta=0,meanA=0,meanB=0,sqA=0,sqB=0,cross=0;
+      for(let i=0;i<a.length;i+=4){
+       let delta=0;for(let j=0;j<4;j++){const d=Math.abs(a[i+j]-b[i+j]);delta=Math.max(delta,d);totalDelta+=d;}
+       if(delta)changed++;maxDelta=Math.max(maxDelta,delta);
+       const x=.2126*a[i]+.7152*a[i+1]+.0722*a[i+2],y=.2126*b[i]+.7152*b[i+1]+.0722*b[i+2];meanA+=x;meanB+=y;sqA+=x*x;sqB+=y*y;cross+=x*y;
+      }
+      const n=w*h;meanA/=n;meanB/=n;const va=sqA/n-meanA*meanA,vb=sqB/n-meanB*meanB,cov=cross/n-meanA*meanB,c1=6.5025,c2=58.5225;
+      return {width:w,height:h,changedPixels:changed,changedFraction:changed/n,maxChannelDelta:maxDelta,meanAbsoluteChannelDelta:totalDelta/(n*4),globalLuminanceSSIM:((2*meanA*meanB+c1)*(2*cov+c2))/((meanA*meanA+meanB*meanB+c1)*(va+vb+c2))};
+     },urls);
+     comparisons.push({style,name,...diff});
+    }
+   }
+   await writeFile(evidence+'/pixel-diff.json',JSON.stringify({baselineRef,exactCleanup,comparisons},null,2));
+   if(exactCleanup)for(const row of comparisons)assert.ok(!row.sizeMismatch&&row.changedPixels===0,'Cleanup changed canvas pixels: '+JSON.stringify(row));
+  }
   if(engine==='chromium'&&view==='mobile'){
    await page.goto('http://127.0.0.1:'+server.address().port+route);await page.waitForFunction(()=>['cylinder','tapered','faceted','fluted','coupe','round'].every(n=>document.getElementById('asset-glass-'+n).naturalWidth>0)&&['slender','bulb','angular','teardrop','prism','flask'].every(n=>document.getElementById('asset-bottle-'+n).naturalWidth>0));
    const proof=await page.evaluate(()=>captureControl.calibrationProof());if(proof){const cd=evidence+'/calibration';await mkdir(cd,{recursive:true});for(const row of proof){await writeFile(cd+'/'+row.style+'.png',Buffer.from(row.png.split(',')[1],'base64'));delete row.png;}await writeFile(cd+'/landmarks.json',JSON.stringify(proof,null,2));}
