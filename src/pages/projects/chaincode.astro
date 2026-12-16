@@ -32,6 +32,15 @@ const structuredData = {
     <p>This is the boundary I would discuss in a review. The application records a submission. The contract records a mint. The token can show what was issued, while its meaning still depends on the application’s checks.</p>
   </section>
   <section>
+    <h2>What the AI check can—and cannot—establish</h2>
+    <p>The repository describes a Gemini-based originality review after hidden-test execution. Treat that result as a review signal, not proof that a solution is original: semantic similarity can miss copied work or flag independently written code. A production version would need human review, clear appeal handling and an auditable record of the exact checks performed.</p>
+  </section>
+  <section>
+    <h2>Reported implementation figures</h2>
+    <p>The project README reports an average Gemini evaluation round trip of about 1.4 seconds, around 68,000 gas for a mint on Polygon Amoy, and a 2-second CPU / 128 MB memory limit for code execution. These are project-reported figures, not a benchmark I have independently reproduced in this case study. See the <a href={`${repository}/blob/HEAD/README.md#performance--security-metrics`}>repository's performance and security notes</a>.</p>
+    <p>The important boundary is between three different claims: passing test cases, receiving an originality assessment, and receiving an on-chain token. The token records issuance; it does not independently prove authorship or correctness.</p>
+  </section>
+  <section>
     <h2>HackIndia regional project</h2>
     <p>Our four-person team placed third at HackIndia Regionals. My résumé describes my work on the submission and minting workflow.</p>
   </section>
