@@ -1,0 +1,25 @@
+# Portfolio SEO growth tickets
+
+One PR per implementation ticket. Review and merge in numerical order. No Worker, production endpoint, deployment, or indexing commands in SEO-00/01. Treat the changes as index selection, not evidence of crawl-budget pressure, authority transfer, or ranking gains.
+
+| Ticket | State | Targets and acceptance | Verification |
+| --- | --- | --- | --- |
+| SEO-00 | Done | Record owners, scope and checks for the sequence in this ledger. | Review the markdown diff. |
+| SEO-01 | Ready for review | Keep exactly the milestones linked by /blog/milestones/ indexable among day routes. Keep monthly browsing, 13 chapters, blog hubs and standalone engineering articles in XML. Noindex the hiring guide; preserve all pages for readers. Fix the Wordle, Gamehub and FEETODOWEBSITE fallback aliases and clean legacy archive text without changing source exports. | npm run build (includes audit-seo and test-blog-output), npm test. |
+| SEO-02 | Planned | Edit the two Productivity Caller project pages, SM’S DEX, Postie, Clickless, project catalog, 404 and daily template. Replace unsupported copy and counts; check the actual Kotlin and portfolio sources; remove obsolete FAQPage markup while keeping visible answers. | Build with copy/metadata checks and existing Playwright regression tests. |
+| SEO-03 | Planned | Update public/bouquet/index.html, its OG asset, tools/projects entries and navigation. Add accurate app/breadcrumb schema, snippets boundaries, occasion guide and appropriate external link qualifiers. | Add test-bouquet-seo to postbuild; run bouquet export/catalog tests and verify link/asset targets. |
+| SEO-04 | Planned | Update public/postie/index.html and tools/games hubs, simulator and Wordle metadata, and LinkedIn animator studio snippet boundaries. Check configured online play separately from previews. | Run tools/games tests, audit-seo, Playwright Postie GET/history and existing browser suites. |
+| SEO-05 | Planned | Update Gem Bluff snippet content/assets and probability article, production-aware Pour Duel copy and snippet boundaries, Clickless guide schema and social images. Preserve production endpoint and transport behavior. | Full Gem Bluff local/Miniflare suite, Pour Duel preview and configured SEO/browser checks, Clickless browser matrix and full build. |
+| SEO-06 | Planned | Resolve PR #174 imagery provenance, then host the Flight Sun Tracker calculator at /flight-sun-tracker/ with preset, seat guidance, app schema and hub/case-study links. | Run route/calculation Playwright and generated canonical/sitemap checks. |
+| SEO-07 | Planned | Only after previous tickets deploy: verify live pages, sitemap and two-phone Gem Bluff before any separately authorized indexing or directory actions. Qualify external submissions, honor platform rules and deduplicate. | Live HTTP checks, zero sitemap duplicates, tracked Search Console clicks/impressions at days 7, 14 and 30 if accessible. |
+
+## SEO-01 release notes
+
+- The reviewed baseline contains 1,405 sitemap URLs. The generated SEO-01 sitemap contains 143 URLs: 1,405 minus 1,297 daily URLs, plus all 36 explicitly featured milestones, minus the hiring guide. Generated checks: 0 duplicate URLs, 0 noindexed routes in XML; 13 chapter roots and 44 monthly archives retained.
+- Exact retained days: 1, 30, 46, 100, 101, 141, 200, 296, 300, 371, 400, 500, 515, 527, 600, 666, 681, 700, 764, 800, 801, 822, 841, 900, 939, 989, 1000, 1036, 1100, 1141, 1184, 1200, 1219, 1228, 1294, 1300.
+- Changed the old Ahrefs minimum of 1,200 URLs and hiring-guide membership expectation to the new explicit index policy; canonical and reachability checks remain.
+- Monthly pages remain because they provide date-based browsing distinct from day-range chapters. This change does not remove any page or block crawlers via robots.txt.
+- Noindex can remove existing pages from search once crawled, including pages that currently receive traffic. Review this as an explicit search-visibility tradeoff. If needed, revert SEO-01 or add a genuinely useful day to the editorial milestone list, rebuild, and verify robots and sitemap membership before rollout.
+- Do not disable standalone Wordle, Gamehub or FEETODOWEBSITE Pages until the replacement portfolio build is live. After the owner disables each, confirm the corresponding fallback serves redirect HTML and its destination is HTTP 200. The legacy redirects were present in the repository; this is not evidence that live users already hit a loop.
+- PR #186 also touches scripts/audit-seo.mjs. Reconcile both sets of assertions if that PR lands first.
+- The existing deploy workflow on a merge to main has a production Pour Duel Worker step. The draft PR does not run it and does not change any workflow. Coordinate any eventual merge with that release behavior.

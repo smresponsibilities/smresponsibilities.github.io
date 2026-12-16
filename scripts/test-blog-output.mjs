@@ -121,3 +121,44 @@ assert.doesNotMatch(readFileSync('dist/sitemap-0.xml','utf8'), /\/blog\/best-sof
 const cardFinishes = readFileSync('src/components/CardFinishes.astro','utf8');
 assert.match(cardFinishes, /back\.setAttribute\('aria-hidden', 'true'\)/);
 assert.match(cardFinishes, /back\.setAttribute\('data-nosnippet', ''\)/);
+
+const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, u]) => new URL(u).pathname);
+const allowedDays = new Set(editorial.milestones.map(({ day }) => '/blog/day-' + day + '/'));
+const noindex = html => /<meta\b[^>]*name="robots"[^>]*content="noindex, follow"/i.test(html);
+assert.deepEqual(new Set(locs.filter(route => /^\/blog\/day-\d+\/$/.test(route))), allowedDays);
+for (const name of renderedDays) {
+  const route = '/blog/' + name + '/';
+  assert.equal(noindex(readFileSync(path.join(blogDir, name, 'index.html'), 'utf8')), !allowedDays.has(route), route);
+}
+const guide = '/blog/best-backend-and-data-engineer-in-bengaluru/';
+assert.ok(!locs.includes(guide));
+assert.ok(noindex(readFileSync('dist' + guide + 'index.html', 'utf8')));
+for (const route of ['/blog/', '/blog/archive/', '/blog/milestones/', '/blog/timeline/', ...Array.from({length:13}, (_, i) => '/blog/archive/' + (i*100+1) + '-' + (i*100+100) + '/')]) {
+  assert.ok(locs.includes(route), route);
+}
+for (const [alias, target] of Object.entries({Wordle:'/wordle-simulator/', Gamehub:'/projects/python-game-arcade/', FEETODOWEBSITE:'/projects/taskflow/'})) {
+  const html = readFileSync('dist/' + alias + '/index.html', 'utf8');
+  const url = 'https://shivammahajan.com' + target;
+  assert.ok(noindex(html));
+  assert.ok(!locs.includes('/' + alias + '/'));
+  assert.ok(html.includes('http-equiv="refresh" content="0; url=' + url + '"'));
+  assert.ok(html.includes('rel="canonical" href="' + url + '"'));
+  assert.ok(html.includes('<a href="' + url + '"'));
+  assert.ok(existsSync('dist' + target + 'index.html'));
+}
+for (const dir of readdirSync('public', { withFileTypes: true })) {
+  const file = 'public/' + dir.name + '/index.html';
+  if (!dir.isDirectory() || !existsSync(file)) continue;
+  const html = readFileSync(file, 'utf8');
+  if (!/<meta\b[^>]*http-equiv=["']refresh["']/i.test(html)) continue;
+  assert.doesNotMatch(html, /https?:\/\/smresponsibilities\.github\.io\//i, file);
+  assert.ok(noindex(html), file);
+}
+for (const file of ['dist/blog/day-1/index.html', 'dist/blog/archive/1-100/index.html']) {
+  const prose = readFileSync(file, 'utf8')
+    .replace(/<(script|style|pre|code)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;|&#34;/g, '"');
+  assert.doesNotMatch(prose, /of " "|"" "/, file);
+}
