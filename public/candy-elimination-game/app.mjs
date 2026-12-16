@@ -95,7 +95,7 @@ function settings() {
   tryCall.hidden = false;
   tryCall.onclick = () => {
     const called = demo.classList.toggle('demo-called');
-    $('#demo-before-label').textContent = called ? 'Blue called' : 'Before calling blue';
+    $('#demo-caption').textContent = called ? 'Yellow and green stay in the tower.' : 'Call blue. Red and blue come off.';
     tryCall.textContent = called ? 'Reset example' : 'Try calling blue';
     $('#demo-status').textContent = called ? 'Blue and the red gem above it are gone. Yellow and green stay.' : 'Example tower reset.';
   };

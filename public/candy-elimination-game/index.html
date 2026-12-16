@@ -18,7 +18,7 @@
 <meta name="twitter:image:alt" content="Gem Bluff game board showing a gem tower beside a sealed rival tray">
 <meta name="gem-bluff-worker" content="wss://gem-bluff-rooms.peetal.workers.dev">
 <link rel="preconnect" href="https://gem-bluff-rooms.peetal.workers.dev">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play Gem Bluff, a free candy elimination game. Build a secret gem tower and call colors to clear your rival’s tower. Play online, on one device, or solo.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png"}</script><link rel="preload" as="image" href="./assets/photo-atlas.webp" imagesrcset="./assets/photo-atlas.webp 1x, ./assets/photo-atlas-2x.webp 2x" type="image/webp"><link rel="stylesheet" href="style.css"></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play Gem Bluff, a free candy elimination game. Build a secret gem tower and call colors to clear your rival’s tower. Play online, on one device, or solo.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png"}</script><link rel="stylesheet" href="style.css"></head>
 <body>
 <main>
   <header class="site-header">
@@ -72,28 +72,22 @@
           <h2>Clear their tower.</h2>
           <p>Call a color to remove its first match and every gem above it.</p>
         </div>
-        <div class="demo-board" aria-hidden="true">
-          <div class="demo-tray">
-            <span id="demo-before-label">Before calling blue</span>
-            <div class="demo-gems demo-before">
-              <i class="bead c0"></i>
-              <i class="bead c3 demo-match"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
-            </div>
-          </div>
-          <div class="demo-arrow">→</div>
-          <div class="demo-tray">
-            <span>After calling blue</span>
+        <div class="practice">
+          <div class="demo-board" aria-hidden="true">
+            <span class="demo-edge">Top</span>
             <div class="demo-gems">
-              <i class="demo-empty"></i>
-              <i class="demo-empty"></i>
-              <i class="bead c1"></i>
-              <i class="bead c2"></i>
+              <div class="demo-slot"><i class="bead c0"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c1"></i></div>
+              <div class="demo-slot"><i class="bead c2"></i></div>
             </div>
+            <span class="demo-edge">Bottom</span>
+          </div>
+          <div class="demo-action">
+            <p id="demo-caption">Call blue. Red and blue come off.</p>
+            <button type="button" id="try-call" hidden>Try calling blue</button>
           </div>
         </div>
-        <button type="button" id="try-call" hidden>Try calling blue</button>
         <p id="demo-status" class="sr-only" role="status"></p>
       </div>
     </section>
