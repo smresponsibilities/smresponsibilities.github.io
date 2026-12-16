@@ -130,7 +130,7 @@ try{
    pouring:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);",
    locked:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);captureControl.confirm();",
    reveal:"captureControl.surfaceStart('watercolor');captureControl.surfaceAdvance(180,true);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();",
-   finished:"captureControl.style('watercolor');for(let i=0;i<3;i++){captureControl.advance(200);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();if(i<2)captureControl.next();}"
+   finished:"captureControl.style('watercolor');for(let i=0;i<3;i++){captureControl.advance(200);captureControl.confirm();captureControl.next();captureControl.advance(220);captureControl.confirm();captureControl.next();}"
   };
   for(const [width,height] of [[320,640],[390,844],[1200,950]])for(const [state,code] of Object.entries(states)){
    const images=[],metrics=[];
