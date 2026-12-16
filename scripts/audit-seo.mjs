@@ -254,7 +254,9 @@ function canonicalOf(html) {
   return html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1] ?? null;
 }
 function metaContent(html, name) {
-  return html.match(new RegExp('<meta\\b(?=[^>]*\\bname=["\\']' + name + '["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>', 'i'))?.[1] ?? '';
+  const tags = html.match(/<meta\\b[^>]*>/gi) ?? [];
+  const tag = tags.find(value => new RegExp('\\\\bname=["\\']' + name + '["\\']', 'i').test(value));
+  return tag?.match(/\\bcontent=["']([^"']*)["']/i)?.[1] ?? '';
 }
 const layoutAuditRoutes = [...pagesByRoute].filter(([route]) => route === '/' || /^\/projects\/.*\/$/.test(route));
 for (const [route, { html }] of layoutAuditRoutes) {
