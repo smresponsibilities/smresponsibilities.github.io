@@ -305,21 +305,15 @@ summary::-webkit-details-marker { display: none; }
   box-shadow: inset 0 1px 4px #242e2633;
 }
 .bead {
-  display: grid;
-  place-items: center;
+  display: block;
   flex: none;
   width: var(--gem-size, 42px);
   height: var(--gem-size, 42px);
   background-image: var(--bead-image);
   background-size: 600% 100%;
   background-repeat: no-repeat;
-  color: #fff;
-  text-shadow: 0 1px 3px #000;
   filter: drop-shadow(0 2px 1px #251a173f);
-  font-size: 11px;
-  font-weight: 800;
 }
-.bead span { line-height: 1; }
 .c0 { background-position: 0% center; }
 .c1 { background-position: 20% center; }
 .c2 { background-position: 40% center; }

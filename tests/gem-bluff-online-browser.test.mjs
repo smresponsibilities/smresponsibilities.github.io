@@ -52,6 +52,8 @@ try{
  assert.equal(await a.page.locator('.finish h2').textContent(),'You won!');
  assert.equal(await b.page.locator('.finish h2').textContent(),'Your rival won.');
  assert.equal(await a.page.locator('.gem-burst > span').count(),24);
+ assert.ok((await a.page.locator('.bead').allTextContents()).every(text=>text===''));
+ assert.equal(await a.page.locator('.revealpair .bead').first().getAttribute('aria-label'),'Red');
  assert.equal(await b.page.locator('.gem-burst').count(),0);
  await a.page.waitForFunction(()=>document.querySelector('.gem-burst > span')?.getAnimations()[0]?.currentTime>180);
  await a.page.locator('.finish').screenshot({path:out+'/05-winner-gem-burst.png'});

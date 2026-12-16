@@ -1,6 +1,6 @@
 import {distribution,randomRow,validRow,seriesComplete,fillRow,replayRows} from './engine.mjs';
-export const names=['Red','Yellow','Green','Blue','Purple','Orange'],symbols=['●','✦','▲','◆','✚','☰'];
-export const gem=(c,decorative=false)=>'<span class="bead c'+c+'" '+(decorative?'aria-hidden="true"':'role="img" aria-label="'+names[c]+'"')+'><span>'+symbols[c]+'</span></span>';
+export const names=['Red','Yellow','Green','Blue','Purple','Orange'];
+export const gem=(c,decorative=false)=>'<span class="bead c'+c+'" '+(decorative?'aria-hidden="true"':'role="img" aria-label="'+names[c]+'"')+'></span>';
 export const tower=(row,length=row.length)=>'<div class="tower" style="--rows:'+Math.min(10,Math.max(1,length))+'" aria-label="Gem tower, top removed first">'+Array.from({length:Math.max(0,length-row.length)},()=>'<div class="slot empty" aria-hidden="true"></div>').join('')+row.map(c=>'<div class="slot">'+gem(c)+'</div>').join('')+'</div>';
 export function builder(root,o,onSeal,{pending=false,initial=[],onDraft=()=>{},label='Build your tower'}={}){
  let row=initial.slice(),undo=[];const quota=distribution(o),q=s=>root.querySelector(s);
