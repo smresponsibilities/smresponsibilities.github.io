@@ -29,7 +29,7 @@ try{
  b=await make('/#room='+code);await b.page.getByRole('heading',{name:'You’re invited.'}).waitFor();await b.page.locator('#join').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
  for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+color+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
- await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.').waitFor();await b.page.locator('#lock').click();
+ await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Row sealed.').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();await peer.page.locator('#confirm').click()};
  await turn(a);await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
