@@ -1,0 +1,81 @@
+name: Deploy Gem Bluff Worker only
+on:
+  workflow_dispatch:
+    inputs:
+      current_version:
+        description: Current live Gem Bluff version UUID from Cloudflare Deployments (rollback target)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: gem-bluff-production
+  cancel-in-progress: false
+jobs:
+  gem-bluff-production:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: gem-bluff-production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Confirm checked-in target and run Gem Bluff engine checks
+        run: |
+          python - <<'PY'
+          import tomllib
+          with open("server/gem-bluff/wrangler.toml", "rb") as f:
+              c = tomllib.load(f)
+          assert c["name"] == "gem-bluff-rooms" and c["main"] == "worker.mjs"
+          assert c["vars"]["ALLOWED_ORIGINS"] == "https://shivammahajan.com"
+          assert c["durable_objects"]["bindings"] == [{"name": "ROOMS", "class_name": "GemBluffRoom"}]
+          assert c["migrations"] == [{"tag": "v1", "new_sqlite_classes": ["GemBluffRoom"]}]
+          assert c["ratelimits"] == [{"name": "ROOM_CONNECT_LIMIT", "namespace_id": "812164", "simple": {"limit": 60, "period": 60}}]
+          assert c["workers_dev"] is True and c["preview_urls"] is False
+          assert "routes" not in c and "route" not in c and "env" not in c
+          PY
+          node tests/gem-bluff.test.mjs
+          node tests/gem-bluff-transport.test.mjs
+      - name: Check live health, verify rollback version, deploy and verify
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.GEM_BLUFF_CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.GEM_BLUFF_CLOUDFLARE_ACCOUNT_ID }}
+          EXPECTED_VERSION: ${{ inputs.current_version }}
+          WRANGLER_SEND_METRICS: 'false'
+        shell: bash
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN"
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]]
+          [[ "$EXPECTED_VERSION" =~ ^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$ ]]
+          gem=https://gem-bluff-rooms.peetal.workers.dev/health
+          pour=https://pour-duel-rooms.peetal.workers.dev/health
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/gem-bluff-rooms"
+          health() {
+            curl --fail --silent --show-error --max-time 15 --retry 2 "$1" | jq -ceS 'select(.ok == true)'
+          }
+          active() {
+            curl --fail --silent --show-error --max-time 15 --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/deployments" |
+              jq -er 'select(.success == true) | .result.deployments[0].versions | select(length == 1 and .[0].percentage == 100) | .[0].version_id'
+          }
+          gem_before=$(health "$gem")
+          pour_before=$(health "$pour")
+          before=$(active)
+          test "$before" = "$EXPECTED_VERSION"
+          printf 'Checked commit: %s\nRollback version (100%%): %s\nGem health before: %s\nPour health before: %s\n' "$GITHUB_SHA" "$before" "$gem_before" "$pour_before" | tee -a "$GITHUB_STEP_SUMMARY"
+          npx --yes wrangler@4.172.0 deploy --config server/gem-bluff/wrangler.toml --name gem-bluff-rooms
+          after=$(active)
+          test "$after" != "$before"
+          printf 'Gem active version after deploy: %s\n' "$after" | tee -a "$GITHUB_STEP_SUMMARY"
+          gem_after=$(health "$gem")
+          pour_after=$(health "$pour")
+          printf 'Gem health after: %s\nPour health after: %s\n' "$gem_after" "$pour_after" | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e '.protocol == 1' <<< "$gem_after" >/dev/null
+          test "$pour_before" = "$pour_after"
+          echo 'Health and version only. Verify a full two-phone match before indexing.' >> "$GITHUB_STEP_SUMMARY"
