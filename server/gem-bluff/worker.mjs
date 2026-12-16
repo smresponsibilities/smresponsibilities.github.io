@@ -28,10 +28,11 @@ export class GemBluffRoom extends DurableObject{
    if(m.type==='sync'){this.send(w,this.room.snapshot(a.seat,this.connected()));return}
    if(m.type==='reaction'){
     const d=this.room.data;
-    if(d.match.phase!=='reveal'||m.epoch!==d.epoch||m.round!==d.match.round||!this.connected().every(Boolean))return;
+    if(!d.match||d.match.phase!=='reveal'||m.epoch!==d.epoch||m.round!==d.match.round||!this.connected().every(Boolean))return;
     if(now-(a.lastReaction??0)<750)return;
     const emoji=typeof m.emoji==='string'&&['🎉','😮','👏','🔥','😂','😭','😏','💎','👀','💀'].includes(m.emoji)?m.emoji:null;
-    const comment=typeof m.comment==='string'?m.comment.trim().slice(0,120):'';
+    const comment=typeof m.comment==='string'&&m.comment.length<=120?m.comment.trim():'';
+    if((m.emoji!==undefined&&!emoji)||(m.comment!==undefined&&!comment))return;
     if(Boolean(emoji)===Boolean(comment))return;
     a.lastReaction=now;w.serializeAttachment(a);
     for(const peer of this.peers())if(peer!==w)this.send(peer,{type:'reaction',epoch:d.epoch,round:d.match.round,seat:a.seat,emoji,comment});
