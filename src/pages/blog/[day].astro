@@ -211,6 +211,7 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
   image="/peony-gold-1200x630.png"
   imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony"
   structuredData={structuredData}
+  noindex={!milestone}
   words={articleWords}
 >
   {post.url && <a slot="actions" href={post.url} target="_blank" rel="noopener noreferrer">Read LinkedIn post ↗</a>}

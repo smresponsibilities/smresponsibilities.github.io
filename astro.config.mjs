@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { hiringProfiles, hiringProfilePath, hiringProfilesUpdated } from './src/data/hiring.ts';
+import { hiringProfiles, hiringProfilePath } from './src/data/hiring.ts';
 
+import editorial from './src/data/timeline-editorial.json';
+
+const milestoneDays = new Set(editorial.milestones.map(({ day }) => day));
 const hiringPaths = new Set(hiringProfiles.map(hiringProfilePath));
 const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
@@ -19,13 +22,13 @@ export default defineConfig({
         if (new URL(item.url).pathname === '/water-pouring-game/') {
           return { ...item, lastmod: '2026-12-16' };
         }
-        if (new URL(item.url).pathname === hiringGuidePath) {
-          return { ...item, lastmod: hiringProfilesUpdated };
-        }
         return item;
       },
       filter: (page) => {
-        if (hiringPaths.has(new URL(page).pathname)) return false;
+        const pathname = new URL(page).pathname;
+        if (hiringPaths.has(pathname) || pathname === hiringGuidePath) return false;
+        const dailyRoute = pathname.match(/^\/blog\/day-(\d+)\/?$/);
+        if (dailyRoute && !milestoneDays.has(Number(dailyRoute[1]))) return false;
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed
         if (/\/blog\/archive\/[^\/]+\/\d+\/?$/.test(page)) return false;
         // Exclude test previews and prototypes

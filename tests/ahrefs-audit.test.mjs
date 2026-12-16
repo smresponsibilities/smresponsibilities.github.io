@@ -56,8 +56,15 @@ const hiringVariantRoutes = ['bengaluru', 'india'].flatMap(market =>
   ['backend', 'data', 'software'].map(role => `/blog/best-${role}-engineer-in-${market}/`));
 const hiringVariantFiles = new Set(hiringVariantRoutes.map(route =>
   path.join(distDir, route.slice(1), 'index.html')));
-const indexableHtmlFiles = publicHtmlFiles.filter(file => !hiringVariantFiles.has(file));
-test('Hiring variants are noindex and absent from XML, while the work-sample guide stays indexable', () => {
+const milestoneDays = new Set(JSON.parse(fs.readFileSync('src/data/timeline-editorial.json', 'utf8')).milestones.map(({ day }) => day));
+const indexableHtmlFiles = publicHtmlFiles.filter(file => {
+  if (hiringVariantFiles.has(file)) return false;
+  const rel = path.relative(distDir, file).replace(/\\/g, '/');
+  if (rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
+  return !day || milestoneDays.has(Number(day[1]));
+});
+test('Hiring variants are noindex and absent from XML, including the work-sample guide', () => {
   const site = 'https://shivammahajan.com';
   const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
   for (const route of hiringVariantRoutes) {
@@ -66,7 +73,7 @@ test('Hiring variants are noindex and absent from XML, while the work-sample gui
     assert.doesNotMatch(html, /<link rel="canonical"/, route);
     assert.ok(!sitemap.includes(`<loc>${site}${route}</loc>`), route);
   }
-  assert.ok(sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
+  assert.ok(!sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
 });
 
 test('Business card animator legacy redirect points only to the new canonical page', () => {
@@ -284,7 +291,8 @@ test('Ahrefs: sitemap.xml exists, contains ONLY canonical reachable HTML, zero d
   assert.match(xml, /<\/urlset>/);
 
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.ok(locs.length >= 1200, `Expected at least 1200 URLs in sitemap, found ${locs.length}`);
+  // SEO-01 excludes non-milestone daily entries; test-blog-output checks exact milestone membership.
+  assert.ok(locs.length > 0 && locs.length < 200, `Expected 1–199 URLs in sitemap, found ${locs.length}`);
   assert.ok(locs.length < 50000, 'Sitemap URL count must not exceed 50,000');
 
   const seen = new Set();

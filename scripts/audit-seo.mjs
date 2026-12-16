@@ -370,6 +370,18 @@ if (duplicateLocs.length) {
   console.error('Duplicate sitemap <loc> entries:', [...new Set(duplicateLocs)]);
 }
 const sitemapSetAudit = new Set(sitemapLocsAudit);
+if (sitemapLocsAudit.length === 0 || sitemapLocsAudit.length >= 200) {
+  hasErrors = true;
+  console.error('Expected a focused sitemap of 1–199 URLs:', sitemapLocsAudit.length);
+}
+for (const loc of sitemapSetAudit) {
+  const entry = pagesByRoute.get(new URL(loc).pathname);
+  if (entry && /\bnoindex\b/i.test(metaContent(entry.html, 'robots') ?? '')) {
+    hasErrors = true;
+    console.error('Noindexed route in sitemap:', loc);
+  }
+}
+
 for (const [route, { html }] of pagesByRoute) {
   if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) continue;
   const canonical = canonicalOf(html);
