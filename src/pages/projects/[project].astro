@@ -27,7 +27,7 @@ const article = {
 <EditorialShell title={`${note.title} | Shivam Mahajan`} description={note.description}
   heading={note.name} eyebrow="Project case study" intro={note.intro} structuredData={article} image={capture?.src} imageAlt={capture?.alt}>
   <a slot="actions" href={repository}>View repository</a>
-  {note.slug === "clickless" && <p><a href="/clickless/">Try the interactive desktop demo →</a></p>}
+  {note.slug === 'clickless' && <a slot="actions" href="/clickless/">Try the Clickless Browser Lab ↗</a>}
   <a slot="actions" href="/projects/">All projects</a>
   <p>By <a href="/">Shivam Mahajan</a> · <time datetime="2026-12-03">December 3, 2026</time></p>
 
@@ -38,6 +38,16 @@ const article = {
       {section.paragraphs.map(paragraph => <p>{paragraph}</p>)}
     </section>
   ))}
+  {note.slug === 'clickless' && <section>
+    <h2>Try or install Clickless</h2>
+    <ul>
+      <li><a href="/clickless/">Try the browser lab</a> for a keyboard-only practice session.</li>
+      <li><a href="/clickless/install/">Install the native utility</a> on a supported system.</li>
+      <li><a href="/clickless/how-to-control-mouse-with-keyboard-on-windows/">Control the mouse with your keyboard on Windows</a>.</li>
+      <li><a href="/clickless/warpd-alternative-for-windows/">Compare the workflow with warpd</a>.</li>
+      <li><a href="/clickless/mouseless-alternative/">Compare Clickless with Mouseless</a>.</li>
+    </ul>
+  </section>}
   <section>
     <h2>Review the code</h2>
     <p><a href={`${repository}/blob/HEAD/${note.source}`}>{note.sourceLabel}</a> · <a href="/resume/">View résumé</a></p>

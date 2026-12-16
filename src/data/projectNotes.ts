@@ -85,7 +85,7 @@ export const projectNotes: ProjectNote[] = [
       ] },
       { heading: 'Keep the pause action clear', paragraphs: [
         'When control is active, the button says “Pause pointer control.” When control is inactive, it says “Resume pointer control.” Both labels describe what the next press does.',
-        'I’d check first launch with a keyboard alone. The user should find practice, understand which key to hold and reach the pause action without needing the pointer.'
+        'The browser lab lets you try activating the grid, moving selection and pausing without a mouse. It does not control the operating-system pointer; use the native installation guide for that.'
       ] }
     ]
   },

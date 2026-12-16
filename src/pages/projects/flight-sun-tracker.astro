@@ -37,52 +37,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/flight-sun-tracker/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Which side of an airplane gets more sun on eastbound flights?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'On typical daytime eastbound flights in the Northern Hemisphere (such as New York to London), the right (starboard) side faces south toward the sun and receives direct sunlight and glare, while the left (port) side stays shaded.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does Flight Sun Tracker calculate aircraft solar position?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The TypeScript engine interpolates great-circle geodesic waypoints at five-minute intervals, computes local timestamps, and evaluates solar azimuth and elevation via SunCalc to determine the relative angle between the sun and the fuselage.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Flight Sun Tracker work without internet during a flight?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Flight Sun Tracker runs client-side calculations in the browser. Once the route is computed, solar trajectory calculations and 3D globe visualizations operate offline without requiring continuous in-flight Wi-Fi.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How do I choose the shady side of the airplane?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'To avoid direct sunlight and cabin glare, choose seats on the side opposite the sun. For morning eastbound flights in the Northern Hemisphere, pick left-side (port) seats; for afternoon flights, choose right-side (starboard) seats.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can Flight Sun Tracker determine sunrise and sunset times mid-flight?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. By computing great-circle waypoints and querying SunCalc for solar elevation along the trajectory, Flight Sun Tracker pinpoints exact timestamps and locations for in-flight sunrise, golden hour, and sunset.'
-          }
-        },
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': 'https://shivammahajan.com/projects/flight-sun-tracker/#breadcrumb',
       itemListElement: [

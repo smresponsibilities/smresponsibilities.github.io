@@ -1,7 +1,12 @@
 ---
+import { readFileSync } from 'node:fs';
 import ProjectCard from '../../components/ProjectCard.astro';
 import EditorialShell from '../../components/EditorialShell.astro';
 
+// Use the same configured endpoint check as the games hub.
+const pourDuel = readFileSync(new URL('../../../public/water-pouring-game/index.html', import.meta.url), 'utf8');
+const pourSocket = pourDuel.match(/<meta name="pour-duel-socket" content="([^"]*)">/)?.[1];
+const pourOnline = /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/.test(pourSocket ?? '');
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -41,36 +46,6 @@ const structuredData = {
         { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://shivammahajan.com/projects/' }
       ]
     },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What major software projects has Shivam Mahajan engineered?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan has engineered flagship software systems including Productivity Caller (Android Kotlin call-based task manager), SM\'S DEX (zero-dependency Astro chiptune portfolio), Chaincode (EVM smart contracts with AI validation), Flight Sun Tracker (aviation trigonometry tool), and ClickHouse Data Ingestion Tool.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What architectural patterns are demonstrated across Shivam Mahajan\'s projects?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The projects demonstrate deterministic UI architecture, zero-dependency client bundles, real-time event streaming with Apache Kafka, low-latency WebSockets, and Wasm-compiled native C99 execution.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Where are the source code repositories and live demonstrations hosted?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'All public projects feature open-source GitHub repositories under @smresponsibilities, with live browser simulators, interactive WebAssembly playgrounds, and comprehensive technical case studies.'
-          }
-        }
-      ]
-    }
   ]
 };
 ---
@@ -96,7 +71,7 @@ const structuredData = {
     <h2>Start with a work sample</h2>
 
     <ul>
-      <li><a href="/water-pouring-game/">Pour Duel — 2-Player Fill the Cup Game</a> · Free local pass-and-play in your browser. Closest to full without overflowing wins.</li>
+      <li><a href="/water-pouring-game/">Pour Duel — 2-Player Fill the Cup Game</a> · {pourOnline ? 'Play on one shared device or in a private two-device room.' : 'Play on one shared device.'} Closest to full without overflowing wins.</li>
       <li><a href="https://shivammahajan.com/diypets/">Free desktop pets</a> · Try DIYPets in the browser or create a custom animated mascot.</li>
       <li><a href="/linkedin-business-card-animation/">LinkedIn Business Card Animator</a> · Turn both sides of a business card into a rotating GIF or video. <a href="/blog/how-to-animate-linkedin-business-card/">See how to capture and share both sides.</a></li>
       <li><a href="/projects/quizdeck/">Backend engineering</a> · Follow a quiz question through Socket.IO rooms and see where the server stores scores.</li>

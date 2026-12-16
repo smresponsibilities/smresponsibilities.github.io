@@ -417,6 +417,68 @@ if (!pourDuelHtml || /Hold the painting/i.test(pourDuelHtml) || (!pourSocket && 
   console.error('Pour Duel metadata/copy contradicts its configured socket endpoint.');
 }
 
+// 10. Keep the portfolio copy and structured data aligned with verified behavior.
+function hasFaqPage(value) {
+  if (Array.isArray(value)) return value.some(hasFaqPage);
+  if (!value || typeof value !== 'object') return false;
+  const types = Array.isArray(value['@type']) ? value['@type'] : [value['@type']];
+  return types.some(type => typeof type === 'string' && /(?:^|[/#])FAQPage$/.test(type)) ||
+    Object.values(value).some(hasFaqPage);
+}
+const staleCopy = /Comparison Matrix\s*\/\s*AEO|according to the project resume|Postie GitHub|I['’]d check first launch|Zero-JS default|lexical tokenizer|multi-gigabyte Electron|continuously hosted on GitHub Pages/i;
+for (const [route,{ html }] of pagesByRoute) {
+  const match = plainText(html).match(staleCopy);
+  if (match) {
+    hasErrors = true;
+    console.error('Unverified portfolio copy in generated HTML:', route, match[0]);
+  }
+  for (const [, body] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    let containsFaq = false;
+    try {
+      containsFaq = hasFaqPage(JSON.parse(body));
+    } catch {
+      // A malformed JSON-LD block must not hide stale FAQ markup either.
+      containsFaq = /"@type"\s*:\s*(?:"(?:https?:\/\/schema\.org\/)?FAQPage"|\[[^\]]*"FAQPage")/.test(body);
+    }
+    if (containsFaq) {
+      hasErrors = true;
+      console.error('Retired FAQPage JSON-LD in generated HTML:', route);
+    }
+  }
+}
+for (const route of ['/projects/productivity-caller/', '/projects/productivity-caller-vs-alternatives/', '/productivity-caller-simulator/']) {
+  if (/\b(?:80\s*\+\s*(?:regex|forms|formats|temporal)|55\s+compiled\s+regex)\b/i.test(pagesByRoute.get(route)?.html ?? '')) {
+    hasErrors = true;
+    console.error('Unverified parser count in generated HTML:', route);
+  }
+}
+const requiredLinks = {
+  '/404/': ['/games/', '/tools/'],
+  '/projects/postie/': ['/postie/'],
+  '/projects/productivity-caller/': ['/productivity-caller-simulator/'],
+  '/projects/productivity-caller-vs-alternatives/': ['/productivity-caller-simulator/'],
+  '/projects/clickless/': clicklessRoutes,
+};
+for (const [route, links] of Object.entries(requiredLinks)) {
+  const html = pagesByRoute.get(route)?.html ?? '';
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  for (const href of links) {
+    if (!main.includes('href="' + href + '"')) {
+      hasErrors = true;
+      console.error('Missing page-content link:', route, href);
+    }
+  }
+}
+const dexCase = pagesByRoute.get('/projects/sm-dex/')?.html ?? '';
+const projectCatalog = pagesByRoute.get('/projects/')?.html ?? '';
+const configuredPour = /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/.test(pourSocket);
+if (!dexCase || /425\s*\+/.test(dexCase) ||
+    projectCatalog.includes('Play on one shared device or in a private two-device room.') !== configuredPour ||
+    (!configuredPour && !projectCatalog.includes('Play on one shared device.'))) {
+  hasErrors = true;
+  console.error('SM’S DEX test-claim or project catalog Pour Duel capability regression.');
+}
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
