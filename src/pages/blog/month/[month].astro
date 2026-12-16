@@ -1,4 +1,5 @@
 ---
+import { normalizeArchiveText, clipArchiveText } from '../../../utils/archive-text.mjs';
 import EditorialShell from '../../../components/EditorialShell.astro';
 import posts from '../../../data/linkedin-posts.json';
 
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 
 const { month } = Astro.params;
 const { allMonths } = Astro.props;
-const list = (posts as any[]).filter((p) => String(p.date ?? '').startsWith(month!)).sort((a, b) => b.day - a.day);
+const list = (posts as any[]).map(p => ({ ...p, content: normalizeArchiveText(p.content) })).filter((p) => String(p.date ?? '').startsWith(month!)).sort((a, b) => b.day - a.day);
 const name = new Date(`${month}-01T00:00:00Z`).toLocaleString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const rangeDesc = list.length > 0 ? ` (days ${list[list.length - 1]?.day} to ${list[0]?.day})` : '';
@@ -43,12 +44,11 @@ const structuredData = {
   ]
 };
 const cleanSnippet = (content: string) =>
-  String(content || '')
+  clipArchiveText(String(content || '')
     .replace(/#[\w]+/g, '')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/\s+/g, ' ')
-    .trim()
-    .slice(0, 100);
+    .trim(), 100);
 ---
 
 <EditorialShell 

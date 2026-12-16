@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import { hiringProfiles, hiringProfilePath, hiringProfilesUpdated } from './src/data/hiring.ts';
 
 const hiringPaths = new Set(hiringProfiles.map(hiringProfilePath));
-hiringPaths.add('/blog/best-backend-and-data-engineer-in-bengaluru/');
+const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
 // https://astro.build/config
 export default defineConfig({
@@ -19,12 +19,13 @@ export default defineConfig({
         if (new URL(item.url).pathname === '/water-pouring-game/') {
           return { ...item, lastmod: '2026-12-16' };
         }
-        if (hiringPaths.has(new URL(item.url).pathname)) {
+        if (new URL(item.url).pathname === hiringGuidePath) {
           return { ...item, lastmod: hiringProfilesUpdated };
         }
         return item;
       },
       filter: (page) => {
+        if (hiringPaths.has(new URL(page).pathname)) return false;
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed
         if (/\/blog\/archive\/[^\/]+\/\d+\/?$/.test(page)) return false;
         // Exclude test previews and prototypes

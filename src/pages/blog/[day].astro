@@ -1,11 +1,12 @@
 ---
+import { normalizeArchiveText, clipArchiveText } from '../../utils/archive-text.mjs';
 import EditorialShell from '../../components/EditorialShell.astro';
 import { extractLeetCodeQuestions } from '../../utils/leetcode';
 import editorial from '../../data/timeline-editorial.json';
 
 export async function getStaticPaths() {
   const allPostsModule = await import('../../data/linkedin-posts.json');
-  const allPosts = allPostsModule.default;
+  const allPosts = allPostsModule.default.map(p => ({ ...p, content: normalizeArchiveText(p.content) }));
 
   function getTopic(content: string): string {
     if (/dynamic programming|dp\b|memoization|knapsack|subsequence/i.test(content)) return 'Dynamic Programming';
@@ -76,7 +77,7 @@ export async function getStaticPaths() {
 
     const formattedRelated = related.slice(0, 3).map(r => {
       const text = String(r.content || '').replace(/\s+/g, ' ').trim();
-      const snippet = text.length > 85 ? text.slice(0, 82) + '...' : text;
+      const snippet = text.length > 85 ? clipArchiveText(text, 82) + '...' : text;
       return {
         day: r.day,
         date: r.date,
@@ -115,7 +116,7 @@ if (primaryQuestion) {
   const cleanTitle = primaryQuestion.title.replace(/['"&#;]/g, '');
   let base = `Day ${post.day} | LeetCode ${primaryQuestion.number}: ${cleanTitle}`;
   if (base.length > 50) {
-    base = base.slice(0, 47) + '...';
+    base = clipArchiveText(base, 47) + '...';
   }
   pageTitle = `${base} | Shivam Mahajan`;
 } else if (typeof post.content === 'string' && /leetcode/i.test(post.content)) {
@@ -132,7 +133,7 @@ let pageDesc;
 if (primaryQuestion) {
   const clean = primaryQuestion.title.replace(/['"&#;]/g, '');
   let p = `LeetCode ${primaryQuestion.number} (${clean})`;
-  if (p.length > 44) p = p.slice(0, 41) + '...';
+  if (p.length > 44) p = clipArchiveText(p, 41) + '...';
   pageDesc = `Day ${post.day} of 2,002 Days of Code: my LinkedIn entry about ${p}. Read the archived post and browse related days.`;
 } else {
   pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge. Read the archived entry, see its publication date and browse related days.`;

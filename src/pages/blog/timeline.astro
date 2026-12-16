@@ -1,10 +1,11 @@
 ---
+import { normalizeArchiveText, clipArchiveText } from '../../utils/archive-text.mjs';
 import Base from "../../layouts/Base.astro";
 import PokemonTimeline from "../../components/PokemonTimeline.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 
 const allPosts = await import("../../data/linkedin-posts.json");
-const posts = [...allPosts.default].sort((a,b)=>b.day-a.day || b.date.localeCompare(a.date));
+const posts = allPosts.default.map(p => ({ ...p, content: normalizeArchiveText(p.content) })).sort((a,b)=>b.day-a.day || b.date.localeCompare(a.date));
 const distinctDays = new Set(posts.filter(p=>p.contentStatus!=="editorial_note").map(p=>p.day)).size;
 const firstIndexByDay = new Map<number,number>();
 const entries = posts.map((p,index)=>{const first=!firstIndexByDay.has(p.day);if(first)firstIndexByDay.set(p.day,index);return {...p,entryId:first?`day-${p.day}`:`day-${p.day}-entry-${index}`};});
@@ -18,7 +19,7 @@ const remainingPosts = entries.slice(initialCount).map(post => ({
   day: post.day,
   date: post.date,
   month: post.date && post.date.length >= 7 ? post.date.slice(0, 7) : '',
-  snippet: post.content ? post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' ').slice(0, 150) + '...' : '',
+  snippet: post.content ? clipArchiveText(post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' '), 150) + '...' : '',
   easterEgg: post.easterEgg || null
 }));
 
@@ -120,7 +121,7 @@ const structuredData = {
                   {post.contentStatus === "editorial_summary" && <span class="egg-badge">Editorial summary</span>}{post.easterEgg && <span class="egg-badge">Archive note</span>}
                 </summary>
                 <div class="expanded">
-                  <p class="post-text">{post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' ').slice(0, 150)}...</p>
+                  <p class="post-text">{clipArchiveText(post.content.replace(/#[\w]+/g, '').replace(/\s+/g, ' '), 150)}...</p>
                   <a href={`/blog/day-${post.day}/`} class="read-more">Read full page →</a>
                   {post.easterEgg && <p class="egg">{post.easterEgg}</p>}
                 </div>

@@ -1,4 +1,5 @@
 ---
+import { normalizeArchiveText, clipArchiveText } from '../../../../utils/archive-text.mjs';
 import EditorialShell from '../../../../components/EditorialShell.astro';
 import allPosts from '../../../../data/linkedin-posts.json';
 import PokemonCarouselTimeline from '../../../../components/PokemonCarouselTimeline.astro';
@@ -68,8 +69,8 @@ const structuredData = {
 const chapterIndex = Math.floor((minDay - 1) / 100);
 const chapterGroups = [...allGroups].sort((a,b)=>parseInt(a)-parseInt(b));
 const excerpt = (content: string) => {
-  const text = String(content || '').replace(/https?:\/\/\S+/g,'').replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
-  return text.length > 200 ? text.slice(0,197) + '…' : text;
+  const text = normalizeArchiveText(String(content || '')).replace(/https?:\/\/\S+/g,'').replace(/#[\w]+/g,'').replace(/\s+/g,' ').trim();
+  return text.length > 200 ? clipArchiveText(text, 197) + '…' : text;
 };
 const recordedDays = new Set(sortedPosts.filter(p=>p.contentStatus !== 'editorial_note').map(p=>p.day)).size;
 const missingDays = Array.from({length: maxDay - minDay + 1}, (_,i)=>minDay+i).filter(d=>!sortedPosts.some(p=>p.day===d&&p.contentStatus!=='editorial_note'));
@@ -84,7 +85,7 @@ const missingDays = Array.from({length: maxDay - minDay + 1}, (_,i)=>minDay+i).f
     <div class="daily-tools"><label class="daily-search-label">Find a day or topic<input id="archive-search" type="search" placeholder="Day number, algorithm, topic…" /></label><label>Order<select id="archive-order"><option value="latest">Latest first</option><option value="oldest">Oldest first</option></select></label><form id="archive-jump"><label>Jump to day<input id="archive-day" type="number" min={minDay} max={maxDay} placeholder={String(minDay)} required /></label><button type="submit">Go →</button></form></div>
     {missingDays.length > 0 && <p class="daily-count">No original post for day {missingDays.join(", ")} in the archive.</p>}
     <p class="daily-count" role="status" id="archive-count">{totalDays} logs</p>
-    <div class="daily-grid" id="archive-days">{[...sortedPosts].reverse().map((post,index)=><article class="daily-log-card" id={`day-sec-${post.day}${sortedPosts.filter(item=>item.day===post.day).length>1?`-${index}`:''}`} data-day={post.day} data-search={`${post.day} ${post.date} ${post.content} ${post.milestone||''}`.toLowerCase()}><p class="daily-date">{post.date}</p><h3><a href={`/blog/day-${post.day}/`}>Day {post.day} <span aria-hidden="true">↗</span></a></h3>{post.contentStatus === "editorial_summary" && <p class="daily-milestone">Editorial summary</p>}{post.contentStatus === "editorial_note" && <p class="daily-milestone">Archive note (not a coding post)</p>}{post.milestone && <p class="daily-milestone">{post.milestone}</p>}<p class="daily-excerpt">{post.contentStatus === "editorial_note" ? "No original post uses this day label." : excerpt(post.content)}</p><a class="daily-read" href={`/blog/day-${post.day}/`}>Day {post.day} log →</a></article>)}</div>
+    <div class="daily-grid" id="archive-days">{[...sortedPosts].reverse().map((post,index)=><article class="daily-log-card" id={`day-sec-${post.day}${sortedPosts.filter(item=>item.day===post.day).length>1?`-${index}`:''}`} data-day={post.day} data-search={`${post.day} ${post.date} ${normalizeArchiveText(post.content)} ${post.milestone||''}`.toLowerCase()}><p class="daily-date">{post.date}</p><h3><a href={`/blog/day-${post.day}/`}>Day {post.day} <span aria-hidden="true">↗</span></a></h3>{post.contentStatus === "editorial_summary" && <p class="daily-milestone">Editorial summary</p>}{post.contentStatus === "editorial_note" && <p class="daily-milestone">Archive note (not a coding post)</p>}{post.milestone && <p class="daily-milestone">{post.milestone}</p>}<p class="daily-excerpt">{post.contentStatus === "editorial_note" ? "No original post uses this day label." : excerpt(post.content)}</p><a class="daily-read" href={`/blog/day-${post.day}/`}>Day {post.day} log →</a></article>)}</div>
     <p id="archive-empty" hidden>No logs match. Try a day number or another topic.</p>
   </section>
   <nav class="chapter-links" aria-label="Other archive chapters">{chapterGroups.map(item=><a href={`/blog/archive/${item}/`} aria-current={item===group?'page':undefined}>Days {item}</a>)}</nav>

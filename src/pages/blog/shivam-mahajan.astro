@@ -1,5 +1,7 @@
 ---
-import { getDailyStreak } from '../../lib/streak';
+import posts from '../../data/linkedin-posts.json';
+
+const latestPublishedDay = Math.max(...posts.filter(post => post.contentStatus !== 'editorial_note').map(post => post.day));
 import EditorialShell from '../../components/EditorialShell.astro';
 
 const currentUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://shivammahajan.com').href;
@@ -41,36 +43,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': `${currentUrl}#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Who is Shivam Mahajan?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan is a Software Developer focused on distributed data engineering, backend APIs, and native mobile development. He is known for building high-scale streaming pipelines at Morgan Stanley and maintaining an active 1,250+ consecutive day coding challenge.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What technologies does Shivam Mahajan specialize in?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam specializes in Python, Kotlin, Apache Kafka, PySpark, Snowflake, Docker, Java, and modern web frameworks including Astro and React.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: "What is Shivam Mahajan's 2,002 Days of Code challenge?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "The 2,002 Days of Code challenge is Shivam's multi-year daily engineering practice, logging over 1,250 continuous days of software development, 2,680+ solved DSA problems, and open-source contributions."
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': `${currentUrl}#breadcrumb`,
       itemListElement: [
@@ -95,9 +67,9 @@ const structuredData = {
   <div class="profile-hero-card">
     <img src="/peony-avatar.webp" alt="Shivam Mahajan - Antique Gold Peony LinkedIn Profile Photo" class="profile-hero-avatar" width="88" height="88" loading="eager" decoding="async" />
     <div class="profile-hero-body">
-      <span class="profile-hero-badge">Verified Engineer Profile</span>
+      <span class="profile-hero-badge">Developer Profile</span>
       <h2 class="profile-hero-title">Shivam Mahajan</h2>
-      <p class="profile-hero-tagline">Software Developer · Morgan Stanley · Distributed Systems, Stream Processing &amp; Low-Level Engines</p>
+      <p class="profile-hero-tagline">Software Developer · Backend Systems and Data Engineering</p>
       <div class="profile-hero-actions">
         <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="profile-btn primary">LinkedIn Profile ↗</a>
         <a href="https://github.com/smresponsibilities" target="_blank" rel="noopener noreferrer" class="profile-btn secondary">smresponsibilities on GitHub ↗</a>
@@ -106,61 +78,16 @@ const structuredData = {
     </div>
   </div>
 
-  <p><strong>Shivam Mahajan</strong> is a software developer working with Python, Kotlin, data pipelines and web applications. This profile connects his public accounts, engineering work and ongoing learning journal.</p>
+  <p>I build backend and data tools and keep a public engineering journal. Here’s where to find my work and contact me.</p>
 
   <h2>Find the right starting point</h2>
   <p>The <a href="/">official portfolio</a> presents the interactive SM'S DEX experience. The <a href="/resume/">resume</a> lists experience, education and current coding metrics. For implementation details and source repositories, read the <a href="/blog/shivam-mahajan-software-developer/">engineering work guide</a>.</p>
 
   <h2>An ongoing coding challenge</h2>
-  <p>Shivam is on day {getDailyStreak().toLocaleString()} of his 2,002 Days of Code challenge. The <a href="/blog/">Days of Code journal</a> contains published notes and project updates.</p>
+  <p>The latest archived entry is Day {latestPublishedDay} of my 2,002 Days of Code challenge. The <a href="/blog/">journal</a> links to the original posts where available.</p>
 
-  <h2>Work and skills</h2>
-  <table class="profile-table">
-    <thead>
-      <tr>
-        <th scope="col">Dimension</th>
-        <th scope="col">Focus</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <th scope="row">Professional Role</th>
-        <td>Software Developer (Distributed Systems &amp; Data Engineering)</td>
-      </tr>
-      <tr>
-        <th scope="row">Primary Tech Stack</th>
-        <td>Python, Kotlin, Kafka, PySpark, Snowflake, ClickHouse, Docker</td>
-      </tr>
-      <tr>
-        <th scope="row">Production Scale</th>
-        <td>5M+ daily streaming events, zero row-count discrepancy tolerance</td>
-      </tr>
-      <tr>
-        <th scope="row">Algorithmic Problem Solving</th>
-        <td>2,680+ verified problems solved across LeetCode &amp; Codeforces</td>
-      </tr>
-      <tr>
-        <th scope="row">Daily Streak</th>
-        <td>1,250+ consecutive days active ({getDailyStreak().toLocaleString()} current day)</td>
-      </tr>
-    </tbody>
-  </table>
-
-  <section class="profile-faq" aria-labelledby="profile-faq-heading">
-    <h2 id="profile-faq-heading">Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <h3>Who is Shivam Mahajan?</h3>
-      <p>Shivam Mahajan is a Software Developer focused on distributed data engineering, backend APIs, and native mobile development. He is known for building high-scale streaming pipelines at Morgan Stanley and maintaining an active 1,250+ consecutive day coding challenge.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What technologies does Shivam Mahajan specialize in?</h3>
-      <p>Shivam specializes in Python, Kotlin, Apache Kafka, PySpark, Snowflake, Docker, Java, and modern web frameworks including Astro and React.</p>
-    </div>
-    <div class="faq-item">
-      <h3>What is Shivam Mahajan's 2,002 Days of Code challenge?</h3>
-      <p>The 2,002 Days of Code challenge is Shivam's multi-year daily engineering practice, logging over 1,250 continuous days of software development, 2,680+ solved DSA problems, and open-source contributions.</p>
-    </div>
-  </section>
+  <h2>Engineering interests</h2>
+  <p>I work on data pipelines, backend services and interactive browser tools. The <a href="/projects/">project catalog</a> has demos and source links; my <a href="/resume/">résumé</a> covers experience and education.</p>
 
   <h2>Public profiles</h2>
   <p>Code is published as <a href="https://github.com/smresponsibilities" target="_blank" rel="noopener noreferrer">smresponsibilities on GitHub</a>. Professional updates appear on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and project summaries on <a href="https://peerlist.io/shivammahajan" target="_blank" rel="noopener noreferrer">Peerlist</a>.</p>
@@ -176,31 +103,6 @@ const structuredData = {
 </EditorialShell>
 
 <style>
-  .profile-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1.5rem 0;
-    font-size: 14px;
-  }
-  .profile-table th, .profile-table td {
-    border: 1px solid var(--border, #333);
-    padding: 10px 14px;
-    text-align: left;
-  }
-  .profile-table th {
-    background: var(--panel, #161b22);
-    color: var(--time-accent, #ffd75e);
-  }
-  .profile-faq {
-    margin-top: 2rem;
-  }
-  .faq-item {
-    margin-bottom: 1.5rem;
-  }
-  .faq-item h3 {
-    margin-bottom: 0.5rem;
-    color: var(--ink, #fff);
-  }
   .profile-hero-card {
     display: flex;
     gap: 24px;
