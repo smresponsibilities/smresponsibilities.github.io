@@ -37,9 +37,9 @@
           <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
           <button data-mode="solo" aria-pressed="false">Solo<small>Computer</small></button>
         </div>
-        <select id="mode" hidden aria-label="Mode">
+        <span data-nosnippet aria-hidden="true"><select id="mode" hidden aria-label="Mode">
           <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
-        </select>
+        </select></span>
         <button id="start" class="primary">Start online duel</button>
         <details id="join-home" class="join-home">
           <summary>Join with a room code</summary>
@@ -53,7 +53,7 @@
           <button data-rule="false" aria-pressed="true">Free Bluff</button>
           <button data-rule="true" aria-pressed="false">Balanced Duel</button>
         </div>
-        <select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select>
+        <span data-nosnippet aria-hidden="true"><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select></span>
         <p id="rule-note" class="muted">Any arrangement, including a single-color row.</p>
         <details class="advanced">
           <summary>Game settings <span id="settings-summary">15 gems · 6 colors</span></summary>
