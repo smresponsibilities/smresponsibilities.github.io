@@ -79,8 +79,8 @@ function wireReactions(panel,onReaction) {
  panel.querySelectorAll('[data-reaction]').forEach(button=>{
   button.onclick=()=>{
    const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
+   if(onReaction?.({emoji})===false){message.textContent='Wait a moment before sending another reaction.';return;}
    message.textContent=label+' · '+comment;
-   onReaction?.({emoji});
    stage.replaceChildren();
    const sticker=document.createElement('span');
    sticker.textContent=emoji;
@@ -96,8 +96,8 @@ function wireReactions(panel,onReaction) {
   const input=event.currentTarget.elements.comment;
   const comment=input.value.trim().slice(0,120);
   if(!comment)return;
+  if(onReaction?.({comment})===false){message.textContent='Wait a moment before posting again.';return;}
   message.textContent=comment;
-  onReaction?.({comment});
   input.value='';
   input.focus();
  };
