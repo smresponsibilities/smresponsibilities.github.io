@@ -15,13 +15,13 @@ try{
  const b=await open('B'.repeat(43),'join');await state(b,s=>s.connected.every(Boolean));await state(a,s=>s.connected.every(Boolean));
  const c=await open('C'.repeat(43),'join');await receive(c,f=>f.type==='error');
  send(a,'ready',{row:Array(10).fill(2)});await state(a,s=>s.game.ready[0]);await state(b,s=>s.game.ready[0]);
- send(b,'ready',{row:[0,1,1,1,1,1,1,1,1,2]});await state(a,s=>s.game.phase==='playing');await state(b,s=>s.game.phase==='playing');
+ send(b,'ready',{row:[0,1,0,1,1,1,1,1,1,2]});await state(a,s=>s.game.phase==='playing');await state(b,s=>s.game.phase==='playing');
  assert.equal(a.state.game.opponentCount,null);assert.equal(a.state.game.reveal,null);assert.equal(b.state.game.opponentCount,null);
  const stale={type:'call',epoch:a.state.epoch,round:a.state.game.round,seq:a.state.seq+1,revision:a.state.game.revision,color:0};
- a.send(stale);const da=await state(a,s=>s.game.history.length===1);const db=await state(b,s=>s.game.history.length===1);assert.equal(da.type,'delta');assert.equal(db.type,'delta');assert.deepEqual(da.event,{seat:0,color:0,hit:null,removed:null});assert.equal(b.state.game.own.length,9);
+ a.send(stale);const da=await state(a,s=>s.game.history.length===1);const db=await state(b,s=>s.game.history.length===1);assert.equal(da.type,'delta');assert.equal(db.type,'delta');assert.deepEqual(da.event,{seat:0,color:0,hit:null,removed:null});assert.equal(b.state.game.own.length,7);
  a.send(stale);await receive(a,f=>f.type==='error');await state(a,s=>s.game.history.length===1);assert.equal(b.inbox.length,0,'rejected duplicate must not broadcast');
  const oldSeq=b.state.seq;b.ws.close(1000,'test disconnect');await state(a,s=>!s.connected[1]);send(a,'call',{color:2,revision:a.state.game.revision});await receive(a,f=>f.type==='error');await state(a,s=>!s.connected[1]);
- const b2=await open('B'.repeat(43),'resume');await state(b2,s=>s.connected.every(Boolean));await state(a,s=>s.connected.every(Boolean));assert.equal(b2.state.seq,oldSeq);assert.equal(b2.state.game.own.length,9);
+ const b2=await open('B'.repeat(43),'resume');await state(b2,s=>s.connected.every(Boolean));await state(a,s=>s.connected.every(Boolean));assert.equal(b2.state.seq,oldSeq);assert.equal(b2.state.game.own.length,7);
  send(b2,'call',{color:0,revision:b2.state.game.revision});await state(b2,s=>s.game.history.length===2);await state(a,s=>s.game.history.length===2);assert.equal(b2.state.game.history.at(-1).hit,null);assert.equal(a.state.game.own.length,10);
  // Explicit sync carries the full private projection; no mutation.
  const seq=a.state.seq,rev=a.state.game.revision;a.send({type:'sync'});await state(a,s=>s.seq===seq&&s.game.revision===rev);assert.equal(a.state.game.reveal,null);

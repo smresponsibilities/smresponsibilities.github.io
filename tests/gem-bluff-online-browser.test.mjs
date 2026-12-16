@@ -41,7 +41,7 @@ try{
  await a.page.screenshot({path:out+'/00-share-room.png',fullPage:true});
  b=await make('/#room='+code);await b.page.getByRole('heading',{name:'You’re invited.'}).waitFor();await b.page.locator('#join').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
- for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+color+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
+ for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+(peer===b&&i===0?1:color)+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
  await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.',{exact:true}).waitFor();await b.page.locator('.room-seat[data-state=sealed]').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
@@ -56,11 +56,11 @@ try{
  // Reload and reauthenticate the same seat using its stored credential.
  const saved=await b.context.storageState();assert(saved.origins.some(o=>o.localStorage.some(x=>x.name==='gembluff:'+code)));await b.context.close();b=await make('/#room='+code,saved);await b.page.locator('#join').click();await turn(a);
  assert.equal(await a.page.locator('#own .bead').count(),10);await b.page.locator('#own .bead').first().waitFor();
- await turn(a);await a.page.locator('[data-call="3"]').dblclick();await turn(b);assert.equal(await b.page.locator('#own .bead').count(),9);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
- for(let i=1;i<10;i++){await call(a,3);if(i<9)await call(b,5)}
+ await turn(a);await a.page.locator('[data-call="3"]').dblclick();await turn(b);assert.equal(await b.page.locator('#own .bead').count(),1);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
+ await call(a,1);
  await Promise.all([a.page.locator('.finish h2').waitFor(),b.page.locator('.finish h2').waitFor()]);
  assert.equal(await a.page.locator('.finish h2').textContent(),'You won!');
- assert.equal(await a.page.locator('.result-call').innerText(),'Blue cleared the last gem.');
+ assert.equal(await a.page.locator('.result-call').innerText(),'Yellow cleared the last gem.');
  assert.equal(await b.page.locator('.finish h2').textContent(),'Your rival won.');
  assert.equal(await a.page.locator('.gem-burst > span').count(),24);
  assert.ok((await a.page.locator('.bead').allTextContents()).every(text=>text===''));
@@ -71,7 +71,7 @@ try{
  await a.page.locator('.gem-burst').waitFor({state:'detached'});
  for(const peer of [a,b]){assert.ok(peer.frames.some(f=>f.type==='delta'),'wire capture must include ordinary deltas');assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
  await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});await a.page.locator('#replay-step').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});assert.equal(await a.page.locator('#replay-board .bead').count(),10);await a.page.screenshot({path:out+'/06-replay-end.png',fullPage:true});
- await a.page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__resultText=t}}})});await a.page.locator('#share-result').click();await a.page.waitForFunction(()=>Boolean(window.__resultText));const shared=await a.page.evaluate(()=>window.__resultText);assert.match(shared,/Gem Bluff · Won in 25 total calls \(Free Bluff\)/);assert.ok(shared.endsWith('https://shivammahajan.com/candy-elimination-game/'));assert.ok(!shared.includes(code)&&!shared.includes('#room='));
+ await a.page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__resultText=t}}})});await a.page.locator('#share-result').click();await a.page.waitForFunction(()=>Boolean(window.__resultText));const shared=await a.page.evaluate(()=>window.__resultText);assert.match(shared,/Gem Bluff · Won in 9 total calls \(Free Bluff\)/);assert.ok(shared.endsWith('https://shivammahajan.com/candy-elimination-game/'));assert.ok(!shared.includes(code)&&!shared.includes('#room='));
  await a.page.locator('#next').click();
  await b.page.locator('#next').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);

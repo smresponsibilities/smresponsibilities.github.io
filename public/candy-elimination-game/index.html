@@ -68,15 +68,10 @@
           </div>
         </details>
       </div>
-      <div class="box-lid" aria-hidden="true">
-        <strong>GEM<br>BLUFF</strong>
-        <div class="lid-gems"><i class="bead c0"></i><i class="bead c1"></i><i class="bead c3"></i></div>
-        <span>A duel of secret towers</span>
-      </div>
       <div class="table-demo">
         <div class="demo-heading">
           <h2>Clear their tower.</h2>
-          <p>Call a color to remove its first match and every gem above it.</p>
+          <p>Call a color to remove its lowest match and every gem above it.</p>
         </div>
         <div class="practice">
           <div class="demo-board" aria-hidden="true">
@@ -84,13 +79,15 @@
             <div class="demo-gems">
               <div class="demo-slot"><i class="bead c0"></i></div>
               <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c4"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
               <div class="demo-slot"><i class="bead c1"></i></div>
               <div class="demo-slot"><i class="bead c2"></i></div>
             </div>
             <span class="demo-edge">Bottom</span>
           </div>
           <div class="demo-action">
-            <p id="demo-caption">Call blue. Red and blue come off.</p>
+            <p id="demo-caption">Call blue. Both blue gems and everything above the lower one come off.</p>
             <button type="button" id="try-call" hidden>Try calling blue</button>
           </div>
         </div>
@@ -104,7 +101,7 @@
     <h2 id="rules-heading">How to play Gem Bluff</h2>
     <ol>
       <li><strong>Build in secret.</strong> Put each new gem on top of your tower. Free Bluff lets you use any mix of colors. Balanced Duel sets a quota for each color.</li>
-      <li><strong>Take turns calling colors.</strong> The first matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
+      <li><strong>Take turns calling colors.</strong> The lowest matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
       <li><strong>Clear the rival’s tower first.</strong> In Final Reveal mode you can repeat calls, and both towers are revealed when the duel ends.</li>
     </ol>
     <details>

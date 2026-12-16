@@ -26,7 +26,7 @@ assert.equal(m.winner,null);
 for(const seat of [0,1,null])assert.equal(resultText(view(m,0),seat),'Gem Bluff · Drew after 60 total calls (Free Bluff)\nChallenge a friend: https://shivammahajan.com/candy-elimination-game/');
 const win=newMatch({length:10,colors:3,balanced:false,silent:true});setRow(win,0,Array(10).fill(0));setRow(win,1,Array(10).fill(1));while(win.phase==='playing')call(win,win.turn,win.turn===0?1:2,win.revision);
 const v={...view(win,0),token:'NEVER_SHARE_TOKEN',room:'NEVER_SHARE_ROOM'};
-assert.match(resultText(v,0),/Won in 19 total calls/);assert.match(resultText(v,1),/Lost in 19 total calls/);assert.match(resultText(v,null),/Player 1 won in 19 total calls/);
+assert.match(resultText(v,0),/Won in 1 total call/);assert.match(resultText(v,1),/Lost in 1 total call/);assert.match(resultText(v,null),/Player 1 won in 1 total call/);
 for(const seat of [0,1,null])assert.doesNotMatch(resultText(v,seat),/NEVER_SHARE|#room=|reveal|token/);
 console.log('PASS endpoint isolation (empty + production + invalid), actual draw and win/loss result privacy');
 
