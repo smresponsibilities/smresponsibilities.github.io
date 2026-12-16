@@ -219,7 +219,9 @@ summary::-webkit-details-marker { display: none; }
 .advanced[open] summary::after { content: "−"; }
 .options { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 14px; }
 .options select { font-size: 13px; padding-inline: 7px; }
-#join-home { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 14px; }
+.join-home { margin-top: 13px; }
+.join-home summary { min-height: 44px; color: var(--accent); padding: 10px 0; }
+.join-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 14px; }
 #join-note { grid-column: 1 / -1; }
 #join-note:empty, #share-status:empty { display: none; }
 
@@ -236,6 +238,28 @@ summary::-webkit-details-marker { display: none; }
 .build h2, .finish h2, .handoff h2 { margin: 6px 0 8px; }
 .handoff .primary, .setup:not(.setup-home) .primary { margin-top: 14px; }
 .handoff p, .setup:not(.setup-home) p { margin: 8px 0; }
+.room-invite label { text-align: left; margin-top: 20px; }
+.room-invite input { font: 12px var(--mono); }
+.room-code strong { font-family: var(--mono); letter-spacing: .12em; }
+.finish { position: relative; overflow: clip; }
+.finish.win { border-color: #aa793e; box-shadow: inset 0 2px #f2c988, 0 3px #aca897; }
+.gem-burst { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
+.gem-burst > span {
+  position: absolute;
+  left: 50%;
+  top: 108px;
+  opacity: 0;
+  animation: gem-blast 1070ms cubic-bezier(.15,.65,.38,1) var(--delay) both;
+}
+.gem-burst .bead { --gem-size: 36px; }
+@keyframes gem-blast {
+  0% { opacity: 1; transform: translate(-50%,-50%) scale(.35); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--spin)) scale(.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gem-burst { display: none; }
+}
 .private-tower { margin-top: 18px; background: #e1d9c4; border-radius: 10px; padding: 10px; }
 .buildspace {
   display: grid;
@@ -433,6 +457,7 @@ footer > details > p, .guide-copy { max-width: 70ch; }
   .modepick { margin-block: 12px 14px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .duel { gap: 12px; }
   .arena { --slot-height: 24px; }
+  .modepick:has([data-mode="online"][hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .modepick button { padding-inline: 5px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 54px; }
 }
 @media (max-width: 400px) {

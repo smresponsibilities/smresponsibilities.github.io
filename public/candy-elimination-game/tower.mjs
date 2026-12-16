@@ -20,7 +20,7 @@ export function play(root,v,seat,{local=false,pending=false,onCall,onPeek}={}){
  const callLabel=pending?'Sending…':can?'Select a color':'Waiting for rival';
  const covered=(label,kind)=>'<div class="privacy-cover '+kind+'"><div class="lockmark" aria-hidden="true"></div><strong>'+label+'</strong></div>';
  root.innerHTML='<section class="duel"><div class="turnline"><span>DUEL '+(v.round+1)+'</span><span>'+(!local&&v.turn!==seat?'WAITING':'CALL '+(v.history.length+1))+'</span></div><div class="arena" style="--track-rows:'+(local?5:Math.min(10,v.options.length))+'"><section class="own"><div class="seatlabel">'+(local?'Player '+(seat+1):'Your tower')+' <span>'+(own?own.length+' left':'Private')+'</span></div><div id="own" class="track">'+(own?tower(own,v.options.length):covered('Tower hidden','near'))+'</div></section><div class="wall"><span>DIVIDER</span></div><section class="opponent"><div class="seatlabel">'+(local?'Player '+(2-seat):'Rival')+' <span>'+(hidden?'Private':v.opponentCount+' left')+'</span></div><div id="opponent" class="track">'+(hidden?covered('Tower hidden','far'):'<div class="covered">'+Array.from({length:v.opponentCount},()=>'<i class="unknown"></i>').join('')+'</div>')+'</div></section></div><div class="callarea"><div class="callheading"><h2>'+title+'</h2>'+(last?'<div class="lastgem" aria-label="Last color called: '+names[last.color]+'">'+gem(last.color)+'</div>':'')+'</div><p class="muted callfeedback" role="status">'+feedback+'</p><div class="palette">'+names.slice(0,v.options.colors).map((n,c)=>'<button data-call="'+c+'" aria-pressed="false" '+(!can||v.misses.includes(c)?'disabled':'')+'>'+gem(c,true)+'<span>'+n+'</span></button>').join('')+'</div><button id="confirm" class="primary" disabled>'+callLabel+'</button>'+(v.options.silent?'<p class="silent-note">Every color stays available. Your rival’s progress stays hidden until the reveal.</p>':'')+(local?'<button id="peek" class="quiet">Privately inspect my tower</button>':'')+'</div><details class="calls"><summary>Called colors · '+history.length+'</summary><ol>'+history.slice().reverse().map(h=>'<li>'+format(h)+'</li>').join('')+'</ol></details></section>';
- root.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>{const c=+b.dataset.call,now=performance.now();if(selected===c&&now-selectedAt<=400){root.querySelector('#confirm').click();return}selected=c;selectedAt=now;root.querySelectorAll('[data-call]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const confirm=root.querySelector('#confirm');confirm.disabled=false;confirm.textContent='Call '+names[selected]});
+ root.querySelectorAll('[data-call]').forEach(b=>b.onclick=()=>{const c=+b.dataset.call,now=performance.now();if(selected===c&&now-selectedAt<=400){root.querySelector('#confirm').click();return}selected=c;selectedAt=now;root.querySelectorAll('[data-call]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const confirm=root.querySelector('#confirm');confirm.disabled=false;confirm.textContent='Call '+names[selected]+' & pass'});
  root.querySelector('#confirm').onclick=()=>{if(!can||selected===null)return;const color=selected;selected=null;root.querySelectorAll('[data-call],#confirm').forEach(b=>b.disabled=true);onCall(color)};
  if(local)root.querySelector('#peek').onclick=onPeek;
 }
@@ -33,9 +33,30 @@ export function resultText(v,seat=null){
  const result=winner===null?(series?'Series tied':'Drew after'):seat===null?'Player '+(winner+1)+' won'+(series?' the series':' in'):winner===seat?(series?'Won the series':'Won in'):(series?'Lost the series':'Lost in');
  return 'Gem Bluff · '+result+(series?' · Series score '+v.wins.join(' – '):' '+v.history.length+' total calls')+' ('+(v.options.balanced?'Balanced Duel':'Free Bluff')+')\nChallenge a friend: https://shivammahajan.com/candy-elimination-game/';
 }
-export function reveal(root,v,{onNext,onExit,pending=false,seat=null}={}){
+function blastGems(root) {
+ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ const burst=document.createElement('div');
+ burst.className='gem-burst';
+ burst.setAttribute('aria-hidden','true');
+ for (let i=0;i<24;i++) {
+  const angle=i*2.39996,radius=84+(i%6)*24;
+  const particle=document.createElement('span');
+  particle.style.setProperty('--x',Math.round(Math.cos(angle)*radius)+'px');
+  particle.style.setProperty('--y',Math.round(Math.sin(angle)*radius)+'px');
+  particle.style.setProperty('--spin',(i%2===0?160:-160)+'deg');
+  particle.style.setProperty('--delay',i%5*24+'ms');
+  particle.innerHTML=gem(i%names.length,true);
+  burst.append(particle);
+ }
+ root.append(burst);
+ setTimeout(()=>burst.remove(),1350);
+}
+export function reveal(root,v,{onNext,onExit,pending=false,seat=null,celebrate=true}={}){
  const complete=seriesComplete(v),outcome=revealOutcome(v),pair=rows=>rows.map((r,i)=>'<div><div class="seatlabel">Player '+(i+1)+' <span>'+r.length+' gems</span></div>'+tower(r,v.options.length)+'</div>').join('');
- root.innerHTML='<section class="finish"><div class="eyebrow">'+(outcome.series?'SERIES COMPLETE':complete?'DUEL COMPLETE':'ROUND REVEAL')+'</div><h2>'+outcome.headline+'</h2><p id="result-detail" class="muted">'+outcome.detail+'</p><p class="muted">The divider is down. Explore both original towers or replay the duel.</p><div class="revealpair" id="replay-board">'+pair(v.reveal)+'</div><div class="replay-controls"><button id="replay" type="button">Replay duel</button><label for="replay-step">Call by call <input id="replay-step" type="range" min="0" max="'+v.history.length+'" value="0"></label><p id="replay-status" class="muted">Original towers · 0 / '+v.history.length+'</p></div><details class="calls"><summary>Full call history</summary><ol>'+v.history.map(h=>'<li>Player '+(h.seat+1)+' · '+names[h.color]+' · '+h.removed+' removed</li>').join('')+'</ol></details><button id="next" class="primary" '+(pending?'disabled':'')+'>'+(complete?'Rematch':'Next duel')+'</button><button id="share-result" class="quiet" type="button">Share result</button><p id="share-status" role="status" class="muted"></p><textarea id="share-copy" aria-label="Result to copy" rows="3" readonly hidden></textarea><button id="exit" class="quiet">Leave match</button></section>';
+ const won=outcome.winner!==null&&(seat===null||outcome.winner===seat);
+ const headline=seat===null||outcome.winner===null?outcome.headline:won?(outcome.series?'You won the series!':'You won!'):(outcome.series?'Your rival won the series.':'Your rival won.');
+ root.innerHTML='<section class="finish'+(won?' win':'')+'"><div class="eyebrow">'+(outcome.series?'SERIES COMPLETE':complete?'DUEL COMPLETE':'ROUND REVEAL')+'</div><h2>'+headline+'</h2><p id="result-detail" class="muted">'+outcome.detail+'</p><p class="muted">The divider is down. Explore both original towers or replay the duel.</p><div class="revealpair" id="replay-board">'+pair(v.reveal)+'</div><div class="replay-controls"><button id="replay" type="button">Replay duel</button><label for="replay-step">Call by call <input id="replay-step" type="range" min="0" max="'+v.history.length+'" value="0"></label><p id="replay-status" class="muted">Original towers · 0 / '+v.history.length+'</p></div><details class="calls"><summary>Full call history</summary><ol>'+v.history.map(h=>'<li>Player '+(h.seat+1)+' · '+names[h.color]+' · '+h.removed+' removed</li>').join('')+'</ol></details><button id="next" class="primary" '+(pending?'disabled':'')+'>'+(complete?'Rematch':'Next duel')+'</button><button id="share-result" class="quiet" type="button">Share result</button><p id="share-status" role="status" class="muted"></p><textarea id="share-copy" aria-label="Result to copy" rows="3" readonly hidden></textarea><button id="exit" class="quiet">Leave match</button></section>';
+ if(won&&celebrate)blastGems(root.querySelector('.finish'));
  const q=s=>root.querySelector(s),slider=q('#replay-step'),button=q('#replay');let timer=0,step=0;
  function stop(){clearInterval(timer);timer=0;button.textContent='Replay duel'}
  function draw(n){step=n;slider.value=String(n);q('#replay-board').innerHTML=pair(replayRows(v.reveal,v.history,n));const h=v.history[n-1];q('#replay-status').textContent=n?(n+' / '+v.history.length+' · Player '+(h.seat+1)+' called '+names[h.color]+' · '+h.removed+' removed'):('Original towers · 0 / '+v.history.length)}

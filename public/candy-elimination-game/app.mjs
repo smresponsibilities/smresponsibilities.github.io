@@ -10,6 +10,11 @@ function settings() {
   if (!$('#mode')) screen.replaceChildren(setupTemplate.content.cloneNode(true));
 
   const modeField = $('#mode');
+  const onlineConfigured = /^wss:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(document.querySelector('meta[name="gem-bluff-worker"]')?.content ?? '');
+  if (!onlineConfigured) {
+    $('[data-mode="online"]').hidden = true;
+    modeField.value = 'local';
+  }
   const ruleField = $('#balanced');
   const lengthField = $('#length');
   const colorsField = $('#colors');
@@ -33,7 +38,7 @@ function settings() {
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === modeField.value)));
     $('#difficulty-label').hidden = !solo;
     $('#join-home').hidden = !isOnline;
-    start.textContent = isOnline ? 'Create online room' : 'Start duel';
+    start.textContent = isOnline ? 'Start online duel' : 'Start duel';
   }
 
   function syncSettingsSummary() {
@@ -56,7 +61,7 @@ function settings() {
   lengthField.onchange = syncSettingsSummary;
   colorsField.onchange = syncSettingsSummary;
   roomCode.oninput = () => { joinNote.textContent = ''; };
-  $('#join-home').onsubmit = event => {
+  $('.join-form').onsubmit = event => {
     event.preventDefault();
     const code = roomCode.value.trim().toUpperCase();
     if (!/^[A-Z2-9]{10}$/.test(code)) {
@@ -85,7 +90,7 @@ function settings() {
     }
     startRound();
   };
-  syncRules();
+  syncMode();
 }
 
 function privateStep(p,action,label='Take the device'){screen.innerHTML='<div class="handoff"><div class="eyebrow">PLAYER '+(p+1)+'</div><h2>'+label+'</h2><p class="muted">Make sure your rival is looking away.</p><button class="primary" id="continue">Ready</button></div>';$('#continue').onclick=action;$('#continue').focus()}

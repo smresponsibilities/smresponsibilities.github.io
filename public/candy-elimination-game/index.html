@@ -60,12 +60,12 @@
       <div class="setup-controls">
         <h3>Choose an opponent</h3>
         <div class="modepick" role="group" aria-label="Opponent">
-          <button data-mode="local" aria-pressed="true">Pass &amp; play<small>One device</small></button>
-          <button data-mode="online" aria-pressed="false">Online<small>Two devices</small></button>
+          <button data-mode="online" aria-pressed="true">Online<small>Invite a friend</small></button>
+          <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
           <button data-mode="solo" aria-pressed="false">Solo<small>Computer</small></button>
         </div>
         <select id="mode" hidden aria-label="Mode">
-          <option value="local">Local</option><option value="online">Online</option><option value="solo">Solo</option>
+          <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
         </select>
         <div class="rulepick" role="group" aria-label="Rules">
           <button data-rule="false" aria-pressed="true">Free Bluff</button>
@@ -84,12 +84,15 @@
             <label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
           </div>
         </details>
-        <button id="start" class="primary">Start duel</button>
-        <form id="join-home" hidden>
+        <button id="start" class="primary">Start online duel</button>
+        <details id="join-home" class="join-home">
+          <summary>Join with a room code</summary>
+          <form class="join-form">
           <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
           <button id="join" type="submit">Join duel</button>
           <p id="join-note" class="muted" role="status"></p>
-        </form>
+          </form>
+        </details>
       </div>
     </section>
   </section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>
