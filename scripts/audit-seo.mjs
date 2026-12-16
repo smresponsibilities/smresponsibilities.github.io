@@ -240,6 +240,123 @@ for (const route of clicklessRoutes) {
   }
 }
 
+
+// 4. All-page drawer order, snippet boundaries and main-content cleanliness.
+function plainText(html) {
+  return html.replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;|&#160;/gi, ' ')
+    .replace(/&amp;/gi, '&').replace(/&lt;/gi, '<').replace(/&gt;/gi, '>')
+    .replace(/&quot;|&#39;|&apos;/gi, '"').replace(/\s+/g, ' ').trim();
+}
+function canonicalOf(html) {
+  return html.match(/<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1] ?? null;
+}
+function metaContent(html, name) {
+  return html.match(new RegExp('<meta\\b(?=[^>]*\\bname=["\\']' + name + '["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>', 'i'))?.[1] ?? '';
+}
+const layoutAuditRoutes = [...pagesByRoute].filter(([route]) => route === '/' || /^\/projects\/.*\/$/.test(route));
+for (const [route, { html }] of layoutAuditRoutes) {
+  const mainAt = html.indexOf('<main');
+  const drawerAt = html.indexOf('id="site-drawer"');
+  const drawerTag = html.match(/<dialog\b[^>]*id=["']site-drawer["'][^>]*>/i)?.[0] ?? '';
+  if (mainAt < 0 || drawerAt < 0 || mainAt > drawerAt || !/\bdata-nosnippet\b/.test(drawerTag)) {
+    hasErrors = true;
+    console.error('Drawer must follow main content and be snippet-protected:', route);
+  }
+  const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '';
+  const firstHundred = plainText(main).split(/\s+/).slice(0, 100).join(' ');
+  if (/Portfolio & Knowledge Index|Core Pages|Quick Actions/i.test(firstHundred)) {
+    hasErrors = true;
+    console.error('Navigation drawer boilerplate leaked into first 100 main-content words:', route);
+  }
+}
+
+// 5. Project-card text after snippet-only and decorative content is removed.
+const catalogHtml = pagesByRoute.get('/projects/')?.html ?? '';
+const visibleCatalog = catalogHtml.replace(/<([a-z][\w:-]*)\b(?=[^>]*(?:data-nosnippet|aria-hidden=["']true["']))[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+  .replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+const printedMeta = [...catalogHtml.matchAll(/<p\b[^>]*class=["'][^"']*\bprinted-meta\b[^"']*["'][^>]*>([\s\S]*?)<\/p>/gi)]
+  .map(([, inner]) => inner.replace(/<([a-z][\w:-]*)\b(?=[^>]*(?:data-nosnippet|aria-hidden=["']true["']))[^>]*>[\s\S]*?<\/\1>/gi, ' ').replace(/<[^>]+>/g, ' '));
+if (!catalogHtml || /DESIGNED\s*&\s*BUILT BY/i.test(visibleCatalog) ||
+    printedMeta.some(value => /SHIVAM MAHAJAN/i.test(value)) ||
+    /[a-z](SHIVAM MAHAJAN)/i.test(visibleCatalog)) {
+  hasErrors = true;
+  console.error('Project catalog decorative branding or concatenated author text remains visible to snippets.');
+}
+
+// 6. Productivity Caller title/H1 intent separation across all three routes.
+const productivityRoutes = ['/projects/productivity-caller/', '/productivity-caller-simulator/', '/projects/productivity-caller-vs-alternatives/'];
+const intentDocs = productivityRoutes.map(route => {
+  const html = pagesByRoute.get(route)?.html ?? '';
+  const title = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '';
+  const h1 = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '';
+  return { route, html, title: plainText(title).toLowerCase(), h1: plainText(h1).toLowerCase() };
+});
+const words = value => new Set(value.split(/[^a-z0-9]+/).filter(Boolean));
+const jaccard = (a, b) => {
+  const A = words(a), B = words(b), union = new Set([...A, ...B]);
+  return union.size ? [...A].filter(word => B.has(word)).length / union.size : 1;
+};
+for (const doc of intentDocs) {
+  if (!doc.html || !doc.title || !doc.h1 || (doc.route === productivityRoutes[0] && /ai task/i.test(doc.title + ' ' + doc.h1))) {
+    hasErrors = true;
+    console.error('Productivity Caller route missing title/H1 or contains retired AI Task positioning:', doc.route);
+  }
+}
+for (let i = 0; i < intentDocs.length; i++) for (let j = i + 1; j < intentDocs.length; j++) {
+  const overlap = jaccard(intentDocs[i].title + ' ' + intentDocs[i].h1, intentDocs[j].title + ' ' + intentDocs[j].h1);
+  if (overlap >= 0.5) {
+    hasErrors = true;
+    console.error('Productivity Caller route intent overlap must be < 0.5:', intentDocs[i].route, intentDocs[j].route, overlap.toFixed(3));
+  }
+}
+
+// 7. Sitemap uniqueness and canonical completeness.
+const sitemapXmlAudit = fs.existsSync(sitemapPath) ? fs.readFileSync(sitemapPath, 'utf8') : '';
+const sitemapLocsAudit = [...sitemapXmlAudit.matchAll(/<loc>(https?:\/\/[^<]+)<\/loc>/g)].map(([, loc]) => loc.trim());
+const duplicateLocs = sitemapLocsAudit.filter((loc, index) => sitemapLocsAudit.indexOf(loc) !== index);
+if (duplicateLocs.length) {
+  hasErrors = true;
+  console.error('Duplicate sitemap <loc> entries:', [...new Set(duplicateLocs)]);
+}
+const sitemapSetAudit = new Set(sitemapLocsAudit);
+for (const [route, { html }] of pagesByRoute) {
+  if (/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html)) continue;
+  const canonical = canonicalOf(html);
+  if (!canonical) continue;
+  try {
+    const url = new URL(canonical);
+    if (url.origin === 'https://shivammahajan.com' && !sitemapSetAudit.has(url.href)) {
+      hasErrors = true;
+      console.error('Indexable internal canonical is missing from sitemap:', route, url.href);
+    }
+  } catch {}
+}
+
+// 8. Clickless live generated HTML, canonical, indexability and inbound links.
+for (const route of clicklessRoutes) {
+  const html = pagesByRoute.get(route)?.html ?? '';
+  const canonical = canonicalOf(html), robots = metaContent(html, 'robots');
+  const referringPages = inlinks.get(route) ?? new Set();
+  const count = sitemapLocsAudit.filter(loc => loc === 'https://shivammahajan.com' + route).length;
+  if (!html || canonical !== 'https://shivammahajan.com' + route ||
+      !/index\s*,\s*follow/i.test(robots) || count !== 1 || referringPages.size < 2) {
+    hasErrors = true;
+    console.error('Clickless generated-page acceptance failed:', route, { canonical, robots, sitemapCount: count, referringPages: referringPages.size });
+  }
+}
+
+// 9. Pour Duel truthfulness against the configured socket endpoint.
+const pourDuelHtml = pagesByRoute.get('/water-pouring-game/')?.html ?? '';
+const pourSocket = pourDuelHtml.match(/<meta\b[^>]*name=["']pour-duel-socket["'][^>]*content=["']([^"']*)["'][^>]*>/i)?.[1]?.trim() ?? '';
+const pourDescription = extractDescription(pourDuelHtml) ?? '';
+if (!pourDuelHtml || /Hold the painting/i.test(pourDuelHtml) || (!pourSocket && /online/i.test(pourDescription))) {
+  hasErrors = true;
+  console.error('Pour Duel metadata/copy contradicts its configured socket endpoint.');
+}
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
