@@ -195,7 +195,7 @@ if (structuredData && typeof structuredData === 'object' && Array.isArray(struct
   <body>
     <noscript><div><img src="https://mc.yandex.ru/watch/112521507" class="metrika-pixel" width="1" height="1" alt="" role="presentation" /></div></noscript>
     <slot />
-    <SiteDrawer />
+    {Astro.url.pathname !== '/' && <SiteDrawer />}
     <CollapsibleBanners />
     <CardFinishes />
     <!-- Cloudflare Web Analytics -->
