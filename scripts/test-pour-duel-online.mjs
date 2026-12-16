@@ -9,6 +9,7 @@ const socket=process.env.POUR_DUEL_SOCKET||'ws://127.0.0.1:8787',remote=socket.s
 assert.ok(socket==='ws://127.0.0.1:8787'||/^wss:\/\/pour-duel-rooms(?:-preview)?\.[a-z0-9-]+\.workers\.dev$/.test(socket),'Unexpected socket origin');
 assert.ok(!published||remote,'Published site requires remote Worker');
 const rounds=Number(process.env.POUR_DUEL_ROUNDS||3),guestEngine=process.env.POUR_DUEL_GUEST||'firefox';
+const crossBrowser=remote||Boolean(process.env.POUR_DUEL_GUEST);
 assert.ok([3,5,7,9].includes(rounds));assert.ok(['firefox','webkit'].includes(guestEngine));
 const html=original.replace(/name="pour-duel-socket" content="[^"]*"/,'name="pour-duel-socket" content="'+socket+'"');
 assert.ok(html.includes('name="pour-duel-socket" content="'+socket+'"'));
@@ -45,7 +46,7 @@ const settled=page=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame
 let browser,guestBrowser;const errors=[],packets=[],perPeer=[[],[]],wire=[{received:0,sent:0,receivedBytes:0,sentBytes:0},{received:0,sent:0,receivedBytes:0,sentBytes:0}];const started=performance.now();let interruptedPour=null;const streamEvidence=[];
 try{
  browser=await chromium.launch();
- guestBrowser=remote?await ({firefox,webkit}[guestEngine]).launch():browser;
+ guestBrowser=crossBrowser?await ({firefox,webkit}[guestEngine]).launch():browser;
  const contexts=[await browser.newContext({viewport:{width:1100,height:950},serviceWorkers:'block'}),await guestBrowser.newContext({viewport:{width:390,height:844},hasTouch:true,serviceWorkers:'block'})];
  // Preview serves the exact PR HTML and assets under the allowed origin; WSS is never mocked.
  if(remote&&!published)for(const context of contexts)await context.route('https://shivammahajan.com/**',async route=>{

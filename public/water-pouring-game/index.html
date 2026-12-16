@@ -298,6 +298,8 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 }
 /* Mobile composition: paired labels, predictable touch targets and no setup clutter during matches. */
 @media(max-width:760px){
+ /* Keep the pre-match introduction out of the active touch-control layout. */
+ #game-main[data-match-active="true"] > .intro{display:none}
  #match-settings{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1.2fr) minmax(0,.58fr);grid-template-rows:auto 44px;gap:4px 8px;margin:6px 0 10px;align-items:center}
  #match-settings label{font:600 12px/1.2 system-ui,sans-serif;grid-row:1;color:#4e4440}
  #match-settings select{grid-row:2;min-width:0;width:100%;height:44px;min-height:44px;padding:5px 6px;font:600 13px system-ui,sans-serif;border:1px solid #b7a99e;border-radius:8px;background:#fff9;color:#302b2d}
