@@ -1,6 +1,14 @@
 ---
+import { readFileSync } from 'node:fs';
 import EditorialShell from '../../components/EditorialShell.astro';
 
+// Match the endpoint inserted into the actual game by the deployment workflow.
+const pourDuel = readFileSync(new URL('../../../public/water-pouring-game/index.html', import.meta.url), 'utf8');
+const pourSocket = pourDuel.match(/<meta name="pour-duel-socket" content="([^"]*)">/)?.[1];
+const pourOnline = /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/.test(pourSocket ?? '');
+const description = pourOnline
+  ? 'Play Pour Duel or Gem Bluff on one shared device or in a private two-device online room. Gem Bluff also has solo play.'
+  : 'Play Pour Duel locally on one shared device, or choose Gem Bluff for solo, pass-and-play and private two-device online rooms.';
 const pageUrl = 'https://shivammahajan.com/games/';
 const games = [
   {
@@ -8,7 +16,9 @@ const games = [
     url: 'https://shivammahajan.com/water-pouring-game/',
     href: '/water-pouring-game/',
     description: 'A blind water-pouring challenge. Take private turns, aim for the glass and try to fill closest to the rim without overflowing.',
-    modes: 'Two players · Local pass-and-play · One shared device',
+    modes: pourOnline
+      ? 'Two players · Local pass-and-play · Private two-device online rooms'
+      : 'Two players · Local pass-and-play · One shared device',
     action: 'Play Pour Duel',
   },
   {
@@ -28,7 +38,7 @@ const structuredData = {
       '@id': pageUrl + '#collection',
       name: 'Free Two-Player Browser Games | SM’S DEX',
       url: pageUrl,
-      description: 'Play Pour Duel locally on one shared device, or choose Gem Bluff for solo, pass-and-play and private two-device online rooms.',
+      description,
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: games.map((game, index) => ({
@@ -52,10 +62,10 @@ const structuredData = {
 
 <EditorialShell
   title="Free Two-Player Browser Games | Pour Duel & Gem Bluff"
-  description="Play Pour Duel locally on one shared device, or choose Gem Bluff for solo, pass-and-play and private two-device online rooms. No app download."
+  description={description + ' No app download.'}
   eyebrow="Play in your browser / No app download"
   heading="Two-player games. One browser."
-  intro="Play Pour Duel together on one shared device. For solo play or a private two-device room, choose Gem Bluff. Both games run in your browser without an app download."
+  intro={description + ' Both games run in your browser without an app download.'}
   structuredData={structuredData}
 >
   <section class="game-list" aria-label="Browser games">
@@ -75,7 +85,7 @@ const structuredData = {
     <h2>Choose how to play</h2>
     <ul>
       <li><strong>Same device:</strong> pass the phone, tablet or computer between players when the game asks.</li>
-      <li><strong>Different devices:</strong> Gem Bluff supports private two-device rooms. Pour Duel is local pass-and-play only.</li>
+      <li><strong>Different devices:</strong> {pourOnline ? 'Both games support private two-device rooms. Share a room code or invitation link with the other player.' : 'Gem Bluff supports private two-device rooms. Pour Duel is local pass-and-play only.'}</li>
       <li><strong>No install:</strong> open a game page in a modern browser; no app-store download is needed.</li>
     </ul>
   </section>
