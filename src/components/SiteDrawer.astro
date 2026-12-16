@@ -41,6 +41,15 @@ const currentPath = rawPath.replace(/\/$/, '') || '/';
             </a>
           </li>
           <li>
+            <a href="/games/" class={`drawer-link ${currentPath === '/games' || currentPath.startsWith('/games/') ? 'is-current' : ''}`}>
+              <span class="drawer-bullet">▶</span>
+              <div class="drawer-item-text">
+                <strong>Browser Games</strong>
+                <small>Pour Duel on one device; Gem Bluff also has private online rooms</small>
+              </div>
+            </a>
+          </li>
+          <li>
             <a href="/blog/" class={`drawer-link ${currentPath === '/blog' ? 'is-current' : ''}`}>
               <span class="drawer-bullet">▶</span>
               <div class="drawer-item-text">
