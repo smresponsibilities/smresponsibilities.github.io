@@ -1,0 +1,76 @@
+{
+  "sources": {
+    "candy": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/Smarties-UK-Candies.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File:Smarties-UK-Candies.jpg",
+      "author": "Evan-Amos",
+      "license": "CC0-1.0",
+      "sha256": "ca33f798ab8b80d1e9708ffcbb7c25e969cecfc205849952afb4e9529ff74a2a",
+      "dimensions": [
+        3760,
+        1720
+      ]
+    },
+    "wood": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/wood_table_001/wood_table_001_diff_4k.jpg",
+      "page": "https://polyhaven.com/a/wood_table_001",
+      "author": "Dimitrios Savva / Rico Cilliers",
+      "license": "CC0-1.0",
+      "sha256": "5da68c7ebe8732f029ecbd602cb0d86d2a271e32539df953a0f10efa052b9516",
+      "dimensions": [
+        4096,
+        4096
+      ]
+    }
+  },
+  "palette": {
+    "red": "C32F37",
+    "yellow": "E9B82B",
+    "green": "41934F",
+    "blue": "277DB4",
+    "purple": "8354A3",
+    "orange": "DF7833"
+  },
+  "assets": {
+    "og-gem-bluff.png": {
+      "dimensions": [
+        1200,
+        630
+      ],
+      "bytes": 170801,
+      "sha256": "928e4ad214b18700b9600f8461d56696a35cbe11be0230404e93abc0d56166ae"
+    },
+    "photo-atlas-2x.webp": {
+      "dimensions": [
+        576,
+        96
+      ],
+      "bytes": 6022,
+      "sha256": "1a17c551b5e4a0bd0abb331af5752a252404150ba8c2f92f4f64f4b8045e4bd1"
+    },
+    "photo-atlas.webp": {
+      "dimensions": [
+        288,
+        48
+      ],
+      "bytes": 2686,
+      "sha256": "c2370cd2dfca3df359b3dc9f1a526c8415466e73f804599781d107b0151d8482"
+    },
+    "photo-walnut-2x.webp": {
+      "dimensions": [
+        256,
+        256
+      ],
+      "bytes": 3540,
+      "sha256": "abf16fadfd02d94703e03ded7b6819ece20649830a4c37b4f15ec572d8d5a3e3"
+    },
+    "photo-walnut.webp": {
+      "dimensions": [
+        128,
+        128
+      ],
+      "bytes": 682,
+      "sha256": "e1cca747eedf926f7aa29902cc50d7a5066b05a5b15099f89f40a9af7d933341"
+    }
+  }
+}

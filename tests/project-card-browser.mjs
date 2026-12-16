@@ -13,10 +13,12 @@ try {
     const page = await browser.newPage({viewport:{width,height:900},deviceScaleFactor:2,reducedMotion:'reduce'});
     for (const route of ['/projects/','/']) {
       await page.goto(base+route,{waitUntil:'domcontentloaded'});
+      if(route==='/projects/'){const og=await page.request.get(base+'/candy-elimination-game/assets/og-gem-bluff.png');assert.equal(og.status(),200);assert.match(og.headers()['content-type'],/image\/png/);const bytes=await og.body();assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630)}
       const cards = page.locator('.printed-project[data-project-name]');
       const count = await cards.count();
-      if (route === '/projects/') assert.equal(count,15);
+      if (route === '/projects/') assert.equal(count,16);
       else assert.ok(count>0,'Homepage cards missing');
+      assert.equal(await cards.filter({has:page.locator('h3',{hasText:'Gem Bluff'})}).count(),1,'Gem Bluff card missing');
       await page.waitForFunction(() => Array.from(document.querySelectorAll('.printed-project')).every(el=>el.dataset.cardReady==='true' && el.dataset.flippable==='true' && el.dataset.cardMode==='holo'));
       assert.equal(await cards.locator('.site-card-front').count(),count,'Card fronts');
       assert.equal(await cards.locator('.site-card-back').count(),count,'Card backs');
@@ -45,7 +47,7 @@ try {
       }
       const names = await cards.evaluateAll(els=>els.map(el=>el.getAttribute('data-project-name')));
       assert.equal(new Set(names).size,count);
-      const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge"];
+      const canonicalOrder = ["Productivity Caller","SM'S DEX","Chaincode","QuizDeck","Shopify Insights","ClickHouse Data Ingestion Tool","Fertilizer Recommendation API","JobScraper Hourly","Flight Sun Tracker","Postie","TaskFlow & Daily Quotes","Python Game Arcade","Clickless","Terminal Wordle","2002 Days of Code Challenge","Gem Bluff"];
       const aliases = {"Terminal Wordle in C":"Terminal Wordle","ClickHouse Ingestion Tool":"ClickHouse Data Ingestion Tool"};
       for (const card of await cards.all()) {
         const name = await card.getAttribute('data-project-name');
