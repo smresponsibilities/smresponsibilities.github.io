@@ -41,6 +41,20 @@ try{
  await a.page.screenshot({path:out+'/00-share-room.png',fullPage:true});
  b=await make('/#room='+code);await b.page.getByRole('heading',{name:'You’re invited.'}).waitFor();await b.page.locator('#join').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
+ // Disconnect before sealing, then verify both the in-progress row and Undo survive.
+ await a.page.locator('[data-add="0"]').click();
+ await a.page.locator('[data-add="1"]').click();
+ const reconnectState=await b.context.storageState();
+ await b.context.close();
+ await a.page.getByRole('heading',{name:'Waiting for your rival'}).waitFor();
+ b=await make('/#room='+code,reconnectState);
+ await b.page.locator('#join').click();
+ await a.page.locator('#build-count').waitFor();
+ assert.equal(await a.page.locator('#build-count').textContent(),'2 / 10');
+ await a.page.locator('#undo').click();
+ assert.equal(await a.page.locator('#build-count').textContent(),'1 / 10');
+ await a.page.locator('#undo').click();
+ assert.equal(await a.page.locator('#build-count').textContent(),'0 / 10');
  for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+(peer===b&&i===0?1:color)+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
  await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.',{exact:true}).waitFor();await b.page.locator('.room-seat[data-state=sealed]').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
@@ -90,10 +104,25 @@ try{
  for(const peer of [a,b]){assert.ok(peer.frames.some(f=>f.type==='delta'),'wire capture must include ordinary deltas');assert.equal(await peer.page.locator('.revealpair .bead').count(),20);assert.deepEqual(peer.errors,[]);const states=peer.frames.filter(f=>f.type==='state'&&f.game?.phase!=='reveal');for(const f of states){assert.equal(f.game.reveal,null);assert.equal(f.game.opponentCount,null);assert.equal('rows' in f.game,false);assert.equal('original' in f.game,false)}for(const f of peer.frames.filter(f=>f.type==='delta')){assert.equal(f.opponentCount,null);assert.equal('rows' in f,false);if(f.event.seat===f.seat){assert.equal(f.event.hit,null);assert.equal(f.event.removed,null)}assert.deepEqual(f.misses,[])}}
  await a.page.screenshot({path:out+'/05-final-reveal.png',fullPage:true});await a.page.locator('#replay-step').evaluate(e=>{e.value=e.max;e.dispatchEvent(new Event('input'))});assert.equal(await a.page.locator('#replay-board .bead').count(),10);await a.page.screenshot({path:out+'/06-replay-end.png',fullPage:true});
  await a.page.evaluate(()=>{Object.defineProperty(navigator,'share',{configurable:true,value:undefined});Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async t=>{window.__resultText=t}}})});await a.page.locator('#share-result').click();await a.page.waitForFunction(()=>Boolean(window.__resultText));const shared=await a.page.evaluate(()=>window.__resultText);assert.match(shared,/Gem Bluff · Won in 9 total calls \(Free Bluff\)/);assert.ok(shared.endsWith('https://shivammahajan.com/candy-elimination-game/'));assert.ok(!shared.includes(code)&&!shared.includes('#room='));
+ // First seat's readiness must not rebuild the other seat's result.
+ await b.page.locator('.finish .calls summary').click();
+ await b.page.locator('#replay-step').evaluate(e=>{
+  e.value='2';
+  e.dispatchEvent(new Event('input'));
+ });
+ await b.page.locator('#round-comment').fill('I still have a draft');
+ await b.page.locator('#round-comment').focus();
  await a.page.locator('#next').click();
+ await b.page.waitForFunction(()=>document.querySelector('.next-status')?.textContent==='Your rival is ready.');
+ assert.equal(await b.page.locator('#round-comment').inputValue(),'I still have a draft');
+ assert.equal(await b.page.evaluate(()=>document.activeElement.id),'round-comment');
+ assert.equal(await b.page.locator('.finish .calls').evaluate(el=>el.open),true);
+ assert.equal(await b.page.locator('#replay-step').inputValue(),'2');
+ assert.match(await b.page.locator('.reaction-live').textContent(),/throw|Good game|Fire/i);
+ assert.equal(await a.page.locator('#next').isDisabled(),true);
  await b.page.locator('#next').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
  await a.page.screenshot({path:out+'/07-rematch.png',fullPage:true});
- const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','bidirectional reaction relay','escaped remote comments','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
+ const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','bidirectional reaction relay','escaped remote comments','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','builder draft and Undo survive reconnect','rematch readiness preserves the rival’s focused composer, replay and open history','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{await browser?.close();await mf.dispose();http.close()}

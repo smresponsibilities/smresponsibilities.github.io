@@ -348,6 +348,7 @@ summary::-webkit-details-marker { display: none; }
   grid-auto-flow: column;
   grid-template-rows: repeat(var(--rows), var(--slot-height, 32px));
   grid-auto-columns: var(--slot-width, 40px);
+  --gem-size: min(calc(var(--slot-width, 40px) - 2px), calc(var(--slot-height, 32px) - 2px));
   justify-content: center;
   padding: 5px 0;
 }
@@ -512,7 +513,7 @@ footer > details > p, .guide-copy { max-width: 70ch; }
   .setup-controls { padding-inline: 12px; }
   .site-header h1 { font-size: 26px; }
   .buildspace { grid-template-columns: minmax(0, 1fr) minmax(101px, .78fr); padding: 6px; gap: 6px; }
-  .tower { --slot-width: 33px; --gem-size: 35px; }
+  .tower { --slot-width: 33px; }
   .palette button { font-size: 11px; }
   .palette .bead { --gem-size: 33px; }
   .modepick button { font-size: 13px; }
@@ -662,7 +663,7 @@ button.primary:disabled { opacity: 1; background: #353535; color: #bdbdbd; borde
 .call-preview .bead { --gem-size: 54px; }
 .duel .own { padding: 8px; background: #303030; border-radius: 4px; min-width: 0; }
 .duel .own .tower {
-  --gem-size: 29px;
+  --gem-size: 24px;
   grid-auto-flow: row;
   grid-template: none;
   grid-template-columns: repeat(auto-fit,minmax(25px,1fr));
@@ -757,6 +758,8 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
   .build, .finish, .handoff, .setup:not(.setup-home) { padding: 14px; }
 }
 
+.next-status { margin-top: 8px; line-height: 1.4; }
+.next-status:empty { margin: 0; }
 .reveal-stage { min-width: 0; }
 .reveal-heading { margin-top: 0; }
 .result-banner h2 { font-size: clamp(36px, 5.5vw, 62px); }

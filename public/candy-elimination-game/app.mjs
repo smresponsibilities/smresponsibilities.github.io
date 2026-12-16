@@ -53,6 +53,7 @@ function settings() {
   }
   for (const button of modeButtons) {
     button.onclick = () => {
+      if (modeField.value === button.dataset.mode) return;
       modeField.value = button.dataset.mode;
       syncMode();
     };
