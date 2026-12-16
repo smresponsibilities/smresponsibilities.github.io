@@ -32,18 +32,22 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
- assert.match(d,/fill the cup game/);assert.match(d,/3, 5, 7 or 9 rounds/);
- assert.match(d,/keep your pour private/i);assert.match(d,/no download/);assert.match(d,/one phone or online rooms/);
- assert.equal(html.match(/<meta property="og:description" content="([^"]+)"/)[1],d);
- assert.equal(html.match(/<meta name="twitter:description" content="([^"]+)"/)[1],d);
- const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+ const title=html.match(/<title>([^<]+)<\\/title>/)[1];
+ assert.match(d,/fill the cup game/i);
+ assert.match(d,/private turns/i);
+ assert.match(d,/3, 5, 7 or 9 rounds/);
+ assert.match(d,/one phone or online/i);
+ assert.ok(d.length>=110&&d.length<=160);
+ for(const [attr,key] of [['property','og:description'],['name','twitter:description']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],d);
+ for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],title);
+ const schema=JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+ const page=schema['@graph'].find(n=>n['@type']==='WebPage');
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
- assert.equal(game.description,d);
+ assert.equal(page.name,title);assert.equal(page.description,d);assert.equal(game.description,d);
  assert.ok(game.featureList.includes('Private pouring'));
  assert.ok(game.featureList.includes('Selectable 3, 5, 7 or 9 round matches'));
  assert.ok(!game.aggregateRating);
 });
-
 test('six glass sprites are included in the built playable route',()=>{for(const n of ["cylinder","tapered","faceted","fluted","coupe","round"])assert.ok(existsSync('dist/pour-duel/assets/glass-'+n+'.webp'));});
 
 test('six bottle sprites are present in build',()=>{for(const n of ["slender","bulb","angular","teardrop","prism","flask"])assert.ok(existsSync('dist/pour-duel/assets/bottle-'+n+'.webp'));});
