@@ -1,0 +1,23 @@
+---
+import EditorialShell from '../components/EditorialShell.astro';
+const items = [["Gem Bluff","/candy-elimination-game/","Build a secret gem tower and call colors to clear your rival’s tower. Play against a friend or the computer."],["Pour Duel","/water-pouring-game/","Take private turns filling a cup. Closest to full without overflowing wins."],["Terminal Wordle","/wordle-simulator/","Try the terminal-style word guessing game in your browser."]];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: "Free browser games",
+  url: 'https://shivammahajan.com/games/',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: items.map(([name, path], i) => ({
+      '@type': 'ListItem', position: i + 1, name, url: new URL(path, 'https://shivammahajan.com').href
+    }))
+  }
+};
+---
+<EditorialShell title="Free Browser Games — Two-Player Games and Wordle" description="Play free browser games including Gem Bluff, Pour Duel and Terminal Wordle. Find two-player challenges for one device and solo word puzzles." eyebrow="Explore / games" heading="Free browser games" intro="Choose a game to play in your browser. Gem Bluff and Pour Duel support two players on one device." structuredData={structuredData}>
+  <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span aria-current="page">Free browser games</span></nav>
+  {items.map(([name, path, description]) => (
+    <section><h2><a href={path}>{name}</a></h2><p>{description}</p></section>
+  ))}
+  <p><a href="/tools/">Explore interactive tools</a> · <a href="/projects/">All software projects</a></p>
+</EditorialShell>
