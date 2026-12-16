@@ -57,6 +57,12 @@ const reactions=[
  ['😮','Surprised face','I didn’t see that coming.'],
  ['👏','Applause','Well played!'],
  ['🔥','Fire','That call was on fire.'],
+ ['😂','Laughing face','What a duel!'],
+ ['😭','Crying face','My poor tower!'],
+ ['😏','Smirk','Nice bluff.'],
+ ['💎','Gem','One more round?'],
+ ['👀','Eyes','I see what you did.'],
+ ['💀','Skull','Absolutely demolished.'],
 ];
 
 function wireReactions(panel) {
@@ -70,6 +76,7 @@ function wireReactions(panel) {
    const sticker=document.createElement('span');
    sticker.textContent=emoji;
    stage.append(sticker);
+   setTimeout(()=>sticker.remove(),1200);
    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     sticker.addEventListener('animationend',()=>sticker.remove(),{once:true});
    }
@@ -78,7 +85,7 @@ function wireReactions(panel) {
  panel.querySelector('form').onsubmit=event=>{
   event.preventDefault();
   const input=event.currentTarget.elements.comment;
-  const comment=input.value.trim();
+  const comment=input.value.trim().slice(0,120);
   if(!comment)return;
   message.textContent=comment;
   input.value='';
@@ -91,7 +98,7 @@ export function reveal(root,v,{onNext,onExit,pending=false,seat=null,celebrate=t
  const last=v.history.at(-1);
  const closingCall=v.winner!==null&&last?.removed>0?'<p class="result-call">'+names[last.color]+' cleared the last gem.</p>':'';
  const won=outcome.winner!==null&&(seat===null||outcome.winner===seat);
- const reactionPanel='<section class="reactions" aria-labelledby="reactions-heading"><h3 id="reactions-heading">React to the result</h3><p class="muted">Reactions and comments appear on this screen.</p><div class="reaction-picks">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><form class="reaction-form"><label for="round-comment">Add a comment</label><div class="reaction-compose"><input id="round-comment" name="comment" maxlength="120" required placeholder="Good game!"><button type="submit">Post</button></div></form><p class="reaction-message" role="status"></p></section>';
+ const reactionPanel='<section class="reactions" aria-labelledby="reactions-heading"><h3 id="reactions-heading">React to the result</h3><p class="muted">Reactions and comments appear on this screen.</p><div class="reaction-picks">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><form class="reaction-form"><label for="round-comment">Add a comment</label><div class="reaction-compose"><input id="round-comment" name="comment" maxlength="120" autocomplete="off" required placeholder="Good game!"><button type="submit">Post</button></div></form><p class="reaction-message" role="status"></p></section>';
  const headline=seat===null||outcome.winner===null?outcome.headline:won?(outcome.series?'You won the series!':'You won!'):(outcome.series?'Your rival won the series.':'Your rival won.');
  root.innerHTML='<section class="finish'+(won?' win':'')+'"><div class="result-banner"><div class="eyebrow">'+(outcome.series?'SERIES COMPLETE':complete?'DUEL COMPLETE':'ROUND REVEAL')+'</div><h2>'+headline+'</h2><p id="result-detail" class="muted">'+outcome.detail+'</p>'+closingCall+'<button id="next" class="primary" '+(pending?'disabled':'')+'>'+(complete?'Rematch':'Next duel')+'</button></div>'+reactionPanel+'<div class="reveal-stage"><h3 class="reveal-heading">Behind the divider</h3><div class="revealpair" id="replay-board">'+pair(v.reveal)+'</div><div class="replay-controls"><button id="replay" type="button">Replay duel</button><label for="replay-step">Call by call <input id="replay-step" type="range" min="0" max="'+v.history.length+'" value="0"></label><p id="replay-status" class="muted">Original towers · 0 / '+v.history.length+'</p></div><details class="calls"><summary>Full call history</summary><ol>'+v.history.map(h=>'<li>Player '+(h.seat+1)+' · '+names[h.color]+' · '+h.removed+' removed</li>').join('')+'</ol></details></div><div class="result-actions"><button id="share-result" class="quiet" type="button">Share result</button><p id="share-status" role="status" class="muted"></p><textarea id="share-copy" aria-label="Result to copy" rows="3" readonly hidden></textarea><button id="exit" class="quiet">Leave match</button></div></section>';
  wireReactions(root.querySelector('.reactions'));
