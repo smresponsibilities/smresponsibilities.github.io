@@ -33,7 +33,7 @@ function settings() {
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === modeField.value)));
     $('#difficulty-label').hidden = !solo;
     $('#join-home').hidden = !isOnline;
-    start.textContent = isOnline ? 'Create online room' : 'Start game';
+    start.textContent = isOnline ? 'Create online room' : 'Start duel';
   }
 
   function syncSettingsSummary() {

@@ -21,7 +21,7 @@
 <body>
 <main>
   <header class="site-header">
-    <h1><span class="brand-mark" aria-hidden="true">◆</span> Gem <i>Bluff</i><span class="sr-only"> — free two-player candy elimination game</span></h1>
+    <h1>Gem Bluff<span class="sr-only"> — free two-player candy elimination game</span></h1>
     <nav aria-label="Game navigation">
       <a href="/water-pouring-game/">Pour Duel</a>
       <a href="#guide">Rules</a>
@@ -29,15 +29,29 @@
   </header>
   <section id="screen" aria-label="Game">
     <section class="setup setup-home">
-      <div class="intro">
-        <div class="intro-copy">
-          <h2>Pick a color.<br><em>Trust no one.</em></h2>
-          <p>Hide your gems behind the divider. Take turns calling colors. Clear your rival’s tower first.</p>
+      <div class="table-demo">
+        <div class="demo-heading">
+          <h2>Clear their tower.</h2>
+          <p>Call a color to remove its first match and every gem above it.</p>
         </div>
-        <div class="intro-art" aria-hidden="true"></div>
+        <div class="demo-board" aria-hidden="true">
+          <div class="demo-tray">
+            <span>Sample tower</span>
+            <div class="demo-gems">
+              <i class="bead c0">●</i><i class="bead c3">◆</i><i class="bead c1">✦</i>
+              <i class="bead c2">▲</i><i class="bead c4">✚</i><i class="bead c5">☰</i>
+              <i class="bead c3">◆</i><i class="bead c1">✦</i><i class="bead c0">●</i>
+            </div>
+          </div>
+          <div class="wall"><span>Divider</span></div>
+          <div class="demo-tray">
+            <span>Rival tower</span>
+            <div class="privacy-cover"><div class="lockmark"></div><strong>Sealed</strong></div>
+          </div>
+        </div>
       </div>
       <div class="setup-controls">
-        <h3>Play a duel</h3>
+        <h3>Choose an opponent</h3>
         <div class="modepick" role="group" aria-label="Opponent">
           <button data-mode="local" aria-pressed="true">Pass &amp; play<small>One device</small></button>
           <button data-mode="online" aria-pressed="false">Online<small>Two devices</small></button>
@@ -63,7 +77,7 @@
             <label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
           </div>
         </details>
-        <button id="start" class="primary">Start game</button>
+        <button id="start" class="primary">Start duel</button>
         <form id="join-home" hidden>
           <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
           <button id="join" type="submit">Join duel</button>
