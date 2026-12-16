@@ -32,7 +32,7 @@ test('built home and portfolio discoverability is via real HTML anchors',()=>{
 
 test('search metadata accurately describes the selectable blind game',()=>{
  const d=html.match(/<meta name="description" content="([^"]+)"/)[1];
- const title=html.match(/<title>([^<]+)<\\/title>/)[1];
+ const title=html.match(/<title>([^<]+)<\/title>/)[1];
  assert.match(d,/fill the cup game/i);
  assert.match(d,/private turns/i);
  assert.match(d,/3, 5, 7 or 9 rounds/);
@@ -40,7 +40,7 @@ test('search metadata accurately describes the selectable blind game',()=>{
  assert.ok(d.length>=110&&d.length<=160);
  for(const [attr,key] of [['property','og:description'],['name','twitter:description']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],d);
  for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.equal(html.match(new RegExp('<meta '+attr+'="'+key+'" content="([^"]+)"'))[1],title);
- const schema=JSON.parse(html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)[1]);
+ const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
  const page=schema['@graph'].find(n=>n['@type']==='WebPage');
  const game=schema['@graph'].find(n=>Array.isArray(n['@type'])&&n['@type'].includes('VideoGame'));
  assert.equal(page.name,title);assert.equal(page.description,d);assert.equal(game.description,d);
