@@ -6,8 +6,8 @@ One PR per implementation ticket. Review and merge in numerical order. No Worker
 | --- | --- | --- | --- |
 | SEO-00 | Done | Record owners, scope and checks for the sequence in this ledger. | Review the markdown diff. |
 | SEO-01 | Merged, PR #187 | Keep exactly the milestones linked by /blog/milestones/ indexable among day routes. Keep monthly browsing, 13 chapters, blog hubs and standalone engineering articles in XML. Noindex the hiring guide; preserve all pages for readers. Fix the Wordle, Gamehub and FEETODOWEBSITE fallback aliases and clean legacy archive text without changing source exports. | npm run build (includes audit-seo and test-blog-output), npm test. |
-| SEO-02 | Stacked draft for review | Edit the two Productivity Caller project pages, SM’S DEX, Postie, Clickless, project catalog, 404 and daily template. Replace unsupported copy and counts; check the actual Kotlin and portfolio sources; remove obsolete FAQPage markup while keeping visible answers. | Build with copy/metadata checks and existing Playwright regression tests. |
-| SEO-03 | Planned | Update public/bouquet/index.html, its OG asset, tools/projects entries and navigation. Add accurate app/breadcrumb schema, snippets boundaries, occasion guide and appropriate external link qualifiers. | Add test-bouquet-seo to postbuild; run bouquet export/catalog tests and verify link/asset targets. |
+| SEO-02 | Merged, PR #188 | Edit the two Productivity Caller project pages, SM’S DEX, Postie, Clickless, project catalog, 404 and daily template. Replace unsupported copy and counts; check the actual Kotlin and portfolio sources; remove obsolete FAQPage markup while keeping visible answers. | Build with copy/metadata checks and existing Playwright regression tests. |
+| SEO-03 | Ready for review | Update public/bouquet/index.html, its OG asset, tools/projects entries and navigation. Add accurate app/breadcrumb schema, snippets boundaries, occasion guide and appropriate external link qualifiers. | Add test-bouquet-seo to postbuild; run bouquet export/catalog tests and verify link/asset targets. |
 | SEO-04 | Planned | Update public/postie/index.html and tools/games hubs, simulator and Wordle metadata, and LinkedIn animator studio snippet boundaries. Check configured online play separately from previews. | Run tools/games tests, audit-seo, Playwright Postie GET/history and existing browser suites. |
 | SEO-05 | Planned | Update Gem Bluff snippet content/assets and probability article, production-aware Pour Duel copy and snippet boundaries, Clickless guide schema and social images. Preserve production endpoint and transport behavior. | Full Gem Bluff local/Miniflare suite, Pour Duel preview and configured SEO/browser checks, Clickless browser matrix and full build. |
 | SEO-06 | Planned | Resolve PR #174 imagery provenance, then host the Flight Sun Tracker calculator at /flight-sun-tracker/ with preset, seat guidance, app schema and hub/case-study links. | Run route/calculation Playwright and generated canonical/sitemap checks. |
@@ -25,3 +25,14 @@ Merged #187 at `f1fd3d23bc4542c68cb5d54705b49d41a8cbc677`.
 - Do not disable standalone Wordle, Gamehub or FEETODOWEBSITE Pages until the replacement portfolio build is live. After the owner disables each, confirm the corresponding fallback serves redirect HTML and its destination is HTTP 200. The legacy redirects were present in the repository; this is not evidence that live users already hit a loop.
 - PR #186 also touches scripts/audit-seo.mjs. Reconcile both sets of assertions if that PR lands first.
 - The existing deploy workflow on a merge to main has a production Pour Duel Worker step. The draft PR does not run it and does not change any workflow. Coordinate any eventual merge with that release behavior.
+
+## SEO-02 release notes
+
+Merged #188 at `f4a85892819f6813543c4017e49baa7d1f2807be`.
+
+## SEO-03 release notes
+
+- Bouquet Studio now describes the local editor, gift-link sharing and export modes separately from optional hosted functionality. The guide is outside editor controls and hidden on recipient and locked views.
+- Recreate the committed 1200 × 630 PNG with `node scripts/generate-bouquet-og.mjs` after installing the locked Playwright Chromium. Set `CHROMIUM_PATH` to use an existing Chromium executable. The script serves only local assets, selects the real Relief Romance arrangement, uses the app’s PNG export, and requires two matching fresh renders.
+- `npm run build` includes `scripts/test-bouquet-seo.mjs`. The preview checks count 143 unique sitemap URLs, with one Bouquet URL and its own last-modified date. `npm test` retains the catalog and export tests.
+- Don’t treat a local build as a deployment or evidence of indexing. SEO-04 is out of scope.

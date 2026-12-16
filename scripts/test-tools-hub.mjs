@@ -8,6 +8,7 @@ assert.match(hub, /<title>Free Browser Tools and Interactive Demos \| SM’S DEX
 assert.match(hub, /<link rel="canonical" href="https:\/\/shivammahajan\.com\/tools\/">/);
 assert.match(hub, /<h1[^>]*>Small tools\. Real tasks\.<\/h1>/);
 const targets = [
+  ['/bouquet/', 'Digital Bouquet Maker'],
   ['/linkedin-business-card-animation/', 'LinkedIn Business Card Animator'],
   ['/wordle-simulator/', 'Terminal Wordle Simulator'],
   ['/clickless/', 'Clickless'],
@@ -47,7 +48,7 @@ for (const path of ['dist/index.html', 'dist/games/index.html', 'dist/tools/inde
   }
 }
 assert.ok(!readFileSync('astro.config.mjs', 'utf8').match(/customPages:\s*\[[^\]]*https:\/\/shivammahajan\.com\/tools\//), 'tools is generated automatically; no custom sitemap entry');
-for (const path of ['dist/linkedin-business-card-animation/index.html', 'dist/wordle-simulator/index.html', 'dist/clickless/index.html']) {
+for (const path of ['dist/bouquet/index.html', 'dist/linkedin-business-card-animation/index.html', 'dist/wordle-simulator/index.html', 'dist/clickless/index.html']) {
   assert.ok(existsSync(path), 'linked tool must exist in the production build: ' + path);
 }
 console.log('Tools hub routes, schema, sitemap and build-output checks passed.');
