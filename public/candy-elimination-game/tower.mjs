@@ -2,18 +2,20 @@ import {distribution,randomRow,validRow,seriesComplete,fillRow,replayRows} from 
 export const names=['Red','Yellow','Green','Blue','Purple','Orange'];
 export const gem=(c,decorative=false)=>'<span class="bead c'+c+'" '+(decorative?'aria-hidden="true"':'role="img" aria-label="'+names[c]+'"')+'></span>';
 // Array order is unchanged: top first, in numbered slabs of five.
+const trayNumerals=['I','II','III','IV','V','VI'];
 const slabs=(length,slot)=>Array.from({length:Math.ceil(length/5)},(_,j)=>{
  const first=j*5,end=Math.min(first+5,length);
- return '<div class="gem-slab" role="group" aria-label="Positions '+(first+1)+' to '+end+'"><span class="slab-index" aria-hidden="true">'+(j+1)+'</span><div class="slab-cells">'+Array.from({length:end-first},(_,i)=>slot(first+i)).join('')+'</div></div>';
+ return '<div class="gem-slab" role="group" aria-label="Positions '+(first+1)+' to '+end+'"><div class="slab-cells">'+Array.from({length:end-first},(_,i)=>slot(first+i)).join('')+'</div><span class="slab-index" aria-hidden="true">'+trayNumerals[j]+'</span></div>';
 }).join('');
-const towerLabel='Gem tower, top first: read each numbered tray left to right, then down';
+const towerWidth=length=>Math.ceil(length/5)*42+'px';
+const towerLabel='Gem tower, top first: read each numbered tray top to bottom in order';
 export const tower=(row,length=row.length)=>{
  const offset=Math.max(0,length-row.length);
- return '<div class="tower" role="group" aria-label="'+towerLabel+'">'+slabs(length,i=>i<offset?'<div class="slot empty" aria-hidden="true"></div>':'<div class="slot">'+gem(row[i-offset])+'</div>')+'</div>';
+ return '<div class="tower" role="group" aria-label="'+towerLabel+'" style="--tray-width:'+towerWidth(length)+'">'+slabs(length,i=>i<offset?'<div class="slot empty" aria-hidden="true"></div>':'<div class="slot">'+gem(row[i-offset])+'</div>')+'</div>';
 };
 export function builder(root,o,onSeal,{pending=false,initial=[],initialUndo=[],onDraft=()=>{},label='Build your tower'}={}){
  let row=initial.slice(),undo=initialUndo.slice();const quota=distribution(o),q=s=>root.querySelector(s);
- root.innerHTML='<section class="build"><div class="eyebrow">SECRET PREPARATION</div><h2>'+label+'</h2><p class="muted">Read each numbered tray left to right, then down. New gems go on top. Tap a placed gem to remove it.</p><div class="buildspace"><div class="picklist" role="group" aria-label="Add a gem">'+names.slice(0,o.colors).map((n,c)=>'<button data-add="'+c+'">'+gem(c,true)+'<span></span></button>').join('')+'</div><div class="stack"><div class="small">TOP / FIRST</div><div class="tower" role="group" aria-label="'+towerLabel+'">'+slabs(o.length,i=>'<button type="button" class="slot empty" data-slot="'+i+'" disabled></button>')+'</div><progress aria-label="Gems placed" max="'+o.length+'" value="0"></progress><div class="small" id="build-count" role="status"></div></div></div><button class="primary" id="lock">Seal tower</button><div class="actions"><button id="shuffle">Randomize</button><button id="fill">Fill rest</button><button id="undo">Undo</button><button id="clear">Clear</button></div></section>';
+ root.innerHTML='<section class="build"><div class="eyebrow">SECRET PREPARATION</div><h2>'+label+'</h2><p class="muted">Read each Roman-numbered tray from top to bottom, starting with I. New gems go on top. Tap a placed gem to remove it.</p><div class="buildspace"><div class="picklist" role="group" aria-label="Add a gem">'+names.slice(0,o.colors).map((n,c)=>'<button data-add="'+c+'">'+gem(c,true)+'<span></span></button>').join('')+'</div><div class="stack"><div class="small">TOP / FIRST</div><div class="tower" role="group" aria-label="'+towerLabel+'" style="--tray-width:'+towerWidth(o.length)+'">'+slabs(o.length,i=>'<button type="button" class="slot empty" data-slot="'+i+'" disabled></button>')+'</div><progress aria-label="Gems placed" max="'+o.length+'" value="0"></progress><div class="small" id="build-count" role="status"></div></div></div><button class="primary" id="lock">Seal tower</button><div class="actions"><button id="shuffle">Randomize</button><button id="fill">Fill rest</button><button id="undo">Undo</button><button id="clear">Clear</button></div></section>';
  const slots=[...root.querySelectorAll('[data-slot]')],adds=[...root.querySelectorAll('[data-add]')];
  const progress=q('progress'),count=q('#build-count'),undoButton=q('#undo'),clear=q('#clear');
  const shuffle=q('#shuffle'),fill=q('#fill'),lock=q('#lock');
