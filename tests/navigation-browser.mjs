@@ -1,17 +1,19 @@
 import { chromium, firefox, webkit } from 'playwright-core';
 import { mkdir, readdir, writeFile, readFile, stat } from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 const engine = process.env.BROWSER || 'chromium';
 const baseline = process.env.BASELINE === '1';
 const root = process.env.SITE_URL || 'http://127.0.0.1:4321';
 const out = 'artifacts/navigation/' + (baseline ? 'before' : 'after') + '/' + engine;
 await mkdir(out, {recursive:true});
-const browser = await { chromium, firefox, webkit }[engine].launch();
+if (!baseline) execFileSync(process.execPath, ['scripts/test-flight-sun-browser.mjs', engine], {stdio:'inherit'});
+const browser = await { chromium, firefox, webkit }[engine].launch(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
 const results = [];
 const posts = JSON.parse(await readFile('src/data/linkedin-posts.json','utf8'));
 const editorial = baseline ? null : JSON.parse(await readFile('src/data/timeline-editorial.json','utf8'));
 const widths = [320,375,390,430,768,1024,1440,1920];
-const routes = ['/', '/projects/', '/blog/', '/blog/timeline/', '/blog/milestones/', '/blog/day-1200/', '/blog/day-1241/', '/blog/day-632/', '/blog/archive/', '/timelines/', '/resume/', '/wordle-simulator/', '/productivity-caller-simulator/', '/clickless/', '/linkedin-business-card-animation/', '/Postie/', '/FEETODOWEBSITE/', '/Gamehub/', '/Wordle/', '/bouquet/'];
+const routes = ['/', '/projects/', '/blog/', '/blog/timeline/', '/blog/milestones/', '/blog/day-1200/', '/blog/day-1241/', '/blog/day-632/', '/blog/archive/', '/timelines/', '/resume/', '/wordle-simulator/', '/productivity-caller-simulator/', '/clickless/', '/linkedin-business-card-animation/', '/Postie/', '/FEETODOWEBSITE/', '/Gamehub/', '/Wordle/', '/bouquet/', '/flight-sun-tracker/'];
 for (const prefix of ['projects','blog/archive','blog/month']) {
   for (const dir of await readdir('dist/'+prefix,{withFileTypes:true})) {
     if (dir.isDirectory() && await stat('dist/'+prefix+'/'+dir.name+'/index.html').then(x=>x.isFile(),()=>false)) routes.push('/'+prefix+'/'+dir.name+'/');
@@ -27,7 +29,7 @@ const legacyTargets = {
 };
 const cases = widths.flatMap(width=>[1,2].map(dpr=>({route:'/projects/postie/',width,height:width<768?844:900,dpr,capture:true})));
 cases.push({route:'/projects/postie/',width:844,height:390,dpr:2,capture:true},{route:'/projects/postie/',width:320,height:844,dpr:2,enlarge:true,capture:true});
-if (!baseline) for (const route of new Set(routes)) for (const width of [390,1440]) cases.push({route,width,height:900,dpr:1,capture:['/blog/timeline/','/blog/milestones/','/blog/archive/','/blog/archive/1101-1200/'].includes(route)});
+if (!baseline) for (const route of new Set(routes)) for (const width of [390,1440]) cases.push({route,width,height:900,dpr:1,capture:['/flight-sun-tracker/','/blog/timeline/','/blog/milestones/','/blog/archive/','/blog/archive/1101-1200/'].includes(route)});
 if (baseline) for (const route of Object.keys(legacyTargets)) cases.push({route,width:390,height:900,dpr:1,capture:false});
 if (!baseline) for (const width of [320,375,430,768,1024,1920]) cases.push({route:'/blog/timeline/',width,height:900,dpr:2,capture:true});
 try {

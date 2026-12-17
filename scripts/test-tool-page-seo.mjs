@@ -6,6 +6,7 @@ const base = 'https://shivammahajan.com';
 const readHtml = route => readFileSync('dist' + route + 'index.html', 'utf8');
 const htmlTags = html => [...html.matchAll(/<[a-z][^>]*>/gi)].map(m => m[0]);
 const apps = [
+  ['flight-sun-tracker', ['class="workspace"'], true],
   ['postie', ['class="url-input-group"', 'class="request-panel opaque-bg"', 'class="response"'], true],
   ['productivity-caller-simulator', ['class="simulator-col"'], true],
   ['wordle-simulator', ['class="terminal-casing"', 'class="simulator-evidence"'], false],
@@ -13,7 +14,7 @@ const apps = [
   ['bouquet', ['class="controls"', 'id="gift-view"'], true],
 ];
 const sitemap = [...readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-assert.equal(sitemap.length,143);
+assert.equal(sitemap.length,144);
 assert.equal(new Set(sitemap).size,sitemap.length);
 for (const [slug, selectors, compressed] of apps) {
   const path = '/' + slug + '/';
@@ -72,4 +73,4 @@ const games = readHtml('/games/');
 assert.match(games,/iPhone or Android browser/);
 assert.match(games,/voice or video call/);
 assert.match(games,/No download or sign-up/);
-console.log('Tools: 5 free app schemas, 3 compressed previews, reciprocal links, snippet boundaries and 143 unique URLs.');
+console.log('Tools: 6 free app schemas, 4 compressed previews, reciprocal links, snippet boundaries and 144 unique URLs.');
