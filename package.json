@@ -11,13 +11,14 @@
     "update-stats": "node scripts/fetch-dsa-stats.mjs",
     "dev": "astro dev",
     "build": "astro build",
-    "postbuild": "node scripts/audit-seo.mjs && node --test tests/ahrefs-audit.test.mjs && node scripts/test-blog-output.mjs && node scripts/test-games-hub.mjs && node scripts/test-tools-hub.mjs && node scripts/test-homepage-copy.mjs && node scripts/test-bouquet-seo.mjs",
+    "postbuild": "node scripts/audit-seo.mjs && node --test tests/ahrefs-audit.test.mjs && node scripts/test-blog-output.mjs && node scripts/test-games-hub.mjs && node scripts/test-tools-hub.mjs && node scripts/test-homepage-copy.mjs && node scripts/test-bouquet-seo.mjs && node scripts/test-tool-page-seo.mjs",
     "audit:seo": "node scripts/audit-seo.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "test": "node --test tests/ahrefs-audit.test.mjs && node --test tests/bouquet-export.test.mjs tests/bouquet-catalog.test.mjs && node --test tests/project-card-visuals.test.mjs && node --test tests/pour-duel.test.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "predev": "node scripts/build-project-card-assets.mjs"
+    "predev": "node scripts/build-project-card-assets.mjs",
+    "test:postie-browser": "node scripts/verify-postie-and-capture-tools.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

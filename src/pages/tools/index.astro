@@ -4,6 +4,22 @@ import EditorialShell from '../../components/EditorialShell.astro';
 const pageUrl = 'https://shivammahajan.com/tools/';
 const tools = [
   {
+    name: 'Postie',
+    url: 'https://shivammahajan.com/postie/',
+    href: '/postie/',
+    category: 'Developer utility',
+    description: 'Send HTTP requests, inspect responses and reopen local history. Requests go directly to the API and follow browser CORS rules.',
+    action: 'Test an API',
+  },
+  {
+    name: 'Phone Call Reminder Simulator',
+    url: 'https://shivammahajan.com/productivity-caller-simulator/',
+    href: '/productivity-caller-simulator/',
+    category: 'Android app demo',
+    description: 'Try a simulated incoming reminder call and see how it differs from a notification banner. The web demo does not place a real call.',
+    action: 'Try the call simulator',
+  },
+  {
     name: 'Digital Bouquet Maker',
     url: 'https://shivammahajan.com/bouquet/',
     href: '/bouquet/',
@@ -28,7 +44,7 @@ const tools = [
     action: 'Try the simulator',
   },
   {
-    name: 'Clickless',
+    name: 'Clickless Browser Lab',
     url: 'https://shivammahajan.com/clickless/',
     href: '/clickless/',
     category: 'Keyboard accessibility',
@@ -42,9 +58,9 @@ const structuredData = {
     {
       '@type': 'CollectionPage',
       '@id': pageUrl + '#collection',
-      name: 'Free Browser Tools and Interactive Demos | SM’S DEX',
+      name: 'Free Browser Tools — No Login, Runs Locally | SM’S DEX',
       url: pageUrl,
-      description: 'A collection of browser-based utilities and interactive engineering demos.',
+      description: 'Free browser tools for testing APIs, creating images, and trying interactive demos without an account.',
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: tools.map((tool, index) => ({
@@ -67,11 +83,11 @@ const structuredData = {
 ---
 
 <EditorialShell
-  title="Free Browser Tools and Interactive Demos | SM’S DEX"
-  description="Use browser tools to animate business cards, play a C99 Wordle demo, try keyboard-first navigation, or make a virtual bouquet to share."
+  title="Free Browser Tools — No Login, Runs Locally | SM’S DEX"
+  description="Test an API, animate a business card, make a bouquet, or try the Wordle, Clickless and call reminder demos. No account required."
   eyebrow="Utilities / Interactive engineering demos"
-  heading="Small tools. Real tasks."
-  intro="A few focused browser utilities and demos built to solve a specific job. Open one, try it in your browser, and see how it works."
+  heading="Free Browser Tools — No Login, Runs Locally"
+  intro="Open a tool without an account. Editors and demos run in your browser; Postie sends requests to the API you choose, and Bouquet’s optional hosted sharing is separate from local creation."
   structuredData={structuredData}
 >
   <section class="tool-list" aria-label="Browser tools">

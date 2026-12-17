@@ -215,6 +215,7 @@ function getKeyValuePairs(tabId) {
 
 document.addEventListener('DOMContentLoaded', () => {
     const bodyContent = document.getElementById('bodyContent');
+    if (!bodyContent) return;
     bodyContent.addEventListener('input', () => {
         updateLineNumbers('inputLineNumbers', 'bodyContent');
     });
@@ -256,6 +257,7 @@ if (document.readyState === 'complete' || document.readyState === 'interactive')
 
 function initializeCustomSelect() {
     const customSelect = document.querySelector(".custom-select");
+    if (!customSelect) return;
     const selectSelected = customSelect.querySelector(".select-selected");
     const selectItems = customSelect.querySelector(".select-items");
 

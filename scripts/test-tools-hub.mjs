@@ -4,14 +4,16 @@ import { readFileSync, existsSync } from 'node:fs';
 const hubPath = 'dist/tools/index.html';
 assert.ok(existsSync(hubPath), 'tools hub must be generated');
 const hub = readFileSync(hubPath, 'utf8');
-assert.match(hub, /<title>Free Browser Tools and Interactive Demos \| SM’S DEX<\/title>/);
+assert.match(hub, /<title>Free Browser Tools — No Login, Runs Locally \| SM’S DEX<\/title>/);
 assert.match(hub, /<link rel="canonical" href="https:\/\/shivammahajan\.com\/tools\/">/);
-assert.match(hub, /<h1[^>]*>Small tools\. Real tasks\.<\/h1>/);
+assert.match(hub, /<h1[^>]*>Free Browser Tools — No Login, Runs Locally<\/h1>/);
 const targets = [
+  ['/postie/', 'Postie'],
+  ['/productivity-caller-simulator/', 'Phone Call Reminder Simulator'],
   ['/bouquet/', 'Digital Bouquet Maker'],
   ['/linkedin-business-card-animation/', 'LinkedIn Business Card Animator'],
   ['/wordle-simulator/', 'Terminal Wordle Simulator'],
-  ['/clickless/', 'Clickless'],
+  ['/clickless/', 'Clickless Browser Lab'],
 ];
 for (const [href, name] of targets) {
   assert.ok(hub.includes('href="' + href + '"'), 'tools hub must link to ' + href);
@@ -20,7 +22,8 @@ for (const [href, name] of targets) {
 const schema = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const collection = schema['@graph'].find(node => node['@type'] === 'CollectionPage');
 assert.equal(collection.mainEntity.itemListElement.length, targets.length);
-assert.deepEqual(collection.mainEntity.itemListElement.map(item => item.name), targets.map(([, name]) => name));
+assert.deepEqual(collection.mainEntity.itemListElement.map(item => [item.url, item.name]), targets.map(([href, name]) => ['https://shivammahajan.com' + href, name]));
+assert.equal((hub.match(/class="tool-card"/g) ?? []).length, 6);
 
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
