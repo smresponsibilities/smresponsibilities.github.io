@@ -25,7 +25,7 @@ const origin='http://127.0.0.1:'+server.address().port;
 let browser;
 try {
   browser = await chromium.launch({ executablePath:process.env.CHROMIUM_PATH || undefined });
-  for(const kind of ['clickless','gem']) {
+  for(const kind of (process.argv.includes('--gem-only') ? ['gem'] : ['clickless','gem'])) {
     const first = await makeCard(kind);
     const second = await makeCard(kind);
     assert.deepEqual(first,second,kind+' card must be repeatable in fresh Chromium contexts');
@@ -71,17 +71,17 @@ async function makeCard(kind) {
     const card=await ctx.newPage();
     const isGem=kind==='gem';
     const model=isGem ? {
-      title:'Gem Bluff',tag:'COLOR DIVIDER CHALLENGE',detail:'Call a color. Clear the lowest match and everything above it.',accent:'#e9cb90',bg:'#161c1d',panel:'#283a39',
+      title:'Gem Bluff',tag:'COLOR DIVIDER CHALLENGE',detail:'Call a color. Clear the first match from the top and everything above it.',accent:'#e9cb90',bg:'#161c1d',panel:'#283a39',
     } : {
       title:'Clickless',tag:'KEYBOARD POINTER NAVIGATION',detail:'Try a letter-key target grid in the Browser Lab.',accent:'#cbf273',bg:'#10191d',panel:'#244036',
     };
     await card.setContent(`<!doctype html><style>
       *{box-sizing:border-box}body{margin:0;width:1200px;height:630px;padding:42px 44px 42px 54px;display:grid;grid-template-columns:${isGem? '410px 1fr':'350px 1fr'};gap:28px;align-items:center;
-      background:radial-gradient(ellipse at 78% 50%,${model.panel},${model.bg} 68%);color:#eef2e5;font-family:system-ui,sans-serif}
+      background:${isGem?model.bg:`radial-gradient(ellipse at 78% 50%,${model.panel},${model.bg} 68%)`};color:#eef2e5;font-family:system-ui,sans-serif}
       h1{font-size:76px;line-height:1;margin:22px 0 18px;letter-spacing:-.055em}
       p{font-size:25px;line-height:1.36;max-width:14em;margin:0;color:#c8d3c8}
       strong{color:${model.accent};font-size:15px;letter-spacing:.12em}
-      figure{margin:0;display:grid;place-items:center}img{display:block;max-width:100%;max-height:523px;object-fit:contain;border:1px solid #64726a;border-radius:14px}
+      figure{margin:0;display:grid;place-items:center}img{display:block;max-width:100%;max-height:${isGem? "330px":"523px"};object-fit:contain;border:1px solid #64726a;border-radius:14px}
     </style><div><strong>${model.tag}</strong><h1>${model.title}</h1><p>${model.detail}</p></div><figure><img alt="" src="data:image/png;base64,${capture.toString('base64')}"></figure>`);
     await card.locator('img').evaluate(img=>img.decode());
     return await card.screenshot({type:isGem?'png':'jpeg',...(isGem?{}:{quality:85}),animations:'disabled'});

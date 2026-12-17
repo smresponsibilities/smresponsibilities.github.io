@@ -48,6 +48,6 @@
 ## Browser games
 
 - [Games hub](https://shivammahajan.com/games/): Two-player browser games for one device or private online rooms.
-- [Gem Bluff](https://shivammahajan.com/candy-elimination-game/): Build a hidden gem tower and call colors. A hit removes the lowest matching gem and everything above it; play solo, locally, or in an online room.
+- [Gem Bluff](https://shivammahajan.com/candy-elimination-game/): Build a hidden gem tower and call colors. A hit removes the first matching gem from the top and everything above it; play solo, locally, or in an online room.
 - [Pour Duel](https://shivammahajan.com/water-pouring-game/): Pour in private turns and try to stop closest to the rim without spilling. The hosted game offers local pass-and-play and private online rooms.
 - [Candy Elimination Strategy and Math](https://shivammahajan.com/blog/candy-elimination-probability/): Worked probabilities and a simulation for Gem Bluff's first color call.

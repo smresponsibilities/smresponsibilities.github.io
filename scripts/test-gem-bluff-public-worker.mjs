@@ -70,12 +70,13 @@ async function setUp(row) {
 }
 
 try {
-  const lower = await setUp([1, ...Array(8).fill(3), 2]);
-  command(lower.a, 'call', { color: 3 });
-  await until('rival turn', () => lower.b.state()?.game.turn === 1);
-  checks.lowestMatchExpected = 1;
-  checks.lowestMatchObserved = lower.b.state().game.own.length;
-  lower.a.ws.close(); lower.b.ws.close();
+  const first = await setUp([1, ...Array(8).fill(3), 2]);
+  command(first.a, 'call', { color: 3 });
+  await until('rival turn', () => first.b.state()?.game.turn === 1);
+  checks.firstMatchExpected = 8;
+  checks.firstMatchObserved = first.b.state().game.own.length;
+  assert.deepEqual(first.b.state().game.own, [...Array(7).fill(3), 2], 'Deeper matches must remain');
+  first.a.ws.close(); first.b.ws.close();
 
   const reveal = await setUp([...Array(9).fill(3), 1]);
   command(reveal.a, 'call', { color: 1 });
@@ -100,7 +101,7 @@ try {
   await until('round reset', () => reveal.a.state()?.epoch === 1 && reveal.a.state()?.game.phase === 'setup' && resumed.state()?.epoch === 1);
   checks.rematch = true;
   assert.deepEqual(checks, {
-    lowestMatchExpected: 1, lowestMatchObserved: 1, emojiRelay: true,
+    firstMatchExpected: 8, firstMatchObserved: 8, emojiRelay: true,
     commentRelay: true, commandRejections: 0, reconnect: true, rematch: true,
   }, 'Worker does not match the current frontend');
 } finally {
