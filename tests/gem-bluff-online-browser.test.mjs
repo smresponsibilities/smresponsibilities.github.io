@@ -65,6 +65,12 @@ try{
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await a.page.locator('.reaction-toggle').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isVisible(),true);
+ await a.page.keyboard.press('Escape');
+ assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
+ await a.page.locator('.reaction-toggle').click();
+ await a.page.locator('.callheading h2').click();
+ assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
+ await a.page.locator('.reaction-toggle').click();
  assert.equal(await a.page.locator('.reactions-in-game [data-reaction]').count(),10);
  assert.equal(await b.page.locator('.reactions-in-game [data-reaction]').count(),10);
  const beforeReactionTurn=a.frames.filter(f=>f.type==='delta').length;
