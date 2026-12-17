@@ -96,9 +96,9 @@ function settings() {
   tryCall.hidden = false;
   tryCall.onclick = () => {
     const called = demo.classList.toggle('demo-called');
-    $('#demo-caption').textContent = called ? 'Yellow and green stay in the tower.' : 'Call blue. Both blue gems and everything above the lower one come off.';
+    $('#demo-caption').textContent = called ? 'The lower blue gem stays in the tower.' : 'Call blue. The upper blue gem and the red gem above it come off.';
     tryCall.textContent = called ? 'Reset example' : 'Try calling blue';
-    $('#demo-status').textContent = called ? 'Both blue gems and the two gems above the lower match are gone. Yellow and green stay.' : 'Example tower reset.';
+    $('#demo-status').textContent = called ? 'The top red and blue gems are gone. The four gems below them, including the second blue, stay.' : 'Example tower reset.';
   };
   syncMode();
 }

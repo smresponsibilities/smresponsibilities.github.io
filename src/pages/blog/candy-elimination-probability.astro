@@ -13,24 +13,24 @@ const structuredData = {
 };
 ---
 <EditorialShell title={title} description={description} heading={title}
-  intro="In Gem Bluff, imagine a tower with a red gem near the top and another near the bottom. Calling red removes the lower red gem and everything above it. That second red gem can turn a small cut into a near-total clear."
+  intro="In Gem Bluff, imagine a tower with a red gem near the top and another near the bottom. Calling red removes the upper red gem and everything above it. The second red gem remains and can be hit on a later turn."
   eyebrow="Game design" image={image} imageAlt={imageAlt} structuredData={structuredData}>
   <a slot="actions" href="/candy-elimination-game/">Play Gem Bluff</a>
   <p><a href="/games/">More two-player browser games</a></p>
   <section>
-    <h2>Start with the bottom</h2>
-    <p>If you want to remove the whole tower on your first call, you have to name the bottom gem’s color. With five equally likely colors, that happens one time in five. Extra copies higher up improve your chance of removing <em>something</em>, not your chance of removing the whole tower.</p>
-    <p>Take a 15-gem balanced tower with three of each color. Number positions from 1 (top) to 15 (bottom). The three slots for your called color are a uniform sample without replacement. The number removed is the largest sampled position. Its mean is <strong>3 × 16 ÷ 4 = 12 gems</strong>. If you want the chance of removing at most <var>r</var> gems, divide the number of ways to choose three slots among the top <var>r</var> by the number of ways to choose three anywhere in the tower. For fewer than three slots, that chance is zero.</p>
+    <h2>Start from the top</h2>
+    <p>A call stops at the first matching gem, counting from the top. A whole-tower clear in one call is possible only if the called color occurs exactly once and sits at the bottom. In a balanced 15-gem tower with three of each color, that cannot happen.</p>
+    <p>Number the slots from 1 (top) to 15 (bottom). The three slots for a called color in a balanced tower are a uniform sample without replacement. The number removed is the smallest sampled position. Its mean is <strong>16 ÷ 4 = 4 gems</strong>. To find the chance of clearing more than <var>r</var> gems, divide the ways to place all three matches below the first <var>r</var> slots by the ways to place them anywhere in the tower.</p>
   </section>
   <section>
     <h2>What changes when colors can repeat freely?</h2>
-    <p>With independent draws, any one gem has a four-in-five chance of not matching your call. The chance of missing all 15 is (4/5)<sup>15</sup>, about 3.52%. Counting upward from the bottom, the first match usually comes quickly, but occasionally there are no matches at all. Including those misses, the mean is about <strong>11.14 gems</strong>.</p>
+    <p>With independent draws, the chance that the first match is at position <var>k</var> is (4/5)<sup><var>k</var> − 1</sup> × (1/5). No match removes zero gems; that happens about 3.52% of the time. Including misses, the mean is about <strong>4.30 gems</strong>, and the probability of a unique match in the bottom slot is about <strong>0.88%</strong>.</p>
     <table>
       <caption>First call against a randomly generated 15-gem, five-color tower</caption>
       <thead><tr><th scope="col">Tower</th><th scope="col">Any hit: exact / simulated</th><th scope="col">Mean clear: exact / simulated</th><th scope="col">Whole tower: exact / simulated</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Balanced</th><td>100% / 100%</td><td>12.00 / 12.01</td><td>20% / 20.14%</td></tr>
-        <tr><th scope="row">Free</th><td>96.48% / 96.39%</td><td>11.14 / 11.13</td><td>20% / 19.87%</td></tr>
+        <tr><th scope="row">Balanced</th><td>100% / 100%</td><td>4.00 / 4.01</td><td>0% / 0%</td></tr>
+        <tr><th scope="row">Free</th><td>96.48% / 96.39%</td><td>4.30 / 4.31</td><td>0.88% / 0.87%</td></tr>
       </tbody>
     </table>
     <p>The simulation ran 100,000 first calls per mode using the same functions that generate towers and score calls in the game. Reproduce the results from the portfolio checkout with <code>node scripts/simulate-gem-bluff-first-call.mjs</code>. These are generated towers, not player telemetry. A rival who builds their own tower is not obligated to be random, and later calls depend on what has already been removed.</p>
