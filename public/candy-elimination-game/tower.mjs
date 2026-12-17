@@ -84,6 +84,24 @@ const reactions=[
  ['💀','Skull','Absolutely demolished.'],
 ];
 
+// Lightweight emoji bar stays visible throughout online turns, not only the reveal.
+export function gameReactions(root,onReaction) {
+ const panel=document.createElement('section');
+ panel.className='reactions reactions-in-game';
+ panel.setAttribute('aria-label','Send an emoji to your rival');
+ panel.innerHTML='<h3>Send a reaction</h3><div class="reaction-picks">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
+ root.querySelector('.duel')?.append(panel);
+ const stage=panel.querySelector('.reaction-stage');
+ panel.querySelectorAll('[data-reaction]').forEach(button=>button.onclick=()=>{
+  const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
+  if(onReaction?.({emoji})===false){reactionText(panel,'Wait a moment before sending another reaction.');return}
+  reactionText(panel,label+' · '+comment);
+  const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
+  setTimeout(()=>sticker.remove(),1200);
+ });
+ return panel;
+}
+
 function reactionText(panel,text) {
  panel.querySelector('.reaction-message').textContent=text;
  panel.querySelector('.reaction-live').textContent=text;
