@@ -85,17 +85,22 @@ const reactions=[
 ];
 
 // Lightweight emoji bar stays visible throughout online turns, not only the reveal.
-export function gameReactions(root,onReaction) {
+export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  const panel=document.createElement('section');
  panel.className='reactions reactions-in-game';
- panel.setAttribute('aria-label','Send an emoji to your rival');
- panel.innerHTML='<h3>Send a reaction</h3><div class="reaction-picks">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
+ panel.setAttribute('aria-label','Game reactions');
+ panel.innerHTML='<div class="reaction-toolbar"><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker">😊 React</button><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+'</button></div><div class="reaction-picks" id="game-emoji-picker" hidden>'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
  root.querySelector('.duel')?.append(panel);
+ const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-picks');
+ toggle.onclick=()=>{picker.hidden=!picker.hidden;toggle.setAttribute('aria-expanded',String(!picker.hidden));};
+ const mute=panel.querySelector('.reaction-mute');
+ mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute':'Mute';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
  const stage=panel.querySelector('.reaction-stage');
  panel.querySelectorAll('[data-reaction]').forEach(button=>button.onclick=()=>{
   const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
   if(onReaction?.({emoji})===false){reactionText(panel,'Wait a moment before sending another reaction.');return}
   reactionText(panel,label+' · '+comment);
+  picker.hidden=true;toggle.setAttribute('aria-expanded','false');
   const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
   setTimeout(()=>sticker.remove(),1200);
  });
