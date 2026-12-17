@@ -1104,7 +1104,7 @@ body.is-embedded .workspace {
         </div>
 
         <!-- Detail Drawer / Modal for Clicked/Hovered Node -->
-        <div class="inspect-modal" id="inspect-modal">
+        <div class="inspect-modal" id="inspect-modal" data-nosnippet>
           <h3 id="inspect-fn-title">Function Details</h3>
           <div class="meta-row">
             <span>Module: <strong id="inspect-module">-</strong></span>
@@ -1117,7 +1117,7 @@ body.is-embedded .workspace {
         </div>
 
         <!-- Live Runtime Memory Inspector -->
-        <div class="inspector-grid">
+        <div class="inspector-grid" data-nosnippet>
           <div class="inspector-box">
             <h3>Input Buffer (char[1000])</h3>
             <div class="val-display" id="inspect-input-val">""</div>
@@ -1136,7 +1136,7 @@ body.is-embedded .workspace {
           </div>
         </div>
 
-        <div class="inspector-box" style="margin-top: 12px;">
+        <div class="inspector-box" style="margin-top: 12px;" data-nosnippet>
           <h3>Remaining Frequency Array (letterCount[26])</h3>
           <div class="freq-array" id="freq-array-grid">
             <!-- 26 slots -->

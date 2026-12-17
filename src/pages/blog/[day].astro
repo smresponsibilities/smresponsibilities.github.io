@@ -104,15 +104,25 @@ export async function getStaticPaths() {
 const { post, otherPosts, prevPost, nextPost, relatedPosts, pinnedMilestones, currentTopic } = Astro.props;
 const currentUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://shivammahajan.com').href;
 
-// Extract LeetCode problem if present in post content
-const leetcodeQuestions = extractLeetCodeQuestions(post.content);
+const milestone = editorial.milestones.find(m => m.day === post.day);
+const editorialNote = post.contentStatus === 'editorial_note';
+const editorialSummary = post.contentStatus === 'editorial_summary';
+const milestoneLabel = editorialSummary ? milestone?.label : undefined;
+const milestoneHeading = milestoneLabel
+  ? `Day ${post.day}: ${milestoneLabel.replace(/LeetCode questions$/, 'LeetCode Questions')}`
+  : undefined;
+
+// Archive notes describe the entry; they are not original problem posts.
+const leetcodeQuestions = editorialNote || editorialSummary ? [] : extractLeetCodeQuestions(post.content);
 const primaryQuestion = leetcodeQuestions[0];
 const problemTitle = primaryQuestion ? `LeetCode ${primaryQuestion.number}: ${primaryQuestion.title}` : null;
 const leetcodeTag = problemTitle 
   ? problemTitle 
   : (typeof post.content === 'string' && /leetcode/i.test(post.content) ? 'LeetCode' : '2002 Days of Code');
 let pageTitle;
-if (primaryQuestion) {
+if (milestoneHeading) {
+  pageTitle = `${milestoneHeading} | Shivam Mahajan`;
+} else if (primaryQuestion) {
   const cleanTitle = primaryQuestion.title.replace(/['"&#;]/g, '');
   let base = `Day ${post.day} | LeetCode ${primaryQuestion.number}: ${cleanTitle}`;
   if (base.length > 50) {
@@ -127,10 +137,12 @@ if (primaryQuestion) {
 if (pageTitle.length < 30) {
   pageTitle = `Day ${post.day} Engineering Log | Shivam Mahajan`;
 }
-const pageHeading = problemTitle ? `Day ${post.day}: ${problemTitle}` : `Day ${post.day}`;
+const pageHeading = milestoneHeading ?? (problemTitle ? `Day ${post.day}: ${problemTitle}` : `Day ${post.day}`);
 
 let pageDesc;
-if (primaryQuestion) {
+if (milestoneLabel) {
+  pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge: ${milestoneLabel} reported in a LinkedIn milestone. Read the editorial summary.`;
+} else if (primaryQuestion) {
   const clean = primaryQuestion.title.replace(/['"&#;]/g, '');
   let p = `LeetCode ${primaryQuestion.number} (${clean})`;
   if (p.length > 44) p = clipArchiveText(p, 41) + '...';
@@ -144,10 +156,6 @@ const groupUpper = groupLower + 99;
 const groupName = `${groupLower}-${groupUpper}`;
 const monthSlug = typeof post.date === 'string' && /^\d{4}-\d{2}/.test(post.date) ? post.date.slice(0, 7) : null;
 
-const milestone = editorial.milestones.find(m => m.day === post.day);
-const editorialNote = post.contentStatus === 'editorial_note';
-const editorialSummary = post.contentStatus === 'editorial_summary';
-
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -155,7 +163,7 @@ const structuredData = {
       '@type': 'BlogPosting',
       '@id': `${currentUrl}#article`,
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
-      headline: problemTitle ? `${problemTitle} (Day ${post.day})` : `Day ${post.day} of 2002 Days of Code`,
+      headline: milestoneHeading ?? (problemTitle ? `${problemTitle} (Day ${post.day})` : `Day ${post.day} of 2002 Days of Code`),
       description: pageDesc,
       image: 'https://shivammahajan.com/peony-gold-1200x630.png',
       inLanguage: 'en-IN',

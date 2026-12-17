@@ -7,6 +7,26 @@ import EditorialShell from '../../components/EditorialShell.astro';
 const pourDuel = readFileSync(new URL('../../../public/water-pouring-game/index.html', import.meta.url), 'utf8');
 const pourSocket = pourDuel.match(/<meta name="pour-duel-socket" content="([^"]*)">/)?.[1];
 const pourOnline = /^wss:\/\/pour-duel-rooms\.[a-z0-9-]+\.workers\.dev$/.test(pourSocket ?? '');
+const projectCatalog = [
+  ['Productivity Caller', '/projects/productivity-caller/'],
+  ["SM'S DEX", '/projects/sm-dex/'],
+  ['Chaincode', '/projects/chaincode/'],
+  ['QuizDeck', '/projects/quizdeck/'],
+  ['Shopify Insights', '/projects/shopify-insights/'],
+  ['ClickHouse Data Ingestion Tool', '/projects/clickhouse-ingestion/'],
+  ['Fertilizer Recommendation API', '/projects/fertilizer-recommendation-api/'],
+  ['JobScraper Hourly', '/projects/jobscraper-hourly/'],
+  ['Flight Sun Tracker', '/flight-sun-tracker/'],
+  ['Postie', '/postie/'],
+  ['TaskFlow & Daily Quotes', '/projects/taskflow/'],
+  ['Python Game Arcade', '/projects/python-game-arcade/'],
+  ['Clickless', '/clickless/'],
+  ['Terminal Wordle', '/wordle-simulator/'],
+  ['2002 Days of Code Challenge', '/blog/'],
+  ['Gem Bluff', '/candy-elimination-game/'],
+  ['Pour Duel', '/water-pouring-game/'],
+  ['Digital Bouquet Maker', '/bouquet/'],
+];
 const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -18,24 +38,12 @@ const structuredData = {
       url: 'https://shivammahajan.com/projects/',
       mainEntity: {
         '@type': 'ItemList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Productivity Caller', url: 'https://shivammahajan.com/projects/productivity-caller/' },
-          { '@type': 'ListItem', position: 2, name: "SM'S DEX", url: 'https://shivammahajan.com/projects/sm-dex/' },
-          { '@type': 'ListItem', position: 3, name: 'Chaincode', url: 'https://shivammahajan.com/projects/chaincode/' },
-          { '@type': 'ListItem', position: 4, name: 'QuizDeck', url: 'https://github.com/smresponsibilities/QuizDeck' },
-          { '@type': 'ListItem', position: 5, name: 'Shopify Insights', url: 'https://xeno2-df3z.vercel.app' },
-          { '@type': 'ListItem', position: 6, name: 'ClickHouse Data Ingestion Tool', url: 'https://github.com/smresponsibilities/Ingestion-Tool' },
-          { '@type': 'ListItem', position: 7, name: 'Fertilizer Recommendation API', url: 'https://fertilizertypebysm.onrender.com/' },
-          { '@type': 'ListItem', position: 8, name: 'JobScraper Hourly', url: 'https://github.com/smresponsibilities/jobscraper_hourly' },
-          { '@type': 'ListItem', position: 9, name: 'Flight Sun Tracker', url: 'https://shivammahajan.com/projects/flight-sun-tracker/' },
-          { '@type': 'ListItem', position: 10, name: 'Postie', url: 'https://shivammahajan.com/projects/postie/' },
-          { '@type': 'ListItem', position: 11, name: 'TaskFlow & Daily Quotes', url: 'https://smresponsibilities.github.io/FEETODOWEBSITE/' },
-          { '@type': 'ListItem', position: 12, name: 'Python Game Arcade', url: 'https://smresponsibilities.github.io/Gamehub/' },
-          { '@type': 'ListItem', position: 13, name: 'Clickless', url: 'https://shivammahajan.com/clickless/' },
-          { '@type': 'ListItem', position: 14, name: 'Terminal Wordle', url: 'https://smresponsibilities.github.io/Wordle/' },
-          { '@type': 'ListItem', position: 15, name: '2002 Days of Code Challenge', url: 'https://shivammahajan.com/blog/' },
-          { '@type': 'ListItem', position: 16, name: 'Gem Bluff', url: 'https://shivammahajan.com/candy-elimination-game/' }
-        ]
+        itemListElement: projectCatalog.map(([name, route], index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name,
+          url: new URL(route, Astro.site!).href,
+        }))
       }
     },
     {
@@ -168,14 +176,14 @@ const structuredData = {
 
 
         <p class="printed-summary" slot="summary">A zero-framework client-side productivity dashboard and task manager with instant task categorization, completion tracking, daily motivational quotes, and persistent browser storage.</p>
-        <p><a href="https://smresponsibilities.github.io/FEETODOWEBSITE/" target="_blank" rel="noopener noreferrer">Launch App</a> · <a href="/projects/taskflow/">Read case study</a> · <a href="https://github.com/smresponsibilities/FEETODOWEBSITE" target="_blank" rel="noopener noreferrer">View Repository</a></p>
+        <p><a href="/projects/taskflow/">Read case study</a> · <a href="https://github.com/smresponsibilities/FEETODOWEBSITE" target="_blank" rel="noopener noreferrer">View Repository</a></p>
       </ProjectCard>
 
       <ProjectCard name="Python Game Arcade" stack="Python / Terminal ASCII / Arcade" number="012">
 
 
         <p class="printed-summary" slot="summary">Interactive command-line gaming arcade with five classic mini-games: Hangman with procedural ASCII gallows, Stone Paper Scissors, Number Guesser, Coinflip, and Diceroll with virtual coin economies.</p>
-        <p><a href="https://smresponsibilities.github.io/Gamehub/" target="_blank" rel="noopener noreferrer">Launch App</a> · <a href="/projects/python-game-arcade/">Read case study</a> · <a href="https://github.com/smresponsibilities/Gamehub" target="_blank" rel="noopener noreferrer">View Repository</a></p>
+        <p><a href="/projects/python-game-arcade/">Read case study</a> · <a href="https://github.com/smresponsibilities/Gamehub" target="_blank" rel="noopener noreferrer">View Repository</a></p>
       </ProjectCard>
 
       <ProjectCard name="Clickless" stack="Rust / Low-Level OS Hooks" number="013">
@@ -189,7 +197,7 @@ const structuredData = {
 
 
         <p class="printed-summary" slot="summary">Low-level C recreation of Wordle designed for terminal execution with dictionary parsing, color-coded ANSI character feedback, and algorithmic guess evaluation.</p>
-        <p><a href="https://smresponsibilities.github.io/Wordle/" target="_blank" rel="noopener noreferrer">Launch App</a> · <a href="/wordle-simulator/">Launch Simulator</a> · <a href="/projects/wordle/">Read Case Study</a> · <a href="https://github.com/smresponsibilities/Wordle" target="_blank" rel="noopener noreferrer">View Repository</a></p>
+        <p><a href="/wordle-simulator/">Launch Simulator</a> · <a href="/projects/wordle/">Read Case Study</a> · <a href="https://github.com/smresponsibilities/Wordle" target="_blank" rel="noopener noreferrer">View Repository</a></p>
       </ProjectCard>
 
       <ProjectCard name="2002 Days of Code Challenge" stack="Python / DSA / LeetCode" number="015">

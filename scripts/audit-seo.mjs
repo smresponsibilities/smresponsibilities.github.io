@@ -479,6 +479,89 @@ if (!dexCase || /425\s*\+/.test(dexCase) ||
   console.error('SM’S DEX test-claim or project catalog Pour Duel capability regression.');
 }
 
+// 11. SEO-06B: compare generated behavior, not just source literals.
+function checkFinalPolish(condition, message) {
+  if (!condition) {
+    hasErrors = true;
+    console.error('SEO-06B:', message);
+  }
+}
+function generated(route) { return pagesByRoute.get(route)?.html ?? ''; }
+function nodesOfType(html, type) {
+  const found = [];
+  function walk(node) {
+    if (!node || typeof node !== 'object') return;
+    if ([node['@type']].flat().includes(type)) found.push(node);
+    Object.values(node).forEach(walk);
+  }
+  for (const [, body] of html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try { walk(JSON.parse(body)); }
+    catch { checkFinalPolish(false, `Unparseable JSON-LD while checking ${type}`); }
+  }
+  return found;
+}
+const siteOrigin = 'https://shivammahajan.com';
+const monthlyRoutes = [...pagesByRoute.keys()].filter(route => /^\/blog\/month\/[^/]+\/$/.test(route));
+checkFinalPolish(sitemapSetAudit.size === 100, 'expected 100 distinct sitemap URLs');
+checkFinalPolish(monthlyRoutes.length === 44 && monthlyRoutes.every(route => {
+  const html = generated(route);
+  return /\bnoindex\s*,\s*follow\b/i.test(metaContent(html, 'robots')) &&
+    !sitemapSetAudit.has(siteOrigin + route);
+}), 'all 44 month archives must remain live, noindex/follow and absent from sitemap');
+const sitemapPaths = [...sitemapSetAudit].map(url => new URL(url).pathname);
+checkFinalPolish(sitemapPaths.filter(route => /^\/blog\/day-\d+\/$/.test(route)).length === 36 &&
+  sitemapPaths.filter(route => /^\/blog\/archive\/\d+-\d+\/$/.test(route)).length === 13 &&
+  ['/blog/milestones/', '/blog/timeline/'].every(route => sitemapPaths.includes(route)) &&
+  sitemapPaths.every(route => !route.startsWith('/blog/month/')),
+'milestones, chapters and timeline must stay in the sitemap; monthly browse routes must stay out');
+
+const projectItems = nodesOfType(projectCatalog, 'ItemList').flatMap(node => node.itemListElement ?? []);
+const itemTargets = new Set(projectItems.map(item => item.url));
+checkFinalPolish(projectItems.length === 18 && itemTargets.size === 18 &&
+  projectItems.every((item, idx) => item.position === idx + 1 && sitemapSetAudit.has(item.url) &&
+    canonicalOf(generated(new URL(item.url).pathname)) === item.url) &&
+  ['/water-pouring-game/', '/bouquet/', '/postie/', '/flight-sun-tracker/', '/wordle-simulator/'].every(route => itemTargets.has(siteOrigin + route)),
+'project catalog must have 18 ordered, unique, canonical on-domain targets');
+checkFinalPolish(!/href=["'](?:https:\/\/smresponsibilities\.github\.io)?\/(?:FEETODOWEBSITE|Gamehub|Wordle)\//i.test(projectCatalog) &&
+  ['/projects/taskflow/', '/projects/python-game-arcade/', '/wordle-simulator/'].every(route => projectCatalog.includes('href="' + route + '"')),
+'project catalog must link directly to legacy project destinations');
+const milestone = generated('/blog/day-1200/');
+checkFinalPolish(/Day 1200[^<]*1,970 LeetCode Questions/i.test(milestone.match(/<h1\b[^>]*>[\s\S]*?<\/h1>/i)?.[0] ?? '') &&
+  !/\bLeetCode 1200\b/i.test(milestone), 'Day 1200 must use its milestone title; editorial text is not a problem');
+const clicklessLanding = generated('/clickless/');
+const clicklessH1 = clicklessLanding.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] ?? '';
+checkFinalPolish(clicklessH1.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() === 'Control your mouse with your keyboard.' &&
+  /<[^>]*\bclass=["'][^"']*\bworkspace\b[^"']*["'][^>]*\bdata-nosnippet(?:\s|=|>)/i.test(clicklessLanding),
+'Clickless textual H1 or workspace snippet guard regressed');
+checkFinalPolish(/<[^>]*\bid=["']inspect-modal["'][^>]*\bdata-nosnippet(?:\s|=|>)/i.test(generated('/wordle-simulator/')) &&
+  !generated('/projects/wordle/').includes('$O(1)$') &&
+  /<code\b[^>]*>O\(1\)<\/code>/.test(generated('/projects/wordle/')),
+'Wordle inspector snippet guard or complexity markup regressed');
+
+const probability = generated('/blog/candy-elimination-probability/');
+const probabilitySocial = siteOrigin + '/candy-elimination-game/assets/og-gem-bluff.png';
+const probabilityNode = nodesOfType(probability, 'BlogPosting').find(node =>
+  node.datePublished === '2026-12-17' &&
+  JSON.stringify(node.image ?? null).includes(probabilitySocial));
+checkFinalPolish(probability.includes(`property="og:image" content="${probabilitySocial}"`) &&
+  metaContent(probability, 'twitter:image') === probabilitySocial && probabilityNode,
+'probability article needs verified publication date and its own game image');
+
+const llmsRoutes = ['/games/', '/tools/', '/candy-elimination-game/', '/water-pouring-game/', '/bouquet/', '/postie/',
+  '/flight-sun-tracker/', '/clickless/', '/wordle-simulator/', '/productivity-caller-simulator/',
+  '/linkedin-business-card-animation/', '/blog/candy-elimination-probability/'];
+for (const filename of ['llms.txt', 'llms-full.txt']) {
+  const txt = fs.readFileSync(path.join(distDir, filename), 'utf8');
+  checkFinalPolish(llmsRoutes.every(route => txt.includes(siteOrigin + route + ')')) &&
+    !/\b(?:425|2,600|1,250)\+|https?:\/\/smresponsibilities\.github\.io(?:\/|\b)|\.vercel\.app\b/.test(txt),
+  `${filename} must link to current tools and games without retired claims`);
+}
+for (const route of ['/', '/resume/', '/blog/', '/blog/best-way-to-validate-data-pipeline/', '/blog/shivam-mahajan-software-developer/']) {
+  checkFinalPolish(!/href=["'](?:https:\/\/shivammahajan\.com)?\/blog\/best-backend-and-data-engineer-in-bengaluru\//i.test(generated(route)),
+  `${route} still points to the excluded hiring hub`);
+}
+if (!hasErrors) console.log('SEO-06B: 100 sitemap URLs; 44 browsable noindex months; canonical catalog, milestone, snippets, editorial image, and AI-reference links verified.');
+
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
   process.exit(1);
