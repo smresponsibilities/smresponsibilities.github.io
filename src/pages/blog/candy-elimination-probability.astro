@@ -1,0 +1,34 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const title = 'Candy Elimination Strategy & Math: How Many Gems One Call Clears';
+const description = 'Calculate and simulate first-call outcomes in Gem Bluff, a browser candy elimination game. Compare balanced towers with freely generated towers.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const structuredData = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, url,
+  author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+};
+---
+<EditorialShell title={title} description={description} heading={title}
+  intro="In Gem Bluff, imagine a tower with a red gem near the top and another near the bottom. Calling red removes the lower red gem and everything above it. That second red gem can turn a small cut into a near-total clear."
+  eyebrow="Game design" structuredData={structuredData}>
+  <a slot="actions" href="/candy-elimination-game/">Play Gem Bluff</a>
+  <p><a href="/games/">More two-player browser games</a></p>
+  <section>
+    <h2>Start with the bottom</h2>
+    <p>If you want to remove the whole tower on your first call, you have to name the bottom gem’s color. With five equally likely colors, that happens one time in five. Extra copies higher up improve your chance of removing <em>something</em>, not your chance of removing the whole tower.</p>
+    <p>Take a 15-gem balanced tower with three of each color. Number positions from 1 (top) to 15 (bottom). The three slots for your called color are a uniform sample without replacement. The number removed is the largest sampled position. Its mean is <strong>3 × 16 ÷ 4 = 12 gems</strong>. If you want the chance of removing at most <var>r</var> gems, divide the number of ways to choose three slots among the top <var>r</var> by the number of ways to choose three anywhere in the tower. For fewer than three slots, that chance is zero.</p>
+  </section>
+  <section>
+    <h2>What changes when colors can repeat freely?</h2>
+    <p>With independent draws, any one gem has a four-in-five chance of not matching your call. The chance of missing all 15 is (4/5)<sup>15</sup>, about 3.52%. Counting upward from the bottom, the first match usually comes quickly, but occasionally there are no matches at all. Including those misses, the mean is about <strong>11.14 gems</strong>.</p>
+    <table>
+      <caption>First call against a randomly generated 15-gem, five-color tower</caption>
+      <thead><tr><th scope="col">Tower</th><th scope="col">Any hit: exact / simulated</th><th scope="col">Mean clear: exact / simulated</th><th scope="col">Whole tower: exact / simulated</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Balanced</th><td>100% / 100%</td><td>12.00 / 12.01</td><td>20% / 20.14%</td></tr>
+        <tr><th scope="row">Free</th><td>96.48% / 96.39%</td><td>11.14 / 11.13</td><td>20% / 19.87%</td></tr>
+      </tbody>
+    </table>
+    <p>The simulation ran 100,000 first calls per mode using the same functions that generate towers and score calls in the game. Reproduce the results from the portfolio checkout with <code>node scripts/simulate-gem-bluff-first-call.mjs</code>. These are generated towers, not player telemetry. A rival who builds their own tower is not obligated to be random, and later calls depend on what has already been removed.</p>
+  </section>
+</EditorialShell>

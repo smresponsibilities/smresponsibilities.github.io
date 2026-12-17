@@ -1,0 +1,596 @@
+[
+  {
+    "iata": "AKL",
+    "name": "Auckland International Airport",
+    "lat": -37.008099,
+    "lon": 174.792007
+  },
+  {
+    "iata": "AMS",
+    "name": "Amsterdam Airport Schiphol",
+    "lat": 52.308601,
+    "lon": 4.76389
+  },
+  {
+    "iata": "ARN",
+    "name": "Stockholm-Arlanda Airport",
+    "lat": 59.651901,
+    "lon": 17.9186
+  },
+  {
+    "iata": "ATH",
+    "name": "Eleftherios Venizelos International Airport",
+    "lat": 37.936401,
+    "lon": 23.9445
+  },
+  {
+    "iata": "ATL",
+    "name": "Hartsfield Jackson Atlanta International Airport",
+    "lat": 33.6367,
+    "lon": -84.428101
+  },
+  {
+    "iata": "BCN",
+    "name": "Barcelona International Airport",
+    "lat": 41.2971,
+    "lon": 2.07846
+  },
+  {
+    "iata": "BKK",
+    "name": "Suvarnabhumi Airport",
+    "lat": 13.6811,
+    "lon": 100.747002
+  },
+  {
+    "iata": "BNE",
+    "name": "Brisbane International Airport",
+    "lat": -27.384199,
+    "lon": 153.117004
+  },
+  {
+    "iata": "BOM",
+    "name": "Chhatrapati Shivaji International Airport",
+    "lat": 19.088699,
+    "lon": 72.867897
+  },
+  {
+    "iata": "BOS",
+    "name": "General Edward Lawrence Logan International Airport",
+    "lat": 42.3643,
+    "lon": -71.005203
+  },
+  {
+    "iata": "BRU",
+    "name": "Brussels Airport",
+    "lat": 50.901402,
+    "lon": 4.48444
+  },
+  {
+    "iata": "BUD",
+    "name": "Budapest Ferenc Liszt International Airport",
+    "lat": 47.436901,
+    "lon": 19.2556
+  },
+  {
+    "iata": "BWI",
+    "name": "Baltimore/Washington International Thurgood Marshal Airport",
+    "lat": 39.1754,
+    "lon": -76.668297
+  },
+  {
+    "iata": "CAN",
+    "name": "Guangzhou Baiyun International Airport",
+    "lat": 23.392401,
+    "lon": 113.299004
+  },
+  {
+    "iata": "CDG",
+    "name": "Charles de Gaulle International Airport",
+    "lat": 49.012798,
+    "lon": 2.55
+  },
+  {
+    "iata": "CGK",
+    "name": "Soekarno-Hatta International Airport",
+    "lat": -6.12557,
+    "lon": 106.655998
+  },
+  {
+    "iata": "CHC",
+    "name": "Christchurch International Airport",
+    "lat": -43.489399,
+    "lon": 172.531998
+  },
+  {
+    "iata": "CLT",
+    "name": "Charlotte Douglas International Airport",
+    "lat": 35.214001,
+    "lon": -80.9431
+  },
+  {
+    "iata": "CNS",
+    "name": "Cairns International Airport",
+    "lat": -16.885799,
+    "lon": 145.755005
+  },
+  {
+    "iata": "CPH",
+    "name": "Copenhagen Kastrup Airport",
+    "lat": 55.617901,
+    "lon": 12.656
+  },
+  {
+    "iata": "CTU",
+    "name": "Chengdu Shuangliu International Airport",
+    "lat": 30.578501,
+    "lon": 103.946999
+  },
+  {
+    "iata": "CUN",
+    "name": "Cancun International Airport",
+    "lat": 21.036501,
+    "lon": -86.877098
+  },
+  {
+    "iata": "DCA",
+    "name": "Ronald Reagan Washington National Airport",
+    "lat": 38.8521,
+    "lon": -77.037697
+  },
+  {
+    "iata": "DEL",
+    "name": "Indira Gandhi International Airport",
+    "lat": 28.5665,
+    "lon": 77.103104
+  },
+  {
+    "iata": "DEN",
+    "name": "Denver International Airport",
+    "lat": 39.861698,
+    "lon": -104.672997
+  },
+  {
+    "iata": "DFW",
+    "name": "Dallas Fort Worth International Airport",
+    "lat": 32.896801,
+    "lon": -97.038002
+  },
+  {
+    "iata": "DME",
+    "name": "Domodedovo International Airport",
+    "lat": 55.408798,
+    "lon": 37.9063
+  },
+  {
+    "iata": "DOH",
+    "name": "Hamad International Airport",
+    "lat": 25.260595,
+    "lon": 51.613766
+  },
+  {
+    "iata": "DTW",
+    "name": "Detroit Metropolitan Wayne County Airport",
+    "lat": 42.212399,
+    "lon": -83.353401
+  },
+  {
+    "iata": "DUB",
+    "name": "Dublin Airport",
+    "lat": 53.421299,
+    "lon": -6.27007
+  },
+  {
+    "iata": "DUS",
+    "name": "Dusseldorf International Airport",
+    "lat": 51.289501,
+    "lon": 6.76678
+  },
+  {
+    "iata": "DXB",
+    "name": "Dubai International Airport",
+    "lat": 25.2528,
+    "lon": 55.364399
+  },
+  {
+    "iata": "EDI",
+    "name": "Edinburgh Airport",
+    "lat": 55.950001,
+    "lon": -3.3725
+  },
+  {
+    "iata": "EWR",
+    "name": "Newark Liberty International Airport",
+    "lat": 40.692501,
+    "lon": -74.168701
+  },
+  {
+    "iata": "FCO",
+    "name": "Leonardo Da Vinci (Fiumicino) International Airport",
+    "lat": 41.804501,
+    "lon": 12.2508
+  },
+  {
+    "iata": "FRA",
+    "name": "Frankfurt am Main International Airport",
+    "lat": 50.026402,
+    "lon": 8.54313
+  },
+  {
+    "iata": "GRU",
+    "name": "Guarulhos - Governador Andre Franco Montoro International Airport",
+    "lat": -23.435556,
+    "lon": -46.473057
+  },
+  {
+    "iata": "HEL",
+    "name": "Helsinki Vantaa Airport",
+    "lat": 60.3172,
+    "lon": 24.963301
+  },
+  {
+    "iata": "HKG",
+    "name": "Chek Lap Kok International Airport",
+    "lat": 22.308901,
+    "lon": 113.915001
+  },
+  {
+    "iata": "HND",
+    "name": "Tokyo International Airport",
+    "lat": 35.552299,
+    "lon": 139.779999
+  },
+  {
+    "iata": "HNL",
+    "name": "Honolulu International Airport",
+    "lat": 21.318701,
+    "lon": -157.921997
+  },
+  {
+    "iata": "IAD",
+    "name": "Washington Dulles International Airport",
+    "lat": 38.9445,
+    "lon": -77.455803
+  },
+  {
+    "iata": "IAH",
+    "name": "George Bush Intercontinental Houston Airport",
+    "lat": 29.9844,
+    "lon": -95.3414
+  },
+  {
+    "iata": "ICN",
+    "name": "Incheon International Airport",
+    "lat": 37.469101,
+    "lon": 126.450996
+  },
+  {
+    "iata": "IST",
+    "name": "Istanbul Airport",
+    "lat": 41.262222,
+    "lon": 28.727778
+  },
+  {
+    "iata": "JED",
+    "name": "King Abdulaziz International Airport",
+    "lat": 21.6796,
+    "lon": 39.156502
+  },
+  {
+    "iata": "JFK",
+    "name": "John F Kennedy International Airport",
+    "lat": 40.639801,
+    "lon": -73.7789
+  },
+  {
+    "iata": "KBP",
+    "name": "Boryspil International Airport",
+    "lat": 50.345001,
+    "lon": 30.894699
+  },
+  {
+    "iata": "KEF",
+    "name": "Keflavik International Airport",
+    "lat": 63.985001,
+    "lon": -22.6056
+  },
+  {
+    "iata": "KUL",
+    "name": "Kuala Lumpur International Airport",
+    "lat": 2.74558,
+    "lon": 101.709999
+  },
+  {
+    "iata": "LAS",
+    "name": "Harry Reid International Airport",
+    "lat": 36.080101,
+    "lon": -115.152
+  },
+  {
+    "iata": "LAX",
+    "name": "Los Angeles International Airport",
+    "lat": 33.942501,
+    "lon": -118.407997
+  },
+  {
+    "iata": "LED",
+    "name": "Pulkovo Airport",
+    "lat": 59.800301,
+    "lon": 30.262501
+  },
+  {
+    "iata": "LGA",
+    "name": "La Guardia Airport",
+    "lat": 40.777199,
+    "lon": -73.872597
+  },
+  {
+    "iata": "LGW",
+    "name": "London Gatwick Airport",
+    "lat": 51.148102,
+    "lon": -0.190278
+  },
+  {
+    "iata": "LHR",
+    "name": "London Heathrow Airport",
+    "lat": 51.4706,
+    "lon": -0.461941
+  },
+  {
+    "iata": "LIS",
+    "name": "Lisbon Portela Airport",
+    "lat": 38.7813,
+    "lon": -9.13592
+  },
+  {
+    "iata": "LTN",
+    "name": "London Luton Airport",
+    "lat": 51.874699,
+    "lon": -0.368333
+  },
+  {
+    "iata": "MAD",
+    "name": "Madrid Barajas International Airport",
+    "lat": 40.4936,
+    "lon": -3.56676
+  },
+  {
+    "iata": "MAN",
+    "name": "Manchester Airport",
+    "lat": 53.353699,
+    "lon": -2.27495
+  },
+  {
+    "iata": "MCO",
+    "name": "Orlando International Airport",
+    "lat": 28.429399,
+    "lon": -81.308998
+  },
+  {
+    "iata": "MDW",
+    "name": "Chicago Midway International Airport",
+    "lat": 41.785999,
+    "lon": -87.752403
+  },
+  {
+    "iata": "MEL",
+    "name": "Melbourne International Airport",
+    "lat": -37.673302,
+    "lon": 144.843002
+  },
+  {
+    "iata": "MIA",
+    "name": "Miami International Airport",
+    "lat": 25.7932,
+    "lon": -80.290604
+  },
+  {
+    "iata": "MNL",
+    "name": "Ninoy Aquino International Airport",
+    "lat": 14.5086,
+    "lon": 121.019997
+  },
+  {
+    "iata": "MSP",
+    "name": "Minneapolis-St Paul International/Wold-Chamberlain Airport",
+    "lat": 44.882,
+    "lon": -93.221802
+  },
+  {
+    "iata": "MUC",
+    "name": "Munich International Airport",
+    "lat": 48.353802,
+    "lon": 11.7861
+  },
+  {
+    "iata": "NAN",
+    "name": "Nadi International Airport",
+    "lat": -17.7554,
+    "lon": 177.442993
+  },
+  {
+    "iata": "NRT",
+    "name": "Narita International Airport",
+    "lat": 35.764702,
+    "lon": 140.386002
+  },
+  {
+    "iata": "ORD",
+    "name": "Chicago O'Hare International Airport",
+    "lat": 41.9786,
+    "lon": -87.9048
+  },
+  {
+    "iata": "OSL",
+    "name": "Oslo Gardermoen Airport",
+    "lat": 60.193901,
+    "lon": 11.1004
+  },
+  {
+    "iata": "OTP",
+    "name": "Henri Coanda International Airport",
+    "lat": 44.572201,
+    "lon": 26.1022
+  },
+  {
+    "iata": "PEK",
+    "name": "Beijing Capital International Airport",
+    "lat": 40.080101,
+    "lon": 116.584999
+  },
+  {
+    "iata": "PER",
+    "name": "Perth International Airport",
+    "lat": -31.9403,
+    "lon": 115.967003
+  },
+  {
+    "iata": "PHL",
+    "name": "Philadelphia International Airport",
+    "lat": 39.871899,
+    "lon": -75.241096
+  },
+  {
+    "iata": "PHX",
+    "name": "Phoenix Sky Harbor International Airport",
+    "lat": 33.434299,
+    "lon": -112.012001
+  },
+  {
+    "iata": "PMI",
+    "name": "Palma De Mallorca Airport",
+    "lat": 39.551701,
+    "lon": 2.73881
+  },
+  {
+    "iata": "PRG",
+    "name": "Vaclav Havel Airport",
+    "lat": 50.1008,
+    "lon": 14.26
+  },
+  {
+    "iata": "PVG",
+    "name": "Shanghai Pudong International Airport",
+    "lat": 31.1434,
+    "lon": 121.805
+  },
+  {
+    "iata": "RUH",
+    "name": "King Khaled International Airport",
+    "lat": 24.9576,
+    "lon": 46.698799
+  },
+  {
+    "iata": "SAN",
+    "name": "San Diego International Airport",
+    "lat": 32.733601,
+    "lon": -117.190002
+  },
+  {
+    "iata": "SAW",
+    "name": "Sabiha Gokcen International Airport",
+    "lat": 40.898602,
+    "lon": 29.3092
+  },
+  {
+    "iata": "SEA",
+    "name": "Seattle Tacoma International Airport",
+    "lat": 47.449001,
+    "lon": -122.308998
+  },
+  {
+    "iata": "SFO",
+    "name": "San Francisco International Airport",
+    "lat": 37.618999,
+    "lon": -122.375
+  },
+  {
+    "iata": "SIN",
+    "name": "Singapore Changi International Airport",
+    "lat": 1.35019,
+    "lon": 103.994003
+  },
+  {
+    "iata": "SLC",
+    "name": "Salt Lake City International Airport",
+    "lat": 40.788399,
+    "lon": -111.977997
+  },
+  {
+    "iata": "STN",
+    "name": "London Stansted Airport",
+    "lat": 51.884998,
+    "lon": 0.235
+  },
+  {
+    "iata": "SVO",
+    "name": "Sheremetyevo International Airport",
+    "lat": 55.972599,
+    "lon": 37.4146
+  },
+  {
+    "iata": "SYD",
+    "name": "Sydney Kingsford Smith International Airport",
+    "lat": -33.946098,
+    "lon": 151.177002
+  },
+  {
+    "iata": "TPA",
+    "name": "Tampa International Airport",
+    "lat": 27.9755,
+    "lon": -82.533203
+  },
+  {
+    "iata": "TPE",
+    "name": "Taiwan Taoyuan International Airport",
+    "lat": 25.0777,
+    "lon": 121.233002
+  },
+  {
+    "iata": "VIE",
+    "name": "Vienna International Airport",
+    "lat": 48.110298,
+    "lon": 16.5697
+  },
+  {
+    "iata": "VKO",
+    "name": "Vnukovo International Airport",
+    "lat": 55.591499,
+    "lon": 37.261501
+  },
+  {
+    "iata": "WAW",
+    "name": "Warsaw Chopin Airport",
+    "lat": 52.165699,
+    "lon": 20.9671
+  },
+  {
+    "iata": "WLG",
+    "name": "Wellington International Airport",
+    "lat": -41.327202,
+    "lon": 174.804993
+  },
+  {
+    "iata": "YOW",
+    "name": "Ottawa Macdonald-Cartier International Airport",
+    "lat": 45.322498,
+    "lon": -75.669197
+  },
+  {
+    "iata": "YUL",
+    "name": "Montreal / Pierre Elliott Trudeau International Airport",
+    "lat": 45.4706,
+    "lon": -73.740799
+  },
+  {
+    "iata": "YVR",
+    "name": "Vancouver International Airport",
+    "lat": 49.193901,
+    "lon": -123.183998
+  },
+  {
+    "iata": "YYZ",
+    "name": "Lester B. Pearson International Airport",
+    "lat": 43.6772,
+    "lon": -79.6306
+  }
+]

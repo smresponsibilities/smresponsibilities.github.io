@@ -1,25 +1,139 @@
 <!doctype html>
 <html lang="en" data-material="candy">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gem Bluff — Free 2-Player Candy Elimination &amp; Divider Game</title><meta name="description" content="Play the candy elimination divider game free in your browser—no download or signup. Hide your secret color row, call colors, and bluff a friend."><meta name="robots" content="index, follow, max-image-preview:large">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Gem Bluff | Free Two-Player Candy Elimination Game</title><meta name="description" content="Play Gem Bluff, a free color divider challenge with no download. Clear the lowest matching gem and every gem above it. Play solo, on one device or online."><meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://shivammahajan.com/candy-elimination-game/">
 <meta property="og:site_name" content="SM'S DEX">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gem Bluff — Free 2-Player Candy Elimination &amp; Divider Game">
-<meta property="og:description" content="Play the candy elimination divider game free in your browser—no download or signup. Hide your secret color row, call colors, and bluff a friend.">
+<meta property="og:title" content="Gem Bluff | Free Two-Player Candy Elimination Game">
+<meta property="og:description" content="Play Gem Bluff, a free color divider challenge with no download. Clear the lowest matching gem and every gem above it. Play solo, on one device or online.">
 <meta property="og:image" content="https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Gem Bluff secret color duel with two candy rows and a wooden divider">
+<meta property="og:image:alt" content="Gem Bluff practice board showing the blue targets in a tower of colored gems">
 <meta property="og:url" content="https://shivammahajan.com/candy-elimination-game/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gem Bluff — Free 2-Player Candy Elimination &amp; Divider Game">
-<meta name="twitter:description" content="Play the candy elimination divider game free in your browser—no download or signup. Hide your secret color row, call colors, and bluff a friend.">
+<meta name="twitter:title" content="Gem Bluff | Free Two-Player Candy Elimination Game">
+<meta name="twitter:description" content="Play Gem Bluff, a free color divider challenge with no download. Clear the lowest matching gem and every gem above it. Play solo, on one device or online.">
 <meta name="twitter:image" content="https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png">
+<meta name="twitter:image:alt" content="Gem Bluff practice board showing the blue targets in a tower of colored gems">
 <meta name="gem-bluff-worker" content="wss://gem-bluff-rooms.peetal.workers.dev">
 <link rel="preconnect" href="https://gem-bluff-rooms.peetal.workers.dev">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play the candy elimination divider game free in your browser—no download or signup. Hide your secret color row, call colors, and bluff a friend.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png"}</script><link rel="preload" as="image" href="./assets/marble-atlas.webp" type="image/webp"><link rel="stylesheet" href="style.css"></head>
-<body><main>
-<header><div class="brand"><svg class="brand-mark" viewBox="0 0 64 44" aria-hidden="true"><circle cx="14" cy="22" r="12" fill="currentColor"/><path d="M32 5v34" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="22" r="12" fill="#B8322B"/><path d="M46.3 18.1a3.8 3.8 0 1 1 5.5 3.5c-1.5.8-1.8 1.7-1.8 2.7" stroke="#FFF6DF" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="50" cy="28.8" r="1.5" fill="#FFF6DF"/></svg><h1>Gem Bluff<span class="sr-only"> — free two-player candy elimination game</span></h1></div><a href="#guide">How to play <span aria-hidden="true">↗</span></a></header>
-<section id="screen" aria-label="Game"><section class="setup setup-home"><div class="intro title-screen"><div class="box-cover"><div class="cover-top"><span>GEM BLUFF</span><span>01 / COLOR DUEL</span></div><h2 class="cover-title"><span>GEM</span><span>BLUFF<span class="title-period">.</span></span></h2><div class="cover-art physical-cover" aria-hidden="true"><div class="cover-row"><i class="cover-marble c0"></i><i class="cover-marble c1"></i><i class="cover-marble c2"></i><i class="cover-marble c3"></i><i class="cover-marble c4"></i></div><div class="cover-divider"></div><div class="cover-row"><i class="cover-marble c4"></i><i class="cover-marble c3"></i><i class="cover-marble c5"></i><i class="cover-marble c1"></i><i class="cover-marble c0"></i></div></div><div class="cover-bottom"><span>1–2 PLAYERS</span><span>15 GEMS · 6 COLORS</span></div></div><div class="title-actions"><p class="eyebrow">THE SECRET COLOR GAME</p><h3>Pick a color.<br> Trust no one.</h3><p>Build your row in secret. Call colors. Clear your rival’s row before they clear yours.</p><button class="primary" id="begin" type="button">Play <span aria-hidden="true">→</span></button><a href="#guide" class="title-rules">Learn the rules</a></div></div><div class="setup-choices" hidden><button id="back-title" type="button" class="quiet">← Title screen</button><div class="eyebrow">NEW DUEL</div><h2>Find a rival.</h2><p class="muted menu-intro">Create a private room or join a friend. You can also play on one phone or against the computer.</p><div class="section-label">01 / OPPONENT</div><div class="modepick" role="group" aria-label="Opponent"><button data-mode="local" aria-pressed="true"><span class="mode-symbol" aria-hidden="true">● ●</span>Two players<small>One device</small></button><button data-mode="online" aria-pressed="false"><span class="mode-symbol" aria-hidden="true">● : ●</span>Online<small>Two devices</small></button><button data-mode="solo" aria-pressed="false"><span class="mode-symbol" aria-hidden="true">● ◇</span>Solo<small>Computer</small></button></div><select id="mode" hidden aria-label="Mode"><option value="local">Local</option><option value="online">Online</option><option value="solo">Solo</option></select><div class="section-label rule-label">02 / RULES</div><div class="rulepick" role="group" aria-label="Rules"><button data-rule="true" aria-pressed="false">Balanced Duel</button><button data-rule="false" aria-pressed="true">Free Bluff</button></div><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select><p id="rule-note" class="muted">Any arrangement, including a single-color row.</p><details class="advanced"><summary>Game settings</summary><div class="options"><label>Gems<select id="length"><option >10</option><option selected>15</option><option >20</option><option >30</option></select></label><label>Colors<select id="colors"><option >3</option><option >4</option><option >5</option><option selected>6</option></select></label><label>Information<select id="visible"><option value="silent">Final reveal only</option><option value="false">Hit / miss</option><option value="true">Visible count</option></select></label><label>Arrangement<select id="custom"><option value="true">Build your row</option><option value="false">Random row</option></select></label><label>Series<select id="bestOf"><option value="1">Single duel</option><option value="3">Best of 3</option><option value="5">Best of 5</option><option value="7">Best of 7</option><option value="9">Best of 9</option></select></label><label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label></div></details><button id="start" class="primary">Start game</button><div id="join-home" hidden><div class="join-divider"><span>OR JOIN A FRIEND</span></div><label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="join" class="primary">Join duel</button><p id="join-note" class="muted" role="status"></p></div></div></section></section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>
-<footer id="guide"><details><summary>How to play</summary><p>Call a color to remove the first matching gem and everything before it. If the color is absent, nothing is removed. In final-reveal mode, every selected color stays available, including repeated guesses. Your rival’s progress stays hidden until the duel ends. To prevent endless play, a duel with no winner after twice the number of gems times the number of colors in total calls ends in a draw. Clear your rival's row first. Each player's row stays private until the round ends.</p></details><section class="guide-copy"><h2>Play the candy elimination divider game</h2><h3>How to play</h3><p>Arrange your marbles in one secret row, displayed in slabs of five. Read each slab from left to right, then continue on the next slab. Take turns calling a color. Remove every marble from the left through the first matching color, including that marble. Clear the rival’s row first; final-reveal mode hides their progress until the end.</p><h3>Choose a game mode</h3><p>Pass-and-play on one device, practice against a computer, or create a private online room to play on two devices.</p><h3>Balanced Duel or Free Bluff?</h3><p>Balanced Duel uses fixed color quotas. Free Bluff lets you use any arrangement, including all one color. Solo starts with Balanced Duel.</p><h3>Frequently asked questions</h3><details><summary>Is this divider challenge game free?</summary><p>Yes. Play in a browser without downloading an app, creating an account, or signing up. Local and solo modes work without an online room.</p></details><details><summary>Can I guess the same color twice?</summary><p>Yes, in final-reveal mode every configured color remains available.</p></details><details><summary>Can I play with a friend?</summary><p>Yes, use pass-and-play locally. Online rooms let you play on two devices using a private invitation link.</p></details><details><summary>When do the secret rows become visible?</summary><p>Your rival’s row is revealed after the duel ends, along with the winner or draw.</p></details><p>More two-player games: <a href="/water-pouring-game/">Pour Duel</a>.</p></section><span>GEM BLUFF · <a href="/">SM’S DEX</a></span></footer>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","SoftwareApplication","WebApplication"],"name":"Gem Bluff","url":"https://shivammahajan.com/candy-elimination-game/","description":"Play Gem Bluff, a free color divider challenge with no download. Clear the lowest matching gem and every gem above it. Play solo, on one device or online.","applicationCategory":"GameApplication","operatingSystem":"Any modern web browser","gamePlatform":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"genre":["Casual game","Strategy game","Local multiplayer"],"inLanguage":"en","playMode":["https://schema.org/SinglePlayer","https://schema.org/MultiPlayer"],"author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":2},"browserRequirements":"Requires JavaScript; online play requires WebSockets","image":"https://shivammahajan.com/candy-elimination-game/assets/og-gem-bluff.png","screenshot":["https://shivammahajan.com/candy-elimination-game/assets/gameplay-color-call.webp","https://shivammahajan.com/candy-elimination-game/assets/gameplay-round-reveal.webp"],"publisher":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"isPartOf":{"@id":"https://shivammahajan.com/#website"},"alternateName":["Candy Elimination Game","Color Divider Challenge"]}</script><link rel="stylesheet" href="style.css">
+<meta property="og:locale" content="en_IN">
+<link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://shivammahajan.com/candy-elimination-game/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SM’S DEX","item":"https://shivammahajan.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://shivammahajan.com/games/"},{"@type":"ListItem","position":3,"name":"Gem Bluff","item":"https://shivammahajan.com/candy-elimination-game/"}]}</script>
+</head>
+<body>
+<main>
+  <header class="site-header">
+    <h1><svg class="brand-mark" viewBox="0 0 64 44" aria-hidden="true"><circle cx="14" cy="22" r="12" fill="currentColor"/><path d="M32 5v34" stroke="currentColor" stroke-width="3"/><circle cx="50" cy="22" r="12" fill="#B8322B"/><path d="M46.3 18.1a3.8 3.8 0 1 1 5.5 3.5c-1.5.8-1.8 1.7-1.8 2.7" stroke="#FFF6DF" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="50" cy="28.8" r="1.5" fill="#FFF6DF"/></svg>Gem <em>Bluff</em><span class="sr-only"> — free two-player candy elimination game</span></h1>
+    <nav aria-label="Game navigation">
+      <a href="/water-pouring-game/">Pour Duel</a>
+      <a href="#guide">Rules</a>
+    </nav>
+  </header>
+  <section id="screen" aria-label="Game">
+    <section class="setup setup-home">
+      <div class="setup-controls" data-nosnippet>
+
+        <h2>Choose your rival</h2>
+        <div class="modepick" role="group" aria-label="Opponent">
+          <button data-mode="online" aria-pressed="true">Online<small>Invite a friend</small></button>
+          <button data-mode="local" aria-pressed="false">Pass &amp; play<small>One device</small></button>
+          <button data-mode="solo" aria-pressed="false">Solo<small>Computer</small></button>
+        </div>
+        <span data-nosnippet aria-hidden="true"><select id="mode" hidden aria-label="Mode">
+          <option value="online" selected>Online</option><option value="local">Local</option><option value="solo">Solo</option>
+        </select></span>
+        <button id="start" class="primary">Start online duel</button>
+        <details id="join-home" class="join-home">
+          <summary>Join with a room code</summary>
+          <form class="join-form">
+          <label>Room code<input id="roomcode" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+          <button id="join" type="submit">Join duel</button>
+          <p id="join-note" class="muted" role="status"></p>
+          </form>
+        </details>
+        <div class="rulepick" role="group" aria-label="Rules">
+          <button data-rule="false" aria-pressed="true">Free Bluff</button>
+          <button data-rule="true" aria-pressed="false">Balanced Duel</button>
+        </div>
+        <span data-nosnippet aria-hidden="true"><select id="balanced" hidden aria-label="Rules"><option value="false">Free Bluff</option><option value="true">Balanced Duel</option></select></span>
+        <p id="rule-note" class="muted">Any arrangement, including a single-color row.</p>
+        <details class="advanced">
+          <summary>Game settings <span id="settings-summary">15 gems · 6 colors</span></summary>
+          <div class="options">
+            <label>Gems<select id="length"><option>10</option><option selected>15</option><option>20</option><option>30</option></select></label>
+            <label>Colors<select id="colors"><option>3</option><option>4</option><option>5</option><option selected>6</option></select></label>
+            <label>Information<select id="visible"><option value="silent">Final reveal only</option><option value="false">Hit / miss</option><option value="true">Visible count</option></select></label>
+            <label>Arrangement<select id="custom"><option value="true">Build your tower</option><option value="false">Random tower</option></select></label>
+            <label>Series<select id="bestOf"><option value="1">Single duel</option><option value="3">Best of 3</option><option value="5">Best of 5</option><option value="7">Best of 7</option><option value="9">Best of 9</option></select></label>
+            <label id="difficulty-label" hidden>Difficulty<select id="difficulty"><option>easy</option><option selected>medium</option><option>hard</option></select></label>
+          </div>
+        </details>
+      </div>
+      <div class="table-demo">
+        <div class="demo-heading">
+          <h2>Clear their tower.</h2>
+          <p>Call a color to remove its lowest match and every gem above it.</p>
+        </div>
+        <div class="practice">
+          <div class="demo-board" aria-hidden="true">
+            <span class="tabletop-divider"></span>
+            <span class="demo-edge">Top</span>
+            <div class="demo-gems">
+              <div class="demo-slot"><i class="bead c0"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c4"></i></div>
+              <div class="demo-slot demo-match"><i class="bead c3"></i></div>
+              <div class="demo-slot"><i class="bead c1"></i></div>
+              <div class="demo-slot"><i class="bead c2"></i></div>
+            </div>
+            <span class="demo-edge">Bottom</span>
+          </div>
+          <div class="demo-action">
+            <p id="demo-caption">Call blue. Both blue gems and everything above the lower one come off.</p>
+            <button type="button" id="try-call" hidden>Try calling blue</button>
+          </div>
+        </div>
+        <p id="demo-status" class="sr-only" role="status"></p>
+      </div>
+    </section>
+  </section><noscript><p>Enable JavaScript to play Gem Bluff. The rules below explain the game.</p></noscript>
+<footer id="guide">
+  <a href="/games/">More two-player browser games</a>
+  <section class="guide-copy" aria-labelledby="rules-heading">
+    <h2 id="rules-heading">How to play Gem Bluff</h2>
+    <p>Play the Color Divider Challenge in your browser with no download. Call a color to clear its lowest matching gem and every gem above it.</p>
+    <ol class="quickrules">
+      <li><strong>Build in secret.</strong> Put each new gem on top of your tower. Free Bluff lets you use any mix of colors. Balanced Duel sets a quota for each color.</li>
+      <li><strong>Take turns calling colors.</strong> The lowest matching gem and every gem above it are removed. A color that’s missing removes nothing.</li>
+      <li><strong>Clear the rival’s tower first.</strong> In Final Reveal mode you can repeat calls, and both towers are revealed when the duel ends.</li>
+    </ol>
+    <details>
+      <summary>Do I need to download Gem Bluff?</summary>
+      <p>No. Open the Color Divider Challenge in your browser. Play on one device, invite a friend to a private room, or practice against the computer.</p>
+    </details>
+    <details>
+      <summary>How long can a duel last?</summary>
+      <p>The call limit is twice the starting tower size multiplied by the number of colors. A 15-gem duel with six colors ends in a draw after 180 total calls if neither player clears a tower.</p>
+    </details>
+    <details>
+      <summary>What happens if the same color appears more than once?</summary>
+      <p>The call clears the lowest matching gem and everything above it. Any gems below it stay in the tower.</p>
+    </details>
+    <details>
+      <summary>Can I play with a friend on another device?</summary>
+      <p>Yes. Choose Online and create a room, then share the invitation link or room code. Choose Pass &amp; play to share one device, or Solo to play against the computer.</p>
+    </details>
+  </section>
+  <a href="/water-pouring-game/">Play Pour Duel, a two-player water pouring game</a> · <a href="/">SM’S DEX</a>
+</footer>
+
+  <section aria-labelledby="screenshots-heading" class="seo-content">
+    <h2 id="screenshots-heading">What a round looks like</h2>
+    <figure><img src="./assets/gameplay-color-call.webp" alt="Color-call controls beside the two towers" width="390" height="1214" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>Color-call controls beside the two towers</figcaption></figure>
+    <figure><img src="./assets/gameplay-round-reveal.webp" alt="The revealed towers and round result" width="390" height="1807" loading="lazy" decoding="async" style="max-width:100%;height:auto"><figcaption>The revealed towers and round result</figcaption></figure>
+    <p><a href="/blog/candy-elimination-probability/">See how often a color call clears the tower</a>.</p>
+  </section>
 </main><script type="module" src="app.mjs"></script></body></html>

@@ -1,0 +1,130 @@
+name: Deploy Gem Bluff Worker only
+on:
+  workflow_dispatch:
+    inputs:
+      verify_only:
+        description: Verify the currently serving public Worker without deploying or using Cloudflare credentials
+        required: false
+        default: false
+        type: boolean
+      current_version:
+        description: Optional expected live Gem Bluff version UUID (normally leave blank)
+        required: false
+        type: string
+      use_legacy_credentials:
+        description: Allow the existing CLOUDFARE account/token pair if dedicated Gem Bluff secrets are absent
+        required: false
+        default: false
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: gem-bluff-production
+  cancel-in-progress: false
+jobs:
+  gem-bluff-production:
+    if: github.ref == 'refs/heads/main' && !inputs.verify_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: gem-bluff-production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Confirm checked-in target and run Gem Bluff engine checks
+        run: |
+          python - <<'PY'
+          import tomllib
+          with open("server/gem-bluff/wrangler.toml", "rb") as f:
+              c = tomllib.load(f)
+          assert c["name"] == "gem-bluff-rooms" and c["main"] == "worker.mjs"
+          assert c["vars"]["ALLOWED_ORIGINS"] == "https://shivammahajan.com"
+          assert c["durable_objects"]["bindings"] == [{"name": "ROOMS", "class_name": "GemBluffRoom"}]
+          assert c["migrations"] == [{"tag": "v1", "new_sqlite_classes": ["GemBluffRoom"]}]
+          assert c["ratelimits"] == [{"name": "ROOM_CONNECT_LIMIT", "namespace_id": "812164", "simple": {"limit": 60, "period": 60}}]
+          assert c["workers_dev"] is True and c["preview_urls"] is False
+          assert "routes" not in c and "route" not in c and "env" not in c
+          PY
+          node tests/gem-bluff.test.mjs
+          node tests/gem-bluff-transport.test.mjs
+          node tests/gem-bluff-deploy-credentials.test.mjs
+      - run: npm ci
+      - name: Check live health, verify rollback version, deploy and verify
+        env:
+          GEM_TOKEN: ${{ secrets.GEM_BLUFF_CLOUDFLARE_API_TOKEN }}
+          GEM_ACCOUNT: ${{ secrets.GEM_BLUFF_CLOUDFLARE_ACCOUNT_ID }}
+          LEGACY_TOKEN: ${{ secrets.CLOUDFARE_API_TOKEN }}
+          LEGACY_ACCOUNT: ${{ secrets.CLOUDFARE_ACCOUNT_ID }}
+          USE_LEGACY_CREDENTIALS: ${{ inputs.use_legacy_credentials }}
+          EXPECTED_VERSION: ${{ inputs.current_version }}
+          WRANGLER_SEND_METRICS: 'false'
+        shell: bash
+        run: |
+          die() { printf '::error::%s\n' "$*" >&2; exit 1; }
+          uuid='^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$'
+          if [[ -n "$GEM_TOKEN" || -n "$GEM_ACCOUNT" ]]; then
+            [[ -n "$GEM_TOKEN" && -n "$GEM_ACCOUNT" ]] || die "The dedicated Gem Bluff credentials are incomplete. Set both dedicated secrets or remove both to use the existing CLOUDFARE pair."
+            export CLOUDFLARE_API_TOKEN="$GEM_TOKEN" CLOUDFLARE_ACCOUNT_ID="$GEM_ACCOUNT"
+          elif [[ "$USE_LEGACY_CREDENTIALS" == true ]]; then
+            [[ -n "$LEGACY_TOKEN" && -n "$LEGACY_ACCOUNT" ]] || die "Set both dedicated Gem Bluff credentials or both CLOUDFARE_API_TOKEN and CLOUDFARE_ACCOUNT_ID."
+            export CLOUDFLARE_API_TOKEN="$LEGACY_TOKEN" CLOUDFLARE_ACCOUNT_ID="$LEGACY_ACCOUNT"
+          else
+            die "Dedicated Gem Bluff secrets are absent. Set both, or explicitly enable use_legacy_credentials for this run."
+          fi
+          unset GEM_TOKEN GEM_ACCOUNT LEGACY_TOKEN LEGACY_ACCOUNT
+          [[ "$CLOUDFLARE_ACCOUNT_ID" =~ ^[0-9a-f]{32}$ ]] || die "The selected Cloudflare account ID is malformed."
+          [[ -z "$EXPECTED_VERSION" || "$EXPECTED_VERSION" =~ $uuid ]] || die "The optional expected version is not a lowercase UUID."
+          gem=https://gem-bluff-rooms.peetal.workers.dev/health
+          pour=https://pour-duel-rooms.peetal.workers.dev/health
+          account_api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          api="$account_api/workers/scripts/gem-bluff-rooms"
+          subdomain=$(curl --fail --silent --show-error --max-time 15 --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$account_api/workers/subdomain" |
+            jq -er 'select(.success == true) | .result.subdomain | strings') || die "Cannot confirm the configured account owns the target Workers subdomain. No deployment was attempted."
+          [[ "$subdomain" = peetal ]] || die "The configured account does not own the target peetal Workers subdomain. No deployment was attempted."
+          health() {
+            curl --fail --silent --show-error --max-time 15 --retry 2 "$1" | jq -ceS 'select(.ok == true)'
+          }
+          active() {
+            curl --fail --silent --show-error --max-time 15 --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/deployments" |
+              jq -er 'select(.success == true) | .result.deployments[0].versions | select(length == 1 and .[0].percentage == 100) | .[0].version_id | strings | select(test("^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$"))'
+          }
+          gem_before=$(health "$gem")
+          pour_before=$(health "$pour")
+          before=$(active) || die "Cannot pin rollback: Gem Bluff must have exactly one valid version receiving 100% of traffic."
+          [[ -z "$EXPECTED_VERSION" || "$before" = "$EXPECTED_VERSION" ]] || die "Gem Bluff is not serving the optional expected version. No deployment was attempted."
+          printf 'Checked commit: %s\nRollback version (100%%): %s\nGem health before: %s\nPour health before: %s\n' "$GITHUB_SHA" "$before" "$gem_before" "$pour_before" | tee -a "$GITHUB_STEP_SUMMARY"
+          recheck=$(active) || die "Cannot recheck the pinned Gem Bluff rollout. No deployment was attempted."
+          [[ "$recheck" = "$before" ]] || die "Gem Bluff deployment changed during preflight. No deployment was attempted."
+          npx --yes wrangler@4.172.0 deploy --config server/gem-bluff/wrangler.toml --name gem-bluff-rooms
+          after=$(active) || die "Could not verify the active Gem Bluff version after Wrangler. Check Cloudflare before retrying."
+          [[ "$after" != "$before" ]] || die "Gem Bluff is still serving the prior version. Check Cloudflare before retrying."
+          printf 'Gem active version after deploy: %s\n' "$after" | tee -a "$GITHUB_STEP_SUMMARY"
+          gem_after=$(health "$gem")
+          pour_after=$(health "$pour")
+          printf 'Gem health after: %s\nPour health after: %s\n' "$gem_after" "$pour_after" | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -e '.protocol == 1' <<< "$gem_after" >/dev/null
+          test "$pour_before" = "$pour_after"
+      - name: Check public WebSocket rules, reactions, and reconnect
+        run: bash scripts/verify-gem-bluff-public.sh
+  gem-bluff-verify-only:
+    if: github.ref == 'refs/heads/main' && inputs.verify_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Verify the currently serving public Worker
+        env:
+          VERIFY_ONLY: 'true'
+        run: bash scripts/verify-gem-bluff-public.sh

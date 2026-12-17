@@ -121,8 +121,14 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
+      - run: npx playwright-core install --with-deps chromium firefox
+      - name: Prepare production copy with an inert fixture endpoint
+        env:
+          POUR_DUEL_SOCKET: wss://pour-duel-rooms.ci-fixture.workers.dev
+        run: node scripts/configure-pour-duel-endpoint.mjs
       - name: Start local Durable Objects runtime and test two browsers
+        env:
+          POUR_DUEL_GUEST: firefox
         shell: bash
         run: |
           mkdir -p artifacts/pour-duel/online

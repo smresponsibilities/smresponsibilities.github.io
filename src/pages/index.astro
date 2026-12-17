@@ -92,47 +92,17 @@ const structuredData = {
         'Solidity',
       ],
     },
-    {
-      '@type': 'FAQPage',
-      '@id': `${homepage}#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Who is Shivam Mahajan?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan is a software developer specializing in high-throughput distributed data pipelines, enterprise backend systems, and web software architecture. He previously engineered CIAM data infrastructure at Morgan Stanley processing over 5 million events with zero row-count tolerance and solved 2,600+ algorithmic problems across LeetCode and Codeforces.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What core technologies and architectures does Shivam Mahajan build with?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Shivam Mahajan engineers production systems with Python, Kotlin, Apache Kafka, PySpark, Snowflake, ClickHouse, C99, Astro, React, and Solidity. His work emphasizes zero-dependency execution, low-latency microservices, strict type safety, and verifiable data integrity.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the 2,002 Days of Code expedition?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The 2,002 Days of Code expedition is a 1,250+ consecutive day engineering discipline log maintained by Shivam Mahajan. It catalogs daily algorithmic implementations, system architecture deep dives, open-source commits, and software engineering problem breakdowns.',
-          },
-        },
-      ],
-    },
   ],
 };
 const projects = [
-  { number:'016', name:'Gem Bluff', stack:'JavaScript / Durable Objects / WebSockets', copy:'Secret candy rows, alternating color calls and final reveal. Local, solo and private online duels.', stats:['Zero-framework UI','Private room protocol'], url:'/candy-elimination-game/', action:'Play game' },
-  { number:'001', name:'Productivity Caller', stack:'Kotlin / Jetpack Compose', copy:'Uses phone calls for reminders. A pattern-based parser helps enter tasks in natural language.', stats:['Kotlin app','Demo available'], url:'https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing', action:'Demo Video' },
-  { number:'002', name:"SM'S DEX", stack:'Astro / Web Audio / CI', copy:'Open-source Pokédex developer portfolio with synthesized chiptune audio and automated GitHub Actions community roster.', stats:['Zero-JS default','Automated PRs'], url:'/projects/sm-dex/', action:'Case Study' },
-  { number:'014', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'Zero-dependency Wordle engine with custom polynomial hashing, two-pass duplicate tracking, and real-time execution call tree.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
-  { number:'006', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'Imports CSV files into ClickHouse and exports selected columns.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
-  { number:'003', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'HackIndia project with code submission APIs and an ERC-721 minting workflow.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
-  { number:'009', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Estimates which side of the cabin faces the sun along a flight route.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
-  { number:'004', name:'QuizDeck', stack:'React / WebSockets', copy:'Runs multiplayer quizzes using Socket.IO rooms. The server tracks the active question and player scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
+  { number:'016', name:'Gem Bluff', stack:'JavaScript / Durable Objects / WebSockets', copy:'Build a hidden gem tower, then call colors to remove matching gems and everything above them. Play online, pass-and-play or solo.', stats:['Zero-framework UI','Private room protocol'], url:'/candy-elimination-game/', action:'Play game' },
+  { number:'001', name:'Productivity Caller', stack:'Kotlin / Jetpack Compose', copy:'An Android reminder app that turns natural-language task descriptions into scheduled reminders, with phone-call alerts.', stats:['Kotlin app','Demo available'], url:'https://drive.google.com/file/d/1O9mQD-Qeo7GR40SdG440pdqSM8NdXV_K/view?usp=sharing', action:'Demo Video' },
+  { number:'002', name:"SM'S DEX", stack:'Astro / Web Audio / CI', copy:'This Astro portfolio uses a Pokémon-style device to browse projects and a GitHub Actions workflow to review community roster submissions.', stats:['Static Astro HTML','Automated PRs'], url:'/projects/sm-dex/', action:'Case Study' },
+  { number:'014', name:'Terminal Wordle in C', stack:'C99 / WebAssembly / ANSI', copy:'A C99 Wordle implementation with duplicate-letter handling, a compact word lookup and a browser simulator that exposes the function call flow.', stats:['Native Wasm 2.4 KB','Pure C99'], url:'/wordle-simulator/', action:'Try This', isWordle: true },
+  { number:'006', name:'ClickHouse Ingestion Tool', stack:'TypeScript / ClickHouse / SQL', copy:'A desktop CSV utility for loading files into ClickHouse and exporting chosen columns from query results.', stats:['OLAP ETL','Batch export'], url:'/projects/clickhouse-ingestion/', action:'Read case study' },
+  { number:'003', name:'Chaincode', stack:'Solidity / MERN / Python', copy:'A HackIndia project that combines code-submission APIs with an ERC-721 minting flow built on OpenZeppelin contracts.', stats:['REST APIs','Third at HackIndia Regionals'], url:'/projects/chaincode/', action:'Read case study' },
+  { number:'009', name:'Flight Sun Tracker', stack:'TypeScript / Canvas / Math', copy:'Maps a flight route and estimates the sun’s position to show which side of the aircraft is more likely to receive sunlight.', stats:['Sun position','Route map'], url:'/projects/flight-sun-tracker/', action:'Read case study' },
+  { number:'004', name:'QuizDeck', stack:'React / WebSockets', copy:'A real-time quiz app using Socket.IO rooms; the server manages the current question, player participation and scores.', stats:['Node.js','Socket.IO'], url:'/projects/quizdeck/', action:'Read case study' },
 ];
 ---
 
@@ -178,8 +148,121 @@ const projects = [
     <p>Shivam Mahajan · Bengaluru software developer. Java APIs and data pipelines.</p>
     <nav class="header-actions" aria-label="Portfolio actions"><button class="tooltip-switch" id="tooltip-switch" type="button" role="switch" aria-checked="true"><span class="tooltip-switch-label">Tips</span><span class="tooltip-switch-track" aria-hidden="true"><span></span></span></button><a class="resume-button" data-resume href="/resume/">Resume</a><button class="add-button" id="open-submission" type="button" data-tooltip="Open the form to join the public roster">Add Pokémon</button><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-drawer" aria-haspopup="dialog" aria-label="Open navigation menu"><svg viewBox="0 0 256 256" width="13" height="13" fill="none" aria-hidden="true" class="menu-icon-svg"><path d="M40 72h176M40 128h176M40 184h176" stroke="currentColor" stroke-width="20" stroke-linecap="round"/></svg><span class="menu-text">Menu</span></button></nav>
   </header>
-  <dialog class="site-drawer" id="site-drawer" aria-label="Site menu">
-    <div class="drawer-header">
+  
+
+  <main id="main">
+    <section class="device-section" aria-labelledby="device-heading">
+      <div class="section-heading">
+        <div><span class="eyebrow">Portfolio Dex · Choose a generation</span><h1 id="device-heading">Shivam Mahajan — Software Developer</h1></div>
+        <p>Pick a generation to explore the interactive portfolio.</p>
+      </div>
+      <nav class="profile-links portfolio-start" aria-label="Hiring and project links">
+        <a href="/resume/">Resume</a>
+        <a href="/projects/">Projects</a>
+        <a href="mailto:shivammahajan.mail@gmail.com">Email me</a>
+      </nav>
+      <div class="device-native">
+        <div id="generations" aria-label="Device generation"></div>
+        <div class="device-title" hidden><div><h2 id="region">Kanto</h2><p id="games">Red / Blue</p></div><span id="edition">GEN I</span></div>
+        <section id="stage" aria-label="Interactive portfolio device"><div id="rig"></div><div id="cover-drag" aria-hidden="true"></div></section>
+        <div class="opening">
+          <div id="slide-track"><span id="slide-label">Slide right to open</span><button id="slide-handle" aria-label="Open device" aria-expanded="true" aria-controls="reader"><span aria-hidden="true">→</span></button></div>
+          <div class="opening-tools"><button id="toggle" aria-expanded="true" aria-controls="reader" data-tooltip="Open or close this generation's device">Close device</button><button id="power" data-tooltip="Turn the portfolio screen on or off">Power off</button><button id="reader-toggle" aria-expanded="false" aria-controls="reader" data-tooltip="Show the accessible large-text portfolio controls">Readable view</button></div>
+        </div>
+        <p id="status" role="status" aria-live="polite">Device open.</p>
+        <div id="effect-controls" class="effect-controls" aria-label="Device effects" hidden></div>
+        <section id="reader" aria-label="Readable portfolio" hidden><div id="reader-content"></div><nav id="reader-controls" aria-label="Portfolio controls"></nav></section>
+        <button id="assets-toggle" hidden aria-expanded="false" aria-controls="asset-panel">Asset library</button>
+        <section id="asset-panel" hidden aria-label="Generation asset library"><div id="asset-grid"></div><a id="reference" target="_blank" rel="noreferrer">View source reference ↗</a><p id="source-note"></p><button id="download">Download selected SVG</button><label><input id="reduce-motion" type="checkbox" /> Reduce motion</label></section>
+      </div>
+    </section>
+
+    <section class="about-section content-section" aria-labelledby="about-heading">
+      <div class="section-index" aria-hidden="true">ABOUT / 001</div>
+      <div>
+        <span class="eyebrow">Humanoid Pokémon · Dragon / Steel</span>
+        <h2 id="about-heading">About Shivam Mahajan</h2>
+        <p class="lead">Building software, learning in public, and documenting the work.</p>
+        <p>I maintained Java REST APIs and worked on streaming ingestion at Morgan Stanley. Outside that role, I build small browser tools, Android apps, multiplayer games and data utilities. The project pages explain the problem, implementation and trade-offs.</p>
+        <nav class="profile-links" aria-label="Shivam's profiles">
+          <a href="/resume/">HTML resume&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="/blog/">Days of Code&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/smresponsibilities" target="_blank" rel="noreferrer">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noreferrer">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="https://peerlist.io/shivammahajan" target="_blank" rel="noreferrer">Peerlist&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="https://www.producthunt.com/@shivammahajan" target="_blank" rel="noreferrer">Product Hunt&nbsp;<span aria-hidden="true">↗</span></a>
+          <a href="mailto:shivammahajan.mail@gmail.com">Email&nbsp;<span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="experience-section content-section" aria-labelledby="experience-heading">
+      <div class="section-index" aria-hidden="true">EXPERIENCE / 002</div>
+      <div>
+        <span class="eyebrow">Encounter History</span><h2 id="experience-heading">Experience</h2>
+        <article class="experience-card"><div><span class="project-number">AUG 2025 – AUG 2026</span><h3>Morgan Stanley</h3><p class="project-stack">Technology Apprentice</p></div><p>Worked on a CIAM data warehouse using Kafka, PySpark, and Snowflake, with mTLS and RBAC. Processed more than 5 million events with zero row-count tolerance and enabled clients to see their events in real time.</p></article>
+        <p class="availability"><span aria-hidden="true"></span><strong>OPEN TO OPPORTUNITIES</strong> · Available for software engineering roles.</p>
+      </div>
+    </section>
+
+    <section class="projects-section content-section" aria-labelledby="projects-heading">
+      <div class="section-index" aria-hidden="true">MOVES / 003</div>
+      <div class="projects-content">
+        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a> · <a href="/tools/">Browser tools</a> · <a href="/games/">Two-player games</a> · <a href="/water-pouring-game/">Pour Duel — 2-Player Fill the Cup Game</a> · <a href="/candy-elimination-game/">Play Gem Bluff, the secret color game</a></p>
+        <div class="project-grid">
+          {projects.map((project) => (
+            <ProjectCard name={project.name} stack={project.stack} number={project.number}>
+                <p class="printed-summary" slot="summary">{project.copy}</p>
+                {project.stats && project.stats.length > 0 && (
+                  <ul class="project-stats-list">
+                    {project.stats.map((stat) => <li>{stat}</li>)}
+                  </ul>
+                )}
+                {project.isWordle ? (
+                  <div class="project-action-row">
+                    <button type="button" class="project-try-native-btn" id="open-wordle-native-btn">Try This (Play Here)</button>
+                    <a class="project-link" href={project.url}>Open Page</a>
+                  </div>
+                ) : (
+                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}</a>
+                )}
+            </ProjectCard>
+          ))}
+        </div>
+
+        <dialog id="wordle-native-dialog" class="wordle-dialog" aria-labelledby="wordle-dialog-title">
+          <div class="wordle-dialog-header">
+            <div>
+              <span class="eyebrow">MOVE 003 / PURE C SYSTEMS</span>
+              <h2 id="wordle-dialog-title">Terminal Wordle Simulator</h2>
+            </div>
+            <div class="wordle-dialog-controls">
+              <a href="/wordle-simulator/" class="wordle-dialog-link" target="_blank" rel="noopener noreferrer">Open Full Page ↗</a>
+              <a href="/projects/wordle/" class="wordle-dialog-link">Case Study →</a>
+              <button type="button" id="close-wordle-dialog" class="wordle-dialog-close-btn" aria-label="Close Wordle simulator">Close</button>
+            </div>
+          </div>
+          <div class="wordle-dialog-frame-wrapper">
+            <iframe id="wordle-dialog-frame" data-src="/wordle-simulator/?embed=true" title="Interactive Pure C Wordle Simulator" class="wordle-frame"></iframe>
+          </div>
+        </dialog>
+      </div>
+    </section>
+    <section class="journal-section content-section" id="journal-section" aria-labelledby="journal-heading">
+      <div class="section-index" aria-hidden="true">JOURNAL / 004</div>
+      <div class="journal-content">
+        <span class="eyebrow">2,002 Days of Code</span>
+        <h2 id="journal-heading">Days of Code Expedition</h2>
+        <p class="lead">Daily engineering notes, algorithms and projects. Follow the journey, one hundred days at a time.</p>
+        <PokemonCarouselTimeline compact />
+      </div>
+    </section>
+
+</main>
+
+  <footer class="site-footer">Pokémon © Nintendo / Creatures / GAME FREAK · Tested by my friends. · <a href="/bouquet/">Bouquet studio</a></footer>
+  <dialog class="site-drawer" id="site-drawer" aria-label="Site menu" data-nosnippet>
+    <div class="drawer-header" data-nosnippet>
       <div class="drawer-branding">
         <span class="drawer-title">SM'S DEX</span>
         <span class="drawer-subtitle">Portfolio & Knowledge Index</span>
@@ -192,7 +275,7 @@ const projects = [
       </button>
     </div>
 
-    <div class="drawer-body">
+    <div class="drawer-body" data-nosnippet>
       <nav class="drawer-nav" aria-label="Directory navigation">
         <div class="drawer-section">
           <span class="drawer-section-heading">Core Pages</span>
@@ -216,6 +299,14 @@ const projects = [
                 </div>
               </a>
             </li>
+            <li>
+              <a href="/games/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Browser Games</strong><small>Pour Duel on one device; Gem Bluff also has private online rooms</small></div></a>
+            </li>
+            <li>
+              <a href="/tools/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Browser Tools</strong><small>Business card animator, Wordle simulator and Clickless demo</small></div></a>
+              <a href="/flight-sun-tracker/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Flight Sun Tracker</strong><small>Estimate sun and shade on your flight</small></div></a>
+            </li>
+            <li><a href="/bouquet/" class="drawer-link"><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Digital Bouquet Maker</strong><small>Arrange virtual flowers and share a gift</small></div></a></li>
             <li>
               <a href="/blog/" class="drawer-link">
                 <span class="drawer-bullet">▶</span>
@@ -345,7 +436,7 @@ const projects = [
         <div class="drawer-section">
           <span class="drawer-section-heading">Quick Actions</span>
           <div class="drawer-actions">
-            <button type="button" class="drawer-action-btn drawer-btn-roster" id="drawer-add-pokemon">＋ Add Your Pokémon</button>
+            <button type="button" class="drawer-action-btn drawer-btn-roster" id="drawer-add-pokemon" data-nosnippet>＋ Add Your Pokémon</button>
             <a href="https://github.com/smresponsibilities" target="_blank" rel="noreferrer" class="drawer-action-link">GitHub Profile ↗</a>
             <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noreferrer" class="drawer-action-link">LinkedIn ↗</a>
             <a href="mailto:shivammahajan.mail@gmail.com" class="drawer-action-link">Direct Email ↗</a>
@@ -355,188 +446,9 @@ const projects = [
     </div>
   </dialog>
 
-  <main id="main">
-    <section class="device-section" aria-labelledby="device-heading">
-      <div class="section-heading">
-        <div><span class="eyebrow">Portfolio Dex · Choose a generation</span><h1 id="device-heading">Shivam Mahajan — Software Developer</h1></div>
-        <p>Pick a generation to explore the interactive portfolio.</p>
-      </div>
-      <nav class="profile-links portfolio-start" aria-label="Hiring and project links">
-        <a href="/resume/">Resume</a>
-        <a href="/projects/">Projects</a>
-        <a href="mailto:shivammahajan.mail@gmail.com">Email me</a>
-      </nav>
-      <div class="device-native">
-        <div id="generations" aria-label="Device generation"></div>
-        <div class="device-title" hidden><div><h2 id="region">Kanto</h2><p id="games">Red / Blue</p></div><span id="edition">GEN I</span></div>
-        <section id="stage" aria-label="Interactive portfolio device"><div id="rig"></div><div id="cover-drag" aria-hidden="true"></div></section>
-        <div class="opening">
-          <div id="slide-track"><span id="slide-label">Slide right to open</span><button id="slide-handle" aria-label="Open device" aria-expanded="true" aria-controls="reader"><span aria-hidden="true">→</span></button></div>
-          <div class="opening-tools"><button id="toggle" aria-expanded="true" aria-controls="reader" data-tooltip="Open or close this generation's device">Close device</button><button id="power" data-tooltip="Turn the portfolio screen on or off">Power off</button><button id="reader-toggle" aria-expanded="false" aria-controls="reader" data-tooltip="Show the accessible large-text portfolio controls">Readable view</button></div>
-        </div>
-        <p id="status" role="status" aria-live="polite">Device open.</p>
-        <div id="effect-controls" class="effect-controls" aria-label="Device effects" hidden></div>
-        <section id="reader" aria-label="Readable portfolio" hidden><div id="reader-content"></div><nav id="reader-controls" aria-label="Portfolio controls"></nav></section>
-        <button id="assets-toggle" hidden aria-expanded="false" aria-controls="asset-panel">Asset library</button>
-        <section id="asset-panel" hidden aria-label="Generation asset library"><div id="asset-grid"></div><a id="reference" target="_blank" rel="noreferrer">View source reference ↗</a><p id="source-note"></p><button id="download">Download selected SVG</button><label><input id="reduce-motion" type="checkbox" /> Reduce motion</label></section>
-      </div>
-    </section>
-
-    <section class="about-section content-section" aria-labelledby="about-heading">
-      <div class="section-index" aria-hidden="true">ABOUT / 001</div>
-      <div>
-        <span class="eyebrow">Humanoid Pokémon · Dragon / Steel</span>
-        <h2 id="about-heading">About Shivam Mahajan</h2>
-        <p class="lead">Working toward 2,002 Days of Code.</p>
-        <p>Shivam maintained Java REST APIs and worked on streaming ingestion at Morgan Stanley. The project catalog includes a ClickHouse CSV tool, a multiplayer quiz backend and an Android reminder app.</p>
-        <nav class="profile-links" aria-label="Shivam's profiles">
-          <a href="/resume/">HTML resume&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="/blog/">Days of Code&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/smresponsibilities" target="_blank" rel="noreferrer">GitHub&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noreferrer">LinkedIn&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="https://peerlist.io/shivammahajan" target="_blank" rel="noreferrer">Peerlist&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="https://www.producthunt.com/@shivammahajan" target="_blank" rel="noreferrer">Product Hunt&nbsp;<span aria-hidden="true">↗</span></a>
-          <a href="mailto:shivammahajan.mail@gmail.com">Email&nbsp;<span aria-hidden="true">↗</span></a>
-        </nav>
-      </div>
-    </section>
-
-    <section class="experience-section content-section" aria-labelledby="experience-heading">
-      <div class="section-index" aria-hidden="true">EXPERIENCE / 002</div>
-      <div>
-        <span class="eyebrow">Encounter History</span><h2 id="experience-heading">Experience</h2>
-        <article class="experience-card"><div><span class="project-number">AUG 2025 – AUG 2026</span><h3>Morgan Stanley</h3><p class="project-stack">Technology Apprentice</p></div><p>Worked on a CIAM data warehouse using Kafka, PySpark, and Snowflake, with mTLS and RBAC. Processed more than 5 million events with zero row-count tolerance and enabled clients to see their events in real time.</p></article>
-        <p class="availability"><span aria-hidden="true"></span><strong>RELEASED</strong> · Available for software engineering and other relevant roles now.</p>
-      </div>
-    </section>
-
-    <section class="projects-section content-section" aria-labelledby="projects-heading">
-      <div class="section-index" aria-hidden="true">MOVES / 003</div>
-      <div class="projects-content">
-        <span class="eyebrow">Selected Work</span><h2 id="projects-heading">Projects</h2><p><a href="/projects/">View all projects</a> · <a href="/water-pouring-game/">Pour Duel — 2-Player Fill the Cup Game</a> · <a href="/candy-elimination-game/">Play Gem Bluff, the secret color game</a></p>
-        <div class="project-grid">
-          {projects.map((project) => (
-            <ProjectCard name={project.name} stack={project.stack} number={project.number}>
-                <p class="printed-summary" slot="summary">{project.copy}</p>
-                {project.stats && project.stats.length > 0 && (
-                  <ul class="project-stats-list">
-                    {project.stats.map((stat) => <li>{stat}</li>)}
-                  </ul>
-                )}
-                {project.isWordle ? (
-                  <div class="project-action-row">
-                    <button type="button" class="project-try-native-btn" id="open-wordle-native-btn">Try This (Play Here)</button>
-                    <a class="project-link" href={project.url}>Open Page</a>
-                  </div>
-                ) : (
-                  <a class="project-link" href={project.number === '001' ? '/projects/productivity-caller/' : project.url} target={project.number !== '001' && project.url.startsWith('http')?'_blank':undefined} rel={project.number !== '001' && project.url.startsWith('http')?'noreferrer':undefined}>{project.number === '001' ? 'Project details' : project.action}</a>
-                )}
-            </ProjectCard>
-          ))}
-        </div>
-
-        <dialog id="wordle-native-dialog" class="wordle-dialog" aria-labelledby="wordle-dialog-title">
-          <div class="wordle-dialog-header">
-            <div>
-              <span class="eyebrow">MOVE 003 / PURE C SYSTEMS</span>
-              <h2 id="wordle-dialog-title">Terminal Wordle Simulator</h2>
-            </div>
-            <div class="wordle-dialog-controls">
-              <a href="/wordle-simulator/" class="wordle-dialog-link" target="_blank" rel="noopener noreferrer">Open Full Page ↗</a>
-              <a href="/projects/wordle/" class="wordle-dialog-link">Case Study →</a>
-              <button type="button" id="close-wordle-dialog" class="wordle-dialog-close-btn" aria-label="Close Wordle simulator">Close</button>
-            </div>
-          </div>
-          <div class="wordle-dialog-frame-wrapper">
-            <iframe id="wordle-dialog-frame" data-src="/wordle-simulator/?embed=true" title="Interactive Pure C Wordle Simulator" class="wordle-frame"></iframe>
-          </div>
-        </dialog>
-      </div>
-    </section>
-    <section class="journal-section content-section" id="journal-section" aria-labelledby="journal-heading">
-      <div class="section-index" aria-hidden="true">JOURNAL / 004</div>
-      <div class="journal-content">
-        <span class="eyebrow">2,002 Days of Code</span>
-        <h2 id="journal-heading">Days of Code Expedition</h2>
-        <p class="lead">Daily engineering notes, algorithms and projects. Follow the journey, one hundred days at a time.</p>
-        <PokemonCarouselTimeline compact />
-      </div>
-    </section>
-
-    <section class="profile-faq-section content-section" id="profile-faq-section" aria-labelledby="profile-faq-heading">
-      <div class="section-index" aria-hidden="true">FAQ / 005</div>
-      <div class="faq-content">
-        <span class="eyebrow">Engineering Profile &amp; Knowledge Index</span>
-        <h2 id="profile-faq-heading">Frequently Asked Questions</h2>
-        
-        <div class="faq-item">
-          <h3>Who is Shivam Mahajan?</h3>
-          <p>Shivam Mahajan is a software developer specializing in high-throughput distributed data pipelines, enterprise backend systems, and web software architecture. He previously engineered CIAM data infrastructure at Morgan Stanley processing over 5 million events with zero row-count tolerance and solved 2,600+ algorithmic problems across LeetCode and Codeforces.</p>
-        </div>
-
-        <div class="faq-item">
-          <h3>What core technologies and architectures does Shivam Mahajan build with?</h3>
-          <p>Shivam Mahajan engineers production systems with Python, Kotlin, Apache Kafka, PySpark, Snowflake, ClickHouse, C99, Astro, React, and Solidity. His work emphasizes zero-dependency execution, low-latency microservices, strict type safety, and verifiable data integrity.</p>
-        </div>
-
-        <div class="faq-item">
-          <h3>What is the 2,002 Days of Code expedition?</h3>
-          <p>The 2,002 Days of Code expedition is a 1,250+ consecutive day engineering discipline log maintained by Shivam Mahajan. It catalogs daily algorithmic implementations, system architecture deep dives, open-source commits, and software engineering problem breakdowns.</p>
-        </div>
-
-        <h3 class="table-heading">Systems Engineering &amp; Architectural Parity</h3>
-        <table class="comparison-table">
-          <thead>
-            <tr>
-              <th scope="col">Domain</th>
-              <th scope="col">Industry Standard</th>
-              <th scope="col">Shivam Mahajan Implementation</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">Data Engineering</th>
-              <td>Standard batch ETL jobs with latent daily synchronization</td>
-              <td>Real-time Kafka streaming into PySpark and Snowflake with mTLS &amp; RBAC</td>
-            </tr>
-            <tr>
-              <th scope="row">Portfolio &amp; Web</th>
-              <td>Heavy client-rendered SPA frameworks (300KB+ JS)</td>
-              <td>Zero-JS default static Astro HTML islands with pure Web Audio synthesis</td>
-            </tr>
-            <tr>
-              <th scope="row">Algorithmic Practice</th>
-              <td>Sporadic interview preparation</td>
-              <td>1,250+ consecutive day streak with 2,680+ solved LeetCode and Codeforces problems</td>
-            </tr>
-            <tr>
-              <th scope="row">Verification &amp; CI/CD</th>
-              <td>Manual QA testing and untyped scripts</td>
-              <td>Automated GitHub Actions, contract tests, and strict schema validation</td>
-            </tr>
-          </tbody>
-        </table>
-
-        <dl class="engineering-definitions">
-          <dt>CIAM Data Architecture</dt>
-          <dd>Customer Identity and Access Management warehouse infrastructure processing event streams with zero row-count tolerance.</dd>
-          <dt>Deterministic UI</dt>
-          <dd>Static-first web architecture that renders accessible semantic HTML without relying on client-side JavaScript execution.</dd>
-        </dl>
-
-        <blockquote class="engineer-quote">
-          <p>"Every system is built for deterministic reliability, verifiable data integrity, and strict adherence to software engineering fundamentals."</p>
-          <cite>— Shivam Mahajan, Software Developer</cite>
-        </blockquote>
-      </div>
-    </section>
-</main>
-
-  <footer class="site-footer">Pokémon © Nintendo / Creatures / GAME FREAK · Tested by my friends. · <a href="/bouquet/">Bouquet studio</a></footer>
-
-  <dialog id="submission-dialog" aria-labelledby="submission-heading">
-    <div class="dialog-heading"><div><span class="eyebrow">Public Roster</span><h2 id="submission-heading">Add Your Pokémon</h2></div><button class="close-button" id="close-submission" type="button" aria-label="Close submission form" data-tooltip="Close the roster form">×</button></div>
-    <p class="dialog-copy">Fill your dex entry. Please don't use AI as I will be stringent in reviewing. Submitting opens a GitHub issue. After review, the roster workflow creates the pull request.</p>
+  <dialog id="submission-dialog" aria-labelledby="submission-heading" data-nosnippet>
+    <div class="dialog-heading" data-nosnippet><div><span class="eyebrow">Public Roster</span><h2 id="submission-heading">Add Your Pokémon</h2></div><button class="close-button" id="close-submission" type="button" aria-label="Close submission form" data-tooltip="Close the roster form">×</button></div>
+    <p class="dialog-copy"><span data-nosnippet>Fill your dex entry. Please don't use AI as I will be stringent in reviewing. Submitting opens a GitHub issue. After review, the roster workflow creates the pull request.</span></p>
     <form
       id="submission-form"
       toolname="submitRosterEntry"
@@ -544,6 +456,7 @@ const projects = [
       action="https://github.com/smresponsibilities/smresponsibilities.github.io/issues/new"
       method="GET"
     >
+      <div data-nosnippet class="submission-snippet-content" style="display:contents">
       <div class="field-grid">
         <label for="submission-github">GitHub Username <input id="submission-github" name="github" type="text" required maxlength="39" autocomplete="off" spellcheck="false" placeholder="SM" pattern="[A-Za-z0-9](?:[A-Za-z0-9\-]{0,37}[A-Za-z0-9])?" toolparamdescription="GitHub username without @ symbol (required)" /><span class="field-hint">Your GitHub handle. No @ symbol.</span></label>
         <label for="submission-species">Species <input id="submission-species" name="species" type="text" required maxlength="24" autocomplete="off" placeholder="Builder Pokémon" toolparamdescription="Role-like Pokémon species title (max 24 characters, required)" /><span class="field-hint">A short role-like Pokémon species.</span></label>
@@ -589,6 +502,7 @@ const projects = [
       <label for="submission-fact">Fact / Tip <input id="submission-fact" name="fact" type="text" maxlength="100" autocomplete="off" placeholder="Optional short fact about you like I like paneer" toolparamdescription="Optional short personal fact or tip, 100 characters max" /><span class="field-hint">Optional. 100 characters max.</span></label>
       <div class="form-actions"><button class="secondary-button" id="cancel-submission" type="button" data-tooltip="Close without opening an issue">Cancel</button><button class="submit-button" type="submit" data-tooltip="Open a prefilled GitHub issue for review">Open GitHub Issue</button></div>
       <p id="submission-status" class="form-status" aria-live="polite"></p>
+    </div>
     </form>
   </dialog>
 
@@ -675,27 +589,15 @@ const projects = [
       try{const facts=JSON.parse(loader.dataset.facts||'[]');const selected=facts[Math.floor(Math.random()*facts.length)];if(selected){factOwner.textContent=`@${selected.github}`;factOwner.href=`https://github.com/${selected.github}`;extraFact.textContent=`DEX FACT: ${selected.fact}`;}}catch{}
     }
     const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let dexReady=document.documentElement.classList.contains('dex-ready');
-    let minTimeElapsed=false;
     const hideLoader=()=>{
-      if(dexReady&&minTimeElapsed&&loader instanceof HTMLElement){
+      if(loader instanceof HTMLElement&&!loader.classList.contains('loader-done')){
         loader.classList.add('loader-done');
         window.setTimeout(()=>loader.remove(),reduced?0:180);
       }
     };
-    window.addEventListener('dex:ready',()=>{
-      dexReady=true;
-      hideLoader();
-    },{once:true});
-    window.setTimeout(()=>{
-      minTimeElapsed=true;
-      hideLoader();
-    },reduced?0:800);
-    window.setTimeout(()=>{
-      dexReady=true;
-      minTimeElapsed=true;
-      hideLoader();
-    },2800);
+    window.addEventListener('dex:ready',hideLoader,{once:true});
+    if(document.documentElement.classList.contains('dex-ready'))hideLoader();
+    window.setTimeout(hideLoader,2800);
   </script>
   <script>
     const world=document.querySelector('.world-backdrop');
@@ -1471,105 +1373,6 @@ const projects = [
   }
 
   /* Profile FAQ and Architectural Comparison Section */
-  .profile-faq-section {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-  }
-  .faq-content {
-    max-width: 820px;
-  }
-  .faq-content h2 {
-    font: 500 clamp(24px, 3.5vw, 36px)/1.2 Arial, sans-serif;
-    letter-spacing: -0.02em;
-    margin-bottom: 1.5rem;
-    color: var(--ink, #fff);
-  }
-  .faq-item {
-    margin-bottom: 1.5rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border, #2a2e38);
-  }
-  .faq-item h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-    color: var(--time-accent, #ffd75e);
-  }
-  .faq-item p {
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--ink, #e8eddf);
-    margin: 0;
-  }
-  .table-heading {
-    font-size: 1.15rem;
-    margin-top: 2rem;
-    margin-bottom: 0.75rem;
-    color: var(--time-accent, #ffd75e);
-  }
-  .comparison-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 1rem 0 2rem;
-    font-size: 14px;
-    background: var(--panel, #161b22);
-    border-radius: 6px;
-    overflow: hidden;
-  }
-  .comparison-table th, .comparison-table td {
-    border: 1px solid var(--border, #333);
-    padding: 10px 14px;
-    text-align: left;
-  }
-  .comparison-table th {
-    background: #1f242d;
-    color: var(--time-accent, #ffd75e);
-    font-weight: 600;
-  }
-  .comparison-table td {
-    color: var(--ink, #e8eddf);
-  }
-  .engineering-definitions {
-    margin: 1.5rem 0;
-    padding: 1rem 1.25rem;
-    background: var(--panel, #161b22);
-    border-left: 3px solid var(--time-accent, #ffd75e);
-    border-radius: 4px;
-  }
-  .engineering-definitions dt {
-    font-weight: 600;
-    color: var(--time-accent, #ffd75e);
-    margin-top: 0.5rem;
-  }
-  .engineering-definitions dt:first-child {
-    margin-top: 0;
-  }
-  .engineering-definitions dd {
-    margin-left: 0;
-    margin-bottom: 0.5rem;
-    color: var(--ink, #e8eddf);
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .engineer-quote {
-    margin: 2rem 0 1rem;
-    padding: 1rem 1.5rem;
-    border-left: 4px solid var(--time-accent, #ffd75e);
-    background: rgba(255, 215, 94, 0.05);
-    border-radius: 0 4px 4px 0;
-  }
-  .engineer-quote p {
-    font-size: 15px;
-    font-style: italic;
-    color: var(--ink, #fff);
-    margin-bottom: 0.5rem;
-  }
-  .engineer-quote cite {
-    font-size: 13px;
-    font-style: normal;
-    color: var(--dim, #959ba8);
-  }
-
   /* Mobile fold: keep the existing theme and actions, but leave room for the device. */
   @media (max-width: 760px) {
     .portfolio-header {

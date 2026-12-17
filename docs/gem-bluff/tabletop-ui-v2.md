@@ -31,3 +31,14 @@ References: Oink official digital collection https://oinkgames.com/en/games/digi
 
 ## Physical asset integration correction
 Owner rejected mixed flat UI + dark photo marble style. Recovered original generated components from the conversation. Rebalanced the existing recolored glass master (red, yellow, green, blue, purple, orange) to brighter midtones, preserving the source shape/alpha and engine order. New atlas 360×60, 4734 bytes. Added original optimized socket, mustard turn token and paper (1874 bytes total). All five-gem slabs now use the actual tray raster; the title uses the same tray, marble and broad-divider assets; the actual navy lid covers hidden rival rows and sealed state; actual coral divider and mustard token appear in the duel; victory star remains. Cream/navy/coral/mustard colors tie typography and components together. Existing generated buttons, score discs, box mockup, collection dish and alternative perspectives remain archived candidates; not forced into functional controls. CSS-based controls remain for text contrast, responsive hit areas and accessibility. CI now asserts computed asset usage in title, builder and live match, decodes each asset, and records the full player journey. No game-state, server or transport changes.
+
+
+## Integration with the released game
+The earlier notes record design iterations, not the shipped rules. The resolved
+branch brings over the mark, divider, trays, socket, lid, paper, turn token and
+victory artwork. The numbered five-gem trays display the same top-first order
+as the released tower: read each tray left to right, then down. A call clears the
+**lowest** matching gem and everything above it, including across trays.
+The released setup, invite/join, undo/reconnect, result reactions and replay
+remain intact. No new fonts ship: the released WOFF2 fonts and six WebP gem
+textures stay in use. The archived atlas is not used by this integration.

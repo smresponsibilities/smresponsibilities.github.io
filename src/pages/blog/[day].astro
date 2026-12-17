@@ -1,11 +1,12 @@
 ---
+import { normalizeArchiveText, clipArchiveText } from '../../utils/archive-text.mjs';
 import EditorialShell from '../../components/EditorialShell.astro';
 import { extractLeetCodeQuestions } from '../../utils/leetcode';
 import editorial from '../../data/timeline-editorial.json';
 
 export async function getStaticPaths() {
   const allPostsModule = await import('../../data/linkedin-posts.json');
-  const allPosts = allPostsModule.default;
+  const allPosts = allPostsModule.default.map(p => ({ ...p, content: normalizeArchiveText(p.content) }));
 
   function getTopic(content: string): string {
     if (/dynamic programming|dp\b|memoization|knapsack|subsequence/i.test(content)) return 'Dynamic Programming';
@@ -76,7 +77,7 @@ export async function getStaticPaths() {
 
     const formattedRelated = related.slice(0, 3).map(r => {
       const text = String(r.content || '').replace(/\s+/g, ' ').trim();
-      const snippet = text.length > 85 ? text.slice(0, 82) + '...' : text;
+      const snippet = text.length > 85 ? clipArchiveText(text, 82) + '...' : text;
       return {
         day: r.day,
         date: r.date,
@@ -115,7 +116,7 @@ if (primaryQuestion) {
   const cleanTitle = primaryQuestion.title.replace(/['"&#;]/g, '');
   let base = `Day ${post.day} | LeetCode ${primaryQuestion.number}: ${cleanTitle}`;
   if (base.length > 50) {
-    base = base.slice(0, 47) + '...';
+    base = clipArchiveText(base, 47) + '...';
   }
   pageTitle = `${base} | Shivam Mahajan`;
 } else if (typeof post.content === 'string' && /leetcode/i.test(post.content)) {
@@ -132,7 +133,7 @@ let pageDesc;
 if (primaryQuestion) {
   const clean = primaryQuestion.title.replace(/['"&#;]/g, '');
   let p = `LeetCode ${primaryQuestion.number} (${clean})`;
-  if (p.length > 44) p = p.slice(0, 41) + '...';
+  if (p.length > 44) p = clipArchiveText(p, 41) + '...';
   pageDesc = `Day ${post.day} of 2,002 Days of Code: my LinkedIn entry about ${p}. Read the archived post and browse related days.`;
 } else {
   pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge. Read the archived entry, see its publication date and browse related days.`;
@@ -210,6 +211,7 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
   image="/peony-gold-1200x630.png"
   imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony"
   structuredData={structuredData}
+  noindex={!milestone}
   words={articleWords}
 >
   {post.url && <a slot="actions" href={post.url} target="_blank" rel="noopener noreferrer">Read LinkedIn post ↗</a>}
@@ -359,7 +361,7 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
       <div class="author-card-body">
         <span class="eyebrow author-eyebrow">Author &amp; Engineer</span>
         <h2 id="author-card-heading" class="author-card-name">Shivam Mahajan</h2>
-        <p class="author-card-title">Software Developer · Morgan Stanley · Distributed Systems &amp; Low-Level Engines</p>
+        <p class="author-card-title">Software Developer · Former Morgan Stanley Technology Apprentice (Aug 2025–Aug 2026)</p>
         <p class="author-card-bio">I started the Days of Code challenge in May 2023 and post updates on LinkedIn.</p>
         <div class="author-card-links">
           <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="author-link-btn primary">Connect on LinkedIn ↗</a>

@@ -2,13 +2,11 @@
 """Build CC0 photo-derived game assets; verify upstream bytes before processing.
 
 Python 3.12, Pillow 12.3.0, numpy 2.3.5, scipy 1.17.0, DejaVu fonts.
-Usage: python scripts/build-gem-bluff-runtime-assets.py OUTPUT_DIR
+Usage: python scripts/build-gem-bluff-runtime-assets.py OUTPUT_DIR [--social-only]
 """
 import hashlib, io, json, sys, urllib.request
 from pathlib import Path
-import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from scipy import ndimage
 
 out=Path(sys.argv[1] if len(sys.argv)>1 else 'gem-bluff-photo-output')
 out.mkdir(parents=True,exist_ok=True)
@@ -67,40 +65,62 @@ def recolor(master):
         assert np.array_equal(np.asarray(image)[:,:,3],np.asarray(master)[:,:,3])
         result[name]=image.crop(image.getbbox())
     return result
-sprites=recolor(extract_red(fetch('candy')))
-wood=fetch('wood');wood.thumbnail((1024,1024),Image.Resampling.LANCZOS);wood=wood.rotate(90,expand=True)
-for scale in (1,2):
-    cell=48*scale; suffix='' if scale==1 else '-2x'
-    atlas=Image.new('RGBA',(6*cell,cell))
-    for i,sprite in enumerate(sprites.values()):
-        tile=sprite.copy();tile.thumbnail((44*scale,44*scale),Image.Resampling.LANCZOS)
-        atlas.alpha_composite(tile,(i*cell+(cell-tile.width)//2,(cell-tile.height)//2))
-    atlas.save(out/f'photo-atlas{suffix}.webp',quality=78,method=6)
-    wood.resize((128*scale,128*scale),Image.Resampling.LANCZOS).save(out/f'photo-walnut{suffix}.webp',quality=76,method=6)
-# Dedicated social artwork; actual photo-derived candy and wood with original typography/layout.
-im=Image.new('RGB',(1200,630),'#eee9dc');d=ImageDraw.Draw(im)
-fonts=Path('/usr/share/fonts/truetype/dejavu')
-def sans(n,bold=False):return ImageFont.truetype(str(fonts/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')),n)
-def serif(n):return ImageFont.truetype(str(fonts/'DejaVuSerif-Bold.ttf'),n)
-d.text((72,72),'GEM BLUFF',font=sans(26,True),fill='#355341')
-d.text((68,143),'Can you guess',font=serif(60),fill='#242820')
-d.text((68,218),'my secret row?',font=serif(60),fill='#242820')
-d.text((72,331),'Two players. Six colors.',font=sans(27),fill='#665c4b')
-d.text((72,373),'One final reveal.',font=sans(27),fill='#665c4b')
-d.rounded_rectangle((72,465,418,535),radius=12,fill='#244b36')
-d.text((96,487),'PLAY GEM BLUFF',font=sans(23,True),fill='white')
-mask=Image.new('L',(470,510));ImageDraw.Draw(mask).rounded_rectangle((0,0,469,509),radius=25,fill=255)
-im.paste(wood.resize((470,510),Image.Resampling.LANCZOS),(665,60),mask)
-d.rounded_rectangle((685,82,883,548),radius=12,fill='#d5c7ac')
-d.rounded_rectangle((917,82,1115,548),radius=12,fill='#d5c7ac')
-d.rectangle((892,70,907,561),fill='#3f2617')
-d.text((718,104),'PLAYER 1',font=sans(19,True),fill='#443a2d')
-d.text((950,104),'PLAYER 2',font=sans(19,True),fill='#443a2d')
-for x,order in [(784,[0,4,2,1,5,3]),(1016,[3,0,1,5,2,4])]:
-    for i,c in enumerate(order):
-        tile=list(sprites.values())[c].copy();tile.thumbnail((68,43),Image.Resampling.LANCZOS)
-        im.paste(tile,(x-tile.width//2,155+i*62),tile)
-im.save(out/'og-gem-bluff.png',optimize=True)
+def build_runtime_assets():
+    sprites=recolor(extract_red(fetch('candy')))
+    wood=fetch('wood')
+    wood.thumbnail((1024,1024),Image.Resampling.LANCZOS)
+    wood=wood.rotate(90,expand=True)
+    for scale in (1,2):
+        cell=48*scale
+        suffix='' if scale==1 else '-2x'
+        atlas=Image.new('RGBA',(6*cell,cell))
+        for i,sprite in enumerate(sprites.values()):
+            tile=sprite.copy()
+            tile.thumbnail((44*scale,44*scale),Image.Resampling.LANCZOS)
+            atlas.alpha_composite(tile,(i*cell+(cell-tile.width)//2,(cell-tile.height)//2))
+        atlas.save(out/f'photo-atlas{suffix}.webp',quality=78,method=6)
+        wood.resize((128*scale,128*scale),Image.Resampling.LANCZOS).save(out/f'photo-walnut{suffix}.webp',quality=76,method=6)
+
+def build_social_card(asset_dir):
+    atlas=Image.open(asset_dir/'photo-atlas-2x.webp').convert('RGBA')
+    cell=atlas.height
+    wood=Image.open(asset_dir/'photo-walnut-2x.webp').convert('RGB')
+    im=Image.new('RGB',(1200,630),'#d9d7ca')
+    d=ImageDraw.Draw(im)
+    fonts=Path('/usr/share/fonts/truetype/dejavu')
+    def font(name,size):
+        return ImageFont.truetype(str(fonts/name),size)
+    d.rounded_rectangle((33,34,1166,595),radius=22,fill='#242f31',outline='#182123',width=3)
+    d.line((61,36,1136,36),fill='#687371',width=2)
+    d.text((79,133),'Gem Bluff',font=font('DejaVuSans-Bold.ttf',82),fill='#f5ecd6')
+    d.text((84,267),'Free candy elimination game',font=font('DejaVuSans.ttf',29),fill='#f3dfb7')
+    d.text((84,379),'PASS & PLAY / ONLINE / SOLO',font=font('DejaVuSansMono.ttf',23),fill='#f6c77c')
+    mask=Image.new('L',(462,470))
+    ImageDraw.Draw(mask).rounded_rectangle((0,0,461,469),radius=13,fill=255)
+    im.paste(wood.resize((462,470),Image.Resampling.LANCZOS),(660,77),mask)
+    for x in (679,901):
+        d.rounded_rectangle((x,96,x+202,528),radius=7,fill='#15282e',outline='#130f0c',width=2)
+        d.rectangle((x+1,98,x+201,140),fill='#d8c7a3')
+    mono=font('DejaVuSansMono.ttf',19)
+    d.text((780,120),'YOUR TOWER',font=mono,anchor='mm',fill='#31291f')
+    d.text((1002,120),'RIVAL TOWER',font=mono,anchor='mm',fill='#31291f')
+    d.rounded_rectangle((911,151,1093,516),radius=6,fill='#23434a',outline='#587479',width=2)
+    d.rounded_rectangle((989,302,1015,323),radius=3,outline='#f6c77c',width=2)
+    d.arc((995,291,1009,310),180,360,fill='#f6c77c',width=2)
+    d.text((1002,353),'SEALED',font=mono,anchor='mm',fill='#f5ecd6')
+    for i,c in enumerate((0,3,1,2)):
+        tile=atlas.crop((c*cell,0,(c+1)*cell,cell))
+        im.paste(tile,(780-cell//2,148+i*85),tile)
+    im.save(out/'og-gem-bluff.png',optimize=True)
+
+if '--social-only' in sys.argv[2:]:
+    asset_dir=Path(__file__).resolve().parents[1]/'docs'/'gem-bluff'/'historical-card-inputs'
+else:
+    import numpy as np
+    from scipy import ndimage
+    build_runtime_assets()
+    asset_dir=out
+build_social_card(asset_dir)
 manifest={'sources':sources,'palette':palette,'assets':{}}
 for path in sorted(out.glob('*')):
     if path.suffix not in ('.png','.webp'):continue

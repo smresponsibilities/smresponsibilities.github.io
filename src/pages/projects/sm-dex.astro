@@ -32,36 +32,6 @@ const structuredData = {
       ]
     },
     {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/sm-dex/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: "How does SM'S DEX achieve zero audio asset storage?",
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: "SM'S DEX uses the native Web Audio API to synthesize 8-bit chiptune sound effects in memory using custom oscillator nodes and white noise burst filters, requiring zero stored MP3/WAV files."
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does the community roster onboarding work without a database?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Visitors submit structured GitHub Issue forms. An automated GitHub Actions CI workflow validates parameters against strict JSON Schema definitions, generates a PR, and deploys upon merge with zero backend database infrastructure.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Why was Astro selected for this portfolio?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Astro compiles pages into static HTML by default with zero client-side JavaScript overhead, providing near-instant page loads and high accessibility while enabling selective interactive islands.'
-          }
-        }
-      ]
-    },
-    {
       '@type': 'BreadcrumbList',
       '@id': 'https://shivammahajan.com/projects/sm-dex/#breadcrumb',
       itemListElement: [
@@ -111,7 +81,7 @@ const structuredData = {
   <div class="metrics-strip">
     <div class="metric-pill">
       <span class="metric-label">Test Suites</span>
-      <span class="metric-value">425+ Passing</span>
+      <span class="metric-value">Automated checks</span>
     </div>
     <div class="metric-pill">
       <span class="metric-label">Audio Assets</span>
@@ -154,7 +124,7 @@ const structuredData = {
     <ul>
       <li><strong>Custom Oscillator Nodes:</strong> Generates square and pulse wave tones configured with rapid pitch decays (frequency modulation) to mimic classic handheld hardware sound generators.</li>
       <li><strong>Noise Burst Synthesis:</strong> Uses a <code>createBuffer</code> white noise generator passed through a high-pass biquad filter to synthesize mechanical button clicks and lid latch sounds.</li>
-      <li><strong>Zero Network Latency:</strong> Because sounds are calculated mathematically in local memory, playback is instant (0ms buffer wait) upon user interaction.</li>
+      <li><strong>Locally generated audio:</strong> No sound clip has to download before playback.</li>
       <li><strong>Strict No-Autoplay Compliance:</strong> Audio remains completely suspended until explicit user interaction, fully honoring browser security policies and user consent.</li>
       <li><strong>Motion and Sensory Respect:</strong> The system actively queries <code>prefers-reduced-motion</code> to disable flashing screen animations and visual shake effects.</li>
     </ul>
@@ -200,8 +170,8 @@ const structuredData = {
         </tr>
         <tr>
           <th scope="row">Testing &amp; Accessibility</th>
-          <td>No automated tests, broken keyboard navigation</td>
-          <td>425+ passing tests, strict WCAG 2.1 AA and reduced motion</td>
+          <td>Varies by implementation</td>
+          <td>Automated checks, keyboard navigation and reduced-motion support</td>
         </tr>
       </tbody>
     </table>
@@ -219,7 +189,7 @@ const structuredData = {
     </div>
     <div class="faq-item">
       <h3>Why was Astro selected for this portfolio?</h3>
-      <p>Astro compiles pages into static HTML by default with zero client-side JavaScript overhead, providing near-instant page loads and high accessibility while enabling selective interactive islands.</p>
+      <p>Astro renders the readable pages as static HTML. The interactive device and audio controls still use client-side JavaScript.</p>
     </div>
   </section>
 

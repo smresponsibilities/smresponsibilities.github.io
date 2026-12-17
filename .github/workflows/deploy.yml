@@ -50,6 +50,8 @@ jobs:
           POUR_DUEL_SOCKET: ${{ steps.pour_duel_worker.outputs.socket }}
         run: node scripts/configure-pour-duel-endpoint.mjs
       - uses: withastro/action@v4
+        env:
+          POUR_DUEL_EXPECTED_SOCKET: ${{ steps.pour_duel_worker.outputs.socket }}
       - name: Test animator on Chromium
         env:
           CARD_ARTIFACTS_DIR: ${{ runner.temp }}/card-animator-screenshots

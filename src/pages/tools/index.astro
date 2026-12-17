@@ -1,0 +1,135 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+
+const pageUrl = 'https://shivammahajan.com/tools/';
+const tools = [
+  {
+    name: 'Flight Sun Tracker',
+    url: 'https://shivammahajan.com/flight-sun-tracker/',
+    href: '/flight-sun-tracker/',
+    category: 'Travel calculator',
+    description: 'Compare window-seat sun or shade using your airport pair, UTC departure and flight duration. The calculator stays in your browser.',
+    action: 'Plan a window seat',
+  },
+  {
+    name: 'Postie',
+    url: 'https://shivammahajan.com/postie/',
+    href: '/postie/',
+    category: 'Developer utility',
+    description: 'Send HTTP requests, inspect responses and reopen local history. Requests go directly to the API and follow browser CORS rules.',
+    action: 'Test an API',
+  },
+  {
+    name: 'Phone Call Reminder Simulator',
+    url: 'https://shivammahajan.com/productivity-caller-simulator/',
+    href: '/productivity-caller-simulator/',
+    category: 'Android app demo',
+    description: 'Try a simulated incoming reminder call and see how it differs from a notification banner. The web demo does not place a real call.',
+    action: 'Try the call simulator',
+  },
+  {
+    name: 'Digital Bouquet Maker',
+    url: 'https://shivammahajan.com/bouquet/',
+    href: '/bouquet/',
+    category: 'Creative browser tool',
+    description: 'Arrange illustrated flowers, add a note and share a virtual bouquet, or export a file from your browser.',
+    action: 'Make a bouquet',
+  },
+  {
+    name: 'LinkedIn Business Card Animator',
+    url: 'https://shivammahajan.com/linkedin-business-card-animation/',
+    href: '/linkedin-business-card-animation/',
+    category: 'Image and video utility',
+    description: 'Turn front- and back-side business card images into a rotating GIF or video. Crop, preview and export in the browser.',
+    action: 'Open the animator',
+  },
+  {
+    name: 'Terminal Wordle Simulator',
+    url: 'https://shivammahajan.com/wordle-simulator/',
+    href: '/wordle-simulator/',
+    category: 'Interactive code demo',
+    description: 'Play the C99 Wordle implementation in a browser and inspect its function flow, duplicate-letter handling and hash lookup.',
+    action: 'Try the simulator',
+  },
+  {
+    name: 'Clickless Browser Lab',
+    url: 'https://shivammahajan.com/clickless/',
+    href: '/clickless/',
+    category: 'Keyboard accessibility',
+    description: 'Try keyboard-first pointer navigation in a simulated desktop, including two-letter target grids and Vim-style movement.',
+    action: 'Try Clickless',
+  },
+];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': pageUrl + '#collection',
+      name: 'Free Browser Tools — No Login, Runs Locally | SM’S DEX',
+      url: pageUrl,
+      description: 'Free browser tools for testing APIs, creating images, and trying interactive demos without an account.',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: tools.map((tool, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: tool.name,
+          url: tool.url,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://shivammahajan.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Tools', item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<EditorialShell
+  title="Free Browser Tools — No Login, Runs Locally | SM’S DEX"
+  description="Plan a window seat, test an API, animate a card, make a bouquet, or try a browser demo. Start with any of the seven free tools without an account."
+  eyebrow="Utilities / Interactive engineering demos"
+  heading="Free Browser Tools — No Login, Runs Locally"
+  intro="Open a tool without an account. Editors and demos run in your browser; Postie sends requests to the API you choose, and Bouquet’s optional hosted sharing is separate from local creation."
+  structuredData={structuredData}
+>
+  <section class="tool-list" aria-label="Browser tools">
+    {tools.map((tool) => (
+      <article class="tool-card">
+        <p class="tool-category">{tool.category}</p>
+        <h2><a href={tool.href}>{tool.name}</a></h2>
+        <p>{tool.description}</p>
+        <a class="tool-action" href={tool.href}>{tool.action} <span aria-hidden="true">→</span></a>
+      </article>
+    ))}
+  </section>
+  <section class="tool-notes">
+    <h2>What these pages contain</h2>
+    <ul>
+      <li><strong>Working utilities:</strong> the business-card animator exports an actual image or video file in the browser.</li>
+      <li><strong>Playable demonstrations:</strong> the Wordle page lets you try the C implementation and inspect its algorithm.</li>
+      <li><strong>Accessibility experiments:</strong> Clickless demonstrates keyboard-driven targeting; the simulated desktop is a preview, not the native Windows application.</li>
+    </ul>
+  </section>
+  <p class="more-work">Looking for complete products or case studies? Browse <a href="/projects/">software projects</a> or <a href="/games/">two-player browser games</a>.</p>
+</EditorialShell>
+
+<style>
+  .tool-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:28px 0 42px; }
+  .tool-card { min-width:0; border:1px solid var(--border); border-radius:16px; padding:clamp(20px,3vw,30px); background:var(--surface,rgba(255,255,255,.04)); }
+  .tool-category { margin:0 0 12px; color:var(--muted); font-size:.78rem; font-weight:700; letter-spacing:.04em; }
+  .tool-card h2 { margin:0 0 12px; font-size:clamp(24px,3vw,34px); }
+  .tool-card h2 a { text-decoration:none; }
+  .tool-card p { line-height:1.65; }
+  .tool-action { display:inline-flex; gap:8px; margin-top:22px; min-height:44px; align-items:center; font-weight:750; }
+  .tool-notes { max-width:76ch; }
+  .tool-notes h2 { font-size:clamp(24px,3vw,32px); }
+  .tool-notes li { margin:.7rem 0; line-height:1.6; }
+  .more-work { margin-top:32px; }
+  @media(max-width:680px) { .tool-list { grid-template-columns:1fr; } }
+</style>

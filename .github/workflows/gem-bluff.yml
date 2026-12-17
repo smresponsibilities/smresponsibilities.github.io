@@ -10,6 +10,8 @@ on:
       - 'scripts/gem-bluff-test-html.mjs'
       - 'scripts/build-gem-bluff-runtime-assets.py'
       - '.github/workflows/gem-bluff.yml'
+      - '.github/workflows/gem-bluff-production.yml'
+      - 'scripts/verify-gem-bluff-public.sh'
 permissions:
   contents: read
 concurrency:
@@ -27,6 +29,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node tests/gem-bluff.test.mjs
       - run: node tests/gem-bluff-transport.test.mjs
+      - run: node tests/gem-bluff-deploy-credentials.test.mjs
       - name: Check renamed route and stale references
         run: |
           test -d public/candy-elimination-game

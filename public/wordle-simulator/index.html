@@ -6,7 +6,7 @@
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Pure Terminal Wordle in C: Interactive Simulator &amp; Architecture</title>
 <meta name="description" content="Play pure terminal Wordle in C in your browser. Interactive simulator, live C function call tree, duplicate letter tracking, and zero-dependency hash lookup.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://shivammahajan.com/wordle-simulator/">
 <meta name="author" content="Shivam Mahajan">
 <meta property="og:site_name" content="Shivam Mahajan Portfolio">
@@ -900,6 +900,10 @@ body.is-embedded .workspace {
 .simulator-evidence .phone-shot{max-width:360px;margin-inline:auto;width:100%}
 
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["VideoGame","WebApplication","SoftwareApplication"],"@id":"https://shivammahajan.com/wordle-simulator/#app","name":"Terminal Wordle Simulator","url":"https://shivammahajan.com/wordle-simulator/","description":"Play the C99 Wordle game in a browser and follow the actual WebAssembly call tree.","applicationCategory":"GameApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://shivammahajan.com/projects/card-visuals/014-wordle-wasm.png","author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"inLanguage":"en","publisher":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"isPartOf":{"@id":"https://shivammahajan.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SM’S DEX","item":"https://shivammahajan.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://shivammahajan.com/tools/"},{"@type":"ListItem","position":3,"name":"Terminal Wordle Simulator","item":"https://shivammahajan.com/wordle-simulator/"}]}]}</script>
+
+<meta property="og:locale" content="en_IN">
+<link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml">
 </head>
 <body>
 
@@ -909,6 +913,7 @@ body.is-embedded .workspace {
     <a href="/">Home</a>
     <a href="/resume/">Resume</a>
     <a href="/projects/">Projects</a>
+    <a href="/tools/">More browser tools</a>
     <a href="/projects/wordle/">Case Study</a>
     <a href="https://github.com/smresponsibilities/Wordle" target="_blank" rel="noopener noreferrer">View Repository ↗</a>
   </nav>
@@ -938,7 +943,7 @@ body.is-embedded .workspace {
 
   <div class="sim-grid-layout">
     <!-- LEFT: GAME CONSOLE -->
-    <div class="terminal-casing">
+    <div class="terminal-casing" data-nosnippet>
       <div class="casing-header">
         <div class="casing-dots">
           <div class="casing-dot"></div>
@@ -1141,7 +1146,7 @@ body.is-embedded .workspace {
     </div>
   </div>
 
-  <section class="simulator-evidence" id="actual-application" aria-labelledby="actual-application-heading">
+  <section class="simulator-evidence" id="actual-application" aria-labelledby="actual-application-heading" data-nosnippet>
     <h2 id="actual-application-heading">Captured Wordle session</h2>
     <p>Actual browser execution of the C/WebAssembly simulator with the test word APPLE and guesses CRANE and SLATE. This is a recorded example, separate from your live game.</p>
     <figure><a href="/projects/card-visuals/014-wordle-wasm.png" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution image: Actual Wordle C WebAssembly simulator with two guesses"><img src="/projects/card-visuals/014-wordle-wasm.png" width="2560" height="1700" alt="Actual Wordle C WebAssembly simulator with two guesses" loading="lazy" decoding="async"></a><figcaption>Browser capture · test word and guesses · December 10, 2026 IST · select image for full resolution.</figcaption></figure>

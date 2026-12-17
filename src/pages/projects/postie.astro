@@ -17,7 +17,7 @@ const structuredData = {
       applicationCategory: 'DeveloperApplication',
       programmingLanguage: ['JavaScript', 'HTML5', 'CSS3', 'Web Fetch API'],
       author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
-      description: 'Zero-dependency offline-first HTTP and REST API client running purely in the browser with 100% client-side execution and LocalStorage collection persistence.',
+      description: 'Browser HTTP client with Fetch, response inspection and locally stored request history.',
       offers: {
         '@type': 'Offer',
         price: '0',
@@ -31,7 +31,7 @@ const structuredData = {
       '@id': 'https://shivammahajan.com/projects/postie/#article',
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
       headline: 'Postie: Zero-Dependency Browser HTTP & API Testing Client',
-      description: 'Technical case study of Postie: building an offline-first vanilla JS alternative to Postman with zero external libraries, header inspection, and local privacy.',
+      description: 'Technical case study of Postie: sending browser requests, inspecting responses and recording local request history.',
       author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
       publisher: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
       url: 'https://shivammahajan.com/projects/postie/',
@@ -40,44 +40,6 @@ const structuredData = {
         { '@type': 'Thing', name: 'Web Fetch API' },
         { '@type': 'Thing', name: 'REST API' },
         { '@type': 'Thing', name: 'Developer Tools' }
-      ]
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': 'https://shivammahajan.com/projects/postie/#faq',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Why use Postie instead of desktop API clients like Postman?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Postie requires zero installation, creates zero cloud accounts, and transmits zero telemetry. It runs in seconds directly in the browser with 100% client-side privacy.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does Postie send request data or tokens to any server?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. All HTTP requests execute directly from your browser via native Web Fetch API, and request collections persist locally in your browser LocalStorage.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How does Postie handle CORS preflight errors?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Postie provides actionable diagnostics when browser CORS policies block cross-origin requests, guiding engineers on Access-Control-Allow-Origin headers and localhost configurations.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Where can I find the Postie GitHub repository?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Postie is 100% open-source and hosted on GitHub at https://github.com/smresponsibilities/Postie, featuring pure vanilla JavaScript, zero dependencies, and instant GitHub Pages deployment.'
-          }
-        }
       ]
     },
     {
@@ -94,14 +56,14 @@ const structuredData = {
 ---
 
 <EditorialShell
-  title="Postie GitHub — Offline-First Browser REST API Testing Client"
+  title="Postie Case Study — Browser HTTP API Client Architecture | Shivam Mahajan"
   description="Postie is a browser HTTP client by Shivam Mahajan. Inspect request headers and responses, save history locally, and see what CORS can block."
   eyebrow="Move 007 / Developer Tooling"
-  heading="Postie: Zero-Dependency API Workbench"
+  heading="Postie: Browser HTTP Client Architecture"
   intro="Postie is a browser HTTP client. Set a method, add headers or a body, and inspect the response. It saves request history in browser storage."
   structuredData={structuredData} image={capture.src} imageAlt={capture.alt}
 >
-  <a slot="actions" href="https://smresponsibilities.github.io/Postie/" target="_blank" rel="noopener noreferrer">Launch Live Tool ↗</a>
+  <a slot="actions" href="/postie/" target="_blank" rel="noopener noreferrer">Open Postie ↗</a>
   <a slot="actions" href="https://github.com/smresponsibilities/Postie" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>
   <a slot="actions" href="/projects/">Back to Projects</a>
   <a slot="actions" href="/resume/">View Resume</a>
@@ -127,121 +89,28 @@ const structuredData = {
     <p>Postie sends requests from the browser using Fetch. The destination API still receives the request and any headers you send. Browser CORS rules determine which cross-origin responses Postie can read.</p>
   </div>
 
-  <!-- Hard Quantitative Statistics -->
-  <div class="metrics-strip">
-    <div class="metric-pill">
-      <span class="metric-label">Runtime Dependencies</span>
-      <span class="metric-value">0 (Pure Vanilla JS)</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Bundle Size</span>
-      <span class="metric-value">&lt; 35 KB Total</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Telemetry / Tracking</span>
-      <span class="metric-value">0% (100% Local)</span>
-    </div>
-    <div class="metric-pill">
-      <span class="metric-label">Supported Methods</span>
-      <span class="metric-value">GET, POST, PUT, DELETE, PATCH</span>
-    </div>
-  </div>
-
   <article class="prose">
     <ProjectCapture capture={capture} />
     <section>
-      <h2>The Problem: The Bloat of Modern API Workbenches</h2>
-      <p>
-        Modern API clients that began as lightweight testing utilities have transformed into multi-gigabyte Electron monoliths requiring mandatory team accounts, cloud syncing, and constant update prompts. For engineers debugging endpoints or working in air-gapped/secure environments, transmitting authorization tokens and internal JSON payloads through third-party servers presents severe compliance risks.
-      </p>
-      <p>
-        Postie was designed as an intentional counterweight: a single-tab browser tool that requires zero installation, works offline, and keeps all sensitive request credentials strictly inside the local browser sandbox.
-      </p>
+      <h2>Build an HTTP request</h2>
+      <p>Choose a method and enter the URL. The Query Params, Headers and Body panels collect the inputs passed to Fetch. The response panel displays the status, elapsed time, body and the headers the browser exposes.</p>
     </section>
-
     <section>
-      <h2>Architecture &amp; Web Standards Implementation</h2>
-      <p>
-        Postie is engineered without frameworks, bundlers, or third-party CSS libraries, achieving maximum performance and longevity:
-      </p>
-      <ul>
-        <li><strong>Native Web Fetch API:</strong> Dispatches HTTP methods (GET, POST, PUT, DELETE, PATCH) directly from the client window, honoring standard CORS policies and browser security models.</li>
-        <li><strong>Header &amp; Status Inspection:</strong> Parses HTTP response status codes, timing metrics (DNS to last byte), and response headers into a readable diagnostic grid.</li>
-        <li><strong>Safe Syntax Highlighting:</strong> Formats raw JSON responses with an in-memory lexical tokenizer written in vanilla JavaScript, avoiding heavy highlight libraries like Prism or Highlight.js.</li>
-        <li><strong>LocalStorage Workspace Persistence:</strong> Saves request tabs, bearer tokens, headers, and historical requests locally without transmitting data to external servers.</li>
-      </ul>
+      <h2>What the browser permits</h2>
+      <p>Postie sends the request to the target API, not to a Postie proxy. When the API is on another origin, it still has to permit the request under browser CORS rules. A failing Fetch request does not necessarily reveal which policy blocked it; use the browser network panel and API logs to investigate.</p>
     </section>
-
     <section>
-      <h2>CORS Handling &amp; Security Model</h2>
-      <p>
-        Because Postie runs directly in the browser, all network requests are subject to standard CORS (Cross-Origin Resource Sharing) headers. For development APIs, local endpoints (localhost:3000, 8080), and public open APIs with <code>Access-Control-Allow-Origin: *</code>, requests execute with zero configuration. For production APIs requiring restricted origins, Postie provides explicit diagnostic feedback explaining which preflight headers failed.
-      </p>
+      <h2>What request history retains</h2>
+      <p>Postie lets you reopen earlier requests from the same browser profile. Avoid entering sensitive credentials on a shared device, and clear the site's data if you need to remove records from that browser.</p>
     </section>
-
-    <section>
-      <h2>Postie vs Heavy Desktop Clients</h2>
-      <table class="comparison-table">
-        <thead>
-          <tr>
-            <th scope="col">Dimension</th>
-            <th scope="col">Traditional Desktop Clients (Postman / Insomnia)</th>
-            <th scope="col">Postie Zero-Dependency Workbench</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Installation &amp; Disk</th>
-            <td>500MB+ Electron binary installation and frequent updater dialogs</td>
-            <td>0MB installation; loads instantly (&lt; 50ms) in any modern browser tab</td>
-          </tr>
-          <tr>
-            <th scope="row">Data Privacy</th>
-            <td>Mandatory cloud account sign-ins; cloud syncing of request bodies</td>
-            <td>100% offline-first; tokens and payloads stay in local browser storage</td>
-          </tr>
-          <tr>
-            <th scope="row">Dependencies</th>
-            <td>Heavy node_modules footprint and runtime framework bloat</td>
-            <td>Zero npm packages; vanilla ES6+ JavaScript, HTML5, and CSS3</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
     <section class="faq-section" aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently Asked Questions</h2>
-      <div class="faq-item">
-        <h3>Why use Postie instead of desktop API clients like Postman?</h3>
-        <p>Postie requires zero installation, creates zero cloud accounts, and transmits zero telemetry. It runs in seconds directly in the browser with 100% client-side privacy.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Does Postie send request data or tokens to any server?</h3>
-        <p>No. All HTTP requests execute directly from your browser via native Web Fetch API, and request collections persist locally in your browser LocalStorage.</p>
-      </div>
-      <div class="faq-item">
-        <h3>How does Postie handle CORS preflight errors?</h3>
-        <p>Postie provides actionable diagnostics when browser CORS policies block cross-origin requests, guiding engineers on Access-Control-Allow-Origin headers and localhost configurations.</p>
-      </div>
-      <div class="faq-item">
-        <h3>Where can I find the Postie GitHub repository?</h3>
-        <p>Postie is 100% open-source and hosted on GitHub at <a href="https://github.com/smresponsibilities/Postie" target="_blank" rel="noopener noreferrer">github.com/smresponsibilities/Postie ↗</a>, featuring pure vanilla JavaScript, zero dependencies, and instant GitHub Pages deployment.</p>
-      </div>
-    </section>
-
-    <section>
-      <h2>Live Verification &amp; Code Links</h2>
-      <p>
-        Postie is continuously hosted on GitHub Pages and runs entirely client-side:
-      </p>
-      <ul>
-        <li><a href="https://smresponsibilities.github.io/Postie/" target="_blank" rel="noopener noreferrer">Launch Live Postie Tool ↗</a></li>
-        <li><a href="https://github.com/smresponsibilities/Postie" target="_blank" rel="noopener noreferrer">Inspect GitHub Source Code ↗</a></li>
-        <li><a href="/projects/">Back to Projects Hub →</a></li>
-        <li><a href="/resume/">View Developer Resume &amp; Experience →</a></li>
-      </ul>
+      <h2 id="faq-heading">Questions about using Postie</h2>
+      <div class="faq-item"><h3>Does Postie keep requests off the network?</h3><p>No. Your browser sends each request and any headers you include to the API you choose. The tool's interface and history run in the browser.</p></div>
+      <div class="faq-item"><h3>Can it bypass CORS?</h3><p>No. The target API must allow your origin and requested method and headers when the browser requires it.</p></div>
+      <div class="faq-item"><h3>Do I need to install a desktop app?</h3><p>No. <a href="/postie/">Open Postie in your browser</a> or inspect the <a href="https://github.com/smresponsibilities/Postie" rel="noopener noreferrer">source repository</a>.</p></div>
     </section>
   </article>
+
 </EditorialShell>
 
 <style>

@@ -71,4 +71,14 @@ jobs:
           node scripts/test-discover-linkedin-posts.mjs
           node scripts/test-linkedin-integrity.mjs
       - name: Astro build and generated-page integrity audit
-        run: npm run build
+        run: |
+          npm run build
+          node --test scripts/test-pour-duel-seo.mjs
+      - name: Rehearse Pages build with configured Pour Duel endpoint
+        env:
+          POUR_DUEL_SOCKET: wss://pour-duel-rooms.ci-fixture.workers.dev
+        run: |
+          node scripts/configure-pour-duel-endpoint.mjs
+          export POUR_DUEL_EXPECTED_SOCKET="$POUR_DUEL_SOCKET"
+          npm run build
+          node --test scripts/test-pour-duel-seo.mjs

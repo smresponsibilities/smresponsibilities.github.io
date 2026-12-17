@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="robots" content="noindex, follow">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request History</title>
+    <link rel="stylesheet" href="styles/styles.css">
+    <link rel="stylesheet" href="styles/history.css">
+    <link rel="icon" type="image/png" href="assets/images/logo.png">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <img src="assets/images/logo.png" alt="Postie logo">
+            Postie
+        </div>
+        <button class="history-btn glow" onclick="window.location.href='./'">Back to Main</button>
+    </nav>
+    <div class="container">
+        <h1>Request History</h1>
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Search API URL" onkeyup="searchHistory()">
+            <button class="clear-history-btn glow" onclick="clearAllHistory()">Clear</button>
+        </div>
+        <div id="historyContainer"></div>
+    </div>
+    <script src="scripts/script.js"></script>
+    <script src="scripts/history.js"></script>
+</body>
+</html>

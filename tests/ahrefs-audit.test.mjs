@@ -46,9 +46,34 @@ const allHtmlFiles = getAllHtmlFiles(distDir);
 const cardRedirectPath = path.join(distDir, 'card-flip', 'index.html');
 const publicHtmlFiles = allHtmlFiles.filter(f => {
   // This exact legacy URL is a non-indexable redirect; validate its contract separately.
-  if (f === cardRedirectPath) return false;
+  if (f === cardRedirectPath || f === path.join(distDir, 'postie', 'history.html')) return false;
   const rel = path.relative(distDir, f).replace(/\\/g, '/');
   return !rel.includes('casing-proto') && !rel.includes('generation-device') && !rel.includes('timelines') && !rel.includes('productivity-caller-simulator') && !rel.includes('wordle-simulator') && !rel.includes('ticket-35-flat-threejs') && !rel.includes('Postie') && !rel.includes('FEETODOWEBSITE') && !rel.includes('Wordle') && !rel.includes('Gamehub') && !rel.includes('flower-name-lab') && !rel.includes('404');
+});
+
+// Role/location variants stay usable at existing URLs but are intentionally not indexable.
+const hiringVariantRoutes = ['bengaluru', 'india'].flatMap(market =>
+  ['backend', 'data', 'software'].map(role => `/blog/best-${role}-engineer-in-${market}/`));
+const hiringVariantFiles = new Set(hiringVariantRoutes.map(route =>
+  path.join(distDir, route.slice(1), 'index.html')));
+const milestoneDays = new Set(JSON.parse(fs.readFileSync('src/data/timeline-editorial.json', 'utf8')).milestones.map(({ day }) => day));
+const indexableHtmlFiles = publicHtmlFiles.filter(file => {
+  if (hiringVariantFiles.has(file)) return false;
+  const rel = path.relative(distDir, file).replace(/\\/g, '/');
+  if (rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
+  return !day || milestoneDays.has(Number(day[1]));
+});
+test('Hiring variants are noindex and absent from XML, including the work-sample guide', () => {
+  const site = 'https://shivammahajan.com';
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+  for (const route of hiringVariantRoutes) {
+    const html = fs.readFileSync(path.join(distDir, route.slice(1), 'index.html'), 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, route);
+    assert.doesNotMatch(html, /<link rel="canonical"/, route);
+    assert.ok(!sitemap.includes(`<loc>${site}${route}</loc>`), route);
+  }
+  assert.ok(!sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
 });
 
 test('Business card animator legacy redirect points only to the new canonical page', () => {
@@ -86,8 +111,8 @@ test('Ahrefs: zero HTTPS/HTTP mixed content across all pages', () => {
 
 // ── 2. INDEXABILITY & CANONICAL INTEGRITY ────────────────────────────────────
 
-test('Ahrefs: every public page has exactly one valid canonical URL matching its route', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: every indexable page has exactly one valid canonical URL matching its route', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file).replace(/\\/g, '/');
     const canonicalMatches = [...html.matchAll(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/gi)];
@@ -105,8 +130,8 @@ test('Ahrefs: every public page has exactly one valid canonical URL matching its
   }
 });
 
-test('Ahrefs: public pages never have noindex or nofollow meta tags', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: indexable pages never have noindex or nofollow meta tags', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file);
     assert.doesNotMatch(html, /<meta[^>]*robots[^>]*noindex/i, `${rel} has forbidden noindex meta`);
@@ -225,8 +250,8 @@ test('Ahrefs: every public page has exactly one non-empty H1 tag', () => {
 
 // ── 6. SOCIAL TAGS (OPEN GRAPH & TWITTER) ────────────────────────────────────
 
-test('Ahrefs: every public page has complete Open Graph tags and og:url matches canonical', () => {
-  for (const file of publicHtmlFiles) {
+test('Ahrefs: every indexable page has complete Open Graph tags and og:url matches canonical', () => {
+  for (const file of indexableHtmlFiles) {
     const html = fs.readFileSync(file, 'utf8');
     const rel = path.relative(distDir, file);
 
@@ -266,7 +291,8 @@ test('Ahrefs: sitemap.xml exists, contains ONLY canonical reachable HTML, zero d
   assert.match(xml, /<\/urlset>/);
 
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
-  assert.ok(locs.length >= 1200, `Expected at least 1200 URLs in sitemap, found ${locs.length}`);
+  // SEO-01 excludes non-milestone daily entries; test-blog-output checks exact milestone membership.
+  assert.ok(locs.length > 0 && locs.length < 200, `Expected 1–199 URLs in sitemap, found ${locs.length}`);
   assert.ok(locs.length < 50000, 'Sitemap URL count must not exceed 50,000');
 
   const seen = new Set();
@@ -339,3 +365,13 @@ test('Gem Bluff built social card and Worker endpoint are consistent',()=>{
 });
 
 test('Candy elimination launch has one public route and no old sitemap URL',()=>{assert.ok(!fs.existsSync(path.join(distDir,'gem-bluff/index.html')));const xml=fs.readFileSync(path.join(distDir,'sitemap-0.xml'),'utf8');assert.ok(xml.includes('<loc>https://shivammahajan.com/candy-elimination-game/</loc>'));assert.ok(!xml.includes('<loc>https://shivammahajan.com/gem-bluff/</loc>'))});
+
+test('Postie serves only the lowercase app as indexable', () => {
+  const rel = (file) => fs.readFileSync(path.join(distDir, file), 'utf8');
+  assert.match(rel('Postie/index.html'), /http-equiv="refresh" content="0; url=\/postie\/"/);
+  assert.match(rel('Postie/index.html'), /content="noindex, follow"/);
+  assert.match(rel('postie/history.html'), /content="noindex, follow"/);
+  const sitemap = rel('sitemap-0.xml');
+  assert.equal(sitemap.split('<loc>https://shivammahajan.com/postie/</loc>').length - 1, 1);
+  assert.doesNotMatch(sitemap, /<loc>https:\/\/shivammahajan\.com\/(?:Postie\/|postie\/history\.html)<\/loc>/);
+});

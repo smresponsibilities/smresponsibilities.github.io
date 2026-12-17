@@ -661,3 +661,11 @@ html:not(.gift-view) .flower-tile>svg{width:78px;height:78px;max-width:100%}
 }
 html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:120px}
 @media(max-width:760px){html:not(.gift-view) .controls .flower-tile:not([hidden]){min-height:126px}}
+
+/* The guide is editor-only; the recipient and passphrase screens stay focused. */
+.gift-view #bouquet-guide,.studio[hidden] + #bouquet-guide{display:none}
+.bouquet-guide{max-width:70ch;margin:clamp(30px,5vw,66px) auto 22px;padding:clamp(16px,3vw,32px);line-height:1.65}
+.bouquet-guide h2{font-size:clamp(1.45rem,2.5vw,2rem);line-height:1.2}
+.bouquet-guide li{margin:.55rem 0}
+.bouquet-guide dt{font-weight:700;margin-top:.9rem}
+.bouquet-guide dd{margin:.15rem 0 .75rem}
