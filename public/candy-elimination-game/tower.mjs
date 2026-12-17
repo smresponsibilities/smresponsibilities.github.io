@@ -92,7 +92,11 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  panel.innerHTML='<div class="reaction-toolbar"><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker">😊 React</button><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+'</button></div><div class="reaction-picks" id="game-emoji-picker" hidden>'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
  root.querySelector('.duel')?.append(panel);
  const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-picks');
- toggle.onclick=()=>{picker.hidden=!picker.hidden;toggle.setAttribute('aria-expanded',String(!picker.hidden));};
+ const closePicker=()=>{picker.hidden=true;toggle.setAttribute('aria-expanded','false')};
+ toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening))};
+ panel.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}});
+ // Tapping elsewhere on the game board dismisses the picker without consuming a turn.
+ root.onclick=event=>{if(!panel.contains(event.target))closePicker()};
  const mute=panel.querySelector('.reaction-mute');
  mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute':'Mute';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
  const stage=panel.querySelector('.reaction-stage');
@@ -100,7 +104,7 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
   const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
   if(onReaction?.({emoji})===false){reactionText(panel,'Wait a moment before sending another reaction.');return}
   reactionText(panel,label+' · '+comment);
-  picker.hidden=true;toggle.setAttribute('aria-expanded','false');
+  closePicker();
   const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
   setTimeout(()=>sticker.remove(),1200);
  });
