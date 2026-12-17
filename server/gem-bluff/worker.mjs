@@ -28,7 +28,7 @@ export class GemBluffRoom extends DurableObject{
    if(m.type==='sync'){this.send(w,this.room.snapshot(a.seat,this.connected()));return}
    if(m.type==='reaction'){
     const d=this.room.data;
-    if(!d.match||d.match.phase!=='reveal'||m.epoch!==d.epoch||m.round!==d.match.round||!this.connected().every(Boolean))return;
+    if(!d.match||!['playing','reveal'].includes(d.match.phase)||m.epoch!==d.epoch||m.round!==d.match.round||!this.connected().every(Boolean))return;
     if(now-(a.lastReaction??0)<750)return;
     const emoji=typeof m.emoji==='string'&&['🎉','😮','👏','🔥','😂','😭','😏','💎','👀','💀'].includes(m.emoji)?m.emoji:null;
     const comment=typeof m.comment==='string'&&m.comment.length<=120?m.comment.trim():'';
