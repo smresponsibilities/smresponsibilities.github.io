@@ -61,14 +61,23 @@ try{
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
  await turn(a);
  // Reactions must relay during live play, without spending a turn or exposing a tower.
+ assert.equal(await a.page.locator('.reaction-toggle').getAttribute('aria-expanded'),'false');
+ assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
+ await a.page.locator('.reaction-toggle').click();
+ assert.equal(await a.page.locator('#game-emoji-picker').isVisible(),true);
  assert.equal(await a.page.locator('.reactions-in-game [data-reaction]').count(),10);
  assert.equal(await b.page.locator('.reactions-in-game [data-reaction]').count(),10);
  const beforeReactionTurn=a.frames.filter(f=>f.type==='delta').length;
  await a.page.getByRole('button',{name:'Throw party popper'}).click();
+ assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await b.page.waitForFunction(()=>document.querySelector('.reactions-in-game .reaction-message')?.textContent.includes('Rival · 🎉'));
  assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
  assert.equal(a.frames.filter(f=>f.type==='delta').length,beforeReactionTurn,'Emoji must not advance a turn');
  assert.equal(await b.page.locator('#opponent .bead').count(),0);
+ await b.page.locator('.reaction-mute').click();
+ assert.equal(await b.page.locator('.reaction-mute').getAttribute('aria-pressed'),'true');
+ await b.page.locator('.reaction-mute').click();
+ assert.equal(await b.page.locator('.reaction-mute').getAttribute('aria-pressed'),'false');
  await a.page.setViewportSize({width:320,height:568});
  assert.equal(await a.page.evaluate(()=>document.documentElement.scrollWidth),320,'The private tower must fit beside a narrow viewport’s play controls');
  await a.page.setViewportSize({width:390,height:844});
