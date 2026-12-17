@@ -926,3 +926,12 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 .reactions-in-game { grid-column: 1 / -1; margin-top: 2px; }
 .reactions-in-game .reaction-picks { margin-bottom: 0; }
 .reactions-in-game .reaction-message:not(:empty) { margin-top: 10px; }
+
+/* Keep reactions compact and out of the play controls until requested. */
+.reactions-in-game { padding: 8px 12px; }
+.reactions-in-game .reaction-toolbar { display: flex; align-items: center; gap: 8px; }
+.reactions-in-game .reaction-toggle { min-height: 44px; min-width: 92px; border-radius: 10px; }
+.reactions-in-game .reaction-mute { min-height: 44px; margin-left: auto; font-size: 13px; }
+.reactions-in-game .reaction-picks[hidden] { display: none; }
+.reactions-in-game .reaction-picks { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.reactions-in-game .reaction-stage { overflow: hidden; }
