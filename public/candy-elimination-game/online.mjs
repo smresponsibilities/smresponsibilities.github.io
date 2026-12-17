@@ -78,7 +78,7 @@ export function online({screen,options,custom,onExit,initialAction=null,initialR
  function command(type,extra={}){if(pending!==null||!state||socket?.readyState!==1||!state.connected.every(Boolean))return;pending=state.seq+1;socket.send(JSON.stringify({type,epoch:state.epoch,round:state.game.round,seq:pending,...extra}));clearTimeout(deadline);deadline=setTimeout(()=>socket?.close(),8000);render()}
  function sendReaction(payload){
   const now=Date.now();
-  if(socket?.readyState!==1||now-lastReaction<850||!['playing','reveal'].includes(state?.game.phase)||!state.connected.every(Boolean))return false;
+  if(socket?.readyState!==1||now-lastReaction<3100||!['playing','reveal'].includes(state?.game.phase)||!state.connected.every(Boolean))return false;
   lastReaction=now;
   socket.send(JSON.stringify({type:'reaction',epoch:state.epoch,round:state.game.round,...payload}));
   return true;
