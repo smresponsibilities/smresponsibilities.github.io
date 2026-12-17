@@ -82,11 +82,13 @@ Merged #188 at `f4a85892819f6813543c4017e49baa7d1f2807be`.
 
 - Merge: `c75862ca2461a019c6c6dfd2e0cd2ce4e564a41b`. [Production Pages deploy and live Pour Duel two-browser check](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50049062938) passed.
 - Production checks (2026-12-17 UTC): sitemap has 100 URLs and zero duplicates; Day 1200 displays 1,970 LeetCode questions; `llms.txt` includes the new hubs, tools and games. Both Worker health endpoints returned HTTP 200.
-- Gem Bluff physical two-phone acceptance and any indexing or promotion remain separate gates. No IndexNow or Search Console submission was performed.
+- Gem Bluff physical two-phone acceptance and indexing were tracked separately from this deployment; see the launch evidence below.
 
 ### SEO-07 — partial launch evidence (2026-12-17)
 
 - Pour Duel: owner-published [Foundplay listing](https://foundplay.io/games/fill-the-cup-game-for-2-players-online-pour-duel), independently verified live by exact play-URL lookup. Foundplay recorded publication at 12:32:35 UTC. Do not resubmit.
 - Private offline ZIP review candidates for both games built from `c75862c`; narrow-viewport Firefox smoke tests started Gem Bluff solo/pass-and-play and Pour Duel's first pour, with no failed loads, page errors, external requests, or WebSockets. These are not publisher embed tests or physical-device acceptance. Subsequently, Pour Duel alone was uploaded to an owner-only itch.io draft.
 - Pour Duel itch.io draft (2026-12-17 UTC): desktop browser embed loaded the 844,354-byte offline ZIP, SHA-256 `03ae99fa95f664b571baa330d049d5533cf19e659d61f0ea7bf21245c4490a07`. A complete three-round match verified private handoff, reveal after both confirm, overflow losing to a valid pour, the final winner and reset via Play Again. The cover derives from the existing gameplay social card; generated watercolor artwork was disclosed. This is a draft, not a public listing or physical mobile test.
-- Gem Bluff's full two-phone acceptance remains unconfirmed. IndexNow, Search Console requests and Gem Bluff promotion remain held; no Worker action. Do not treat this partial milestone as completion of SEO-07.
+- Gem Bluff: Shivam confirmed the physical two-phone test passed on December 17 at 18:29 IST. The [automated live Worker verification](https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/49952501306/job/153967617018) had also passed. No Worker redeploy.
+- IndexNow: one POST at 2026-12-17T13:00:57Z returned HTTP 200 for exactly 100 unique canonical URLs. The live sitemap matched both local builds and the published key file matched. Receipt confirms delivery, not indexing. Do not resend this batch.
+- Search Console and the remaining directory/community submissions are tracked separately; they are not implied by the IndexNow response.
