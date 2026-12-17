@@ -37,3 +37,39 @@ failure({ LEGACY_ACCOUNT: legacy.LEGACY_ACCOUNT, USE_LEGACY_CREDENTIALS: 'true' 
 failure({ ...legacy, LEGACY_ACCOUNT: 'bad', USE_LEGACY_CREDENTIALS: 'true' }, /account ID is malformed/);
 failure({ ...dedicated, EXPECTED_VERSION: 'bad' }, /not a lowercase UUID/);
 console.log('PASS 10 workflow credential preflight cases without network or real secrets');
+
+const verifyJob = workflow.split('  gem-bluff-verify-only:')[1];
+assert.match(verifyJob, /github.ref == 'refs\/heads\/main' && inputs.verify_only/);
+assert.doesNotMatch(verifyJob, /secrets\.|wrangler|environment:/);
+assert.match(workflow, /github.ref == 'refs\/heads\/main' && !inputs.verify_only/);
+assert.match(task, /\$account_api\/workers\/subdomain[\s\S]*?\[\[ "\$subdomain" = peetal \]\][\s\S]*?wrangler@.* deploy/);
+const smokePath = new URL('../scripts/verify-gem-bluff-public.sh', import.meta.url).pathname;
+const mock = `
+  curl() { printf '%s' "$STATUS"; }
+  openssl() { echo fake-key; }
+  sleep() { tries=$((tries+1)); printf 'wait:%s\\n' "$1"; }
+  timeout() {
+    [[ "$*" = "75s node scripts/test-gem-bluff-public-worker.mjs" ]] || return 192
+    printf 'attempt:%s\\n' "$tries"
+    [[ "$tries" -ge "$PASS_AT" ]]
+  }
+  tries=0
+  source "$1"
+`;
+for (const [verifyOnly, status, passAt, expectedWaits, expectedExit] of [
+  [false, '403', 1, [0], 0],
+  [false, '403', 3, [0, 15, 30], 0],
+  [false, '403', 5, [0, 15, 30, 45], 1],
+  [true, '403', 2, [0], 1],
+  [true, '403', 1, [0], 0],
+  [false, '101', 1, [], 1],
+]) {
+  const checked = spawnSync('bash', ['-c', mock, 'stub', smokePath], {
+    encoding: 'utf8', env: { PATH: process.env.PATH, VERIFY_ONLY: String(verifyOnly),
+      STATUS: status, PASS_AT: String(passAt) },
+  });
+  assert.equal(checked.status, expectedExit, checked.stdout + checked.stderr);
+  assert.deepEqual([...checked.stdout.matchAll(/^wait:(\d+)$/gm)].map(m=>Number(m[1])), expectedWaits);
+  assert.equal([...checked.stdout.matchAll(/^attempt:/gm)].length, expectedWaits.length);
+}
+console.log('PASS 6 public gate cases with mocked HTTP, sleeps, and worker probes');
