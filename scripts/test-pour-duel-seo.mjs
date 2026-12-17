@@ -10,7 +10,13 @@ test('built playable route has exactly one canonical and coherent social metadat
   assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url]);
   assert.equal((html.match(/<h1\b/g)||[]).length,1);
   assert.match(html,/<meta property="og:url" content="https:\/\/shivammahajan\.com\/water-pouring-game\/">/);
-  assert.doesNotMatch(html,/BreadcrumbList|aria-label="Breadcrumb|<meta[^>]*robots[^>]*noindex/i);
+  assert.doesNotMatch(html,/aria-label="Breadcrumb|<meta[^>]*robots[^>]*noindex/i);
+  const breadcrumb = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).flatMap(node => node['@graph'] ?? [node])
+    .find(node => node['@type'] === 'BreadcrumbList');
+  assert.deepEqual(breadcrumb?.itemListElement.map(item => item.item), [
+    'https://shivammahajan.com/', 'https://shivammahajan.com/games/', url,
+  ]);
   for(const key of ['og:image','og:title','og:description']) assert.ok(html.includes('property="'+key+'"'));
   const image=html.match(/<meta property="og:image" content="([^"]+)"/)[1];
   assert.ok(existsSync('dist'+new URL(image).pathname));
@@ -89,7 +95,7 @@ test('actual game sharing preview and schema point to a valid 1200x630 PNG',()=>
  assert.equal(page.name,title);assert.equal(page.description,game.description);assert.equal(page.primaryImageOfPage.url,game.image);
  assert.deepEqual(game['@type'],['VideoGame','WebApplication','SoftwareApplication']);assert.ok(!game.aggregateRating);
  const sitemap=readFileSync('dist/sitemap-0.xml','utf8'),entry=sitemap.match(/<url>\s*<loc>https:\/\/shivammahajan\.com\/water-pouring-game\/<\/loc>[\s\S]*?<\/url>/)?.[0];
- assert.ok(entry);assert.match(entry,/<lastmod>2026-12-16(?:T[^<]+)?<\/lastmod>/);
+ assert.ok(entry);assert.match(entry,/<lastmod>2026-12-17(?:T[^<]+)?<\/lastmod>/);
  for(const path of ['dist/index.html','dist/projects/index.html'])assert.match(readFileSync(path,'utf8'),/href="\/water-pouring-game\/"[^>]*>Pour Duel — 2-Player Fill the Cup Game<\/a>/);
  assert.ok(html.includes('Can we play without downloading an app or creating an account?'));
 });

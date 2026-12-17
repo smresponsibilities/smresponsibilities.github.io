@@ -9,6 +9,18 @@ const milestoneDays = new Set(editorial.milestones.map(({ day }) => day));
 const hiringPaths = new Set(hiringProfiles.map(hiringProfilePath));
 const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
+// Recorded material page updates, never the current build timestamp.
+const materialUpdates = new Map([
+  ...[
+    '/games/', '/tools/', '/postie/', '/productivity-caller-simulator/',
+    '/candy-elimination-game/', '/water-pouring-game/',
+    '/linkedin-business-card-animation/', '/wordle-simulator/', '/bouquet/',
+    '/clickless/', '/clickless/install/', '/clickless/how-to-control-mouse-with-keyboard-on-windows/',
+    '/clickless/warpd-alternative-for-windows/', '/clickless/mouseless-alternative/',
+    '/blog/candy-elimination-probability/',
+  ].map(route => [route, '2026-12-17']),
+]);
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://shivammahajan.com',
@@ -17,13 +29,8 @@ export default defineConfig({
     sitemap({
       customPages: ['https://shivammahajan.com/postie/', 'https://shivammahajan.com/productivity-caller-simulator/', 'https://shivammahajan.com/candy-elimination-game/', 'https://shivammahajan.com/water-pouring-game/', 'https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/', 'https://shivammahajan.com/clickless/warpd-alternative-for-windows/', 'https://shivammahajan.com/clickless/install/', 'https://shivammahajan.com/clickless/mouseless-alternative/', 'https://shivammahajan.com/bouquet/', 'https://shivammahajan.com/wordle-simulator/'],
       serialize(item) {
-        if (new URL(item.url).pathname === '/bouquet/') return { ...item, lastmod: '2026-12-17' };
-        if (new URL(item.url).pathname === '/candy-elimination-game/') return { ...item, lastmod: '2026-12-16' };
-        // Update only when the game content or structured data changes materially.
-        if (new URL(item.url).pathname === '/water-pouring-game/') {
-          return { ...item, lastmod: '2026-12-16' };
-        }
-        return item;
+        const lastmod = materialUpdates.get(new URL(item.url).pathname);
+        return lastmod ? { ...item, lastmod } : item;
       },
       filter: (page) => {
         const pathname = new URL(page).pathname;

@@ -3,6 +3,7 @@ import '../styles/global.css';
 import CollapsibleBanners from '../components/CollapsibleBanners.astro';
 import CardFinishes from '../components/CardFinishes.astro';
 import SiteDrawer from '../components/SiteDrawer.astro';
+import { enrichPageGraph, socialAsset } from '../utils/seo-head.mjs';
 
 interface Props {
   title: string;
@@ -32,6 +33,7 @@ const {
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
 const socialImage = new URL(image, site).href;
+const social = !noindex ? socialAsset(socialImage, imageAlt) : { dimensions: null, alt: imageAlt };
 const accentStyle = accentTypes?.length
   ? `--accent: var(--t-${accentTypes[0]}); --accent-2: var(--t-${accentTypes[1] ?? accentTypes[0]});`
   : undefined;
@@ -41,7 +43,7 @@ const websiteNode = {
   '@id': 'https://shivammahajan.com/#website',
   url: 'https://shivammahajan.com/',
   name: "SM'S DEX",
-  description: 'Shivam Mahajan — Software Developer Portfolio and 2,002 Days of Code Journal',
+  description: 'Shivam Mahajan — Software Developer Portfolio and Days of Code Journal',
   inLanguage: 'en-IN',
 };
 
@@ -53,10 +55,6 @@ const personNode = {
   url: 'https://shivammahajan.com/',
   image: 'https://shivammahajan.com/peony-gold-1200x630.png',
   jobTitle: 'Software Developer',
-  worksFor: {
-    name: 'Morgan Stanley',
-    sameAs: 'https://www.wikidata.org/wiki/Q219585',
-  },
   sameAs: [
     'https://www.wikidata.org/wiki/Q141734464',
     'https://orcid.org/0009-0009-4574-3338',
@@ -103,6 +101,12 @@ if (structuredData && typeof structuredData === 'object' && Array.isArray(struct
     '@graph': [websiteNode, personNode],
   };
 }
+if (!noindex) normalizedStructuredData = enrichPageGraph(normalizedStructuredData, { canonical, title, image: socialImage });
+const articleTypes = new Set(['Article', 'BlogPosting', 'TechArticle']);
+const isEditorial = normalizedStructuredData['@graph'].some(
+  (node) => [node['@type']].flat().some((type) => articleTypes.has(type)),
+);
+const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' : 'website';
 ---
 
 <!doctype html>
@@ -159,25 +163,27 @@ if (structuredData && typeof structuredData === 'object' && Array.isArray(struct
     </script>
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="keywords" content="Shivam Mahajan, resume, cv, software developer, data engineer, Python, Morgan Stanley" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="author" content="Shivam Mahajan" />
     {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Shivam Mahajan — Days of Code RSS" href="/blog/rss.xml" />
     {Astro.url.pathname === '/' && <link rel="alternate" type="text/markdown" href="/index.html.md" title="Markdown version" />}
-    <meta property="og:type" content={Astro.url.pathname === '/' ? 'profile' : 'website'} />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="SM'S DEX" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={socialImage} />
-    <meta property="og:image:alt" content={imageAlt} />
+    {social.dimensions && <meta property="og:image:width" content={String(social.dimensions[0])} />}
+    {social.dimensions && <meta property="og:image:height" content={String(social.dimensions[1])} />}
+    <meta property="og:image:alt" content={social.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage} />
-    <meta name="twitter:image:alt" content={imageAlt} />
+    <meta name="twitter:image:alt" content={social.alt} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
