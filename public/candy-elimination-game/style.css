@@ -921,3 +921,8 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 }
 .finish.win .result-banner { background: url("./assets/tabletop-victory.webp") right 12px top 12px / 28px 28px no-repeat, #353535; }
 .finish.win .result-banner .eyebrow { padding-inline-end: 32px; }
+
+/* Emoji reactions are available on both players' screens during live turns. */
+.reactions-in-game { grid-column: 1 / -1; margin-top: 2px; }
+.reactions-in-game .reaction-picks { margin-bottom: 0; }
+.reactions-in-game .reaction-message:not(:empty) { margin-top: 10px; }
