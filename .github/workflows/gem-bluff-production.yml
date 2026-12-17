@@ -2,6 +2,11 @@ name: Deploy Gem Bluff Worker only
 on:
   workflow_dispatch:
     inputs:
+      verify_only:
+        description: Verify the currently serving public Worker without deploying or using Cloudflare credentials
+        required: false
+        default: false
+        type: boolean
       current_version:
         description: Optional expected live Gem Bluff version UUID (normally leave blank)
         required: false
@@ -18,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   gem-bluff-production:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && !inputs.verify_only
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: gem-bluff-production
@@ -77,7 +82,11 @@ jobs:
           [[ -z "$EXPECTED_VERSION" || "$EXPECTED_VERSION" =~ $uuid ]] || die "The optional expected version is not a lowercase UUID."
           gem=https://gem-bluff-rooms.peetal.workers.dev/health
           pour=https://pour-duel-rooms.peetal.workers.dev/health
-          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/gem-bluff-rooms"
+          account_api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID"
+          api="$account_api/workers/scripts/gem-bluff-rooms"
+          subdomain=$(curl --fail --silent --show-error --max-time 15 --retry 2 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$account_api/workers/subdomain" |
+            jq -er 'select(.success == true) | .result.subdomain | strings') || die "Cannot confirm the configured account owns the target Workers subdomain. No deployment was attempted."
+          [[ "$subdomain" = peetal ]] || die "The configured account does not own the target peetal Workers subdomain. No deployment was attempted."
           health() {
             curl --fail --silent --show-error --max-time 15 --retry 2 "$1" | jq -ceS 'select(.ok == true)'
           }
@@ -102,12 +111,20 @@ jobs:
           jq -e '.protocol == 1' <<< "$gem_after" >/dev/null
           test "$pour_before" = "$pour_after"
       - name: Check public WebSocket rules, reactions, and reconnect
-        shell: bash
-        run: |
-          code="$(curl --silent --show-error --max-time 15 -o /dev/null -w '%{http_code}' --http1.1 \
-            -H 'Origin: https://example.invalid' -H 'Connection: Upgrade' -H 'Upgrade: websocket' \
-            -H 'Sec-WebSocket-Version: 13' -H "Sec-WebSocket-Key: $(openssl rand -base64 16)" \
-            https://gem-bluff-rooms.peetal.workers.dev/room/ORIGINCHEK)"
-          test "$code" = 403
-          node scripts/test-gem-bluff-public-worker.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-          echo 'Physical two-phone acceptance is still required before indexing.' >> "$GITHUB_STEP_SUMMARY"
+        run: bash scripts/verify-gem-bluff-public.sh
+  gem-bluff-verify-only:
+    if: github.ref == 'refs/heads/main' && inputs.verify_only
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+      - name: Verify the currently serving public Worker
+        env:
+          VERIFY_ONLY: 'true'
+        run: bash scripts/verify-gem-bluff-public.sh
