@@ -71,10 +71,11 @@ try{
  await a.page.locator('.callheading h2').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await a.page.locator('.reaction-toggle').click();
- assert.equal(await a.page.locator('.reactions-in-game [data-reaction]').count(),10);
- assert.equal(await b.page.locator('.reactions-in-game [data-reaction]').count(),10);
+ assert.equal(await a.page.locator('#game-emoji-picker [data-reaction]').count(),10);
+ assert.equal(await a.page.locator('.reaction-quick [data-reaction]').count(),4);
+ assert.equal(await b.page.locator('#game-emoji-picker [data-reaction]').count(),10);
  const beforeReactionTurn=a.frames.filter(f=>f.type==='delta').length;
- await a.page.getByRole('button',{name:'Throw party popper'}).click();
+ await a.page.locator('.reaction-quick [data-reaction="0"]').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await b.page.waitForFunction(()=>document.querySelector('.reactions-in-game .reaction-message')?.textContent.includes('Rival · 🎉'));
  assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
