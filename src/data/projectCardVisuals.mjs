@@ -60,7 +60,7 @@ export function buildProjectVisuals(root = process.cwd()) {
   images.set(clicklessNative, readFileSync(join(root, 'docs/project-card-review/fresh-captures', clicklessNative)));
   if (Object.keys(cards).length !== 15) throw new Error('Expected 15 project cards');
   const gemArt='016-gem-bluff.png';images.set(gemArt,readFileSync(join(root,'public/candy-elimination-game/assets/og-gem-bluff.png')));const gemSrc='/projects/card-visuals/'+gemArt;
-  cards['Gem Bluff']={number:'016',art:'<figure class="dex-preview"><a class="project-image-original" href="'+gemSrc+'" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution Gem Bluff artwork"><img src="'+gemSrc+'" alt="Gem Bluff candy towers separated by a wooden divider" loading="lazy" decoding="async"></a><figcaption>Original photo-derived social artwork · secret color elimination game</figcaption></figure>'};
+  cards['Gem Bluff']={number:'016',art:'<figure class="dex-preview"><a class="project-image-original" href="'+gemSrc+'" target="_blank" rel="noopener noreferrer" aria-label="Open original-resolution Gem Bluff artwork"><img src="'+gemSrc+'" alt="Gem Bluff practice board with two blue targets among the colored gems" loading="lazy" decoding="async"></a><figcaption>Browser capture · Gem Bluff practice board</figcaption></figure>'};
   return {cards,images};
 }
 export function writeProjectVisuals(root = process.cwd()) {

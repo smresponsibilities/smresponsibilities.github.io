@@ -25,7 +25,7 @@ const folder = 'artifacts/pour-duel/'+engine;
 await mkdir(folder,{recursive:true});
 let browser;const frameEvidence=[];
 try{
- browser=await engines[engine].launch();
+ browser=await engines[engine].launch(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  // Real rAF callback counts, not only draw counts: a stationary private turn must sleep.
  const idleContext=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true});
  try{

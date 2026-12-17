@@ -87,7 +87,9 @@ test('actual game sharing preview and schema point to a valid 1200x630 PNG',()=>
 });
 
  test('search title, page image, sitemap date and descriptive anchors agree',()=>{
- const title='Fill the Cup Game for 2 Players | Pour Duel';
+ const title=process.env.POUR_DUEL_EXPECTED_SOCKET
+   ? 'Fill the Cup Game for 2 Players Online | Pour Duel'
+   : 'Fill the Cup Game for 2 Players | Pour Duel';
  assert.ok(html.includes('<title>'+title+'</title>'));
  for(const [attr,key] of [['property','og:title'],['name','twitter:title']])assert.ok(html.includes('<meta '+attr+'="'+key+'" content="'+title+'">'));
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
