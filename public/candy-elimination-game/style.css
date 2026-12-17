@@ -939,3 +939,12 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 @media (min-width: 761px) {
  .reactions-in-game .reaction-toolbar, .reactions-in-game .reaction-picks, .reactions-in-game .reaction-stage, .reactions-in-game .reaction-message, .reactions-in-game .reaction-live { grid-column: 1 / -1; }
 }
+
+/* Four instant emotes, with the remaining reactions tucked behind More. */
+.reactions-in-game .reaction-quick { display: flex; flex-wrap: wrap; gap: 4px; }
+.reactions-in-game .reaction-quick button { min-width: 44px; min-height: 44px; padding: 4px; border-radius: 10px; font-size: 23px; }
+.reactions-in-game .reaction-toggle { min-width: 64px; }
+@media (max-width: 400px) {
+ .reactions-in-game .reaction-toolbar { flex-wrap: wrap; }
+ .reactions-in-game .reaction-mute { margin-left: auto; }
+}
