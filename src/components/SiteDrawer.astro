@@ -58,6 +58,7 @@ const currentPath = rawPath.replace(/\/$/, '') || '/';
               </div>
             </a>
           </li>
+          <li><a href="/bouquet/" class={`drawer-link ${currentPath.startsWith('/bouquet/') ? 'is-current' : ''}`}><span class="drawer-bullet">▶</span><div class="drawer-item-text"><strong>Digital Bouquet Maker</strong><small>Arrange virtual flowers and share a gift</small></div></a></li>
           <li>
             <a href="/blog/" class={`drawer-link ${currentPath === '/blog' ? 'is-current' : ''}`}>
               <span class="drawer-bullet">▶</span>

@@ -17,6 +17,7 @@ export default defineConfig({
     sitemap({
       customPages: ['https://shivammahajan.com/postie/', 'https://shivammahajan.com/productivity-caller-simulator/', 'https://shivammahajan.com/candy-elimination-game/', 'https://shivammahajan.com/water-pouring-game/', 'https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/', 'https://shivammahajan.com/clickless/warpd-alternative-for-windows/', 'https://shivammahajan.com/clickless/install/', 'https://shivammahajan.com/clickless/mouseless-alternative/', 'https://shivammahajan.com/bouquet/', 'https://shivammahajan.com/wordle-simulator/'],
       serialize(item) {
+        if (new URL(item.url).pathname === '/bouquet/') return { ...item, lastmod: '2026-12-17' };
         if (new URL(item.url).pathname === '/candy-elimination-game/') return { ...item, lastmod: '2026-12-16' };
         // Update only when the game content or structured data changes materially.
         if (new URL(item.url).pathname === '/water-pouring-game/') {
