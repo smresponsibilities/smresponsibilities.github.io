@@ -5,22 +5,6 @@ const structuredData = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'SoftwareApplication',
-      '@id': 'https://shivammahajan.com/projects/flight-sun-tracker/#software',
-      name: 'Flight Sun Tracker',
-      operatingSystem: 'Web Browser',
-      applicationCategory: 'TravelApplication',
-      programmingLanguage: ['TypeScript'],
-      author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
-      description: 'A flight sunlight estimator using TypeScript, SunCalc and great-circle routes to compare the left and right sides of an aircraft.',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/OnlineOnly'
-      }
-    },
-    {
       '@type': 'TechArticle',
       '@id': 'https://shivammahajan.com/projects/flight-sun-tracker/#article',
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
@@ -30,6 +14,7 @@ const structuredData = {
       publisher: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
       url: 'https://shivammahajan.com/projects/flight-sun-tracker/',
       about: [
+        { '@id': 'https://shivammahajan.com/flight-sun-tracker/#app' },
         { '@type': 'Thing', name: 'Aviation Mathematics' },
         { '@type': 'Thing', name: 'TypeScript' },
         { '@type': 'Thing', name: 'SunCalc' },
@@ -49,14 +34,14 @@ const structuredData = {
 };
 ---
 <EditorialShell 
-  title="Flight Sun Tracker — Aircraft Seat Sun & Shade Calculator"
-  description="Calculate sun position, glare and seat shade along any flight route. Interactive great-circle aviation solar calculator built by Shivam Mahajan."
+  title="Flight Sun Tracker Case Study — Solar Geometry and Rendering"
+  description="See how Flight Sun Tracker computes solar position and aircraft heading. Compare the original TypeScript globe app with the lighter browser calculator."
   eyebrow="Move 006 / Aviation Math" 
-  heading="Flight Sun Tracker" 
-  intro="Estimate which side of a plane faces the sun using the route, departure date, time and flight duration. Compare shade and scenic sunlight preferences."
+  heading="Flight Sun Tracker architecture" 
+  intro="How the original Next.js globe app models flight sunlight, and what its smaller on-domain calculator changes."
   structuredData={structuredData}
 >
-  <a slot="actions" href="https://flight-sun-tracker-shivam-mahajans-projects.vercel.app" target="_blank" rel="noopener noreferrer">Launch Live App ↗</a>
+  <a slot="actions" href="/flight-sun-tracker/">Open the seat-side calculator</a>
   <a slot="actions" href="https://github.com/smresponsibilities/flight-sun-tracker" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>
   <a slot="actions" href="/projects/">Back to Projects</a>
   <a slot="actions" href="/resume/">View Resume</a>
@@ -103,23 +88,18 @@ const structuredData = {
   </div>
 
   <section>
-    <h2>How to check sunlight on a flight</h2>
-    <p>To check sunlight on a commercial flight, enter the departure and arrival airport IATA codes, flight date, and departure time. The flight sun tracker calculates the great-circle geodesic trajectory and solar azimuth angles to determine whether the left (port) or right (starboard) side receives direct sunlight, glare, or golden hour views throughout the journey.</p>
-    <ol>
-      <li>Open the live app and select <strong>Configure route</strong>.</li>
-      <li>Select the departure and arrival airports, departure date and time, and estimated air duration.</li>
-      <li>Compute the route, then choose <strong>Avoid sun glare</strong> or <strong>Scenic sun &amp; golden hour</strong>.</li>
-      <li>Compare the recommended side, solar events and timeline. Confirm the time zone used for the departure input before comparing against a ticket.</li>
-    </ol>
+    <h2>The browser calculator and the original globe app</h2>
+    <p>The <a href="/flight-sun-tracker/">on-domain calculator</a> runs a smaller version of the model without a server request. Pick a departure and arrival code, enter the departure in UTC and a duration in minutes, then compare the two sides of the aircraft.</p>
+    <p>The original Next.js project includes selectable 3D globes, Earth textures, time-zone helpers and an API. The on-domain calculator instead uses an original schematic SVG, fixed-minute sampling and a bundled airport menu. It does not offer the original globe, live flight/airport data, or API endpoints.</p>
     <figure>
-      <img src="/projects/flight-sun-tracker/app-preview.png" alt="Flight Sun Tracker showing JFK to London, the seat-side verdict, route globe and cabin sunlight display" width="1280" height="1000" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px" />
-      <figcaption>Live interface captured on 24 October 2026. This preview uses the app's displayed route; the fixed API example below uses a separate, explicit UTC departure.</figcaption>
+      <img src="/flight-sun-tracker/og-flight-sun-tracker-1200x630.jpg" alt="The on-domain Flight Sun Tracker with its JFK to London route diagram and light timeline" width="1200" height="630" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px" />
+      <figcaption>Browser capture of the on-domain calculator. The historical API example below was a separate run of the original Next.js app.</figcaption>
     </figure>
   </section>
 
   <section>
     <h2>Worked example: JFK to London Heathrow</h2>
-    <p>A request to the live recommendation endpoint was checked on 24 October 2026 using these inputs:</p>
+    <p>A request to the original recommendation endpoint was checked on 24 October 2026 using these inputs:</p>
     <table class="comparison-table">
       <thead><tr><th scope="col">Input</th><th scope="col">Value</th></tr></thead>
       <tbody>
@@ -141,7 +121,7 @@ const structuredData = {
       <li>Weather, window geometry, wing obstruction and cabin shades are not guarantees provided by the model.</li>
       <li>Five-minute sampling limits event-time precision. Confidence labels are app heuristics, not independently calibrated probabilities.</li>
       <li>There is no universal sunny side for eastbound or westbound travel. Route, latitude, season and departure time matter.</li>
-      <li>The live endpoint accepts a limited date range. The dated example records a verified result; it is not a permanently valid booking input.</li>
+      <li>The original endpoint had a limited date range. The dated example records that run; the on-domain demo has its own explicitly labeled UTC example.</li>
     </ul>
   </section>
 
@@ -173,7 +153,7 @@ const structuredData = {
     <h2>Source Code &amp; Verification</h2>
     <p>The code is fully open-source and maintained on GitHub. Explore the repository and implementation details:</p>
     <ul>
-      <li><strong>Live Interactive Application:</strong> <a href="https://flight-sun-tracker-shivam-mahajans-projects.vercel.app" target="_blank" rel="noopener noreferrer">flight-sun-tracker-shivam-mahajans-projects.vercel.app ↗</a></li>
+      <li><strong>Live Interactive Application:</strong> <a href="/flight-sun-tracker/">Flight Sun Tracker on this site</a></li>
       <li><strong>GitHub Repository:</strong> <a href="https://github.com/smresponsibilities/flight-sun-tracker" target="_blank" rel="noopener noreferrer">Flight Sun Tracker source on GitHub ↗</a></li>
       <li><strong>Author Portfolio:</strong> <a href="/">Return to Shivam Mahajan's Portfolio</a></li>
       <li><strong>Full Projects Catalog:</strong> <a href="/projects/">Explore All Software Projects</a></li>

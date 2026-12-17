@@ -12,8 +12,8 @@ const read = path => readFileSync(path, 'utf8');
 const xml = read('dist/sitemap-0.xml');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const urlSet = new Set(urls);
-assert.equal(urls.length,143);
-assert.equal(urlSet.size,143,'no duplicate canonicals');
+assert.equal(urls.length,144);
+assert.equal(urlSet.size,144,'no duplicate canonicals');
 assert.ok(existsSync('dist/rss.xml'),'site RSS feed exists');
 assert.match(read('dist/rss.xml'),/<rss\b/);
 const metaTags = html => [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(
@@ -109,7 +109,7 @@ for (const url of urls) {
     }
   }
 }
-assert.equal(breadcrumbs,142);
+assert.equal(breadcrumbs,143);
 assert.equal(callerReleaseExceptions,1);
 assert.ok(articles>=60 && apps>=12);
 const comparison = read('dist/projects/productivity-caller-vs-alternatives/index.html');
