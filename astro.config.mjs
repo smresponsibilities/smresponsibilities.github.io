@@ -35,6 +35,8 @@ export default defineConfig({
       filter: (page) => {
         const pathname = new URL(page).pathname;
         if (hiringPaths.has(pathname) || pathname === hiringGuidePath) return false;
+        // Month views remain available for browsing; chapter archives are the indexed view.
+        if (pathname.startsWith('/blog/month/')) return false;
         const dailyRoute = pathname.match(/^\/blog\/day-(\d+)\/?$/);
         if (dailyRoute && !milestoneDays.has(Number(dailyRoute[1]))) return false;
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed

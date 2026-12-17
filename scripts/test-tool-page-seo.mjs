@@ -14,7 +14,7 @@ const apps = [
   ['bouquet', ['class="controls"', 'id="gift-view"'], true],
 ];
 const sitemap = [...readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-assert.equal(sitemap.length,144);
+assert.equal(sitemap.length,100);
 assert.equal(new Set(sitemap).size,sitemap.length);
 for (const [slug, selectors, compressed] of apps) {
   const path = '/' + slug + '/';
@@ -73,4 +73,4 @@ const games = readHtml('/games/');
 assert.match(games,/iPhone or Android browser/);
 assert.match(games,/voice or video call/);
 assert.match(games,/No download or sign-up/);
-console.log('Tools: 6 free app schemas, 4 compressed previews, reciprocal links, snippet boundaries and 144 unique URLs.');
+console.log('Tools: 6 free app schemas, 4 compressed previews, reciprocal links, snippet boundaries and 100 unique URLs.');

@@ -56,11 +56,12 @@ const hiringVariantRoutes = ['bengaluru', 'india'].flatMap(market =>
   ['backend', 'data', 'software'].map(role => `/blog/best-${role}-engineer-in-${market}/`));
 const hiringVariantFiles = new Set(hiringVariantRoutes.map(route =>
   path.join(distDir, route.slice(1), 'index.html')));
+const isMonthlyArchive = rel => /^blog\/month\/\d{4}-\d{2}\/index\.html$/.test(rel);
 const milestoneDays = new Set(JSON.parse(fs.readFileSync('src/data/timeline-editorial.json', 'utf8')).milestones.map(({ day }) => day));
 const indexableHtmlFiles = publicHtmlFiles.filter(file => {
   if (hiringVariantFiles.has(file)) return false;
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
-  if (rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  if (isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
   const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
   return !day || milestoneDays.has(Number(day[1]));
 });
@@ -74,6 +75,17 @@ test('Hiring variants are noindex and absent from XML, including the work-sample
     assert.ok(!sitemap.includes(`<loc>${site}${route}</loc>`), route);
   }
   assert.ok(!sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
+});
+
+test('Monthly archives remain browsable but noindex and absent from the sitemap', () => {
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+  const archives = publicHtmlFiles.filter(file => isMonthlyArchive(path.relative(distDir, file).replaceAll(path.sep, '/')));
+  assert.equal(archives.length, 44);
+  for (const archive of archives) {
+    const html = fs.readFileSync(archive, 'utf8');
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, archive);
+  }
+  assert.doesNotMatch(sitemap, /<loc>[^<]+\/blog\/month\//);
 });
 
 test('Business card animator legacy redirect points only to the new canonical page', () => {

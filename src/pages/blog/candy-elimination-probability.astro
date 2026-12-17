@@ -3,14 +3,18 @@ import EditorialShell from '../../components/EditorialShell.astro';
 const title = 'Candy Elimination Strategy & Math: How Many Gems One Call Clears';
 const description = 'Calculate and simulate first-call outcomes in Gem Bluff, a browser candy elimination game. Compare balanced towers with freely generated towers.';
 const url = new URL(Astro.url.pathname, Astro.site!).href;
+const image = '/candy-elimination-game/assets/og-gem-bluff.png';
+const imageAlt = 'Gem Bluff practice board showing the blue targets in a tower of colored gems';
 const structuredData = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description, url,
   author: { '@id': new URL('/#shivam-mahajan', Astro.site!).href },
+  image: new URL(image, Astro.site!).href,
+  datePublished: '2026-12-17',
 };
 ---
 <EditorialShell title={title} description={description} heading={title}
   intro="In Gem Bluff, imagine a tower with a red gem near the top and another near the bottom. Calling red removes the lower red gem and everything above it. That second red gem can turn a small cut into a near-total clear."
-  eyebrow="Game design" structuredData={structuredData}>
+  eyebrow="Game design" image={image} imageAlt={imageAlt} structuredData={structuredData}>
   <a slot="actions" href="/candy-elimination-game/">Play Gem Bluff</a>
   <p><a href="/games/">More two-player browser games</a></p>
   <section>

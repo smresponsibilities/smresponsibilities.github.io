@@ -1,59 +1,53 @@
 # Shivam Mahajan — SM'S DEX
 
-> SM'S DEX is Shivam Mahajan's interactive software developer portfolio and knowledge engine. It presents his engineering work and progress toward a 2,002-day coding challenge, and hosts a reviewed public developer roster. Current challenge-day and platform-specific problem counts are published on the resume page.
+> SM'S DEX is Shivam Mahajan's interactive software developer portfolio. It links engineering case studies, browser tools and games, and a journal documenting progress toward 2,002 days of code.
 
-For the complete concatenated markdown knowledge base, see [llms-full.txt](https://shivammahajan.com/llms-full.txt).
+[Expanded portfolio guide](https://shivammahajan.com/llms-full.txt) includes engineering case studies and work context.
 
-## Canonical Identity & Knowledge Graph
+## Identity
+
 - **Name**: Shivam Mahajan (also known as smresponsibilities, mahajanshivam)
 - **Role**: Software Developer / Data Engineer
 - **Official Website**: https://shivammahajan.com/
+- **Portfolio person ID**: `https://shivammahajan.com/#shivam-mahajan`
 - **Wikidata**: [Q141734464](https://www.wikidata.org/wiki/Q141734464)
 - **ORCID iD**: [0009-0009-4574-3338](https://orcid.org/0009-0009-4574-3338)
 - **Google Developer Profile**: [Shivam Mahajan](https://me.developers.google.com/u/107207277969180626613)
 - **Kaggle**: [mahajanshivam](https://www.kaggle.com/mahajanshivam)
 - **Hugging Face**: [mahajanshivam](https://huggingface.co/mahajanshivam)
 - **Dev.to**: [shivammahajan](https://dev.to/shivammahajan)
-- **Wikipedia**: [User:Shivammahajan0](https://en.wikipedia.org/wiki/User:Shivammahajan0)
+- **Wikipedia user page**: [User:Shivammahajan0](https://en.wikipedia.org/wiki/User:Shivammahajan0)
 - **Crunchbase**: [Shivam Mahajan](https://www.crunchbase.com/person/shivam-mahajan-38ae)
 - **GitHub**: [smresponsibilities](https://github.com/smresponsibilities)
 - **LinkedIn**: [mahajanshivam](https://www.linkedin.com/in/mahajanshivam/)
+- **Peerlist**: [shivammahajan](https://peerlist.io/shivammahajan)
+- **Product Hunt**: [@shivammahajan](https://www.producthunt.com/@shivammahajan)
 
-## Core Routes
-- [Portfolio Home](https://shivammahajan.com/): Interactive Pokédex device, tech stack, and reviewed public roster.
-- [Resume / CV](https://shivammahajan.com/resume/): Morgan Stanley CIAM apprenticeship (5M+ events, zero row-count tolerance), technical skills, education.
-- [Projects Catalog](https://shivammahajan.com/projects/): Flagship case studies across Kotlin, Astro, ClickHouse, Solidity, and systems tools.
-- [Productivity Caller vs Alternatives](https://shivammahajan.com/projects/productivity-caller-vs-alternatives/): Comparison matrix evaluating phone call alerts vs traditional push notifications and alarm clocks.
-- [Productivity Caller Web Simulator](https://shivammahajan.com/productivity-caller-simulator/): Interactive browser demo testing natural language task parsing and full-screen call takeover.
-- [Flight Sun Tracker](https://shivammahajan.com/projects/flight-sun-tracker/): Aviation mathematics tool calculating solar elevation and window seat shade along great-circle routes.
-- [Chaincode Case Study](https://shivammahajan.com/projects/chaincode/): Web3 AI code originality evaluation engine and Solidity ERC-721 smart contracts. Awarded 3rd of 200+ teams at HackIndia.
-- [Postie API Client](https://shivammahajan.com/projects/postie/): Zero-dependency offline-first REST API workbench in pure vanilla JS with 100% client-side privacy.
-- [Days of Code Journal](https://shivammahajan.com/blog/): 1,250+ daily engineering updates with LeetCode algorithmic solutions.
-- [Interactive Timeline](https://shivammahajan.com/blog/timeline/): Scrollable chronological index with real-time regex search.
-- [Milestones](https://shivammahajan.com/blog/milestones/): Century markers, HackIndia 3rd place award, and algorithmic achievements.
-- [RSS Feed](https://shivammahajan.com/blog/rss.xml): Syndication feed of recent algorithmic logs.
+## Portfolio and journal
 
-## Selected Software & Personal Projects
-- **Productivity Caller**: Native Android reminder app built with Kotlin and Jetpack Compose utilizing scheduled phone calls.
-- **SM'S DEX**: High-performance Pokédex developer portfolio built with Astro and Web Audio API chiptune synthesis.
-- **Flight Sun Tracker**: Solar elevation & passenger window seat shade calculator along great-circle routes in TypeScript and HTML5 Canvas.
-- **ClickHouse Ingestion Tool**: Bidirectional data pipeline connecting ClickHouse OLAP databases and CSV flat files.
-- **[Clickless](https://shivammahajan.com/clickless/)**: Rust keyboard pointer controller with interactive browser practice and native source-build instructions.
-- **[DIYPets](https://shivammahajan.com/diypets/)**: Free desktop pets, local mascot creator and coding-agent MCP integration.
-- **Chaincode**: Web3 coding platform validating code originality with Gemini AI (95%+ accuracy) and minting NFTs. 3rd of 200+ HackIndia teams.
-- **Vedic Hearth**: Artisanal Vedic brassware e-commerce store (vedichearth.com).
-- **BuyPeetal**: Curated 40-region global directory documenting traditional brass craft clusters and metallurgy histories (buypeetal.com).
+- [Portfolio](https://shivammahajan.com/): Interactive Pokédex-themed homepage.
+- [Résumé](https://shivammahajan.com/resume/): Engineering experience, education, and separately tracked LeetCode and Codeforces counts.
+- [Project catalog](https://shivammahajan.com/projects/): Case studies, source repositories, and available demos.
+- [Days of Code journal](https://shivammahajan.com/blog/): Coding notes and standalone engineering guides.
+- [Timeline](https://shivammahajan.com/blog/timeline/): Browse the journal by chapter.
+- [Milestones](https://shivammahajan.com/blog/milestones/): Selected entries from the coding challenge.
+- [How the roster works](https://shivammahajan.com/blog/how-the-sm-dex-roster-works/): How submissions to the public developer roster are reviewed.
+- [Blog RSS](https://shivammahajan.com/blog/rss.xml): Syndication feed for the journal.
 
-## Public Roster & Autonomous Agent API
-Visitors and autonomous AI agents can submit a Pokémon entry to the public developer roster:
-- **Endpoint**: `POST https://api.github.com/repos/smresponsibilities/smresponsibilities.github.io/issues`
-- **Headers**: `Accept: application/vnd.github+json`, `Authorization: Bearer <GITHUB_TOKEN>`
-- **Payload**:
-```json
-{
-  "title": "[DEX] <github_username>",
-  "labels": ["submission"],
-  "body": "### GitHub username\n<username>\n\n### Species\n<species>\n\n### Primary type\n<primaryType>\n\n### Secondary type\n<secondaryType>\n\n### Status\n<status>\n\n### Current employer\n<company>\n\n### Dex entry\n<entry>\n\n### Fact / tip (optional)\n<fact>"
-}
-```
-Validation rules: Valid GitHub username, species (max 24 chars), primary/secondary Pokémon type, status (`Caught` | `Released` | `Uncaught`), company (if caught), dex entry (max 150 chars).
+## Browser tools
+
+- [Tools hub](https://shivammahajan.com/tools/): Seven free browser tools and demos.
+- [Flight Sun Tracker](https://shivammahajan.com/flight-sun-tracker/): Estimate which side of a plane gets more sun for an airport pair, UTC departure, and flight duration.
+- [Postie](https://shivammahajan.com/postie/): Send HTTP requests directly from the browser and keep local history. The target API must permit the request under browser CORS rules.
+- [Phone Call Reminder Simulator](https://shivammahajan.com/productivity-caller-simulator/): Try a simulated reminder call; the demo does not place calls.
+- [Digital Bouquet Maker](https://shivammahajan.com/bouquet/): Arrange illustrated flowers, add a note, and export or share a virtual bouquet.
+- [LinkedIn Business Card Animator](https://shivammahajan.com/linkedin-business-card-animation/): Turn front and back images into a rotating GIF or video.
+- [Terminal Wordle Simulator](https://shivammahajan.com/wordle-simulator/): Play a browser simulator and inspect the C99 game's function flow, letter matching, and dictionary lookup.
+- [Clickless Browser Lab](https://shivammahajan.com/clickless/): Practice keyboard pointer navigation in a simulated desktop.
+
+## Browser games
+
+- [Games hub](https://shivammahajan.com/games/): Two-player browser games for one device or private online rooms.
+- [Gem Bluff](https://shivammahajan.com/candy-elimination-game/): Build a hidden gem tower and call colors. A hit removes the lowest matching gem and everything above it; play solo, locally, or in an online room.
+- [Pour Duel](https://shivammahajan.com/water-pouring-game/): Pour in private turns and try to stop closest to the rim without spilling. The hosted game offers local pass-and-play and private online rooms.
+- [Candy Elimination Strategy and Math](https://shivammahajan.com/blog/candy-elimination-probability/): Worked probabilities and a simulation for Gem Bluff's first color call.

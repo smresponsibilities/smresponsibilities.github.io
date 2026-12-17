@@ -177,7 +177,7 @@ int hashfunction2(char* word) &#123;
     return (hashValue % SECOND_HASH);
 &#125;</code></pre>
     <p>
-      Dictionary membership verification executes in constant $O(1)$ time, enabling instantaneous guess validation during gameplay.
+      For a five-letter guess, hashing takes a fixed amount of work and the resulting index selects one table entry in <code>O(1)</code> time. This lookup does not scan the dictionary.
     </p>
   </section>
 
@@ -255,7 +255,7 @@ gcc -O3 wordle.c src/randomindex.c src/wordcheck.c src/hash.c src/color.c \
     </div>
     <div class="faq-item">
       <h3>How does dictionary lookup operate without external databases?</h3>
-      <p>Dictionary validity is verified using an in-memory polynomial rolling hash table with deterministic bucketing, delivering O(1) average lookup times.</p>
+      <p>The engine hashes each five-letter guess and reads one slot from the in-memory table in <code>O(1)</code> time. The engine does not query a database.</p>
     </div>
     <div class="faq-item">
       <h3>Can this C Wordle engine run in a web browser?</h3>

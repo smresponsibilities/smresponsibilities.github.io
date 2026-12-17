@@ -56,8 +56,19 @@ try {
       }
       if(route === '/projects/') {
         const items = await page.locator('script[type="application/ld+json"]').evaluateAll(scripts=>scripts.flatMap(s=>{try {return JSON.parse(s.textContent)['@graph'] || [];} catch {return [];}}).find(n=>n['@type']==='CollectionPage')?.mainEntity?.itemListElement);
-        assert.deepEqual(items?.map(i=>i.name),names,'Structured data matches card order');
-        assert.deepEqual(items?.map(i=>i.position),names.map((_,i)=>i+1),'Structured data positions');
+        const extras = await page.locator('[data-catalog-extra]').evaluateAll(entries=>entries.map(entry=>{
+          const link = entry.querySelector('a');
+          return {name:entry.dataset.catalogExtra, label:link?.textContent.trim(), route:link?.getAttribute('href')};
+        }));
+        assert.deepEqual(extras.map(({name,route})=>[name,route]), [
+          ['Pour Duel','/water-pouring-game/'],
+          ['Digital Bouquet Maker','/bouquet/'],
+        ], 'Catalog extras must have visible launch links');
+        for (const {name,label} of extras) assert.ok(label?.startsWith(name),name+' visible link label');
+        const catalogNames = [...names,...extras.map(({name})=>name)];
+        assert.deepEqual(items?.map(i=>i.name),catalogNames,'Structured data matches approved cards and extra work samples');
+        assert.deepEqual(items?.map(i=>i.position),catalogNames.map((_,i)=>i+1),'Structured data positions');
+        assert.deepEqual(items.slice(names.length).map(i=>new URL(i.url).pathname),extras.map(({route})=>route),'Extra catalog links match schema targets');
       }
       const expectedLogos = {
         'Productivity Caller':'/projects/card-logos/catcaller.png',

@@ -25,8 +25,8 @@ export const projectNotes: ProjectNote[] = [
         'The route looks up the account associated with imported store data, then reads prices from the stored orders. It counts orders and customers separately and divides revenue by the order count. A store with no orders gets an average order value of zero.',
         'When no stored order rows are available, it requests customers and orders from Shopify. It returns the same metric fields and identifies the source of the result.'
       ] },
-      { heading: 'How I’d check the fallback', paragraphs: [
-        'I’d put the same small set of orders and customers behind both paths and compare the results. A useful fixture includes an empty store and several orders at different prices. If the values differ, the response’s source field tells you which path supplied the result.'
+      { heading: 'Compare the stored and live totals', paragraphs: [
+        'Feed the stored-order path and the Shopify fallback the same orders and customers, then compare revenue, customer count and average order value. Include an empty store and orders at different prices. If totals disagree, the response’s source field identifies which path produced each result.'
       ] }
     ]
   },
@@ -44,8 +44,8 @@ export const projectNotes: ProjectNote[] = [
         'The Flask endpoint reads named fields, including soil type and nutrient measurements. It puts them in a fixed order before shaping them into a single NumPy row. That order is part of the contract with the saved model.',
         'The pipeline returns a class ID, which the app maps to a fertilizer label. A missing field takes the existing invalid-input path.'
       ] },
-      { heading: 'What I’d check before relying on the endpoint', paragraphs: [
-        'I’d test one known request, one missing field and one value with the wrong type. I’d also document the units and category encodings next to the API so callers can construct the same input that the model expects.',
+      { heading: 'Validate the input contract', paragraphs: [
+        'Start with three requests: a known valid example, one missing field and one value of the wrong type. Record the units and category encodings alongside the request example so callers can build the row the saved model expects.',
         'This project shows how the model is served. The endpoint does not establish whether its output is suitable for a particular field or crop.'
       ] }
     ]
@@ -64,8 +64,8 @@ export const projectNotes: ProjectNote[] = [
         'The runner loads previously seen items and board state before processing new listings. It uses freshness, location and role classification to decide whether a listing belongs in an alert.',
         'The project also has a dry-run mode for inspecting matches. That is useful when changing a filter because I can review the result before sending an email.'
       ] },
-      { heading: 'Which cases I’d test first', paragraphs: [
-        'I’d run a fixture twice with an identical listing and expect a repeat alert to be suppressed. Then I’d change the location on a second listing and check that the location rule gives the expected result. A board fetch failure needs its own case because an unavailable feed and a feed with no openings mean different things.'
+      { heading: 'Exercise repeated listings and board failures', paragraphs: [
+        'Replay an identical listing in two successive runs and check that only the first can generate an alert. Use a separate listing to exercise the location filter. Test a failed fetch separately from a successful response with no openings: those outcomes should not be treated as the same board state.'
       ] }
     ]
   },
@@ -104,7 +104,7 @@ export const projectNotes: ProjectNote[] = [
         'Local storage keeps the project small. The scope is one browser profile, so a visitor opening the app on another device has a separate list.'
       ] },
       { heading: 'Preserve punctuation in saved tasks', paragraphs: [
-        'The current serializer uses pipes between fields and commas between tasks. A task description can contain either character. I’d write a round-trip test for a task with both, then switch storage to JSON so text and field boundaries remain distinct.'
+        'The serializer uses pipes between fields and commas between tasks. A description containing either character can be split on reload. A round-trip check with both characters would expose the problem; JSON would keep punctuation inside field values instead of treating it as a separator.'
       ] }
     ]
   },
@@ -122,8 +122,8 @@ export const projectNotes: ProjectNote[] = [
         'Each number-guessing round chooses a target and tracks the number of attempts. It prints feedback based on the distance from the target.',
         'A win changes the shared win and coin counters. A loss changes the session loss count after the player runs out of attempts.'
       ] },
-      { heading: 'Make the rules easier to test', paragraphs: [
-        'The original loop reads directly from the terminal and chooses a random target. I’d pull the comparison into a small function that takes a fixed target and a guess, so tests can check a correct guess and the boundaries of the hint ranges. The terminal loop can stay responsible for input and printing.'
+      { heading: 'Isolate the guess comparison', paragraphs: [
+        'The original loop reads from the terminal and chooses a random target. To test the hint thresholds directly, give the comparison a fixed target and a guess. Check a correct guess and values on both sides of each threshold, without asking the terminal loop to read or print anything.'
       ] }
     ]
   }
