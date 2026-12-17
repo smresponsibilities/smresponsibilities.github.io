@@ -1,9 +1,10 @@
+import { assertSocialJpeg } from "./check-social-jpeg.mjs";
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const origin = 'https://shivammahajan.com';
 const url = origin + '/bouquet/';
-const image = url + 'og-bouquet-1200x630.png';
+const image = url + 'og-bouquet-1200x630.jpg';
 const title = 'Free Digital Bouquet Maker — Custom Virtual Flowers Online';
 const read = file => readFileSync('dist/' + file, 'utf8');
 const html = read('bouquet/index.html');
@@ -31,11 +32,8 @@ assert.equal(meta('og:image:width'), '1200');
 assert.equal(meta('og:image:height'), '630');
 assert.equal(meta('twitter:card'), 'summary_large_image');
 assert.equal(meta('robots'), 'index, follow, max-image-preview:large');
-const png = readFileSync('dist/bouquet/og-bouquet-1200x630.png');
-assert.ok(png.length > 20_000);
-assert.equal(png.subarray(0,8).toString('hex'), '89504e470d0a1a0a');
-assert.equal(png.subarray(12,16).toString(), 'IHDR');
-assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200,630]);
+const png = readFileSync('dist/bouquet/og-bouquet-1200x630.jpg');
+assertSocialJpeg(png, 'Bouquet');
 
 const jsonld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 assert.equal(jsonld.length, 1);
@@ -105,4 +103,4 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([,loc]) => loc);
 assert.equal(locs.length, new Set(locs).size);
 assert.equal(locs.filter(loc => loc === url).length, 1);
 assert.match(sitemap, /<loc>https:\/\/shivammahajan\.com\/bouquet\/<\/loc><lastmod>2026-12-17(?:T[^<]*)?<\/lastmod>/);
-console.log('Bouquet metadata, PNG, snippet boundaries, guide, florist links, drawer links and sitemap verified.');
+console.log('Bouquet metadata, JPEG, snippet boundaries, guide, florist links, drawer links and sitemap verified.');

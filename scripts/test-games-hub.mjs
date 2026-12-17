@@ -18,9 +18,9 @@ assert.equal(socket, expectedSocket, expectedSocket
   : 'Preview build must keep the Pour Duel socket unconfigured');
 const hubPath = 'dist/games/index.html';
 const hub = read(hubPath);
-assert.match(hub, /<title>Free Two-Player Browser Games \| Pour Duel &amp; Gem Bluff<\/title>/);
+assert.match(hub, /<title>Free Two-Player Browser Games \(One Phone or Online\)<\/title>/);
 assert.match(hub, /<link rel="canonical" href="https:\/\/shivammahajan\.com\/games\/">/);
-assert.match(hub, /<h1[^>]*>Two-player games\. One browser\.<\/h1>/);
+assert.match(hub, /<h1[^>]*>Free Two-Player Browser Games \(One Phone or Online\)<\/h1>/);
 for (const href of ['/water-pouring-game/', '/candy-elimination-game/', '/projects/']) {
   assert.ok(hub.includes('href="' + href + '"'), 'hub must link to ' + href);
 }

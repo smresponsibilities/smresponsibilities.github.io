@@ -35,6 +35,7 @@
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Web browser",
       "isAccessibleForFree": true,
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"},
       "image": "https://shivammahajan.com/linkedin-business-card-animation/share-real-cards.png"
     }
   </script>
@@ -49,7 +50,7 @@
       <div><h1>LinkedIn Business Card Animator</h1><p>Turn two screenshots into a rotating card.</p></div>
       <p class="privacy"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Images stay on your device</p>
     </div>
-    <div class="studio">
+    <div class="studio" data-nosnippet>
       <section class="preview-panel" aria-labelledby="preview-heading">
         <div class="preview-header"><h2 id="preview-heading" class="sr-only">Live preview</h2><span class="canvas-meta"><span id="sample-credit">Loading demo…</span><span id="face">Sample · Front</span></span></div>
         <div class="stage"><canvas id="preview" width="720" height="720" role="img" aria-label="Two-sided business card animation preview"></canvas></div>
@@ -141,10 +142,10 @@
       <details><summary>Can I use other cards or HEIC photos?</summary><p>Any two images your browser can decode will work. If HEIC won’t open, use a screenshot or convert it to JPEG or PNG on your device.</p></details>
     </section>
     <div class="share-footer"><button type="button" id="share-settings" class="text-button">Share animation settings ↗</button></div>
-    <footer>Free, independent tool by <a href="/">Shivam Mahajan</a>. No watermark or account. Unaffiliated with LinkedIn.</footer>
+    <footer><a href="/tools/">More free browser tools</a> · Free, independent tool by <a href="/">Shivam Mahajan</a>. No watermark or account. Unaffiliated with LinkedIn.</footer>
   </main>
 
-  <dialog id="crop-dialog" aria-labelledby="crop-heading">
+  <dialog id="crop-dialog" aria-labelledby="crop-heading" data-nosnippet>
     <form method="dialog">
       <div class="section-line"><h2 id="crop-heading">Crop screenshot</h2><button value="cancel" aria-label="Close crop">×</button></div>
       <div class="crop-canvas"><canvas id="crop-preview" role="img" aria-label="Selected crop outline on the original screenshot"></canvas></div>
@@ -162,7 +163,7 @@
       </div>
     </form>
   </dialog>
-  <dialog id="share-dialog" aria-labelledby="share-heading">
+  <dialog id="share-dialog" aria-labelledby="share-heading" data-nosnippet>
     <div class="section-line"><h2 id="share-heading">Share the animator</h2><button type="button" id="close-share" aria-label="Close sharing">×</button></div>
     <p class="hint" id="share-description">The link includes no photos or private information.</p>
     <label for="share-url">Link</label><input id="share-url" type="url" readonly>

@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Postie | Browser HTTP API Client</title>
+    <title>Free Online REST API Tester (No Login) | Postie</title>
     <link rel="canonical" href="https://shivammahajan.com/postie/">
-    <meta name="description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
     <link rel="stylesheet" href="styles/styles.css">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
     <style>
@@ -16,17 +17,26 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
         }
+        .postie-intro { max-width: 68ch; line-height: 1.55; }
+        .postie-guide { margin-top: 32px; padding: 20px; line-height: 1.65; }
+        .postie-guide li, .postie-guide details { margin-block: .65em; }
+        .postie-guide a { color: inherit; text-decoration: underline; }
     </style>
     <meta property="og:site_name" content="SM’S DEX">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Postie | Browser HTTP API Client">
-    <meta property="og:description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
-    <meta property="og:image" content="https://shivammahajan.com/postie/assets/images/logo.png">
+    <meta property="og:title" content="Free Online REST API Tester (No Login) | Postie">
+    <meta property="og:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
     <meta property="og:url" content="https://shivammahajan.com/postie/">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Postie | Browser HTTP API Client">
-    <meta name="twitter:description" content="Send HTTP requests from your browser, edit query parameters and headers, and inspect responses on APIs that allow cross-origin requests.">
-    <meta name="twitter:image" content="https://shivammahajan.com/postie/assets/images/logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Online REST API Tester (No Login) | Postie">
+    <meta name="twitter:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
+<meta property="og:image" content="https://shivammahajan.com/postie/og-postie-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Postie showing a GET request and its JSON response">
+<meta name="twitter:image" content="https://shivammahajan.com/postie/og-postie-1200x630.jpg">
+<meta name="twitter:image:alt" content="Postie showing a GET request and its JSON response">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://shivammahajan.com/postie/#app","name":"Postie","url":"https://shivammahajan.com/postie/","description":"Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://shivammahajan.com/postie/og-postie-1200x630.jpg","author":{"@id":"https://shivammahajan.com/#shivam-mahajan"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SM’S DEX","item":"https://shivammahajan.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://shivammahajan.com/tools/"},{"@type":"ListItem","position":3,"name":"Postie","item":"https://shivammahajan.com/postie/"}]}]}</script>
 </head>
 <body>
     <nav>
@@ -41,8 +51,9 @@
     </nav>
 
     <main class="container">
-        <h1>Postie HTTP API Client</h1>
-        <div class="url-input-group">
+        <h1>Free Online REST API Tester (No Login)</h1>
+        <p class="postie-intro">Postie sends HTTP requests directly from your browser. Inspect status, headers and response body, or reopen a recent request from this browser’s history.</p>
+        <div class="url-input-group" data-nosnippet>
             <div class="custom-select">
                 <div class="select-selected">GET</div>
                 <div class="select-items select-hide">
@@ -60,7 +71,7 @@
             </button>
         </div>
 
-        <div class="request-panel opaque-bg">
+        <div class="request-panel opaque-bg" data-nosnippet>
             <div class="tabs">
                 <div class="tab glow active" onclick="showTab(this, 'query-params')">Query Params</div>
                 <div class="tab glow" onclick="showTab(this, 'headers')">Headers</div>
@@ -86,7 +97,7 @@
             </div>
         </div>
 
-        <div class="response">
+        <div class="response" data-nosnippet>
             <h2>Response</h2>
             <div class="response-info">
                 <span id="status">Status: -</span>
@@ -110,6 +121,19 @@
                 </div>
             </div>
         </div>
+        <section class="opaque-bg postie-guide" aria-labelledby="postie-guide-heading">
+            <h2 id="postie-guide-heading">Test an API in three steps</h2>
+            <ol>
+                <li>Choose an HTTP method and paste the full endpoint URL. Start with a GET to read a resource without sending a body.</li>
+                <li>Add any query parameters or headers the API expects. For a JSON POST, set <code>Content-Type: application/json</code> and enter the body before sending.</li>
+                <li>Press Send to inspect the status, timing, response headers and body. Open History to revisit a request saved in this browser.</li>
+            </ol>
+            <h2>Browser limits and privacy</h2>
+            <details><summary>Why can’t Postie read a response that curl can?</summary><p>Postie uses browser Fetch. For a cross-origin API, that API must allow this site through CORS, and some requests require a successful preflight. Postie cannot bypass those checks and has no server proxy.</p></details>
+            <details><summary>Can I use it with localhost?</summary><p><code>localhost</code> is the machine running your browser. The service must be running and allow the request. Browser CORS and local-network rules still apply; if the browser blocks access, use a tool running on your machine.</p></details>
+            <details><summary>Where do request details go?</summary><p>Requests go directly to the endpoint you choose. Recent request details are saved in this browser’s storage for Postie. Avoid entering secrets on a shared device; clear this site’s stored data to remove local history. There is no Postie account.</p></details>
+            <p><a href="/tools/">More browser tools</a> · <a href="/projects/postie/">Read the Postie case study</a> · <a href="/">Portfolio</a></p>
+        </section>
     </main>
     <script>
         document.addEventListener('DOMContentLoaded', function() {

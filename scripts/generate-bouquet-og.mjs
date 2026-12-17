@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
 
 const root = resolve('public');
-const output = resolve(root, 'bouquet/og-bouquet-1200x630.png');
+const output = resolve(root, 'bouquet/og-bouquet-1200x630.jpg');
 const mime = {'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png'};
 const server = createServer(async (request, response) => {
   try {
@@ -66,7 +66,7 @@ try {
         img{width:100%;height:546px;object-fit:contain;border:1px solid #ae817a;border-radius:220px 220px 24px 24px;background:#321a2a}
       </style><div><div class="eyebrow">BOUQUET STUDIO · SM’S DEX</div><h1>Digital<br>Bouquet<br>Maker</h1><p>Arrange, wrap and share.</p></div><img width="470" height="546" alt="Bouquet exported from Bouquet Studio" src="data:image/png;base64,${art.toString('base64')}"></html>`);
       await cover.evaluate(() => Promise.all([document.fonts.ready, document.querySelector('img').decode()]));
-      return await cover.screenshot({ clip: { x:0,y:0,width:1200,height:630 }, animations: 'disabled' });
+      return await cover.screenshot({ type:'jpeg', quality:85, clip: { x:0,y:0,width:1200,height:630 }, animations: 'disabled' });
     } finally { await ctx.close(); }
   }
   const first = await render();
