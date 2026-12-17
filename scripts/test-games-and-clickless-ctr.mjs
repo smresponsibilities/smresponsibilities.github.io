@@ -14,8 +14,8 @@ const title='Candy Elimination Strategy &amp; Math: How Many Gems One Call Clear
 assert.ok(story.includes('<title>'+title+'</title>'));
 assert.match(story,/<h1[^>]*>Candy Elimination Strategy &amp; Math: How Many Gems One Call Clears<\/h1>/);
 assert.match(story,/<a href="\/games\/">/);
-assert.match(story,/12\.00/);
-assert.match(story,/11\.14/);
+assert.match(story,/4\.00/);
+assert.match(story,/4\.30/);
 
 function tagFor(html,selector){
  const hits=[...html.matchAll(/<[a-z][^>]*>/gi)].map(m=>m[0]).filter(tag=>tag.includes(selector));

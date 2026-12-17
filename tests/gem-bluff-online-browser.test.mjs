@@ -55,7 +55,7 @@ try{
  assert.equal(await a.page.locator('#build-count').textContent(),'1 / 10');
  await a.page.locator('#undo').click();
  assert.equal(await a.page.locator('#build-count').textContent(),'0 / 10');
- for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+(peer===b&&i===0?1:color)+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
+ for(const [peer,color] of [[a,0],[b,3]]){for(let i=0;i<10;i++)await peer.page.locator('[data-add="'+(peer===b?(i===0?1:i===9||i===7?2:3):color)+'"]').click();assert.equal(await peer.page.locator('.slot:not(.empty)').count(),10)}
  await a.page.screenshot({path:out+'/01-private-builder.png',fullPage:true});await a.page.locator('#lock').click();await a.page.getByText('Tower sealed.',{exact:true}).waitFor();await b.page.locator('.room-seat[data-state=sealed]').waitFor();await b.page.locator('#lock').click();
  const turn=async(peer)=>{await peer.page.waitForFunction(()=>document.querySelectorAll('[data-call]:enabled').length===6);assert.equal(await peer.page.locator('[data-call]').count(),6);assert.equal(await peer.page.locator('#opponent .bead').count(),0)};
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
@@ -70,7 +70,7 @@ try{
  // Reload and reauthenticate the same seat using its stored credential.
  const saved=await b.context.storageState();assert(saved.origins.some(o=>o.localStorage.some(x=>x.name==='gembluff:'+code)));await b.context.close();b=await make('/#room='+code,saved);await b.page.locator('#join').click();await turn(a);
  assert.equal(await a.page.locator('#own .bead').count(),10);await b.page.locator('#own .bead').first().waitFor();
- await turn(a);await a.page.locator('[data-call="3"]').dblclick();await turn(b);assert.equal(await b.page.locator('#own .bead').count(),1);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
+ await turn(a);await a.page.locator('[data-call="3"]').dblclick();await turn(b);assert.equal(await b.page.locator('#own .bead').count(),8);assert.equal(await b.page.locator('#own .bead[aria-label=Blue]').count(),6);await b.page.screenshot({path:out+'/04-player-two-private-turn.png',fullPage:true});await call(b,5);
  await call(a,1);
  await Promise.all([a.page.locator('.finish h2').waitFor(),b.page.locator('.finish h2').waitFor()]);
  assert.equal(await a.page.locator('.finish h2').textContent(),'You won!');
@@ -123,6 +123,6 @@ try{
  await b.page.locator('#next').click();
  await Promise.all([a.page.locator('[data-add="0"]').waitFor(),b.page.locator('[data-add="0"]').waitFor()]);
  await a.page.screenshot({path:out+'/07-rematch.png',fullPage:true});
- const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','bidirectional reaction relay','escaped remote comments','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','builder draft and Undo survive reconnect','rematch readiness preserves the rival’s focused composer, replay and open history','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
+ const report={status:'PASS',engine,checks:['two isolated browser contexts','real local Workerd WebSockets','all six colors after repeated misses','new browser context reconnect with stored seat','first matching gem leaves deeper matches intact','shareable host invitation','direct invite card','double-tap call and turn pass','winner-only gem burst','bidirectional reaction relay','escaped remote comments','replay scrubber','own-row updates','private wire projections','final reveal','spoiler-free result share','builder draft and Undo survive reconnect','rematch readiness preserves the rival’s focused composer, replay and open history','both seats return to private builders after rematch'],frames:[a.frames.length,b.frames.length],limitations:['local ws endpoint test routing','edge limiter stubbed','not deployed']};
  await writeFile(out+'/report.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));
 }finally{await browser?.close();await mf.dispose();http.close()}
