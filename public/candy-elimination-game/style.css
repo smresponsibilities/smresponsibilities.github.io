@@ -835,3 +835,67 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
  .reactions { padding: 10px; }
  .result-banner { padding: 14px; }
 }
+
+
+/* Pocket tabletop artwork. Rendering changes only; the engine keeps top-first order. */
+:root {
+  --tabletop-tray: url("./assets/tabletop-tray.webp");
+  --tabletop-socket: url("./assets/tabletop-socket.webp");
+  --tabletop-paper: url("./assets/tabletop-paper.webp");
+}
+.site-header h1 { display: flex; align-items: center; gap: 0 .18em; }
+.brand-mark { width: 1.3em; height: .95em; margin-inline-end: .14em; color: #f5cd75; flex: none; }
+.table-demo {
+  color: #203b59;
+  --muted: #4a5861;
+  background: var(--tabletop-paper), #f3efe5;
+  border-color: #ae9d73;
+}
+.table-demo button { color: #fff; background: #a93128; border-color: #a93128; }
+.table-demo button:enabled:hover { color: #fff; background: #85271f; border-color: #85271f; }
+.table-demo button:focus-visible { outline-color: #203b59; }
+.tabletop-divider {
+  display: block;
+  width: clamp(38px, 8vw, 70px);
+  height: clamp(28px, 6vw, 52px);
+  margin-inline: auto;
+  background: url("./assets/tabletop-divider.webp") center / contain no-repeat;
+}
+.demo-gems { background: var(--tabletop-tray) center / 100% 100% no-repeat, #332d25; }
+.demo-match { background: #34445a; }
+.demo-slot::before, .slot.empty::after {
+  background: var(--tabletop-socket) center / contain no-repeat;
+  box-shadow: none;
+}
+.tower, .duel .own .tower {
+  display: grid;
+  grid-template: none;
+  grid-auto-flow: row;
+  grid-auto-rows: auto;
+  grid-auto-columns: auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  width: min(100%, 300px);
+  margin-inline: auto;
+  padding: 4px 0;
+}
+.gem-slab { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; gap: 2px; }
+.slab-index { font: 10px/1 var(--mono); color: var(--muted); text-align: center; }
+.slab-cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-height: 30px;
+  padding: 1px 3px;
+  background: var(--tabletop-tray) center / 100% 100% no-repeat;
+}
+.slab-cells > .slot { aspect-ratio: 1; min-height: 24px; }
+.slab-cells .bead { width: min(100%, 36px); height: auto; aspect-ratio: 1; }
+.slab-cells .slot.empty::after { width: min(90%, 26px); height: 18px; }
+.tabletop-lid { width: clamp(32px, 13vw, 117px); height: 28px; display: inline-block; flex: none; background: url("./assets/tabletop-lid.webp") center / contain no-repeat; }
+.duel .turnline span:first-child::before {
+  content: ""; display: inline-block; width: 13px; height: 12px; margin-inline-end: 6px;
+  vertical-align: -1px; background: url("./assets/tabletop-turn.webp") center / contain no-repeat;
+}
+.finish.win .result-banner { background: url("./assets/tabletop-victory.webp") right 12px top 12px / 28px 28px no-repeat, #353535; }
+.finish.win .result-banner .eyebrow { padding-inline-end: 32px; }
