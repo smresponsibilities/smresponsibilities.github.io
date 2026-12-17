@@ -935,3 +935,7 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 .reactions-in-game .reaction-picks[hidden] { display: none; }
 .reactions-in-game .reaction-picks { grid-template-columns: repeat(5,minmax(0,1fr)); }
 .reactions-in-game .reaction-stage { overflow: hidden; }
+
+@media (min-width: 761px) {
+ .reactions-in-game .reaction-toolbar, .reactions-in-game .reaction-picks, .reactions-in-game .reaction-stage, .reactions-in-game .reaction-message, .reactions-in-game .reaction-live { grid-column: 1 / -1; }
+}
