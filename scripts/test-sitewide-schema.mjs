@@ -116,7 +116,7 @@ const comparison = read('dist/projects/productivity-caller-vs-alternatives/index
 assert.ok([...descendants(ld(comparison))].some(node => node['@id'] === origin+'/projects/productivity-caller/#software'), 'comparison must refer to the canonical native app entity');
 const clickless = primaryNodes(read('dist/clickless/index.html')).find(node=>types(node).includes('SoftwareApplication'));
 assert.equal(clickless.softwareVersion,'0.1.3');
-assert.equal(clickless.image,origin+'/clickless/social.png');
+assert.equal(clickless.image,origin+'/clickless/og-keyboard-grid-1200x630.jpg');
 assert.ok(clickless.description?.trim());
 assert.deepEqual(clickless.license,[
   'https://github.com/smresponsibilities/clickless/blob/v0.1.3/LICENSE-MIT',

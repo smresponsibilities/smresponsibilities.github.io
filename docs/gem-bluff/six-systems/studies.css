@@ -1,5 +1,5 @@
 @font-face{font-family:Bricolage;src:url(../../../public/candy-elimination-game/assets/bricolage-grotesque.woff2);font-weight:200 800}
-@font-face{font-family:Instrument;src:url(../../../public/candy-elimination-game/assets/instrument-serif.ttf)}
+@font-face{font-family:Instrument;src:url(../../../public/candy-elimination-game/assets/instrument-serif.woff2)}
 @font-face{font-family:Atkinson;src:url(../../../public/candy-elimination-game/assets/atkinson-hyperlegible-next.woff2);font-weight:200 800}
 *{box-sizing:border-box}
 [hidden]{display:none!important}

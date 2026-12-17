@@ -114,7 +114,7 @@ def build_social_card(asset_dir):
     im.save(out/'og-gem-bluff.png',optimize=True)
 
 if '--social-only' in sys.argv[2:]:
-    asset_dir=Path(__file__).resolve().parents[1]/'public'/'candy-elimination-game'/'assets'
+    asset_dir=Path(__file__).resolve().parents[1]/'docs'/'gem-bluff'/'historical-card-inputs'
 else:
     import numpy as np
     from scipy import ndimage

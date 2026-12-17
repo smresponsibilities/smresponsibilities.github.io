@@ -369,12 +369,12 @@ summary::-webkit-details-marker { display: none; }
   height: var(--gem-size, 42px);
   background: var(--gem-image) center / contain no-repeat;
 }
-.c0 { --gem-image: url('./assets/gem-red.png'); }
-.c1 { --gem-image: url('./assets/gem-yellow.png'); }
-.c2 { --gem-image: url('./assets/gem-green.png'); }
-.c3 { --gem-image: url('./assets/gem-blue.png'); }
-.c4 { --gem-image: url('./assets/gem-purple.png'); }
-.c5 { --gem-image: url('./assets/gem-orange.png'); }
+.c0 { --gem-image: url('./assets/gem-red.webp'); }
+.c1 { --gem-image: url('./assets/gem-yellow.webp'); }
+.c2 { --gem-image: url('./assets/gem-green.webp'); }
+.c3 { --gem-image: url('./assets/gem-blue.webp'); }
+.c4 { --gem-image: url('./assets/gem-purple.webp'); }
+.c5 { --gem-image: url('./assets/gem-orange.webp'); }
 .build .slot { border: 0; padding: 0; min-height: 0; background: transparent; border-radius: 5px; }
 .build .slot.empty:disabled { opacity: 1; }
 .build .slot:enabled:hover { background: #fcfff1; }
@@ -532,13 +532,13 @@ footer > details > p, .guide-copy { max-width: 70ch; }
 
 @font-face {
   font-family: Manrope;
-  src: url('./assets/manrope.ttf') format('truetype');
+  src: url('./assets/manrope.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 @font-face {
   font-family: Instrument Serif;
-  src: url('./assets/instrument-serif.ttf') format('truetype');
+  src: url('./assets/instrument-serif.woff2') format('woff2');
   font-weight: 400;
   font-display: swap;
 }

@@ -1,6 +1,6 @@
 ---
 import EditorialShell from '../../components/EditorialShell.astro';
-const title = 'How Many Gems Does One Call Clear in Gem Bluff?';
+const title = 'Candy Elimination Strategy & Math: How Many Gems One Call Clears';
 const description = 'Calculate and simulate first-call outcomes in Gem Bluff, a browser candy elimination game. Compare balanced towers with freely generated towers.';
 const url = new URL(Astro.url.pathname, Astro.site!).href;
 const structuredData = {
@@ -9,9 +9,10 @@ const structuredData = {
 };
 ---
 <EditorialShell title={title} description={description} heading={title}
-  intro="Imagine a tower with a red gem near the top and another near the bottom. Calling red removes the lower red gem and everything above it. That second red gem can turn a small cut into a near-total clear."
+  intro="In Gem Bluff, imagine a tower with a red gem near the top and another near the bottom. Calling red removes the lower red gem and everything above it. That second red gem can turn a small cut into a near-total clear."
   eyebrow="Game design" structuredData={structuredData}>
   <a slot="actions" href="/candy-elimination-game/">Play Gem Bluff</a>
+  <p><a href="/games/">More two-player browser games</a></p>
   <section>
     <h2>Start with the bottom</h2>
     <p>If you want to remove the whole tower on your first call, you have to name the bottom gem’s color. With five equally likely colors, that happens one time in five. Extra copies higher up improve your chance of removing <em>something</em>, not your chance of removing the whole tower.</p>

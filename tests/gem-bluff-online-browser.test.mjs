@@ -13,7 +13,7 @@ const http=createServer(async(req,res)=>{
   if(!/^(?:assets\/)?[a-z0-9.-]+$/.test(path))throw Error('invalid path');
   let body=await readFile(resolve(root,path));
   if(path==='index.html')body=isolateGemBluffHtml(body.toString(),'wss://test.example');
-  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':path.endsWith('.ttf')?'font/ttf':path.endsWith('.woff2')?'font/woff2':'text/html');res.end(body);
+  res.setHeader('Content-Type',path.endsWith('.mjs')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.webp')?'image/webp':path.endsWith('.png')?'image/png':path.endsWith('.woff2')?'font/woff2':'text/html');res.end(body);
  }catch{res.statusCode=404;res.end()}
 });
 await new Promise(r=>http.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+http.address().port;
@@ -21,7 +21,7 @@ const mf=new Miniflare({modules:true,modulesRoot:process.cwd(),scriptPath:'tests
 let browser;
 try{
  const runtime=await mf.ready;const wsOrigin=runtime.origin.replace(/^http/,'ws');
- browser=await ({chromium,webkit})[engine].launch();
+ browser=await ({chromium,webkit})[engine].launch(engine==='chromium'&&process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
  const make=async(path='',storageState=undefined,reducedMotion='reduce')=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion,storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;if(!/^wss:\/\/test\.example\/room\/[A-Z2-9]{10}$/.test(String(url)))throw Error('Unexpected external WebSocket blocked');const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort('blockedbyclient'));await page.goto(origin+path);assert.equal(await page.locator('meta[name="gem-bluff-worker"]').getAttribute('content'),'wss://test.example');return {context,page,errors,frames}};
  const a=await make('',undefined,'no-preference');let b;
  await a.page.setViewportSize({width:320,height:568});
