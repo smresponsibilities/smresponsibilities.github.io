@@ -51,6 +51,8 @@ const personNode = {
   '@type': 'Person',
   '@id': 'https://shivammahajan.com/#shivam-mahajan',
   name: 'Shivam Mahajan',
+  description:
+    "Software developer. I built SM'S DEX, a Pokédex-inspired portfolio where my project write-ups and my daily coding journal speak for themselves.",
   alternateName: ['smresponsibilities', 'mahajanshivam', 'shivammahajan', 'SM', 'शिवम महाजन'],
   url: 'https://shivammahajan.com/',
   image: 'https://shivammahajan.com/peony-gold-1200x630.png',
@@ -166,6 +168,7 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
     <meta name="author" content="Shivam Mahajan" />
     {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="me" href="https://portfolios.here/shivam-mahajan" />
     <link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml" />
     <link rel="alternate" type="application/rss+xml" title="Shivam Mahajan — Days of Code RSS" href="/blog/rss.xml" />
     {Astro.url.pathname === '/' && <link rel="alternate" type="text/markdown" href="/index.html.md" title="Markdown version" />}
