@@ -45,5 +45,6 @@ test('complete archive mapping and metadata pass; URL, date, content and boilerp
   assert.ok(meta.title.length <= 60);
   assert.ok(meta.description.length <= 155);
   assert.match(meta.description, /^Python solution using Dynamic programming/);
+  assert.doesNotMatch(solutionMetadata({...fixture, plainEnglish:'<b>Display</b> ' + fixture.plainEnglish}).description, /[<>]/);
   assert.match(meta.title, /LeetCode 3693.*\(Python\)/);
 });

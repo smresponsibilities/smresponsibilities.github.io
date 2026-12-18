@@ -100,10 +100,11 @@ export function solutionProblemName(entry) {
 export function solutionMetadata(entry, problemName = solutionProblemName(entry)) {
   const prefix = 'LeetCode ' + entry.leetcodeNumber + ': ';
   const suffix = ' (Python)';
+  const metaText = text => text.replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/</g, '‹').replace(/>/g, '›').trim().replace(/\s+/g, ' ');
   const clip = (text, max) => text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…';
   return {
-    title: prefix + clip(problemName, 60 - prefix.length - suffix.length) + suffix,
-    description: clip('Python solution using ' + clip(entry.pattern.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''), 65) + '. ' + entry.plainEnglish.trim().replace(/\s+/g, ' '), 155),
+    title: prefix + clip(metaText(problemName), 60 - prefix.length - suffix.length) + suffix,
+    description: clip('Python solution using ' + clip(metaText(entry.pattern).replace(/[.!?]+$/, ''), 65) + '. ' + metaText(entry.plainEnglish), 155),
     heading: prefix + problemName + ' (Python solution)',
   };
 }
