@@ -74,4 +74,4 @@ const games = readHtml('/games/');
 assert.match(games,/iPhone or Android browser/);
 assert.match(games,/voice or video call/);
 assert.match(games,/No download or sign-up/);
-console.log('Tools: 6 free app schemas, 4 compressed previews, reciprocal links, snippet boundaries and 100 unique URLs.');
+console.log(`Tools: 6 free app schemas, 4 compressed previews, reciprocal links, snippet boundaries and ${sitemap.length} unique URLs.`);

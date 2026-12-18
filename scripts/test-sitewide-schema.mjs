@@ -110,7 +110,7 @@ for (const url of urls) {
     }
   }
 }
-assert.equal(breadcrumbs,99);
+assert.equal(breadcrumbs, urls.length - 1);
 assert.equal(callerReleaseExceptions,1);
 assert.ok(articles>=60 && apps>=12);
 const comparison = read('dist/projects/productivity-caller-vs-alternatives/index.html');

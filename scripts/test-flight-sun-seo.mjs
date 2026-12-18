@@ -1,3 +1,4 @@
+import { extraIndexableDayCount } from '../src/utils/day-indexability.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { assertSocialJpeg } from './check-social-jpeg.mjs';
@@ -60,7 +61,7 @@ for(const file of ['dist/index.html','dist/projects/index.html']){
  assert.equal((drawers[0][0].match(/href="\/flight-sun-tracker\/"/g)||[]).length,1,file);
 }
 const xml=read('dist/sitemap-0.xml'),locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-assert.equal(locs.length,100);
-assert.equal(new Set(locs).size,100);
+assert.equal(locs.length,100 + extraIndexableDayCount());
+assert.equal(new Set(locs).size,locs.length);
 assert.match(xml,/<loc>https:\/\/shivammahajan\.com\/flight-sun-tracker\/<\/loc><lastmod>2026-12-17(?:T[^<]*)?<\/lastmod>/);
 console.log('SEO-06: standalone tool, case study, drawer links, provenance, actual social image and one canonical sitemap URL verified.');
