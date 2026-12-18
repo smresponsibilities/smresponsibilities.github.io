@@ -86,6 +86,15 @@ try{
  await a.page.waitForFunction(()=>document.body.querySelector('.game-reaction-overlay span')?.textContent==='🎉');
  assert.equal(await a.page.locator('.reactions-in-game .game-reaction-overlay').count(),0,'Emoji animation must not be confined to the reaction card');
  assert.equal(await a.page.locator('body > .game-reaction-overlay').count(),1,'Emoji must float above the entire board');
+ const overlayStyle=await a.page.locator('body > .game-reaction-overlay').evaluate(el=>{
+  const style=getComputedStyle(el),bounds=el.getBoundingClientRect();
+  return {position:style.position,pointerEvents:style.pointerEvents,right:innerWidth-bounds.right,top:bounds.top,width:bounds.width};
+ });
+ assert.equal(overlayStyle.position,'fixed','Reaction must be anchored to viewport');
+ assert.equal(overlayStyle.pointerEvents,'none','Reaction must never intercept game taps');
+ assert(overlayStyle.right>=0&&overlayStyle.right<=40,'Reaction should appear near right screen edge');
+ assert(overlayStyle.top>=0&&overlayStyle.top<=50,'Reaction should appear near top screen edge');
+ assert(overlayStyle.width<=150,'Reaction must not dominate game board');
  await b.page.waitForFunction(()=>document.querySelector('.reactions-in-game .reaction-message')?.textContent.includes('Rival · 🎉'));
  await b.page.waitForFunction(()=>document.body.querySelector('.game-reaction-overlay span')?.textContent==='🎉');
  assert.equal(await b.page.locator('body > .game-reaction-overlay').count(),1,'Opponent sees a viewport-wide emoji');
