@@ -78,7 +78,12 @@ try{
  await a.page.locator('.reaction-quick [data-reaction="0"]').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  assert.deepEqual(await a.page.evaluate(()=>JSON.parse(localStorage.getItem('gem-bluff:quick-reactions'))),[0,2,3,4]);
+ await a.page.waitForFunction(()=>document.body.querySelector('.game-reaction-overlay span')?.textContent==='🎉');
+ assert.equal(await a.page.locator('.reactions-in-game .game-reaction-overlay').count(),0,'Emoji animation must not be confined to the reaction card');
+ assert.equal(await a.page.locator('body > .game-reaction-overlay').count(),1,'Emoji must float above the entire board');
  await b.page.waitForFunction(()=>document.querySelector('.reactions-in-game .reaction-message')?.textContent.includes('Rival · 🎉'));
+ await b.page.waitForFunction(()=>document.body.querySelector('.game-reaction-overlay span')?.textContent==='🎉');
+ assert.equal(await b.page.locator('body > .game-reaction-overlay').count(),1,'Opponent sees a viewport-wide emoji');
  assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
  assert.equal(a.frames.filter(f=>f.type==='delta').length,beforeReactionTurn,'Emoji must not advance a turn');
  assert.equal(await b.page.locator('#opponent .bead').count(),0);
