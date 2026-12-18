@@ -1019,3 +1019,34 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
 @media (max-width: 400px) {
  .reactions-in-game .reaction-toolbar { flex-wrap: nowrap; }
 }
+
+/* Popover is portaled to body so clipped game containers cannot hide it. */
+body > .reaction-popover {
+ position: fixed;
+ z-index: 2147483645;
+ box-sizing: border-box;
+ overflow-y: auto;
+ overscroll-behavior: contain;
+ padding: 12px;
+ border: 1px solid var(--line);
+ border-radius: 14px;
+ background: var(--well);
+ box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
+}
+body > .reaction-popover[hidden] { display: none; }
+body > .reaction-popover .reaction-quick { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+body > .reaction-popover .reaction-picks { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; margin-top: 10px; }
+body > .reaction-popover button { min-height: 44px; }
+body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
+/* Celebrate in the top-right safe area, not over the central gem towers. */
+.game-reaction-overlay {
+ inset: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) auto auto;
+ width: min(24vw, 150px);
+ height: min(24vw, 150px);
+ place-items: center;
+}
+.game-reaction-overlay span { font-size: clamp(48px, 10vw, 96px); }
+@media (max-width: 600px) {
+ .game-reaction-overlay { width: 72px; height: 72px; }
+ .game-reaction-overlay span { font-size: 58px; }
+}
