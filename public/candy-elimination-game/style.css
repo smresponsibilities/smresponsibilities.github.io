@@ -948,3 +948,30 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
  .reactions-in-game .reaction-toolbar { flex-wrap: wrap; }
  .reactions-in-game .reaction-mute { margin-left: auto; }
 }
+
+/* Float live-match emojis over the viewport, never inside the reaction card. */
+.game-reaction-overlay {
+ position: fixed;
+ inset: 0;
+ z-index: 2147483646;
+ display: grid;
+ place-items: center;
+ pointer-events: none;
+ overflow: visible;
+}
+.game-reaction-overlay span {
+ display: block;
+ font-size: clamp(76px, 17vw, 150px);
+ line-height: 1;
+ filter: drop-shadow(0 8px 14px rgb(0 0 0 / 35%));
+ animation: game-reaction-float 1.2s ease-out both;
+}
+@keyframes game-reaction-float {
+ 0% { opacity: 0; transform: translateY(35px) scale(.55) rotate(-12deg); }
+ 20% { opacity: 1; transform: translateY(0) scale(1.15) rotate(5deg); }
+ 70% { opacity: 1; transform: translateY(-45px) scale(1); }
+ 100% { opacity: 0; transform: translateY(-110px) scale(.85); }
+}
+@media (prefers-reduced-motion: reduce) {
+ .game-reaction-overlay span { animation: none; opacity: 1; }
+}
