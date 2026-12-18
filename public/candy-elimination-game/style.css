@@ -1111,3 +1111,12 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 
 /* Previously unused original sealed-cover artwork, shown without stretching. */
 .table-demo .demo-sealed-cover{display:block;width:min(100%,180px);height:auto;max-height:160px;object-fit:contain;margin:0 0 14px;image-rendering:auto}
+
+/* Tutorial composition: original cover is a supporting illustration, not a second hero. */
+.table-demo .demo-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;min-width:0}
+.table-demo .demo-heading-copy{min-width:0}
+.table-demo .demo-heading .demo-sealed-cover{width:clamp(64px,10vw,104px);max-height:112px;margin:0;object-fit:contain}
+.table-demo .demo-section-divider{width:54px;height:38px;margin:-8px auto;opacity:.85}
+.table-demo .demo-board{background:#d5c4a4;border-color:#a18a68;box-shadow:none}
+.table-demo .demo-action #try-call{width:fit-content;max-width:100%;padding-inline:16px}
+@media(max-width:430px){.table-demo .demo-heading{column-gap:10px}.table-demo .demo-heading .demo-sealed-cover{width:64px;max-height:80px}.table-demo .demo-heading h2{font-size:clamp(25px,8vw,34px)}}
