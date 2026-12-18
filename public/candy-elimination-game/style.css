@@ -1089,3 +1089,14 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
  vertical-align:-4px;
  background:url("./assets/tabletop-turn.webp") center / contain no-repeat;
 }
+
+/* Original-art tutorial interaction: removed positions expose the existing socket illustration. */
+.demo-steps{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.demo-steps button{font:600 12px/1.3 system-ui,sans-serif;padding:8px 10px;min-height:40px}
+.demo-steps button[aria-pressed="true"]{outline:2px solid #203b59;outline-offset:2px}
+.demo-slot.demo-selected{outline:2px solid #e4b45d;outline-offset:-2px}
+.demo-slot.demo-removed .bead{visibility:hidden}
+.demo-slot.demo-removed{background:transparent}
+.demo-reference-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
+.demo-reference-images details{min-width:0}
+.demo-reference-images img{display:block;width:100%;max-width:390px;height:auto;margin:10px auto}
