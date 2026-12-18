@@ -106,7 +106,9 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  panel.className='reactions reactions-in-game';
  panel.setAttribute('aria-label','Game reactions');
  panel.innerHTML='<div class="reaction-toolbar"><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker" aria-label="Open emoji reactions">😊 <span>React</span></button></div><div class="reaction-popover" id="game-emoji-picker" hidden><div class="reaction-quick" role="group" aria-label="Quick reactions">'+quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('')+'</div><div class="reaction-picks" aria-label="All reactions">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+' rival reactions</button></div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
- root.querySelector('.duel')?.append(panel);
+ const header=root.querySelector('.duel .turnline');
+ if(header)header.after(panel);
+ else root.querySelector('.duel')?.prepend(panel);
  const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-popover');
  document.body.querySelectorAll('.reaction-popover').forEach(old=>old.remove());
  document.body.append(picker);
