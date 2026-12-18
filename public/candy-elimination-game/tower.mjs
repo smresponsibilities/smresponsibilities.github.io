@@ -107,7 +107,6 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  panel.setAttribute('aria-label','Game reactions');
  panel.innerHTML='<div class="reaction-toolbar"><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker" aria-label="Open emoji reactions">😊 <span>React</span></button></div><div class="reaction-popover" id="game-emoji-picker" hidden><div class="reaction-quick" role="group" aria-label="Quick reactions">'+quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('')+'</div><div class="reaction-picks" aria-label="All reactions">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+' rival reactions</button></div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
  root.querySelector('.duel')?.append(panel);
- root.querySelectorAll('.reaction-popover').forEach(old=>old.remove());
  const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-popover');
  document.body.querySelectorAll('.reaction-popover').forEach(old=>old.remove());
  document.body.append(picker);
@@ -129,8 +128,15 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening)placePicker()};
  picker.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}});
  // Tapping elsewhere on the game board dismisses the picker without consuming a turn.
- root.addEventListener('click',event=>{if(!panel.contains(event.target)&&!picker.contains(event.target))closePicker()});
- window.addEventListener('resize',()=>{if(!picker.hidden)placePicker()},{signal:root._reactionAbort?.signal});
+ // Keep global listeners bounded to the lifetime of the current playing panel.
+ root._reactionAbort?.abort();
+ const reactionAbort=new AbortController();
+ root._reactionAbort=reactionAbort;
+ document.addEventListener('pointerdown',event=>{
+  if(!panel.contains(event.target)&&!picker.contains(event.target))closePicker();
+ },{signal:reactionAbort.signal});
+ window.addEventListener('resize',()=>{if(!picker.hidden)placePicker()},{signal:reactionAbort.signal});
+ window.addEventListener('scroll',()=>{if(!picker.hidden)placePicker()},{signal:reactionAbort.signal,passive:true});
  const mute=picker.querySelector('.reaction-mute');
  mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute rival reactions':'Mute rival reactions';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
  const stage=panel.querySelector('.reaction-stage');
