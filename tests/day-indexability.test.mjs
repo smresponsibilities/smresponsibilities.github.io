@@ -33,9 +33,9 @@ test('complete archive mapping and metadata pass; URL, date, content and boilerp
   const changes = [
     ['day', 999999], ['leetcodeNumber', 0], ['leetcodeNumber', 123], ['leetcodeUrl', 'https://leetcode.com.evil.test/problems/x/'],
     ['leetcodeUrl', 'https://leetcode.com/problems/x/?tracker=1'],
-    ['plainEnglish', 'short summary'], ['plainEnglish', ('same word ').repeat(15)], ['pattern', 'TODO'],
+    ['plainEnglish', 'short summary'], ['plainEnglish', fixture.plainEnglish + ' Example 1: Input: nums = [1,2]'], ['plainEnglish', fixture.plainEnglish + ' Constraints: n is positive'], ['plainEnglish', ('same word ').repeat(15)], ['pattern', 'TODO'],
     ['timeComplexity', 'fast'], ['spaceComplexity', 'low'], ['gotcha', 'placeholder'],
-    ['customExample', {input:'1',output:'2'}], ['language', 'javascript'],
+    ['customExample', {input:'1',output:'2'}], ['customExample', {...fixture.customExample, explanation:'You may assume that each input will be accepted.'}], ['language', 'javascript'],
     ['code', 'def a():\n    pass\n' + '# filler\n'.repeat(12)], ['updatedAt', '2026-02-30'],
     ['updatedAt', '2026-12-19'], ['updatedAt', '2022-02-20'],
   ];
@@ -44,5 +44,6 @@ test('complete archive mapping and metadata pass; URL, date, content and boilerp
   const meta = solutionMetadata({...fixture, plainEnglish:fixture.plainEnglish.repeat(2)}, 'Long descriptive problem title '.repeat(5).trim());
   assert.ok(meta.title.length <= 60);
   assert.ok(meta.description.length <= 155);
+  assert.match(meta.description, /^Python solution using Dynamic programming/);
   assert.match(meta.title, /LeetCode 3693.*\(Python\)/);
 });

@@ -27,6 +27,8 @@ function archivedProblemNumber(post, problem) {
 }
 export const solutionsDir = resolve(root, 'src/data/solutions');
 const placeholder = /\b(?:lorem ipsum|todo|tbd|coming soon|insert (?:your |solution|example)|add your (?:code|notes)|your (?:code|solution) here|placeholder)\b/i;
+const problemTemplate = /(?:\bexample\s+\d+\s*:|\bconstraints\s*:|\bfollow[- ]up\s*:|\binput\s*:\s*(?:nums|arr|s|n)\s*=|\boutput\s*:\s*|\byou may assume that each input\b|\breturn the answer in any order\b)/i;
+const originalProse = value => typeof value === 'string' && !problemTemplate.test(value);
 const words = value => (value.match(/[\p{L}\p{N}]+(?:['’-][\p{L}\p{N}]+)*/gu) ?? []);
 const required = (value, minimum = 1) => typeof value === 'string' && value.trim().length > 0 &&
   !placeholder.test(value) && words(value).length >= minimum;
@@ -41,7 +43,7 @@ export function validateDaySolution(entry, day, today = new Date().toISOString()
   if (!Number.isSafeInteger(entry.leetcodeNumber) || entry.leetcodeNumber < 1) errors.push('A positive LeetCode problem number is required');
   else if (!posts.some(candidate => archivedProblemNumber(candidate, entry.leetcodeNumber))) errors.push('LeetCode number must match a problem in the archived day');
   if (typeof entry.leetcodeUrl !== 'string' || !/^https:\/\/leetcode\.com\/problems\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(entry.leetcodeUrl)) errors.push('Use the canonical https://leetcode.com/problems/<slug>/ URL');
-  if (!required(entry.plainEnglish, 25) || (typeof entry.plainEnglish === 'string' && new Set(words(entry.plainEnglish.toLowerCase())).size < 15)) errors.push('Plain English summary requires 25 words and at least 15 distinct words');
+  if (!required(entry.plainEnglish, 25) || !originalProse(entry.plainEnglish) || (typeof entry.plainEnglish === 'string' && new Set(words(entry.plainEnglish.toLowerCase())).size < 15)) errors.push('Plain English summary requires 25 words and at least 15 distinct words');
   for (const key of ['pattern', 'timeComplexity', 'spaceComplexity', 'gotcha']) {
     if (!required(entry[key], key === 'gotcha' ? 4 : 1)) errors.push('Missing or boilerplate ' + key);
   }
@@ -49,7 +51,7 @@ export function validateDaySolution(entry, day, today = new Date().toISOString()
     if (typeof entry[key] === 'string' && !/^(?:O|Θ|Ω)\s*\([^)]+\)/.test(entry[key])) errors.push(key + ' must state an asymptotic bound');
   }
   if (!entry.customExample || typeof entry.customExample !== 'object' ||
-      !['input', 'output', 'explanation'].every(key => required(entry.customExample[key], key === 'explanation' ? 4 : 1))) {
+      !['input', 'output', 'explanation'].every(key => required(entry.customExample[key], key === 'explanation' ? 4 : 1) && originalProse(entry.customExample[key]))) {
     errors.push('Custom example requires input, output and a walkthrough');
   }
   if (entry.language !== 'python') errors.push('Language must be python');
@@ -101,7 +103,7 @@ export function solutionMetadata(entry, problemName = solutionProblemName(entry)
   const clip = (text, max) => text.length <= max ? text : text.slice(0, max - 1).trimEnd() + '…';
   return {
     title: prefix + clip(problemName, 60 - prefix.length - suffix.length) + suffix,
-    description: clip(entry.plainEnglish.trim().replace(/\s+/g, ' '), 155),
+    description: clip('Python solution using ' + clip(entry.pattern.trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''), 65) + '. ' + entry.plainEnglish.trim().replace(/\s+/g, ' '), 155),
     heading: prefix + problemName + ' (Python solution)',
   };
 }
