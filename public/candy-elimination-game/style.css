@@ -1055,8 +1055,8 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 .demo-gems {
  background-image: var(--tabletop-tray);
  background-position: center top;
- background-size: 100% auto;
- background-repeat: repeat-y;
+ background-size: 192px 37px;
+ background-repeat: repeat;
  background-color: #332d25;
 }
 .demo-match { background: #34445a; }
