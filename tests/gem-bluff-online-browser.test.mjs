@@ -25,11 +25,6 @@ try{
  const make=async(path='',storageState=undefined,reducedMotion='reduce')=>{const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion,storageState});await context.addInitScript(({wsOrigin})=>{const Native=window.WebSocket;window.WebSocket=new Proxy(Native,{construct(target,args){const [url,...rest]=args;if(!/^wss:\/\/test\.example\/room\/[A-Z2-9]{10}$/.test(String(url)))throw Error('Unexpected external WebSocket blocked');const socket=new target(String(url).replace('wss://test.example',wsOrigin),...rest);socket.addEventListener('message',e=>{if(typeof e.data==='string')window.captureGemFrame(e.data)});return socket}})}, {wsOrigin});const page=await context.newPage();const errors=[],frames=[];page.on('pageerror',e=>errors.push(e.message));await page.exposeFunction('captureGemFrame',raw=>{try{frames.push(JSON.parse(raw))}catch{}});await page.route('**/*',route=>new URL(route.request().url()).origin===origin?route.continue():route.abort('blockedbyclient'));await page.goto(origin+path);assert.equal(await page.locator('meta[name="gem-bluff-worker"]').getAttribute('content'),'wss://test.example');return {context,page,errors,frames}};
  const a=await make('',undefined,'no-preference');let b;
  await a.page.setViewportSize({width:320,height:568});
- await a.page.locator('.reaction-toggle').click();
- const mobilePicker=await a.page.locator('#game-emoji-picker').boundingBox();
- assert(mobilePicker&&mobilePicker.x>=0&&mobilePicker.x+mobilePicker.width<=320,'Mobile picker must fit width');
- assert(mobilePicker.y>=0&&mobilePicker.y+mobilePicker.height<=568,'Mobile picker must fit height');
- await a.page.keyboard.press('Escape');
  const startBox=await a.page.locator('#start').boundingBox();
  const joinBox=await a.page.locator('.join-home summary').boundingBox();
  assert(startBox.y+startBox.height<568&&joinBox.y+joinBox.height<568);
@@ -103,6 +98,12 @@ try{
  await b.page.locator('.reaction-mute').click();
  assert.equal(await b.page.locator('.reaction-mute').getAttribute('aria-pressed'),'false');
  await a.page.setViewportSize({width:320,height:568});
+ await a.page.locator('.reaction-toggle').click();
+ const mobilePicker=await a.page.locator('#game-emoji-picker').boundingBox();
+ assert(mobilePicker&&mobilePicker.x>=0&&mobilePicker.x+mobilePicker.width<=320,'Mobile picker must fit width');
+ assert(mobilePicker.y>=0&&mobilePicker.y+mobilePicker.height<=568,'Mobile picker must fit height');
+ await a.page.keyboard.press('Escape');
+
  assert.equal(await a.page.evaluate(()=>document.documentElement.scrollWidth),320,'The private tower must fit beside a narrow viewport’s play controls');
  await a.page.setViewportSize({width:390,height:844});
  const cover=a.page.locator('#opponent .privacy-cover img');await cover.evaluate(img=>img.decode());assert.equal(await cover.getAttribute('aria-hidden'),'true');assert.equal(await a.page.locator('#opponent .privacy-cover strong').textContent(),'Tower hidden');await a.page.screenshot({path:out+'/02-player-one-turn.png',fullPage:true});
