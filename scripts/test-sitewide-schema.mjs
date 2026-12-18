@@ -1,3 +1,4 @@
+import { extraIndexableDayCount } from '../src/utils/day-indexability.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { imageDimensions } from '../src/utils/seo-head.mjs';
@@ -12,8 +13,8 @@ const read = path => readFileSync(path, 'utf8');
 const xml = read('dist/sitemap-0.xml');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const urlSet = new Set(urls);
-assert.equal(urls.length,100);
-assert.equal(urlSet.size,100,'no duplicate canonicals');
+assert.equal(urls.length,100 + extraIndexableDayCount());
+assert.equal(urlSet.size,100 + extraIndexableDayCount(),'no duplicate canonicals');
 assert.ok(existsSync('dist/rss.xml'),'site RSS feed exists');
 assert.match(read('dist/rss.xml'),/<rss\b/);
 const metaTags = html => [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(
@@ -109,7 +110,7 @@ for (const url of urls) {
     }
   }
 }
-assert.equal(breadcrumbs,99);
+assert.equal(breadcrumbs, urls.length - 1);
 assert.equal(callerReleaseExceptions,1);
 assert.ok(articles>=60 && apps>=12);
 const comparison = read('dist/projects/productivity-caller-vs-alternatives/index.html');
