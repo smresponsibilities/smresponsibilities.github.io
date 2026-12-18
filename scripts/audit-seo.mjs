@@ -529,7 +529,7 @@ for (const [route, {html}] of pagesByRoute) {
   checkFinalPolish(/\bnoindex\b/i.test(metaContent(html, 'robots')) === !isIndexableDay(day), 'Day robots mismatch: ' + route);
   const nodes = nodesOfType(html, 'SoftwareSourceCode');
   if (!solution) {
-    checkFinalPolish(nodes.length === 0 && !html.includes('data-solution-code'), 'Unreviewed solution leaked: ' + route);
+    checkFinalPolish(nodes.length === 0 && !/<code\b[^>]*\bdata-solution-code(?:\s|=|>)/.test(html), 'Unreviewed solution leaked: ' + route);
     continue;
   }
   const titleText = plainText(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');

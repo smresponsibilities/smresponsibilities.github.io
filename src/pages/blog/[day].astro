@@ -1,5 +1,6 @@
 ---
 import { normalizeArchiveText, clipArchiveText } from '../../utils/archive-text.mjs';
+import DaySolution from '../../components/DaySolution.astro';
 import EditorialShell from '../../components/EditorialShell.astro';
 import { extractLeetCodeQuestions } from '../../utils/leetcode';
 import editorial from '../../data/timeline-editorial.json';
@@ -262,35 +263,7 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
     <span>Part of <a href="/blog/timeline/">2,002 Days of Code</a></span>
   </div>
 
-  {solution && (
-    <article aria-label="Original Python solution" class="day-solution">
-      <section aria-labelledby="problem-in-plain-english">
-        <h2 id="problem-in-plain-english">Problem in Plain English</h2>
-        <p>{solution.plainEnglish}</p>
-        <p><a href={solution.leetcodeUrl}>Read the official LeetCode problem</a></p>
-      </section>
-      <section aria-labelledby="day-approach">
-        <h2 id="day-approach">Approach</h2>
-        <p>{solution.pattern}</p>
-      </section>
-      <section aria-labelledby="complexity-and-gotcha">
-        <h2 id="complexity-and-gotcha">Complexity &amp; Gotcha</h2>
-        <dl><dt>Time</dt><dd>{solution.timeComplexity}</dd><dt>Space</dt><dd>{solution.spaceComplexity}</dd></dl>
-        <p>{solution.gotcha}</p>
-      </section>
-      <section aria-labelledby="worked-example">
-        <h2 id="worked-example">Worked Example</h2>
-        <dl><dt>Input</dt><dd><code>{solution.customExample.input}</code></dd><dt>Output</dt><dd><code>{solution.customExample.output}</code></dd></dl>
-        <p>{solution.customExample.explanation}</p>
-      </section>
-      <section aria-labelledby="python-solution">
-        <h2 id="python-solution">Python Solution</h2>
-        <div data-solution-copy><button type="button" data-nosnippet>Copy Python code</button></div>
-        <pre><code class="language-python" data-solution-code>{solution.code}</code></pre>
-        <p role="status" data-solution-status></p>
-      </section>
-    </article>
-  )}
+  {solution && <DaySolution solution={solution} />}
 
   <section>
     <h2 id="what-the-post-says">{editorialSummary ? 'Editorial summary' : editorialNote ? 'Archive note' : 'What the post says'}</h2>
@@ -996,17 +969,3 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
     color: var(--ink, #e8eddf);
   }
 </style>
-<script>
-  const button = document.querySelector<HTMLButtonElement>('[data-solution-copy] button');
-  const code = document.querySelector<HTMLElement>('[data-solution-code]');
-  const status = document.querySelector<HTMLElement>('[data-solution-status]');
-  button?.addEventListener('click', async () => {
-    if (!code || !status) return;
-    try {
-      await navigator.clipboard.writeText(code.textContent ?? '');
-      status.textContent = 'Copied.';
-    } catch {
-      status.textContent = 'Copy unavailable. Select the code to copy it manually.';
-    }
-  });
-</script>
