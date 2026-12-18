@@ -1071,3 +1071,21 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 .site-header .brand-home em { color: var(--accent); }
 .site-header .brand-home:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .site-header .brand-home:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+
+/* Tutorial: use the existing original tabletop illustrations at native-friendly sizes. */
+.demo-board .demo-lid {
+ display:block;
+ width:min(100%,192px);
+ height:44px;
+ margin-inline:auto;
+ background:url("./assets/tabletop-lid.webp") center / contain no-repeat;
+}
+.demo-action #demo-caption::before {
+ content:"";
+ display:inline-block;
+ width:18px;
+ height:18px;
+ margin-inline-end:8px;
+ vertical-align:-4px;
+ background:url("./assets/tabletop-turn.webp") center / contain no-repeat;
+}
