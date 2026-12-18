@@ -85,6 +85,19 @@ const reactions=[
 ];
 
 // Lightweight emoji bar stays visible throughout online turns, not only the reveal.
+
+// Game reactions are viewport overlays, not children of the reaction card.
+// A body-level portal avoids clipping by the duel grid, overflow, or stacking contexts.
+function animateGameReaction(panel,emoji) {
+ const overlay=document.createElement('div');
+ overlay.className='game-reaction-overlay';
+ overlay.setAttribute('aria-hidden','true');
+ const sticker=document.createElement('span');
+ sticker.textContent=emoji;
+ overlay.append(sticker);
+ document.body.append(overlay);
+ setTimeout(()=>overlay.remove(),1200);
+}
 export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  // Most-used emotes appear first, like a lightweight personal emote deck.
  let quick=[0,2,3,4];
@@ -92,30 +105,54 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  const panel=document.createElement('section');
  panel.className='reactions reactions-in-game';
  panel.setAttribute('aria-label','Game reactions');
- panel.innerHTML='<div class="reaction-toolbar"><div class="reaction-quick" role="group" aria-label="Quick reactions">'+quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('')+'</div><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker">More</button><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+'</button></div><div class="reaction-picks" id="game-emoji-picker" hidden>'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
+ panel.innerHTML='<div class="reaction-toolbar"><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker" aria-label="Open emoji reactions">😊 <span>React</span></button></div><div class="reaction-popover" id="game-emoji-picker" hidden><div class="reaction-quick" role="group" aria-label="Quick reactions">'+quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('')+'</div><div class="reaction-picks" aria-label="All reactions">'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+' rival reactions</button></div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
  root.querySelector('.duel')?.append(panel);
- const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-picks');
+ const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-popover');
+ document.body.querySelectorAll('.reaction-popover').forEach(old=>old.remove());
+ document.body.append(picker);
  const closePicker=()=>{picker.hidden=true;toggle.setAttribute('aria-expanded','false')};
- toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening))};
- panel.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}});
+ const placePicker=()=>{
+  const rect=toggle.getBoundingClientRect();
+  const width=Math.min(310,window.innerWidth-24);
+  picker.style.width=width+'px';
+  picker.style.left=Math.max(12,Math.min(rect.right-width,window.innerWidth-width-12))+'px';
+  picker.style.right='auto';
+  const height=Math.min(picker.scrollHeight,Math.min(420,window.innerHeight*.65));
+  const above=rect.top-12;
+  const below=window.innerHeight-rect.bottom-12;
+  const useAbove=above>=height||above>=below;
+  picker.style.top=(useAbove?Math.max(8,rect.top-Math.min(height,above)-8):rect.bottom+8)+'px';
+  picker.style.bottom='auto';
+  picker.style.maxHeight=Math.max(100,Math.min(height,useAbove?above:below))+'px';
+ };
+ toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening)placePicker()};
+
  // Tapping elsewhere on the game board dismisses the picker without consuming a turn.
- root.addEventListener('click',event=>{if(!panel.contains(event.target))closePicker()});
- const mute=panel.querySelector('.reaction-mute');
- mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute':'Mute';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
+ // Keep global listeners bounded to the lifetime of the current playing panel.
+ root._reactionAbort?.abort();
+ const reactionAbort=new AbortController();
+ root._reactionAbort=reactionAbort;
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}},{signal:reactionAbort.signal});
+ document.addEventListener('pointerdown',event=>{
+  if(!panel.contains(event.target)&&!picker.contains(event.target))closePicker();
+ },{signal:reactionAbort.signal});
+ window.addEventListener('resize',()=>{if(!picker.hidden)placePicker()},{signal:reactionAbort.signal});
+ window.addEventListener('scroll',()=>{if(!picker.hidden)placePicker()},{signal:reactionAbort.signal,passive:true});
+ const mute=picker.querySelector('.reaction-mute');
+ mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute rival reactions':'Mute rival reactions';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
  const stage=panel.querySelector('.reaction-stage');
- panel.querySelectorAll('[data-reaction]').forEach(button=>button.onclick=()=>{
+ picker.querySelectorAll('[data-reaction]').forEach(button=>button.onclick=()=>{
   const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
   if(onReaction?.({emoji})===false){reactionText(panel,'Wait a moment before sending another reaction.');return}
   reactionText(panel,label+' · '+comment);
   const selected=Number(button.dataset.reaction);
   quick=[selected,...quick.filter(i=>i!==selected)].slice(0,4);
   try{localStorage.setItem('gem-bluff:quick-reactions',JSON.stringify(quick))}catch{}
-  const quickBar=panel.querySelector('.reaction-quick');
+  const quickBar=picker.querySelector('.reaction-quick');
   quickBar.innerHTML=quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('');
-  quickBar.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>panel.querySelector('.reaction-picks [data-reaction="'+b.dataset.reaction+'"]').click());
+  quickBar.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>picker.querySelector('.reaction-picks [data-reaction="'+b.dataset.reaction+'"]').click());
   closePicker();
-  const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
-  setTimeout(()=>sticker.remove(),1200);
+  animateGameReaction(panel,emoji);
  });
  return panel;
 }
@@ -130,7 +167,7 @@ export function showRivalReaction(panel,frame) {
  const emoji=reactions.find(r=>r[0]===frame.emoji);
  if(emoji)reactionText(panel,'Rival · '+emoji[0]+' '+emoji[2]);
  else if(typeof frame.comment==='string'&&frame.comment.trim())reactionText(panel,'Rival · '+frame.comment.slice(0,120));
- if(emoji){const stage=panel.querySelector('.reaction-stage'),sticker=document.createElement('span');sticker.textContent=emoji[0];stage.replaceChildren(sticker);setTimeout(()=>sticker.remove(),1200);}
+ if(emoji){if(panel.classList.contains('reactions-in-game'))animateGameReaction(panel,emoji[0]);else {const stage=panel.querySelector('.reaction-stage'),sticker=document.createElement('span');sticker.textContent=emoji[0];stage.replaceChildren(sticker);setTimeout(()=>sticker.remove(),1200);}}
 }
 function wireReactions(panel,onReaction) {
  const stage=panel.querySelector('.reaction-stage');
