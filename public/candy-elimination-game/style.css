@@ -1050,3 +1050,22 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
  .game-reaction-overlay { width: 72px; height: 72px; }
  .game-reaction-overlay span { font-size: 58px; }
 }
+
+/* Crisp practice-board rendering: avoid stretching the small tray texture across six rows. */
+.demo-gems {
+ background: linear-gradient(90deg,#5e5142 0%,#dfc9a3 6%,#f9efd7 17%,#f3e6c9 82%,#b9a27e 94%,#5e5142 100%);
+}
+.demo-slot { border-bottom: 1px solid rgb(69 54 39 / 15%); }
+.demo-slot:last-child { border-bottom: 0; }
+.demo-match { background: #34445a; }
+.site-header .brand-home {
+ display: inline-flex;
+ align-items: center;
+ gap: 0 .18em;
+ color: inherit;
+ text-decoration: none;
+ border-radius: 5px;
+}
+.site-header .brand-home em { color: var(--accent); }
+.site-header .brand-home:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.site-header .brand-home:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
