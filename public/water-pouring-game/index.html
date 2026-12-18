@@ -380,7 +380,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
  header{padding-bottom:0!important}
  h1{font-size:clamp(23px,6vw,29px)!important;margin:4px 0!important}
  .online-lobby{margin-top:4px!important}
- .online-lobby>p,.online-lobby .room-actions,#room-help,#room-status{display:none!important}
+ .online-lobby:not([open])>p,.online-lobby:not([open]) .room-actions,.online-lobby:not([open]) #room-help,.online-lobby:not([open]) #room-status{display:none!important}
  .online-lobby summary{min-height:36px!important}
  #match-settings{min-height:40px!important;gap:6px!important;margin-block:4px!important}
  .score{padding:4px 7px!important}
