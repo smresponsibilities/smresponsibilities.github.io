@@ -184,13 +184,8 @@ select, input { width: 100%; min-width: 0; }
   box-shadow: inset 0 1px #ab987a;
   visibility: hidden;
 }
-.demo-called .demo-slot:nth-child(-n+2)::before { visibility: visible; }
-.demo-match { background: transparent; }
 .demo-action p { font-weight: 650; }
-#try-call { margin-top: 11px; }
-.demo-slot:nth-child(-n+2) .bead { transition: transform .32s ease-in, opacity .24s ease-in; }
-.demo-called .demo-slot:nth-child(-n+2) .bead { transform: translateX(100px) rotate(24deg); opacity: 0; }
-.demo-called .demo-slot:first-child .bead { transition-delay: 60ms; }
+.demo-slot .bead { transition: opacity .2s ease; }
 .setup-controls {
   grid-area: controls;
   align-self: stretch;
@@ -1091,7 +1086,7 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 
 /* One clear tutorial action; original artwork remains untouched. */
 .demo-slot.demo-selected{outline:2px solid #e4b45d;outline-offset:-2px;background:transparent}
-.demo-slot.demo-removed .bead{visibility:hidden}
+.demo-slot.demo-removed .bead{visibility:hidden;opacity:0}
 .demo-slot.demo-removed{background:transparent}
 .demo-reference-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .demo-reference-images details{min-width:0}
@@ -1101,7 +1096,7 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 /* Tutorial layout repair: separate navigation from artwork at narrow widths. */
 .table-demo .practice{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:start;gap:clamp(14px,3vw,28px)}
 .table-demo .demo-action{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
-.table-demo .demo-action p{margin:0;overflow-wrap:anywhere}
+.table-demo .demo-action p{margin:0;overflow-wrap:break-word}
 .table-demo #try-call{align-self:flex-start;min-height:44px}
 .table-demo .demo-board{min-width:0}
 .table-demo .demo-gems{background-image:var(--tabletop-tray);background-size:192px 37px;background-position:center top;background-repeat:repeat-y}
