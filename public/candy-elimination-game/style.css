@@ -185,7 +185,7 @@ select, input { width: 100%; min-width: 0; }
   visibility: hidden;
 }
 .demo-called .demo-slot:nth-child(-n+2)::before { visibility: visible; }
-.demo-match { background: #e0e8ee; }
+.demo-match { background: transparent; }
 .demo-action p { font-weight: 650; }
 #try-call { margin-top: 11px; }
 .demo-slot:nth-child(-n+2) .bead { transition: transform .32s ease-in, opacity .24s ease-in; }
@@ -861,7 +861,7 @@ footer { margin-top: clamp(28px, 5vw, 48px); padding-top: var(--space-3); line-h
   background: url("./assets/tabletop-divider.webp") center / contain no-repeat;
 }
 .demo-gems { background: var(--tabletop-tray) center / 100% 100% no-repeat, #332d25; }
-.demo-match { background: #34445a; }
+
 .demo-slot::before, .slot.empty::after {
   background: var(--tabletop-socket) center / contain no-repeat;
   box-shadow: none;
@@ -1090,7 +1090,7 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 }
 
 /* One clear tutorial action; original artwork remains untouched. */
-.demo-slot.demo-selected{outline:2px solid #e4b45d;outline-offset:-2px}
+.demo-slot.demo-selected{outline:2px solid #e4b45d;outline-offset:-2px;background:transparent}
 .demo-slot.demo-removed .bead{visibility:hidden}
 .demo-slot.demo-removed{background:transparent}
 .demo-reference-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
@@ -1105,7 +1105,7 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 .table-demo #try-call{align-self:flex-start;min-height:44px}
 .table-demo .demo-board{min-width:0}
 .table-demo .demo-gems{background-image:var(--tabletop-tray);background-size:192px 37px;background-position:center top;background-repeat:repeat-y}
-.table-demo .demo-slot.demo-removed::before{opacity:1}
+.table-demo .demo-slot.demo-removed::before{visibility:visible;background:transparent;box-shadow:none;border-radius:0;inset:calc(50% - var(--gem-size) * .5);background-image:url("./assets/tabletop-socket.webp");background-position:center;background-repeat:no-repeat;background-size:contain}
 @media(max-width:720px){.table-demo .practice{grid-template-columns:minmax(0,1fr)}.table-demo .demo-board{width:min(100%,220px);margin-inline:auto}.table-demo .demo-action{width:100%}}
 
 /* Previously unused original sealed-cover artwork, shown without stretching. */
