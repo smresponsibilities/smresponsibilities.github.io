@@ -95,6 +95,8 @@ function animateGameReaction(panel,emoji) {
  const sticker=document.createElement('span');
  sticker.textContent=emoji;
  overlay.append(sticker);
+ // Only the latest reaction remains visible; avoid a pile-up during rapid exchanges.
+ document.querySelectorAll('body > .game-reaction-overlay').forEach(node=>node.remove());
  document.body.append(overlay);
  setTimeout(()=>overlay.remove(),1200);
 }
