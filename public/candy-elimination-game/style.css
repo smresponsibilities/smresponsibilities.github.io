@@ -1113,3 +1113,6 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 .table-demo .demo-slot.demo-removed::before{opacity:1}
 @media(max-width:720px){.table-demo .practice{grid-template-columns:minmax(0,1fr)}.table-demo .demo-board{width:min(100%,220px);margin-inline:auto}.table-demo .demo-action{width:100%}.table-demo .demo-steps button{font-size:12px}}
 @media(max-width:360px){.table-demo .demo-steps{grid-template-columns:1fr}.table-demo .demo-steps button{min-height:38px}}
+
+/* Previously unused original sealed-cover artwork, shown without stretching. */
+.table-demo .demo-sealed-cover{display:block;width:min(100%,180px);height:auto;max-height:160px;object-fit:contain;margin:0 0 14px;image-rendering:auto}
