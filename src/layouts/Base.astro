@@ -198,7 +198,7 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
     <script is:inline>
       {const hour=new Date().getHours(),time=hour>=5&&hour<8?'dawn':hour>=8&&hour<17?'day':hour>=17&&hour<20?'sunset':'night';document.documentElement.dataset.time=time;const link=document.createElement('link');link.rel='preload';link.as='image';link.href=`/backgrounds/pixel-${time}.webp`;link.fetchPriority='high';document.head.appendChild(link);}
     </script>
-    {normalizedStructuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(normalizedStructuredData)} />}
+    {normalizedStructuredData && <script is:inline type="application/ld+json" set:html={JSON.stringify(normalizedStructuredData).replace(/</g, '\\u003c')} />}
     <slot name="head" />
   </head>
   <body>

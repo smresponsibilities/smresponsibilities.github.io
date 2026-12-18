@@ -3,9 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { hiringProfiles, hiringProfilePath } from './src/data/hiring.ts';
 
-import editorial from './src/data/timeline-editorial.json';
-
-const milestoneDays = new Set(editorial.milestones.map(({ day }) => day));
+import { getDaySolution, isIndexableDay } from './src/utils/day-indexability.mjs';
 const hiringPaths = new Set(hiringProfiles.map(hiringProfilePath));
 const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
@@ -29,7 +27,9 @@ export default defineConfig({
     sitemap({
       customPages: ['https://shivammahajan.com/postie/', 'https://shivammahajan.com/productivity-caller-simulator/', 'https://shivammahajan.com/candy-elimination-game/', 'https://shivammahajan.com/water-pouring-game/', 'https://shivammahajan.com/linkedin-business-card-animation/', 'https://shivammahajan.com/clickless/', 'https://shivammahajan.com/clickless/how-to-control-mouse-with-keyboard-on-windows/', 'https://shivammahajan.com/clickless/warpd-alternative-for-windows/', 'https://shivammahajan.com/clickless/install/', 'https://shivammahajan.com/clickless/mouseless-alternative/', 'https://shivammahajan.com/bouquet/', 'https://shivammahajan.com/wordle-simulator/'],
       serialize(item) {
-        const lastmod = materialUpdates.get(new URL(item.url).pathname);
+        const pathname = new URL(item.url).pathname;
+        const day = pathname.match(/^\/blog\/day-(\d+)\/?$/);
+        const lastmod = (day ? getDaySolution(Number(day[1]))?.updatedAt : undefined) ?? materialUpdates.get(pathname);
         return lastmod ? { ...item, lastmod } : item;
       },
       filter: (page) => {
@@ -38,7 +38,7 @@ export default defineConfig({
         // Month views remain available for browsing; chapter archives are the indexed view.
         if (pathname.startsWith('/blog/month/')) return false;
         const dailyRoute = pathname.match(/^\/blog\/day-(\d+)\/?$/);
-        if (dailyRoute && !milestoneDays.has(Number(dailyRoute[1]))) return false;
+        if (dailyRoute && !isIndexableDay(Number(dailyRoute[1]))) return false;
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed
         if (/\/blog\/archive\/[^\/]+\/\d+\/?$/.test(page)) return false;
         // Exclude test previews and prototypes

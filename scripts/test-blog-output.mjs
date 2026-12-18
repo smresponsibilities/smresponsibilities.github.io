@@ -1,3 +1,4 @@
+import { isIndexableDay } from '../src/utils/day-indexability.mjs';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
@@ -124,7 +125,7 @@ assert.match(cardFinishes, /back\.setAttribute\('data-nosnippet', ''\)/);
 
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, u]) => new URL(u).pathname);
-const allowedDays = new Set(editorial.milestones.map(({ day }) => '/blog/day-' + day + '/'));
+const allowedDays = new Set(readdirSync(blogDir).filter(name => /^day-\d+$/.test(name) && isIndexableDay(Number(name.slice(4)))).map(name => '/blog/' + name + '/'));
 const noindex = html => /<meta\b[^>]*name="robots"[^>]*content="noindex, follow"/i.test(html);
 assert.deepEqual(new Set(locs.filter(route => /^\/blog\/day-\d+\/$/.test(route))), allowedDays);
 for (const name of renderedDays) {

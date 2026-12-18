@@ -3,6 +3,7 @@ import { normalizeArchiveText, clipArchiveText } from '../../utils/archive-text.
 import EditorialShell from '../../components/EditorialShell.astro';
 import { extractLeetCodeQuestions } from '../../utils/leetcode';
 import editorial from '../../data/timeline-editorial.json';
+import { getDaySolution, isIndexableDay, solutionMetadata } from '../../utils/day-indexability.mjs';
 
 export async function getStaticPaths() {
   const allPostsModule = await import('../../data/linkedin-posts.json');
@@ -115,6 +116,9 @@ const milestoneHeading = milestoneLabel
 // Archive notes describe the entry; they are not original problem posts.
 const leetcodeQuestions = editorialNote || editorialSummary ? [] : extractLeetCodeQuestions(post.content);
 const primaryQuestion = leetcodeQuestions[0];
+const solution = getDaySolution(post.day);
+const solutionTitle = solution ? leetcodeQuestions.find(q => q.number === solution.leetcodeNumber)?.title : undefined;
+const solutionMeta = solution ? solutionMetadata(solution, solutionTitle) : undefined;
 const problemTitle = primaryQuestion ? `LeetCode ${primaryQuestion.number}: ${primaryQuestion.title}` : null;
 const leetcodeTag = problemTitle 
   ? problemTitle 
@@ -137,7 +141,8 @@ if (milestoneHeading) {
 if (pageTitle.length < 30) {
   pageTitle = `Day ${post.day} Engineering Log | Shivam Mahajan`;
 }
-const pageHeading = milestoneHeading ?? (problemTitle ? `Day ${post.day}: ${problemTitle}` : `Day ${post.day}`);
+if (solutionMeta) pageTitle = solutionMeta.title;
+const pageHeading = solutionMeta?.heading ?? milestoneHeading ?? (problemTitle ? `Day ${post.day}: ${problemTitle}` : `Day ${post.day}`);
 
 let pageDesc;
 if (milestoneLabel) {
@@ -151,6 +156,8 @@ if (milestoneLabel) {
   pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge. Read the archived entry, see its publication date and browse related days.`;
 }
 
+if (solutionMeta) pageDesc = solutionMeta.description;
+
 const groupLower = Math.floor((post.day - 1) / 100) * 100 + 1;
 const groupUpper = groupLower + 99;
 const groupName = `${groupLower}-${groupUpper}`;
@@ -163,7 +170,7 @@ const structuredData = {
       '@type': 'BlogPosting',
       '@id': `${currentUrl}#article`,
       isPartOf: { '@id': 'https://shivammahajan.com/#website' },
-      headline: milestoneHeading ?? (problemTitle ? `${problemTitle} (Day ${post.day})` : `Day ${post.day} of 2002 Days of Code`),
+      headline: solutionMeta?.heading ?? milestoneHeading ?? (problemTitle ? `${problemTitle} (Day ${post.day})` : `Day ${post.day} of 2002 Days of Code`),
       description: pageDesc,
       image: 'https://shivammahajan.com/peony-gold-1200x630.png',
       inLanguage: 'en-IN',
@@ -175,7 +182,8 @@ const structuredData = {
         '@id': currentUrl
       },
       datePublished: new Date(post.date).toISOString(),
-      dateModified: new Date(post.date).toISOString(),
+      dateModified: solution?.updatedAt ?? new Date(post.date).toISOString(),
+      ...(solution ? { mentions: { '@id': currentUrl + '#python-solution' } } : {}),
       keywords: [
         'Shivam Mahajan',
         '2002 Days of Code',
@@ -193,6 +201,17 @@ const structuredData = {
         'https://shivammahajan.com/blog/milestones/'
       ]
     },
+    ...(solution ? [{
+      '@type': 'SoftwareSourceCode',
+      '@id': currentUrl + '#python-solution',
+      name: solutionMeta?.heading,
+      description: solutionMeta?.description,
+      programmingLanguage: 'Python',
+      url: currentUrl + '#python-solution',
+      author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
+      dateModified: solution.updatedAt,
+      isAccessibleForFree: true,
+    }] : []),
     {
       '@type': 'BreadcrumbList',
       '@id': `${currentUrl}#breadcrumb`,
@@ -219,7 +238,7 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
   image="/peony-gold-1200x630.png"
   imageAlt="Shivam Mahajan LinkedIn profile photo - antique gold peony"
   structuredData={structuredData}
-  noindex={!milestone}
+  noindex={!isIndexableDay(post.day)}
   words={articleWords}
 >
   {post.url && <a slot="actions" href={post.url} target="_blank" rel="noopener noreferrer">Read LinkedIn post ↗</a>}
@@ -242,6 +261,36 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
     <span>·</span>
     <span>Part of <a href="/blog/timeline/">2,002 Days of Code</a></span>
   </div>
+
+  {solution && (
+    <article aria-label="Original Python solution" class="day-solution">
+      <section aria-labelledby="problem-in-plain-english">
+        <h2 id="problem-in-plain-english">Problem in Plain English</h2>
+        <p>{solution.plainEnglish}</p>
+        <p><a href={solution.leetcodeUrl}>Read the official LeetCode problem</a></p>
+      </section>
+      <section aria-labelledby="day-approach">
+        <h2 id="day-approach">Approach</h2>
+        <p>{solution.pattern}</p>
+      </section>
+      <section aria-labelledby="complexity-and-gotcha">
+        <h2 id="complexity-and-gotcha">Complexity &amp; Gotcha</h2>
+        <dl><dt>Time</dt><dd>{solution.timeComplexity}</dd><dt>Space</dt><dd>{solution.spaceComplexity}</dd></dl>
+        <p>{solution.gotcha}</p>
+      </section>
+      <section aria-labelledby="worked-example">
+        <h2 id="worked-example">Worked Example</h2>
+        <dl><dt>Input</dt><dd><code>{solution.customExample.input}</code></dd><dt>Output</dt><dd><code>{solution.customExample.output}</code></dd></dl>
+        <p>{solution.customExample.explanation}</p>
+      </section>
+      <section aria-labelledby="python-solution">
+        <h2 id="python-solution">Python Solution</h2>
+        <div data-solution-copy><button type="button" data-nosnippet>Copy Python code</button></div>
+        <pre><code class="language-python" data-solution-code>{solution.code}</code></pre>
+        <p role="status" data-solution-status></p>
+      </section>
+    </article>
+  )}
 
   <section>
     <h2 id="what-the-post-says">{editorialSummary ? 'Editorial summary' : editorialNote ? 'Archive note' : 'What the post says'}</h2>
@@ -947,3 +996,17 @@ const articleWords = typeof post.content === 'string' ? post.content.trim().spli
     color: var(--ink, #e8eddf);
   }
 </style>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-solution-copy] button');
+  const code = document.querySelector<HTMLElement>('[data-solution-code]');
+  const status = document.querySelector<HTMLElement>('[data-solution-status]');
+  button?.addEventListener('click', async () => {
+    if (!code || !status) return;
+    try {
+      await navigator.clipboard.writeText(code.textContent ?? '');
+      status.textContent = 'Copied.';
+    } catch {
+      status.textContent = 'Copy unavailable. Select the code to copy it manually.';
+    }
+  });
+</script>

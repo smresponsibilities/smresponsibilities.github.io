@@ -1,3 +1,4 @@
+import { extraIndexableDayCount, getDaySolution, getSolutionErrors, isIndexableDay } from '../src/utils/day-indexability.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -502,18 +503,50 @@ function nodesOfType(html, type) {
 }
 const siteOrigin = 'https://shivammahajan.com';
 const monthlyRoutes = [...pagesByRoute.keys()].filter(route => /^\/blog\/month\/[^/]+\/$/.test(route));
-checkFinalPolish(sitemapSetAudit.size === 100, 'expected 100 distinct sitemap URLs');
+checkFinalPolish(sitemapSetAudit.size === 100 + extraIndexableDayCount(), 'expected 100 legacy sitemap URLs plus valid non-milestone solutions');
 checkFinalPolish(monthlyRoutes.length === 44 && monthlyRoutes.every(route => {
   const html = generated(route);
   return /\bnoindex\s*,\s*follow\b/i.test(metaContent(html, 'robots')) &&
     !sitemapSetAudit.has(siteOrigin + route);
 }), 'all 44 month archives must remain live, noindex/follow and absent from sitemap');
 const sitemapPaths = [...sitemapSetAudit].map(url => new URL(url).pathname);
-checkFinalPolish(sitemapPaths.filter(route => /^\/blog\/day-\d+\/$/.test(route)).length === 36 &&
+checkFinalPolish(sitemapPaths.filter(route => /^\/blog\/day-\d+\/$/.test(route)).length === 36 + extraIndexableDayCount() &&
   sitemapPaths.filter(route => /^\/blog\/archive\/\d+-\d+\/$/.test(route)).length === 13 &&
   ['/blog/milestones/', '/blog/timeline/'].every(route => sitemapPaths.includes(route)) &&
   sitemapPaths.every(route => !route.startsWith('/blog/month/')),
 'milestones, chapters and timeline must stay in the sitemap; monthly browse routes must stay out');
+
+
+const sitemapDates = new Map([...sitemapXmlAudit.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, record]) => {
+  return [record.match(/<loc>([^<]+)<\/loc>/)?.[1], record.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]?.slice(0, 10)];
+}));
+for (const issue of getSolutionErrors()) checkFinalPolish(false, 'Day solution: ' + issue);
+for (const [route, {html}] of pagesByRoute) {
+  const match = /^\/blog\/day-(\d+)\/$/.exec(route);
+  if (!match) continue;
+  const day = Number(match[1]), url = siteOrigin + route, solution = getDaySolution(day);
+  checkFinalPolish(sitemapSetAudit.has(url) === isIndexableDay(day), 'Day sitemap mismatch: ' + route);
+  checkFinalPolish(/\bnoindex\b/i.test(metaContent(html, 'robots')) === !isIndexableDay(day), 'Day robots mismatch: ' + route);
+  const nodes = nodesOfType(html, 'SoftwareSourceCode');
+  if (!solution) {
+    checkFinalPolish(nodes.length === 0 && !html.includes('data-solution-code'), 'Unreviewed solution leaked: ' + route);
+    continue;
+  }
+  const titleText = plainText(html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '');
+  const description = plainText(extractDescription(html) ?? '');
+  checkFinalPolish(titleText.length > 0 && titleText.length <= 60 && description.length > 0 && description.length <= 155,
+    'Solution title or description out of bounds: ' + route);
+  checkFinalPolish(sitemapDates.get(url) === solution.updatedAt, 'Solution lastmod mismatch: ' + route);
+  checkFinalPolish(nodes.length === 1 && nodes[0].programmingLanguage === 'Python' &&
+    nodes[0].dateModified === solution.updatedAt, 'Missing or invalid solution code schema: ' + route);
+  for (const heading of ['Problem in Plain English', 'Approach', 'Complexity & Gotcha', 'Worked Example', 'Python Solution']) {
+    checkFinalPolish([...html.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi)].some(([, body]) =>
+      plainText(body).replace(/&amp;/g, '&') === heading), 'Missing solution heading ' + heading + ': ' + route);
+  }
+  checkFinalPolish(/<code\b[^>]*\bdata-solution-code(?:\s|=|>)/.test(html) &&
+    /<button\b[^>]*\bdata-nosnippet(?:\s|=|>)[^>]*>Copy Python code/.test(html),
+  'Missing visible code or copy-button snippet exclusion: ' + route);
+}
 
 const projectItems = nodesOfType(projectCatalog, 'ItemList').flatMap(node => node.itemListElement ?? []);
 const itemTargets = new Set(projectItems.map(item => item.url));
@@ -560,7 +593,7 @@ for (const route of ['/', '/resume/', '/blog/', '/blog/best-way-to-validate-data
   checkFinalPolish(!/href=["'](?:https:\/\/shivammahajan\.com)?\/blog\/best-backend-and-data-engineer-in-bengaluru\//i.test(generated(route)),
   `${route} still points to the excluded hiring hub`);
 }
-if (!hasErrors) console.log('SEO-06B: 100 sitemap URLs; 44 browsable noindex months; canonical catalog, milestone, snippets, editorial image, and AI-reference links verified.');
+if (!hasErrors) console.log('SEO: baseline plus validated solutions; 44 browsable noindex months; canonical catalog, milestone, snippets, editorial image, and AI-reference links verified.');
 
 if (hasErrors) {
   console.error('\n🚨 SEO audit failed! Fix errors above.\n');
