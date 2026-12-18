@@ -71,9 +71,9 @@ try{
  await a.page.locator('.callheading h2').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await a.page.locator('.reaction-toggle').click();
- assert.equal(await a.page.locator('#game-emoji-picker [data-reaction]').count(),10);
+ assert.equal(await a.page.locator('#game-emoji-picker .reaction-picks [data-reaction]').count(),10);
  assert.equal(await a.page.locator('.reaction-quick [data-reaction]').count(),4);
- assert.equal(await b.page.locator('#game-emoji-picker [data-reaction]').count(),10);
+ assert.equal(await b.page.locator('#game-emoji-picker .reaction-picks [data-reaction]').count(),10);
  const beforeReactionTurn=a.frames.filter(f=>f.type==='delta').length;
  await a.page.locator('.reaction-quick [data-reaction="0"]').click();
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
@@ -87,6 +87,7 @@ try{
  assert.ok(b.frames.some(f=>f.type==='reaction'&&f.emoji==='🎉'&&f.seat===0));
  assert.equal(a.frames.filter(f=>f.type==='delta').length,beforeReactionTurn,'Emoji must not advance a turn');
  assert.equal(await b.page.locator('#opponent .bead').count(),0);
+ await b.page.locator('.reaction-toggle').click();
  await b.page.locator('.reaction-mute').click();
  assert.equal(await b.page.locator('.reaction-mute').getAttribute('aria-pressed'),'true');
  await b.page.locator('.reaction-mute').click();
