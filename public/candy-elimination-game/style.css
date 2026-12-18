@@ -1100,3 +1100,16 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
 .demo-reference-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}
 .demo-reference-images details{min-width:0}
 .demo-reference-images img{display:block;width:100%;max-width:390px;height:auto;margin:10px auto}
+
+/* Tutorial layout repair: separate navigation from artwork at narrow widths. */
+.table-demo .practice{grid-template-columns:minmax(0,150px) minmax(0,1fr);align-items:start;gap:clamp(14px,3vw,28px)}
+.table-demo .demo-action{display:flex;flex-direction:column;align-items:stretch;gap:12px;min-width:0}
+.table-demo .demo-action p{margin:0;overflow-wrap:anywhere}
+.table-demo .demo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;width:100%;min-width:0}
+.table-demo .demo-steps button{display:flex;justify-content:center;align-items:center;white-space:normal;overflow-wrap:normal;min-width:0;width:100%;height:auto;min-height:48px;padding:8px 4px;font-size:clamp(10px,1.7vw,13px);line-height:1.3;text-align:center}
+.table-demo #try-call{align-self:flex-start;min-height:44px}
+.table-demo .demo-board{min-width:0}
+.table-demo .demo-gems{background-image:var(--tabletop-tray);background-size:192px 37px;background-position:center top;background-repeat:repeat-y}
+.table-demo .demo-slot.demo-removed::before{opacity:1}
+@media(max-width:720px){.table-demo .practice{grid-template-columns:minmax(0,1fr)}.table-demo .demo-board{width:min(100%,220px);margin-inline:auto}.table-demo .demo-action{width:100%}.table-demo .demo-steps button{font-size:12px}}
+@media(max-width:360px){.table-demo .demo-steps{grid-template-columns:1fr}.table-demo .demo-steps button{min-height:38px}}
