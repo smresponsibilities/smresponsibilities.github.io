@@ -126,12 +126,13 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
   picker.style.maxHeight=Math.max(100,Math.min(height,useAbove?above:below))+'px';
  };
  toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening)placePicker()};
- picker.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}});
+
  // Tapping elsewhere on the game board dismisses the picker without consuming a turn.
  // Keep global listeners bounded to the lifetime of the current playing panel.
  root._reactionAbort?.abort();
  const reactionAbort=new AbortController();
  root._reactionAbort=reactionAbort;
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}},{signal:reactionAbort.signal});
  document.addEventListener('pointerdown',event=>{
   if(!panel.contains(event.target)&&!picker.contains(event.target))closePicker();
  },{signal:reactionAbort.signal});
