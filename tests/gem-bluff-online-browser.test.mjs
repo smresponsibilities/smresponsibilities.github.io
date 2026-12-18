@@ -61,6 +61,7 @@ try{
  const call=async(peer,color)=>{await turn(peer);await peer.page.locator('[data-call="'+color+'"]').click();assert.match(await peer.page.locator('#confirm').textContent(),/^Call .+ & pass$/);await peer.page.locator('#confirm').click()};
  await turn(a);
  // Reactions must relay during live play, without spending a turn or exposing a tower.
+ assert.equal(await a.page.locator('.duel > .turnline + .reactions-in-game').count(),1,'Reaction control must sit directly under duel status, not at bottom');
  assert.equal(await a.page.locator('.reaction-toggle').getAttribute('aria-expanded'),'false');
  assert.equal(await a.page.locator('#game-emoji-picker').isHidden(),true);
  await a.page.locator('.reaction-toggle').click();
