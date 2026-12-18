@@ -84,6 +84,42 @@ const reactions=[
  ['💀','Skull','Absolutely demolished.'],
 ];
 
+// Lightweight emoji bar stays visible throughout online turns, not only the reveal.
+export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
+ // Most-used emotes appear first, like a lightweight personal emote deck.
+ let quick=[0,2,3,4];
+ try {const saved=JSON.parse(localStorage.getItem('gem-bluff:quick-reactions')||'null');if(Array.isArray(saved)&&saved.length===4&&new Set(saved).size===4&&saved.every(i=>Number.isInteger(i)&&i>=0&&i<reactions.length))quick=saved;}catch{}
+ const panel=document.createElement('section');
+ panel.className='reactions reactions-in-game';
+ panel.setAttribute('aria-label','Game reactions');
+ panel.innerHTML='<div class="reaction-toolbar"><div class="reaction-quick" role="group" aria-label="Quick reactions">'+quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('')+'</div><button type="button" class="reaction-toggle" aria-expanded="false" aria-controls="game-emoji-picker">More</button><button type="button" class="reaction-mute" aria-pressed="'+muted+'" aria-label="'+(muted?'Unmute rival reactions':'Mute rival reactions')+'">'+(muted?'Unmute':'Mute')+'</button></div><div class="reaction-picks" id="game-emoji-picker" hidden>'+reactions.map(([emoji,label],i)=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+label.toLowerCase()+'">'+emoji+'</button>').join('')+'</div><div class="reaction-stage" aria-hidden="true"></div><p class="reaction-message"></p><span class="reaction-live sr-only" role="status" aria-atomic="true"></span>';
+ root.querySelector('.duel')?.append(panel);
+ const toggle=panel.querySelector('.reaction-toggle'),picker=panel.querySelector('.reaction-picks');
+ const closePicker=()=>{picker.hidden=true;toggle.setAttribute('aria-expanded','false')};
+ toggle.onclick=()=>{const opening=picker.hidden;picker.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening))};
+ panel.addEventListener('keydown',event=>{if(event.key==='Escape'&&!picker.hidden){closePicker();toggle.focus();event.stopPropagation()}});
+ // Tapping elsewhere on the game board dismisses the picker without consuming a turn.
+ root.addEventListener('click',event=>{if(!panel.contains(event.target))closePicker()});
+ const mute=panel.querySelector('.reaction-mute');
+ mute.onclick=()=>{muted=!muted;mute.textContent=muted?'Unmute':'Mute';mute.setAttribute('aria-pressed',String(muted));mute.setAttribute('aria-label',muted?'Unmute rival reactions':'Mute rival reactions');onMute(muted);};
+ const stage=panel.querySelector('.reaction-stage');
+ panel.querySelectorAll('[data-reaction]').forEach(button=>button.onclick=()=>{
+  const [emoji,label,comment]=reactions[Number(button.dataset.reaction)];
+  if(onReaction?.({emoji})===false){reactionText(panel,'Wait a moment before sending another reaction.');return}
+  reactionText(panel,label+' · '+comment);
+  const selected=Number(button.dataset.reaction);
+  quick=[selected,...quick.filter(i=>i!==selected)].slice(0,4);
+  try{localStorage.setItem('gem-bluff:quick-reactions',JSON.stringify(quick))}catch{}
+  const quickBar=panel.querySelector('.reaction-quick');
+  quickBar.innerHTML=quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('');
+  quickBar.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>panel.querySelector('.reaction-picks [data-reaction="'+b.dataset.reaction+'"]').click());
+  closePicker();
+  const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
+  setTimeout(()=>sticker.remove(),1200);
+ });
+ return panel;
+}
+
 function reactionText(panel,text) {
  panel.querySelector('.reaction-message').textContent=text;
  panel.querySelector('.reaction-live').textContent=text;
