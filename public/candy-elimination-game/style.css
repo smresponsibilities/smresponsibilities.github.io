@@ -1051,12 +1051,14 @@ body > .reaction-popover .reaction-mute { width: 100%; margin-top: 10px; }
  .game-reaction-overlay span { font-size: 58px; }
 }
 
-/* Crisp practice-board rendering: avoid stretching the small tray texture across six rows. */
+/* Preserve the original generated tabletop art without stretching its pixels vertically. */
 .demo-gems {
- background: linear-gradient(90deg,#5e5142 0%,#dfc9a3 6%,#f9efd7 17%,#f3e6c9 82%,#b9a27e 94%,#5e5142 100%);
+ background-image: var(--tabletop-tray);
+ background-position: center top;
+ background-size: 100% auto;
+ background-repeat: repeat-y;
+ background-color: #332d25;
 }
-.demo-slot { border-bottom: 1px solid rgb(69 54 39 / 15%); }
-.demo-slot:last-child { border-bottom: 0; }
 .demo-match { background: #34445a; }
 .site-header .brand-home {
  display: inline-flex;
