@@ -544,7 +544,7 @@ for (const [route, {html}] of pagesByRoute) {
       plainText(body).replace(/&amp;/g, '&') === heading), 'Missing solution heading ' + heading + ': ' + route);
   }
   checkFinalPolish(/<code\b[^>]*\bdata-solution-code(?:\s|=|>)/.test(html) &&
-    /<button\b[^>]*\bdata-nosnippet(?:\s|=|>)[^>]*>Copy Python code/.test(html),
+    /<button\b[^>]*\bdata-nosnippet(?=\s|=|>)[^>]*>Copy Python code/.test(html),
   'Missing visible code or copy-button snippet exclusion: ' + route);
 }
 
