@@ -95,7 +95,7 @@
           </div>
           <div class="demo-action">
             <p id="demo-caption">Call blue. The upper blue gem and the red gem above it come off.</p>
-            <div class="demo-steps" role="group" aria-label="Tutorial steps"><button type="button" data-demo-step="0" aria-pressed="true">1. Build</button><button type="button" data-demo-step="1" aria-pressed="false">2. Call</button><button type="button" data-demo-step="2" aria-pressed="false">3. Reveal</button></div><button type="button" id="try-call">Next step</button>
+            <p class="demo-progress" aria-hidden="true">Step <span id="demo-step-number">1</span> of 3</p><button type="button" id="try-call">Show the call</button>
           </div>
         </div>
         <p id="demo-status" class="sr-only" role="status"></p>
@@ -108,7 +108,7 @@
           const root=document.querySelector('.table-demo');
           if(!root)return;
           const slots=[...root.querySelectorAll('.demo-slot')];
-          const buttons=[...root.querySelectorAll('[data-demo-step]')];
+          const stepNumber=root.querySelector('#demo-step-number');
           const caption=root.querySelector('#demo-caption');
           const status=root.querySelector('#demo-status');
           const next=root.querySelector('#try-call');
@@ -126,12 +126,11 @@
               slot.classList.toggle('demo-selected',n===1&&i<2);
               slot.setAttribute('aria-hidden','true');
             });
-            buttons.forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.demoStep)===n)));
+            stepNumber.textContent=String(n+1);
             caption.textContent=descriptions[n];
             status.textContent=descriptions[n];
-            next.textContent=n===2?'Restart tutorial':'Next step';
+            next.textContent=n===0?'Show the call':n===1?'Show what clears':'Start again';
           }
-          buttons.forEach(button=>button.addEventListener('click',()=>render(Number(button.dataset.demoStep))));
           next.addEventListener('click',()=>render((step+1)%3));
           render(0);
         })();
