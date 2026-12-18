@@ -85,6 +85,19 @@ const reactions=[
 ];
 
 // Lightweight emoji bar stays visible throughout online turns, not only the reveal.
+
+// Game reactions are viewport overlays, not children of the reaction card.
+// A body-level portal avoids clipping by the duel grid, overflow, or stacking contexts.
+function animateGameReaction(panel,emoji) {
+ const overlay=document.createElement('div');
+ overlay.className='game-reaction-overlay';
+ overlay.setAttribute('aria-hidden','true');
+ const sticker=document.createElement('span');
+ sticker.textContent=emoji;
+ overlay.append(sticker);
+ document.body.append(overlay);
+ setTimeout(()=>overlay.remove(),1200);
+}
 export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
  // Most-used emotes appear first, like a lightweight personal emote deck.
  let quick=[0,2,3,4];
@@ -114,8 +127,7 @@ export function gameReactions(root,onReaction,{muted=false,onMute=()=>{}}={}) {
   quickBar.innerHTML=quick.map(i=>'<button type="button" data-reaction="'+i+'" aria-label="Throw '+reactions[i][1].toLowerCase()+'">'+reactions[i][0]+'</button>').join('');
   quickBar.querySelectorAll('[data-reaction]').forEach(b=>b.onclick=()=>panel.querySelector('.reaction-picks [data-reaction="'+b.dataset.reaction+'"]').click());
   closePicker();
-  const sticker=document.createElement('span');sticker.textContent=emoji;stage.replaceChildren(sticker);
-  setTimeout(()=>sticker.remove(),1200);
+  animateGameReaction(panel,emoji);
  });
  return panel;
 }
@@ -130,7 +142,7 @@ export function showRivalReaction(panel,frame) {
  const emoji=reactions.find(r=>r[0]===frame.emoji);
  if(emoji)reactionText(panel,'Rival · '+emoji[0]+' '+emoji[2]);
  else if(typeof frame.comment==='string'&&frame.comment.trim())reactionText(panel,'Rival · '+frame.comment.slice(0,120));
- if(emoji){const stage=panel.querySelector('.reaction-stage'),sticker=document.createElement('span');sticker.textContent=emoji[0];stage.replaceChildren(sticker);setTimeout(()=>sticker.remove(),1200);}
+ if(emoji){if(panel.classList.contains('reactions-in-game'))animateGameReaction(panel,emoji[0]);else {const stage=panel.querySelector('.reaction-stage'),sticker=document.createElement('span');sticker.textContent=emoji[0];stage.replaceChildren(sticker);setTimeout(()=>sticker.remove(),1200);}}
 }
 function wireReactions(panel,onReaction) {
  const stage=panel.querySelector('.reaction-stage');
