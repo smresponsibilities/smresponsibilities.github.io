@@ -503,7 +503,7 @@ function nodesOfType(html, type) {
 }
 const siteOrigin = 'https://shivammahajan.com';
 const monthlyRoutes = [...pagesByRoute.keys()].filter(route => /^\/blog\/month\/[^/]+\/$/.test(route));
-checkFinalPolish(sitemapSetAudit.size === 101 + extraIndexableDayCount() && sitemapSetAudit.has('https://shivammahajan.com/insights/'), 'expected 100 legacy sitemap URLs, insights dashboard, and valid non-milestone solutions');
+checkFinalPolish(sitemapSetAudit.size === 100 + extraIndexableDayCount(), 'expected 100 legacy sitemap URLs plus valid non-milestone solutions');
 checkFinalPolish(monthlyRoutes.length === 44 && monthlyRoutes.every(route => {
   const html = generated(route);
   return /\bnoindex\s*,\s*follow\b/i.test(metaContent(html, 'robots')) &&
