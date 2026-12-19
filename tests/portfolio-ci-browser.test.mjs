@@ -23,7 +23,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
   // Cloudflare RUM belongs to the deployed domain, not the local static-server origin.
   // Stub only its external beacon; keep all first-party requests real and audited.
-  await context.route(url=>['cloudflareinsights.com','clarity.ms'].some(domain=>url.hostname===domain||url.hostname.endsWith('.'+domain)),route=>route.fulfill({status:204,body:''}));
+  await context.route(url=>['cloudflareinsights.com','clarity.ms','mc.yandex.com'].some(domain=>url.hostname===domain||url.hostname.endsWith('.'+domain)),route=>route.fulfill({status:204,body:''}));
   const page=await context.newPage();
   const failedAssets=[];
   page.on('response',response=>{if(response.url().startsWith(origin)&&response.status()>=400)failedAssets.push({url:response.url(),status:response.status()});});
@@ -39,24 +39,39 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   if(width===390){
    // Scroll to exercise lazy images before classifying their state. Record failures separately
    // from intentionally deferred/offscreen images; don't mistake incomplete for broken.
+   // Allow real intersection-observer lazy loaders time to react at every viewport.
    const imageAudit=await page.evaluate(async()=>{
-    const all=[...document.images], originalY=scrollY;
-    for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(innerHeight,600)){
+    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+    const originalY=scrollY;
+    const step=Math.max(300,Math.floor(innerHeight*0.7));
+    for(let y=0;y<document.documentElement.scrollHeight;y+=step){
      scrollTo(0,y);
-     await new Promise(r=>setTimeout(r,35));
+     await sleep(130);
     }
+    scrollTo(0,document.documentElement.scrollHeight);
+    await sleep(400);
+    // Await each image's actual load/error event; a full-page screenshot alone
+    // does not guarantee that native lazy images have been fetched.
+    const all=[...document.images];
     await Promise.all(all.map(img=>img.complete?Promise.resolve():Promise.race([
      new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
-     new Promise(r=>setTimeout(r,4000))
+     sleep(8000)
     ])));
+    // Decode every successfully fetched image; loading success alone is not proof
+    // that the browser can render the resource.
+    const decodeFailures=[];
+    await Promise.all(all.filter(img=>img.complete&&img.naturalWidth>0).map(async img=>{
+     try{await img.decode();}catch(e){decodeFailures.push({src:img.currentSrc,error:String(e)});}
+    }));
     const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
      .map(img=>({src:img.currentSrc,alt:img.alt}));
     const pending=all.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,loading:img.loading}));
     scrollTo(0,originalY);
-    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending};
+    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending,decodeFailures};
    });
    results.push({engine,width,imageAudit});
    assert.deepEqual(imageAudit.broken,[],'broken homepage images');
+   assert.deepEqual(imageAudit.decodeFailures,[],'undecodable homepage images');
    // Pending lazy images are evidence, not an automatic failure: browser engines may
    // defer offscreen images even after scrolling. Record a bounded warning count.
    assert.ok(imageAudit.loaded>0,'no homepage images loaded');
