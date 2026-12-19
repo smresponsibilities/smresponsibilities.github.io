@@ -68,7 +68,7 @@ function renderCharts(){
  picker.innerHTML='<option value="">All tracked repositories</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join('');
  picker.value=names.includes(chosen)?chosen:'';
  const selected=picker.value, entries=selected?[[selected,all[selected]]]:Object.entries(all);
- const totals=(key)=>{const days=new Map();for(const [,repo] of entries)for(const d of repo[key]?.daily||[]){const stamp=String(d.timestamp).slice(0,10);days.set(stamp,(days.get(stamp)||0)+(Number(d.count)||0));}return [...days].sort((a,b)=>a[0].localeCompare(b[0])).slice(-30)};
+ const totals=(key)=>{const days=new Map();for(const [,repo] of entries)for(const d of repo[key]?.daily||[]){const stamp=String(d.timestamp).slice(0,10);if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(stamp))continue;days.set(stamp,(days.get(stamp)||0)+(Number(d.count)||0));}return [...days].sort((a,b)=>a[0].localeCompare(b[0])).slice(-14)};
  const safe=s=>escapeHtml(String(s));
  function bars(target,items,color){
   const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No recorded data yet.</p>';return}
@@ -80,7 +80,7 @@ function renderCharts(){
   el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+x[1],0).toLocaleString()+' recorded events across displayed days</p>';
  }
  function ranking(target,items,color){
-  const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No data reported by GitHub.</p>';return}
+  const el=$(target);items=items.filter(x=>x[1]>0);if(!items.length){el.innerHTML='<p class="empty">No activity reported by GitHub for this period.</p>';return}
   const width=620,row=36,height=items.length*row+20,max=Math.max(1,...items.map(x=>x[1]));
   el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Ranked GitHub traffic bar chart">'+items.map(([name,value],i)=>{const y=i*row+6,w=Math.max(0,Math.round(value/max*310));return '<text class="bar-label" x="4" y="'+(y+15)+'">'+safe(name.length>27?name.slice(0,25)+'…':name)+'</text><rect class="'+color+'" x="255" y="'+y+'" width="'+w+'" height="22" rx="4"><desc>'+safe(name)+': '+value+'</desc></rect><text class="bar-label" x="'+(Math.min(580,265+w))+'" y="'+(y+15)+'">'+value.toLocaleString()+'</text>'}).join('')+'</svg>';
  }
