@@ -63,6 +63,16 @@ const dateLabel = (date: string) => date ? new Date(`${date.slice(0, 10)}T12:00:
 .floral-timeline .chapter-days{gap:10px}
 }
 .floral-grid .chapter-card{height:610px;min-height:610px;max-height:610px;overflow:hidden}
+
+/* Mobile: exactly one complete chapter per viewport; no clipped neighboring cards. */
+@media(max-width:680px){
+.floral-timeline:not(.floral-grid) .floral-track{gap:0!important;padding:12px 0 22px!important;scroll-padding-inline:0;scroll-snap-type:x mandatory}
+.floral-timeline:not(.floral-grid) .chapter-card,
+.floral-timeline:not(.floral-grid).compact .chapter-card{box-sizing:border-box!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;height:610px!important;min-height:610px!important;max-height:610px!important;padding:28px 18px!important;scroll-snap-align:start!important}
+.floral-timeline:not(.floral-grid) .chapter-copy{width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden}
+.floral-timeline:not(.floral-grid) .chapter-copy>*{max-width:100%}
+.floral-timeline:not(.floral-grid) .chapter-description{max-width:100%!important}
+}
 </style>
 <script>
 function initFloralTimelines() {
@@ -74,7 +84,7 @@ function initFloralTimelines() {
     let active = 0;
     const select = (index: number) => {
       active = Math.max(0, Math.min(cards.length - 1, index));
-      track.scrollTo({left: cards[active].offsetLeft - track.offsetLeft - (track.clientWidth - cards[active].offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      track.scrollTo({left: cards[active].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
       root.querySelector('.floral-position')!.textContent = `Chapter ${Number(cards[active].dataset.chapter) + 1} of ${cards.length}`;
     };
     root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => button.addEventListener('click', () => select(active + Number(button.dataset.step))));
