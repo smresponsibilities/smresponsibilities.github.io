@@ -27,6 +27,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   const page=await context.newPage();
   const failedAssets=[];
   page.on('response',response=>{if(response.url().startsWith(origin)&&response.status()>=400)failedAssets.push({url:response.url(),status:response.status()});});
+  page.on('requestfailed',request=>{if(request.url().startsWith(origin)&&!['net::ERR_ABORTED','NS_BINDING_ABORTED','cancelled'].includes(request.failure()?.errorText))failedAssets.push({url:request.url(),failure:request.failure()?.errorText});});
   page.on('pageerror',e=>errors.push({engine,width,error:String(e)}));
   const started=performance.now();const response=await page.goto(origin+'/',{waitUntil:'load',timeout:45000});
   assert.equal(response.status(),200);
@@ -46,7 +47,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
     }
     await Promise.all(all.map(img=>img.complete?Promise.resolve():Promise.race([
      new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
-     new Promise(r=>setTimeout(r,2000))
+     new Promise(r=>setTimeout(r,4000))
     ])));
     const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
      .map(img=>({src:img.currentSrc,alt:img.alt}));
@@ -56,6 +57,9 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
    });
    results.push({engine,width,imageAudit});
    assert.deepEqual(imageAudit.broken,[],'broken homepage images');
+   // Pending lazy images are evidence, not an automatic failure: browser engines may
+   // defer offscreen images even after scrolling. Record a bounded warning count.
+   assert.ok(imageAudit.loaded>0,'no homepage images loaded');
    const perf=await page.evaluate(()=>({
     resources:performance.getEntriesByType('resource').length,
     transferredBytes:performance.getEntriesByType('resource').reduce((sum,r)=>sum+(r.transferSize||0),0),
