@@ -1,0 +1,47 @@
+name: Portfolio homepage evidence and stress
+on:
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'tests/portfolio-ci-browser.test.mjs'
+      - '.github/workflows/portfolio-browser.yml'
+      - 'package*.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-browser-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  browser-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps ${{ matrix.engine }}
+      - name: Build actual production output
+        run: npm run build
+      - name: Browser layout, screenshots, timing and stress
+        env:
+          PORTFOLIO_ENGINE: ${{ matrix.engine }}
+        run: node --test tests/portfolio-ci-browser.test.mjs
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-${{ matrix.engine }}-evidence
+          path: artifacts/portfolio-ci/
+          if-no-files-found: warn
+          retention-days: 14
