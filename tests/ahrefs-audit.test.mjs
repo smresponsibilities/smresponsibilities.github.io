@@ -61,7 +61,8 @@ const milestoneDays = new Set(JSON.parse(fs.readFileSync('src/data/timeline-edit
 const indexableHtmlFiles = publicHtmlFiles.filter(file => {
   if (hiringVariantFiles.has(file)) return false;
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
-  if (isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html' || rel === 'insights/index.html') return false;
+  // Internal insights dashboard is deliberately noindex, not a public search landing page.
+  if (rel === 'insights/index.html' || isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
   const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
   return !day || milestoneDays.has(Number(day[1]));
 });
@@ -75,6 +76,18 @@ test('Hiring variants are noindex and absent from XML, including the work-sample
     assert.ok(!sitemap.includes(`<loc>${site}${route}</loc>`), route);
   }
   assert.ok(!sitemap.includes(`<loc>${site}/blog/best-backend-and-data-engineer-in-bengaluru/</loc>`));
+});
+
+test('Internal insights dashboard stays noindex and outside the sitemap', () => {
+  const insightsPath = path.join(distDir, 'insights', 'index.html');
+  const sitemap = fs.readFileSync(path.join(distDir, 'sitemap-0.xml'), 'utf8');
+  // The dashboard may be generated outside Astro's production build.
+  // When present, enforce noindex; when absent, still enforce sitemap exclusion.
+  if (fs.existsSync(insightsPath)) {
+    const html = fs.readFileSync(insightsPath, 'utf8');
+    assert.match(html, /<meta[^>]*name=["']robots["'][^>]*noindex/i);
+  }
+  assert.ok(!sitemap.includes('<loc>https://shivammahajan.com/insights/</loc>'));
 });
 
 test('Monthly archives remain browsable but noindex and absent from the sitemap', () => {
