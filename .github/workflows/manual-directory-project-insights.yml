@@ -68,7 +68,7 @@ jobs:
               files.append(relative)
               try: content = path.read_text(encoding="utf-8")
               except (UnicodeError, OSError): continue
-              for owner, repo in re.findall(r"https?://github\\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", content, re.I):
+              for owner, repo in re.findall(r"https?://github[.]com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", content, re.I):
                   repo = repo.rstrip(".,);}'\\\"")
                   if repo.lower() not in {"issues", "pull", "actions", "discussions", "blob", "tree"}:
                       links[(owner + "/" + repo).lower()].add(relative)
