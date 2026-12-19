@@ -57,14 +57,21 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
      new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
      sleep(8000)
     ])));
+    // Decode every successfully fetched image; loading success alone is not proof
+    // that the browser can render the resource.
+    const decodeFailures=[];
+    await Promise.all(all.filter(img=>img.complete&&img.naturalWidth>0).map(async img=>{
+     try{await img.decode();}catch(e){decodeFailures.push({src:img.currentSrc,error:String(e)});}
+    }));
     const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
      .map(img=>({src:img.currentSrc,alt:img.alt}));
     const pending=all.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,loading:img.loading}));
     scrollTo(0,originalY);
-    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending};
+    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending,decodeFailures};
    });
    results.push({engine,width,imageAudit});
    assert.deepEqual(imageAudit.broken,[],'broken homepage images');
+   assert.deepEqual(imageAudit.decodeFailures,[],'undecodable homepage images');
    // Pending lazy images are evidence, not an automatic failure: browser engines may
    // defer offscreen images even after scrolling. Record a bounded warning count.
    assert.ok(imageAudit.loaded>0,'no homepage images loaded');
