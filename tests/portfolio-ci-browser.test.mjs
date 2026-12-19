@@ -48,7 +48,7 @@ async function settleArtwork(page,route,width){
   stable=score===previous?stable+1:0;
   previous=score;
   if(report.pending.length===0&&stable>=1)break;
-  if(stable>=2&&Date.now()+2500>=deadline)break;
+  if(stable>=3)break;
   await sleep(400);
  }
  await page.evaluate(()=>scrollTo(0,0));
