@@ -1,5 +1,7 @@
 import { extraIndexableDayCount, getDaySolution, getSolutionErrors, isIndexableDay } from '../src/utils/day-indexability.mjs';
 import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { portfolioPerson, portfolioProfiles } from '../src/data/portfolio-person.mjs';
 import path from 'node:path';
 
 const distDir = path.resolve('dist');
@@ -593,6 +595,32 @@ for (const route of ['/', '/resume/', '/blog/', '/blog/best-way-to-validate-data
   checkFinalPolish(!/href=["'](?:https:\/\/shivammahajan\.com)?\/blog\/best-backend-and-data-engineer-in-bengaluru\//i.test(generated(route)),
   `${route} still points to the excluded hiring hub`);
 }
+
+// Canonical identity checks: inspect every JSON-LD script and nested node.
+for (const route of ['/', '/resume/', '/blog/shivam-mahajan/', '/projects/quizdeck/']) {
+  const html = generated(route);
+  const persons = nodesOfType(html, 'Person');
+  checkFinalPolish(persons.length === 1, route + ': exactly one Person across all JSON-LD scripts');
+  if (persons.length === 1) {
+    try { assert.deepStrictEqual(persons[0], portfolioPerson); }
+    catch { checkFinalPolish(false, route + ': Person differs from canonical identity'); }
+  }
+  const ldScripts = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  checkFinalPolish(ldScripts.length > 0 && ldScripts.every(([, json]) =>
+    !/User:Shivammahajan0|wikimedia|worksFor/.test(json)), route + ': stale identity claim');
+  checkFinalPolish(canonicalOf(html) === siteOrigin + route, route + ': self canonical');
+  if (route !== '/projects/quizdeck/') {
+    const profiles = nodesOfType(html, 'ProfilePage');
+    checkFinalPolish(profiles.length === 1 && profiles[0].mainEntity?.['@id'] === portfolioPerson['@id'],
+      route + ': ProfilePage mainEntity');
+  }
+  if (route === '/blog/shivam-mahajan/') {
+    const section = html.match(/<section\b[^>]*aria-labelledby=["']public-profiles["'][^>]*>([\s\S]*?)<\/section>/i)?.[1] ?? '';
+    checkFinalPolish(portfolioProfiles.every(({ url }) => section.includes('href="' + url + '"')),
+      'public profile links must match canonical sameAs');
+  }
+}
+
 if (!hasErrors) console.log('SEO: baseline plus validated solutions; 44 browsable noindex months; canonical catalog, milestone, snippets, editorial image, and AI-reference links verified.');
 
 if (hasErrors) {

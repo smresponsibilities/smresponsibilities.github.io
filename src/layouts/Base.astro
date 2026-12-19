@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { portfolioPerson } from '../data/portfolio-person.mjs';
 import CollapsibleBanners from '../components/CollapsibleBanners.astro';
 import CardFinishes from '../components/CardFinishes.astro';
 import SiteDrawer from '../components/SiteDrawer.astro';
@@ -47,38 +48,7 @@ const websiteNode = {
   inLanguage: 'en-IN',
 };
 
-const personNode = {
-  '@type': 'Person',
-  '@id': 'https://shivammahajan.com/#shivam-mahajan',
-  name: 'Shivam Mahajan',
-  description:
-    "Software developer. I built SM'S DEX, a Pokédex-inspired portfolio where my project write-ups and my daily coding journal speak for themselves.",
-  alternateName: ['smresponsibilities', 'mahajanshivam', 'shivammahajan', 'SM', 'शिवम महाजन'],
-  url: 'https://shivammahajan.com/',
-  image: 'https://shivammahajan.com/peony-gold-1200x630.png',
-  jobTitle: 'Software Developer',
-  sameAs: [
-    'https://www.wikidata.org/wiki/Q141734464',
-    'https://orcid.org/0009-0009-4574-3338',
-    'https://me.developers.google.com/u/107207277969180626613',
-    'https://github.com/smresponsibilities',
-    'https://www.linkedin.com/in/mahajanshivam/',
-    'https://dev.to/shivammahajan',
-    'https://www.crunchbase.com/person/shivam-mahajan-38ae',
-    'https://peerlist.io/shivammahajan',
-  ],
-  knowsAbout: [
-    'Python',
-    'Kotlin',
-    'Apache Kafka',
-    'PySpark',
-    'Snowflake',
-    'Distributed Systems',
-    'Astro',
-    'Next.js',
-    'Deterministic Architecture',
-  ],
-};
+const personNode = portfolioPerson;
 
 let normalizedStructuredData = structuredData;
 if (structuredData && typeof structuredData === 'object' && Array.isArray(structuredData['@graph'])) {

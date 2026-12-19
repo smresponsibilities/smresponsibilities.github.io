@@ -2,6 +2,7 @@
 import ProjectCard from '../components/ProjectCard.astro';
 import PokemonCarouselTimeline from '../components/PokemonCarouselTimeline.astro';
 import Base from '../layouts/Base.astro';
+import { portfolioPerson } from '../data/portfolio-person.mjs';
 import FormDropdown from '../components/FormDropdown.astro';
 import { readFileSync } from "node:fs";
 import roster from '../data/roster.json';
@@ -42,57 +43,7 @@ const structuredData = {
       isPartOf: { '@id': `${homepage}#website` },
       mainEntity: { '@id': `${homepage}#shivam-mahajan` },
     },
-    {
-      '@type': 'Person',
-      '@id': `${homepage}#shivam-mahajan`,
-      name: 'Shivam Mahajan',
-      alternateName: [
-        'smresponsibilities',
-        'mahajanshivam',
-        'shivammahajan',
-        'Shivam M.',
-        'S. Mahajan',
-        'SM',
-        'शिवम महाजन',
-      ],
-      url: homepage,
-      jobTitle: 'Software Developer',
-      image: `${homepage}icon-512.png`,
-      description:
-        "Software developer. I built SM'S DEX, a Pokédex-inspired portfolio where my project write-ups and my daily coding journal speak for themselves.",
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q141734464',
-        'https://orcid.org/0009-0009-4574-3338',
-        'https://me.developers.google.com/u/107207277969180626613',
-        'https://www.kaggle.com/mahajanshivam',
-        'https://huggingface.co/mahajanshivam',
-        'https://dev.to/shivammahajan',
-        'https://www.crunchbase.com/person/shivam-mahajan-38ae',
-        'https://en.wikipedia.org/wiki/User:Shivammahajan0',
-        'https://meta.wikimedia.org/wiki/User:Shivammahajan0',
-        'https://github.com/smresponsibilities',
-        'https://www.linkedin.com/in/mahajanshivam/',
-        'https://peerlist.io/shivammahajan',
-        'https://www.producthunt.com/@shivammahajan',
-      ],
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Chitkara University',
-      },
-      knowsAbout: [
-        'Python',
-        'Kotlin',
-        'Apache Kafka',
-        'PySpark',
-        'Snowflake',
-        'Distributed Systems',
-        'Astro',
-        'Next.js',
-        'Deterministic E-commerce Architecture',
-        'React',
-        'Solidity',
-      ],
-    },
+    portfolioPerson,
   ],
 };
 const projects = [
