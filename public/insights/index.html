@@ -101,11 +101,11 @@ $('chart-export').addEventListener('click',()=>{
  if(!state.traffic){$('chart-export-status').textContent='Traffic snapshot unavailable.';return}
  const entries=chartEntries(),quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
  const rows=[['date_utc','views','clones']];const views=new Map(chartDays(entries,'views')),clones=new Map(chartDays(entries,'clones'));
- for(const date of [...new Set([...views.keys(),...clones.keys()])].sort())rows.push([date,views.get(date)||0,clones.get(date)||0]);
+ for(const date of [...new Set([...views.keys(),...clones.keys()])].sort())rows.push([date,views.has(date)?views.get(date):'',clones.has(date)?clones.get(date):'']);
  const csv=rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='github-traffic-'+($('chart-repo').value||'all')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('chart-export-status').textContent='CSV generated from '+(rows.length-1)+' days of available snapshot data.';
+ $('chart-export-status').textContent='CSV generated from '+(rows.length-1)+' days; blank cells mean unavailable, not zero.';
 });
 
 function renderTraffic(){const a=Object.entries(state.traffic?.repositories||{}).filter(([name])=>!$('chart-repo').value||name===$('chart-repo').value).map(([,v])=>v);const sum=(k,f)=>a.reduce((n,x)=>n+(Number(x[k]?.[f])||0),0);const vals=[['Repositories',a.length],['Views',sum('views','last14_count')],['Unique visitors (repo sum)',sum('views','last14_uniques')],['Clones',sum('clones','last14_count')],['Unique cloners (repo sum)',sum('clones','last14_uniques')]];$('traffic-overview').innerHTML=vals.map(([n,v])=>'<div class="stat"><strong>'+v.toLocaleString()+'</strong><span>'+escapeHtml(n)+'</span></div>').join('');$('traffic-status').textContent='Snapshot: '+(state.traffic?.generated_at||'unknown')+' · unique counts summed per repository.';}
