@@ -1,6 +1,7 @@
 ---
 import EditorialShell from '../components/EditorialShell.astro';
 import dsaStats from '../data/dsa-stats.json';
+import { portfolioPerson } from '../data/portfolio-person.mjs';
 import { getDailyStreak } from '../lib/streak';
 
 const dailyStreak = getDailyStreak();
@@ -20,36 +21,7 @@ const structuredData = {
     {
       '@type': 'ProfilePage',
       '@id': 'https://shivammahajan.com/resume/#profile',
-      mainEntity: {
-        '@type': 'Person',
-        '@id': 'https://shivammahajan.com/#shivam-mahajan',
-        name: 'Shivam Mahajan',
-        jobTitle: 'Software Developer',
-        description: 'Software developer building production data platforms with Python, Kotlin, Kafka, PySpark, and Snowflake.',
-        url: 'https://shivammahajan.com/',
-        sameAs: [
-          'https://www.wikidata.org/wiki/Q141734464',
-          'https://orcid.org/0009-0009-4574-3338',
-          'https://me.developers.google.com/u/107207277969180626613',
-          'https://www.kaggle.com/mahajanshivam',
-          'https://huggingface.co/mahajanshivam',
-          'https://dev.to/shivammahajan',
-          'https://www.crunchbase.com/person/shivam-mahajan-38ae',
-          'https://en.wikipedia.org/wiki/User:Shivammahajan0',
-          'https://meta.wikimedia.org/wiki/User:Shivammahajan0',
-          'https://github.com/smresponsibilities',
-          'https://www.linkedin.com/in/mahajanshivam/',
-          'https://peerlist.io/shivammahajan',
-          'https://www.producthunt.com/@shivammahajan'
-        ],
-        knowsAbout: [
-          'Python', 'Kotlin', 'Apache Kafka', 'PySpark', 'Snowflake', 'Distributed Systems', 'Astro', 'Next.js', 'Deterministic E-commerce Architecture', 'Data Engineering', 'React', 'Solidity'
-        ],
-        alumniOf: {
-          '@type': 'CollegeOrUniversity',
-          name: 'Chitkara University'
-        }
-      }
+      mainEntity: { '@id': portfolioPerson['@id'] }
     },
     {
       '@type': 'BreadcrumbList',
