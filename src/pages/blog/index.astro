@@ -119,9 +119,9 @@ const structuredData = {
   <section aria-labelledby="featured-post"><span class="eyebrow">Selected update / Day {latest.day}</span><h2 id="featured-post">LinkedIn post from {latest.date}</h2><p>Read the original post{embedUrl ? ' or choose an embedded view.' : '.'}</p>
     <div class="actions">
       {postUrl ? (
-        <a href={postUrl} target="_blank" rel="noopener noreferrer">Read original post ↗</a>
+        <a href={postUrl} target="_blank" rel="noopener noreferrer">Read original post <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M12 4h8v8h-2V8h-2v2h-2v2h-2v2h-2v2H8v2H6v-2h2v-2h2v-2h2V8h2V6h-4z"/></svg></a>
       ) : (
-        <a href={`/blog/day-${latest.day}/`}>Read archived entry →</a>
+        <a href={`/blog/day-${latest.day}/`}>Read archived entry <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M4 11h12V7l5 5-5 5v-4H4z"/></svg></a>
       )}
       {embedUrl && (
         <>
@@ -209,7 +209,7 @@ const structuredData = {
     <div class="pinned-header">
       <span class="eyebrow">Selected posts</span>
       <h2 id="pinned-milestones-heading">Selected milestones</h2>
-      <p>Milestones from the original journal. <a href="/blog/milestones/">Browse all milestones →</a></p>
+      <p>Milestones from the original journal. <a href="/blog/milestones/">Browse all milestones <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M4 11h12V7l5 5-5 5v-4H4z"/></svg></a></p>
     </div>
     <div class="pinned-index-grid">
       {pinnedMilestones.map(m => (
@@ -219,7 +219,7 @@ const structuredData = {
             <time class="pinned-index-date" datetime={m.date}>{m.date}</time>
           </div>
           <h3 class="pinned-index-title">{m.title}</h3>
-          <span class="pinned-index-action">Read Log →</span>
+          <span class="pinned-index-action">Read Log <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M4 11h12V7l5 5-5 5v-4H4z"/></svg></span>
         </a>
       ))}
     </div>
@@ -258,7 +258,7 @@ const structuredData = {
       {groups.map((g) => (
         <article class="card">
           <span class="eyebrow">{g.posts.length} entries</span>
-          <h3><a href={`/blog/archive/${g.name}/`}>Days {g.name} ↗</a></h3>
+          <h3><a href={`/blog/archive/${g.name}/`}>Days {g.name} <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M12 4h8v8h-2V8h-2v2h-2v2h-2v2h-2v2H8v2H6v-2h2v-2h2v-2h2V8h2V6h-4z"/></svg></a></h3>
           <p>Daily updates from Day {g.posts[g.posts.length - 1]?.day} to Day {g.posts[0]?.day}.</p>
         </article>
       ))}
@@ -276,11 +276,11 @@ const structuredData = {
       <img src="/peony-avatar.webp" alt="Shivam Mahajan - Antique Gold Peony LinkedIn Profile Photo" class="journal-author-avatar" width="68" height="68" loading="lazy" decoding="async" />
       <div class="journal-author-info">
         <h2 id="about-journal-heading">About this journal</h2>
-        <p>Written by <strong><a href="/blog/shivam-mahajan/">Shivam Mahajan</a></strong>, software developer working toward a 2,002-day coding challenge. Daily updates live on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>. The archive keeps the original day labels and posts.</p>
+        <p>Written by <strong><a href="/blog/shivam-mahajan/">Shivam Mahajan</a></strong>, software developer working toward a 2,002-day coding challenge. Daily updates live on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M12 4h8v8h-2V8h-2v2h-2v2h-2v2h-2v2H8v2H6v-2h2v-2h2v-2h2V8h2V6h-4z"/></svg></a>. The archive keeps the original day labels and posts.</p>
         <div class="journal-author-actions">
-          <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="journal-btn primary">Connect on LinkedIn ↗</a>
-          <a href="/blog/shivam-mahajan/" class="journal-btn secondary">Author Profile →</a>
-          <a href="/resume/" class="journal-btn secondary">Experience &amp; Resume →</a>
+          <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer" class="journal-btn primary">Connect on LinkedIn <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M12 4h8v8h-2V8h-2v2h-2v2h-2v2h-2v2H8v2H6v-2h2v-2h2v-2h2V8h2V6h-4z"/></svg></a>
+          <a href="/blog/shivam-mahajan/" class="journal-btn secondary">Author Profile <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M4 11h12V7l5 5-5 5v-4H4z"/></svg></a>
+          <a href="/resume/" class="journal-btn secondary">Experience &amp; Resume <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M4 11h12V7l5 5-5 5v-4H4z"/></svg></a>
         </div>
       </div>
     </div>
@@ -683,7 +683,7 @@ const structuredData = {
         <article class="search-card ${matchedQuestions.length ? 'has-lc-match' : ''}">
           <div class="search-card-meta">
             <span class="search-card-eyebrow">${escapeHtml(p.date)} · Day ${p.day}</span>
-            <a href="/blog/day-${p.day}/" class="day-link">Day ${p.day} log ↗</a>
+            <a href="/blog/day-${p.day}/" class="day-link">Day ${p.day} log <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:-3px;flex-shrink:0"><path d="M12 4h8v8h-2V8h-2v2h-2v2h-2v2h-2v2H8v2H6v-2h2v-2h2v-2h2V8h2V6h-4z"/></svg></a>
           </div>
           ${matchedQuestions.length > 0 ? `
             <div class="search-lc-tags">
