@@ -1,0 +1,143 @@
+name: Manual portfolio directory and project insights
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_pages:
+        description: "Maximum GitHub API pages per collection (100 records/page)"
+        required: false
+        default: "3"
+        type: choice
+        options: ["1", "3", "5"]
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MAX_PAGES: ${{ inputs.max_pages }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect portfolio source and GitHub projects
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import collections, datetime, json, os, pathlib, re, urllib.request, urllib.error
+          root = pathlib.Path(".")
+          out = pathlib.Path("insights")
+          out.mkdir(exist_ok=True)
+          errors = []
+          token = os.environ["GH_TOKEN"]
+          limit = int(os.environ.get("MAX_PAGES", "3"))
+          def api(path):
+              request = urllib.request.Request("https://api.github.com" + path, headers={
+                  "Authorization": "Bearer " + token,
+                  "Accept": "application/vnd.github+json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "portfolio-directory-insights"})
+              try:
+                  with urllib.request.urlopen(request, timeout=20) as response:
+                      return json.load(response)
+              except (urllib.error.HTTPError, urllib.error.URLError, ValueError, TimeoutError) as exc:
+                  errors.append({"endpoint": path, "error": str(exc)})
+                  return None
+          def paged(path):
+              result = []
+              for page in range(1, limit + 1):
+                  sep = "&" if "?" in path else "?"
+                  data = api(path + sep + "per_page=100&page=" + str(page))
+                  if not isinstance(data, list): break
+                  result.extend(data)
+                  if len(data) < 100: break
+              return result
+          extensions = {".md", ".mdx", ".json", ".jsonc", ".ts", ".tsx", ".js", ".jsx", ".html", ".yaml", ".yml"}
+          ignored = {"node_modules", ".git", ".next", "dist", "build", "coverage", ".vercel", "vendor", "public"}
+          files = []
+          links = collections.defaultdict(set)
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in extensions: continue
+              if any(part in ignored for part in path.parts): continue
+              if path.stat().st_size > 400_000: continue
+              relative = str(path)
+              files.append(relative)
+              try: content = path.read_text(encoding="utf-8")
+              except (UnicodeError, OSError): continue
+              for owner, repo in re.findall(r"https?://github[.]com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)", content, re.I):
+                  repo = repo.rstrip(".,);}'\\\"")
+                  if repo.lower() not in {"issues", "pull", "actions", "discussions", "blob", "tree"}:
+                      links[(owner + "/" + repo).lower()].add(relative)
+          # Always include known portfolio and directory repositories, even if the UI links are relative.
+          directory_names = [
+              "awesome-chitkara-projects", "awesome-indian-developer-resumes",
+              "awesome-indian-accessibility-tools", "awesome-indian-github-profiles",
+              "awesome-underrated-indian-projects", "awesome-indian-developer-portfolios",
+              "awesome-indian-desktop-apps", "awesome-indian-browser-extensions"]
+          for name in directory_names:
+              links["smresponsibilities/" + name].add("directory-scope")
+          repos = []
+          for full, sources in sorted(links.items()):
+              metadata = api("/repos/" + full)
+              if not isinstance(metadata, dict) or "full_name" not in metadata:
+                  repos.append({"repository": full, "sources": sorted(sources), "status": "unavailable"})
+                  continue
+              runs = api("/repos/" + full + "/actions/runs?per_page=1")
+              latest = (runs.get("workflow_runs") or [None])[0] if isinstance(runs, dict) else None
+              repos.append({
+                  "repository": full, "sources": sorted(sources), "url": metadata.get("html_url"),
+                  "description": metadata.get("description"), "stars": metadata.get("stargazers_count"),
+                  "forks": metadata.get("forks_count"), "open_issues": metadata.get("open_issues_count"),
+                  "archived": metadata.get("archived"), "pushed_at": metadata.get("pushed_at"),
+                  "license": (metadata.get("license") or {}).get("spdx_id"),
+                  "latest_ci": {"conclusion": latest.get("conclusion"), "status": latest.get("status"),
+                                "url": latest.get("html_url")} if latest else None,
+                  "status": "ok"})
+          timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
+          report = {
+              "generated_at": timestamp, "repository": os.environ["GITHUB_REPOSITORY"],
+              "source_files_scanned": len(files), "files_scanned": sorted(files),
+              "linked_repositories": repos, "api_errors": errors,
+              "limitations": [
+                  "GitHub links in source may be dependencies, references, or project entries; they are not automatically verified listings.",
+                  "Repository statistics are a point-in-time API snapshot; unavailable is not zero.",
+                  "India affiliation, authorship, consent, originality and eligibility require human evidence review.",
+                  "Only tracked or checked-out source text is scanned; generated and oversized files are excluded.",
+                  "No external issues, PRs, submissions or listings are modified."]}
+          (out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+          lines = ["# Portfolio directory and project insights", "", "Generated: " + timestamp,
+                   "", "Scanned source files: " + str(len(files)), "Repositories found: " + str(len(repos)),
+                   "API errors: " + str(len(errors)), "",
+                   "| Repository | Stars | Forks | Issues | Latest CI | Source references |",
+                   "|---|---:|---:|---:|---|---:|"]
+          for item in repos:
+              if item["status"] != "ok":
+                  lines.append("| " + item["repository"] + " | — | — | — | unavailable | " + str(len(item["sources"])) + " |")
+                  continue
+              ci = item["latest_ci"]
+              lines.append("| [" + item["repository"] + "](" + item["url"] + ") | " +
+                           str(item["stars"]) + " | " + str(item["forks"]) + " | " +
+                           str(item["open_issues"]) + " | " +
+                           ((ci.get("conclusion") or ci.get("status") or "unknown") if ci else "none") +
+                           " | " + str(len(item["sources"])) + " |")
+          lines += ["", "## Evidence caveats", "",
+                    "- Linked repositories are references, not confirmed portfolio entries.",
+                    "- Inspect report.json for source file paths, timestamps and API failures.",
+                    "- No permission, authorship or India-affiliation conclusions are inferred."]
+          (out / "summary.md").write_text("\n".join(lines) + "\n")
+          step_summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if step_summary:
+              with open(step_summary, "a") as f: f.write("\n".join(lines) + "\n")
+          PY
+      - name: Upload downloadable insights
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-directory-project-insights
+          path: insights/
+          if-no-files-found: warn
+          retention-days: 30
