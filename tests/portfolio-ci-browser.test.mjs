@@ -21,7 +21,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
  browser=await browsers[engine].launch({headless:true});
  for(const width of widths){
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
-  const page=await context.newPage();
+  // Cloudflare RUM belongs to the deployed domain, not the local static-server origin.\n  // Stub only its external beacon; keep all first-party requests real and audited.\n  await context.route(/https:\/\/(?:[^/]+\\.)?cloudflareinsights\\.com\\//,route=>route.fulfill({status:204,body:''}));\n  const page=await context.newPage();\n  const failedAssets=[];\n  page.on('response',response=>{if(response.url().startsWith(origin)&&response.status()>=400)failedAssets.push({url:response.url(),status:response.status()});});
   page.on('pageerror',e=>errors.push({engine,width,error:String(e)}));
   const started=performance.now();const response=await page.goto(origin+'/',{waitUntil:'load',timeout:45000});
   assert.equal(response.status(),200);
@@ -52,9 +52,9 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
    results.push({engine,route:'timeline',chapters:count,dimensions});
    await page.screenshot({path:out+'/'+engine+'-timeline-after-stress.png',fullPage:true});
    // Repeated navigation tests lifecycle errors and retained listeners, without artificial network load.
-   for(let i=0;i<8;i++){await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.goto(origin+'/blog/timeline/',{waitUntil:'domcontentloaded'});}
+   for(let i=0;i<8;i++){await page.goto(origin+'/',{waitUntil:'load'});await page.waitForLoadState('networkidle');await page.goto(origin+'/blog/timeline/',{waitUntil:'load'});await page.waitForLoadState('networkidle');}
   }
-  await context.close();
+  assert.deepEqual(failedAssets,[],'first-party HTTP errors');\n  await context.close();
  }
  assert.deepEqual(errors,[],'uncaught browser errors');
  }finally{
