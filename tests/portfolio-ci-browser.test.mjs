@@ -34,7 +34,8 @@ async function settleArtwork(page,route,width){
     return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0&&r.width>0&&r.height>0;
    });
    const loaded=visible.filter(img=>img.complete&&img.naturalWidth>0);
-   const pending=visible.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,alt:img.alt}));
+   const pending=visible.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,alt:img.alt,decorative:img.getAttribute('aria-hidden')==='true'||!!img.closest('[aria-hidden="true"]')||img.classList.contains('flower-tr')||img.classList.contains('flower-bl')}));
+   const requiredPending=pending.filter(img=>!img.decorative);
    const broken=visible.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc).map(img=>({src:img.currentSrc,alt:img.alt}));
    const decodeFailures=[];
    await Promise.all(loaded.map(async img=>{try{await img.decode();}catch(e){decodeFailures.push({src:img.currentSrc,error:String(e)})}}));
@@ -42,18 +43,18 @@ async function settleArtwork(page,route,width){
     const r=el.getBoundingClientRect(),s=getComputedStyle(el);
     return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.backgroundImage!=='none';
    }).length;
-   return {total:all.length,visible:visible.length,loaded:loaded.length,pending,broken,decodeFailures,backgroundElements:backgrounds,scrollHeight:document.documentElement.scrollHeight};
+   return {total:all.length,visible:visible.length,loaded:loaded.length,pending,requiredPending,broken,decodeFailures,backgroundElements:backgrounds,scrollHeight:document.documentElement.scrollHeight};
   });
-  const score=report.loaded+'|'+report.pending.length+'|'+report.scrollHeight;
+  const score=report.loaded+'|'+report.requiredPending.length+'|'+report.scrollHeight;
   stable=score===previous?stable+1:0;
   previous=score;
-  if(report.pending.length===0&&stable>=1)break;
+  if(report.requiredPending.length===0&&stable>=1)break;
   if(stable>=3)break;
   await sleep(400);
  }
  await page.evaluate(()=>scrollTo(0,0));
  await sleep(300);
- return {route,width,...report,settled:report.pending.length===0};
+ return {route,width,...report,settled:report.requiredPending.length===0};
 }
 async function evidenceScreenshot(page,path,route,width,results){
  const artwork=await settleArtwork(page,route,width);
@@ -61,6 +62,7 @@ async function evidenceScreenshot(page,path,route,width,results){
  await page.screenshot({path,fullPage:true,timeout:60000,animations:'disabled'});
  assert.deepEqual(artwork.broken,[],'broken visible artwork on '+route);
  assert.deepEqual(artwork.decodeFailures,[],'undecodable visible artwork on '+route);
+ assert.deepEqual(artwork.requiredPending,[],'required visible artwork still loading on '+route);
  // Report unresolved lazy images instead of incorrectly declaring all decorative
  // offscreen resources broken. The screenshots are explicitly marked unsettled.
  return artwork;
