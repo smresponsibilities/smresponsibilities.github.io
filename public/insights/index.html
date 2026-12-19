@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project & Directory Insights | SM'S DEX</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#10151d;color:#e9edf5}*{box-sizing:border-box}
+body{max-width:1200px;margin:auto;padding:22px}a{color:#87c3ff}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.5em 0}p{color:#acb8ca;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.stat,.panel{background:#192331;border:1px solid #354354;border-radius:14px;padding:18px}
+.stat strong{display:block;font-size:1.8rem}.stat span,small{color:#aab8c8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,input,select{font:inherit;border:1px solid #47596b;border-radius:9px;background:#202d3c;color:#fff;padding:10px 13px}
+button{cursor:pointer}button[aria-selected=true]{background:#285a8b;border-color:#8ecaff}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:180px}
+.table-wrap{overflow:auto;border:1px solid #354354;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:12px;border-bottom:1px solid #344052;font-size:.91rem}th{background:#223143}tr:hover{background:#202e40}
+.tag{border-radius:5px;background:#334456;padding:3px 6px;font-size:.78rem}.muted{color:#9eacbe}.note{border-left:3px solid #6fa9e5;padding:8px 14px;background:#1b2939}
+footer{margin:40px 0;color:#aab8c8}#status{min-height:1.5em}
+</style></head><body>
+<header><a href="/">← SM'S DEX</a><a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/workflows/manual-directory-project-insights.yml">Run GitHub CI ↗</a></header>
+<h1>Project & Directory Insights</h1>
+<p>Human-readable view of portfolio repositories, Indian directories, open-source projects and references. Live GitHub metadata loads where available; the initial scan is from 19 December 2026.</p>
+<div class="stats"><div class="stat"><strong>464</strong><span>Source files scanned</span></div><div class="stat"><strong>128</strong><span>GitHub references in scan</span></div><div class="stat"><strong>8</strong><span>Indian directories</span></div><div class="stat"><strong>21</strong><span>API errors in scan</span></div></div>
+<p class="note">128 GitHub references are <b>not</b> 128 original projects. Dependencies, sponsor links, examples and unavailable repositories are mixed into the source scan. Public GitHub API may rate-limit visitors. No permission or Indian affiliation is inferred.</p>
+<nav aria-label="Insight categories">
+<button data-tab="opensource" aria-selected="true">My open-source projects</button>
+<button data-tab="directories" aria-selected="false">Indian directories</button>
+<button data-tab="owned" aria-selected="false">All my public repositories</button>
+<button data-tab="external" aria-selected="false">External references</button>
+<button data-tab="errors" aria-selected="false">Evidence & errors</button>
+</nav>
+<section class="panel"><h2 id="heading">My open-source projects</h2><p id="description"></p><div class="controls"><input id="filter" type="search" placeholder="Filter by repository or description" aria-label="Search repositories"><select id="sort" aria-label="Sort results"><option value="stars">Most stars</option><option value="name">Name A–Z</option><option value="updated">Recently pushed</option><option value="forks">Most forks</option></select></div><div id="status" role="status"></div><div class="table-wrap"><table><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Open issues</th><th>Last push</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div><p id="count"></p></section>
+<footer><a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50492127556">Original CI Run #1</a> · <a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50492127556#artifacts">Download full JSON report</a> · Data is informational, not a verified listing or consent ledger.</footer>
+<script>
+const owner="smresponsibilities";
+const directoryNames="awesome-chitkara-projects,awesome-indian-developer-resumes,awesome-indian-accessibility-tools,awesome-indian-github-profiles,awesome-underrated-indian-projects,awesome-indian-developer-portfolios,awesome-indian-desktop-apps,awesome-indian-browser-extensions".split(",");
+const featuredNames="diypets,clickless,omniscrobbler,chain-code,flight-sun-tracker,smresponsibilities.github.io,quizdeck,postie,wordle,gamehub,ingestion-tool,feetodowebsite,1001daysofcode".split(",");
+const externalNames="agentheath/resume-tailor-pro,allenai/numglue,anthropics/skills,applyu-ai/resumebench,ara-mkr/wonder-pill,asadm/sphjs,ayushanand27/ats-checker,catharsisfonts/cormorant,chalk/ansi-regex,chalk/ansi-styles,chalk/chalk,chalk/strip-ansi,chalk/wrap-ansi,chasen-liao/resume-skills,cheeriojs/dom-serializer,criblab/ats-resume-builder,damienwin/resume-builder,dannyvice/evidence-first-resume-skill,dave1010/asdfghjkl,davelab6/manrope,davevoyles/resume-builder,daystar-1nine/bloomlink,dev-arctik/digital-bouquet,duiker101/pokemon-type-svg-icons,facebookresearch/anli,fb55/domhandler,fb55/domutils,fb55/entities,fb55/nth-check,gandhivir/bouquetgenerator,gargraman/claude-resume-builder,google/fonts,googlechromelabs/squoosh,googlefonts/noto-emoji,hjalgra/sph-fluid-sim,ibm/plex,instrument/instrument-serif,jananthan30/resume-builder,jasmarc/resume,kevin-kuantso/dev-agent-skills,lambentlogic/wet-edge,mattdesl/gifenc,microsoft/fluentui-emoji,microsoft/lonli,microsoft/winget-pkgs,milanm/milanovic-resume,mohiddin7/resume-tribunal,monkeytypegame/monkeytype,msdanyg/ats-resume-skill,mzupan/tech-resume,nikitabobko/aerospace,nugrohofebri681-oss/the-little-bloom-atelier,nuin/resume-tailor,ousiaresearch/nous-branding,paramchoudhary/resumeskills,paveldogreat/webgl-fluid-simulation,petoncle/mousemaster,philc/vimium,pokeapi/sprites,pret/pokecrystal,pret/pokeemerald,pret/pokered,prettier/prettier,privatenumber/get-tsconfig,privatenumber/resolve-pkg-maps,rashid-ahmed/siga-nli,redmaplewww/ai-resume-assistant,rvaiya/warpd,scottgal/lucidresume,simeydotme/pokemon-cards-css,sponsors/ai,sponsors/boshen,sponsors/brc-dd,sponsors/brooooooklyn,sponsors/colinhacks,sponsors/cyyynthia,sponsors/eemeli,sponsors/epoberezkin,sponsors/fastify,sponsors/fb55,sponsors/jonschlinkert,sponsors/nodeca,sponsors/puzrin,sponsors/sibiraj-s,sponsors/sindresorhus,sponsors/superchupudev,sponsors/sxzz,sponsors/unifiedjs,sponsors/wooorm,stefanbuck/github-issue-parser,tommccoy1/hans,unigalactix/ramayana,varunr89/resume-tailoring-skill,vercel/next.js,veriworkly/ats-engine,vignzpie/resume-agent-skills,vitejs/vite,webcompat/web-bugs,y3owk1n/neru,yashovardhan11/resume-builder-skill,zishaan1911/spillway".split(",");
+const state={tab:"opensource",repos:[],error:"",loading:true};
+const $=id=>document.getElementById(id);
+const escapeHtml=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=x=>x?String(x).slice(0,10):"—";
+async function fetchOwned(){
+  try{
+    const all=[];
+    for(let p=1;p<=3;p++){
+      const r=await fetch("https://api.github.com/users/"+owner+"/repos?per_page=100&page="+p+"&sort=updated");
+      if(!r.ok)throw Error("GitHub API HTTP "+r.status);
+      const page=await r.json();all.push(...page);if(page.length<100)break;
+    }
+    state.repos=all.filter(r=>!r.private);
+    state.error="";state.loading=false;
+  }catch(e){state.error=String(e.message||e);state.loading=false}
+  render();
+}
+function data(){
+  if(state.tab==="errors")return[];
+  if(state.tab==="external")return externalNames.map(n=>({full_name:n,html_url:"https://github.com/"+n,description:"Reference in portfolio source; not a verified project",stargazers_count:null,forks_count:null,open_issues_count:null,pushed_at:null}));
+  const names=state.tab==="directories"?directoryNames:state.tab==="opensource"?featuredNames:null;
+  if(!names)return state.repos;
+  return names.map(n=>state.repos.find(r=>r.name.toLowerCase()===n.toLowerCase())||({name:n,full_name:owner+"/"+n,html_url:"https://github.com/"+owner+"/"+n,description:"Not found in current public API response",stargazers_count:null,forks_count:null,open_issues_count:null,pushed_at:null}));
+}
+function render(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===state.tab)));
+  const titles={opensource:"My open-source projects",directories:"Indian directories",owned:"All my public repositories",external:"External GitHub references",errors:"Evidence, caveats and API errors"};
+  $("heading").textContent=titles[state.tab];
+  $("description").textContent=state.tab==="external"?"External GitHub URLs found in the original CI scan. Many are dependencies, sponsors, research references or examples; not verified project submissions.":state.tab==="opensource"?"Curated starting list of public repositories. Not a complete proof of open-source licensing or project ownership.":state.tab==="directories"?"Eight directory repositories, with live public GitHub metadata when available.":state.tab==="owned"?"All public repositories currently returned by GitHub's user API. Forks may be included.":"Original CI run completed successfully, but its 21 API errors need review in the downloadable JSON artifact.";
+  if(state.tab==="errors"){
+    $("rows").innerHTML='<tr><td colspan="6">21 API errors in original scan. See <a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50492127556">Run #1 artifact</a> for exact endpoints and failures. This page does not invent error causes. The scanner counts source references, not verified entries. External API rate limits may cause incomplete data.</td></tr>';
+    $("count").textContent="Original snapshot: 464 source files; 128 GitHub references; 21 API errors."; $("status").textContent="";return;
+  }
+  const q=$("filter").value.toLowerCase();
+  const sort=$("sort").value;
+  let rows=data().filter(r=>(r.full_name+" "+(r.description||"")).toLowerCase().includes(q));
+  rows.sort((a,b)=>sort==="name"?a.full_name.localeCompare(b.full_name):sort==="updated"?String(b.pushed_at||"").localeCompare(String(a.pushed_at||"")):(b[sort==="forks"?"forks_count":"stargazers_count"]??-1)-(a[sort==="forks"?"forks_count":"stargazers_count"]??-1));
+  $("rows").innerHTML=rows.map(r=>'<tr><td><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(r.html_url)+'">'+escapeHtml(r.full_name)+'</a></td><td>'+(r.stargazers_count??"—")+'</td><td>'+(r.forks_count??"—")+'</td><td>'+(r.open_issues_count??"—")+'</td><td>'+date(r.pushed_at)+'</td><td class="muted">'+escapeHtml(r.description||"—")+'</td></tr>').join("")||'<tr><td colspan="6">No matching repositories.</td></tr>';
+  $("count").textContent=rows.length+" displayed · GitHub values are live where loaded; dashes mean unavailable.";
+  $("status").textContent=state.loading?"Loading live GitHub metadata…":state.error?"Live API unavailable ("+state.error+"); showing repository links without metrics.":"";
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;render()}));
+$("filter").addEventListener("input",render);$("sort").addEventListener("change",render);
+render();fetchOwned();
+</script></body></html>
