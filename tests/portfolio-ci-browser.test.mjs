@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { chromium, firefox, webkit } from 'playwright-core';
+import { createServer } from 'node:http';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { resolve, extname, sep } from 'node:path';
+import { performance } from 'node:perf_hooks';
+
+const root=resolve('dist'),out=resolve('artifacts/portfolio-ci');
+const engine=process.env.PORTFOLIO_ENGINE||'chromium';
+const browsers={chromium,firefox,webkit};
+const widths=[320,375,390,430,768,1280];
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json'};
+const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');let path=decodeURIComponent(url.pathname);if(path.endsWith('/'))path+='index.html';const file=resolve(root,'.'+path);if(file!==root&&!file.startsWith(root+sep))throw Error('traversal');const data=await readFile(file);res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(data)}catch{res.writeHead(404);res.end('not found')}});
+test('portfolio browser audit: screenshots, overflow, navigation, timings and repeated-use stress',{timeout:540000},async()=>{
+ await mkdir(out,{recursive:true});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const origin='http://127.0.0.1:'+server.address().port;
+ let browser;const results=[],errors=[];
+ try{
+ browser=await browsers[engine].launch({headless:true});
+ for(const width of widths){
+  const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
+  const page=await context.newPage();
+  page.on('pageerror',e=>errors.push({engine,width,error:String(e)}));
+  const started=performance.now();const response=await page.goto(origin+'/',{waitUntil:'load',timeout:45000});
+  assert.equal(response.status(),200);
+  await page.screenshot({path:out+'/'+engine+'-home-'+width+'.png',fullPage:true,timeout:45000});
+  const layout=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth,links:document.querySelectorAll('a[href]').length,images:[...document.images].filter(x=>!x.complete).length,nav:performance.getEntriesByType('navigation').map(x=>({domContentLoaded:x.domContentLoadedEventEnd,load:x.loadEventEnd,transferSize:x.transferSize}))[0]}));
+  assert.ok(layout.links>0,'homepage has no links');
+  results.push({engine,width,loadWallMs:Math.round(performance.now()-started),...layout});
+  if(width===390){
+   for(const url of ['/blog/timeline/','/blog/','/projects/','/games/','/tools/']){
+    const response=await page.goto(origin+url,{waitUntil:'load',timeout:45000});
+    assert.equal(response.status(),200,url);
+    await page.screenshot({path:out+'/'+engine+'-'+url.split('/').filter(Boolean).join('-')+'.png',fullPage:true,timeout:45000});
+   }
+   await page.goto(origin+'/blog/timeline/',{waitUntil:'load'});
+   const cards=page.locator('.chapter-card');
+   const count=await cards.count();
+   assert.ok(count>=10,'chapter cards missing');
+   const dimensions=await cards.evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return {width:r.width,height:r.height,scrollWidth:n.scrollWidth,clientWidth:n.clientWidth}}));
+   const heights=dimensions.map(x=>Math.round(x.height));
+   assert.ok(Math.max(...heights)-Math.min(...heights)<=2,'chapter card heights differ: '+JSON.stringify(heights));
+   assert.ok(dimensions.every(x=>x.scrollWidth<=x.clientWidth+2),'chapter content overflows horizontally');
+   const next=page.locator('[data-step="1"]');
+   const previous=page.locator('[data-step="-1"]');
+   if(await next.count()){
+    for(let i=0;i<20;i++){await next.click();await previous.click();}
+   }
+   results.push({engine,route:'timeline',chapters:count,dimensions});
+   await page.screenshot({path:out+'/'+engine+'-timeline-after-stress.png',fullPage:true});
+   // Repeated navigation tests lifecycle errors and retained listeners, without artificial network load.
+   for(let i=0;i<12;i++){await page.goto(origin+'/',{waitUntil:'domcontentloaded'});await page.goto(origin+'/blog/timeline/',{waitUntil:'domcontentloaded'});}
+  }
+  await context.close();
+ }
+ assert.deepEqual(errors,[],'uncaught browser errors');
+ }finally{
+  await writeFile(out+'/'+engine+'-report.json',JSON.stringify({engine,results,errors,generatedAt:new Date().toISOString()},null,2));
+  await browser?.close();await new Promise(r=>server.close(r));
+ }
+});
