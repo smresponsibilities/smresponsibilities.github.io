@@ -1,0 +1,16 @@
+# Batch 131 — OSS distribution and specialist publishing
+
+2026-12-11. Ten screens, nine directly retrieved sources (GitGem form not exposed in text), one direct retrieval failure. Deduplicated against all 1,689 prior records and discovery seed CSV. Provisional groups, no submissions or acquisitions.
+
+- R1690 FOSSRadar (qualification_pending): Indian founded/contributed/maintained or community-impact OSS eligible; TOML with website and repository, npm validation and maintainer PR review; verification badge optional. Confirm license, native duplicate and published anchor before submission. https://www.fossradar.dev/submit
+- R1691 OpenAltFinder (qualification_pending): Live intake accepts self-built open-source alternatives to commercial software with separate project URL and repository URL; identify genuine comparable product, check fees, duplicate and published link attributes. https://openaltfinder.com/submit
+- R1692 GitGem (qualification_pending): Live showcase and official submission endpoint; form not visible in text retrieval. Maintainer Reddit announcement describes README badge ownership verification; confirm current policy before proceeding. https://gitgem.org/submit
+- R1693 Globussoft (qualification_pending): Original educational software articles 1000–1800 words; author bio and one contextual site or profile link subject to review; fees and actual anchor attributes unverified. https://globussoft.com/write-for-us/
+- R1694 StackPicks (excluded_current_route): Formal repo submission reserved for lifetime members; public missing-tool request is a reader request, not confirmed free owner-submission channel. No payment recommended. https://stackpicks.dev/preview
+- R1695 Programming Historian (editorial_hold): Humanities-relevant sustainable technical lessons, accessible global writing and reproducible open data; no general project promotion. Verify relevant topic and current editorial intake before pitch. https://programminghistorian.org/en/author-guidelines
+- R1696 Linux Documentation Project (editorial_hold): Mailing-list proposal followed by technical, language and metadata review; guide describes historical CVS workflow; current activity and attribution must be verified. https://tldp.org/LDP/LDP-Author-Guide/html/process.html
+- R1697 GitOpen (execution_blocked): Indexed repository submission and discovery homepage; direct open failed. Verify availability, cost, ownership and links before qualification. https://gitopen.dev/
+- R1698 OpenOrbia (research_only): Commercial submission-service directory with reported third-party rules and pricing. Use only as discovery; independently check each publisher's terms. https://openorbia.com/directories/
+- R1699 GitHubHelp promotion guide (research_only): Mirrored repo-promotion resource list, not first-party publisher policy or acquisition opportunity. Independently verify any leads. https://githubhelp.com/readme-SVG/repo-promotion-guide
+
+Priority: FOSSRadar and OpenAltFinder. Confirm project-specific native history before any submission. GitGem badge verification reported by maintainer in https://www.reddit.com/r/opensource/comments/1txb3m8/tired_of_github_trending_being_githubonly_so_we/ but current form remains unverified. Do not use paid formal StackPicks intake. No followed-anchor or fee claims where not established.

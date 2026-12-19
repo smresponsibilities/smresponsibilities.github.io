@@ -1,0 +1,472 @@
+{
+  "batch": 178,
+  "as_of": "2026-12-11",
+  "prior_ledger_blob": "7ba6f4dad1e0beb0ecfff7b323c7efb9c824a546",
+  "scope": "35 additional individual PR metadata checks; combined with 8 prior checks. No claim that mergeability is CI success.",
+  "counts": {
+    "open_pr_metadata": 43,
+    "mergeable": 42,
+    "nonmergeable": 1,
+    "additional_checked": 35,
+    "additional_workflow_checks_pending": 35
+  },
+  "prs": [
+    {
+      "receipt": "https://github.com/guilyx/awesome-github-pages-portfolios/pull/37",
+      "head": "b18832884d16607638726bdf179b41dfc58af4ef",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/guilyx/awesome-github-pages-portfolios/actions/runs/48661174211",
+          "id": 48661174211,
+          "name": "Validate",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/JustInCache/awesome-mcp-collection/pull/124",
+      "head": "01f60eabd9e606fbd5dbaafbfd3df9e899471980",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/JustInCache/awesome-mcp-collection/actions/runs/48765513699",
+          "id": 48765513699,
+          "name": "CI",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "head": "751f132de4afb19bb351d0586ddace5534c2405e",
+      "mergeable": false,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "Inspect current base/head conflict or mergeability details before updating; no branch mutation attempted."
+    },
+    {
+      "receipt": "https://github.com/Kilo-Org/kilo-marketplace/pull/997",
+      "head": "bca1851fc625f636a47921c100d639d49daf6e42",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/Kilo-Org/kilo-marketplace/actions/runs/47680890573",
+          "id": 47680890573,
+          "name": "Generate Marketplace",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/StaryMoon/awesome-desktop-pets/pull/4",
+      "head": "8f8917552bba91920b93884e106e6247ede4a430",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/StaryMoon/awesome-desktop-pets/actions/runs/46887267573",
+          "id": 46887267573,
+          "name": "Validate catalog",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Action required; precise cause not verified, do not report as passing."
+    },
+    {
+      "receipt": "https://github.com/punkpeye/awesome-mcp-servers/pull/21479",
+      "head": "d42ebbaa5c2f80dd9015eb6efa1762dd13813b22",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "No workflow or combined status returned; not proof of green CI."
+    },
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "head": "8ebaaaee40081504e3964346f6787fab193a9310",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [
+        {
+          "url": "https://github.com/mcpHQ/awesome-mcp-servers/actions/runs/48766831521",
+          "id": 48766831521,
+          "name": "Validate catalog",
+          "conclusion": "action_required",
+          "jobs_returned": 0
+        },
+        {
+          "url": "https://github.com/mcpHQ/awesome-mcp-servers/actions/runs/48765947087",
+          "id": 48765947087,
+          "name": "Validate catalog",
+          "conclusion": "failure",
+          "jobs_returned": 0
+        }
+      ],
+      "action": "Failed and action_required runs; job endpoint empty; diagnose before changing code."
+    },
+    {
+      "receipt": "https://github.com/alterhq/awesome-codex-pets-projects/pull/6",
+      "head": "26a170e3f9e09f505b69693e17cb6c93a0e55d28",
+      "mergeable": true,
+      "combined_statuses": [],
+      "inline_review_threads": [],
+      "workflow_runs": [],
+      "action": "No workflow or combined status returned; not proof of green CI."
+    },
+    {
+      "receipt": "https://github.com/nikhilsbuilds/Cool-GitHub-Profile-README/pull/25",
+      "head": "cef71f2524dedadca29c1b428fdc563c3050269c",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/MaxRohowsky/best-github-profile-readme/pull/36",
+      "head": "6764cd7851129a618827e02ebd61da3ca107088f",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1947",
+      "head": "d036dc2543f581c1e3edf7a1882a47bfe170f071",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/xyNNN/awesome-chrome/pull/304",
+      "head": "b2468025084df7b7f93e00f9383ad612597c2c40",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/johnjago/awesome-free-software/pull/192",
+      "head": "100ed8168bbf3c438319386f122f3d7a80f2bd53",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/jnguyen1098/awesome-lastfm/pull/31",
+      "head": "c29de37aa7308e6b4ba3f4cf62eb11688a9c0cb0",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/136",
+      "head": "d253af7d1f6766c91655751f24df17572b202b5e",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/153",
+      "head": "c076dfc41d937c842c254cf188dc1748fffade7f",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1853",
+      "head": "9b906d897f2b8289df99249081fa3e4218689360",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/31",
+      "head": "e817694cd162a2d11c1d0f8ee7458ef8f8e7f648",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/33",
+      "head": "ca31e8ce7d0e199427da2000d310e4a7149648f8",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/134",
+      "head": "da079f36e5e1f5330c1ca1b8cee0d57244143237",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/4",
+      "head": "96274bd002b51fe64b7b794d44fb1203b79286e8",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/awesome-rust-com/awesome-rust/pull/152",
+      "head": "e6f6877ec8886053bd382a828d80e20819a284dc",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Companions-AI-Avatars/pull/2",
+      "head": "d2936fcc452fffc45c5aebcaa41e2398d5e5bf31",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/132",
+      "head": "dafd1325498ad7f9291fb40203fe5c2cb980b57b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ivishnuraj/awesome-mcp-servers/pull/35",
+      "head": "c3c09fb672c28173671254feaf55dddb2ffbd0a8",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/Rohianon/awesome-mcp-servers/pull/55",
+      "head": "87ac368e9f2e25811a3762e102e83e0fef865401",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1851",
+      "head": "e3866477d9bf09a0116fc79b945b98366d63ea4a",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1850",
+      "head": "c8f0af12d4f5a1a44fb1548c29091c636200ea3b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/BrethofAI/awesome-mcp-servers/pull/169",
+      "head": "23d7723ed354e6e8f5f610206f2cc27b273196bf",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/3",
+      "head": "570ba89a8331f40c827d85feee1f994ceba94f49",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/131",
+      "head": "400d395ca75d278e8e644a3272607a8e3c9b6675",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/guyzyl/awesome-macos-apps/pull/70",
+      "head": "846acf0a0992a0bc00591708af225913f37af32e",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/30",
+      "head": "a30c2ff103904bf39194b49a1734ca35a497cee6",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/27",
+      "head": "5e75337569ada5db1a602d747943d184af00570b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/DhanushNehru/awesome-mcp-servers/pull/240",
+      "head": "8a28739900fad718858c2c2e8db21c7fdd22906b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions/pull/1",
+      "head": "0fb37e55d195f9372a1f72f70209de4d31193028",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1577",
+      "head": "715138e2354c6fcab269571765f59004725d4d76",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/639",
+      "head": "bcf4a9a8a53b901de2678b82de2206ee966a3191",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/206",
+      "head": "d6713454bcb101b735ec3a0da47067088ca3711b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/205",
+      "head": "0f74de1071ffee73e20ad50c078b2a2551389972",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/638",
+      "head": "4b7380ed23e34d8b59af4deeffd963ded55e5aec",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/DasterProkio/awesome-ai-companion/pull/120",
+      "head": "910dd734eea3cca9243b71d57adc62e1f26b3ff5",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    },
+    {
+      "receipt": "https://github.com/RoggeOhta/awesome-codex-cli/pull/698",
+      "head": "9c975b01d2d005ee0614c6a3e9ee84d9a9d9899b",
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "workflow_status": "not individually checked",
+      "inline_threads": "not individually checked"
+    }
+  ],
+  "blockers": [
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "base_sha": "0971a552249628579de8c12c1963f8387aa915e7",
+      "head_sha": "751f132de4afb19bb351d0586ddace5534c2405e",
+      "finding": "Three added manifest paths returned 404 on upstream master. No same-path collision established. Mergeability false, cause unknown. Do not force push or change manifest spec without evidence."
+    },
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "finding": "Generated llms-full.txt displays cargo diypets, whereas PR body says cargo install diypets. Generator concatenates command and package; validator checks supported commands and single-token package. Exact CI cause not established; prior job endpoint empty. No external branch changes."
+    }
+  ],
+  "independent_discovery": {
+    "clickless": [
+      "https://docs.rs/crate/clickless-backend-api/0.1.0",
+      "https://docs.rs/crate/clickless-core/0.1.0/source/Cargo.toml",
+      "https://docs.rs/crate/clickless-macos/0.1.1",
+      "https://docs.rs/crate/clickless-output-enigo/0.1.0/source/Cargo.toml"
+    ],
+    "qualification": "Existing package documentation references repository; direct personal website anchors not verified. Multi-page HTML retrieval timed out. OmniScrobbler independent listings not confirmed."
+  },
+  "new_acquisitions": 0,
+  "new_submissions": 0
+}
