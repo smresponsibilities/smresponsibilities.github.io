@@ -23,7 +23,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   const context=await browser.newContext({viewport:{width,height:844},reducedMotion:'reduce'});
   // Cloudflare RUM belongs to the deployed domain, not the local static-server origin.
   // Stub only its external beacon; keep all first-party requests real and audited.
-  await context.route(url=>url.hostname==='cloudflareinsights.com'||url.hostname.endsWith('.cloudflareinsights.com'),route=>route.fulfill({status:204,body:''}));
+  await context.route(url=>['cloudflareinsights.com','clarity.ms'].some(domain=>url.hostname===domain||url.hostname.endsWith('.'+domain)),route=>route.fulfill({status:204,body:''}));
   const page=await context.newPage();
   const failedAssets=[];
   page.on('response',response=>{if(response.url().startsWith(origin)&&response.status()>=400)failedAssets.push({url:response.url(),status:response.status()});});
