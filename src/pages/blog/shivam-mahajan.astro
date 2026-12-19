@@ -1,5 +1,6 @@
 ---
 import posts from '../../data/linkedin-posts.json';
+import { portfolioPerson, portfolioProfiles } from '../../data/portfolio-person.mjs';
 
 const latestPublishedDay = Math.max(...posts.filter(post => post.contentStatus !== 'editorial_note').map(post => post.day));
 import EditorialShell from '../../components/EditorialShell.astro';
@@ -16,32 +17,7 @@ const structuredData = {
       name: 'Shivam Mahajan — Software Developer Profile',
       mainEntity: { '@id': 'https://shivammahajan.com/#shivam-mahajan' }
     },
-    {
-      '@type': 'Person',
-      '@id': 'https://shivammahajan.com/#shivam-mahajan',
-      name: 'Shivam Mahajan',
-      url: 'https://shivammahajan.com/',
-      image: 'https://shivammahajan.com/peony-gold-1200x630.png',
-      jobTitle: 'Software Developer',
-      sameAs: [
-        'https://www.wikidata.org/wiki/Q141734464',
-        'https://orcid.org/0009-0009-4574-3338',
-        'https://me.developers.google.com/u/107207277969180626613',
-        'https://www.kaggle.com/mahajanshivam',
-        'https://huggingface.co/mahajanshivam',
-        'https://dev.to/shivammahajan',
-        'https://www.crunchbase.com/person/shivam-mahajan-38ae',
-        'https://en.wikipedia.org/wiki/User:Shivammahajan0',
-        'https://meta.wikimedia.org/wiki/User:Shivammahajan0',
-        'https://github.com/smresponsibilities',
-        'https://www.linkedin.com/in/mahajanshivam/',
-        'https://peerlist.io/shivammahajan',
-        'https://www.producthunt.com/@shivammahajan'
-      ],
-      knowsAbout: [
-        'Python', 'Kotlin', 'Apache Kafka', 'PySpark', 'Snowflake', 'Distributed Systems', 'Astro', 'Next.js', 'Deterministic E-commerce Architecture', 'React', 'Solidity'
-      ]
-    },
+    portfolioPerson,
     {
       '@type': 'BreadcrumbList',
       '@id': `${currentUrl}#breadcrumb`,
@@ -89,8 +65,10 @@ const structuredData = {
   <h2>Engineering interests</h2>
   <p>I work on data pipelines, backend services and interactive browser tools. The <a href="/projects/">project catalog</a> has demos and source links; my <a href="/resume/">résumé</a> covers experience and education.</p>
 
-  <h2>Public profiles</h2>
-  <p>Code is published as <a href="https://github.com/smresponsibilities" target="_blank" rel="noopener noreferrer">smresponsibilities on GitHub</a>. Professional updates appear on <a href="https://www.linkedin.com/in/mahajanshivam/" target="_blank" rel="noopener noreferrer">LinkedIn</a> and project summaries on <a href="https://peerlist.io/shivammahajan" target="_blank" rel="noopener noreferrer">Peerlist</a>.</p>
+  <section aria-labelledby="public-profiles">
+    <h2 id="public-profiles">Public profiles</h2>
+    <ul>{portfolioProfiles.map(({ name, url, purpose }) => <li><a href={url}>{name}</a>: {purpose}.</li>)}</ul>
+  </section>
 
   <h2>Connect & Explore</h2>
   <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem;">
