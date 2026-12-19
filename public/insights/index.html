@@ -77,11 +77,12 @@ function renderCharts(){
  function bars(target,items,color){
   const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No recorded data yet.</p>';return}
   const width=620,height=260,left=46,right=14,top=14,bottom=48,plot=width-left-right,ph=height-top-bottom;
-  const max=Math.max(1,...items.map(x=>x[1])),step=plot/items.length,bw=Math.max(2,step*.72);
+  const values=new Map(items),end=Date.parse(String(state.traffic?.generated_at||'').slice(0,10)+'T00:00:00Z');if(Number.isFinite(end)){items=Array.from({length:14},(_,i)=>{const day=new Date(end-(13-i)*86400000).toISOString().slice(0,10);return [day,values.has(day)?values.get(day):null]})}
+  const max=Math.max(1,...items.map(x=>x[1]??0)),step=plot/items.length,bw=Math.max(2,step*.72);
   const ticks=[0,.25,.5,.75,1].map(v=>{const y=top+ph*(1-v);return '<line class="gridline" x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'"/><text class="axis" x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*v)+'</text>'}).join('');
-  const columns=items.map(([label,value],i)=>{const h=ph*value/max,x=left+i*step+(step-bw)/2,y=top+ph-h;return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2"><'+ 'ti'+'tle>'+safe(label)+': '+value.toLocaleString()+'</'+ 'ti'+'tle></rect>'}).join('');
+  const columns=items.map(([label,value],i)=>{const h=ph*(value??0)/max,x=left+i*step+(step-bw)/2,y=top+ph-h;if(value===null)return '<rect x="'+x+'" y="'+(top+ph-4)+'" width="'+bw+'" height="4" fill="#888" opacity=".45"><'+ 'ti'+'tle>'+safe(label)+': unavailable</'+ 'ti'+'tle></rect>';return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="2"><'+ 'ti'+'tle>'+safe(label)+': '+value.toLocaleString()+'</'+ 'ti'+'tle></rect>'}).join('');
   const labels=items.map(([label],i)=>i===0||i===items.length-1||i%Math.max(1,Math.ceil(items.length/6))===0?'<text class="axis" x="'+(left+(i+.5)*step)+'" y="'+(height-22)+'" text-anchor="middle">'+safe(label.slice(5))+'</text>':'').join('');
-  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+x[1],0).toLocaleString()+' recorded events across displayed days</p>';
+  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+(x[1]??0),0).toLocaleString()+' recorded events · '+items.filter(x=>x[1]===null).length+' unavailable days (gray marks)</p>';
  }
  function ranking(target,items,color){
   const el=$(target);items=items.filter(x=>x[1]>0);if(!items.length){el.innerHTML='<p class="empty">No activity reported by GitHub for this period.</p>';return}
