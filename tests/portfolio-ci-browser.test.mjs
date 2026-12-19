@@ -36,6 +36,37 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   assert.ok(layout.documentWidth<=layout.viewport+2,'homepage horizontal overflow at '+width+': '+layout.documentWidth);
   results.push({engine,width,loadWallMs:Math.round(performance.now()-started),...layout});
   if(width===390){
+   // Scroll to exercise lazy images before classifying their state. Record failures separately
+   // from intentionally deferred/offscreen images; don't mistake incomplete for broken.
+   const imageAudit=await page.evaluate(async()=>{
+    const all=[...document.images], originalY=scrollY;
+    for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(innerHeight,600)){
+     scrollTo(0,y);
+     await new Promise(r=>setTimeout(r,35));
+    }
+    await Promise.all(all.map(img=>img.complete?Promise.resolve():Promise.race([
+     new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
+     new Promise(r=>setTimeout(r,2000))
+    ])));
+    const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
+     .map(img=>({src:img.currentSrc,alt:img.alt}));
+    const pending=all.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,loading:img.loading}));
+    scrollTo(0,originalY);
+    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending};
+   });
+   results.push({engine,width,imageAudit});
+   assert.deepEqual(imageAudit.broken,[],'broken homepage images');
+   const perf=await page.evaluate(()=>({
+    resources:performance.getEntriesByType('resource').length,
+    transferredBytes:performance.getEntriesByType('resource').reduce((sum,r)=>sum+(r.transferSize||0),0),
+    navigation:performance.getEntriesByType('navigation').map(n=>({
+     responseEnd:n.responseEnd,domInteractive:n.domInteractive,loadEventEnd:n.loadEventEnd
+    }))[0]
+   }));
+   results.push({engine,width,performanceEvidence:perf});
+   await page.screenshot({path:out+'/'+engine+'-home-390-lazy-loaded.png',fullPage:true,timeout:45000});
+  }
+  if(width===390){
    for(const url of ['/blog/timeline/','/blog/','/projects/','/games/','/tools/']){
     const response=await page.goto(origin+url,{waitUntil:'load',timeout:45000});
     assert.equal(response.status(),200,url);
