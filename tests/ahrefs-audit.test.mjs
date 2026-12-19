@@ -61,7 +61,7 @@ const milestoneDays = new Set(JSON.parse(fs.readFileSync('src/data/timeline-edit
 const indexableHtmlFiles = publicHtmlFiles.filter(file => {
   if (hiringVariantFiles.has(file)) return false;
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
-  if (isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  if (isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html' || rel === 'insights/index.html') return false;
   const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
   return !day || milestoneDays.has(Number(day[1]));
 });
