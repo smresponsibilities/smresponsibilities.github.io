@@ -39,15 +39,23 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   if(width===390){
    // Scroll to exercise lazy images before classifying their state. Record failures separately
    // from intentionally deferred/offscreen images; don't mistake incomplete for broken.
+   // Allow real intersection-observer lazy loaders time to react at every viewport.
    const imageAudit=await page.evaluate(async()=>{
-    const all=[...document.images], originalY=scrollY;
-    for(let y=0;y<document.documentElement.scrollHeight;y+=Math.max(innerHeight,600)){
+    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+    const originalY=scrollY;
+    const step=Math.max(300,Math.floor(innerHeight*0.7));
+    for(let y=0;y<document.documentElement.scrollHeight;y+=step){
      scrollTo(0,y);
-     await new Promise(r=>setTimeout(r,35));
+     await sleep(130);
     }
+    scrollTo(0,document.documentElement.scrollHeight);
+    await sleep(400);
+    // Await each image's actual load/error event; a full-page screenshot alone
+    // does not guarantee that native lazy images have been fetched.
+    const all=[...document.images];
     await Promise.all(all.map(img=>img.complete?Promise.resolve():Promise.race([
      new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
-     new Promise(r=>setTimeout(r,4000))
+     sleep(8000)
     ])));
     const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
      .map(img=>({src:img.currentSrc,alt:img.alt}));
