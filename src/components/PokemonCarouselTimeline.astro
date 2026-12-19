@@ -73,6 +73,12 @@ const dateLabel = (date: string) => date ? new Date(`${date.slice(0, 10)}T12:00:
 .floral-timeline:not(.floral-grid) .chapter-copy>*{max-width:100%}
 .floral-timeline:not(.floral-grid) .chapter-description{max-width:100%!important}
 }
+
+/* iOS stability: avoid continuously compositing offscreen chapter cards. */
+.floral-track{perspective:none!important;scroll-behavior:auto}
+.chapter-card{transform:none!important;transition:none!important;box-shadow:none!important;contain:layout style paint}
+.chapter-card::before,.chapter-card::after{animation:none!important;transition:none!important;mix-blend-mode:normal!important;opacity:0!important}
+.chapter-flowers img{filter:none!important;mix-blend-mode:normal!important;opacity:.28}
 </style>
 <script>
 function initFloralTimelines() {
@@ -84,7 +90,7 @@ function initFloralTimelines() {
     let active = 0;
     const select = (index: number) => {
       active = Math.max(0, Math.min(cards.length - 1, index));
-      track.scrollTo({left: cards[active].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+      track.scrollTo({left: cards[active].getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft, behavior: 'instant'});
       root.querySelector('.floral-position')!.textContent = `Chapter ${Number(cards[active].dataset.chapter) + 1} of ${cards.length}`;
     };
     root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button => button.addEventListener('click', () => select(active + Number(button.dataset.step))));
