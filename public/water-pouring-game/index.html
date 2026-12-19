@@ -392,7 +392,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
  .start-bar button{min-height:44px}
  .utility-bar{padding:0 8px 4px!important}
 }
-</style>
+.online-lobby[hidden]{display:none!important}\n</style>
 
 <link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","@id":"https://shivammahajan.com/water-pouring-game/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"SM’S DEX","item":"https://shivammahajan.com/"},{"@type":"ListItem","position":2,"name":"Games","item":"https://shivammahajan.com/games/"},{"@type":"ListItem","position":3,"name":"Pour Duel","item":"https://shivammahajan.com/water-pouring-game/"}]}</script>
@@ -402,7 +402,7 @@ header,.topline,.start-bar,.controls,.round-tile.current,.blind-reveal{border:0}
 <header><a href="/">← Portfolio</a><a class="wordmark" href="/water-pouring-game/" aria-label="Pour Duel — game homepage"><img src="/pour-duel/assets/pour-duel-symbol.webp" width="322" height="384" alt="Pour Duel logo"></a><span class="edition" aria-hidden="true"></span></header>
 <h1>Pour Duel — Fill the Cup Game for 2 Players</h1>
 <p class="intro">Play a free blind water pouring challenge on one phone, tablet or computer. Don’t spill the water: take private turns and fill closest to the rim without overflowing. No download or account needed.</p>
-<details class="online-lobby" id="online-lobby" data-nosnippet><summary>Online rooms (not configured) <span class="mode-label" id="mode-label">Local game</span></summary>
+<details class="online-lobby" id="online-lobby" data-nosnippet hidden><summary>Online rooms <span class="mode-label" id="mode-label">Local game</span></summary>
 <p>Create a private two-player room or enter a friend's code. Local play works without a server.</p>
 <div class="room-actions"><button type="button" id="room-create">Create room</button><label for="room-code">Room code</label><input id="room-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="512" spellcheck="false" placeholder="Code or invite link" aria-describedby="room-help"><button type="button" id="room-join">Join / reconnect</button></div>
 <div class="room-actions"><button type="button" id="room-copy" disabled>Copy invite</button><button type="button" id="room-share" disabled>Share link</button><button type="button" id="room-leave" disabled>Leave room</button></div>
@@ -1631,7 +1631,7 @@ $('room-share').addEventListener('click',()=>shareInvite(true));
 if(window.location){
  const invited=new URL(window.location.href).searchParams.get('room')?.toUpperCase();
  if(invited&&/^[A-Z2-9]{10}$/.test(invited)){$('room-code').value=invited;$('online-lobby').open=true;}
- if(endpoint())roomStatus('Create a private room or join a friend.');
+ if(endpoint()){$('online-lobby').hidden=false;roomStatus('Create a private room or join a friend.');}
 }
 
 // Opt-in, synthesized sound only; no external audio assets or autoplay.
