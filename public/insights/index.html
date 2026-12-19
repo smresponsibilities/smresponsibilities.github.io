@@ -75,14 +75,14 @@ function renderCharts(){
   const width=620,height=260,left=46,right=14,top=14,bottom=48,plot=width-left-right,ph=height-top-bottom;
   const max=Math.max(1,...items.map(x=>x[1])),step=plot/items.length,bw=Math.max(2,step*.72);
   const ticks=[0,.25,.5,.75,1].map(v=>{const y=top+ph*(1-v);return '<line class="gridline" x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'"/><text class="axis" x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*v)+'</text>'}).join('');
-  const columns=items.map(([label,value],i)=>{const h=ph*value/max,x=left+i*step+(step-bw)/2,y=top+ph-h;return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2"><title>'+safe(label)+': '+value.toLocaleString()+'</title></rect>'}).join('');
+  const columns=items.map(([label,value],i)=>{const h=ph*value/max,x=left+i*step+(step-bw)/2,y=top+ph-h;return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2"><desc>'+safe(label)+': '+value.toLocaleString()+'</desc></rect>'}).join('');
   const labels=items.map(([label],i)=>i===0||i===items.length-1||i%Math.max(1,Math.ceil(items.length/6))===0?'<text class="axis" x="'+(left+(i+.5)*step)+'" y="'+(height-22)+'" text-anchor="middle">'+safe(label.slice(5))+'</text>':'').join('');
   el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+x[1],0).toLocaleString()+' recorded events across displayed days</p>';
  }
  function ranking(target,items,color){
   const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No data reported by GitHub.</p>';return}
   const width=620,row=36,height=items.length*row+20,max=Math.max(1,...items.map(x=>x[1]));
-  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Ranked GitHub traffic bar chart">'+items.map(([name,value],i)=>{const y=i*row+6,w=Math.max(0,Math.round(value/max*310));return '<text class="bar-label" x="4" y="'+(y+15)+'">'+safe(name.length>27?name.slice(0,25)+'…':name)+'</text><rect class="'+color+'" x="255" y="'+y+'" width="'+w+'" height="22" rx="4"><title>'+safe(name)+': '+value+'</title></rect><text class="bar-label" x="'+(Math.min(580,265+w))+'" y="'+(y+15)+'">'+value.toLocaleString()+'</text>'}).join('')+'</svg>';
+  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Ranked GitHub traffic bar chart">'+items.map(([name,value],i)=>{const y=i*row+6,w=Math.max(0,Math.round(value/max*310));return '<text class="bar-label" x="4" y="'+(y+15)+'">'+safe(name.length>27?name.slice(0,25)+'…':name)+'</text><rect class="'+color+'" x="255" y="'+y+'" width="'+w+'" height="22" rx="4"><desc>'+safe(name)+': '+value+'</desc></rect><text class="bar-label" x="'+(Math.min(580,265+w))+'" y="'+(y+15)+'">'+value.toLocaleString()+'</text>'}).join('')+'</svg>';
  }
  bars('chart-views',totals('views'),'bar');bars('chart-clones',totals('clones'),'clone');
  ranking('chart-top',entries.map(([name,r])=>[name,Number(r.views?.last14_count)||0]).sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
