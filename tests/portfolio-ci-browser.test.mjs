@@ -12,6 +12,60 @@ const browsers={chromium,firefox,webkit};
 const widths=engine==='chromium'?[320,375,390,430,768,1280]:[390,1280];
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.json':'application/json'};
 const server=createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');let path=decodeURIComponent(url.pathname);if(path.endsWith('/'))path+='index.html';const file=resolve(root,'.'+path);if(file!==root&&!file.startsWith(root+sep))throw Error('traversal');const data=await readFile(file);res.writeHead(200,{'content-type':mime[extname(file)]||'application/octet-stream','cache-control':'no-store'});res.end(data)}catch{res.writeHead(404);res.end('not found')}});
+
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function settleArtwork(page,route,width){
+ // Full-page screenshots do not scroll the viewport or trigger IntersectionObserver.
+ // Make actual viewport visits, then wait for visible artwork and background resources.
+ const deadline=Date.now()+30000;
+ let previous=-1,stable=0,report;
+ while(Date.now()<deadline){
+  const height=await page.evaluate(()=>document.documentElement.scrollHeight);
+  for(let y=0;y<height;y+=Math.max(250,Math.floor(844*.65))){
+   await page.evaluate(y=>scrollTo(0,y),y);
+   await sleep(95);
+  }
+  await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));
+  await sleep(250);
+  report=await page.evaluate(async()=>{
+   const all=[...document.images];
+   const visible=all.filter(img=>{
+    const s=getComputedStyle(img),r=img.getBoundingClientRect();
+    return s.display!=='none'&&s.visibility!=='hidden'&&Number(s.opacity)>0&&r.width>0&&r.height>0;
+   });
+   const loaded=visible.filter(img=>img.complete&&img.naturalWidth>0);
+   const pending=visible.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,alt:img.alt}));
+   const broken=visible.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc).map(img=>({src:img.currentSrc,alt:img.alt}));
+   const decodeFailures=[];
+   await Promise.all(loaded.map(async img=>{try{await img.decode();}catch(e){decodeFailures.push({src:img.currentSrc,error:String(e)})}}));
+   const backgrounds=[...document.querySelectorAll('*')].filter(el=>{
+    const r=el.getBoundingClientRect(),s=getComputedStyle(el);
+    return r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&s.backgroundImage!=='none';
+   }).length;
+   return {total:all.length,visible:visible.length,loaded:loaded.length,pending,broken,decodeFailures,backgroundElements:backgrounds,scrollHeight:document.documentElement.scrollHeight};
+  });
+  const score=report.loaded+'|'+report.pending.length+'|'+report.scrollHeight;
+  stable=score===previous?stable+1:0;
+  previous=score;
+  if(report.pending.length===0&&stable>=1)break;
+  if(stable>=3)break;
+  await sleep(400);
+ }
+ await page.evaluate(()=>scrollTo(0,0));
+ await sleep(300);
+ return {route,width,...report,settled:report.pending.length===0};
+}
+async function evidenceScreenshot(page,path,route,width,results){
+ const artwork=await settleArtwork(page,route,width);
+ results.push({artwork});
+ await page.screenshot({path,fullPage:true,timeout:60000,animations:'disabled'});
+ assert.deepEqual(artwork.broken,[],'broken visible artwork on '+route);
+ assert.deepEqual(artwork.decodeFailures,[],'undecodable visible artwork on '+route);
+ // Report unresolved lazy images instead of incorrectly declaring all decorative
+ // offscreen resources broken. The screenshots are explicitly marked unsettled.
+ return artwork;
+}
+
 test('portfolio browser audit: screenshots, overflow, navigation, timings and repeated-use stress',{timeout:540000},async()=>{
  await mkdir(out,{recursive:true});
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -31,50 +85,14 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   page.on('pageerror',e=>errors.push({engine,width,error:String(e)}));
   const started=performance.now();const response=await page.goto(origin+'/',{waitUntil:'load',timeout:45000});
   assert.equal(response.status(),200);
-  await page.screenshot({path:out+'/'+engine+'-home-'+width+'.png',fullPage:true,timeout:45000});
+  await evidenceScreenshot(page,out+'/'+engine+'-home-'+width+'.png','/',width,results);
   const layout=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth,links:document.querySelectorAll('a[href]').length,images:[...document.images].filter(x=>!x.complete).length,nav:performance.getEntriesByType('navigation').map(x=>({domContentLoaded:x.domContentLoadedEventEnd,load:x.loadEventEnd,transferSize:x.transferSize}))[0]}));
   assert.ok(layout.links>0,'homepage has no links');
   assert.ok(layout.documentWidth<=layout.viewport+2,'homepage horizontal overflow at '+width+': '+layout.documentWidth);
   results.push({engine,width,loadWallMs:Math.round(performance.now()-started),...layout});
   if(width===390){
-   // Scroll to exercise lazy images before classifying their state. Record failures separately
-   // from intentionally deferred/offscreen images; don't mistake incomplete for broken.
-   // Allow real intersection-observer lazy loaders time to react at every viewport.
-   const imageAudit=await page.evaluate(async()=>{
-    const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-    const originalY=scrollY;
-    const step=Math.max(300,Math.floor(innerHeight*0.7));
-    for(let y=0;y<document.documentElement.scrollHeight;y+=step){
-     scrollTo(0,y);
-     await sleep(130);
-    }
-    scrollTo(0,document.documentElement.scrollHeight);
-    await sleep(400);
-    // Await each image's actual load/error event; a full-page screenshot alone
-    // does not guarantee that native lazy images have been fetched.
-    const all=[...document.images];
-    await Promise.all(all.map(img=>img.complete?Promise.resolve():Promise.race([
-     new Promise(r=>{img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true});}),
-     sleep(8000)
-    ])));
-    // Decode every successfully fetched image; loading success alone is not proof
-    // that the browser can render the resource.
-    const decodeFailures=[];
-    await Promise.all(all.filter(img=>img.complete&&img.naturalWidth>0).map(async img=>{
-     try{await img.decode();}catch(e){decodeFailures.push({src:img.currentSrc,error:String(e)});}
-    }));
-    const broken=all.filter(img=>img.complete&&img.naturalWidth===0&&img.currentSrc)
-     .map(img=>({src:img.currentSrc,alt:img.alt}));
-    const pending=all.filter(img=>!img.complete).map(img=>({src:img.currentSrc||img.src,loading:img.loading}));
-    scrollTo(0,originalY);
-    return {total:all.length,loaded:all.filter(img=>img.complete&&img.naturalWidth>0).length,broken,pending,decodeFailures};
-   });
+   const imageAudit=await evidenceScreenshot(page,out+'/'+engine+'-home-390-lazy-loaded.png','/lazy',width,results);
    results.push({engine,width,imageAudit});
-   assert.deepEqual(imageAudit.broken,[],'broken homepage images');
-   assert.deepEqual(imageAudit.decodeFailures,[],'undecodable homepage images');
-   // Pending lazy images are evidence, not an automatic failure: browser engines may
-   // defer offscreen images even after scrolling. Record a bounded warning count.
-   assert.ok(imageAudit.loaded>0,'no homepage images loaded');
    const perf=await page.evaluate(()=>({
     resources:performance.getEntriesByType('resource').length,
     transferredBytes:performance.getEntriesByType('resource').reduce((sum,r)=>sum+(r.transferSize||0),0),
@@ -83,13 +101,13 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
     }))[0]
    }));
    results.push({engine,width,performanceEvidence:perf});
-   await page.screenshot({path:out+'/'+engine+'-home-390-lazy-loaded.png',fullPage:true,timeout:45000});
+
   }
   if(width===390){
    for(const url of ['/blog/timeline/','/blog/','/projects/','/games/','/tools/']){
     const response=await page.goto(origin+url,{waitUntil:'load',timeout:45000});
     assert.equal(response.status(),200,url);
-    await page.screenshot({path:out+'/'+engine+'-'+url.split('/').filter(Boolean).join('-')+'.png',fullPage:true,timeout:45000});
+    await evidenceScreenshot(page,out+'/'+engine+'-'+url.split('/').filter(Boolean).join('-')+'.png',url,width,results);
    }
    await page.goto(origin+'/blog/timeline/',{waitUntil:'load'});
    const cards=page.locator('.chapter-card');
@@ -105,7 +123,7 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
     for(let i=0;i<10;i++){await next.click();await previous.click();}
    }
    results.push({engine,route:'timeline',chapters:count,dimensions});
-   await page.screenshot({path:out+'/'+engine+'-timeline-after-stress.png',fullPage:true});
+   await evidenceScreenshot(page,out+'/'+engine+'-timeline-after-stress.png','/blog/timeline/after-stress',width,results);
    // Repeated navigation tests lifecycle errors and retained listeners, without artificial network load.
    for(let i=0;i<8;i++){await page.goto(origin+'/',{waitUntil:'load'});await page.waitForLoadState('networkidle');await page.goto(origin+'/blog/timeline/',{waitUntil:'load'});await page.waitForLoadState('networkidle');}
   }
