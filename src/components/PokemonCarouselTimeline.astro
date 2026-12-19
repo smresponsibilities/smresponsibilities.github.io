@@ -18,7 +18,7 @@ const dateLabel = (date: string) => date ? new Date(`${date.slice(0, 10)}T12:00:
 ---
 
 <section class:list={['floral-timeline', { compact, 'floral-grid': layout === 'grid', 'floral-single': chapterIndex !== undefined }]} data-floral-timeline data-layout={layout} aria-label="Days of Code chapter cards">
-  <header class="floral-toolbar"><p><strong>{(chapterIndex === undefined ? maxDay : chapters.reduce((sum, chapter) => sum + new Set(chapter.entries.filter(post => post.contentStatus !== 'editorial_note').map(post => post.day)).size, 0)).toLocaleString('en-IN')}</strong> {chapterIndex === undefined ? "latest day" : "recorded day labels"} · {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}</p>{layout !== "grid" && <nav aria-label="Chapter navigation"><button type="button" data-end="latest">Latest</button><button type="button" data-end="first">Day one</button><button type="button" data-step="-1" aria-label="Previous chapter"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M9 4h3v3H9zM6 7h3v3H6zM3 10h3v4H3zM6 14h3v3H6zM9 17h3v3H9zM6 11h15v2H6z"/></svg></button><button type="button" data-step="1" aria-label="Next chapter"><svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4h3v3h-3zM15 7h3v3h-3zM18 10h3v4h-3zM15 14h3v3h-3zM12 17h3v3h-3zM3 11h15v2H3z"/></svg></button></nav>}</header>
+  <header class="floral-toolbar"><p><strong>{(chapterIndex === undefined ? maxDay : chapters.reduce((sum, chapter) => sum + new Set(chapter.entries.filter(post => post.contentStatus !== 'editorial_note').map(post => post.day)).size, 0)).toLocaleString('en-IN')}</strong> {chapterIndex === undefined ? "latest day" : "recorded day labels"} · {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}</p>{layout !== "grid" && <nav aria-label="Chapter navigation"><button type="button" data-end="latest">Latest</button><button type="button" data-end="first">Day one</button><button type="button" data-step="-1" aria-label="Previous chapter"><svg class="timeline-pixel-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h4v4H9zM5 6h4v4H5zM1 10h4v4H1zM5 14h4v4H5zM9 18h4v4H9zM5 10h18v4H5z"/></svg></button><button type="button" data-step="1" aria-label="Next chapter"><svg class="timeline-pixel-arrow" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M11 2h4v4h-4zM15 6h4v4h-4zM19 10h4v4h-4zM15 14h4v4h-4zM11 18h4v4h-4zM1 10h18v4H1z"/></svg></button></nav>}</header>
   <div class="floral-track" tabindex={layout === "grid" ? undefined : 0} aria-label="Scroll chapter cards. Use left and right arrow keys.">
     {chapters.map(chapter => (
       <article class="chapter-card" data-chapter={chapter.index} id={`chapter-${compact ? 'home' : 'full'}-${chapter.index}`} tabindex="0" aria-label={`Chapter ${chapter.index + 1}, days ${chapter.lo} to ${chapter.hi}`}>
@@ -46,6 +46,23 @@ const dateLabel = (date: string) => date ? new Date(`${date.slice(0, 10)}T12:00:
 @media(prefers-reduced-motion:reduce){.chapter-card::before{animation:none!important;background-position:50% 50%;opacity:.24}.chapter-card::after{opacity:.12}}
 @media print{.chapter-card::before,.chapter-card::after{animation:none!important}}
 .floral-single .floral-track{grid-template-columns:minmax(0,1fr)}
+
+/* Timeline card sizing: same box for every chapter, no content-driven expansion. */
+.floral-timeline:not(.floral-grid) .floral-track{display:flex;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+.floral-timeline:not(.floral-grid) .chapter-card{flex:0 0 min(680px,85%);width:min(680px,85%);height:610px;min-height:610px;max-height:610px;overflow:hidden;padding:32px 28px;display:flex;flex-direction:column;justify-content:center}
+.floral-timeline .chapter-copy{min-width:0;max-width:100%;width:100%;display:flex;flex-direction:column;align-items:center}
+.floral-timeline .chapter-copy .chapter-title{font-family:Arial,Helvetica,sans-serif!important;font-size:clamp(21px,3vw,28px)!important;line-height:1.25!important;font-weight:700!important;letter-spacing:-.02em!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.floral-timeline .chapter-description{font-family:Arial,Helvetica,sans-serif!important;font-size:14px!important;line-height:1.55!important;letter-spacing:normal!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;line-clamp:7;overflow:hidden;overflow-wrap:anywhere}
+.floral-timeline .chapter-period{font-family:Arial,Helvetica,sans-serif!important}
+.floral-toolbar .timeline-pixel-arrow{display:block;width:24px;height:24px;image-rendering:pixelated}
+.floral-toolbar button[data-step]{display:inline-flex;align-items:center;justify-content:center;padding:7px}
+@media(max-width:620px){
+.floral-timeline:not(.floral-grid) .chapter-card{flex:0 0 94%;width:94%;height:610px;min-height:610px;max-height:610px;padding:28px 18px}
+.floral-timeline .chapter-description{-webkit-line-clamp:8;line-clamp:8}
+.floral-timeline .chapter-copy .chapter-title{font-size:23px!important}
+.floral-timeline .chapter-days{gap:10px}
+}
+.floral-grid .chapter-card{height:610px;min-height:610px;max-height:610px;overflow:hidden}
 </style>
 <script>
 function initFloralTimelines() {
