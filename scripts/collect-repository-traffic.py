@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Collect GitHub owner traffic snapshots without exposing credentials."""
 import datetime as dt
+import http.client
 import json
 import os
+import time
 from pathlib import Path
 from urllib import error, request
 
@@ -17,13 +19,16 @@ def get(path):
         "Accept": "application/vnd.github+json",
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "sm-portfolio-traffic-collector"})
-    try:
-        with request.urlopen(req, timeout=25) as res:
-            return json.load(res), None
-    except error.HTTPError as exc:
-        return None, "HTTP " + str(exc.code)
-    except (error.URLError, TimeoutError, ValueError) as exc:
-        return None, type(exc).__name__
+    for attempt in range(3):
+            try:
+                with request.urlopen(req, timeout=25) as res:
+                    return json.load(res), None
+            except error.HTTPError as exc:
+                return None, "HTTP " + str(exc.code)
+            except (error.URLError, http.client.RemoteDisconnected, TimeoutError, ValueError) as exc:
+                if attempt == 2:
+                    raise
+            time.sleep((2, 5, 10)[attempt])
 
 repos = []
 page = 1
