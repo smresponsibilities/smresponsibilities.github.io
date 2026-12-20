@@ -148,12 +148,13 @@ if (milestoneLabel) {
   pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge: ${milestoneLabel} reported in a LinkedIn milestone. Read the editorial summary.`;
 } else if (primaryQuestion) {
   const clean = primaryQuestion.title.replace(/['"&#;]/g, '');
-  pageDesc = `Day ${post.day} of 2,002 Days of Code: my notes on LeetCode ${primaryQuestion.number} (${clean}), with the original LinkedIn entry and related days.`;
+  pageDesc = `Day ${post.day} of 2,002 Days of Code: notes on LeetCode ${primaryQuestion.number} (${clean}), with the original LinkedIn entry and related days.`;
 } else {
   pageDesc = `Day ${post.day} of Shivam Mahajan's 2,002 Days of Code challenge. Read the archived entry, see its publication date and browse related days.`;
 }
 
 if (solutionMeta) pageDesc = solutionMeta.description;
+if (pageDesc.length > 160) { pageDesc = clipArchiveText(pageDesc, 157) + '...'; }
 
 const groupLower = Math.floor((post.day - 1) / 100) * 100 + 1;
 const groupUpper = groupLower + 99;
