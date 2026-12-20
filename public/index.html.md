@@ -44,8 +44,8 @@ pipeline recognizes 80+ patterns and cuts manual task entry by 75%.
 
 **Solidity, MERN, and Python**
 
-A coding platform that checks code originality with Gemini AI at 95%+ accuracy and mints
-submissions as NFTs.
+A HackIndia project with code-submission APIs, Gemini-assisted originality review, and
+ERC-721 minting of submissions.
 
 - 15+ REST APIs
 - Third place among 200+ HackIndia teams
