@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T15:51:36.588494+00:00",
+  "generated_at": "2026-12-21T10:56:06.422848+00:00",
   "owner": "smresponsibilities",
   "window": "GitHub rolling 14 days; daily history starts at first successful collection",
   "repositories": {
     "1001daysofcode": {
       "url": "https://github.com/smresponsibilities/1001daysofcode",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -80,12 +80,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
         "last14_count": 10,
-        "last14_uniques": 9,
+        "last14_uniques": 10,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -156,6 +166,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 3,
+            "uniques": 3
           }
         ]
       },
@@ -164,7 +184,7 @@
     },
     "aiml1": {
       "url": "https://github.com/smresponsibilities/aiml1",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -239,12 +259,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 9,
-        "last14_uniques": 8,
+        "last14_count": 7,
+        "last14_uniques": 7,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -315,6 +345,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -323,7 +363,7 @@
     },
     "aimlclass": {
       "url": "https://github.com/smresponsibilities/aimlclass",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -396,6 +436,16 @@
           },
           {
             "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -472,6 +522,16 @@
           },
           {
             "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -482,7 +542,7 @@
     },
     "alwaysempty": {
       "url": "https://github.com/smresponsibilities/alwaysempty",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -555,6 +615,16 @@
           },
           {
             "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -633,6 +703,16 @@
             "timestamp": "2026-12-19T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -641,11 +721,11 @@
     },
     "androidmocks": {
       "url": "https://github.com/smresponsibilities/androidmocks",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 48,
-        "last14_uniques": 3,
+        "last14_count": 35,
+        "last14_uniques": 2,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -716,12 +796,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 2123,
-        "last14_uniques": 577,
+        "last14_count": 1124,
+        "last14_uniques": 369,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -792,22 +882,32 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 7,
-          "uniques": 3
+          "count": 4,
+          "uniques": 2
         }
       ],
       "paths": [
         {
           "path": "/smresponsibilities/androidmocks",
           "title": "Overview",
-          "count": 7,
-          "uniques": 3
+          "count": 5,
+          "uniques": 2
         },
         {
           "path": "/smresponsibilities/androidmocks/commit/3f1c66a60e6c51652ae20b0def750ed26245944b",
@@ -818,12 +918,6 @@
         {
           "path": "/smresponsibilities/androidmocks/actions/runs/48285395772",
           "title": "/actions/runs/48285395772",
-          "count": 4,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/androidmocks/pull/8",
-          "title": "/pull/8",
           "count": 4,
           "uniques": 1
         },
@@ -852,14 +946,20 @@
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/androidmocks/actions/runs/47449075795",
-          "title": "/actions/runs/47449075795",
+          "path": "/smresponsibilities/androidmocks/actions/runs/47924696318",
+          "title": "/actions/runs/47924696318",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/androidmocks/actions/runs/47451975632",
-          "title": "/actions/runs/47451975632",
+          "path": "/smresponsibilities/androidmocks/actions/runs/48090859238/job/147563785803",
+          "title": "/actions/runs/48090859238/job/147563785803",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/androidmocks/actions/runs/48110683077",
+          "title": "/actions/runs/48110683077",
           "count": 1,
           "uniques": 1
         }
@@ -867,7 +967,7 @@
     },
     "apimethod": {
       "url": "https://github.com/smresponsibilities/apimethod",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -942,12 +1042,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 4,
-        "last14_uniques": 4,
+        "last14_count": 5,
+        "last14_uniques": 5,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1018,6 +1128,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -1026,11 +1146,11 @@
     },
     "awesome-chitkara-projects": {
       "url": "https://github.com/smresponsibilities/awesome-chitkara-projects",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 302,
-        "last14_uniques": 76,
+        "last14_count": 398,
+        "last14_uniques": 86,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1101,12 +1221,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 27,
             "uniques": 4
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 26,
+            "uniques": 11
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 74,
+            "uniques": 9
           }
         ]
       },
       "clones": {
-        "last14_count": 722,
-        "last14_uniques": 194,
+        "last14_count": 853,
+        "last14_uniques": 216,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1177,28 +1307,43 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 55,
             "uniques": 10
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 72,
+            "uniques": 22
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 138,
+            "uniques": 43
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 32,
+          "count": 34,
           "uniques": 8
+        },
+        {
+          "referrer": "Google",
+          "count": 1,
+          "uniques": 1
         }
       ],
       "paths": [
         {
           "path": "/smresponsibilities/awesome-chitkara-projects",
           "title": "Overview",
-          "count": 112,
-          "uniques": 51
+          "count": 142,
+          "uniques": 62
         },
         {
           "path": "/smresponsibilities/awesome-chitkara-projects/pulls",
           "title": "/pulls",
-          "count": 39,
-          "uniques": 15
+          "count": 44,
+          "uniques": 18
         },
         {
           "path": "/smresponsibilities/awesome-chitkara-projects/pull/5",
@@ -1213,10 +1358,22 @@
           "uniques": 2
         },
         {
+          "path": "/smresponsibilities/awesome-chitkara-projects/pull/38",
+          "title": "/pull/38",
+          "count": 9,
+          "uniques": 2
+        },
+        {
           "path": "/smresponsibilities/awesome-chitkara-projects/pull/3",
           "title": "/pull/3",
           "count": 8,
           "uniques": 6
+        },
+        {
+          "path": "/smresponsibilities/awesome-chitkara-projects/issues",
+          "title": "/issues",
+          "count": 7,
+          "uniques": 4
         },
         {
           "path": "/smresponsibilities/awesome-chitkara-projects/pull/4",
@@ -1225,37 +1382,25 @@
           "uniques": 3
         },
         {
-          "path": "/smresponsibilities/awesome-chitkara-projects/pull/2",
-          "title": "/pull/2",
+          "path": "/smresponsibilities/awesome-chitkara-projects/blob/main/README.md",
+          "title": "/blob/main/README.md",
           "count": 5,
-          "uniques": 1
+          "uniques": 4
         },
         {
-          "path": "/smresponsibilities/awesome-chitkara-projects/pull/13",
-          "title": "/pull/13",
-          "count": 4,
-          "uniques": 3
-        },
-        {
-          "path": "/smresponsibilities/awesome-chitkara-projects/pull/9",
-          "title": "/pull/9",
-          "count": 4,
-          "uniques": 2
-        },
-        {
-          "path": "/smresponsibilities/awesome-chitkara-projects/actions/runs/50213219290/job/154862564337",
-          "title": "/actions/runs/50213219290/job/154862564337",
-          "count": 4,
-          "uniques": 1
+          "path": "/smresponsibilities/awesome-chitkara-projects/tree/main/scripts",
+          "title": "/tree/main/scripts",
+          "count": 5,
+          "uniques": 4
         }
       ]
     },
     "awesome-indian-accessibility-tools": {
       "url": "https://github.com/smresponsibilities/awesome-indian-accessibility-tools",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 7,
+        "last14_count": 12,
         "last14_uniques": 2,
         "daily": [
           {
@@ -1327,12 +1472,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 4,
+            "uniques": 1
           }
         ]
       },
       "clones": {
-        "last14_count": 632,
-        "last14_uniques": 208,
+        "last14_count": 660,
+        "last14_uniques": 219,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1403,6 +1558,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 11,
             "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 11,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 17,
+            "uniques": 10
           }
         ]
       },
@@ -1433,6 +1598,24 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/awesome-indian-accessibility-tools/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-accessibility-tools/issues",
+          "title": "/issues",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-accessibility-tools/issues/new",
+          "title": "/issues/new",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/smresponsibilities/awesome-indian-accessibility-tools/pull/1",
           "title": "/pull/1",
           "count": 1,
@@ -1445,8 +1628,14 @@
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/awesome-indian-accessibility-tools/tree/main",
-          "title": "/tree/main",
+          "path": "/smresponsibilities/awesome-indian-accessibility-tools/pull/9",
+          "title": "/pull/9",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-accessibility-tools/pulls",
+          "title": "/pulls",
           "count": 1,
           "uniques": 1
         }
@@ -1454,11 +1643,11 @@
     },
     "awesome-indian-browser-extensions": {
       "url": "https://github.com/smresponsibilities/awesome-indian-browser-extensions",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 14,
-        "last14_uniques": 3,
+        "last14_count": 45,
+        "last14_uniques": 5,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1529,12 +1718,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 16,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 15,
+            "uniques": 2
           }
         ]
       },
       "clones": {
-        "last14_count": 582,
-        "last14_uniques": 193,
+        "last14_count": 608,
+        "last14_uniques": 204,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1605,13 +1804,23 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 4,
             "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 10,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 16,
+            "uniques": 10
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 3,
+          "count": 4,
           "uniques": 2
         }
       ],
@@ -1619,12 +1828,30 @@
         {
           "path": "/smresponsibilities/awesome-indian-browser-extensions",
           "title": "Overview",
-          "count": 4,
-          "uniques": 3
+          "count": 10,
+          "uniques": 5
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/12",
+          "title": "/issues/12",
+          "count": 9,
+          "uniques": 2
         },
         {
           "path": "/smresponsibilities/awesome-indian-browser-extensions/issues",
           "title": "/issues",
+          "count": 7,
+          "uniques": 4
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/2",
+          "title": "/issues/2",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/13",
+          "title": "/issues/13",
           "count": 2,
           "uniques": 1
         },
@@ -1635,38 +1862,26 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/blob/main/docs/catalog.html",
+          "title": "/blob/main/docs/catalog.html",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/10",
           "title": "/issues/10",
           "count": 1,
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/2",
-          "title": "/issues/2",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/9",
-          "title": "/issues/9",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-browser-extensions/pull/1",
-          "title": "/pull/1",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-browser-extensions/pull/3",
-          "title": "/pull/3",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-browser-extensions/pulls",
-          "title": "/pulls",
+          "path": "/smresponsibilities/awesome-indian-browser-extensions/issues/11",
+          "title": "/issues/11",
           "count": 1,
           "uniques": 1
         }
@@ -1674,11 +1889,11 @@
     },
     "awesome-indian-desktop-apps": {
       "url": "https://github.com/smresponsibilities/awesome-indian-desktop-apps",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 26,
-        "last14_uniques": 5,
+        "last14_count": 45,
+        "last14_uniques": 8,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1749,12 +1964,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 4,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 17,
+            "uniques": 3
           }
         ]
       },
       "clones": {
-        "last14_count": 831,
-        "last14_uniques": 261,
+        "last14_count": 893,
+        "last14_uniques": 275,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1825,17 +2050,32 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 49,
             "uniques": 23
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 34,
+            "uniques": 17
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 28,
+            "uniques": 14
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 5,
-          "uniques": 4
+          "count": 7,
+          "uniques": 6
         },
         {
           "referrer": "Google",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "shivammahajan.com",
           "count": 1,
           "uniques": 1
         }
@@ -1844,8 +2084,14 @@
         {
           "path": "/smresponsibilities/awesome-indian-desktop-apps",
           "title": "Overview",
-          "count": 8,
-          "uniques": 4
+          "count": 12,
+          "uniques": 6
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-desktop-apps/issues",
+          "title": "/issues",
+          "count": 6,
+          "uniques": 5
         },
         {
           "path": "/smresponsibilities/awesome-indian-desktop-apps/issues/8",
@@ -1854,9 +2100,15 @@
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/awesome-indian-desktop-apps/issues",
-          "title": "/issues",
-          "count": 2,
+          "path": "/smresponsibilities/awesome-indian-desktop-apps/pulls",
+          "title": "/pulls",
+          "count": 3,
+          "uniques": 3
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-desktop-apps/issues/35",
+          "title": "/issues/35",
+          "count": 3,
           "uniques": 2
         },
         {
@@ -1878,26 +2130,14 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/awesome-indian-desktop-apps/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/smresponsibilities/awesome-indian-desktop-apps/issues/11",
           "title": "/issues/11",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-desktop-apps/issues/30",
-          "title": "/issues/30",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-desktop-apps/issues/6",
-          "title": "/issues/6",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-desktop-apps/pull/5",
-          "title": "/pull/5",
           "count": 1,
           "uniques": 1
         }
@@ -1905,11 +2145,11 @@
     },
     "awesome-indian-developer-portfolios": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-portfolios",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 78,
-        "last14_uniques": 14,
+        "last14_count": 107,
+        "last14_uniques": 19,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -1980,12 +2220,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 10,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 19,
+            "uniques": 3
           }
         ]
       },
       "clones": {
-        "last14_count": 847,
-        "last14_uniques": 272,
+        "last14_count": 873,
+        "last14_uniques": 283,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2056,33 +2306,49 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 17,
             "uniques": 11
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 10,
+            "uniques": 4
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 16,
+            "uniques": 11
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 8,
-          "uniques": 7
+          "count": 12,
+          "uniques": 10
         },
         {
           "referrer": "Google",
-          "count": 3,
-          "uniques": 3
+          "count": 6,
+          "uniques": 4
         }
       ],
       "paths": [
         {
           "path": "/smresponsibilities/awesome-indian-developer-portfolios",
           "title": "Overview",
-          "count": 18,
-          "uniques": 8
+          "count": 24,
+          "uniques": 13
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues",
+          "title": "/issues",
+          "count": 10,
+          "uniques": 5
         },
         {
           "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/2",
           "title": "/issues/2",
-          "count": 7,
-          "uniques": 3
+          "count": 8,
+          "uniques": 4
         },
         {
           "path": "/smresponsibilities/awesome-indian-developer-portfolios/pulls",
@@ -2097,15 +2363,21 @@
           "uniques": 4
         },
         {
-          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues",
-          "title": "/issues",
-          "count": 4,
-          "uniques": 3
+          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/9",
+          "title": "/issues/9",
+          "count": 5,
+          "uniques": 2
         },
         {
           "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/13",
           "title": "/issues/13",
-          "count": 3,
+          "count": 4,
+          "uniques": 4
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/4",
+          "title": "/issues/4",
+          "count": 4,
           "uniques": 3
         },
         {
@@ -2119,27 +2391,15 @@
           "title": "/issues/10",
           "count": 3,
           "uniques": 2
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/17",
-          "title": "/issues/17",
-          "count": 3,
-          "uniques": 2
-        },
-        {
-          "path": "/smresponsibilities/awesome-indian-developer-portfolios/issues/4",
-          "title": "/issues/4",
-          "count": 3,
-          "uniques": 2
         }
       ]
     },
     "awesome-indian-developer-resumes": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-resumes",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 8,
+        "last14_count": 9,
         "last14_uniques": 2,
         "daily": [
           {
@@ -2211,12 +2471,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 345,
-        "last14_uniques": 131,
+        "last14_count": 346,
+        "last14_uniques": 132,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2287,6 +2557,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 18,
             "uniques": 12
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -2307,7 +2587,7 @@
         {
           "path": "/smresponsibilities/awesome-indian-developer-resumes/graphs/traffic",
           "title": "/graphs/traffic",
-          "count": 2,
+          "count": 3,
           "uniques": 1
         },
         {
@@ -2326,10 +2606,10 @@
     },
     "awesome-indian-github-profiles": {
       "url": "https://github.com/smresponsibilities/awesome-indian-github-profiles",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 8,
+        "last14_count": 9,
         "last14_uniques": 3,
         "daily": [
           {
@@ -2401,12 +2681,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 450,
-        "last14_uniques": 159,
+        "last14_count": 473,
+        "last14_uniques": 165,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2477,6 +2767,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 9,
             "uniques": 6
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 11,
+            "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 12,
+            "uniques": 8
           }
         ]
       },
@@ -2497,6 +2797,12 @@
         {
           "path": "/smresponsibilities/awesome-indian-github-profiles",
           "title": "Overview",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-indian-github-profiles/graphs/traffic",
+          "title": "/graphs/traffic",
           "count": 1,
           "uniques": 1
         },
@@ -2528,7 +2834,7 @@
     },
     "awesome-mouseless": {
       "url": "https://github.com/smresponsibilities/awesome-mouseless",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -2603,12 +2909,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 254,
-        "last14_uniques": 102,
+        "last14_count": 255,
+        "last14_uniques": 103,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2679,6 +2995,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -2712,11 +3038,11 @@
     },
     "awesome-underrated-indian-projects": {
       "url": "https://github.com/smresponsibilities/awesome-underrated-indian-projects",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 84,
-        "last14_uniques": 15,
+        "last14_count": 125,
+        "last14_uniques": 19,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2787,12 +3113,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 3,
             "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 19,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 22,
+            "uniques": 4
           }
         ]
       },
       "clones": {
-        "last14_count": 1611,
-        "last14_uniques": 457,
+        "last14_count": 1817,
+        "last14_uniques": 526,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -2863,14 +3199,24 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 214,
             "uniques": 85
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 92,
+            "uniques": 40
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 114,
+            "uniques": 53
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 11,
-          "uniques": 7
+          "count": 12,
+          "uniques": 8
         },
         {
           "referrer": "Google",
@@ -2887,8 +3233,8 @@
         {
           "path": "/smresponsibilities/awesome-underrated-indian-projects",
           "title": "Overview",
-          "count": 15,
-          "uniques": 7
+          "count": 18,
+          "uniques": 10
         },
         {
           "path": "/smresponsibilities/awesome-underrated-indian-projects/issues/8",
@@ -2897,15 +3243,27 @@
           "uniques": 2
         },
         {
+          "path": "/smresponsibilities/awesome-underrated-indian-projects/issues",
+          "title": "/issues",
+          "count": 10,
+          "uniques": 7
+        },
+        {
           "path": "/smresponsibilities/awesome-underrated-indian-projects/pull/12",
           "title": "/pull/12",
           "count": 9,
           "uniques": 2
         },
         {
-          "path": "/smresponsibilities/awesome-underrated-indian-projects/issues",
-          "title": "/issues",
-          "count": 5,
+          "path": "/smresponsibilities/awesome-underrated-indian-projects/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 8,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/awesome-underrated-indian-projects/pulls",
+          "title": "/pulls",
+          "count": 4,
           "uniques": 4
         },
         {
@@ -2931,24 +3289,12 @@
           "title": "/issues/61",
           "count": 3,
           "uniques": 2
-        },
-        {
-          "path": "/smresponsibilities/awesome-underrated-indian-projects/issues/23",
-          "title": "/issues/23",
-          "count": 3,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/awesome-underrated-indian-projects/issues/46",
-          "title": "/issues/46",
-          "count": 3,
-          "uniques": 1
         }
       ]
     },
     "bella": {
       "url": "https://github.com/smresponsibilities/bella",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -3023,12 +3369,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 10,
-        "last14_uniques": 9,
+        "last14_count": 7,
+        "last14_uniques": 7,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -3099,6 +3455,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -3107,7 +3473,7 @@
     },
     "classreact": {
       "url": "https://github.com/smresponsibilities/classreact",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -3180,6 +3546,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -3258,6 +3634,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -3266,11 +3652,11 @@
     },
     "clickless": {
       "url": "https://github.com/smresponsibilities/clickless",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 203,
-        "last14_uniques": 68,
+        "last14_count": 239,
+        "last14_uniques": 80,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -3341,12 +3727,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 13,
             "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 27,
+            "uniques": 6
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 14,
+            "uniques": 11
           }
         ]
       },
       "clones": {
-        "last14_count": 2844,
-        "last14_uniques": 567,
+        "last14_count": 3289,
+        "last14_uniques": 643,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -3417,14 +3813,29 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 197,
             "uniques": 46
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 358,
+            "uniques": 38
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 262,
+            "uniques": 85
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 31,
-          "uniques": 29
+          "count": 39,
+          "uniques": 38
+        },
+        {
+          "referrer": "zed-industries.github.io",
+          "count": 5,
+          "uniques": 5
         },
         {
           "referrer": "search.brave.com",
@@ -3432,17 +3843,12 @@
           "uniques": 1
         },
         {
-          "referrer": "wangchujiang.com",
-          "count": 3,
-          "uniques": 3
-        },
-        {
           "referrer": "shrink-glitch.github.io",
           "count": 2,
           "uniques": 2
         },
         {
-          "referrer": "zed-industries.github.io",
+          "referrer": "wangchujiang.com",
           "count": 2,
           "uniques": 2
         },
@@ -3466,8 +3872,8 @@
         {
           "path": "/smresponsibilities/clickless",
           "title": "Overview",
-          "count": 70,
-          "uniques": 57
+          "count": 83,
+          "uniques": 69
         },
         {
           "path": "/smresponsibilities/clickless/actions/runs/48417259196",
@@ -3494,6 +3900,12 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/clickless/actions/runs/50526001328",
+          "title": "/actions/runs/50526001328",
+          "count": 6,
+          "uniques": 1
+        },
+        {
           "path": "/smresponsibilities/clickless/releases/tag/v0.1.3",
           "title": "/releases/tag/v0.1.3",
           "count": 5,
@@ -3516,18 +3928,12 @@
           "title": "/actions/runs/50296736636",
           "count": 5,
           "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/clickless/actions/workflows/release.yml",
-          "title": "/actions/workflows/release.yml",
-          "count": 5,
-          "uniques": 1
         }
       ]
     },
     "cline-auto-resume": {
       "url": "https://github.com/smresponsibilities/cline-auto-resume",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -3600,6 +4006,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -3678,6 +4094,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -3705,11 +4131,11 @@
     },
     "diypets": {
       "url": "https://github.com/smresponsibilities/diypets",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 312,
-        "last14_uniques": 102,
+        "last14_count": 341,
+        "last14_uniques": 113,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -3780,12 +4206,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 5,
             "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 56,
+            "uniques": 28
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 17,
+            "uniques": 14
           }
         ]
       },
       "clones": {
-        "last14_count": 3659,
-        "last14_uniques": 597,
+        "last14_count": 3750,
+        "last14_uniques": 625,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -3856,24 +4292,34 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 16,
             "uniques": 8
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 166,
+            "uniques": 39
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 52,
+            "uniques": 28
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 36,
-          "uniques": 25
-        },
-        {
-          "referrer": "t.co",
-          "count": 25,
-          "uniques": 21
+          "count": 39,
+          "uniques": 26
         },
         {
           "referrer": "Google",
-          "count": 5,
-          "uniques": 5
+          "count": 8,
+          "uniques": 7
+        },
+        {
+          "referrer": "t.co",
+          "count": 6,
+          "uniques": 4
         },
         {
           "referrer": "shivammahajan.com",
@@ -3881,7 +4327,22 @@
           "uniques": 3
         },
         {
+          "referrer": "web.whatsapp.com",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "referrer": "Bing",
+          "count": 2,
+          "uniques": 1
+        },
+        {
           "referrer": "doubao.com",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "mcptools.si",
           "count": 1,
           "uniques": 1
         },
@@ -3895,14 +4356,26 @@
         {
           "path": "/smresponsibilities/diypets",
           "title": "Overview",
-          "count": 118,
-          "uniques": 83
+          "count": 129,
+          "uniques": 90
         },
         {
           "path": "/smresponsibilities/diypets/pull/78",
           "title": "/pull/78",
           "count": 9,
           "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/diypets/issues",
+          "title": "/issues",
+          "count": 8,
+          "uniques": 7
+        },
+        {
+          "path": "/smresponsibilities/diypets/pulls",
+          "title": "/pulls",
+          "count": 8,
+          "uniques": 4
         },
         {
           "path": "/smresponsibilities/diypets/actions/runs/48612551671",
@@ -3917,22 +4390,16 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/diypets/releases/tag/v0.4.4",
+          "title": "/releases/tag/v0.4.4",
+          "count": 7,
+          "uniques": 5
+        },
+        {
           "path": "/smresponsibilities/diypets/actions/runs/48569633731",
           "title": "/actions/runs/48569633731",
           "count": 7,
           "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/diypets/releases/tag/v0.4.3",
-          "title": "/releases/tag/v0.4.3",
-          "count": 6,
-          "uniques": 4
-        },
-        {
-          "path": "/smresponsibilities/diypets/pulls",
-          "title": "/pulls",
-          "count": 6,
-          "uniques": 2
         },
         {
           "path": "/smresponsibilities/diypets/pull/81",
@@ -3941,22 +4408,16 @@
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/diypets/releases/tag/v0.4.4",
-          "title": "/releases/tag/v0.4.4",
+          "path": "/smresponsibilities/diypets/blob/main/docs/og-image.png",
+          "title": "/blob/main/docs/og-image.png",
           "count": 5,
           "uniques": 4
-        },
-        {
-          "path": "/smresponsibilities/diypets/actions/runs/48434520211",
-          "title": "/actions/runs/48434520211",
-          "count": 5,
-          "uniques": 1
         }
       ]
     },
     "diypets-bucket": {
       "url": "https://github.com/smresponsibilities/diypets-bucket",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 8,
@@ -4031,12 +4492,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 96,
-        "last14_uniques": 69,
+        "last14_count": 97,
+        "last14_uniques": 70,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4107,6 +4578,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 5,
             "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 5,
+            "uniques": 5
           }
         ]
       },
@@ -4122,11 +4603,11 @@
     },
     "Earlier": {
       "url": "https://github.com/smresponsibilities/Earlier",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 2,
-        "last14_uniques": 2,
+        "last14_count": 11,
+        "last14_uniques": 4,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4197,12 +4678,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 8,
+            "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
       "clones": {
-        "last14_count": 1522,
-        "last14_uniques": 228,
+        "last14_count": 5170,
+        "last14_uniques": 565,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4273,26 +4764,42 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1235,
             "uniques": 200
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 3142,
+            "uniques": 313
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 506,
+            "uniques": 190
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 1,
-          "uniques": 1
+          "count": 9,
+          "uniques": 3
         }
       ],
       "paths": [
         {
           "path": "/smresponsibilities/Earlier",
           "title": "Overview",
-          "count": 1,
-          "uniques": 1
+          "count": 9,
+          "uniques": 3
         },
         {
           "path": "/smresponsibilities/Earlier/pull/11",
           "title": "/pull/11",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/Earlier/pull/34",
+          "title": "/pull/34",
           "count": 1,
           "uniques": 1
         }
@@ -4300,7 +4807,7 @@
     },
     "FEETODOWEBSITE": {
       "url": "https://github.com/smresponsibilities/FEETODOWEBSITE",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -4375,12 +4882,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 13,
-        "last14_uniques": 11,
+        "last14_count": 9,
+        "last14_uniques": 8,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4451,6 +4968,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -4466,7 +4993,7 @@
     },
     "fertilizertypeapi": {
       "url": "https://github.com/smresponsibilities/fertilizertypeapi",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -4541,12 +5068,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 8,
-        "last14_uniques": 7,
+        "last14_count": 5,
+        "last14_uniques": 5,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4617,6 +5154,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -4638,7 +5185,7 @@
     },
     "flight-sun-tracker": {
       "url": "https://github.com/smresponsibilities/flight-sun-tracker",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -4713,12 +5260,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 30,
-        "last14_uniques": 25,
+        "last14_count": 25,
+        "last14_uniques": 21,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4789,6 +5346,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -4810,7 +5377,7 @@
     },
     "gaamehub": {
       "url": "https://github.com/smresponsibilities/gaamehub",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -4885,12 +5452,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 8,
-        "last14_uniques": 7,
+        "last14_count": 6,
+        "last14_uniques": 6,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -4961,6 +5538,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -4969,7 +5556,7 @@
     },
     "Gamehub": {
       "url": "https://github.com/smresponsibilities/Gamehub",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -5044,12 +5631,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 11,
-        "last14_uniques": 10,
+        "last14_count": 8,
+        "last14_uniques": 8,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -5120,6 +5717,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -5141,7 +5748,7 @@
     },
     "git-commands": {
       "url": "https://github.com/smresponsibilities/git-commands",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5214,6 +5821,16 @@
           },
           {
             "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -5290,6 +5907,16 @@
           },
           {
             "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-21T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -5300,7 +5927,7 @@
     },
     "governancetoken": {
       "url": "https://github.com/smresponsibilities/governancetoken",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5375,12 +6002,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 9,
-        "last14_uniques": 8,
+        "last14_count": 6,
+        "last14_uniques": 6,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -5449,6 +6086,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -5459,7 +6106,7 @@
     },
     "governor": {
       "url": "https://github.com/smresponsibilities/governor",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5534,12 +6181,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 16,
-        "last14_uniques": 15,
+        "last14_count": 18,
+        "last14_uniques": 17,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -5610,6 +6267,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 3,
+            "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -5618,7 +6285,7 @@
     },
     "homebrew-diypets": {
       "url": "https://github.com/smresponsibilities/homebrew-diypets",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5691,6 +6358,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -5769,6 +6446,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -5777,7 +6464,7 @@
     },
     "homebrew-tap": {
       "url": "https://github.com/smresponsibilities/homebrew-tap",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -5852,12 +6539,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 132,
-        "last14_uniques": 53,
+        "last14_count": 133,
+        "last14_uniques": 54,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -5928,6 +6625,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -5961,10 +6668,10 @@
     },
     "india-dev-billing-matrix": {
       "url": "https://github.com/smresponsibilities/india-dev-billing-matrix",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 2,
+        "last14_count": 3,
         "last14_uniques": 1,
         "daily": [
           {
@@ -6036,12 +6743,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 576,
-        "last14_uniques": 200,
+        "last14_count": 588,
+        "last14_uniques": 205,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -6112,6 +6829,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 5,
             "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 11,
+            "uniques": 6
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -6130,6 +6857,12 @@
           "uniques": 1
         },
         {
+          "path": "/smresponsibilities/india-dev-billing-matrix/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 1,
+          "uniques": 1
+        },
+        {
           "path": "/smresponsibilities/india-dev-billing-matrix/pull/1",
           "title": "/pull/1",
           "count": 1,
@@ -6139,10 +6872,10 @@
     },
     "india-home-assistant": {
       "url": "https://github.com/smresponsibilities/india-home-assistant",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 4,
+        "last14_count": 7,
         "last14_uniques": 3,
         "daily": [
           {
@@ -6214,12 +6947,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 551,
-        "last14_uniques": 191,
+        "last14_count": 688,
+        "last14_uniques": 229,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -6290,13 +7033,23 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 30,
             "uniques": 17
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 81,
+            "uniques": 21
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 56,
+            "uniques": 25
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 3,
+          "count": 4,
           "uniques": 3
         }
       ],
@@ -6304,8 +7057,20 @@
         {
           "path": "/smresponsibilities/india-home-assistant",
           "title": "Overview",
-          "count": 3,
+          "count": 4,
           "uniques": 3
+        },
+        {
+          "path": "/smresponsibilities/india-home-assistant/actions/runs/50505483676",
+          "title": "/actions/runs/50505483676",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/india-home-assistant/graphs/traffic",
+          "title": "/graphs/traffic",
+          "count": 1,
+          "uniques": 1
         },
         {
           "path": "/smresponsibilities/india-home-assistant/pull/1",
@@ -6317,10 +7082,10 @@
     },
     "india-isp-networking-matrix": {
       "url": "https://github.com/smresponsibilities/india-isp-networking-matrix",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 3,
+        "last14_count": 4,
         "last14_uniques": 2,
         "daily": [
           {
@@ -6392,12 +7157,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 507,
-        "last14_uniques": 172,
+        "last14_count": 527,
+        "last14_uniques": 180,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -6468,6 +7243,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 4,
             "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 8,
+            "uniques": 4
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 12,
+            "uniques": 8
           }
         ]
       },
@@ -6482,6 +7267,12 @@
         {
           "path": "/smresponsibilities/india-isp-networking-matrix",
           "title": "Overview",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/india-isp-networking-matrix/graphs/traffic",
+          "title": "/graphs/traffic",
           "count": 1,
           "uniques": 1
         },
@@ -6501,7 +7292,7 @@
     },
     "indianstyle100daysofcode": {
       "url": "https://github.com/smresponsibilities/indianstyle100daysofcode",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -6576,12 +7367,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 5,
-        "last14_uniques": 4,
+        "last14_count": 3,
+        "last14_uniques": 3,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -6652,6 +7453,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -6660,7 +7471,7 @@
     },
     "Ingestion-Tool": {
       "url": "https://github.com/smresponsibilities/Ingestion-Tool",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -6735,12 +7546,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 13,
-        "last14_uniques": 12,
+        "last14_count": 9,
+        "last14_uniques": 9,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -6811,6 +7632,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -6826,7 +7657,7 @@
     },
     "iphone-browser-use": {
       "url": "https://github.com/smresponsibilities/iphone-browser-use",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -6899,6 +7730,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -6977,6 +7818,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -7003,11 +7854,11 @@
     },
     "jobscraper_hourly": {
       "url": "https://github.com/smresponsibilities/jobscraper_hourly",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 66,
-        "last14_uniques": 48,
+        "last14_count": 62,
+        "last14_uniques": 46,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -7078,12 +7929,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 10,
             "uniques": 7
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 4,
+            "uniques": 4
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 10,
+            "uniques": 6
           }
         ]
       },
       "clones": {
-        "last14_count": 8915,
-        "last14_uniques": 2172,
+        "last14_count": 9034,
+        "last14_uniques": 2146,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -7154,13 +8015,23 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 493,
             "uniques": 180
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 554,
+            "uniques": 184
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 575,
+            "uniques": 196
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 13,
+          "count": 10,
           "uniques": 7
         },
         {
@@ -7178,8 +8049,8 @@
         {
           "path": "/smresponsibilities/jobscraper_hourly",
           "title": "Overview",
-          "count": 12,
-          "uniques": 6
+          "count": 14,
+          "uniques": 7
         },
         {
           "path": "/smresponsibilities/jobscraper_hourly/issues/1479",
@@ -7188,8 +8059,8 @@
           "uniques": 3
         },
         {
-          "path": "/smresponsibilities/jobscraper_hourly/issues/1338",
-          "title": "/issues/1338",
+          "path": "/smresponsibilities/jobscraper_hourly/pulls",
+          "title": "/pulls",
           "count": 2,
           "uniques": 2
         },
@@ -7212,12 +8083,6 @@
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/jobscraper_hourly/blob/7d61298f64fd44368de2b4d43b843a023360c033/docs/JEFF-SU-ALL-VIDEOS.md",
-          "title": "/blob/7d61298f64fd44368de2b4d43b843a023360c033/docs/JEFF-SU-ALL-VIDEOS.md",
-          "count": 1,
-          "uniques": 1
-        },
-        {
           "path": "/smresponsibilities/jobscraper_hourly/blob/b2e3828f778246ae5df02c04bb213f6905381a80/src/fetchers/successfactors.ts",
           "title": "/blob/b2e3828f778246ae5df02c04bb213f6905381a80/src/fetchers/successfactors.ts",
           "count": 1,
@@ -7234,12 +8099,18 @@
           "title": "/blob/edf94dcd3d0e9d443288c481a6ca0241cbb71749/docs/JEFF-SU-ALL-VIDEOS.md",
           "count": 1,
           "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/jobscraper_hourly/issues",
+          "title": "/issues",
+          "count": 1,
+          "uniques": 1
         }
       ]
     },
     "kalp-task2": {
       "url": "https://github.com/smresponsibilities/kalp-task2",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -7314,11 +8185,21 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 10,
+        "last14_count": 9,
         "last14_uniques": 9,
         "daily": [
           {
@@ -7390,6 +8271,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 2,
+            "uniques": 2
           }
         ]
       },
@@ -7398,7 +8289,7 @@
     },
     "kalp-task3": {
       "url": "https://github.com/smresponsibilities/kalp-task3",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -7473,12 +8364,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 11,
-        "last14_uniques": 10,
+        "last14_count": 8,
+        "last14_uniques": 8,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -7547,6 +8448,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -7557,7 +8468,7 @@
     },
     "krafts": {
       "url": "https://github.com/smresponsibilities/krafts",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -7632,12 +8543,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 10,
-        "last14_uniques": 9,
+        "last14_count": 8,
+        "last14_uniques": 8,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -7708,6 +8629,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -7716,7 +8647,7 @@
     },
     "nextfirst": {
       "url": "https://github.com/smresponsibilities/nextfirst",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -7791,11 +8722,21 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 9,
+        "last14_count": 8,
         "last14_uniques": 7,
         "daily": [
           {
@@ -7867,6 +8808,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -7882,7 +8833,7 @@
     },
     "NFTMINT": {
       "url": "https://github.com/smresponsibilities/NFTMINT",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -7957,11 +8908,21 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 10,
+        "last14_count": 9,
         "last14_uniques": 9,
         "daily": [
           {
@@ -8033,6 +8994,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -8041,11 +9012,11 @@
     },
     "omniscrobbler": {
       "url": "https://github.com/smresponsibilities/omniscrobbler",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 150,
-        "last14_uniques": 27,
+        "last14_count": 89,
+        "last14_uniques": 24,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8116,12 +9087,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 10,
+            "uniques": 2
           }
         ]
       },
       "clones": {
-        "last14_count": 4875,
-        "last14_uniques": 940,
+        "last14_count": 3147,
+        "last14_uniques": 552,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8192,14 +9173,24 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 2,
             "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 3,
+            "uniques": 3
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 20,
-          "uniques": 10
+          "count": 19,
+          "uniques": 12
         },
         {
           "referrer": "manage.wix.com",
@@ -8211,60 +9202,60 @@
         {
           "path": "/smresponsibilities/omniscrobbler",
           "title": "Overview",
-          "count": 20,
-          "uniques": 11
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions",
-          "title": "/actions",
-          "count": 5,
-          "uniques": 2
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47542036518/job/145742237649",
-          "title": "/actions/runs/47542036518/job/145742237649",
-          "count": 5,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47542036518/job/145742237830",
-          "title": "/actions/runs/47542036518/job/145742237830",
-          "count": 5,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47526594828",
-          "title": "/actions/runs/47526594828",
-          "count": 3,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47526598027",
-          "title": "/actions/runs/47526598027",
-          "count": 3,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47527023595",
-          "title": "/actions/runs/47527023595",
-          "count": 3,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47527329535",
-          "title": "/actions/runs/47527329535",
-          "count": 3,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/omniscrobbler/actions/runs/47539333028",
-          "title": "/actions/runs/47539333028",
-          "count": 3,
-          "uniques": 1
+          "count": 19,
+          "uniques": 13
         },
         {
           "path": "/smresponsibilities/omniscrobbler/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/UI_CRAFT_GUIDE.md",
           "title": "/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/UI_CRAFT_GUIDE.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/design-journey/README.md",
+          "title": "/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/design-journey/README.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/implementation_plan.md",
+          "title": "/blob/d5de9d0a126aa8e3b4d606c8895e5b63cc90ddd0/docs/implementation_plan.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/master/AGENTS.md",
+          "title": "/blob/master/AGENTS.md",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/master/src/entrypoints/options/App.svelte",
+          "title": "/blob/master/src/entrypoints/options/App.svelte",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/master/src/entrypoints/popup/App.svelte",
+          "title": "/blob/master/src/entrypoints/popup/App.svelte",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/master/src/ui/cover-tint.ts",
+          "title": "/blob/master/src/ui/cover-tint.ts",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/blob/master/src/ui/theme.css",
+          "title": "/blob/master/src/ui/theme.css",
+          "count": 2,
+          "uniques": 2
+        },
+        {
+          "path": "/smresponsibilities/omniscrobbler/pull/60",
+          "title": "/pull/60",
           "count": 2,
           "uniques": 2
         }
@@ -8272,7 +9263,7 @@
     },
     "Postie": {
       "url": "https://github.com/smresponsibilities/Postie",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -8347,12 +9338,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 35,
-        "last14_uniques": 22,
+        "last14_count": 17,
+        "last14_uniques": 11,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8423,6 +9424,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -8461,11 +9472,11 @@
     },
     "productivity-caller-simulator": {
       "url": "https://github.com/smresponsibilities/productivity-caller-simulator",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 3,
-        "last14_uniques": 2,
+        "last14_count": 2,
+        "last14_uniques": 1,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8536,12 +9547,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 12,
-        "last14_uniques": 10,
+        "last14_count": 7,
+        "last14_uniques": 7,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8612,6 +9633,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -8626,14 +9657,14 @@
         {
           "path": "/smresponsibilities/productivity-caller-simulator",
           "title": "Overview",
-          "count": 3,
-          "uniques": 2
+          "count": 2,
+          "uniques": 1
         }
       ]
     },
     "python": {
       "url": "https://github.com/smresponsibilities/python",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -8708,12 +9739,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 7,
-        "last14_uniques": 6,
+        "last14_count": 5,
+        "last14_uniques": 5,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8784,6 +9825,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -8792,7 +9843,7 @@
     },
     "QuizDeck": {
       "url": "https://github.com/smresponsibilities/QuizDeck",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -8867,12 +9918,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 33,
-        "last14_uniques": 24,
+        "last14_count": 18,
+        "last14_uniques": 17,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -8943,6 +10004,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 3,
+            "uniques": 3
           }
         ]
       },
@@ -8958,7 +10029,7 @@
     },
     "Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314": {
       "url": "https://github.com/smresponsibilities/Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9033,12 +10104,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 12,
-        "last14_uniques": 10,
+        "last14_count": 11,
+        "last14_uniques": 9,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -9109,6 +10190,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 2,
+            "uniques": 1
           }
         ]
       },
@@ -9117,7 +10208,7 @@
     },
     "repotidy": {
       "url": "https://github.com/smresponsibilities/repotidy",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 36,
@@ -9192,12 +10283,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 11601,
-        "last14_uniques": 1173,
+        "last14_count": 11604,
+        "last14_uniques": 1175,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -9268,6 +10369,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 3,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -9343,7 +10454,7 @@
     },
     "sample": {
       "url": "https://github.com/smresponsibilities/sample",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9418,12 +10529,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 2,
-        "last14_uniques": 2,
+        "last14_count": 3,
+        "last14_uniques": 3,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -9494,6 +10615,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -9502,7 +10633,7 @@
     },
     "scm": {
       "url": "https://github.com/smresponsibilities/scm",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9577,12 +10708,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 8,
-        "last14_uniques": 7,
+        "last14_count": 7,
+        "last14_uniques": 6,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -9653,6 +10794,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -9661,7 +10812,7 @@
     },
     "scoop-bucket": {
       "url": "https://github.com/smresponsibilities/scoop-bucket",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -9736,12 +10887,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 67,
-        "last14_uniques": 62,
+        "last14_count": 70,
+        "last14_uniques": 66,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -9812,6 +10973,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 6,
             "uniques": 6
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 5,
+            "uniques": 5
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 7,
+            "uniques": 7
           }
         ]
       },
@@ -9827,7 +10998,7 @@
     },
     "sm-dex": {
       "url": "https://github.com/smresponsibilities/sm-dex",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -9999,11 +11170,11 @@
     },
     "smresponsibilities": {
       "url": "https://github.com/smresponsibilities/smresponsibilities",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 134370,
-        "last14_uniques": 303,
+        "last14_count": 134382,
+        "last14_uniques": 308,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10074,12 +11245,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 6,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 6,
+            "uniques": 2
           }
         ]
       },
       "clones": {
-        "last14_count": 2126,
-        "last14_uniques": 480,
+        "last14_count": 2118,
+        "last14_uniques": 475,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10150,22 +11331,32 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 22,
             "uniques": 11
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 2,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 5,
+            "uniques": 3
           }
         ]
       },
       "referrers": [
         {
           "referrer": "github.com",
-          "count": 1718,
-          "uniques": 39
+          "count": 1723,
+          "uniques": 43
         }
       ],
       "paths": [
         {
           "path": "/smresponsibilities/smresponsibilities/blob/main/dex-play/pages/red/m-0-0-0-on-open.md",
           "title": "/blob/main/dex-play/pages/red/m-0-0-0-on-open.md",
-          "count": 3116,
-          "uniques": 60
+          "count": 3117,
+          "uniques": 61
         },
         {
           "path": "/smresponsibilities/smresponsibilities/blob/fix/profile-spacing-project-logos/dex-play/pages/red/m-0-0-0-on-open.md",
@@ -10188,8 +11379,8 @@
         {
           "path": "/smresponsibilities/smresponsibilities/blob/main/dex-play/pages/red/l-0-0-0-on-open.md",
           "title": "/blob/main/dex-play/pages/red/l-0-0-0-on-open.md",
-          "count": 1459,
-          "uniques": 39
+          "count": 1461,
+          "uniques": 41
         },
         {
           "path": "/smresponsibilities/smresponsibilities/blob/fix/profile-spacing-project-logos/dex-play/pages/red/l-0-0-0-on-open.md",
@@ -10225,11 +11416,11 @@
     },
     "smresponsibilities.github.io": {
       "url": "https://github.com/smresponsibilities/smresponsibilities.github.io",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
-        "last14_count": 260,
-        "last14_uniques": 13,
+        "last14_count": 338,
+        "last14_uniques": 12,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10300,12 +11491,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 26,
             "uniques": 3
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 67,
+            "uniques": 2
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 66,
+            "uniques": 3
           }
         ]
       },
       "clones": {
-        "last14_count": 11521,
-        "last14_uniques": 1782,
+        "last14_count": 10444,
+        "last14_uniques": 1637,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10376,6 +11577,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 498,
             "uniques": 136
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 683,
+            "uniques": 161
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 563,
+            "uniques": 184
           }
         ]
       },
@@ -10383,12 +11594,12 @@
         {
           "referrer": "github.com",
           "count": 12,
-          "uniques": 6
+          "uniques": 7
         },
         {
           "referrer": "Google",
-          "count": 3,
-          "uniques": 1
+          "count": 4,
+          "uniques": 2
         },
         {
           "referrer": "guilyx.github.io",
@@ -10400,8 +11611,8 @@
         {
           "path": "/smresponsibilities/smresponsibilities.github.io",
           "title": "Overview",
-          "count": 35,
-          "uniques": 7
+          "count": 44,
+          "uniques": 9
         },
         {
           "path": "/smresponsibilities/smresponsibilities.github.io/actions/workflows/gem-bluff-production.yml",
@@ -10410,14 +11621,26 @@
           "uniques": 2
         },
         {
-          "path": "/smresponsibilities/smresponsibilities.github.io/actions/runs/47654979259/job/146099313315",
-          "title": "/actions/runs/47654979259/job/146099313315",
-          "count": 11,
+          "path": "/smresponsibilities/smresponsibilities.github.io/actions",
+          "title": "/actions",
+          "count": 12,
           "uniques": 1
         },
         {
-          "path": "/smresponsibilities/smresponsibilities.github.io/actions",
-          "title": "/actions",
+          "path": "/smresponsibilities/smresponsibilities.github.io/pull/211",
+          "title": "/pull/211",
+          "count": 9,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/smresponsibilities.github.io/commits/main",
+          "title": "/commits/main",
+          "count": 8,
+          "uniques": 1
+        },
+        {
+          "path": "/smresponsibilities/smresponsibilities.github.io/pull/221",
+          "title": "/pull/221",
           "count": 8,
           "uniques": 1
         },
@@ -10428,40 +11651,28 @@
           "uniques": 2
         },
         {
-          "path": "/smresponsibilities/smresponsibilities.github.io/actions/runs/49891776861",
-          "title": "/actions/runs/49891776861",
-          "count": 6,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/smresponsibilities.github.io/commits/main",
-          "title": "/commits/main",
-          "count": 6,
+          "path": "/smresponsibilities/smresponsibilities.github.io/pull/221/checks",
+          "title": "/pull/221/checks",
+          "count": 7,
           "uniques": 1
         },
         {
           "path": "/smresponsibilities/smresponsibilities.github.io/issues",
           "title": "/issues",
-          "count": 5,
+          "count": 6,
           "uniques": 2
         },
         {
-          "path": "/smresponsibilities/smresponsibilities.github.io/pull/138",
-          "title": "/pull/138",
-          "count": 5,
-          "uniques": 1
-        },
-        {
-          "path": "/smresponsibilities/smresponsibilities.github.io/tree/main/.claude/skills/ask-matt",
-          "title": "/tree/main/.claude/skills/ask-matt",
-          "count": 5,
+          "path": "/smresponsibilities/smresponsibilities.github.io/actions/runs/49891776861",
+          "title": "/actions/runs/49891776861",
+          "count": 6,
           "uniques": 1
         }
       ]
     },
     "Wordle": {
       "url": "https://github.com/smresponsibilities/Wordle",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10536,12 +11747,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 21,
-        "last14_uniques": 14,
+        "last14_count": 19,
+        "last14_uniques": 13,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10612,6 +11833,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -10620,7 +11851,7 @@
     },
     "Xeno": {
       "url": "https://github.com/smresponsibilities/Xeno",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10695,12 +11926,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 8,
-        "last14_uniques": 6,
+        "last14_count": 5,
+        "last14_uniques": 4,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -10769,6 +12010,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
@@ -10779,7 +12030,7 @@
     },
     "xeno1": {
       "url": "https://github.com/smresponsibilities/xeno1",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10854,11 +12105,21 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 11,
+        "last14_count": 10,
         "last14_uniques": 10,
         "daily": [
           {
@@ -10930,6 +12191,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 1,
+            "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
@@ -10938,7 +12209,7 @@
     },
     "Xeno2": {
       "url": "https://github.com/smresponsibilities/Xeno2",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -11013,12 +12284,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 12,
-        "last14_uniques": 11,
+        "last14_count": 10,
+        "last14_uniques": 10,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -11089,6 +12370,16 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 1,
             "uniques": 1
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 1,
+            "uniques": 1
           }
         ]
       },
@@ -11104,7 +12395,7 @@
     },
     "YOUKNOWWHO": {
       "url": "https://github.com/smresponsibilities/YOUKNOWWHO",
-      "updated_at": "2026-12-19T15:51:36.588494+00:00",
+      "updated_at": "2026-12-21T10:56:06.422848+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -11179,12 +12470,22 @@
             "timestamp": "2026-12-18T00:00:00Z",
             "count": 0,
             "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
+            "count": 0,
+            "uniques": 0
           }
         ]
       },
       "clones": {
-        "last14_count": 7,
-        "last14_uniques": 6,
+        "last14_count": 4,
+        "last14_uniques": 4,
         "daily": [
           {
             "timestamp": "2026-12-05T00:00:00Z",
@@ -11253,6 +12554,16 @@
           },
           {
             "timestamp": "2026-12-18T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "count": 0,
+            "uniques": 0
+          },
+          {
+            "timestamp": "2026-12-20T00:00:00Z",
             "count": 0,
             "uniques": 0
           }
