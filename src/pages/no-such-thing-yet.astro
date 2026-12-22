@@ -19,35 +19,35 @@ const structuredData = {
   <h2>How it works</h2>
   <p>A noun and adjective game: adjectives mutate size, mass, buoyancy and flammability for real. Drag and throw objects with mouse, touch or keyboard focus. Deterministic physics sandbox — seeded RNG and fixed timestep, same seed and inputs give the same result. Unknown words spawn a procedural fallback object labelled unknown. Runs locally in your browser, no runtime AI APIs.</p>
   <h2>Supported words</h2>
-  <table><thead><tr><th>Word</th><th>Example prompt</th></tr></thead><tbody><tr><td>wood</td><td>giant wood</td></tr>
-<tr><td>crate</td><td>giant crate</td></tr>
-<tr><td>stone</td><td>giant stone</td></tr>
-<tr><td>rubber ball</td><td>giant rubber ball</td></tr>
-<tr><td>anvil</td><td>giant anvil</td></tr>
-<tr><td>iron ball</td><td>giant iron ball</td></tr>
-<tr><td>balloon</td><td>giant balloon</td></tr>
-<tr><td>rope</td><td>giant rope</td></tr>
-<tr><td>ladder</td><td>giant ladder</td></tr>
-<tr><td>bridge plank</td><td>giant bridge plank</td></tr>
-<tr><td>magnet</td><td>giant magnet</td></tr>
-<tr><td>fire</td><td>giant fire</td></tr>
-<tr><td>water</td><td>giant water</td></tr>
-<tr><td>ice</td><td>giant ice</td></tr>
-<tr><td>rain</td><td>giant rain</td></tr>
-<tr><td>chai</td><td>giant chai</td></tr>
-<tr><td>tree</td><td>giant tree</td></tr>
-<tr><td>fan</td><td>giant fan</td></tr>
-<tr><td>cat</td><td>giant cat</td></tr>
-<tr><td>duck</td><td>giant duck</td></tr></tbody></table>
+  <table><thead><tr><th>Word</th><th>Traits</th><th>Example prompt</th></tr></thead><tbody><tr><td>wood</td><td>flammable</td><td>giant wood</td></tr>
+<tr><td>crate</td><td>flammable</td><td>giant crate</td></tr>
+<tr><td>stone</td><td>heavy</td><td>giant stone</td></tr>
+<tr><td>rubber ball</td><td>buoyant</td><td>giant rubber ball</td></tr>
+<tr><td>anvil</td><td>magnetic, heavy</td><td>giant anvil</td></tr>
+<tr><td>iron ball</td><td>magnetic, heavy</td><td>giant iron ball</td></tr>
+<tr><td>balloon</td><td>buoyant, flammable</td><td>giant balloon</td></tr>
+<tr><td>rope</td><td>flammable</td><td>giant rope</td></tr>
+<tr><td>ladder</td><td>flammable</td><td>giant ladder</td></tr>
+<tr><td>bridge plank</td><td>flammable</td><td>giant bridge plank</td></tr>
+<tr><td>magnet</td><td>attracts iron</td><td>giant magnet</td></tr>
+<tr><td>fire</td><td>heat, ignites</td><td>giant fire</td></tr>
+<tr><td>water</td><td>liquid, extinguishes</td><td>giant water</td></tr>
+<tr><td>ice</td><td>buoyant</td><td>giant ice</td></tr>
+<tr><td>rain</td><td>liquid, extinguishes</td><td>giant rain</td></tr>
+<tr><td>chai</td><td>liquid</td><td>giant chai</td></tr>
+<tr><td>tree</td><td>flammable</td><td>giant tree</td></tr>
+<tr><td>fan</td><td>wind</td><td>giant fan</td></tr>
+<tr><td>cat</td><td>creature</td><td>giant cat</td></tr>
+<tr><td>duck</td><td>buoyant</td><td>giant duck</td></tr></tbody></table>
   <h2>Traits and rules</h2>
   <p>Adjectives: giant, tiny, flaming, heavy, flying. Rules: gravity and collision; burning (fire ignites flammable objects, water extinguishes); buoyancy (water zone and balloon lift, heavy objects sink); magnetism (a magnet attracts iron and anvils).</p>
   <h2>Add an object in JSON</h2>
-  <pre>{'{ "kettle": { "emoji": "🫖", "mass": 2, "magnetic": true } }'}</pre>
+  <pre>{'{ "schemaVersion": 1, "id": "core.kettle", "license": "CC0-1.0", "rig": "rigid", "material": "iron", "traits": ["magnetic"], "parts": [{ "part": "core.body-round", "pos": [0, 0], "color": "steel", "joint": null }] }'}</pre>
   <p>Open source sandbox game, moddable: <a href="https://github.com/smresponsibilities/no-such-thing-yet">source on GitHub</a> (MIT code, CC0 assets).</p>
   <h2>Changelog</h2>
   <p>v0.0.1 — playable micro-sandbox: 20 objects, 5 adjectives, 4 rules, unknown-word fallback.</p>
   <script is:inline>
-const DEFAULT_WORLD = { gravity: 900, temperature: 20, wind: 0, airDensity: 1, oxygen: 1 };
+const DEFAULT_WORLD = { gravity: 900, temperatureC: 20, wind: 0, airDensity: 1, oxygen: 1 };
 const OBJECTS = {
     wood: { emoji: '🪵', mass: 2, flammable: true }, crate: { emoji: '📦', mass: 2, flammable: true }, stone: { emoji: '🪨', mass: 5 },
     'rubber ball': { emoji: '🔴', mass: 1, buoyant: true }, anvil: { emoji: '⚒️', mass: 12, magnetic: true }, 'iron ball': { emoji: '⚫', mass: 9, magnetic: true },
@@ -75,6 +75,7 @@ class World {
     static CAP = 300;
     config;
     constructor(seed = 42, config = DEFAULT_WORLD) { this.rand = rng(seed); this.config = config; }
+    requestSpawn(prompt) { if (this.queue.length < 600) this.queue.push(prompt); }
     spawn(prompt, x, y) {
         if (this.objs.length >= World.CAP) {
             const old = this.objs.find(o => Math.abs(o.vx) + Math.abs(o.vy) < 1) ?? this.objs[0];
@@ -90,7 +91,7 @@ class World {
         const base = OBJECTS[key];
         const h = hash(key || 'thing');
         const traits = { mass: base?.mass ?? 1 + (h % 5), size: 1, flammable: !!base?.flammable, magnetic: !!base?.magnetic, buoyant: !!base?.buoyant, liquid: !!base?.liquid, heat: base?.heat ?? 0 };
-        adjs.forEach(a => ADJECTIVES[a](traits));
+        adjs.forEach(a => ADJECTIVES[a](traits)); traits.mass = Math.max(.05, Math.min(100, traits.mass)); traits.size = Math.max(.25, Math.min(4, traits.size));
         const o = { id: this.next++, word: key, label: (known ? key : key + ' (unknown)'), x: x ?? 100 + this.rand() * 600, y: y ?? 60 + this.rand() * 80, vx: 0, vy: 0, r: 22 * traits.size, traits, burning: traits.heat > 0 ? 999 : 0, unknown: !known };
         this.objs.push(o);
         return o;
@@ -133,7 +134,7 @@ class World {
                         p.burning = 0;
                 }
             }
-            o.x += o.vx * dt;
+            o.vx = Math.max(-1200, Math.min(1200, o.vx)); o.vy = Math.max(-1200, Math.min(1200, o.vy)); if (!Number.isFinite(o.x + o.y + o.vx + o.vy)) continue; o.x += o.vx * dt;
             o.y += o.vy * dt;
             o.vx *= .99;
             if (o.y > this.H - o.r) {
@@ -163,7 +164,7 @@ const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
 const input = document.getElementById('prompt'), status = document.getElementById('status');
 let world = new World(42), drag = null, last = performance.now(), acc = 0;
 function spawn() { const v = input.value.trim(); if (!v)
-    return; const o = world.spawn(v); status.textContent = 'Spawned ' + o.label; input.value = ''; }
+    return; world.requestSpawn(v); status.textContent = 'Queued ' + v; input.value = ''; }
 document.getElementById('spawn').addEventListener('click', spawn);
 input.addEventListener('keydown', e => { if (e.key === 'Enter')
     spawn(); });
