@@ -826,6 +826,10 @@
     .toolbar .field-inline, .toolbar .actions { flex: 1 1 100%; }
     .toolbar select { width: 100%; }
   }
+  @media (min-width: 621px) {
+    .toolbar .actions { flex: 0 1 auto; }
+    .toolbar .field-inline:not(.grow) { flex: 0 1 210px; }
+  }
 
   .panel {
     margin-top: 14px; overflow: hidden;
@@ -990,7 +994,7 @@
     .panel-more { flex-direction: column; align-items: stretch; }
     .panel-more .btn { width: 100%; min-height: 44px; }
   }
-  @media (max-width: 360px) {
+  @media (max-width: 480px) {
     .runner-actions { grid-template-columns: 1fr; }
   }
 </style>
