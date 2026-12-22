@@ -15,7 +15,7 @@ const apps = [
   ['bouquet', ['class="controls"', 'id="gift-view"'], true],
 ];
 const sitemap = [...readFileSync('dist/sitemap-0.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-assert.equal(sitemap.length,101 + extraIndexableDayCount());
+assert.equal(sitemap.length,102 + extraIndexableDayCount());
 assert.equal(new Set(sitemap).size,sitemap.length);
 for (const [slug, selectors, compressed] of apps) {
   const path = '/' + slug + '/';

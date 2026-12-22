@@ -13,8 +13,8 @@ const read = path => readFileSync(path, 'utf8');
 const xml = read('dist/sitemap-0.xml');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const urlSet = new Set(urls);
-assert.equal(urls.length,101 + extraIndexableDayCount());
-assert.equal(urlSet.size,101 + extraIndexableDayCount(),'no duplicate canonicals');
+assert.equal(urls.length,102 + extraIndexableDayCount());
+assert.equal(urlSet.size,102 + extraIndexableDayCount(),'no duplicate canonicals');
 assert.ok(existsSync('dist/rss.xml'),'site RSS feed exists');
 assert.match(read('dist/rss.xml'),/<rss\b/);
 const metaTags = html => [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(

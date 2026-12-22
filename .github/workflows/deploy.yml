@@ -113,6 +113,7 @@ jobs:
           verify blog/test-browser-image-uploads-stay-local/ 'How I test that browser image files stay local'
           verify blog/update-published-content-cloudflare-d1/ "How to Update Published Content Safely in Cloudflare D1"
           verify blog/astro-github-pages-seo-deploy-checks/ "Why My Astro Build Passed Before GitHub Pages Could Deploy"
+          verify repotidy/ '<link rel="canonical" href="https://shivammahajan.com/repotidy/">' '<h1>A read-only GitHub repository audit</h1>'
 
   pour-duel-public-release:
     if: github.ref == 'refs/heads/main'

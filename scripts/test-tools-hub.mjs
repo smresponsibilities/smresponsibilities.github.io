@@ -15,6 +15,7 @@ const targets = [
   ['/linkedin-business-card-animation/', 'LinkedIn Business Card Animator'],
   ['/wordle-simulator/', 'Terminal Wordle Simulator'],
   ['/clickless/', 'Clickless Browser Lab'],
+  ['/repotidy/', 'RepoTidy Dry Run'],
 ];
 for (const [href, name] of targets) {
   assert.ok(hub.includes('href="' + href + '"'), 'tools hub must link to ' + href);
@@ -24,7 +25,7 @@ const schema = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S
 const collection = schema['@graph'].find(node => node['@type'] === 'CollectionPage');
 assert.equal(collection.mainEntity.itemListElement.length, targets.length);
 assert.deepEqual(collection.mainEntity.itemListElement.map(item => [item.url, item.name]), targets.map(([href, name]) => ['https://shivammahajan.com' + href, name]));
-assert.equal((hub.match(/class="tool-card"/g) ?? []).length, 7);
+assert.equal((hub.match(/class="tool-card"/g) ?? []).length, 8);
 
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
