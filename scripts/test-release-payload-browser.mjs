@@ -56,6 +56,11 @@ try {
     await b.fill(x.toUpperCase()+' *src/main.mjs');
     await b.focus(); await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
     assert.equal(await page.locator('#contract').textContent(),'Complete in both');
+    await expected.fill('src/main.mjs\n ');
+    await page.getByRole('button',{name:'Compare payloads'}).click();
+    assert.equal(await page.locator('#contract').textContent(),'Does not match: A and B');
+    assert.equal(await page.locator('[data-difference=missingA] bdi').textContent(),'" "');
+    await expected.fill('src/main.mjs');
     await a.fill('broken');
     await page.getByRole('button',{name:'Compare payloads'}).click();
     assert.match(await page.locator('#feedback').textContent(),/Manifest A, line 1/);
@@ -65,9 +70,9 @@ try {
     await page.getByRole('button',{name:'Compare payloads'}).click();
     assert.equal(await page.locator('#agreement').textContent(),'Different (0 files match)');
     assert.equal(await page.locator('#contract').textContent(),'Does not match: A');
-    assert.equal(await page.locator('[data-difference=onlyA] li').textContent(),marker);
+    assert.equal(await page.locator('[data-difference=onlyA] li').textContent(),JSON.stringify(marker));
     assert.equal(await page.locator('[data-difference=onlyA] em').count(),0);
-    assert.equal(await page.locator('[data-difference=changed] li').textContent(),'src/main.mjs');
+    assert.equal(await page.locator('[data-difference=changed] li').textContent(),'"src/main.mjs"');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'horizontal overflow '+width);
     if(width===360) await page.waitForTimeout(2500);
     assert.deepEqual(external,[],'no cross-origin requests on load or trusted input');

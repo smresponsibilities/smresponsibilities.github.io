@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import EditorialShell from '../../components/EditorialShell.astro';
-import { comparePayloads, MAX_INPUT } from '../../utils/release-payload.mjs';
+import { comparePayloads, displayPayloadPath, MAX_INPUT } from '../../utils/release-payload.mjs';
 
 const expected = 'package.json\npackage-lock.json\nsrc/main.mjs';
 const sample = [
@@ -33,9 +33,9 @@ const groups = [
     <p>The example has two identical files in each manifest, but the required-file list also asks for <code>package-lock.json</code>. You can replace all three inputs. The worksheet does not upload or save them.</p>
     <form id="payload-form" hidden>
       <label for="expected">Required files</label>
-      <p id="expected-help">One relative path per line. Use your own release contract, not a list copied from either archive.</p>
+      <p id="expected-help">One relative path per line. Use your own release contract, not a list copied from either archive. Spaces at either end count; only empty lines are skipped.</p>
       <textarea id="expected" rows="3" maxlength={MAX_INPUT} aria-describedby="expected-help">{expected}</textarea>
-      <p id="manifest-help">Paste GNU <code>sha256sum</code> output, up to 250 nonblank lines per box. Relative paths only. A leading <code>./</code> is ignored; escaped file names and duplicates are rejected. The command below skips symlinks. <a href="#generate">See how to generate a manifest</a>.</p>
+      <p id="manifest-help">Paste default GNU <code>sha256sum</code> output, up to 250 nonempty lines per box. Relative paths only. A leading <code>./</code> is ignored; spaces and letter case are kept. Escaped names, tagged output and duplicate paths are rejected. The command below skips symlinks. <a href="#generate">See how to generate a manifest</a>.</p>
       <div class="manifests">
         <label>Manifest A<textarea id="manifest-a" rows="4" maxlength={MAX_INPUT} aria-describedby="manifest-help">{sample}</textarea></label>
         <label>Manifest B<textarea id="manifest-b" rows="4" maxlength={MAX_INPUT} aria-describedby="manifest-help">{sample}</textarea></label>
@@ -53,10 +53,10 @@ const groups = [
       <div id="differences">
         {groups.map(([key,label]) => <div data-difference={key} hidden={!initial[key].length}>
           <h4>{label}</h4>
-          <ul>{initial[key].map(path => <li>{path}</li>)}</ul>
+          <ul>{initial[key].map(path => <li><bdi>{displayPayloadPath(path)}</bdi></li>)}</ul>
         </div>)}
       </div>
-      <p>Only paths and checksums are compared. This is not evidence that a rebuild ran or that the ZIP bytes, permissions, ownership or signatures agree.</p>
+      <p>Paths in the results are quoted so spaces are visible. Only paths and checksums are compared. This is not evidence that a rebuild ran or that the ZIP bytes, permissions, ownership or signatures agree.</p>
     </div>
   </section>
   <section aria-labelledby="rebuild"><h2 id="rebuild">Run three checks, not one</h2>
@@ -75,7 +75,7 @@ const groups = [
   </section>
 </EditorialShell>
 <script>
-  import { comparePayloads } from '../../utils/release-payload.mjs';
+  import { comparePayloads, displayPayloadPath } from '../../utils/release-payload.mjs';
   const form = document.querySelector<HTMLFormElement>('#payload-form')!;
   const expected = document.querySelector<HTMLTextAreaElement>('#expected')!;
   const a = document.querySelector<HTMLTextAreaElement>('#manifest-a')!;
@@ -99,7 +99,11 @@ const groups = [
         const values = report[key];
         group.hidden = !values.length;
         group.querySelector('ul')!.replaceChildren(...values.map(path => {
-          const li = document.createElement('li'); li.textContent = path; return li;
+          const li = document.createElement('li');
+          const name = document.createElement('bdi');
+          name.textContent = displayPayloadPath(path);
+          li.append(name);
+          return li;
         }));
       }
       result.hidden = false;
@@ -126,7 +130,7 @@ const groups = [
   :is(button,textarea):focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
   dl div { border-left:3px solid var(--time-accent,#ffd75e); padding-left:.75rem; }
   dd { margin:0; font-size:clamp(1.05rem,3vw,1.475rem); }
-  #differences :global(li) { overflow-wrap:anywhere; }
+  #differences :global(li) { overflow-wrap:anywhere; white-space:break-spaces; }
   pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:var(--panel); border:1px solid var(--border); }
   @media(max-width:530px) { .manifests, dl { grid-template-columns:1fr; } }
 </style>
