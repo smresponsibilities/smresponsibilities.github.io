@@ -60,6 +60,19 @@ try {
     await page.getByRole('button',{name:'Compare payloads'}).click();
     assert.equal(await page.locator('#contract').textContent(),'Does not match: A and B');
     assert.equal(await page.locator('[data-difference=missingA] bdi').textContent(),'" "');
+    if(width===360){
+      // Real browser text insertion, not DOM assignment: maxlength silently clipped
+      // a valid-looking prefix before the parser saw the pasted manifest/contract.
+      for(const [field,label,prefix] of [[expected,'Required files','src/main.mjs'],[a,'Manifest A',x+'  src/main.mjs'],[b,'Manifest B',x+'  src/main.mjs']]){
+        const over=prefix.padEnd(65_536,'x')+'omitted-tail';
+        await field.fill(''); await field.focus(); await page.keyboard.insertText(over);
+        await page.getByRole('button',{name:'Compare payloads'}).click();
+        assert.equal(await page.locator('#payload-result').isVisible(),false,label+' must not approve a clipped prefix');
+        assert.equal(await page.locator('#feedback').textContent(),label+': use at most 65,536 characters.');
+        assert.equal(await field.inputValue(),over,label+' must retain the whole input for correction');
+        await field.fill(prefix);
+      }
+    }
     await expected.fill('src/main.mjs');
     await a.fill('broken');
     await page.getByRole('button',{name:'Compare payloads'}).click();

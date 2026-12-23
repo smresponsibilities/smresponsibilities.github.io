@@ -1,7 +1,7 @@
 ---
 import { createHash } from 'node:crypto';
 import EditorialShell from '../../components/EditorialShell.astro';
-import { comparePayloads, displayPayloadPath, MAX_INPUT } from '../../utils/release-payload.mjs';
+import { comparePayloads, displayPayloadPath } from '../../utils/release-payload.mjs';
 
 const expected = 'package.json\npackage-lock.json\nsrc/main.mjs';
 const sample = [
@@ -33,12 +33,12 @@ const groups = [
     <p>The example has two identical files in each manifest, but the required-file list also asks for <code>package-lock.json</code>. You can replace all three inputs. The worksheet does not upload or save them.</p>
     <form id="payload-form" hidden>
       <label for="expected">Required files</label>
-      <p id="expected-help">One relative path per line. Use your own release contract, not a list copied from either archive. Spaces at either end count; only empty lines are skipped.</p>
-      <textarea id="expected" rows="3" maxlength={MAX_INPUT} aria-describedby="expected-help">{expected}</textarea>
+      <p id="expected-help">One relative path per line. Use your own release contract, not a list copied from either archive. Spaces at either end count; only empty lines are skipped. Each box accepts up to 65,536 characters; longer inputs are rejected, not clipped.</p>
+      <textarea id="expected" rows="3" aria-describedby="expected-help">{expected}</textarea>
       <p id="manifest-help">Paste default GNU <code>sha256sum</code> output, up to 250 nonempty lines per box. Relative paths only. A leading <code>./</code> is ignored; spaces and letter case are kept. Escaped names, tagged output and duplicate paths are rejected. The command below skips symlinks. <a href="#generate">See how to generate a manifest</a>.</p>
       <div class="manifests">
-        <label>Manifest A<textarea id="manifest-a" rows="4" maxlength={MAX_INPUT} aria-describedby="manifest-help">{sample}</textarea></label>
-        <label>Manifest B<textarea id="manifest-b" rows="4" maxlength={MAX_INPUT} aria-describedby="manifest-help">{sample}</textarea></label>
+        <label>Manifest A<textarea id="manifest-a" rows="4" aria-describedby="manifest-help">{sample}</textarea></label>
+        <label>Manifest B<textarea id="manifest-b" rows="4" aria-describedby="manifest-help">{sample}</textarea></label>
       </div>
       <button type="submit">Compare payloads</button>
     </form>

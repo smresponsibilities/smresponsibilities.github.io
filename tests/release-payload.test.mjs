@@ -103,3 +103,15 @@ test('reads real GNU manifests for 250 files and separately catches an omitted s
     rmSync(dir,{recursive:true,force:true});
   }
 });
+
+test('never certify a clipped prefix when excess input contains another record', () => {
+  const entry=checks([['src/main.mjs',x]]);
+  for (const [i,label] of ['Required files','Manifest A','Manifest B'].entries()) {
+    const inputs=['src/main.mjs',entry,entry];
+    inputs[i]=inputs[i].padEnd(65_536,'\n');
+    const prefix=comparePayloads(...inputs);
+    assert.deepEqual([prefix.agrees,prefix.completeA,prefix.completeB],[true,true,true]);
+    inputs[i]+=(i===0?'missing.file':checks([['extra.file',x]]));
+    assert.throws(()=>comparePayloads(...inputs),new Error(label+': use at most 65,536 characters.'));
+  }
+});
