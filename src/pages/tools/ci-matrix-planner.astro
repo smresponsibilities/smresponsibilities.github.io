@@ -1,0 +1,107 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+import { planMatrix } from '../../utils/ci-matrix.mjs';
+const example = 'Linux tests: 8\nWindows tests: 12\nmacOS tests: 6';
+const initial = planMatrix(example, 2, 2);
+const url = 'https://shivammahajan.com/tools/ci-matrix-planner/';
+const name = 'CI Matrix Planner';
+const description = 'Estimate when independent CI jobs finish and how many runner-minutes they use. Compare parallel slots and setup overhead with a worked three-job example.';
+const structuredData = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebApplication', '@id': url+'#app', url, name, description, applicationCategory:'DeveloperApplication', operatingSystem:'Any', isAccessibleForFree:true,
+    offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}, publisher:{'@id':'https://shivammahajan.com/#shivam-mahajan'}, isPartOf:{'@id':'https://shivammahajan.com/#website'} },
+  { '@type':'BreadcrumbList', itemListElement:[['Home','https://shivammahajan.com/'],['Tools','https://shivammahajan.com/tools/'],[name,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item})) }
+]};
+---
+<EditorialShell title="CI Matrix Planner: Runner Minutes vs Finish Time | SM’S DEX" {description}
+  eyebrow="Tools / Build engineering" heading="CI matrix planner"
+  intro="Three jobs can occupy runners for 32 minutes and still finish in 18. Change the parallel slots or setup time to see which number moves." {structuredData}>
+  <a slot="actions" href="#planner">Try the planner</a>
+  <section id="planner" aria-labelledby="planner-title">
+    <h2 id="planner-title">Plan one batch of independent jobs</h2>
+    <p>Use test or build time <em>after</em> setup. If you copy whole job durations, set setup to 0 to avoid counting it twice. Nothing is uploaded or saved.</p>
+    <form id="matrix-form" hidden>
+      <label for="jobs">Jobs in queue order</label>
+      <span id="jobs-help">One per line: name, colon, minutes. Up to 32 jobs; tenths of a minute are OK.</span>
+      <textarea id="jobs" rows="4" maxlength="4096" aria-describedby="jobs-help">{example}</textarea>
+      <div class="fields">
+        <label>Setup per job (minutes)<input id="setup" type="number" inputmode="decimal" min="0" max="1440" step=".1" value="2" required /></label>
+        <label>Parallel slots<input id="slots" type="number" inputmode="numeric" min="1" max="32" step="1" value="2" required /></label>
+      </div>
+      <button type="submit">Calculate schedule</button>
+    </form>
+    <noscript><p>The worked example is shown below. Enable JavaScript to change the jobs or slots.</p></noscript>
+    <p role="status" id="feedback"></p>
+    <div id="plan-output" aria-labelledby="result-title">
+      <h3 id="result-title">Modeled schedule</h3>
+      <dl><div><dt>Finish time</dt><dd><span id="finish">{initial.finishMinutes}</span> min</dd></div><div><dt>Total runner time</dt><dd><span id="total">{initial.runnerMinutes}</span> min</dd></div></dl>
+      <table><caption>Minutes from first job start. Setup included.</caption>
+        <thead><tr><th scope="col">Job</th><th scope="col">Slot</th><th scope="col">Start</th><th scope="col">Finish</th></tr></thead>
+        <tbody id="rows">{initial.rows.map(r=><tr><th scope="row">{r.name}</th><td>{r.slot}</td><td>{r.start}</td><td>{r.finish}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="worked"><h2 id="worked">Would a third slot help?</h2>
+    <p>Take the three jobs above. Add two minutes of checkout and setup to each: Linux needs 10 minutes, Windows 14 and macOS 8. With two slots, Linux and Windows start together. At minute 10 the first slot frees up, so macOS runs until minute 18. The other slot has been empty since minute 14.</p>
+    <p>Adding a third slot cuts the finish from 18 to 14, but runner time stays at 32. Now try a different fix: keep two slots and cut setup from two minutes to one. The finish falls to 16 <em>and</em> runner time falls to 29. If capacity is scarce, this second change saves three minutes of runner work without asking for another slot.</p>
+    <p>Order matters too. Put macOS before Windows in the original list: Windows cannot start until minute 8 and the batch ends at 22. The tool gives the next listed job the first slot to free up. It models that order; it does not predict the order a hosted scheduler will choose.</p>
+  </section>
+  <section aria-labelledby="limits"><h2 id="limits">When not to trust the estimate</h2>
+    <p>Use it for jobs ready at the same time on interchangeable slots. A signing job that needs the outputs of two builds is not a third independent lane. Plan the builds first, then add the signing time to their finish. If a Windows job must wait for a Windows runner, model each runner pool separately and use the slowest pool’s finish for the batch.</p>
+    <p>Measure a recent successful run. Separate checkout, tool installation and test time, or use the whole duration with zero setup. The clock here starts when a runner starts the first job. It excludes queue delays, retries, cancellation and cache variation. These are execution minutes, not money or GitHub’s billable minutes.</p>
+    <p>For GitHub Actions, <a href="https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations#defining-the-maximum-number-of-concurrent-jobs"><code>strategy.max-parallel</code> caps concurrent matrix jobs</a>; it does not reserve that many runners. Want a check for the release itself? See the <a href="/blog/astro-github-pages-seo-deploy-checks/">Astro and GitHub Pages deployment checklist</a> or <a href="/tools/">browse all tools</a>.</p>
+  </section>
+</EditorialShell>
+<script>
+  import { planMatrix } from '../../utils/ci-matrix.mjs';
+  const form = document.querySelector<HTMLFormElement>('#matrix-form')!;
+  const jobs = document.querySelector<HTMLTextAreaElement>('#jobs')!;
+  const setup = document.querySelector<HTMLInputElement>('#setup')!;
+  const slots = document.querySelector<HTMLInputElement>('#slots')!;
+  const output = document.querySelector<HTMLElement>('#plan-output')!;
+  const feedback = document.querySelector<HTMLElement>('#feedback')!;
+  form.hidden = false;
+  // Hide stale estimates immediately; one explicit submit triggers the live announcement.
+  form.addEventListener('input', () => { output.hidden = true; feedback.textContent = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const plan = planMatrix(jobs.value, setup.value, slots.value);
+      const rows = plan.rows.map(({name,slot,start,finish}) => {
+        const tr = document.createElement('tr');
+        const label = document.createElement('th'); label.scope = 'row'; label.textContent = name; tr.append(label);
+        for (const n of [slot,start,finish]) { const td = document.createElement('td'); td.textContent = String(n); tr.append(td); }
+        return tr;
+      });
+      document.querySelector('#rows')!.replaceChildren(...rows);
+      document.querySelector('#finish')!.textContent = String(plan.finishMinutes);
+      document.querySelector('#total')!.textContent = String(plan.runnerMinutes);
+      output.hidden = false;
+      feedback.textContent = 'Calculated: ' + plan.finishMinutes + ' minutes to finish; ' + plan.runnerMinutes + ' runner-minutes.';
+    } catch (err) {
+      output.hidden = true;
+      feedback.textContent = err instanceof Error ? err.message : 'Check the job list and try again.';
+    }
+  });
+</script>
+<style>
+  section { line-height:1.65; }
+  section > p { max-width:72ch; }
+  form { padding:clamp(.9rem,3vw,1.5rem); background:var(--panel); border:2px solid var(--border); }
+  form:not([hidden]) { display:grid; gap:.65rem; }
+  label { font-weight:700; }
+  input, textarea, button { font:inherit; }
+  input, textarea { box-sizing:border-box; width:100%; min-width:0; padding:.55rem .75rem; color:var(--ink); background:var(--bg); border:1px solid var(--dim); }
+  textarea { resize:vertical; }
+  .fields, dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .fields label { display:grid; gap:.25rem; }
+  button { justify-self:start; margin-top:.4rem; padding:.65rem 1rem; color:#15150f; background:#ffd75e; border:2px solid #ffd75e; cursor:pointer; font-weight:700; }
+  :is(button,input,textarea):focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  dl { margin:1rem 0; }
+  dl div { border-left:3px solid var(--time-accent,#ffd75e); padding-left:.75rem; }
+  dd { margin:0; font-size:clamp(1.25rem,4vw,2rem); font-variant-numeric:tabular-nums; }
+  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  caption { text-align:left; margin:.5rem 0; }
+  th,td { border-bottom:1px solid var(--border); padding:.45rem; text-align:right; }
+  th:first-child { text-align:left; overflow-wrap:anywhere; }
+  @media(max-width:480px) { .fields { grid-template-columns:1fr; } th,td { padding:.3rem; } }
+</style>
