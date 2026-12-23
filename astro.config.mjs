@@ -15,8 +15,9 @@ const materialUpdates = new Map([
     '/linkedin-business-card-animation/', '/wordle-simulator/', '/bouquet/',
     '/clickless/', '/clickless/install/', '/clickless/how-to-control-mouse-with-keyboard-on-windows/',
     '/clickless/warpd-alternative-for-windows/', '/clickless/mouseless-alternative/',
-    '/blog/candy-elimination-probability/', '/flight-sun-tracker/', '/projects/flight-sun-tracker/',
+    '/blog/candy-elimination-probability/', '/flight-sun-tracker/',
   ].map(route => [route, '2026-12-17']),
+  ['/projects/flight-sun-tracker/', '2026-12-24'],
 ]);
 
 // https://astro.build/config

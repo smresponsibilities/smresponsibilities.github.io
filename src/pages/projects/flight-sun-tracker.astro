@@ -125,28 +125,15 @@ const structuredData = {
     </ul>
   </section>
 
-  <section class="flight-faq" aria-labelledby="flight-faq-heading">
-    <h2 id="flight-faq-heading">Flight Sunlight Frequently Asked Questions</h2>
-    <div class="faq-item">
-      <h3>Which side of an airplane gets more sun on eastbound flights?</h3>
-      <p>On typical daytime eastbound flights in the Northern Hemisphere (such as New York to London), the right (starboard) side faces south toward the sun and receives direct sunlight and glare, while the left (port) side stays shaded.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How does Flight Sun Tracker calculate aircraft solar position?</h3>
-      <p>The TypeScript engine interpolates great-circle geodesic waypoints at five-minute intervals, computes local timestamps, and evaluates solar azimuth and elevation via SunCalc to determine the relative angle between the sun and the fuselage.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Does Flight Sun Tracker work without internet during a flight?</h3>
-      <p>Yes. Flight Sun Tracker runs client-side calculations in the browser. Once the route is computed, solar trajectory calculations and 3D globe visualizations operate offline without requiring continuous in-flight Wi-Fi.</p>
-    </div>
-    <div class="faq-item">
-      <h3>How do I choose the shady side of the airplane?</h3>
-      <p>To avoid direct sunlight and cabin glare, choose seats on the side opposite the sun. For morning eastbound flights in the Northern Hemisphere, pick left-side (port) seats; for afternoon flights, choose right-side (starboard) seats.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can Flight Sun Tracker determine sunrise and sunset times mid-flight?</h3>
-      <p>Yes. By computing great-circle waypoints and querying SunCalc for solar elevation along the trajectory, Flight Sun Tracker pinpoints exact timestamps and locations for in-flight sunrise, golden hour, and sunset.</p>
-    </div>
+  <section aria-labelledby="departure-check">
+    <h2 id="departure-check">One route, two different recommendations</h2>
+    <p>The original API example above is a historical check. This comparison runs the current browser calculator: JFK to London Heathrow, 420 minutes, on June 21, 2024. Only the UTC departure changes.</p>
+    <ul>
+      <li><strong>08:00 UTC:</strong> 6 hours of modeled direct sun on the right and none on the left. The calculator suggests the left side for shade.</li>
+      <li><strong>17:00 UTC:</strong> 3 hours 35 minutes of modeled direct sun on the left and 1 hour 13 minutes on the right. The suggestion flips to the right side for shade.</li>
+    </ul>
+    <p>The sums do not have to equal the flight duration: night, civil twilight and sun near the nose, tail or overhead do not count toward either side. The changing route heading matters as much as the direction printed on a map. A reported sunrise or sunset is an estimate of a geometric horizon crossing, not a prediction of the view from a particular seat.</p>
+    <p><a href="/flight-sun-tracker/">Run both departures in the seat-side calculator</a>. The smaller calculator works in the tab once its assets have loaded. It does not promise an offline reload or the original 3D globe.</p>
   </section>
 
   <section>
