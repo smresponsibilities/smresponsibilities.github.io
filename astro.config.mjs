@@ -9,6 +9,7 @@ const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
 // Recorded material page updates, never the current build timestamp.
 const materialUpdates = new Map([
+  ['/separately/', '2026-12-24'],
   ...[
     '/games/', '/tools/', '/postie/', '/productivity-caller-simulator/',
     '/candy-elimination-game/', '/water-pouring-game/',

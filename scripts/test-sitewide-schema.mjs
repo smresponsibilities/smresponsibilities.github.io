@@ -123,6 +123,24 @@ assert.deepEqual(clickless.license,[
   'https://github.com/smresponsibilities/clickless/blob/v0.1.3/LICENSE-MIT',
   'https://github.com/smresponsibilities/clickless/blob/v0.1.3/LICENSE-APACHE',
 ]);
+const separately = read('dist/separately/index.html');
+const separatelyTags = metaTags(separately);
+const separatelySummary = separatelyTags.find(tag=>tag.name==='description').content;
+const separatelyApp = primaryNodes(separately).find(node=>types(node).includes('SoftwareApplication'));
+assert.equal(separatelyTags.find(tag=>tag.property==='og:description').content,separatelySummary);
+assert.equal(separatelyTags.find(tag=>tag.name==='twitter:description').content,separatelySummary);
+assert.equal(separatelyApp.description,separatelySummary);
+assert.match(separatelySummary,/recipe-based profile launcher.*check app support/);
+assert.doesNotMatch(separatelySummary,/separate logins|taskbar icons|on Windows, Linux and macOS/i);
+assert.equal(separatelyApp.url,origin+'/separately/');
+assert.match(separatelyApp.operatingSystem,/Windows and macOS \(experimental\)/);
+assert.match(separately,/App support and taskbar grouping still need verification/);
+assert.match(separately,/A successful preview is not proof/);
+assert.match(separately,/separately run vscode work --dry-run/);
+assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/blob\/main\/docs\/testing\.md"/);
+assert.match(separately,/Microsoft Teams is marked unsupported/);
+const separatelyMap = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).find(row=>row.includes('<loc>'+origin+'/separately/</loc>'));
+assert.match(separatelyMap,/<lastmod>2026-12-24(?:T[^<]*)?<\/lastmod>/);
 const gem = read('dist/candy-elimination-game/index.html');
 assert.match(gem,/<meta name="gem-bluff-worker" content="wss:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);
 assert.match(gem,/<link rel="preconnect" href="https:\/\/gem-bluff-rooms\.peetal\.workers\.dev"/);
