@@ -57,4 +57,8 @@ assert.ok(!readFileSync('astro.config.mjs', 'utf8').match(/customPages:\s*\[[^\]
 for (const path of ['dist/flight-sun-tracker/index.html', 'dist/bouquet/index.html', 'dist/linkedin-business-card-animation/index.html', 'dist/wordle-simulator/index.html', 'dist/clickless/index.html']) {
   assert.ok(existsSync(path), 'linked tool must exist in the production build: ' + path);
 }
+const planner = readFileSync('dist/tools/ci-matrix-planner/index.html', 'utf8');
+const inheritedAnalytics = /data-deferred-analytics|(?:mc\.yandex\.ru|www\.clarity\.ms|static\.cloudflareinsights\.com)/;
+assert.doesNotMatch(planner, inheritedAnalytics, 'calculator must not inherit site analytics, including its no-JS pixel');
+assert.match(hub, /data-deferred-analytics/, 'the analytics exception is scoped to the planner');
 console.log('Tools hub routes, schema, sitemap and build-output checks passed.');

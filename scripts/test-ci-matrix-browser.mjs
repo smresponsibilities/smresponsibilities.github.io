@@ -21,10 +21,26 @@ let browser;
 try {
   browser = await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
   const url = 'http://127.0.0.1:'+server.address().port+path;
+  const origin = new URL(url).origin;
+  async function watchExternal(ctx) {
+    const external = [];
+    // Fail on attempts rather than sending test data or contacting analytics providers.
+    await ctx.route('**/*', route => {
+      const request = route.request();
+      if (new URL(request.url()).origin === origin) return route.continue();
+      external.push(new URL(request.url()).hostname);
+      return route.abort();
+    });
+    return external;
+  }
   for (const width of [360,390,1280]) {
     const ctx = await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+    const external = await watchExternal(ctx);
     const page = await ctx.newPage();
     await page.goto(url);
+    // Cover the previous layout's delayed analytics at least once before interacting.
+    if (width === 360) await page.waitForTimeout(2500);
+    assert.deepEqual(external, [], 'no cross-origin request on initial load');
     const jobs = page.getByLabel('Jobs in queue order');
     await jobs.waitFor();
     assert.equal(await page.locator('#finish').textContent(),'18');
@@ -49,16 +65,20 @@ try {
     assert.equal(await page.locator('#rows em').count(),0);
     assert.equal(await page.locator('#finish').textContent(),'4.5');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'horizontal overflow '+width);
-    assert.ok(!afterInput.some(r=>r.method()!=='GET'||decodeURIComponent(r.url()).includes('private-name')), 'tool input transmitted');
+    assert.ok(!afterInput.some(r=>r.method()!=='GET'||r.url().includes('private-name')), 'tool input transmitted');
+    if (width === 360) await page.waitForTimeout(2500);
+    assert.deepEqual(external, [], 'no cross-origin request after trusted keyboard and pointer input');
     await ctx.close();
   }
   const nojs = await browser.newContext({javaScriptEnabled:false});
+  const nojsExternal = await watchExternal(nojs);
   const staticPage = await nojs.newPage(); await staticPage.goto(url);
   assert.equal(await staticPage.locator('#plan-output').isVisible(),true);
   assert.equal(await staticPage.locator('#matrix-form').isVisible(),false);
   assert.equal(await staticPage.locator('#rows tr').count(),3);
+  assert.deepEqual(nojsExternal, [], 'no cross-origin request without JavaScript');
   await nojs.close();
-  console.log('PASS: three widths (360, 390, 1280), keyboard calculation, error recovery, literal job names, canonical, overflow, no-JS example.');
+  console.log('PASS: three widths (360, 390, 1280), keyboard calculation, error recovery, literal job names, canonical, overflow, no-JS example, and zero cross-origin requests.');
 } finally {
   await browser?.close();
   server.closeAllConnections();
