@@ -99,9 +99,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
   dl { margin:1rem 0; }
   dl div { border-left:3px solid var(--time-accent,#ffd75e); padding-left:.75rem; }
   dd { margin:0; font-size:clamp(1.25rem,4vw,2rem); font-variant-numeric:tabular-nums; }
-  table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+  table { table-layout:fixed; border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
   caption { text-align:left; margin:.5rem 0; }
-  th,td { border-bottom:1px solid var(--border); padding:.45rem; text-align:right; }
-  th:first-child { text-align:left; overflow-wrap:anywhere; }
-  @media(max-width:480px) { .fields { grid-template-columns:1fr; } th,td { padding:.3rem; } }
+  table :global(th), table :global(td) { border-bottom:1px solid var(--border); padding:.45rem; text-align:right; }
+  table :global(th:first-child) { width:46%; text-align:left; overflow-wrap:anywhere; }
+  @media(max-width:480px) { .fields { grid-template-columns:1fr; } table { font-size:.88rem; } table :global(th), table :global(td) { padding:.3rem .15rem; overflow-wrap:anywhere; } }
 </style>
