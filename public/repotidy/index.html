@@ -1,0 +1,2384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RepoTidy Dry Run — read-only GitHub repository audit</title>
+<meta name="description" content="Read-only GitHub repository audit: which repos RepoTidy would track, which forks are candidates for local review, and which are unknown. Nothing is deleted.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://shivammahajan.com/repotidy/">
+<meta name="theme-color" content="#080c12">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SM'S DEX">
+<meta property="og:title" content="RepoTidy Dry Run — read-only GitHub repository audit">
+<meta property="og:description" content="See which GitHub repositories RepoTidy would track, which forks are candidates for local review, and which are unknown. Public data only, no token, nothing deleted.">
+<meta property="og:url" content="https://shivammahajan.com/repotidy/">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dark peony illustration on a gold background">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RepoTidy Dry Run — read-only GitHub repository audit">
+<meta name="twitter:description" content="See which GitHub repositories RepoTidy would track, which forks are candidates for local review, and which are unknown. Public data only, no token, nothing deleted.">
+<meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
+<meta name="twitter:image:alt" content="Dark peony illustration on a gold background">
+<link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml">
+
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f1f4f8;
+    --ink: #0f1419;
+    --ink-2: #48535f;
+    --ink-3: #66717e;
+    --line: #e2e7ee;
+    --line-2: #ccd5e0;
+    --brand: #0e4f96;
+    --brand-ink: #ffffff;
+    --brand-soft: #e8f0fb;
+    --focus: #0b63d6;
+    --ok: #0a6b46;
+    --ok-soft: #e4f4ec;
+    --ok-line: #b9e0cd;
+    --edit: #87490a;
+    --edit-soft: #fdf1da;
+    --edit-line: #eed6a8;
+    --unk: #43419c;
+    --unk-soft: #eaeaFB;
+    --unk-line: #cdcdf1;
+    --danger: #9b1c1c;
+    --danger-soft: #fdecec;
+    --radius: 16px;
+    --radius-sm: 11px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --shadow: 0 1px 2px rgba(15, 20, 25, .04), 0 8px 24px -18px rgba(15, 20, 25, .35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0a0e13;
+      --surface: #111820;
+      --surface-2: #18212b;
+      --ink: #e9eff6;
+      --ink-2: #a7b4c2;
+      --ink-3: #8a99a8;
+      --line: #222e3a;
+      --line-2: #33414f;
+      --brand: #6fb2ff;
+      --brand-ink: #08131f;
+      --brand-soft: #12283f;
+      --focus: #8fc0ff;
+      --ok: #82e6b3;
+      --ok-soft: #0e2c1e;
+      --ok-line: #1d5138;
+      --edit: #ffc978;
+      --edit-soft: #31230c;
+      --edit-line: #4a3613;
+      --unk: #babcfb;
+      --unk-soft: #1c1d38;
+      --unk-line: #2f3060;
+      --danger: #ffa2a2;
+      --danger-soft: #3a1515;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -20px rgba(0, 0, 0, .9);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image: radial-gradient(120% 60% at 50% -20%, var(--brand-soft), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+  }
+  h1, h2, h3 { line-height: 1.2; letter-spacing: -.015em; }
+  p { margin: 0 0 10px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--brand); text-underline-offset: 2px; overflow-wrap: anywhere; }
+  code { font-family: var(--mono); font-size: .92em; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    background: var(--surface); color: var(--ink);
+    padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 0 0 10px 0;
+  }
+  .skip:focus { left: 0; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+
+  /* banner */
+  .banner {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; gap: 10px; align-items: flex-start;
+    padding: 9px 16px;
+    background: var(--edit-soft);
+    color: var(--edit);
+    border-bottom: 1px solid var(--edit-line);
+    backdrop-filter: none;
+  }
+  .banner p { margin: 0; font-size: .8rem; font-weight: 600; line-height: 1.45; max-width: 92ch; }
+  .banner strong { font-weight: 800; }
+
+  .shell { max-width: 1180px; margin: 0 auto; padding: 22px 16px 80px; }
+
+  /* masthead */
+  .masthead { padding: 6px 0 4px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: .74rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--brand); margin: 0 0 12px;
+  }
+  .brand-mark { flex: none; }
+  .masthead h1 {
+    font-size: clamp(1.62rem, 5.1vw, 2.5rem);
+    margin: 0 0 12px;
+    max-width: 20ch;
+    letter-spacing: -.03em;
+  }
+  .lede { color: var(--ink-2); font-size: clamp(.97rem, 2.4vw, 1.06rem); max-width: 64ch; margin: 0 0 16px; }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; }
+  .facts li {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: .8rem; font-weight: 650; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 99px; padding: 5px 12px 5px 10px;
+  }
+  .facts li::before {
+    content: ""; width: 7px; height: 7px; border-radius: 99px; background: var(--ok); flex: none;
+  }
+  .facts li:nth-child(2)::before { background: var(--brand); }
+  .facts li:nth-child(3)::before { background: var(--edit); }
+
+  /* runner */
+  .runner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+  }
+  .runner-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 12px; }
+  .runner-top h2 { font-size: 1.02rem; margin: 0; }
+  .runner-meta { margin: 0; font-size: .78rem; color: var(--ink-3); font-weight: 600; }
+  label[for="username"] { display: block; font-size: .82rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px; }
+
+  .field {
+    display: flex; align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius-sm);
+    padding: 0 4px 0 12px;
+    min-height: 52px;
+    transition: border-color .12s ease;
+  }
+  .field:focus-within { border-color: var(--brand); }
+  .field-prefix { color: var(--ink-3); font-family: var(--mono); font-size: .92rem; flex: none; }
+  .field input {
+    flex: 1 1 auto; min-width: 0;
+    font: inherit; font-size: 1.02rem;
+    color: var(--ink); background: transparent;
+    border: 0; padding: 12px 8px 12px 0; min-height: 50px;
+  }
+  .field input::placeholder { color: var(--ink-3); opacity: 1; }
+  .field input:focus, .field input:focus-visible { outline: none; }
+
+  .runner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .runner-actions .btn { flex: 1 1 46%; }
+
+  .btn {
+    font: inherit; font-weight: 680; font-size: .95rem;
+    min-height: 46px; padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    transition: background-color .12s ease, border-color .12s ease, transform .06s ease;
+  }
+  .btn:hover { background: var(--surface-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .btn.primary:hover { background: var(--brand); filter: brightness(1.07); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+  .btn.ghost {
+    min-height: 44px; padding: 6px 12px; font-size: .82rem; font-weight: 650;
+    background: transparent; border-color: var(--line-2); white-space: nowrap;
+  }
+  .btn.ghost:hover { background: var(--surface-2); }
+  .btn.ghost[aria-expanded="true"] { background: var(--surface-2); border-color: var(--brand); color: var(--brand); }
+
+  .hint { margin: 10px 0 0; font-size: .82rem; color: var(--ink-3); }
+  .error {
+    margin: 12px 0 0; padding: 10px 12px; border-radius: var(--radius-sm);
+    background: var(--danger-soft); color: var(--danger);
+    border: 1px solid currentColor; font-size: .88rem; font-weight: 600;
+  }
+
+  .progress { height: 3px; margin-top: 14px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 32%; background: var(--brand); border-radius: 99px; animation: slide 1.2s ease-in-out infinite; }
+  @keyframes slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(420%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .progress span { animation: none; width: 100%; opacity: .5; }
+    .btn { transition: none; }
+  }
+
+  #status { margin: 16px 0 0; font-size: .9rem; color: var(--ink-2); min-height: 0; }
+  #status:empty { display: none; }
+  #status.busy { color: var(--ink); font-weight: 600; }
+
+  /* layout */
+  .layout { margin-top: 4px; }
+  main { min-width: 0; }
+  .rail { margin-top: 22px; display: grid; gap: 14px; }
+  @media (min-width: 1000px) {
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 336px; gap: 22px; align-items: start; }
+    .rail { margin-top: 16px; }
+  }
+
+  /* idle */
+  .idle {
+    margin-top: 16px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px;
+  }
+  .idle h2 { font-size: 1rem; margin: 0 0 12px; }
+  .idle ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 12px; }
+  .idle li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: step; }
+  .idle li::before {
+    content: counter(step);
+    display: grid; place-items: center;
+    width: 26px; height: 26px; border-radius: 99px;
+    background: var(--brand-soft); color: var(--brand);
+    font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  }
+  .idle li b { display: block; font-size: .92rem; }
+  .idle li span { display: block; color: var(--ink-2); font-size: .87rem; }
+
+  /* results: cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    padding: 14px; margin-top: 14px;
+  }
+  .card > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 10px; }
+  .card > header h2 { font-size: 1rem; margin: 0; }
+  .card > header .when { margin: 0; font-size: .78rem; color: var(--ink-3); }
+
+  .account { margin: 0 0 12px; font-size: .9rem; color: var(--ink-2); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .account a { font-weight: 700; }
+
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tile {
+    border: 1px solid var(--line); border-left: 3px solid var(--line-2);
+    border-radius: 12px; background: var(--surface-2);
+    padding: 9px 11px; display: flex; flex-direction: column; gap: 1px;
+  }
+  .tile .k { font-size: .69rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 780; color: var(--ink-3); }
+  .tile .n { font-size: 1.62rem; font-weight: 760; line-height: 1.15; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .tile.is-ok { border-left-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .tile.is-edit { border-left-color: var(--edit); background: var(--edit-soft); color: var(--edit); }
+  .tile.is-unk { border-left-color: var(--unk); background: var(--unk-soft); color: var(--unk); }
+  .tile.is-ok .k, .tile.is-edit .k, .tile.is-unk .k { color: inherit; opacity: .9; }
+
+  .ratio { display: flex; height: 9px; border-radius: 99px; overflow: hidden; background: var(--surface-2); margin: 13px 0 0; }
+  .ratio .seg { display: block; height: 100%; }
+  .seg-ok { background: var(--ok); }
+  .seg-edit { background: var(--edit); }
+  .seg-unk { background: var(--unk); }
+  .ratio-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 0; font-size: .79rem; color: var(--ink-2); }
+  .ratio-legend span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .ratio-legend i { width: 8px; height: 8px; border-radius: 99px; flex: none; }
+
+  .rateline { margin: 12px 0 0; font-size: .84rem; color: var(--ink-2); }
+  .rateline.warn { color: var(--danger); font-weight: 650; }
+  .coverage { margin: 6px 0 0; font-size: .8rem; color: var(--ink-3); }
+
+  /* toolbar */
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+  .field-inline { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field-inline.grow { flex: 1 1 190px; }
+  .field-inline > label { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 780; color: var(--ink-3); }
+  input[type="search"], select {
+    font: inherit; color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+    padding: 10px 12px; min-height: 44px; width: 100%;
+  }
+  select { appearance: none; padding-right: 34px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-3) 50%), linear-gradient(135deg, var(--ink-3) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 20px, calc(100% - 13px) 20px;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .toolbar .actions { display: flex; gap: 8px; flex: 1 1 auto; }
+  .actions .btn { flex: 1 1 120px; }
+  .copy-status { margin: 10px 0 0; font-size: .82rem; color: var(--ink-2); min-height: 0; }
+  .copy-status:empty { display: none; }
+
+  /* panels */
+  .panel {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    overflow: hidden; margin-top: 14px;
+  }
+  .panel > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 12px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .panel > header h2 { font-size: .98rem; margin: 0; }
+  .panel > header .count { margin: 0; font-size: .8rem; color: var(--ink-3); }
+  .panel > header .count strong { font-size: 1.18rem; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 2px; }
+  .p-tracked > header { box-shadow: inset 0 3px 0 var(--ok); }
+  .p-cand > header { box-shadow: inset 0 3px 0 var(--edit); }
+  .p-unknown > header { box-shadow: inset 0 3px 0 var(--unk); }
+  .p-tracked > header h2 { color: var(--ok); }
+  .p-cand > header h2 { color: var(--edit); }
+  .p-unknown > header h2 { color: var(--unk); }
+  .panel-note { margin: 0; padding: 10px 14px; font-size: .82rem; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .empty { margin: 0; padding: 16px 14px; color: var(--ink-3); font-size: .88rem; }
+  .panel-more {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 14px; border-top: 1px solid var(--line);
+    background: var(--surface-2); font-size: .8rem; color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    text-align: left; font-size: .69rem; letter-spacing: .07em; text-transform: uppercase;
+    color: var(--ink-3); font-weight: 780; padding: 8px 12px;
+    border-bottom: 1px solid var(--line); background: var(--surface);
+  }
+  thead th.h-stars { text-align: right; }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: .9rem; }
+  tbody tr.row:hover td { background: var(--surface-2); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.c-name { font-weight: 680; overflow-wrap: anywhere; }
+  td.c-name a { display: inline-block; }
+  td.c-reason { max-width: 44ch; }
+  .reason-text { display: block; color: var(--ink-2); font-size: .84rem; margin-top: 5px; }
+  .tag {
+    display: inline-block; font-size: .68rem; font-weight: 780; letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 99px; line-height: 1.6; white-space: nowrap;
+  }
+  .tag-tracked { background: var(--ok-soft); color: var(--ok); }
+  .tag-candidate { background: var(--edit-soft); color: var(--edit); }
+  .tag-unknown { background: var(--unk-soft); color: var(--unk); }
+  td.c-push, td.c-stars { white-space: nowrap; color: var(--ink-3); font-variant-numeric: tabular-nums; font-size: .84rem; }
+  td.c-stars { text-align: right; }
+  td.c-toggle { text-align: right; }
+
+  tr.raw > td { background: var(--surface-2); padding: 12px 14px; font-size: .84rem; }
+  .raw-h { margin: 0; font-size: .68rem; letter-spacing: .07em; text-transform: uppercase; font-weight: 800; color: var(--ink-3); }
+  .kv { display: grid; grid-template-columns: 1fr; gap: 1px 16px; margin: 8px 0 0; }
+  @media (min-width: 380px) { .kv { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 2px 12px; } }
+  @media (min-width: 620px) { .kv { grid-template-columns: max-content minmax(0, 1fr); } }
+  .kv dt { color: var(--ink-3); padding-top: 1px; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .kv dd code { color: var(--ink); }
+  .raw-list { margin: 8px 0 0; padding-left: 18px; }
+  .raw-list li { margin: 3px 0; color: var(--ink-2); }
+
+  .problems > header { box-shadow: inset 0 3px 0 var(--danger); }
+  .problems > header h2 { color: var(--danger); }
+  .problems ol { margin: 10px 0 0; padding-left: 20px; }
+  .problems li { margin: 7px 0; font-size: .87rem; color: var(--ink); }
+  .problems .kept { margin: 12px 0 0; font-size: .82rem; color: var(--ink-3); }
+
+  #json-out textarea {
+    width: 100%; min-height: 240px; resize: vertical;
+    font-family: var(--mono); font-size: .76rem; line-height: 1.5;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--line-2); border-radius: var(--radius-sm); padding: 10px;
+  }
+
+  /* rail */
+  .rail-card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 14px;
+  }
+  .rail-card h2 { font-size: .92rem; margin: 0 0 10px; }
+  .states { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .states li p { margin: 5px 0 0; font-size: .84rem; color: var(--ink-2); }
+  .pill {
+    display: inline-block; font-size: .66rem; font-weight: 800; letter-spacing: .07em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 99px; line-height: 1.5;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-edit { background: var(--edit-soft); color: var(--edit); }
+  .pill-unk { background: var(--unk-soft); color: var(--unk); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checks li { position: relative; padding-left: 20px; font-size: .84rem; color: var(--ink-2); }
+  .checks li::before {
+    content: ""; position: absolute; left: 4px; top: .55em;
+    width: 8px; height: 8px; border-radius: 99px; border: 2px solid var(--ink-3);
+  }
+  .rail-card--policy { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 28%, var(--line)); }
+  .rail-card--policy h2 { color: var(--brand); }
+  .rail-card--policy p { font-size: .85rem; color: var(--ink-2); }
+  .rail-card--policy strong { color: var(--ink); }
+
+  .faq { border-top: 1px solid var(--line); padding: 10px 0; }
+  .faq:first-of-type { border-top: 0; padding-top: 0; }
+  .faq:last-of-type { padding-bottom: 0; }
+  .faq summary {
+    cursor: pointer; font-size: .85rem; font-weight: 680; list-style: none;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+    min-height: 32px; padding: 4px 0;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--ink-3); font-weight: 700; font-size: 1.05rem; line-height: 1.1; }
+  .faq[open] summary::after { content: "\2212"; }
+  .faq p { margin: 6px 0 4px; font-size: .84rem; color: var(--ink-2); }
+
+  footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .79rem; }
+  footer p { margin: 0 0 8px; max-width: 78ch; }
+
+  /* cards below the table breakpoint */
+  @media (max-width: 720px) {
+    table, thead, tbody, tr, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    tbody { padding: 4px 8px 10px; }
+    tr.row {
+      border: 1px solid var(--line); border-radius: 12px;
+      margin: 8px 0 0; background: var(--surface); overflow: hidden;
+    }
+    tr.row td {
+      border: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr);
+      gap: 3px 10px; padding: 6px 12px; text-align: left; max-width: none; white-space: normal;
+    }
+    tr.row td::before {
+      content: attr(data-label); font-size: .66rem; letter-spacing: .07em; text-transform: uppercase;
+      color: var(--ink-3); font-weight: 780; padding-top: 3px;
+    }
+    tr.row td.c-name { padding-top: 12px; font-size: .98rem; }
+    tr.row td.c-reason { grid-template-columns: minmax(0, 1fr); padding-bottom: 10px; }
+    tr.row td.c-reason::before { grid-column: 1 / -1; padding-top: 0; }
+    tr.row td.c-reason .tag { justify-self: start; }
+    tr.row td.c-stars { text-align: left; }
+    tr.row td.c-toggle { padding: 2px 12px 12px; }
+    tr.row td.c-toggle::before { content: none; }
+    tr.row td.c-toggle .btn { width: 100%; }
+    tr.row:hover td { background: transparent; }
+    tr.raw { border: 1px solid var(--line); border-radius: 12px; margin: 6px 0 0; background: var(--surface-2); }
+    tr.raw > td { border: 0; padding: 12px; }
+    tr.raw > td::before { content: none; }
+  }
+</style>
+<style id="dex-theme">
+  @font-face {
+    font-family: "Departure Mono";
+    src: url("/fonts/departure-mono-latin.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    color-scheme: dark;
+    --bg: #080c12;
+    --surface: #0f151d;
+    --surface-2: #141c26;
+    --ink: #e7eef7;
+    --ink-2: #a9b6c6;
+    --ink-3: #7f8ea0;
+    --line: #26303c;
+    --line-2: #3a4858;
+    --brand: #7ee8fa;
+    --brand-ink: #04141c;
+    --brand-soft: #0d2633;
+    --focus: #ffd75e;
+    --ok: #86efb6;
+    --ok-soft: #0c2419;
+    --ok-line: #1e4d36;
+    --edit: #ffd75e;
+    --edit-soft: #2a210b;
+    --edit-line: #5b4715;
+    --unk: #b9bcff;
+    --unk-soft: #1b1d3a;
+    --unk-line: #34366a;
+    --danger: #ffa3a3;
+    --danger-soft: #311315;
+    --radius: 16px;
+    --radius-sm: 3px;
+    --font: "Departure Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --mono: var(--font);
+    --shadow: none;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--bg); scrollbar-color: var(--brand) var(--bg); }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(120% 55% at 50% -12%, rgba(126, 232, 250, .10), transparent 62%),
+      linear-gradient(180deg, #0a0f16 0%, var(--bg) 42%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
+  }
+  h1, h2, h3 { margin-top: 0; line-height: 1.15; letter-spacing: 0; font-weight: 700; }
+  p { margin: 0 0 10px; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--brand); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  a:hover { color: #fff; }
+  code { font-family: var(--font); font-size: .92em; }
+  ::selection { background: var(--brand); color: var(--brand-ink); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 3px; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0; z-index: 100;
+    padding: 12px 16px;
+    background: var(--brand); color: var(--brand-ink);
+    border: 2px solid #fff; border-radius: 0 0 3px 0;
+    font-family: var(--font); font-size: .8rem; font-weight: 700;
+  }
+  .skip:focus { left: 0; }
+
+  .dex-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px max(14px, env(safe-area-inset-left, 0px)) 10px max(14px, env(safe-area-inset-right, 0px));
+    background: #071018;
+    border-bottom: 1px solid var(--brand);
+    box-shadow: inset 0 -3px var(--brand);
+  }
+  .dex-brand {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--ink); font-family: var(--font); font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+    font-weight: 400; letter-spacing: .04em; text-decoration: none; white-space: nowrap;
+  }
+  .dex-brand:hover { color: var(--brand); }
+  .dex-nav { display: flex; align-items: center; gap: 6px; }
+  .dex-tools {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 14px;
+    border: 2px solid var(--brand); border-radius: 2px;
+    background: var(--brand); color: var(--brand-ink);
+    box-shadow: 3px 3px 0 #04070b;
+    font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none;
+  }
+  .dex-tools:hover { background: #c2f5fd; border-color: #c2f5fd; color: var(--brand-ink); }
+
+  .banner {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 10px max(14px, env(safe-area-inset-left, 0px)) 10px max(14px, env(safe-area-inset-right, 0px));
+    background: #1a1406; color: #ffe2a1;
+    border-bottom: 2px solid var(--edit);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .45);
+    backdrop-filter: none;
+  }
+  .banner::before {
+    content: ""; flex: none; width: 10px; height: 10px; margin-top: 5px;
+    background: var(--edit); box-shadow: 2px 2px 0 rgba(0, 0, 0, .45);
+  }
+  .banner p { margin: 0; max-width: 96ch; color: inherit; font-size: .8rem; font-weight: 400; line-height: 1.5; }
+  .banner strong { color: var(--edit); font-weight: 700; }
+
+  .shell {
+    max-width: 1120px; margin: 0 auto;
+    padding: 22px max(18px, env(safe-area-inset-left, 0px)) 64px max(18px, env(safe-area-inset-right, 0px));
+  }
+  @media (min-width: 760px) {
+    .shell { padding: 34px 28px 72px; }
+  }
+
+  .masthead { padding: 8px 0 6px; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 0 14px;
+    color: var(--brand); font-size: .72rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .brand-mark { flex: none; color: var(--brand); image-rendering: pixelated; }
+  .masthead h1 {
+    margin: 0 0 16px; max-width: 22ch;
+    color: var(--ink); font-size: clamp(2rem, 8.4vw, 2.5rem);
+    line-height: 1.16; letter-spacing: 0;
+  }
+  .lede {
+    max-width: 62ch; margin: 0 0 18px;
+    color: var(--ink-2); font-size: 1rem; line-height: 1.65;
+  }
+  .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; padding: 0; }
+  .facts li {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 30px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-2); border-radius: 2px;
+    background: var(--surface); color: var(--ink);
+    font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .facts li::before { content: ""; width: 8px; height: 8px; border-radius: 0; background: var(--ok); flex: none; }
+  .facts li:nth-child(2)::before { background: var(--brand); }
+  .facts li:nth-child(3)::before { background: var(--edit); }
+
+  .runner {
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brand);
+    border-radius: var(--radius);
+    box-shadow: none;
+  }
+  .runner-top {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4px 12px; margin-bottom: 14px;
+  }
+  .runner-top h2 { margin: 0; color: var(--ink); font-size: 1.12rem; }
+  .runner-meta { margin: 0; color: var(--ink-3); font-size: .7rem; font-weight: 400; letter-spacing: .02em; }
+  label[for="username"] {
+    display: block; margin: 0 0 7px;
+    color: var(--brand); font-size: .72rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+
+  .field {
+    display: flex; align-items: center; min-height: 56px;
+    padding: 0 4px 0 12px;
+    background: #090e14;
+    border: 2px solid var(--line-2); border-radius: 3px;
+    transition: border-color .12s ease, box-shadow .12s ease;
+  }
+  .field:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(126, 232, 250, .22); }
+  .field-prefix { flex: none; color: var(--ink-3); font-family: var(--font); font-size: .86rem; }
+  .field input {
+    flex: 1 1 auto; min-width: 0; min-height: 52px;
+    padding: 12px 8px 12px 4px;
+    border: 0; background: transparent; color: var(--ink);
+    font-family: var(--font); font-size: 1rem; line-height: 1.2;
+  }
+  .field input::placeholder { color: #6f7e90; opacity: 1; }
+  .field input:focus, .field input:focus-visible { outline: none; }
+
+  .runner-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .runner-actions .btn { width: 100%; min-width: 0; flex: none; }
+
+  .btn {
+    font: inherit; font-family: var(--font); font-size: .74rem; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase;
+    min-height: 48px; padding: 10px 14px;
+    border-radius: 3px; border: 2px solid var(--line-2);
+    background: #111821; color: var(--ink);
+    box-shadow: 3px 3px 0 #03060a;
+    cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease, transform .08s ease, box-shadow .08s ease;
+  }
+  .btn:hover { background: #18212c; border-color: var(--ink-3); color: #fff; }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #03060a; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
+  .btn.primary:hover { background: #c2f5fd; border-color: #c2f5fd; color: var(--brand-ink); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn.ghost {
+    min-height: 40px; padding: 6px 10px;
+    background: transparent; color: var(--ink-2);
+    border-color: var(--line-2); box-shadow: none;
+    font-size: .68rem; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+  }
+  .btn.ghost:hover { background: #141c26; border-color: var(--brand); color: var(--brand); }
+  .btn.ghost[aria-expanded="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+
+  .hint { margin: 12px 0 0; color: var(--ink-3); font-size: .78rem; line-height: 1.55; }
+  .error {
+    margin: 12px 0 0; padding: 10px 12px;
+    background: var(--danger-soft); color: var(--danger);
+    border: 1px solid var(--danger); border-left: 4px solid var(--danger); border-radius: 3px;
+    font-size: .82rem; font-weight: 400; line-height: 1.55;
+  }
+
+  .progress {
+    height: 8px; margin-top: 16px;
+    background: #0a1017; border: 1px solid var(--line-2); border-radius: 0;
+    overflow: hidden;
+  }
+  .progress span {
+    display: block; height: 100%; width: 32%; border-radius: 0;
+    background: repeating-linear-gradient(90deg, var(--brand) 0 6px, transparent 6px 10px);
+    animation: dex-slide 1.1s steps(10, end) infinite;
+  }
+  @keyframes dex-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(420%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .progress span { animation: none; width: 100%; background: var(--brand); opacity: .45; }
+    .btn { transition: none; }
+  }
+
+  #status { margin: 18px 0 0; color: var(--ink-2); font-size: .86rem; min-height: 0; }
+  #status:empty { display: none; }
+  #status.busy { color: var(--brand); font-weight: 400; }
+
+  .layout { margin-top: 6px; }
+  main { min-width: 0; }
+  .rail { margin-top: 24px; display: grid; gap: 14px; }
+
+  .idle {
+    margin-top: 16px; padding: 18px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-top: 3px solid var(--brand); border-radius: var(--radius);
+  }
+  .idle h2 { margin: 0 0 16px; color: var(--ink); font-size: 1.12rem; }
+  .idle ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 14px; }
+  .idle li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; counter-increment: step; }
+  .idle li::before {
+    content: counter(step); display: grid; place-items: center; width: 28px; height: 28px;
+    background: var(--brand-soft); color: var(--brand);
+    border: 1px solid var(--brand); border-radius: 2px;
+    font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums;
+  }
+  .idle li b { display: block; color: var(--ink); font-size: .92rem; }
+  .idle li span { display: block; color: var(--ink-2); font-size: .86rem; line-height: 1.55; }
+
+  .card {
+    margin-top: 14px; padding: 16px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: none;
+  }
+  .card > header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 4px 12px; margin-bottom: 12px;
+  }
+  .card > header h2 { margin: 0; color: var(--ink); font-size: 1.12rem; }
+  .card > header .when { margin: 0; color: var(--ink-3); font-size: .74rem; font-variant-numeric: tabular-nums; }
+
+  .account {
+    margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    color: var(--ink-2); font-size: .86rem;
+  }
+  .account a { color: var(--brand); font-weight: 700; }
+  .account span[aria-hidden="true"] { color: var(--ink-3); }
+
+  .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tile {
+    display: flex; flex-direction: column; gap: 2px;
+    padding: 10px 12px;
+    background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--line-2);
+    border-radius: 3px;
+  }
+  .tile .k { color: var(--ink-3); font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .tile .n { color: var(--ink); font-size: 1.72rem; font-weight: 700; line-height: 1.1; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+  .tile.is-ok { background: var(--ok-soft); border-color: var(--ok-line); border-left-color: var(--ok); color: var(--ok); }
+  .tile.is-edit { background: var(--edit-soft); border-color: var(--edit-line); border-left-color: var(--edit); color: var(--edit); }
+  .tile.is-unk { background: var(--unk-soft); border-color: var(--unk-line); border-left-color: var(--unk); color: var(--unk); }
+  .tile.is-ok .k, .tile.is-edit .k, .tile.is-unk .k { color: inherit; opacity: .95; }
+
+  .ratio {
+    display: flex; height: 12px; margin: 16px 0 0;
+    background: #0a1017; border: 1px solid var(--line-2); border-radius: 0;
+    overflow: hidden;
+  }
+  .ratio .seg { display: block; height: 100%; }
+  .ratio-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 10px 0 0;
+    color: var(--ink-2); font-size: .74rem;
+  }
+  .ratio-legend span { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+  .ratio-legend i { width: 10px; height: 10px; border-radius: 0; flex: none; }
+
+  .rateline { margin: 14px 0 0; color: var(--ink-2); font-size: .8rem; line-height: 1.55; }
+  .rateline.warn { color: var(--danger); font-weight: 400; }
+  .coverage { margin: 8px 0 0; color: var(--ink-3); font-size: .78rem; line-height: 1.55; }
+
+  .toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+  .field-inline { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-inline.grow { flex: 1 1 200px; }
+  .field-inline > label {
+    color: var(--brand); font-size: .68rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+  input[type="search"], select {
+    width: 100%; min-height: 48px; padding: 10px 12px;
+    font-family: var(--font); font-size: 1rem; color: var(--ink);
+    background-color: #090e14; border: 2px solid var(--line-2); border-radius: 3px;
+  }
+  input[type="search"]::placeholder { color: #6f7e90; opacity: 1; }
+  select {
+    appearance: none; padding-right: 34px;
+    background-image: linear-gradient(45deg, transparent 50%, var(--brand) 50%), linear-gradient(135deg, var(--brand) 50%, transparent 50%);
+    background-position: calc(100% - 18px) 21px, calc(100% - 13px) 21px;
+    background-size: 5px 5px, 5px 5px; background-repeat: no-repeat;
+  }
+  .toolbar .actions { display: flex; gap: 8px; flex: 1 1 auto; }
+  .actions .btn { flex: 1 1 120px; }
+  .copy-status { margin: 10px 0 0; color: var(--ink-2); font-size: .78rem; min-height: 0; }
+  .copy-status:empty { display: none; }
+
+  @media (max-width: 620px) {
+    .toolbar .field-inline, .toolbar .actions { flex: 1 1 100%; }
+    .toolbar select { width: 100%; }
+  }
+  @media (min-width: 621px) {
+    .toolbar .actions { flex: 0 1 auto; }
+    .toolbar .field-inline:not(.grow) { flex: 0 1 210px; }
+  }
+
+  .panel {
+    margin-top: 14px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: none;
+  }
+  .panel > header {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 2px 12px; padding: 12px 16px;
+    background: #0b1118; border-bottom: 1px solid var(--line);
+  }
+  .panel > header h2 { margin: 0; color: var(--ink); font-size: 1.02rem; }
+  .panel > header .count { margin: 0; color: var(--ink-3); font-size: .74rem; font-variant-numeric: tabular-nums; }
+  .panel > header .count strong { margin-right: 2px; color: var(--ink); font-size: 1.14rem; font-variant-numeric: tabular-nums; }
+  .p-tracked > header { box-shadow: inset 4px 0 0 var(--ok); }
+  .p-cand > header { box-shadow: inset 4px 0 0 var(--edit); }
+  .p-unknown > header { box-shadow: inset 4px 0 0 var(--unk); }
+  .p-tracked > header h2 { color: var(--ok); }
+  .p-cand > header h2 { color: var(--edit); }
+  .p-unknown > header h2 { color: var(--unk); }
+  .panel-note {
+    margin: 0; padding: 11px 16px;
+    background: #0b1118; border-bottom: 1px solid var(--line);
+    color: var(--ink-2); font-size: .78rem; line-height: 1.55;
+  }
+  .empty { margin: 0; padding: 18px 16px; color: var(--ink-3); font-size: .84rem; }
+  .panel-more {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 16px;
+    background: #0b1118; border-top: 1px solid var(--line);
+    color: var(--ink-3); font-size: .74rem; font-variant-numeric: tabular-nums;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  thead th {
+    padding: 9px 14px; text-align: left; vertical-align: bottom;
+    background: #0b1118; border-bottom: 1px solid var(--line);
+    color: var(--ink-3); font-size: .66rem; font-weight: 700;
+    letter-spacing: .07em; text-transform: uppercase;
+  }
+  thead th.h-stars { text-align: right; }
+  tbody td {
+    padding: 12px 14px; vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink); font-size: .84rem; line-height: 1.5;
+  }
+  tbody tr.row:hover td { background: #121a24; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.c-name { font-weight: 700; overflow-wrap: anywhere; }
+  td.c-name a { display: inline-block; color: var(--brand); text-decoration: none; }
+  td.c-name a:hover { color: #fff; text-decoration: underline; }
+  td.c-reason { max-width: 46ch; }
+  .reason-text { display: block; margin-top: 6px; color: var(--ink-2); font-size: .82rem; line-height: 1.55; }
+  .tag {
+    display: inline-block; padding: 2px 7px; line-height: 1.6; white-space: nowrap;
+    border: 1px solid currentColor; border-radius: 2px;
+    font-size: .64rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+  }
+  .tag-tracked { background: var(--ok-soft); color: var(--ok); }
+  .tag-candidate { background: var(--edit-soft); color: var(--edit); }
+  .tag-unknown { background: var(--unk-soft); color: var(--unk); }
+  td.c-push, td.c-stars { color: var(--ink-3); font-size: .76rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.c-stars { text-align: right; font-size: .84rem; }
+  td.c-toggle { text-align: right; }
+
+  tr.raw > td { padding: 14px 16px; background: #0a1017; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: .78rem; }
+  .raw-h { margin: 0; color: var(--brand); font-size: .66rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+  .kv { display: grid; grid-template-columns: 1fr; gap: 2px 16px; margin: 10px 0 0; }
+  @media (min-width: 380px) { .kv { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); gap: 3px 12px; } }
+  @media (min-width: 620px) { .kv { grid-template-columns: max-content minmax(0, 1fr); } }
+  .kv dt { padding-top: 1px; color: var(--ink-3); font-size: .72rem; }
+  .kv dd { margin: 0; overflow-wrap: anywhere; color: var(--ink); }
+  .kv dd code { color: var(--ink); font-family: var(--font); font-size: .76rem; }
+  .raw-list { margin: 10px 0 0; padding-left: 20px; }
+  .raw-list li { margin: 4px 0; color: var(--ink-2); font-size: .78rem; line-height: 1.55; }
+
+  .problems > header { box-shadow: inset 4px 0 0 var(--danger); }
+  .problems > header h2 { color: var(--danger); }
+  .problems ol { margin: 10px 0 0; padding-left: 20px; }
+  .problems li { margin: 8px 0; color: var(--ink); font-size: .82rem; line-height: 1.55; }
+  .problems .kept { margin: 12px 0 0; color: var(--ink-3); font-size: .78rem; line-height: 1.55; }
+
+  #json-out textarea {
+    width: 100%; min-height: 260px; padding: 12px; resize: vertical;
+    background: #080d13; color: var(--ink);
+    border: 2px solid var(--line-2); border-radius: 3px;
+    font-family: var(--font); font-size: .72rem; line-height: 1.55;
+  }
+
+  .rail-card {
+    padding: 16px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .rail-card h2 { margin: 0 0 12px; color: var(--ink); font-size: 1.02rem; }
+  .states { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .states li p { margin: 6px 0 0; color: var(--ink-2); font-size: .8rem; line-height: 1.55; }
+  .pill {
+    display: inline-block; padding: 2px 7px; line-height: 1.6;
+    border: 1px solid currentColor; border-radius: 2px;
+    font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-edit { background: var(--edit-soft); color: var(--edit); }
+  .pill-unk { background: var(--unk-soft); color: var(--unk); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .checks li { position: relative; padding-left: 20px; color: var(--ink-2); font-size: .8rem; line-height: 1.55; }
+  .checks li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 8px; height: 8px; border-radius: 0; border: 2px solid var(--brand); }
+  .rail-card--policy { background: var(--brand-soft); border-color: var(--brand); border-left: 4px solid var(--brand); }
+  .rail-card--policy h2 { color: var(--brand); }
+  .rail-card--policy p { color: var(--ink); font-size: .8rem; line-height: 1.55; }
+  .rail-card--policy strong { color: #fff; }
+
+  .faq { padding: 12px 0; border-top: 1px solid var(--line); }
+  .faq:first-of-type { padding-top: 0; border-top: 0; }
+  .faq summary {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    min-height: 44px; padding: 8px 0;
+    color: var(--ink); font-size: .82rem; font-weight: 700; line-height: 1.5;
+    list-style: none; cursor: pointer;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--brand); font-size: 1rem; line-height: 1.1; font-weight: 700; }
+  .faq[open] summary::after { content: "\2212"; }
+  .faq p { margin: 8px 0 2px; color: var(--ink-2); font-size: .8rem; line-height: 1.55; }
+
+  footer {
+    margin-top: 34px; padding: 16px;
+    background: #0b1118; color: var(--ink-3);
+    border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: var(--radius);
+    font-size: .74rem; line-height: 1.6;
+  }
+  footer p { margin: 0 0 10px; max-width: 80ch; }
+  footer p:last-child { margin-bottom: 0; }
+
+  @media (max-width: 720px) {
+    table, thead, tbody, tr, td { display: block; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    tbody { padding: 0 0 4px; }
+    tr.row {
+      margin: 10px 10px 0; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    }
+    tr.row td {
+      display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 4px 12px;
+      padding: 8px 14px; border: 0; text-align: left; max-width: none; white-space: normal;
+    }
+    tr.row td::before { content: attr(data-label); padding-top: 2px; color: var(--ink-3); font-size: .64rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    tr.row td.c-name { display: block; padding: 14px 14px 4px; font-size: .98rem; }
+    tr.row td.c-name::before { display: none; }
+    tr.row td.c-reason { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 8px 14px; }
+    tr.row td.c-reason::before { grid-column: 1 / -1; padding-top: 0; }
+    tr.row td.c-reason .tag { justify-self: start; }
+    tr.row td.c-reason .reason-text { margin-top: 4px; color: var(--ink); font-size: .84rem; }
+    tr.row td.c-stars { text-align: left; }
+    tr.row td.c-toggle { display: block; padding: 4px 14px 14px; }
+    tr.row td.c-toggle::before { content: none; }
+    tr.row td.c-toggle .btn { width: 100%; min-height: 44px; }
+    tr.row:hover td { background: transparent; }
+    tr.raw { margin: 8px 10px 0; background: #0a1017; border: 1px solid var(--line); border-radius: 12px; }
+    tr.raw > td { padding: 14px; border: 0; }
+    tr.raw > td::before { content: none; }
+    .panel-more { flex-direction: column; align-items: stretch; }
+    .panel-more .btn { width: 100%; min-height: 44px; }
+  }
+  @media (max-width: 480px) {
+    .runner-actions { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#run-card">Skip to the form</a>
+
+<header class="dex-top">
+  <a class="dex-brand" href="/" aria-label="Shivam Mahajan portfolio home">SM'S DEX</a>
+  <nav class="dex-nav" aria-label="Site navigation">
+    <a class="dex-tools" href="/tools/">Tools</a>
+  </nav>
+</header>
+
+<div class="banner" role="note">
+  <p><strong>Dry run.</strong> Nothing is deleted. Public data only, no token, and this page has no authority to delete anything.</p>
+</div>
+
+<div class="shell">
+  <header class="masthead">
+    <p class="eyebrow">
+      <svg class="brand-mark" viewBox="0 0 16 16" width="20" height="20" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true" focusable="false">
+        <path d="M2 2h12v2H2zM2 5h2v6H2zM12 5h2v6h-2zM2 12h12v2H2zM6 6h4v2H6zM6 9h4v2H6z"></path>
+      </svg>
+      RepoTidy &middot; Dry Run
+    </p>
+    <h1>A read-only GitHub repository audit</h1>
+    <p class="lede">Type a GitHub username and see what a RepoTidy retention preview would report for that account: which repositories it would keep tracking, which forks are deletion candidates for local review, and which are unknown because the public API cannot settle them. Nothing is written to GitHub, and nothing is deleted.</p>
+    <ul class="facts">
+      <li>Read-only API</li>
+      <li>No token</li>
+      <li>Nothing deleted</li>
+    </ul>
+  </header>
+
+  <section class="runner" id="run-card" aria-labelledby="run-h">
+    <div class="runner-top">
+      <h2 id="run-h">Run a dry run</h2>
+      <p class="runner-meta">Public API &middot; 60 requests an hour &middot; first 300 repos</p>
+    </div>
+    <form id="run-form" novalidate>
+      <label for="username">GitHub username</label>
+      <div class="field">
+        <span class="field-prefix" aria-hidden="true">github.com/</span>
+        <input type="text" id="username" name="username" placeholder="octocat"
+               autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
+               maxlength="39" enterkeyhint="go" aria-describedby="username-hint">
+      </div>
+      <div class="runner-actions">
+        <button class="btn primary" id="run-btn" type="submit">Dry run</button>
+        <button class="btn" id="sample-btn" type="button">Try sample data</button>
+      </div>
+      <p class="hint" id="username-hint">Up to three pages of 100 owned repositories are examined. Sample data uses a baked-in fixture and makes no network request.</p>
+      <p class="error" id="input-error" hidden></p>
+    </form>
+    <div class="progress" id="progress" hidden aria-hidden="true"><span></span></div>
+  </section>
+
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <div class="layout">
+    <main id="main">
+      <section class="idle" id="idle" aria-labelledby="idle-h">
+        <h2 id="idle-h">What a dry run does</h2>
+        <ol>
+          <li><span><b>Reads the account.</b> <span>One request for the profile. A 404 is reported as &ldquo;no such user&rdquo;, never as an empty screen.</span></span></li>
+          <li><span><b>Reads the owned repositories.</b> <span>Up to three pages of 100, stopping early when GitHub returns a short page.</span></span></li>
+          <li><span><b>Classifies each repository.</b> <span>Tracked, a deletion candidate for local review, or unknown with the missing evidence named on the row.</span></span></li>
+          <li><span><b>Shows the outcome.</b> <span>Counts, reasons, the rate-limit budget left, and a JSON export of exactly what was decided.</span></span></li>
+        </ol>
+      </section>
+
+      <section id="results" hidden aria-label="Dry run results">
+        <section class="card" aria-labelledby="overview-h">
+          <header>
+            <h2 id="overview-h">Run summary</h2>
+            <p class="when" id="run-when"></p>
+          </header>
+          <div id="account"></div>
+          <div class="tiles" id="stats"></div>
+          <div id="ratio"></div>
+          <p class="rateline" id="rateline"></p>
+          <p class="coverage" id="coverage"></p>
+        </section>
+
+        <section class="card" aria-labelledby="tools-h">
+          <header><h2 id="tools-h">Narrow and export</h2></header>
+          <div class="toolbar">
+            <div class="field-inline grow">
+              <label for="filter">Filter by repository name</label>
+              <input type="search" id="filter" placeholder="e.g. tidy" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="field-inline">
+              <label for="sort">Sort</label>
+              <select id="sort">
+                <option value="name-asc">Name (A to Z)</option>
+                <option value="name-desc">Name (Z to A)</option>
+                <option value="pushed-desc">Last push (newest)</option>
+                <option value="pushed-asc">Last push (oldest)</option>
+                <option value="stars-desc">Stars (most)</option>
+              </select>
+            </div>
+            <div class="actions">
+              <button class="btn" id="download" type="button">Download JSON</button>
+              <button class="btn" id="copy" type="button">Copy JSON</button>
+            </div>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <div id="panel-tracked"></div>
+        <div id="panel-cand"></div>
+        <div id="panel-unknown"></div>
+        <div id="problems"></div>
+        <div id="json-out" hidden></div>
+      </section>
+    </main>
+
+    <aside class="rail" aria-label="How the preview works">
+      <section class="rail-card" aria-labelledby="states-h">
+        <h2 id="states-h">The three states</h2>
+        <ul class="states">
+          <li>
+            <span class="pill pill-ok">Tracked</span>
+            <p>A repository that is not a fork, or a fork whose parent appears in the fetched list. RepoTidy keeps it and treats the original as the source of truth for upstream knowledge.</p>
+          </li>
+          <li>
+            <span class="pill pill-edit">Deletion candidate</span>
+            <p>A fork with no observed unique work. A candidate for local review, never a decision: RepoTidy does not delete in any milestone.</p>
+          </li>
+          <li>
+            <span class="pill pill-unk">Unknown</span>
+            <p>Archived, a fork of a fork, or anything the response does not settle. Unknown is never absence.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="rail-card" aria-labelledby="blind-h">
+        <h2 id="blind-h">What this page cannot see</h2>
+        <ul class="checks">
+          <li>Commits that exist only in a fork, unpushed branches and stashes: local Git evidence.</li>
+          <li>Open pull requests authored from a fork: an authenticated API call.</li>
+          <li>Private repositories, and owned repositories past the first 300.</li>
+        </ul>
+      </section>
+
+      <section class="rail-card rail-card--policy" aria-labelledby="policy-h">
+        <h2 id="policy-h">What RepoTidy does</h2>
+        <p><strong>RepoTidy never deletes automatically in any milestone.</strong> The deletion decision always requires local Git evidence plus an explicit owner approval.</p>
+      </section>
+
+      <section class="rail-card" aria-labelledby="faq-h">
+        <h2 id="faq-h">Questions</h2>
+        <details class="faq">
+          <summary>Does this page delete anything?</summary>
+          <p>No. It only reads public data from api.github.com and classifies it. There is no delete request anywhere in the page, no token, and no write access of any kind.</p>
+        </details>
+        <details class="faq">
+          <summary>Why is a fork only a candidate?</summary>
+          <p>The public API cannot show commits that exist only in a fork, unpushed branches, stashes, or pull requests you authored. Those are missing evidence, so the page asks for local review instead of deciding.</p>
+        </details>
+        <details class="faq">
+          <summary>What does unknown mean?</summary>
+          <p>Unknown means the response did not settle the repository: it is archived, it is a fork of a fork, or it is a fork with no parent metadata. Unknown is never absence, and it is not a sign that the repository is unused.</p>
+        </details>
+        <details class="faq">
+          <summary>Why only 300 repositories?</summary>
+          <p>Three pages of 100 owned repositories fit inside GitHub&rsquo;s unauthenticated limit of 60 requests an hour. Accounts with more public repositories are examined partly, and the page says so above the results.</p>
+        </details>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <p>RepoTidy is a local-first, read-only GitHub repository and contribution lifecycle CLI written in Rust. Its V1 scope is a read-only inventory, a local SQLite ledger of upstream recipes, and a fail-closed retention preview that never deletes. This page is a viewer for that preview, not a second implementation of the policy: where the real tool needs evidence the page does not have, the page shows unknown and names the missing evidence.</p>
+    <p>No third-party fonts, scripts, images or trackers are loaded by this page, and it carries no analytics code. It fetches one same-origin font file from this site for its pixel type. Nothing you type here leaves the page except the username you send to api.github.com. Anything else that appears in the network panel belongs to the host serving this site, not to the page.</p>
+  </footer>
+</div>
+
+<noscript>
+  <p style="padding:0 16px 28px">This page needs JavaScript to call GitHub&rsquo;s API and classify the result. Every request it makes is read-only.</p>
+</noscript>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://shivammahajan.com/repotidy/#app",
+      "name": "RepoTidy Dry Run",
+      "url": "https://shivammahajan.com/repotidy/",
+      "description": "A read-only GitHub repository audit: classifies an account's repositories as tracked, deletion candidates for local review, or unknown because the evidence is missing.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web browser",
+      "browserRequirements": "Requires JavaScript and a network connection to api.github.com",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+      "inLanguage": "en",
+      "author": { "@id": "https://shivammahajan.com/#shivam-mahajan" },
+      "publisher": { "@id": "https://shivammahajan.com/#shivam-mahajan" },
+      "isPartOf": { "@id": "https://shivammahajan.com/#website" },
+      "image": "https://shivammahajan.com/peony-gold-1200x630.png",
+      "featureList": [
+        "Read-only classification of up to 300 owned GitHub repositories",
+        "Reasons and raw API fields for every classification",
+        "Unauthenticated GitHub rate-limit reporting",
+        "JSON export of the classification",
+        "Sample data that works without a network"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://shivammahajan.com/repotidy/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "SM'S DEX", "item": "https://shivammahajan.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tools", "item": "https://shivammahajan.com/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "RepoTidy Dry Run", "item": "https://shivammahajan.com/repotidy/" }
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var API = 'https://api.github.com';
+  var PER_PAGE = 100;
+  var MAX_PAGES = 3;
+  var MAX_REPOS = PER_PAGE * MAX_PAGES;
+
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  var els = {
+    form: $('#run-form'),
+    input: $('#username'),
+    inputError: $('#input-error'),
+    runBtn: $('#run-btn'),
+    sampleBtn: $('#sample-btn'),
+    progress: $('#progress'),
+    status: $('#status'),
+    idle: $('#idle'),
+    results: $('#results'),
+    account: $('#account'),
+    stats: $('#stats'),
+    ratio: $('#ratio'),
+    rateline: $('#rateline'),
+    coverage: $('#coverage'),
+    runWhen: $('#run-when'),
+    filter: $('#filter'),
+    sort: $('#sort'),
+    download: $('#download'),
+    copy: $('#copy'),
+    copyStatus: $('#copy-status'),
+    problems: $('#problems'),
+    pTracked: $('#panel-tracked'),
+    pCand: $('#panel-cand'),
+    pUnknown: $('#panel-unknown'),
+    jsonOut: $('#json-out')
+  };
+
+  var state = {
+    running: false,
+    runId: 0,
+    source: null,
+    username: '',
+    startedAt: null,
+    user: null,
+    repos: [],
+    pagesFetched: 0,
+    pagesRequested: 0,
+    expectedTotal: null,
+    truncated: false,
+    rateLimit: { known: false },
+    failures: [],
+    filter: '',
+    sort: 'name-asc',
+    expandedPanels: { tracked: false, candidate: false, unknown: false },
+    classified: [],
+    json: null
+  };
+
+  /* ---------- helpers ---------- */
+
+  var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  function esc(v) {
+    return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, function (c) { return ESC[c]; });
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return null;
+    try {
+      return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+
+  function fmtStars(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return '\u2014';
+    try { return n.toLocaleString(); } catch (e) { return String(n); }
+  }
+
+  function fmtClock(iso) {
+    if (!iso) return null;
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return null;
+    try { return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return d.toISOString().slice(11, 16) + ' UTC'; }
+  }
+
+  function fmtStamp(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var date = fmtDate(iso) || '';
+    var clock = fmtClock(iso) || '';
+    return date && clock ? date + ', ' + clock : date;
+  }
+
+  function setStatus(text, busy) {
+    els.status.textContent = text || '';
+    els.status.classList.toggle('busy', !!busy);
+  }
+
+  function showInputError(text) {
+    if (!text) {
+      els.inputError.hidden = true;
+      els.inputError.textContent = '';
+      els.inputError.removeAttribute('role');
+      els.input.removeAttribute('aria-invalid');
+      return;
+    }
+    els.inputError.hidden = false;
+    els.inputError.textContent = text;
+    els.inputError.setAttribute('role', 'alert');
+    els.input.setAttribute('aria-invalid', 'true');
+  }
+
+  /* ---------- HTTP ---------- */
+
+  function readRateLimit(headers) {
+    if (!headers || typeof headers.get !== 'function') return { known: false, reason: 'no headers' };
+    function num(name) {
+      var raw = headers.get(name);
+      if (raw === null || raw === '') return null;
+      var n = Number(raw);
+      return isFinite(n) ? n : null;
+    }
+    var limit = num('x-ratelimit-limit');
+    var remaining = num('x-ratelimit-remaining');
+    var reset = num('x-ratelimit-reset');
+    if (limit === null && remaining === null) return { known: false, reason: 'not reported' };
+    return {
+      known: true,
+      limit: limit,
+      remaining: remaining,
+      resetAt: reset ? new Date(reset * 1000).toISOString() : null
+    };
+  }
+
+  function noteRate(rl) {
+    if (rl && rl.known) state.rateLimit = rl;
+  }
+
+  function apiGet(pathname) {
+    var url = API + pathname;
+    return fetch(url, {
+      method: 'GET',
+      mode: 'cors',
+      credentials: 'omit',
+      cache: 'no-store',
+      headers: { 'Accept': 'application/vnd.github+json' }
+    }).then(function (res) {
+      var rl = readRateLimit(res.headers);
+      var retryAfter = res.headers.get('retry-after');
+      return res.json().catch(function () { return null; }).then(function (data) {
+        var info = { url: url, status: res.status, rateLimit: rl, retryAfter: retryAfter, data: data };
+        if (res.status === 404) { info.kind = 'notfound'; throw info; }
+        if (res.status === 403 || res.status === 429) { info.kind = 'ratelimited'; throw info; }
+        if (!res.ok) { info.kind = 'http'; throw info; }
+        return info;
+      });
+    }, function (err) {
+      throw {
+        kind: 'network',
+        url: url,
+        status: 0,
+        message: (err && err.message) ? String(err.message) : 'network error',
+        data: null,
+        rateLimit: null
+      };
+    });
+  }
+
+  function describeFailure(f) {
+    if (!f) return '';
+    if (f.kind === 'network') {
+      return 'GET ' + f.url + ' failed before a response arrived (' + esc(f.message) + '). This is usually offline mode, a blocked request or GitHub being unreachable.';
+    }
+    if (f.kind === 'notfound') {
+      return 'GET ' + f.url + ' returned 404: no such user.';
+    }
+    if (f.kind === 'ratelimited') {
+      var rl = f.rateLimit || {};
+      var when = rl.resetAt ? fmtClock(rl.resetAt) : null;
+      if (rl.known && rl.remaining === 0) {
+        return 'GET ' + f.url + ' returned ' + f.status + ': the unauthenticated rate limit is used up (' + esc(rl.remaining) + ' of ' + esc(rl.limit) + ' remaining). The next request succeeds after ' + (when ? esc(when) : 'the reset time') + '. Nothing on GitHub was changed.';
+      }
+      return 'GET ' + f.url + ' returned ' + f.status + ': GitHub asked for a pause (a secondary rate limit or an abuse detection). Wait ' + (f.retryAfter ? esc(f.retryAfter) + ' seconds' : 'a minute or two') + ' and run the dry run again. Nothing on GitHub was changed.';
+    }
+    var msg = f.data && typeof f.data.message === 'string' ? f.data.message : 'no message in the response';
+    return 'GET ' + f.url + ' returned HTTP ' + f.status + ' (' + esc(msg) + ').';
+  }
+
+  /* ---------- classification ---------- */
+
+  function indexRepos(repos) {
+    var map = new Map();
+    repos.forEach(function (r) {
+      if (r && typeof r.full_name === 'string') map.set(r.full_name.toLowerCase(), r);
+    });
+    return map;
+  }
+
+  function classify(repo, index) {
+    var fork = repo.fork === true;
+    var archived = repo.archived === true;
+    var parentFull = repo.parent && typeof repo.parent.full_name === 'string' ? repo.parent.full_name : null;
+    var parentFork = repo.parent && typeof repo.parent.fork === 'boolean' ? repo.parent.fork : null;
+    var sourceFull = repo.source && typeof repo.source.full_name === 'string' ? repo.source.full_name : null;
+    var parentInList = parentFull ? index.has(parentFull.toLowerCase()) : false;
+
+    var forkOfFork = null;
+    if (parentFull) {
+      if (parentFork === true) forkOfFork = true;
+      else if (sourceFull) forkOfFork = sourceFull.toLowerCase() !== parentFull.toLowerCase();
+      else if (parentFork === false) forkOfFork = false;
+    }
+
+    var evidence = {
+      fork: fork,
+      archived: archived,
+      parentFullName: parentFull,
+      parentIsFork: parentFork,
+      sourceFullName: sourceFull,
+      parentVisibleInList: parentFull ? parentInList : null,
+      forkOfFork: forkOfFork
+    };
+
+    if (archived) {
+      return {
+        state: 'unknown',
+        code: 'archived',
+        reason: 'Archived. GitHub makes archived repositories read-only, and this dry run does not settle what should happen to one. Keep or retire is an owner decision.',
+        missing: ['the owner decision on archived repositories'],
+        evidence: evidence
+      };
+    }
+
+    if (!fork) {
+      return {
+        state: 'tracked',
+        code: 'original',
+        reason: 'Not a fork. RepoTidy treats the original repository as the source of truth for upstream knowledge, so it stays tracked.',
+        missing: [],
+        evidence: evidence
+      };
+    }
+
+    if (!parentFull) {
+      return {
+        state: 'candidate',
+        code: 'fork-upstream-unfetched',
+        reason: 'Fork. The repository list endpoint returns no parent object, so the upstream was not compared against this list and no unique work is observed. Unique commits, unpushed branches, stashes and open authored pull requests need local Git evidence or an authenticated API call, which this page does not have.',
+        missing: [
+          'whether the upstream is itself a fork (this endpoint returns no parent metadata)',
+          'commits that exist only in this fork (needs a local clone)',
+          'unpushed local branches (local Git only)',
+          'stashes (local Git only)',
+          'open pull requests authored from this fork (authenticated API only)'
+        ],
+        evidence: evidence
+      };
+    }
+
+    if (forkOfFork === true) {
+      return {
+        state: 'unknown',
+        code: 'fork-of-a-fork',
+        reason: 'Fork of ' + parentFull + ', which is itself a fork of ' + (sourceFull || 'another repository') + '. A fork of a fork leaves the upstream chain unsettled, so nothing is assumed about it.',
+        missing: ['which repository in the chain is the real upstream'],
+        evidence: evidence
+      };
+    }
+
+    if (forkOfFork === null) {
+      return {
+        state: 'unknown',
+        code: 'fork-chain-unsettled',
+        reason: 'Fork of ' + parentFull + ', and the response does not say whether ' + parentFull + ' is itself a fork. The upstream chain is not settled.',
+        missing: ['whether the parent repository is itself a fork'],
+        evidence: evidence
+      };
+    }
+
+    if (parentInList) {
+      return {
+        state: 'tracked',
+        code: 'fork-parent-visible',
+        reason: 'Fork of ' + parentFull + ', which appears in this list and is not a fork. RepoTidy treats the original as the source of truth for upstream knowledge, so the fork stays tracked.',
+        missing: [],
+        evidence: evidence
+      };
+    }
+
+    return {
+      state: 'candidate',
+      code: 'fork-without-observed-work',
+      reason: 'Fork of ' + parentFull + ', which is not in this list, and no unique work is observed. Unique commits, unpushed branches, stashes and open authored pull requests need local Git evidence or an authenticated API call, which this page does not have.',
+      missing: [
+        'commits that exist only in this fork (needs a local clone)',
+        'unpushed local branches (local Git only)',
+        'stashes (local Git only)',
+        'open pull requests authored from this fork (authenticated API only)'
+      ],
+      evidence: evidence
+    };
+  }
+
+  function classifyAll() {
+    var index = indexRepos(state.repos);
+    state.classified = state.repos.filter(function (r) {
+      return r && typeof r === 'object' && typeof r.name === 'string';
+    }).map(function (r) {
+      var c = classify(r, index);
+      return {
+        repo: r,
+        state: c.state,
+        code: c.code,
+        reason: c.reason,
+        missing: c.missing,
+        evidence: c.evidence
+      };
+    });
+  }
+
+  /* ---------- rendering ---------- */
+
+  var STATE_LABEL = { tracked: 'Tracked', candidate: 'Deletion candidate (preview)', unknown: 'Unknown' };
+
+  var CODE_LABEL = {
+    'original': 'Not a fork',
+    'fork-parent-visible': 'Parent in this list',
+    'fork-without-observed-work': 'No unique work observed',
+    'fork-upstream-unfetched': 'Upstream not fetched',
+    'archived': 'Archived',
+    'fork-of-a-fork': 'Fork of a fork',
+    'fork-chain-unsettled': 'Upstream unsettled'
+  };
+
+  var ROW_LIMIT = 25;
+
+  function sortRows(rows) {
+    var copy = rows.slice();
+    var order = state.sort;
+    copy.sort(function (a, b) {
+      if (order === 'name-desc') return b.repo.name.localeCompare(a.repo.name, undefined, { sensitivity: 'base' });
+      if (order === 'pushed-desc' || order === 'pushed-asc') {
+        var pa = a.repo.pushed_at ? Date.parse(a.repo.pushed_at) : NaN;
+        var pb = b.repo.pushed_at ? Date.parse(b.repo.pushed_at) : NaN;
+        var va = isNaN(pa) ? -Infinity : pa;
+        var vb = isNaN(pb) ? -Infinity : pb;
+        if (va !== vb) return order === 'pushed-desc' ? vb - va : va - vb;
+        return a.repo.name.localeCompare(b.repo.name, undefined, { sensitivity: 'base' });
+      }
+      if (order === 'stars-desc') {
+        var sa = typeof a.repo.stargazers_count === 'number' ? a.repo.stargazers_count : -1;
+        var sb = typeof b.repo.stargazers_count === 'number' ? b.repo.stargazers_count : -1;
+        if (sa !== sb) return sb - sa;
+        return a.repo.name.localeCompare(b.repo.name, undefined, { sensitivity: 'base' });
+      }
+      return a.repo.name.localeCompare(b.repo.name, undefined, { sensitivity: 'base' });
+    });
+    return copy;
+  }
+
+  function evidenceHtml(row, id) {
+    var r = row.repo;
+    var ev = row.evidence;
+    function line(k, v) {
+      return '<dt>' + esc(k) + '</dt><dd><code>' + esc(v) + '</code></dd>';
+    }
+    function tri(v) {
+      if (v === true) return 'true';
+      if (v === false) return 'false';
+      return 'not in the response';
+    }
+    var pairs = [
+      line('fork', tri(ev.fork)),
+      line('archived', tri(ev.archived)),
+      line('parent.full_name', ev.parentFullName || 'not in the response'),
+      line('parent.fork', ev.parentIsFork === null ? 'not reported' : tri(ev.parentIsFork)),
+      line('source.full_name', ev.sourceFullName || 'not in the response'),
+      line('parent in fetched list', ev.parentVisibleInList === null ? 'no parent to look up' : tri(ev.parentVisibleInList)),
+      line('fork of a fork', ev.forkOfFork === null ? 'not settled by the response' : tri(ev.forkOfFork)),
+      line('default_branch', r.default_branch || 'not in the response'),
+      line('language', r.language || 'null'),
+      line('size (KB)', typeof r.size === 'number' ? String(r.size) : 'not in the response'),
+      line('pushed_at', r.pushed_at || 'null'),
+      line('created_at', r.created_at || 'not in the response'),
+      line('stargazers_count', typeof r.stargazers_count === 'number' ? String(r.stargazers_count) : 'not in the response'),
+      line('html_url', r.html_url || 'not in the response')
+    ].join('');
+
+    var missing = '';
+    if (row.missing && row.missing.length) {
+      missing = '<p class="raw-h" style="margin-top:14px">Evidence missing for this row</p><ul class="raw-list">' +
+        row.missing.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') +
+        '</ul>';
+    }
+
+    return '<tr class="raw" id="' + esc(id) + '" hidden><td>' +
+      '<p class="raw-h">Raw fields used for this classification</p>' +
+      '<dl class="kv">' + pairs + '</dl>' + missing +
+      '</td></tr>';
+  }
+
+  function rowHtml(row, index, prefix) {
+    var r = row.repo;
+    var id = 'ev-' + prefix + '-' + index;
+    var date = fmtDate(r.pushed_at);
+    var name = r.html_url
+      ? '<a href="' + esc(r.html_url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.name) + '</a>'
+      : esc(r.name);
+    var tag = CODE_LABEL[row.code] || row.code;
+    return '<tr class="row">' +
+      '<td class="c-name" data-label="Repository">' + name + '</td>' +
+      '<td class="c-reason" data-label="Reason">' +
+        '<span class="tag tag-' + esc(row.state) + '">' + esc(tag) + '</span>' +
+        '<span class="reason-text">' + esc(row.reason) + '</span>' +
+      '</td>' +
+      '<td class="c-push" data-label="Last push">' + (date ? '<time datetime="' + esc(r.pushed_at) + '" title="' + esc(r.pushed_at) + '">' + esc(date) + '</time>' : '<span>never pushed</span>') + '</td>' +
+      '<td class="c-stars" data-label="Stars">' + esc(fmtStars(r.stargazers_count)) + '</td>' +
+      '<td class="c-toggle"><button class="btn ghost" type="button" data-toggle="' + esc(id) + '" aria-expanded="false" aria-controls="' + esc(id) + '">Evidence</button></td>' +
+      '</tr>' + evidenceHtml(row, id);
+  }
+
+  function tableHtml(rows, prefix) {
+    var head = '<thead><tr><th scope="col">Repository</th><th scope="col">Reason</th><th scope="col">Last push</th><th scope="col" class="h-stars">Stars</th><th scope="col"><span class="visually-hidden">Evidence</span></th></tr></thead>';
+    var body = rows.map(function (row, i) { return rowHtml(row, i, prefix); }).join('');
+    return '<table><caption class="visually-hidden">' + esc(prefix) + ' repositories</caption>' + head + '<tbody>' + body + '</tbody></table>';
+  }
+
+  function panelHtml(opts) {
+    var total = opts.total;
+    var matches = opts.rows.length;
+    var expanded = state.expandedPanels[opts.kind] === true;
+    var rows = (expanded || matches <= ROW_LIMIT) ? opts.rows : opts.rows.slice(0, ROW_LIMIT);
+    var countText = matches === total ? String(total) : matches + ' of ' + total;
+    var body;
+    if (total === 0) {
+      body = '<p class="empty">' + opts.empty + '</p>';
+    } else if (matches === 0) {
+      body = '<p class="empty">No repository name matches \u201c' + esc(state.filter) + '\u201d in this group.</p>';
+    } else {
+      body = tableHtml(rows, opts.kind);
+      if (matches > ROW_LIMIT) {
+        body += '<div class="panel-more">' +
+          '<span>Showing ' + rows.length + ' of ' + matches + ' matching rows</span>' +
+          '<button class="btn ghost" type="button" data-expand="' + esc(opts.kind) + '" aria-expanded="' + (expanded ? 'true' : 'false') + '">' +
+          (expanded ? 'Show fewer' : 'Show all ' + matches) + '</button></div>';
+      }
+    }
+    return '<section class="panel ' + opts.cls + '" aria-labelledby="h-' + opts.kind + '">' +
+      '<header><h2 id="h-' + opts.kind + '">' + esc(opts.title) + '</h2>' +
+      '<p class="count"><strong>' + esc(countText) + '</strong> ' + esc(opts.countWord) + '</p></header>' +
+      (opts.note ? '<p class="panel-note">' + opts.note + '</p>' : '') +
+      body + '</section>';
+  }
+
+  function renderSummary() {
+    var counts = { tracked: 0, candidate: 0, unknown: 0 };
+    state.classified.forEach(function (row) { counts[row.state] += 1; });
+    var total = state.classified.length;
+
+    var accountBits = [];
+    if (state.source === 'sample-fixture') {
+      accountBits.push('baked-in fixture');
+    } else if (typeof state.expectedTotal === 'number') {
+      accountBits.push(state.expectedTotal + ' public repositor' + (state.expectedTotal === 1 ? 'y' : 'ies'));
+    }
+    if (state.user && state.user.type) {
+      accountBits.push(state.user.type === 'Organization' ? 'organisation account' : 'user account');
+    }
+    els.account.innerHTML = (state.user && state.user.login)
+      ? '<p class="account"><a href="' + esc(state.user.html_url || ('https://github.com/' + state.user.login)) + '" target="_blank" rel="noopener noreferrer">@' + esc(state.user.login) + '</a>' +
+        (accountBits.length ? '<span aria-hidden="true">\u00b7</span><span>' + esc(accountBits.join(' \u00b7 ')) + '</span>' : '') +
+        '</p>'
+      : '';
+
+    els.runWhen.textContent = state.startedAt ? fmtStamp(state.startedAt) : '';
+
+    els.stats.innerHTML =
+      '<div class="tile"><span class="k">Total examined</span><span class="n">' + total + '</span></div>' +
+      '<div class="tile is-ok"><span class="k">Would be tracked</span><span class="n">' + counts.tracked + '</span></div>' +
+      '<div class="tile is-edit"><span class="k">Candidates</span><span class="n">' + counts.candidate + '</span></div>' +
+      '<div class="tile is-unk"><span class="k">Unknown</span><span class="n">' + counts.unknown + '</span></div>';
+
+    if (total > 0) {
+      var segs = '';
+      if (counts.tracked) segs += '<span class="seg seg-ok" style="flex:' + counts.tracked + ' 0 0"></span>';
+      if (counts.candidate) segs += '<span class="seg seg-edit" style="flex:' + counts.candidate + ' 0 0"></span>';
+      if (counts.unknown) segs += '<span class="seg seg-unk" style="flex:' + counts.unknown + ' 0 0"></span>';
+      els.ratio.innerHTML =
+        '<div class="ratio" role="img" aria-label="' + esc(counts.tracked + ' tracked, ' + counts.candidate + ' candidates for local review, ' + counts.unknown + ' unknown, out of ' + total + ' repositories') + '">' + segs + '</div>' +
+        '<p class="ratio-legend">' +
+          '<span><i style="background:var(--ok)"></i>' + counts.tracked + ' tracked</span>' +
+          '<span><i style="background:var(--edit)"></i>' + counts.candidate + ' candidates</span>' +
+          '<span><i style="background:var(--unk)"></i>' + counts.unknown + ' unknown</span>' +
+        '</p>';
+    } else {
+      els.ratio.innerHTML = '';
+    }
+
+    var rl = state.rateLimit;
+    var text, warn = false;
+    if (state.source === 'sample-fixture') {
+      text = 'Rate limit: not applicable \u2014 the sample data made no request.';
+    } else if (!rl.known) {
+      text = 'Rate limit: GitHub did not report it in a readable response header, so the remaining budget is unknown.';
+    } else if (rl.remaining === 0) {
+      text = 'Rate limit (unauthenticated): 0 of ' + rl.limit + ' remaining. Resets at ' + (fmtClock(rl.resetAt) || 'the next hour') + '. Further requests will fail until then.';
+      warn = true;
+    } else {
+      text = 'Rate limit (unauthenticated): ' + rl.remaining + ' of ' + rl.limit + ' remaining' +
+        (rl.resetAt ? '. Resets at ' + fmtClock(rl.resetAt) : '') + '.';
+    }
+    els.rateline.textContent = text;
+    els.rateline.classList.toggle('warn', warn);
+
+    var bits = [];
+    if (state.source === 'sample-fixture') {
+      bits.push('Sample data: a baked-in fixture, no network request was made, so nothing here is live data.');
+    } else {
+      bits.push('Pages fetched: ' + state.pagesFetched + ' of up to ' + MAX_PAGES + ' (100 repositories each).');
+      if (typeof state.expectedTotal === 'number') {
+        bits.push('GitHub reports ' + state.expectedTotal + ' public repositories for this account.');
+      }
+    }
+    if (state.truncated) {
+      bits.push('Only the first ' + MAX_REPOS + ' owned repositories were examined. Repositories past that are not classified here at all \u2014 not examined is not the same as unknown.');
+    } else if (state.classified.length && typeof state.expectedTotal === 'number' && state.expectedTotal > state.classified.length) {
+      bits.push((state.expectedTotal - state.classified.length) + ' public repositories were not returned by the requests made; they are not examined here at all \u2014 not examined is not the same as unknown.');
+    }
+    bits.push('Fork parents count as visible only when they appear in the fetched pages.');
+    var forkCount = 0;
+    var forkWithParent = 0;
+    state.repos.forEach(function (r) {
+      if (r && r.fork === true) {
+        forkCount += 1;
+        if (r.parent && typeof r.parent.full_name === 'string') forkWithParent += 1;
+      }
+    });
+    if (forkCount && forkWithParent === 0) {
+      bits.push('The repository list endpoint returns no parent metadata, so none of the ' + forkCount + ' forks could have its upstream compared against this list; each is classified from the fork flag alone.');
+    } else if (forkCount && forkWithParent < forkCount) {
+      bits.push((forkCount - forkWithParent) + ' of ' + forkCount + ' forks came back without parent metadata, so their upstream could not be compared against this list.');
+    }
+    els.coverage.textContent = bits.join(' ');
+  }
+
+  function renderPanels() {
+    var groups = { tracked: [], candidate: [], unknown: [] };
+    state.classified.forEach(function (row) { groups[row.state].push(row); });
+
+    var needle = state.filter.trim().toLowerCase();
+    function visible(rows) {
+      if (!needle) return rows;
+      return rows.filter(function (row) { return row.repo.name.toLowerCase().indexOf(needle) !== -1; });
+    }
+
+    var tracked = sortRows(visible(groups.tracked));
+    var cands = sortRows(visible(groups.candidate));
+    var unknown = sortRows(visible(groups.unknown));
+
+    els.pTracked.innerHTML = panelHtml({
+      kind: 'tracked',
+      cls: 'p-tracked',
+      title: 'Would be tracked',
+      countWord: 'tracked',
+      total: groups.tracked.length,
+      rows: tracked,
+      empty: 'No repository in this run would be tracked.',
+      note: 'RepoTidy keeps these and records their upstream recipe locally.'
+    });
+
+    var unfetchedUpstream = groups.candidate.filter(function (row) {
+      return row.code === 'fork-upstream-unfetched';
+    }).length;
+
+    els.pCand.innerHTML = panelHtml({
+      kind: 'candidate',
+      cls: 'p-cand',
+      title: 'Deletion candidates (preview only)',
+      countWord: 'candidates',
+      total: groups.candidate.length,
+      rows: cands,
+      empty: 'No repository in this run is a deletion candidate.',
+      note: 'A candidate for local review, not a decision. RepoTidy never deletes automatically in any milestone; a deletion needs local Git evidence and an explicit owner approval.' +
+        (unfetchedUpstream
+          ? ' ' + unfetchedUpstream + ' of these forks came back without parent metadata, so their upstream could not be compared against this list.'
+          : '')
+    });
+
+    els.pUnknown.innerHTML = panelHtml({
+      kind: 'unknown',
+      cls: 'p-unknown',
+      title: 'Unknown \u2014 evidence missing',
+      countWord: 'unknown',
+      total: groups.unknown.length,
+      rows: unknown,
+      empty: 'No repository in this run is unknown.',
+      note: 'Unknown is never absence. Each row names what the response could not settle.'
+    });
+  }
+
+  function renderProblems() {
+    if (!state.failures.length) { els.problems.innerHTML = ''; return; }
+    var items = state.failures.map(function (f) {
+      return '<li>' + describeFailure(f) + '</li>';
+    }).join('');
+    var kept = state.classified.length
+      ? 'Rows that had already arrived are kept below: ' + state.classified.length + ' repositories were classified before the failure.'
+      : 'No repository row had arrived yet, so there is nothing to classify.';
+    els.problems.innerHTML = '<section class="panel problems" aria-labelledby="h-problems">' +
+      '<header><h2 id="h-problems">Problems in this run</h2>' +
+      '<p class="count"><strong>' + state.failures.length + '</strong> failed request' + (state.failures.length === 1 ? '' : 's') + '</p></header>' +
+      '<div style="padding:12px 14px 14px"><ol>' + items + '</ol><p class="kept">' + esc(kept) + '</p></div>' +
+      '</section>';
+  }
+
+  function buildJson() {
+    var counts = { tracked: 0, candidate: 0, unknown: 0 };
+    state.classified.forEach(function (row) { counts[row.state] += 1; });
+
+    var repositories = state.classified.map(function (row) {
+      var r = row.repo;
+      return {
+        name: r.name,
+        fullName: r.full_name || null,
+        htmlUrl: r.html_url || null,
+        private: r.private === true,
+        fork: r.fork === true,
+        archived: r.archived === true,
+        state: row.state,
+        stateLabel: STATE_LABEL[row.state],
+        reasonCode: row.code,
+        reason: row.reason,
+        missingEvidence: row.missing,
+        observed: {
+          pushedAt: r.pushed_at || null,
+          stars: typeof r.stargazers_count === 'number' ? r.stargazers_count : null,
+          defaultBranch: r.default_branch || null,
+          language: r.language || null,
+          sizeKb: typeof r.size === 'number' ? r.size : null,
+          parentFullName: row.evidence.parentFullName,
+          parentIsFork: row.evidence.parentIsFork,
+          sourceFullName: row.evidence.sourceFullName,
+          parentVisibleInFetchedList: row.evidence.parentVisibleInList,
+          forkOfFork: row.evidence.forkOfFork
+        }
+      };
+    });
+
+    return {
+      tool: 'RepoTidy Dry Run',
+      kind: 'retention-preview',
+      version: '1.0.0',
+      mode: 'dry-run',
+      deletesAnything: false,
+      requiresLocalGitEvidence: true,
+      requiresExplicitOwnerApproval: true,
+      generatedAt: state.startedAt || new Date().toISOString(),
+      username: state.username,
+      dataSource: state.source === 'sample-fixture' ? 'sample-fixture' : 'github-rest-api',
+      account: state.user ? {
+        login: state.user.login || null,
+        type: state.user.type || null,
+        htmlUrl: state.user.html_url || null,
+        publicRepos: typeof state.user.public_repos === 'number' ? state.user.public_repos : null
+      } : null,
+      coverage: {
+        endpoints: state.source === 'sample-fixture'
+          ? []
+          : [API + '/users/' + encodeURIComponent(state.username),
+             API + '/users/' + encodeURIComponent(state.username) + '/repos?per_page=100&page=N&type=owner'],
+        pagesRequested: state.pagesRequested,
+        pagesFetched: state.pagesFetched,
+        perPage: PER_PAGE,
+        maxRepos: MAX_REPOS,
+        repositoriesReturned: state.repos.length,
+        truncated: state.truncated,
+        parentVisibilityJudgedAgainst: 'fetched pages only'
+      },
+      rateLimit: state.source === 'sample-fixture'
+        ? { known: false, applicable: false, note: 'Sample data: no request was made.' }
+        : {
+            known: state.rateLimit.known === true,
+            limit: state.rateLimit.known ? state.rateLimit.limit : null,
+            remaining: state.rateLimit.known ? state.rateLimit.remaining : null,
+            resetAt: state.rateLimit.known ? state.rateLimit.resetAt : null,
+            exceeded: state.rateLimit.known === true && state.rateLimit.remaining === 0
+          },
+      summary: {
+        total: state.classified.length,
+        tracked: counts.tracked,
+        candidates: counts.candidate,
+        unknown: counts.unknown
+      },
+      repositories: repositories,
+      unknowns: state.classified.filter(function (row) { return row.state === 'unknown'; }).map(function (row) {
+        return { name: row.repo.name, reasonCode: row.code, reason: row.reason };
+      }),
+      candidates: state.classified.filter(function (row) { return row.state === 'candidate'; }).map(function (row) {
+        return { name: row.repo.name, reasonCode: row.code, missingEvidence: row.missing };
+      }),
+      failures: state.failures.map(function (f) {
+        return {
+          request: f.url || null,
+          status: f.status || 0,
+          kind: f.kind || 'unknown',
+          message: (f.data && f.data.message) || f.message || null
+        };
+      }),
+      notes: [
+        'Dry run. Nothing was deleted; this page has no authority to delete anything.',
+        'Public data only, no token. Rate limits are GitHub unauthenticated limits.',
+        'RepoTidy never deletes automatically in any milestone. A deletion decision requires local Git evidence plus an explicit owner approval.',
+        'A deletion candidate is a candidate for local review, not a decision.',
+        'Unknown is never absence: it means the evidence is missing, not that the repository is unused.'
+      ].concat(
+        state.classified.some(function (row) { return row.code === 'fork-upstream-unfetched'; })
+          ? ['The repository list endpoint returns no parent object, so forks without parent metadata are candidates whose upstream was not compared against the list; local review settles both the upstream and the unique work.']
+          : []
+      )
+    };
+  }
+
+  function render() {
+    if (!state.source) return;
+    classifyAll();
+    state.json = buildJson();
+    els.idle.hidden = true;
+    els.results.hidden = false;
+    renderSummary();
+    renderPanels();
+    renderProblems();
+  }
+
+  /* ---------- run ---------- */
+
+  function resetRun() {
+    state.source = null;
+    state.repos = [];
+    state.classified = [];
+    state.pagesFetched = 0;
+    state.pagesRequested = 0;
+    state.expectedTotal = null;
+    state.truncated = false;
+    state.rateLimit = { known: false };
+    state.failures = [];
+    state.json = null;
+    state.startedAt = null;
+    state.filter = '';
+    state.sort = 'name-asc';
+    state.expandedPanels = { tracked: false, candidate: false, unknown: false };
+    els.filter.value = '';
+    els.sort.value = 'name-asc';
+    els.copyStatus.textContent = '';
+    els.results.hidden = true;
+    els.idle.hidden = false;
+    els.account.innerHTML = '';
+    els.stats.innerHTML = '';
+    els.ratio.innerHTML = '';
+    els.rateline.textContent = '';
+    els.coverage.textContent = '';
+    els.runWhen.textContent = '';
+    els.pTracked.innerHTML = '';
+    els.pCand.innerHTML = '';
+    els.pUnknown.innerHTML = '';
+    els.problems.innerHTML = '';
+    els.jsonOut.innerHTML = '';
+    els.jsonOut.hidden = true;
+    els.progress.hidden = true;
+  }
+
+  function setRunning(on) {
+    state.running = on;
+    els.runBtn.disabled = on;
+    els.sampleBtn.disabled = on;
+    els.progress.hidden = !on;
+    els.results.setAttribute('aria-busy', on ? 'true' : 'false');
+  }
+
+  function finishSummary() {
+    var counts = { tracked: 0, candidate: 0, unknown: 0 };
+    state.classified.forEach(function (row) { counts[row.state] += 1; });
+    var base = state.classified.length + ' repositories examined: ' +
+      counts.tracked + ' tracked, ' + counts.candidate + ' candidate' + (counts.candidate === 1 ? '' : 's') +
+      ' for local review, ' + counts.unknown + ' unknown.';
+    if (state.failures.length) {
+      setStatus(base + ' ' + state.failures.length + ' request' + (state.failures.length === 1 ? '' : 's') + ' failed \u2014 see the problems panel.');
+    } else {
+      setStatus(base + ' Nothing was deleted: this was a dry run.');
+    }
+  }
+
+  function runFromApi(username) {
+    var id = ++state.runId;
+    resetRun();
+    state.source = 'api';
+    state.username = username;
+    state.startedAt = new Date().toISOString();
+    setRunning(true);
+    showInputError('');
+
+    var encoded = encodeURIComponent(username);
+    state.pagesRequested = 1;
+    setStatus('Requesting ' + API + '/users/' + username + ' \u2026', true);
+
+    apiGet('/users/' + encoded).then(function (userRes) {
+      if (id !== state.runId) return null;
+      noteRate(userRes.rateLimit);
+      state.user = userRes.data && typeof userRes.data === 'object' ? userRes.data : null;
+      if (state.user && typeof state.user.public_repos === 'number') state.expectedTotal = state.user.public_repos;
+      return fetchPages(id, encoded);
+    }).catch(function (err) {
+      if (id !== state.runId) return;
+      noteRate(err && err.rateLimit);
+      if (err && err.kind === 'notfound') {
+        state.failures.push(err);
+        state.source = 'api';
+        state.username = username;
+        setStatus('No such user: GitHub has no account named \u201c' + username + '\u201d. Nothing was changed.');
+        render();
+        setRunning(false);
+        return;
+      }
+      if (err && err.kind) {
+        state.failures.push(err);
+        setStatus('The first request failed. Nothing was changed.');
+        render();
+        setRunning(false);
+        return;
+      }
+      state.failures.push({
+        kind: 'unknown',
+        url: API + '/users/' + encoded,
+        status: 0,
+        message: (err && err.message) ? String(err.message) : 'unexpected error'
+      });
+      setStatus('The run stopped on an unexpected error. Nothing was changed.');
+      render();
+      setRunning(false);
+    });
+  }
+
+  function fetchPages(id, encoded) {
+    var page = 1;
+
+    function nextPage() {
+      if (id !== state.runId) return Promise.resolve();
+      if (page > MAX_PAGES) return Promise.resolve();
+      setStatus('Requesting repositories, page ' + page + ' of up to ' + MAX_PAGES + ' \u2026', true);
+      state.pagesRequested += 1;
+
+      return apiGet('/users/' + encoded + '/repos?per_page=' + PER_PAGE + '&page=' + page + '&type=owner').then(function (res) {
+        if (id !== state.runId) return;
+        noteRate(res.rateLimit);
+        var items = Array.isArray(res.data) ? res.data : [];
+        state.repos = state.repos.concat(items);
+        state.pagesFetched = page;
+        render();
+        if (items.length < PER_PAGE) {
+          finishRun();
+          return;
+        }
+        if (state.repos.length >= MAX_REPOS) {
+          state.truncated = typeof state.expectedTotal !== 'number' || state.expectedTotal > state.repos.length;
+          finishRun();
+          return;
+        }
+        page += 1;
+        return nextPage();
+      }).catch(function (err) {
+        if (id !== state.runId) return;
+        noteRate(err && err.rateLimit);
+        state.failures.push({
+          kind: (err && err.kind) || 'unknown',
+          url: (err && err.url) || (API + '/users/' + encoded + '/repos?per_page=' + PER_PAGE + '&page=' + page + '&type=owner'),
+          status: (err && err.status) || 0,
+          data: err && err.data,
+          message: err && err.message,
+          rateLimit: err && err.rateLimit,
+          retryAfter: err && err.retryAfter
+        });
+        finishRun();
+      });
+    }
+
+    return nextPage();
+  }
+
+  function finishRun() {
+    render();
+    finishSummary();
+    setRunning(false);
+  }
+
+  function runFromFixture() {
+    ++state.runId;
+    resetRun();
+    state.source = 'sample-fixture';
+    state.username = SAMPLE.login;
+    state.startedAt = new Date().toISOString();
+    els.input.value = SAMPLE.login;
+    showInputError('');
+    setRunning(true);
+    setStatus('Loading the baked-in sample data \u2026', true);
+
+    setTimeout(function () {
+      state.user = SAMPLE.user;
+      state.repos = SAMPLE.repos.slice();
+      state.pagesFetched = 0;
+      state.pagesRequested = 0;
+      state.expectedTotal = SAMPLE.repos.length;
+      state.truncated = false;
+      state.rateLimit = { known: false, reason: 'sample data' };
+      render();
+      var counts = { tracked: 0, candidate: 0, unknown: 0 };
+      state.classified.forEach(function (row) { counts[row.state] += 1; });
+      setStatus('Sample data loaded: ' + state.classified.length + ' repositories, ' + counts.tracked + ' tracked, ' + counts.candidate + ' candidate for local review, ' + counts.unknown + ' unknown. No network request was made.');
+      setRunning(false);
+    }, 120);
+  }
+
+  /* ---------- sample fixture ---------- */
+
+  var SAMPLE = (function () {
+    function repo(o) {
+      var full = 'sample-user/' + o.name;
+      var base = {
+        name: o.name,
+        full_name: full,
+        html_url: 'https://github.com/' + full,
+        owner: { login: 'sample-user', type: 'User' },
+        private: false,
+        fork: !!o.fork,
+        archived: !!o.archived,
+        disabled: false,
+        stargazers_count: typeof o.stars === 'number' ? o.stars : 0,
+        watchers_count: typeof o.stars === 'number' ? o.stars : 0,
+        forks_count: 0,
+        language: o.language || null,
+        size: typeof o.size === 'number' ? o.size : 0,
+        default_branch: 'main',
+        open_issues_count: 0,
+        created_at: o.created || '2023-01-04T09:10:00Z',
+        updated_at: o.pushed || '2024-01-04T09:10:00Z',
+        pushed_at: o.pushed || null
+      };
+      if (o.fork) {
+        if (o.parent) {
+          base.parent = {
+            full_name: o.parent,
+            fork: o.parentFork === true,
+            html_url: 'https://github.com/' + o.parent
+          };
+          base.source = {
+            full_name: o.source || o.parent,
+            html_url: 'https://github.com/' + (o.source || o.parent)
+          };
+        }
+      }
+      return base;
+    }
+
+    return {
+      login: 'sample-user',
+      user: {
+        login: 'sample-user',
+        type: 'User',
+        html_url: 'https://github.com/sample-user',
+        public_repos: 13
+      },
+      repos: [
+        repo({ name: 'repotidy', language: 'Rust', stars: 214, size: 1842, pushed: '2026-09-28T10:12:04Z', created: '2024-02-02T08:00:00Z' }),
+        repo({ name: 'repotidy-ledger', language: 'Rust', stars: 37, size: 640, pushed: '2026-08-14T18:44:51Z' }),
+        repo({ name: 'repotidy-docs', language: 'Markdown', stars: 12, size: 210, pushed: '2026-09-01T07:03:12Z' }),
+        repo({ name: 'repotidy-docs-mirror', fork: true, parent: 'sample-user/repotidy-docs', parentFork: false, stars: 2, size: 210, pushed: '2026-09-01T07:09:40Z' }),
+        repo({ name: 'dotfiles', language: 'Shell', stars: 6, size: 88, pushed: '2026-07-02T21:15:00Z' }),
+        repo({ name: 'notes', language: null, stars: 0, size: 14, pushed: '2024-02-11T12:00:00Z' }),
+        repo({ name: 'tokio', fork: true, parent: 'tokio-rs/tokio', parentFork: false, language: 'Rust', stars: 3, size: 5120, pushed: '2025-11-04T09:31:22Z' }),
+        repo({ name: 'ripgrep-mirror', fork: true, parent: 'BurntSushi/ripgrep', parentFork: false, language: 'Rust', stars: 1, size: 3020, pushed: '2025-03-18T16:02:00Z' }),
+        repo({ name: 'serde-experiment', fork: true, parent: 'serde-rs/serde', parentFork: false, language: 'Rust', stars: 0, size: 780, pushed: '2024-12-01T11:20:00Z' }),
+        repo({ name: 'fork-of-fork-demo', fork: true, parent: 'someone/ripgrep-fork', parentFork: true, source: 'BurntSushi/ripgrep', language: 'Rust', stars: 0, size: 3004, pushed: '2025-01-09T10:00:00Z' }),
+        repo({ name: 'old-experiment', fork: true, archived: true, parent: 'some-org/old-thing', parentFork: false, language: 'C', stars: 4, size: 96, pushed: '2021-05-05T13:45:00Z' }),
+        repo({ name: 'weird-fork', fork: true, language: 'JavaScript', stars: 0, size: 42, pushed: '2025-06-30T08:12:00Z' }),
+        repo({ name: 'archived-port', archived: true, language: 'C', stars: 9, size: 120, pushed: '2019-11-20T19:00:00Z' })
+      ]
+    };
+  })();
+
+  /* ---------- events ---------- */
+
+  els.form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (state.running) return;
+    var raw = els.input.value || '';
+    var username = raw.trim().replace(/^@+/, '');
+    if (!username) {
+      showInputError('Enter a GitHub username first.');
+      els.input.focus();
+      return;
+    }
+    if (!/^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(username)) {
+      showInputError('That is not a valid GitHub username. Use letters, digits and single hyphens, up to 39 characters.');
+      els.input.focus();
+      return;
+    }
+    runFromApi(username);
+  });
+
+  els.input.addEventListener('input', function () {
+    if (!els.inputError.hidden) showInputError('');
+  });
+
+  els.sampleBtn.addEventListener('click', function () {
+    if (state.running) return;
+    runFromFixture();
+  });
+
+  els.filter.addEventListener('input', function () {
+    state.filter = els.filter.value || '';
+    if (!state.source) return;
+    renderPanels();
+  });
+
+  els.sort.addEventListener('change', function () {
+    state.sort = els.sort.value || 'name-asc';
+    if (!state.source) return;
+    renderPanels();
+  });
+
+  document.addEventListener('click', function (e) {
+    var more = e.target.closest ? e.target.closest('[data-expand]') : null;
+    if (more) {
+      var kind = more.getAttribute('data-expand');
+      state.expandedPanels[kind] = !state.expandedPanels[kind];
+      renderPanels();
+      var again = document.querySelector('[data-expand="' + kind + '"]');
+      if (again && again.focus) again.focus();
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest('[data-toggle]') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-toggle');
+    var row = document.getElementById(id);
+    if (!row) return;
+    var open = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+    row.hidden = open;
+  });
+
+  function jsonText() {
+    return state.json ? JSON.stringify(state.json, null, 2) : '';
+  }
+
+  function exportName() {
+    var stamp = new Date().toISOString().replace(/[:.]/g, '-');
+    return 'repotidy-dry-run_' + (state.username || 'account') + '_' + stamp + '.json';
+  }
+
+  function showJsonPanel(text, name) {
+    els.jsonOut.hidden = false;
+    els.jsonOut.innerHTML = '<section class="panel" aria-labelledby="h-json">' +
+      '<header><h2 id="h-json">JSON export</h2><p class="count">' + esc(name) + '</p></header>' +
+      '<div style="padding:12px 14px 16px">' +
+      '<p class="hint" style="margin:0 0 8px">Read-only. Select the text and copy it, or use Copy JSON above.</p>' +
+      '<textarea id="json-text" readonly rows="14" spellcheck="false" aria-label="Classification JSON"></textarea>' +
+      '</div></section>';
+    var ta = document.getElementById('json-text');
+    if (ta) ta.value = text;
+    els.jsonOut.scrollIntoView({ block: 'start' });
+  }
+
+  els.download.addEventListener('click', function () {
+    var text = jsonText();
+    if (!text) return;
+    var name = exportName();
+
+    function inline(reason) {
+      showJsonPanel(text, name);
+      els.copyStatus.textContent = reason;
+    }
+
+    if (typeof window.showSaveFilePicker === 'function') {
+      window.showSaveFilePicker({
+        suggestedName: name,
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }]
+      }).then(function (handle) {
+        return handle.createWritable().then(function (w) {
+          return w.write(text).then(function () { return w.close(); });
+        });
+      }).then(function () {
+        els.copyStatus.textContent = 'Saved ' + name + '.';
+      }, function (err) {
+        if (err && err.name === 'AbortError') { els.copyStatus.textContent = 'Save cancelled.'; return; }
+        inline('This browser would not open a save dialog, so the JSON is shown below.');
+      });
+      return;
+    }
+
+    var file = null;
+    try { file = new File([text], name, { type: 'application/json' }); } catch (e) { file = null; }
+
+    var canShareFile = false;
+    try {
+      canShareFile = !!(file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+    } catch (e) {
+      canShareFile = false;
+    }
+
+    if (canShareFile) {
+      els.copyStatus.textContent = 'Opening the share sheet \u2014 choose Save to Files to keep the JSON.';
+      navigator.share({ files: [file], title: 'RepoTidy dry run \u2014 ' + state.username }).then(function () {
+        els.copyStatus.textContent = 'Shared. Choose Save to Files to keep the JSON.';
+      }, function (err) {
+        if (err && err.name === 'AbortError') { els.copyStatus.textContent = 'Export cancelled.'; return; }
+        inline('This browser would not share the file, so the JSON is shown below.');
+      });
+      return;
+    }
+
+    inline('This browser cannot save the file directly, so the JSON is shown below. Use Copy JSON, or Share \u203a Save to Files.');
+  });
+
+  els.copy.addEventListener('click', function () {
+    var text = jsonText();
+    if (!text) return;
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', 'readonly');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.select();
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      els.copyStatus.textContent = ok
+        ? 'Copied the classification JSON to the clipboard.'
+        : 'This browser would not let the page copy. Use Download JSON instead.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        els.copyStatus.textContent = 'Copied the classification JSON to the clipboard.';
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
+})();
+</script>
+</body>
+</html>
