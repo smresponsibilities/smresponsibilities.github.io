@@ -136,7 +136,11 @@ assert.equal(separatelyApp.url,origin+'/separately/');
 assert.match(separatelyApp.operatingSystem,/Windows and macOS \(experimental\)/);
 assert.match(separately,/App support and taskbar grouping still need verification/);
 assert.match(separately,/A successful preview is not proof/);
-assert.match(separately,/separately run vscode work --dry-run/);
+assert.match(
+  separately,
+  /<pre\b[^>]*\bclass="launch-commands"[^>]*><code\b[^>]*>separately list\nseparately add vscode work\nseparately run vscode work --dry-run<\/code><\/pre>/,
+  'Separately keeps three copyable command lines in a scoped preformatted code block',
+);
 assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/blob\/main\/docs\/testing\.md"/);
 assert.match(separately,/Microsoft Teams is marked unsupported/);
 const separatelyMap = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).find(row=>row.includes('<loc>'+origin+'/separately/</loc>'));

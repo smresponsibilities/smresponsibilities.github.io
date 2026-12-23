@@ -42,9 +42,7 @@ const structuredData = {
 
   <h2>Check the launch before opening the app</h2>
   <p>List the available recipes, create a disposable profile, then preview the launch. Creating a profile writes local configuration; the dry run does not start the app. Read the planned profile path and arguments before using a real account.</p>
-  <pre>separately list
-separately add vscode work
-separately run vscode work --dry-run</pre>
+  <pre class="launch-commands"><code>{'separately list\nseparately add vscode work\nseparately run vscode work --dry-run'}</code></pre>
   <p>See the <a href={source + '#install-from-source'}>source-install instructions</a> and <a href={source + '/blob/main/docs/testing.md'}>verification levels</a>. A successful preview is not proof that an app opened an independent login.</p>
 
   <h2>Per-OS status</h2>
@@ -59,3 +57,15 @@ separately run vscode work --dry-run</pre>
   <h2>Limits</h2>
   <p>Separately is not a security sandbox. It does not make it safe to run untrusted software or claim compatibility on every operating system. Use the upstream testing notes to distinguish a dry-run, an automated fixture and an independently verified install.</p>
 </EditorialShell>
+
+<style>
+  .launch-commands {
+    max-inline-size: 100%;
+    white-space: break-spaces;
+    overflow-wrap: anywhere;
+  }
+
+  .launch-commands code {
+    font: inherit;
+  }
+</style>
