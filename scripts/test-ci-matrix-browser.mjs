@@ -55,6 +55,14 @@ try {
     await page.keyboard.press('Tab'); await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.querySelector('#finish').textContent==='14');
     assert.equal(await page.locator('#total').textContent(),'32');
+    if(width===360){
+      const over='Linux: 1'.padEnd(4096,' ')+'\nWindows: 20';
+      await jobs.fill(''); await jobs.focus(); await page.keyboard.insertText(over);
+      await page.getByRole('button',{name:'Calculate schedule'}).click();
+      assert.equal(await page.locator('#plan-output').isVisible(),false,'must not calculate a clipped list');
+      assert.equal(await page.locator('#feedback').textContent(),'Use at most 4,096 characters for the job list.');
+      assert.equal(await jobs.inputValue(),over,'retain the whole list for correction');
+    }
     await jobs.fill('invalid');
     await page.getByRole('button',{name:'Calculate schedule'}).click();
     assert.match(await page.locator('#feedback').textContent(), /Job 1/);

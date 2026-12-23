@@ -21,8 +21,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [
     <p>Use test or build time <em>after</em> setup. If you copy whole job durations, set setup to 0 to avoid counting it twice. The planner runs in your browser. It does not upload or save your inputs.</p>
     <form id="matrix-form" hidden>
       <label for="jobs">Jobs in queue order</label>
-      <span id="jobs-help">One per line: name, colon, minutes. Up to 32 jobs; tenths of a minute are OK.</span>
-      <textarea id="jobs" rows="4" maxlength="4096" aria-describedby="jobs-help">{example}</textarea>
+      <span id="jobs-help">One per line: name, colon, minutes. Up to 32 jobs and 4,096 characters in total; tenths of a minute are OK.</span>
+      <textarea id="jobs" rows="4" aria-describedby="jobs-help">{example}</textarea>
       <div class="fields">
         <label>Setup per job (minutes)<input id="setup" type="number" inputmode="decimal" min="0" max="1440" step=".1" value="2" required /></label>
         <label>Parallel slots<input id="slots" type="number" inputmode="numeric" min="1" max="32" step="1" value="2" required /></label>
