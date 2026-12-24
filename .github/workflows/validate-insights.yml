@@ -5,11 +5,15 @@ on:
       - 'scripts/collect-repository-traffic.py'
       - 'public/insights/index.html'
       - '.github/workflows/*insights*.yml'
+      - 'tests/test_*insights*.py'
+      - 'tests/test_insights_dashboard.mjs'
   push:
     branches: [main]
     paths:
       - 'scripts/collect-repository-traffic.py'
       - 'public/insights/index.html'
+      - 'tests/test_*insights*.py'
+      - 'tests/test_insights_dashboard.mjs'
 permissions:
   contents: read
 jobs:
@@ -29,3 +33,65 @@ jobs:
           Path("/tmp/insights.js").write_text(html.split("<script>", 1)[1].split("</script>", 1)[0])
           PY
           node --check /tmp/insights.js
+      - name: Python Insights regressions
+        run: python3 -m unittest discover -s tests -p 'test_*insights*.py' -v
+      - name: Node Insights regressions
+        run: node --test tests/test_insights_dashboard.mjs
+
+      - name: Install headless Chromium
+        run: |
+          npm ci --ignore-scripts
+          npx playwright-core install --with-deps chromium
+      - name: Insights Chromium smoke
+        run: |
+          python3 -m http.server 8765 --directory public >/tmp/insights-server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright-core';
+          const browser=await chromium.launch({headless:true});
+          const page=await browser.newPage({acceptDownloads:true});
+          const errors=[];
+          page.on('console',m=>{if(m.type()==='error'&&!/^Failed to load resource: the server responded with a status of 409 \(Conflict\)$/.test(m.text()))errors.push(m.text())});
+          page.on('pageerror',e=>errors.push(e.message));
+          await page.route('https://api.github.com/**',async route=>{
+            const url=new URL(route.request().url()),p=url.pathname;
+            const json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+            if(p.endsWith('/contributors'))return route.fulfill({status:204,body:''});
+            if(p.endsWith('/commits'))return json({message:'Git Repository is empty.'},409);
+            if(p.endsWith('/languages'))return json({});
+            if(p.endsWith('/actions/runs'))return json({workflow_runs:[]});
+            if(p.endsWith('/community/profile'))return json({health_percentage:0});
+            if(p==='/users/smresponsibilities/repos')return json([{name:'alwaysempty',full_name:'smresponsibilities/alwaysempty',html_url:'https://github.com/smresponsibilities/alwaysempty',description:'',stargazers_count:0,forks_count:0,open_issues_count:0}]);
+            if(p.endsWith('/alwaysempty'))return json({name:'alwaysempty',full_name:'smresponsibilities/alwaysempty',stargazers_count:0,forks_count:0,subscribers_count:0,open_issues_count:0,size:0,language:null,default_branch:'main',topics:[]});
+            return json([]);
+          });
+          for(let i=0;i<25;i++){try{const r=await page.goto('http://127.0.0.1:8765/insights/',{waitUntil:'domcontentloaded'});if(r?.ok())break;}catch{}await new Promise(r=>setTimeout(r,200));if(i===24)throw Error('HTTP server unavailable')}
+          await page.waitForFunction(()=>document.querySelector('#chart-views svg')&&document.querySelector('#chart-downloads svg'),{timeout:15000});
+          const snapshot=await page.evaluate(async()=>{const r=await fetch('/insights/traffic.json');if(!r.ok)throw Error('snapshot unavailable');return r.json()});
+          assert.equal(snapshot.repositories.diypets.releases.binary_downloads,703);
+          assert.equal(snapshot.repositories.diypets.releases.download_count,938);
+          assert.equal(snapshot.repositories.clickless.releases.binary_downloads,282);
+          assert.equal(snapshot.repositories.clickless.releases.download_count,343);
+          for(const [selector,klass] of [['#chart-views','bar'],['#chart-clones','clone'],['#chart-stars-history','bar'],['#chart-downloads','clone']]){
+            const count=await page.locator(selector+' svg rect.'+klass).evaluateAll(nodes=>nodes.filter(n=>Number(n.getAttribute('height')||n.getAttribute('width'))>0).length);
+            assert(count>0,selector+' has no positive bars');
+          }
+          assert.match(await page.locator('#chart-release-history').innerText(),/unavailable days/, 'legacy download history must remain unavailable, not fake zero or distributable counts');
+          const downloadText=await page.locator('#chart-downloads').innerText();
+          assert.match(downloadText,/diypets/i);assert.match(downloadText,/clickless/i);
+          const overview=await page.locator('#traffic-overview').innerText();
+          assert.match(overview,/distributable release downloads/i);assert.match(overview,/total release asset downloads/i);
+          const before=await page.locator('#chart-paths').innerText();
+          await page.locator('#hide-maintenance-paths').check();
+          const after=await page.locator('#chart-paths').innerText();
+          assert(!after.includes('[maintenance]'), 'maintenance paths remain visible');
+          assert.match(await page.locator('#chart-paths-note').innerText(),/paths hidden/);
+          await page.locator('#chart-export').click();
+          assert.match(await page.locator('#chart-export-status').innerText(),/CSV generated/);
+          await page.evaluate(()=>globalThis.__INSIGHTS_API__.showRepo('smresponsibilities/alwaysempty'));
+          await page.waitForFunction(()=>document.querySelector('#repo-detail-grid')?.textContent.includes('Contributors'));
+          assert(!/contributors HTTP/.test(await page.locator('#repo-detail-status').innerText()));
+          assert.deepEqual(errors,[]);
+          console.log('INSIGHTS_PLAYWRIGHT_PASS: Chromium charts, taxonomy, maintenance, CSV, HTTP204, no browser errors');
+          await browser.close();
+          JS
