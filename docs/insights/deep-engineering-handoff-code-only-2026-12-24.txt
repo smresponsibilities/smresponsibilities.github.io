@@ -1,0 +1,682 @@
+GITHUB INSIGHTS — ENGINEERING HANDOFF, DEEP AUDIT AND EXECUTION SPEC
+2026-12-24 | Repo: smresponsibilities/smresponsibilities.github.io | Branch: main
+Source snapshot: 2026-12-24T12:34:22.096056+00:00 | 65 public non-fork repositories | Collector errors: 0
+VERIFIED RUN: https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/51585992270 — completed success.
+Hotfix commits: 54900815, d9bb88ab, d9e40cf, 6e5580e1. Existing bundle 7346c48.
+This is CODE-ONLY + ACTIONABLE DATA SUMMARY, intentionally excluding ~600 KB raw traffic.json to avoid external-LLM ingestion truncation. Complete raw data: https://github.com/smresponsibilities/smresponsibilities.github.io/blob/main/public/insights/traffic.json
+
+MISSION / NON-NEGOTIABLES
+Actually implement fixes, add deterministic offline tests, run checks, review diff, commit to a focused branch/PR, verify exact-head CI, deploy, then compare live production JSON/UI. No cosmetic-only PR. Do not force-push, fabricate downloads, infer unique installs from download requests, count daily uniques as cross-day distinct users, or publish credentials/private repo data. Preserve old snapshots and provenance. No changes to Jobscraper repositories; read their public stats only. Distinguish verified current failures from historical CI sample percentages. Avoid changing other repos without separate explicit authorization and root-cause logs.
+
+PRIORITY P0-A — DOWNLOAD COUNTS CONSISTENCY
+CONFIRMED SOURCE BUG: Python lines 237–262 compute releases.download_count (all assets) and releases.binary_downloads (non-checksum), but release_download_history sample records only downloads=total_downloads. Dashboard lines ~97,101,120,138 use .downloads and .download_count as headline, so chart, cards and ranking contradict new binary count.
+Evidence: diypets latest binary 703 vs total 938; clickless 282 vs total 343 (snapshot). diypets includes 5 .skill downloads, so binary_downloads currently means distributable/non-verification assets, not exclusively executable binaries. Label accurately or implement three metrics: total_asset_downloads, distributable_downloads, platform_archive_downloads. Keep legacy download_count for compatibility. For every new daily release_download_history sample add binary_downloads, total_asset_downloads and optional platform_archive_downloads; preserve downloads as legacy. Do not retroactively rewrite historical points without asset-level snapshots: if historical per-asset counts were not saved, binary values must be null/unavailable. For today's existing entry replace on same date, never duplicate. Dashboard should prefer binary_downloads and fall back to null (not silently to inflated totals); legacy total shown separately with explanatory tooltip. Release history chart label and y-axis should match metric; CSV export too. Include test assets: .zip .tar.gz .deb .skill .sha256 .SHA512 .sig .asc SHA256SUMS.txt checksums.txt, nested filename oddities, missing names, zero counts. Decide policy for SBOM, source archives and .skill explicitly; avoid calling all non-checksum artifacts 'binaries'. Validate sums against asset list.
+
+PRIORITY P0-B — PRIVACY / RETAINED HISTORY
+CRITICAL CODE REVIEW: Python line 65 uses result=dict(existing) with comment 'Never drop historical repositories, even if renamed/deleted/private.' This can RETAIN A PREVIOUSLY PUBLIC REPOSITORY after it becomes private, deleted or transferred and keep its traffic/history in public JSON. A present-day 65/65 public sample does NOT prove future privacy safety. Fix publication policy: only current authenticated API owned non-fork PUBLIC repositories (check private=false and visibility=public explicitly); when absent from current listing, do not republish historical entries. Optionally keep private historical backups in nonpublic secured artifact if needed; never publish them. Ensure list-repos API pagination and token visibility limitations do not cause accidental silent deletion; if listing fails, abort before writing. Test public->private, public->deleted, renamed, fork transition, partial API response, token visibility regression. Assert public JSON contains no tokens, authorization headers, private repo names or sensitive URLs. Review fine-grained PAT scope; least privilege.
+
+PRIORITY P0-C — HTTP RETRY / ERROR HANDLING
+Current get(path) retries 429/500/502/503/504 using 2,5 seconds and catches ValueError. It does NOT honor Retry-After or X-RateLimit-Reset, and does NOT retry rate-limited 403; 204 body is interpreted as ValueError and retries three times. Implement injectable HTTP client/sleeper/clock for tests, classify 204 as an intentional no-content response, but normalize to [] only at endpoints where empty response is valid (contributors on zero-commit repo); distinguish missing data for traffic endpoints. For 403, retry only when headers/body indicate primary/secondary rate limiting, not arbitrary permission denial. Honor Retry-After numeric/date and reset epoch with bounded wait, jitter, retry caps, CI timeout budget. Do not log secrets, full auth headers, or raw error bodies containing credentials. Respect GitHub API pagination. Keep last good data on per-endpoint failures, mark stale_at / collected_at and error; fail if critical repository enumeration fails. Tests: 200 valid JSON, 200 empty/invalid, 204, 401, 403 forbidden, 403 secondary rate limit, 404, 409 empty git, 429, 500/502/503/504, timeout, connection reset, invalid type, max retry, no credential leak.
+
+PRIORITY P0-D — DAILY TRAFFIC INTEGRITY
+Python lines 81–94 merge by timestamp and take max(count,uniques) to preserve partial-day peaks. Keep no duplicate UTC buckets. GitHub may return differing final dates per repository; do not manufacture zero buckets for missing API dates. Audit why empty repos show trailing zero buckets through Dec 24 while active repos end Dec 22. Distinguish API-supplied zero vs synthetic zero. Never invent unavailable today/yesterday data; label incomplete dates; consider daily bucket finalization policy with 48-hour lag. Preserve historical observations; if GitHub retroactively corrects an older day downward, a simple max could overstate: document tradeoff or store provenance per observation. Test overlapping windows, gap, out-of-order, null/malformed dates, duplicate timestamps, late-arriving days, partial today, daylight savings irrelevant to UTC, no data, 14-day rolling summary vs 18-day merged history. Charts must render absent as gaps, not zero cliffs. Daily unique visitors cannot be summed as distinct multi-day users.
+
+PRIORITY P0-E — OFFLINE TEST SUITE AND CI GATES
+Refactor top-level collector into import-safe functions/main with injectable HTTP and fixtures. unittest or pytest without live PAT. Mock all network; deterministic clock. Cover every case above, history dedup for referrers/paths, same-day metadata/release sample replacement, repository filtering, download classifications, registry failure/stale fallback, push-race logic where feasible. Add workflow step before token check/collection: python -m unittest discover -s tests -p 'test_*insights*.py' -v (or chosen equivalent), py_compile, node --check extracted JS, JSON schema assertions. Add front-end DOM tests or pure JS test functions for download metric precedence, missing value rendering, maintenance toggle, CSV output, and escaping. Assert no private repositories in fixtures output. Fail CI on schema regressions, not on transient GitHub API outages.
+
+PRIORITY P1-A — MAINTENANCE PATH FILTER
+Dashboard Top Paths currently mixes actual discovery with maintenance visits. Add default-visible heuristic tag 'Maintenance / likely owner or CI' for /actions/, /graphs/, /edit/, /pulse, /compare/; toggle to hide tagged entries. Never assert identity of visitor (GitHub traffic API does not reveal that). Keep raw JSON unchanged. Show filtered/unfiltered counts, test exact matching and path normalization, encoded path segments, query strings, HTML escaping, mobile keyboard accessibility, persistent toggle only if appropriate. Ensure chart, detail cards and CSV are consistent.
+
+PRIORITY P1-B — CI HEALTH / DISTRIBUTION AUDIT (SEPARATE REPOS)
+Historical sample rates are NOT exact-head CI diagnoses. Flagged: homebrew-tap 0%, repotidy 13%, clickless ~16-17%, diypets-bucket 16.7%, separately 29%, omniscrobbler ~40%, smresponsibilities 41%. That's SEVEN names, not six; confirm each latest sample and workflow before acting. First check clickless, homebrew-tap, diypets-bucket, repotidy; inspect exact run/job/step/log, failure classification (test, build, secret, cancelled, skipped, runner/billing, release packaging). Record run URLs and SHA; only then propose narrow fixes in their own PRs. CI denominator should distinguish failure vs cancelled/skipped/neutral and per-workflow categories; show sample size and timestamp. Don't merge unrelated PRs or publish releases as part of Insights hotfix.
+
+PRIORITY P1-C — CRATES.IO VERSION AND ATTRIBUTION
+Current collector lines ~264+ hardcode diypets registry mapping only. Verify crate ownership and latest published version via official crates.io before adding Clickless workspace crates; match exact package identity (clickless-core, clickless-windows, clickless-macos, etc.) rather than assuming clickless binary crate. Display GitHub Releases and crates.io separately, never add them as unique users. Version drift is an operational alert, not permission to publish: release checklist, tests, owner access and explicit release approval needed. Preserve failed-registry snapshot with freshness warning. Document crate downloads metric semantics and version differences.
+
+PRIORITY P1-D — PRODUCTION / DEPLOY / GIT RACE
+Collector run 51585992270 passed and source JSON snapshot 12:34:22Z has zero API errors. Still independently fetch production https://shivammahajan.com/insights/ and /insights/traffic.json (cache bust) to confirm deployment timestamp, headers, and that cards/trends show corrected values. Workflow uses checkout@v4 and deploy dispatch via gh workflow run deploy.yml; verify deploy run success separately. Current git push retry: saves JSON to RUNNER_TEMP, fetches/reset --hard origin/main, recopies snapshot, commits, pushes up to 5 attempts. This prevents non-fast-forward failure but CAN overwrite newer traffic history if concurrent collector commits publish between collection and push; reconcile merge by timestamp with current remote JSON before retry, not just overwrite. Respect concurrent writer semantics and idempotence. Test two collectors racing and a manual code commit during collection. No force push. Note actions/checkout@v4 Node 20 deprecation warning is separate, upgrade action only after compatibility review.
+
+PRIORITY P2 — SIGNAL QUALITY, SCHEMA, PERFORMANCE
+Profile repo ~1.07 GB, portfolio repo ~394 MB, jobscraper_hourly ~154 MB, diypets ~50 MB as GitHub-reported size: investigate large blobs, generated history, Git LFS, release assets; do not rewrite git history casually. Profile repo 134,388 views / 313 uniques: bot or self-traffic plausible, unproven; investigate paths/referrers, ratio, CI activity. Clone counts often automated; never claim installs. Track 6-day daily-unique trend for diypets and clickless with sample size and UTC boundaries, but avoid overinterpreting short windows. Watchers field removed; if true subscribers required fetch proper endpoint with permission or omit. Total stars baseline needs live recalculation, not stale hardcoded 36. Add data freshness, partial errors, observed vs inferred labels, chart legends, accessible keyboard controls, mobile layout and export correctness.
+
+ACCEPTANCE CHECKLIST
+[ ] Fresh exact-head CI green (tests, syntax, schema, UI smoke)
+[ ] New collector run success, 65/65 or explain legitimate repo-count changes, 0 unexpected API errors
+[ ] Download summary, daily history, chart, CSV and repo detail agree on named metric
+[ ] diypets and clickless verification assets excluded; .skill explicitly classified
+[ ] No misleading historical backfill of binary totals
+[ ] Zero trailing dates never fabricated; unavailable rendered as missing
+[ ] API retry/backoff tests including 403/429 and 204/409 pass offline
+[ ] Public->private repository removal regression passes; public JSON contains no secrets
+[ ] Race retry preserves concurrent traffic history, does not overwrite fresher snapshots
+[ ] Maintenance path toggle and accessible UI tested
+[ ] Production dashboard and traffic.json reflect new snapshot, deploy verified
+[ ] Remaining separate-repo CI issues documented with exact failing run links
+
+REPRO / VALIDATION COMMANDS
+python3 -m py_compile scripts/collect-repository-traffic.py
+python3 -m unittest discover -s tests -p 'test_*insights*.py' -v
+node --check /tmp/insights-dashboard.js
+python3 - <<'PY'
+import json
+p=json.load(open('public/insights/traffic.json'))
+print(p['generated_at'],len(p['repositories']))
+for name in ('diypets','clickless'):
+ r=p['repositories'][name]
+ print(name,r['releases'].get('binary_downloads'),r['releases'].get('download_count'),r.get('release_download_history',[])[-1:])
+PY
+Run collector only with secret in GitHub Actions, never echo token. After success inspect GitHub Actions run, pushed commit, deployment run and production URL.
+
+65-REPO COMPACT AUDIT TABLE (TSV; NA means missing, not zero)
+name\tstars\tforks\t14d_views\t14d_uniques\tall_release_asset_downloads\tnon_verification_downloads\tCI_success_percent\tCI_sample_size\tAPI_errors
+1001daysofcode	0	0	0	0	0	0	NA	0	
+aiml1	0	0	0	0	0	0	NA	0	
+aimlclass	0	0	0	0	0	0	NA	0	
+alwaysempty	0	0	0	0	0	0	NA	0	
+androidmocks	0	0	6	2	0	0	71	100	
+apimethod	0	0	0	0	0	0	NA	0	
+awesome-chitkara-projects	4	2	399	83	0	0	82	100	
+awesome-indian-accessibility-tools	0	0	13	3	0	0	70	100	
+awesome-indian-browser-extensions	0	0	48	7	0	0	51	100	
+awesome-indian-desktop-apps	0	0	65	11	0	0	78	100	
+awesome-indian-developer-portfolios	0	0	109	20	0	0	73	100	
+awesome-indian-developer-resumes	0	0	12	3	0	0	68	97	
+awesome-indian-github-profiles	0	0	9	3	0	0	63	100	
+awesome-mouseless	0	0	7	3	0	0	71.2	66	
+awesome-underrated-indian-projects	1	0	156	20	0	0	92	100	
+bella	0	0	0	0	0	0	NA	0	
+classreact	0	0	0	0	0	0	NA	0	
+clickless	3	0	217	88	343	282	16.2	99	
+cline-auto-resume	0	0	3	3	0	0	73.1	52	
+diypets	13	1	402	137	938	703	68	100	
+diypets-bucket	0	0	8	8	0	0	16.7	6	
+Earlier	0	0	11	4	0	0	82	100	
+FEETODOWEBSITE	2	1	1	1	0	0	100	4	
+fertilizertypeapi	0	0	1	1	0	0	NA	0	
+flight-sun-tracker	4	0	2	1	0	0	NA	0	
+gaamehub	0	0	0	0	0	0	NA	0	
+Gamehub	0	0	0	0	0	0	100	2	
+git-commands	0	0	0	0	0	0	NA	0	
+governancetoken	0	0	0	0	0	0	NA	0	
+governor	0	0	0	0	0	0	NA	0	
+homebrew-diypets	0	0	0	0	0	0	NA	0	
+homebrew-tap	0	0	4	1	0	0	0	11	
+india-dev-billing-matrix	0	0	3	1	0	0	50	100	
+india-home-assistant	0	0	7	3	0	0	75	100	
+india-isp-networking-matrix	0	0	4	2	0	0	55	100	
+indianstyle100daysofcode	0	0	0	0	0	0	NA	0	
+Ingestion-Tool	0	0	2	2	0	0	NA	0	
+iphone-browser-use	0	0	3	3	0	0	82	100	
+jobscraper_hourly	0	0	61	51	0	0	92	100	
+kalp-task2	0	0	0	0	0	0	NA	0	
+kalp-task3	0	0	0	0	0	0	NA	0	
+krafts	0	0	0	0	0	0	NA	0	
+nextfirst	0	0	1	1	0	0	NA	0	
+NFTMINT	0	0	0	0	0	0	NA	0	
+no-such-thing-yet	0	0	4	1	0	0	78.1	32	
+omniscrobbler	1	0	91	26	0	0	39.8	98	
+peetal-data	0	0	1	1	0	0	81.8	11	
+Postie	0	0	4	2	0	0	100	6	
+productivity-caller-simulator	0	0	2	1	0	0	92.3	13	
+python	0	0	0	0	0	0	NA	0	
+QuizDeck	0	2	3	3	0	0	NA	0	
+Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314	0	0	0	0	0	0	NA	0	
+repotidy	0	0	45	3	0	0	13	100	
+sample	0	0	0	0	0	0	NA	0	
+scm	0	1	0	0	0	0	NA	0	
+scoop-bucket	0	0	2	2	0	0	NA	0	
+separately	0	0	25	9	0	0	29	100	
+sm-dex	0	0	1	1	0	0	NA	0	
+smresponsibilities	1	0	134388	313	0	0	41	100	
+smresponsibilities.github.io	4	0	357	14	0	0	74.7	99	
+Wordle	0	0	0	0	0	0	100	8	
+Xeno	1	0	0	0	0	0	NA	0	
+xeno1	1	0	0	0	0	0	NA	0	
+Xeno2	1	0	2	2	0	0	NA	0	
+YOUKNOWWHO	0	0	0	0	0	0	NA	0	
+
+================= FULL COLLECTOR SOURCE (AS FOUND ON MAIN) =================
+#!/usr/bin/env python3
+"""Collect GitHub owner traffic snapshots without exposing credentials."""
+import datetime as dt
+import http.client
+import json
+import os
+import time
+from pathlib import Path
+from urllib import error, request
+
+OWNER = "smresponsibilities"
+OUT = Path("public/insights/traffic.json")
+TOKEN = os.environ.get("INSIGHTS_TRAFFIC_TOKEN", "")
+if not TOKEN:
+    raise SystemExit("Missing INSIGHTS_TRAFFIC_TOKEN secret (fine-grained Administration: read)")
+def get(path):
+    req = request.Request("https://api.github.com" + path, headers={
+        "Authorization": "Bearer " + TOKEN,
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "sm-portfolio-traffic-collector"})
+    for attempt in range(3):
+        try:
+            with request.urlopen(req, timeout=25) as res:
+                payload = res.read()
+                if not payload.strip():
+                    raise ValueError("empty API response")
+                return json.loads(payload), None
+        except error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep((2, 5, 10)[attempt])
+                continue
+            return None, "HTTP " + str(exc.code)
+        except (error.URLError, http.client.RemoteDisconnected,
+                TimeoutError, ValueError, OSError) as exc:
+            if attempt == 2:
+                return None, type(exc).__name__
+            time.sleep((2, 5, 10)[attempt])
+    return None, "API retry limit reached"
+
+repos = []
+page = 1
+while True:
+    data, failure = get(f"/users/{OWNER}/repos?per_page=100&page={page}&type=owner")
+    if failure:
+        raise SystemExit("Could not list repositories: " + failure)
+    if not isinstance(data, list):
+        raise SystemExit("Unexpected repository list")
+    repos += [r for r in data if r.get("owner", {}).get("login", "").lower() == OWNER and not r.get("fork")]
+    if len(data) < 100:
+        break
+    page += 1
+    if page > 10:
+        raise SystemExit("Repository pagination exceeded safety bound")
+
+existing = {}
+if OUT.exists():
+    try:
+        existing = json.loads(OUT.read_text()).get("repositories", {})
+        if not isinstance(existing, dict):
+            raise ValueError("invalid repository history")
+    except (OSError, ValueError, AttributeError) as exc:
+        raise SystemExit("Refusing to overwrite unreadable historical traffic: " + str(exc))
+now = dt.datetime.now(dt.timezone.utc).isoformat()
+result = dict(existing)  # Never drop historical repositories, even if renamed/deleted/private.
+for r in repos:
+    name = r["name"]
+    old = existing.get(name, {})
+    entry = dict(old)
+    entry.update({"url": r["html_url"], "updated_at": now, "errors": {}})
+    for key, endpoint in (("views", "views"), ("clones", "clones"),
+                          ("referrers", "popular/referrers"), ("paths", "popular/paths")):
+        data, failure = get(f"/repos/{OWNER}/{name}/traffic/{endpoint}")
+        if failure:
+            entry["errors"][key] = failure
+            if key in ("views", "clones"):
+                entry[key] = old.get(key, {})
+            else:
+                entry[key] = old.get(key, [])
+            continue
+        if key in ("views", "clones"):
+            # Merge by UTC day: GitHub returns rolling 14-day counts.
+            # Today's value can be partial; retain the larger observed count.
+            history = {x["timestamp"]: x for x in old.get(key, {}).get("daily", [])
+                       if isinstance(x, dict) and "timestamp" in x}
+            for day in data.get(key, []):
+                stamp = day["timestamp"]
+                previous = history.get(stamp, {})
+                history[stamp] = {"timestamp": stamp,
+                                  "count": max(day.get("count", 0), previous.get("count", 0)),
+                                  "uniques": max(day.get("uniques", 0), previous.get("uniques", 0))}
+            entry[key] = {"last14_count": data.get("count"),
+                          "last14_uniques": data.get("uniques"),
+                          "daily": [history[k] for k in sorted(history)]}
+        else:
+            # Preserve each dated observation; these API endpoints expose only a current snapshot.
+            snapshots = old.get(key + "_history", [])
+            if not isinstance(snapshots, list):
+                snapshots = []
+            if not snapshots or snapshots[-1].get("data") != data:
+                snapshots.append({"captured_at": now, "data": data})
+            entry[key + "_history"] = snapshots
+            entry[key] = data
+    # Repository metadata from the same authenticated listing used for traffic.
+    # Store daily snapshots, not just the current stars/forks/issues values.
+    metadata = {
+        "stars": r.get("stargazers_count"),
+        "forks": r.get("forks_count"),
+        "open_issues_and_prs": r.get("open_issues_count"),
+        "size_kb": r.get("size"),
+        "language": r.get("language"),
+        "pushed_at": r.get("pushed_at"),
+        "created_at": r.get("created_at"),
+        "updated_at": r.get("updated_at"),
+        "archived": r.get("archived"),
+    }
+    entry["metadata"] = metadata
+    snapshots = old.get("metadata_history", [])
+    if not isinstance(snapshots, list):
+        snapshots = []
+    today = now[:10]
+    if not snapshots or snapshots[-1].get("date") != today:
+        snapshots.append({"date": today, **metadata})
+    else:
+        snapshots[-1] = {"date": today, **metadata}
+    entry["metadata_history"] = snapshots
+
+    # Record operational metrics, preserving prior values on API failure.
+    pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100")
+    if failure or not isinstance(pulls, list):
+        entry["errors"]["pulls"] = failure or "Unexpected pull response"
+        entry["open_pull_requests"] = old.get("open_pull_requests")
+    else:
+        count = len(pulls)
+        for p in range(2, 11):
+            if len(pulls) < 100:
+                break
+            pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100&page={p}")
+            if failure or not isinstance(pulls, list):
+                entry["errors"]["pulls"] = failure or "Unexpected pull response"
+                count = old.get("open_pull_requests")
+                break
+            count += len(pulls)
+        if count >= 1000:
+            entry["errors"]["pulls"] = "PR pagination limit reached; count unavailable"
+            count = old.get("open_pull_requests")
+        entry["open_pull_requests"] = count
+    runs, failure = get(f"/repos/{OWNER}/{name}/actions/runs?per_page=100")
+    if failure or not isinstance(runs, dict):
+        entry["errors"]["actions"] = failure or "Unexpected Actions response"
+        entry["ci"] = old.get("ci")
+    else:
+        completed = [x for x in runs.get("workflow_runs", []) if x.get("status") == "completed"]
+        successes = sum(x.get("conclusion") == "success" for x in completed)
+        entry["ci"] = {"sample_size": len(completed), "success_count": successes,
+                       "success_rate": round(100 * successes / len(completed), 1) if completed else None}
+    contributors, failure = get(f"/repos/{OWNER}/{name}/contributors?per_page=100")
+    # GitHub can return HTTP 200 with an empty body for empty repositories.
+    if failure == "ValueError" and r.get("size", 0) == 0:
+        contributors, failure = [], None
+    if failure or not isinstance(contributors, list):
+        entry["errors"]["contributors"] = failure or "Unexpected contributors response"
+        entry["contributors_sample"] = old.get("contributors_sample")
+    else:
+        entry["contributors_sample"] = {"count": len(contributors), "at_least": len(contributors) == 100}
+    operations = old.get("operational_history", [])
+    if not isinstance(operations, list):
+        operations = []
+    observation = {"date": today, "open_pull_requests": entry.get("open_pull_requests"),
+                   "ci": entry.get("ci"), "contributors_sample": entry.get("contributors_sample")}
+    if operations and operations[-1].get("date") == today:
+        operations[-1] = observation
+    else:
+        operations.append(observation)
+    entry["operational_history"] = operations
+
+    # Commit activity: daily count of commits on the default branch during
+    # GitHub's latest available 100-commit sample; never label it all-time.
+    default_branch = r.get("default_branch", "main")
+    commits, failure = get(
+        f"/repos/{OWNER}/{name}/commits?sha={default_branch}&per_page=100")
+    # GitHub returns 409 when a repository has no commits/default branch yet.
+    if failure == "HTTP 409" and r.get("size", 0) == 0:
+        commits, failure = [], None
+    if failure or not isinstance(commits, list):
+        entry["errors"]["commits"] = failure or "Unexpected commits response"
+        entry["commit_activity"] = old.get("commit_activity")
+    else:
+        by_day = {}
+        for commit in commits:
+            stamp = ((commit.get("commit") or {}).get("committer") or {}).get("date")
+            if stamp:
+                day = stamp[:10]
+                by_day[day] = by_day.get(day, 0) + 1
+        previous_days = (old.get("commit_activity") or {}).get("by_day", {})
+        merged_days = dict(previous_days) if isinstance(previous_days, dict) else {}
+        for day, count in by_day.items():
+            merged_days[day] = max(count, merged_days.get(day, 0))
+        entry["commit_activity"] = {
+            "sample_size": len(commits), "sample_limit": 100,
+            "by_day": merged_days,
+        }
+    # Package-registry counters are NOT inferred from clone counts.
+    # GitHub release assets are tracked separately above.
+
+
+    # Release assets are real download counters, not repository clones.
+    # Fetch all pages (up to 10) so historical releases are included.
+    releases = []
+    release_failure = None
+    for release_page in range(1, 11):
+        page_data, release_failure = get(
+            f"/repos/{OWNER}/{name}/releases?per_page=100&page={release_page}")
+        if release_failure or not isinstance(page_data, list):
+            release_failure = release_failure or "Unexpected releases response"
+            break
+        releases.extend(page_data)
+        if len(page_data) < 100:
+            break
+    if not release_failure and len(releases) == 1000:
+        release_failure = "Release pagination limit reached (1000); totals incomplete"
+    if release_failure:
+        entry["errors"]["releases"] = release_failure
+        entry["releases"] = old.get("releases", {})
+    else:
+        assets = {}
+        for release in releases:
+            for asset in release.get("assets", []):
+                asset_id = str(asset["id"])
+                assets[asset_id] = {
+                    "name": asset.get("name"),
+                    "release": release.get("tag_name"),
+                    "download_count": asset.get("download_count"),
+                    "created_at": asset.get("created_at"),
+                    "updated_at": asset.get("updated_at"),
+                }
+        total_downloads = sum(int(a.get("download_count") or 0) for a in assets.values())
+        verification_suffixes = (".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc")
+        binary_downloads = sum(
+            int(a.get("download_count") or 0) for a in assets.values()
+            if not str(a.get("name") or "").lower().endswith(verification_suffixes)
+            and "checksums" not in str(a.get("name") or "").lower()
+            and "sha256sums" not in str(a.get("name") or "").lower()
+            and "sha512sums" not in str(a.get("name") or "").lower()
+        )
+        entry["releases"] = {
+            "release_count": len(releases),
+            "asset_count": len(assets),
+            "download_count": total_downloads,
+            "binary_downloads": binary_downloads,
+            "assets": assets,
+        }
+        history = old.get("release_download_history", [])
+        if not isinstance(history, list):
+            history = []
+        sample = {"date": today, "downloads": total_downloads,
+                  "release_count": len(releases), "asset_count": len(assets)}
+        if not history or history[-1].get("date") != today:
+            history.append(sample)
+        else:
+            history[-1] = sample
+        entry["release_download_history"] = history
+
+    # Explicit registry mapping prevents falsely attributing similarly named packages.
+    if name.lower() == "diypets":
+        try:
+            req = request.Request("https://crates.io/api/v1/crates/diypets",
+                                  headers={"User-Agent": "portfolio-insights/1.0 (github.com/smresponsibilities)"})
+            with request.urlopen(req, timeout=15) as response:
+                crate = json.load(response)["crate"]
+            package = {"registry": "crates.io", "name": "diypets",
+                       "downloads": crate.get("downloads"),
+                       "recent_downloads": crate.get("recent_downloads")}
+            entry["package_downloads"] = package
+            snapshots = old.get("package_download_history", [])
+            if not isinstance(snapshots, list):
+                snapshots = []
+            sample = {"date": today, **package}
+            if snapshots and snapshots[-1].get("date") == today:
+                snapshots[-1] = sample
+            else:
+                snapshots.append(sample)
+            entry["package_download_history"] = snapshots
+        except (error.HTTPError, error.URLError, TimeoutError, ValueError, KeyError) as exc:
+            entry["errors"]["crates.io"] = type(exc).__name__
+            entry["package_downloads"] = old.get("package_downloads")
+    result[name] = entry
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps({"generated_at": now, "owner": OWNER,
+                           "window": "GitHub rolling 14 days; daily history starts at first successful collection",
+                           "repositories": result}, indent=2) + "\n")
+print(f"Collected {len(result)} non-fork owned repositories; no credentials written.")
+
+
+================= FULL GITHUB ACTIONS WORKFLOW =================
+name: Collect GitHub repository traffic insights
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: repository-traffic-snapshot
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Validate collector and dashboard syntax
+        run: |
+          python3 -m py_compile scripts/collect-repository-traffic.py
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path('public/insights/index.html').read_text()
+          assert '<script>' in html and '</script>' in html
+          script = html.split('<script>', 1)[1].split('</script>', 1)[0]
+          Path('/tmp/insights-dashboard.js').write_text(script)
+          PY
+          node --check /tmp/insights-dashboard.js
+      - name: Check secret configured
+        env:
+          INSIGHTS_TRAFFIC_TOKEN: ${{ secrets.INSIGHTS_TRAFFIC_TOKEN }}
+        run: |
+          if [ -z "$INSIGHTS_TRAFFIC_TOKEN" ]; then
+            echo "::error::Set INSIGHTS_TRAFFIC_TOKEN (fine-grained PAT, Administration: read, selected repos)."
+            exit 1
+          fi
+      - name: Collect snapshots
+        env:
+          INSIGHTS_TRAFFIC_TOKEN: ${{ secrets.INSIGHTS_TRAFFIC_TOKEN }}
+        run: python3 scripts/collect-repository-traffic.py
+      - name: Commit data only when changed
+        id: save
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          # Preserve the freshly collected snapshot outside the checkout while
+          # rebasing onto the latest main. Never force-push or overwrite history.
+          cp public/insights/traffic.json "$RUNNER_TEMP/insights-traffic.json"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp "$RUNNER_TEMP/insights-traffic.json" public/insights/traffic.json
+            git add public/insights/traffic.json
+            if git diff --cached --quiet; then
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            git commit -m 'data: refresh repository traffic snapshots [skip ci]'
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "::warning::Main advanced during traffic snapshot push (attempt $attempt/5); retrying."
+            sleep $((attempt * 2))
+          done
+          echo "::error::Could not publish traffic snapshot after five safe retries."
+          exit 1
+      - name: Deploy updated site
+        if: steps.save.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
+
+
+================= FULL INSIGHTS DASHBOARD SOURCE =================
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project & Directory Insights | SM'S DEX</title><meta name="robots" content="noindex,follow"><meta name="description" content="Explore open-source projects, Indian developer directories, GitHub activity, stars, forks, and source references in a searchable portfolio dashboard."><link rel="canonical" href="https://shivammahajan.com/insights/"><meta property="og:site_name" content="SM\u0027S DEX"><meta property="og:type" content="website"><meta property="og:title" content="Project and Directory Insights | SM\u0027S DEX"><meta property="og:description" content="Explore open-source projects, Indian directories, and repository insights."><meta property="og:image" content="https://shivammahajan.com/og-image.png"><meta property="og:url" content="https://shivammahajan.com/insights/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Project and Directory Insights"><meta name="twitter:description" content="Explore GitHub repositories, Indian directories and project insights."><meta name="twitter:image" content="https://shivammahajan.com/og-image.png">
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,sans-serif;background:#10151d;color:#e9edf5}*{box-sizing:border-box}
+body{max-width:1200px;margin:auto;padding:22px}a{color:#87c3ff}header{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:clamp(1.6rem,4vw,2.6rem);margin:.5em 0}p{color:#acb8ca;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+.stat,.panel{background:#192331;border:1px solid #354354;border-radius:14px;padding:18px}
+.stat strong{display:block;font-size:1.8rem}.stat span,small{color:#aab8c8}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,input,select{font:inherit;border:1px solid #47596b;border-radius:9px;background:#202d3c;color:#fff;padding:10px 13px}
+button{cursor:pointer}button[aria-selected=true]{background:#285a8b;border-color:#8ecaff}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}input{flex:1;min-width:180px}
+.table-wrap{overflow:auto;border:1px solid #354354;border-radius:12px}table{border-collapse:collapse;width:100%;min-width:720px}th,td{text-align:left;padding:12px;border-bottom:1px solid #344052;font-size:.91rem}th{background:#223143}tr:hover{background:#202e40}
+.tag{border-radius:5px;background:#334456;padding:3px 6px;font-size:.78rem}.muted{color:#9eacbe}.note{border-left:3px solid #6fa9e5;padding:8px 14px;background:#1b2939}
+footer{margin:40px 0;color:#aab8c8}#status{min-height:1.5em}.detail-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.detail-grid>div{padding:13px;background:#202e40;border-radius:10px}.detail-grid strong{display:block;font-size:1.3rem}.detail-grid small{display:block;margin-top:5px}.detail-grid a{overflow-wrap:anywhere}.detail{margin-top:18px}.detail[hidden]{display:none}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;margin:20px 0}.chart{min-width:0}.chart h3{margin-top:0}.chart svg{display:block;width:100%;height:auto;overflow:visible}.chart .axis{fill:#aab8c8;font-size:11px}.chart .gridline{stroke:#3b4a5e;stroke-dasharray:3 5}.chart .bar{fill:#79b8ff}.chart .bar:hover{fill:#b1d7ff}.chart .clone{fill:#74d5b1}.chart .clone:hover{fill:#b0f1da}.chart .empty{color:#b8c6d8}.chart .legend{font-size:.8rem;color:#aab8c8}.chart .legend span{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:#79b8ff}.chart .legend span.green{background:#74d5b1}.chart-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.chart-controls select{max-width:100%}.chart .bar-label{fill:#e9edf5;font-size:11px}.chart svg rect{transition:opacity .15s}.chart svg rect:hover{opacity:.8}@media(max-width:550px){body{padding:12px}.panel{padding:13px}}
+.traffic-suite{margin:22px 0;padding:20px;border:1px solid #354354;border-radius:18px;background:linear-gradient(145deg,#182636,#101b28)}.suite-heading{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px}.suite-heading h2{margin:5px 0}.eyebrow{font-size:.7rem;letter-spacing:.16em;color:#8bc5ff;font-weight:700}.traffic-suite .stats{margin:16px 0}.traffic-suite .stat{background:#202e40}.traffic-suite .charts{margin-top:16px}.traffic-suite .chart{background:#182432}.traffic-suite .chart h3{font-size:1rem}.traffic-suite .chart-controls{display:grid;gap:6px}.traffic-suite .chart-controls select{min-width:230px}.traffic-suite .chart-controls label{font-size:.8rem;color:#aab8c8}.traffic-suite .stat strong{font-variant-numeric:tabular-nums}@media(max-width:550px){.traffic-suite{padding:12px}.traffic-suite .chart-controls,.traffic-suite .chart-controls select{width:100%;min-width:0}}
+.chart-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}.chart-actions button{font-size:.85rem;padding:8px 12px}.chart-actions button:focus-visible,.chart-controls select:focus-visible{outline:3px solid #8ecaff;outline-offset:3px}.chart .empty{padding:24px 8px}.chart svg{max-width:100%}@media(prefers-reduced-motion:reduce){.chart svg rect{transition:none}}
+</style></head><body>
+<header><a href="/">← SM'S DEX</a><a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/workflows/manual-directory-project-insights.yml">Run GitHub CI ↗</a></header>
+<h1>Project & Directory Insights</h1>
+<p>Human-readable view of portfolio repositories, Indian directories, open-source projects and references. Live GitHub metadata loads where available; the initial scan is from 19 December 2026.</p>
+<div class="stats"><div class="stat"><strong>464</strong><span>Source files scanned</span></div><div class="stat"><strong>128</strong><span>GitHub references in scan</span></div><div class="stat"><strong>8</strong><span>Indian directories</span></div><div class="stat"><strong>21</strong><span>API errors in scan</span></div></div>
+<section class="traffic-suite" aria-label="GitHub traffic analytics"><div class="suite-heading"><div><span class="eyebrow">GITHUB ANALYTICS</span><h2>Repository traffic</h2><p id="traffic-status">Loading snapshots…</p></div><div class="chart-controls"><label for="chart-repo">Repository</label><select id="chart-repo" aria-label="Repository for charts"><option value="">All tracked repositories</option></select></div></div><div class="stats" id="traffic-overview" aria-live="polite"></div><div class="chart-actions"><label for="traffic-period">History</label><select id="traffic-period" aria-label="Traffic chart date range"><option value="14">14 days</option><option value="30">30 days</option><option value="90">90 days</option><option value="365">365 days</option><option value="all">All recorded</option></select><button type="button" id="chart-export" disabled>Export chart data (CSV)</button><span id="chart-export-status" role="status" class="muted"></span></div><div class="charts"><article class="panel chart"><h3>Daily repository views</h3><div id="chart-views"></div></article><article class="panel chart"><h3>Daily clones</h3><div id="chart-clones"></div></article><article class="panel chart"><h3>Most viewed repositories</h3><div id="chart-top"></div></article><article class="panel chart"><h3>Most cloned repositories</h3><div id="chart-top-clones"></div></article><article class="panel chart"><h3>Stars over time (observed snapshots)</h3><div id="chart-stars-history"></div></article><article class="panel chart"><h3>Release downloads over time (observed snapshots)</h3><div id="chart-release-history"></div></article><article class="panel chart"><h3>Recent commits (latest 100 per repo)</h3><div id="chart-commits"></div></article><article class="panel chart"><h3>Star growth since first snapshot</h3><div id="chart-star-growth"></div></article><article class="panel chart"><h3>Most starred repositories</h3><div id="chart-stars"></div></article><article class="panel chart"><h3>Release asset downloads (lifetime)</h3><div id="chart-downloads"></div></article><article class="panel chart"><h3>Top referring sites</h3><div id="chart-referrers"></div></article><article class="panel chart"><h3>Popular repository paths</h3><div id="chart-paths"></div></article></div><p class="muted">Charts use GitHub API snapshots. Stars and release downloads are latest available totals; download totals cover GitHub release assets only, not package registries. Days are UTC; repository totals are summed without cross-repository visitor deduplication. Referrer rankings reflect GitHub’s most recent snapshot, not cumulative historical referrals. Missing referral or path data is shown as unavailable, not zero.</p></section><p class="note">128 GitHub references are <b>not</b> 128 original projects. Dependencies, sponsor links, examples and unavailable repositories are mixed into the source scan. Public GitHub API may rate-limit visitors. No permission or Indian affiliation is inferred.</p>
+<nav aria-label="Insight categories">
+<button data-tab="opensource" aria-selected="true">My open-source projects</button>
+<button data-tab="directories" aria-selected="false">Indian directories</button>
+<button data-tab="owned" aria-selected="false">All my public repositories</button>
+<button data-tab="external" aria-selected="false">External references</button>
+<button data-tab="errors" aria-selected="false">Evidence & errors</button>
+</nav>
+<main><section class="panel"><h2 id="heading">My open-source projects</h2><p id="description"></p><div class="controls"><input id="filter" type="search" placeholder="Filter by repository or description" aria-label="Search repositories"><select id="sort" aria-label="Sort results"><option value="stars">Most stars</option><option value="name">Name A–Z</option><option value="updated">Recently pushed</option><option value="forks">Most forks</option><option value="downloads">Most release downloads</option><option value="growth">Most star growth</option></select></div><div id="status" role="status"></div><div class="table-wrap"><table><thead><tr><th>Repository</th><th>Stars</th><th>Forks</th><th>Open issues</th><th>Last push</th><th>Views (14d)</th><th>Clones (14d)</th><th>Details</th></tr></thead><tbody id="rows"></tbody></table></div><p id="count"></p><section id="repo-detail" class="detail" hidden aria-live="polite"><h3 id="repo-detail-heading">Repository insights</h3><p id="repo-detail-status"></p><div id="repo-detail-grid" class="detail-grid"></div><p class="note">Owner-authenticated snapshots are published only after the scheduled GitHub Action runs with INSIGHTS_TRAFFIC_TOKEN configured. Traffic is a rolling 14-day window; daily history begins with the first successful snapshot. Snapshot data is publicly visible on this site. Historical stars, forks, issue counts and release downloads begin with the first successful upgraded collector run. Unavailable values are not zero.</p></section></section></main>
+<footer><a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50492127556">Original CI Run #1</a> · <a href="https://github.com/smresponsibilities/smresponsibilities.github.io/actions/runs/50492127556#artifacts">Download full JSON report</a> · Data is informational, not a verified listing or consent ledger.</footer>
+<script>
+const owner="smresponsibilities";
+const directoryNames="awesome-chitkara-projects,awesome-indian-developer-resumes,awesome-indian-accessibility-tools,awesome-indian-github-profiles,awesome-underrated-indian-projects,awesome-indian-developer-portfolios,awesome-indian-desktop-apps,awesome-indian-browser-extensions".split(",");
+const featuredNames="diypets,clickless,omniscrobbler,chain-code,flight-sun-tracker,smresponsibilities.github.io,quizdeck,postie,wordle,gamehub,ingestion-tool,feetodowebsite,1001daysofcode".split(",");
+const externalNames="agentheath/resume-tailor-pro,allenai/numglue,anthropics/skills,applyu-ai/resumebench,ara-mkr/wonder-pill,asadm/sphjs,ayushanand27/ats-checker,catharsisfonts/cormorant,chalk/ansi-regex,chalk/ansi-styles,chalk/chalk,chalk/strip-ansi,chalk/wrap-ansi,chasen-liao/resume-skills,cheeriojs/dom-serializer,criblab/ats-resume-builder,damienwin/resume-builder,dannyvice/evidence-first-resume-skill,dave1010/asdfghjkl,davelab6/manrope,davevoyles/resume-builder,daystar-1nine/bloomlink,dev-arctik/digital-bouquet,duiker101/pokemon-type-svg-icons,facebookresearch/anli,fb55/domhandler,fb55/domutils,fb55/entities,fb55/nth-check,gandhivir/bouquetgenerator,gargraman/claude-resume-builder,google/fonts,googlechromelabs/squoosh,googlefonts/noto-emoji,hjalgra/sph-fluid-sim,ibm/plex,instrument/instrument-serif,jananthan30/resume-builder,jasmarc/resume,kevin-kuantso/dev-agent-skills,lambentlogic/wet-edge,mattdesl/gifenc,microsoft/fluentui-emoji,microsoft/lonli,microsoft/winget-pkgs,milanm/milanovic-resume,mohiddin7/resume-tribunal,monkeytypegame/monkeytype,msdanyg/ats-resume-skill,mzupan/tech-resume,nikitabobko/aerospace,nugrohofebri681-oss/the-little-bloom-atelier,nuin/resume-tailor,ousiaresearch/nous-branding,paramchoudhary/resumeskills,paveldogreat/webgl-fluid-simulation,petoncle/mousemaster,philc/vimium,pokeapi/sprites,pret/pokecrystal,pret/pokeemerald,pret/pokered,prettier/prettier,privatenumber/get-tsconfig,privatenumber/resolve-pkg-maps,rashid-ahmed/siga-nli,redmaplewww/ai-resume-assistant,rvaiya/warpd,scottgal/lucidresume,simeydotme/pokemon-cards-css,sponsors/ai,sponsors/boshen,sponsors/brc-dd,sponsors/brooooooklyn,sponsors/colinhacks,sponsors/cyyynthia,sponsors/eemeli,sponsors/epoberezkin,sponsors/fastify,sponsors/fb55,sponsors/jonschlinkert,sponsors/nodeca,sponsors/puzrin,sponsors/sibiraj-s,sponsors/sindresorhus,sponsors/superchupudev,sponsors/sxzz,sponsors/unifiedjs,sponsors/wooorm,stefanbuck/github-issue-parser,tommccoy1/hans,unigalactix/ramayana,varunr89/resume-tailoring-skill,vercel/next.js,veriworkly/ats-engine,vignzpie/resume-agent-skills,vitejs/vite,webcompat/web-bugs,y3owk1n/neru,yashovardhan11/resume-builder-skill,zishaan1911/spillway".split(",");
+const state={tab:"owned",repos:[],error:"",loading:true,selected:null,detailCache:new Map(),traffic:null};
+fetch('/insights/traffic.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Traffic snapshot HTTP '+r.status);return r.json()}).then(data=>{if(!data||typeof data.repositories!=='object'||!data.repositories)throw Error('Invalid traffic snapshot');state.traffic=data;renderTraffic();renderCharts();render();if(state.selected)showRepo(state.selected)}).catch(e=>{$('traffic-status').textContent='Traffic snapshot unavailable: '+String(e.message||e)+'. Public repository metadata may still load.';$('chart-export').disabled=true;for(const key of ['views','clones','top','top-clones','stars','downloads','star-growth','commits','stars-history','release-history','referrers','paths'])$('chart-'+key).innerHTML='<p class="empty">Traffic data unavailable.</p>';});
+const $=id=>document.getElementById(id);
+const escapeHtml=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=x=>x?String(x).slice(0,10):"—";
+async function fetchOwned(){
+  try{
+    const all=[];
+    for(let p=1;p<=3;p++){
+      const r=await fetch("https://api.github.com/users/"+owner+"/repos?per_page=100&page="+p+"&sort=updated");
+      if(!r.ok)throw Error("GitHub API HTTP "+r.status);
+      const page=await r.json();all.push(...page);if(page.length<100)break;
+    }
+    state.repos=all.filter(r=>!r.private);
+    state.error="";state.loading=false;
+  }catch(e){state.error=String(e.message||e);state.loading=false}
+  render();
+}
+function data(){
+  if(state.tab==="errors")return[];
+  if(state.tab==="external")return externalNames.map(n=>({full_name:n,html_url:"https://github.com/"+n,description:"Reference in portfolio source; not a verified project",stargazers_count:null,forks_count:null,open_issues_count:null,pushed_at:null}));
+  const names=state.tab==="directories"?directoryNames:state.tab==="opensource"?featuredNames:null;
+  if(!names)return state.repos.length?state.repos:Object.entries(state.traffic?.repositories||{}).map(([name,x])=>({name,full_name:owner+'/'+name,html_url:x.url||'https://github.com/'+owner+'/'+name,description:'Collected traffic snapshot',stargazers_count:null,forks_count:null,open_issues_count:null,pushed_at:null}));
+  return names.map(n=>state.repos.find(r=>r.name.toLowerCase()===n.toLowerCase())||({name:n,full_name:owner+"/"+n,html_url:"https://github.com/"+owner+"/"+n,description:"Not found in current public API response",stargazers_count:null,forks_count:null,open_issues_count:null,pushed_at:null}));
+}
+
+function chartEntries(){const all=state.traffic?.repositories||{},name=$('chart-repo').value;return name&&all[name]?[[name,all[name]]]:Object.entries(all)}
+function historyDaily(entries,field,metric){const totals=new Map(),period=$('traffic-period').value,end=Date.parse(String(state.traffic?.generated_at||'').slice(0,10)+'T00:00:00Z'),start=period==='all'?NaN:end-(Number(period)-1)*86400000;for(const [,repo] of entries){for(const sample of repo[field]||[]){const date=sample.date;if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))continue;const ms=Date.parse(date+'T00:00:00Z');if(Number.isFinite(start)&&(ms<start||ms>end))continue;const raw=metric(sample);if(raw==null)continue;const value=Number(raw);if(!Number.isFinite(value))continue;totals.set(date,(totals.get(date)||0)+value)}}return [...totals].sort((a,b)=>a[0].localeCompare(b[0]))}
+function chartDays(entries,key){const days=new Map(),end=String(state.traffic?.generated_at||'').slice(0,10),valid=/^\d{4}-\d{2}-\d{2}$/.test(end),endMs=valid?Date.parse(end+'T00:00:00Z'):NaN,period=$('traffic-period')?.value||'14',startMs=period==='all'?NaN:endMs-(Number(period)-1)*86400000;for(const [,repo] of entries)for(const d of repo[key]?.daily||[]){const stamp=String(d.timestamp||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(stamp))continue;const ms=Date.parse(stamp+'T00:00:00Z');if(!Number.isFinite(ms)||Number.isFinite(endMs)&&(ms<startMs||ms>endMs))continue;const count=Number(d.count);if(!Number.isFinite(count)||count<0)continue;days.set(stamp,(days.get(stamp)||0)+count)}return [...days].sort((a,b)=>a[0].localeCompare(b[0])).slice(-10000)}
+function renderCharts(){
+ const all=state.traffic?.repositories||{}, names=Object.keys(all).sort();
+ const picker=$('chart-repo'), chosen=picker.value;
+ picker.innerHTML='<option value="">All tracked repositories</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join('');
+ picker.value=names.includes(chosen)?chosen:'';
+ const selected=picker.value, entries=selected?[[selected,all[selected]]]:Object.entries(all);
+ const totals=(key)=>chartDays(entries,key);
+ $('chart-export').disabled=!entries.length;
+ const safe=s=>escapeHtml(String(s));
+ function bars(target,items,color){
+  const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No recorded data yet.</p>';return}
+  const width=620,height=260,left=46,right=14,top=14,bottom=48,plot=width-left-right,ph=height-top-bottom;
+  const values=new Map(items),end=Date.parse(String(state.traffic?.generated_at||'').slice(0,10)+'T00:00:00Z');const range=$('traffic-period').value,days=range==='all'?0:Number(range);if(Number.isFinite(end)&&days>0){items=Array.from({length:days},(_,i)=>{const day=new Date(end-(days-1-i)*86400000).toISOString().slice(0,10);return [day,values.has(day)?values.get(day):null]})}
+  const max=Math.max(1,...items.map(x=>x[1]??0)),step=plot/items.length,bw=Math.max(2,step*.72);
+  const ticks=[0,.25,.5,.75,1].map(v=>{const y=top+ph*(1-v);return '<line class="gridline" x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'"/><text class="axis" x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*v)+'</text>'}).join('');
+  const columns=items.map(([label,value],i)=>{const h=ph*(value??0)/max,x=left+i*step+(step-bw)/2,y=top+ph-h;if(value===null)return '<rect x="'+x+'" y="'+(top+ph-4)+'" width="'+bw+'" height="4" fill="#888" opacity=".45"><'+ 'ti'+'tle>'+safe(label)+': unavailable</'+ 'ti'+'tle></rect>';return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="2"><'+ 'ti'+'tle>'+safe(label)+': '+value.toLocaleString()+'</'+ 'ti'+'tle></rect>'}).join('');
+  const labels=items.map(([label],i)=>i===0||i===items.length-1||i%Math.max(1,Math.ceil(items.length/6))===0?'<text class="axis" x="'+(left+(i+.5)*step)+'" y="'+(height-22)+'" text-anchor="middle">'+safe(label.slice(5))+'</text>':'').join('');
+  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+(x[1]??0),0).toLocaleString()+' recorded events · '+items.filter(x=>x[1]===null).length+' unavailable days (gray marks)</p>';
+ }
+ function ranking(target,items,color){
+  const el=$(target);items=items.filter(x=>x[1]>0);if(!items.length){el.innerHTML='<p class="empty">No activity reported by GitHub for this period.</p>';return}
+  const width=620,row=36,height=items.length*row+20,max=Math.max(1,...items.map(x=>x[1]));
+  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="Ranked GitHub traffic bar chart">'+items.map(([name,value],i)=>{const y=i*row+6,w=Math.max(0,Math.round(value/max*310));return '<text class="bar-label" x="4" y="'+(y+15)+'">'+safe(name.length>27?name.slice(0,25)+'…':name)+'</text><rect class="'+color+'" x="255" y="'+y+'" width="'+w+'" height="22" rx="4"><'+ 'ti'+'tle>'+safe(name)+': '+value+'</'+ 'ti'+'tle></rect><text class="bar-label" x="'+(Math.min(580,265+w))+'" y="'+(y+15)+'">'+value.toLocaleString()+'</text>'}).join('')+'</svg>';
+ }
+ bars('chart-views',totals('views'),'bar');bars('chart-clones',totals('clones'),'clone');
+ ranking('chart-top',entries.map(([name,r])=>[name,Number(r.views?.last14_count)||0]).sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
+ ranking('chart-top-clones',entries.map(([name,r])=>[name,Number(r.clones?.last14_count)||0]).sort((a,b)=>b[1]-a[1]).slice(0,10),'clone');
+ bars('chart-stars-history',historyDaily(entries,'metadata_history',x=>x.stars),'view');
+ bars('chart-release-history',historyDaily(entries,'release_download_history',x=>x.downloads),'clone');
+ ranking('chart-commits',entries.map(([name,r])=>[name,Number(r.commit_activity?.sample_size)||0]).sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
+ ranking('chart-star-growth',entries.map(([name,r])=>[name,r.metadata_history?.length>1?Math.max(0,Number(r.metadata_history.at(-1).stars)-Number(r.metadata_history[0].stars)):0]).sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
+ ranking('chart-stars',entries.filter(([,r])=>r.metadata?.stars!=null).map(([name,r])=>[name,Number(r.metadata.stars)]).sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
+ ranking('chart-downloads',entries.filter(([,r])=>r.releases?.download_count!=null).map(([name,r])=>[name,Number(r.releases.download_count)]).sort((a,b)=>b[1]-a[1]).slice(0,10),'clone');
+ const refs=new Map();for(const [,r] of entries)for(const x of r.referrers||[]){const n=Number(x.count);if(!x.referrer||!Number.isFinite(n)||n<0)continue;refs.set(x.referrer,(refs.get(x.referrer)||0)+n)}
+ ranking('chart-referrers',[...refs].sort((a,b)=>b[1]-a[1]).slice(0,10),'clone');
+ const paths=new Map();for(const [name,r] of entries)for(const x of r.paths||[]){const key=selected?x.path:name+': '+x.path;if(!x.path||!Number.isFinite(Number(x.count))||Number(x.count)<0)continue;paths.set(key,(paths.get(key)||0)+Number(x.count))}ranking('chart-paths',[...paths].sort((a,b)=>b[1]-a[1]).slice(0,10),'bar');
+ renderTraffic();
+}
+$('chart-repo').addEventListener('change',renderCharts);
+$('traffic-period').addEventListener('change',renderCharts);
+$('chart-export').addEventListener('click',()=>{
+ if(!state.traffic){$('chart-export-status').textContent='Traffic snapshot unavailable.';return}
+ const entries=chartEntries(),quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
+ const rows=[['date_utc','views','clones']];const views=new Map(chartDays(entries,'views')),clones=new Map(chartDays(entries,'clones'));
+ for(const date of [...new Set([...views.keys(),...clones.keys()])].sort())rows.push([date,views.has(date)?views.get(date):'',clones.has(date)?clones.get(date):'']);
+ const csv=rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='github-traffic-'+($('chart-repo').value||'all')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('chart-export-status').textContent='CSV generated from '+(rows.length-1)+' days; blank cells mean unavailable, not zero.';
+});
+
+function renderTraffic(){const a=Object.entries(state.traffic?.repositories||{}).filter(([name])=>!$('chart-repo').value||name===$('chart-repo').value).map(([,v])=>v);const sum=(k,f)=>a.reduce((n,x)=>n+(Number(x[k]?.[f])||0),0);const vals=[['Repositories',a.length],['Views',sum('views','last14_count')],['Unique visitors (repo sum)',sum('views','last14_uniques')],['Clones',sum('clones','last14_count')],['Unique cloners (repo sum)',sum('clones','last14_uniques')],['Stars',a.reduce((n,x)=>n+(Number(x.metadata?.stars)||0),0)],['Forks',a.reduce((n,x)=>n+(Number(x.metadata?.forks)||0),0)],['Release downloads (lifetime)',a.reduce((n,x)=>n+(Number(x.releases?.download_count)||0),0)]];$('traffic-overview').innerHTML=vals.map(([n,v])=>'<div class="stat"><strong>'+v.toLocaleString()+'</strong><span>'+escapeHtml(n)+'</span></div>').join('');$('traffic-status').textContent='Snapshot: '+(state.traffic?.generated_at||'unknown')+' · unique counts summed per repository.';}
+const metric=(label,value,sub='')=>'<div><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(value??'Unavailable')+'</strong><small>'+escapeHtml(sub)+'</small></div>';
+async function showRepo(full){
+  state.selected=full;const section=$('repo-detail');section.hidden=false;section.scrollIntoView({behavior:'smooth',block:'start'});$('repo-detail-heading').textContent=full+' — GitHub Insights';$('repo-detail-status').textContent='Loading repository statistics…';$('repo-detail-grid').innerHTML='';
+  try{
+    let info=state.detailCache.get(full);
+    if(!info){
+      const base='https://api.github.com/repos/'+encodeURIComponent(full.split('/')[0])+'/'+encodeURIComponent(full.split('/')[1]);
+      const endpoints=['', '/contributors?per_page=100&anon=true','/languages','/commits?per_page=1','/actions/runs?per_page=1','/community/profile'];
+      const responses=await Promise.all(endpoints.map(x=>fetch(base+x,{headers:{Accept:'application/vnd.github+json'}}).then(async r=>({ok:r.ok,status:r.status,data:r.ok?await r.json():null})).catch(()=>({ok:false,status:0,data:null}))));
+      info={repo:responses[0].data,contributors:responses[1].data,languages:responses[2].data,commits:responses[3].data,runs:responses[4].data,community:responses[5].data,failures:responses.map((x,i)=>!x.ok?endpoints[i]+' HTTP '+x.status:null).filter(Boolean)};
+      state.detailCache.set(full,info);
+    }
+    if(state.selected!==full)return;
+    const x=info.repo;if(!x){$('repo-detail-status').textContent='Repository metadata unavailable. '+info.failures.join('; ');return;}
+    const ci=info.runs?.workflow_runs?.[0];const lastCommit=Array.isArray(info.commits)?info.commits[0]:null;
+    const langs=info.languages&&typeof info.languages==='object'?Object.entries(info.languages).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([n])=>n).join(', '):null;
+    const contributors=Array.isArray(info.contributors)?info.contributors.length+(info.contributors.length===100?' (at least)':''):null;
+    const cards=[metric('Stars',x.stargazers_count),metric('Forks',x.forks_count),metric('Watchers / subscribers',x.subscribers_count),metric('Open issues + PRs',x.open_issues_count,'GitHub API combined count'),metric('Open pull requests', 'See GitHub','Available in repository Pull requests tab'),metric('Contributors',contributors,'Public contributors API'),metric('Repository size',x.size!=null?x.size+' KB':null),metric('Primary language',x.language),metric('Languages',langs),metric('Default branch',x.default_branch),metric('Last push',date(x.pushed_at)),metric('Created',date(x.created_at)),metric('Updated',date(x.updated_at)),metric('License',x.license?.spdx_id),metric('Latest commit',lastCommit?.sha?.slice(0,10),date(lastCommit?.commit?.committer?.date)),metric('Latest workflow',ci?.conclusion||ci?.status||'No public run',ci?.name||''),metric('Community health',info.community?.health_percentage!=null?info.community.health_percentage+'%':null),metric('Topics',x.topics?.join(', ')||'None'),metric('Traffic views (14d)',state.traffic?.repositories?.[full.split('/')[1]]?.views?.last14_count,'GitHub traffic snapshot'),metric('Unique visitors (14d)',state.traffic?.repositories?.[full.split('/')[1]]?.views?.last14_uniques),metric('Clones (14d)',state.traffic?.repositories?.[full.split('/')[1]]?.clones?.last14_count),metric('Unique cloners (14d)',state.traffic?.repositories?.[full.split('/')[1]]?.clones?.last14_uniques),metric('Referring sites',state.traffic?.repositories?.[full.split('/')[1]]?.referrers?.map(x=>x.referrer+': '+x.count).join(', ')),metric('Popular paths',state.traffic?.repositories?.[full.split('/')[1]]?.paths?.map(x=>x.path+': '+x.count).join(', ')),metric('Release asset downloads (lifetime)',state.traffic?.repositories?.[full.split('/')[1]]?.releases?.download_count,'Excludes packages, crates.io, PyPI and clones'),metric('Published releases',state.traffic?.repositories?.[full.split('/')[1]]?.releases?.release_count),metric('Historical star snapshots',state.traffic?.repositories?.[full.split('/')[1]]?.metadata_history?.length,'Daily collected observations'),metric('Open pull requests (snapshot)',state.traffic?.repositories?.[full.split('/')[1]]?.open_pull_requests),metric('Contributors (snapshot)',state.traffic?.repositories?.[full.split('/')[1]]?.contributors_sample?.count),metric('CI success rate (latest 100 runs)',state.traffic?.repositories?.[full.split('/')[1]]?.ci?.success_rate==null?null:state.traffic.repositories[full.split('/')[1]].ci.success_rate+'%'),metric('Operational history days',state.traffic?.repositories?.[full.split('/')[1]]?.operational_history?.length),metric('Recent commit sample',state.traffic?.repositories?.[full.split('/')[1]]?.commit_activity?.sample_size,'Latest 100 commits maximum'),metric('Package downloads (lifetime)',state.traffic?.repositories?.[full.split('/')[1]]?.package_downloads?.downloads,'Verified crates.io package only'),metric('Package downloads (recent)',state.traffic?.repositories?.[full.split('/')[1]]?.package_downloads?.recent_downloads,'crates.io reporting period')];
+    $('repo-detail-grid').innerHTML=cards.join('');
+    const links=['graphs/traffic','graphs/contributors','graphs/commit-activity','graphs/code-frequency','pulse','actions','network/members'].map(p=>'<a target="_blank" rel="noopener noreferrer" href="https://github.com/'+encodeURI(full)+'/'+p+'">'+escapeHtml(p)+'</a>').join(' · ');
+    $('repo-detail-status').innerHTML='GitHub Insights: '+links+(info.failures.length?'<p class="muted">Some public API calls failed: '+escapeHtml(info.failures.join('; '))+'</p>':'');
+  }catch(e){if(state.selected===full)$('repo-detail-status').textContent='Unable to load repository insights: '+String(e.message||e)}
+}
+function render(){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===state.tab)));
+  const titles={opensource:"My open-source projects",directories:"Indian directories",owned:"All my public repositories",external:"External GitHub references",errors:"Evidence, caveats and API errors"};
+  $("heading").textContent=titles[state.tab];
+  $("description").textContent=state.tab==="external"?"External GitHub URLs found in the original CI scan. Many are dependencies, sponsors, research references or examples; not verified project submissions.":state.tab==="opensource"?"Curated starting list of public repositories. Not a complete proof of open-source licensing or project ownership.":state.tab==="directories"?"Eight directory repositories, with live public GitHub metadata when available.":state.tab==="owned"?"All public repositories currently returned by GitHub's user API. Forks may be included.":"Original CI run completed successfully, but its 21 API errors need review in the downloadable JSON artifact.";
+  if(state.tab==="errors"){
+    const problems=Object.entries(state.traffic?.repositories||{}).flatMap(([name,r])=>Object.entries(r.errors||{}).map(([endpoint,message])=>({name,endpoint,message})));
+    const rows=problems.map(x=>'<tr><td>'+escapeHtml(x.name)+'</td><td>'+escapeHtml(x.endpoint)+'</td><td colspan="6">'+escapeHtml(x.message)+'</td></tr>').join('');
+    $("rows").innerHTML=rows||'<tr><td colspan="8">No recorded collector errors in the latest snapshot. Original source scan had 21 separate errors.</td></tr>';
+    $("count").textContent=problems.length+' latest collector errors across '+Object.keys(state.traffic?.repositories||{}).length+' tracked repositories.';
+    $("status").textContent=state.traffic?'Collector snapshot: '+state.traffic.generated_at:'Traffic snapshot not available.';
+    return;
+  }
+  const q=$("filter").value.toLowerCase();
+  const sort=$("sort").value;
+  let rows=data().filter(r=>(r.full_name+" "+(r.description||"")).toLowerCase().includes(q));
+  rows.sort((a,b)=>sort==="downloads"?(Number(state.traffic?.repositories?.[b.name]?.releases?.download_count)||0)-(Number(state.traffic?.repositories?.[a.name]?.releases?.download_count)||0):sort==="growth"?(Number(state.traffic?.repositories?.[b.name]?.metadata_history?.at(-1)?.stars||0)-Number(state.traffic?.repositories?.[b.name]?.metadata_history?.[0]?.stars||0))-(Number(state.traffic?.repositories?.[a.name]?.metadata_history?.at(-1)?.stars||0)-Number(state.traffic?.repositories?.[a.name]?.metadata_history?.[0]?.stars||0)):sort==="name"?a.full_name.localeCompare(b.full_name):sort==="updated"?String(b.pushed_at||"").localeCompare(String(a.pushed_at||"")):(b[sort==="forks"?"forks_count":"stargazers_count"]??-1)-(a[sort==="forks"?"forks_count":"stargazers_count"]??-1));
+  $("rows").innerHTML=rows.map(r=>'<tr><td><a target="_blank" rel="noopener noreferrer" href="'+escapeHtml(r.html_url)+'">'+escapeHtml(r.full_name)+'</a></td><td>'+(r.stargazers_count??"—")+'</td><td>'+(r.forks_count??"—")+'</td><td>'+(r.open_issues_count??"—")+'</td><td>'+date(r.pushed_at)+'</td><td>'+(state.traffic?.repositories?.[r.name]?.views?.last14_count??'—')+'</td><td>'+(state.traffic?.repositories?.[r.name]?.clones?.last14_count??'—')+'</td><td class="muted">'+escapeHtml(r.description||"—")+' <button type="button" data-repo="'+escapeHtml(r.full_name)+'">View insights</button></td></tr>').join("")||'<tr><td colspan="8">No matching repositories.</td></tr>';
+  $("rows").querySelectorAll('[data-repo]').forEach(b=>b.addEventListener('click',()=>showRepo(b.dataset.repo)));
+  $("count").textContent=rows.length+" displayed · GitHub values are live where loaded; dashes mean unavailable.";
+  $("status").textContent=state.loading?"Loading live GitHub metadata…":state.error?"Live API unavailable ("+state.error+"); showing repository links without metrics.":"";
+}
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{state.tab=b.dataset.tab;$('repo-detail').hidden=true;render()}));
+$("filter").addEventListener("input",render);$("sort").addEventListener("change",render);
+render();fetchOwned();
+</script></body></html>
+
+END OF HANDOFF. Full raw JSON intentionally linked separately to avoid truncation.
