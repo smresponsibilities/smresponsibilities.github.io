@@ -1,5 +1,7 @@
 name: Bouquet browser regression
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'public/bouquet/**'
