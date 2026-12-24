@@ -176,9 +176,13 @@ for r in repos:
             if stamp:
                 day = stamp[:10]
                 by_day[day] = by_day.get(day, 0) + 1
+        previous_days = (old.get("commit_activity") or {}).get("by_day", {})
+        merged_days = dict(previous_days) if isinstance(previous_days, dict) else {}
+        for day, count in by_day.items():
+            merged_days[day] = max(count, merged_days.get(day, 0))
         entry["commit_activity"] = {
             "sample_size": len(commits), "sample_limit": 100,
-            "by_day": by_day,
+            "by_day": merged_days,
         }
     # Package-registry counters are NOT inferred from clone counts.
     # GitHub release assets are tracked separately above.
