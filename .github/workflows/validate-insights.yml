@@ -41,7 +41,7 @@ jobs:
       - name: Install headless Chromium
         run: |
           npm ci --ignore-scripts
-          npx playwright install --with-deps chromium
+          npx playwright-core install --with-deps chromium
       - name: Insights Chromium smoke
         run: |
           python3 -m http.server 8765 --directory public >/tmp/insights-server.log 2>&1 &
