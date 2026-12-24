@@ -54,9 +54,9 @@ jobs:
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
+            cp public/insights/traffic.json "$RUNNER_TEMP/insights-remote.json"
             cp "$RUNNER_TEMP/insights-traffic.json" public/insights/traffic.json
-            cp public/insights/traffic.json "$RUNNER_TEMP/insights-fresh.json"
-            python3 scripts/collect-repository-traffic.py --merge-from "$RUNNER_TEMP/insights-fresh.json"
+            python3 scripts/collect-repository-traffic.py --merge-from "$RUNNER_TEMP/insights-remote.json"
             git add public/insights/traffic.json
             if git diff --cached --quiet; then
               echo "changed=false" >> "$GITHUB_OUTPUT"
