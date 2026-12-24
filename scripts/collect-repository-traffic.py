@@ -229,6 +229,30 @@ for r in repos:
         else:
             history[-1] = sample
         entry["release_download_history"] = history
+
+    # Explicit registry mapping prevents falsely attributing similarly named packages.
+    if name.lower() == "diypets":
+        try:
+            req = request.Request("https://crates.io/api/v1/crates/diypets",
+                                  headers={"User-Agent": "portfolio-insights/1.0 (github.com/smresponsibilities)"})
+            with request.urlopen(req, timeout=15) as response:
+                crate = json.load(response)["crate"]
+            package = {"registry": "crates.io", "name": "diypets",
+                       "downloads": crate.get("downloads"),
+                       "recent_downloads": crate.get("recent_downloads")}
+            entry["package_downloads"] = package
+            snapshots = old.get("package_download_history", [])
+            if not isinstance(snapshots, list):
+                snapshots = []
+            sample = {"date": today, **package}
+            if snapshots and snapshots[-1].get("date") == today:
+                snapshots[-1] = sample
+            else:
+                snapshots.append(sample)
+            entry["package_download_history"] = snapshots
+        except (error.HTTPError, error.URLError, TimeoutError, ValueError, KeyError) as exc:
+            entry["errors"]["crates.io"] = type(exc).__name__
+            entry["package_downloads"] = old.get("package_downloads")
     result[name] = entry
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps({"generated_at": now, "owner": OWNER,
