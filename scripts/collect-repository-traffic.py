@@ -161,6 +161,29 @@ for r in repos:
         operations.append(observation)
     entry["operational_history"] = operations
 
+    # Commit activity: daily count of commits on the default branch during
+    # GitHub's latest available 100-commit sample; never label it all-time.
+    default_branch = r.get("default_branch", "main")
+    commits, failure = get(
+        f"/repos/{OWNER}/{name}/commits?sha={default_branch}&per_page=100")
+    if failure or not isinstance(commits, list):
+        entry["errors"]["commits"] = failure or "Unexpected commits response"
+        entry["commit_activity"] = old.get("commit_activity")
+    else:
+        by_day = {}
+        for commit in commits:
+            stamp = ((commit.get("commit") or {}).get("committer") or {}).get("date")
+            if stamp:
+                day = stamp[:10]
+                by_day[day] = by_day.get(day, 0) + 1
+        entry["commit_activity"] = {
+            "sample_size": len(commits), "sample_limit": 100,
+            "by_day": by_day,
+        }
+    # Package-registry counters are NOT inferred from clone counts.
+    # GitHub release assets are tracked separately above.
+
+
     # Release assets are real download counters, not repository clones.
     # Fetch all pages (up to 10) so historical releases are included.
     releases = []
