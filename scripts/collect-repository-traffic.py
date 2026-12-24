@@ -106,7 +106,6 @@ for r in repos:
     metadata = {
         "stars": r.get("stargazers_count"),
         "forks": r.get("forks_count"),
-        "watchers": r.get("subscribers_count"),
         "open_issues_and_prs": r.get("open_issues_count"),
         "size_kb": r.get("size"),
         "language": r.get("language"),
@@ -236,10 +235,19 @@ for r in repos:
                     "updated_at": asset.get("updated_at"),
                 }
         total_downloads = sum(int(a.get("download_count") or 0) for a in assets.values())
+        verification_suffixes = (".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc")
+        binary_downloads = sum(
+            int(a.get("download_count") or 0) for a in assets.values()
+            if not str(a.get("name") or "").lower().endswith(verification_suffixes)
+            and "checksums" not in str(a.get("name") or "").lower()
+            and "sha256sums" not in str(a.get("name") or "").lower()
+            and "sha512sums" not in str(a.get("name") or "").lower()
+        )
         entry["releases"] = {
             "release_count": len(releases),
             "asset_count": len(assets),
             "download_count": total_downloads,
+            "binary_downloads": binary_downloads,
             "assets": assets,
         }
         history = old.get("release_download_history", [])
