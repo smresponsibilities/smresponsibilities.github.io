@@ -1,5 +1,7 @@
 name: Pour Duel validation
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'public/pour-duel/**'
