@@ -44,10 +44,10 @@ test("dashboard source includes CSV taxonomy columns and details",()=>{
  assert.match(html,/distributable_release_downloads/);
  assert.match(html,/platform_archive_downloads/);
  assert.match(html,/total_release_asset_downloads/);
- assert.match(html,/metric\\('Distributable release downloads \\(lifetime\\)'/);
- assert.match(html,/metric\\('Platform archive downloads \\(lifetime\\)'/);
- assert.match(html,/sort==="downloads"\\?\\(distributableDownloads/);
- assert.doesNotMatch(html,/bars\\('chart-stars-history'[^\\n]*'view'\\)/);
+ assert.match(html,/metric\('Distributable release downloads \(lifetime\)'/);
+ assert.match(html,/metric\('Platform archive downloads \(lifetime\)'/);
+ assert.match(html,/sort==="downloads"\?\(distributableDownloads/);
+ assert.doesNotMatch(html,/bars\('chart-stars-history'[^\n]*'view'\)/);
 });
 test("renderCharts shows partial day bars and exact coverage tooltip",()=>{
  const {api:a,element}=api();
@@ -58,6 +58,6 @@ test("renderCharts shows partial day bars and exact coverage tooltip",()=>{
  a.renderCharts();
  const svg=element("chart-views").innerHTML;
  assert.match(svg,/class="bar partial"/);
- assert.match(svg,/1\\/2 repos reported/);
+ assert.match(svg,/1\/2 repos reported/);
  assert.match(svg,/unavailable/);
 });
