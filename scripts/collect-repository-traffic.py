@@ -118,6 +118,49 @@ for r in repos:
         snapshots[-1] = {"date": today, **metadata}
     entry["metadata_history"] = snapshots
 
+    # Record operational metrics, preserving prior values on API failure.
+    pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100")
+    if failure or not isinstance(pulls, list):
+        entry["errors"]["pulls"] = failure or "Unexpected pull response"
+        entry["open_pull_requests"] = old.get("open_pull_requests")
+    else:
+        count = len(pulls)
+        for p in range(2, 11):
+            if len(pulls) < 100:
+                break
+            pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100&page={p}")
+            if failure or not isinstance(pulls, list):
+                entry["errors"]["pulls"] = failure or "Unexpected pull response"
+                count = old.get("open_pull_requests")
+                break
+            count += len(pulls)
+        entry["open_pull_requests"] = count
+    runs, failure = get(f"/repos/{OWNER}/{name}/actions/runs?per_page=100")
+    if failure or not isinstance(runs, dict):
+        entry["errors"]["actions"] = failure or "Unexpected Actions response"
+        entry["ci"] = old.get("ci")
+    else:
+        completed = [x for x in runs.get("workflow_runs", []) if x.get("status") == "completed"]
+        successes = sum(x.get("conclusion") == "success" for x in completed)
+        entry["ci"] = {"sample_size": len(completed), "success_count": successes,
+                       "success_rate": round(100 * successes / len(completed), 1) if completed else None}
+    contributors, failure = get(f"/repos/{OWNER}/{name}/contributors?per_page=100")
+    if failure or not isinstance(contributors, list):
+        entry["errors"]["contributors"] = failure or "Unexpected contributors response"
+        entry["contributors_sample"] = old.get("contributors_sample")
+    else:
+        entry["contributors_sample"] = {"count": len(contributors), "at_least": len(contributors) == 100}
+    operations = old.get("operational_history", [])
+    if not isinstance(operations, list):
+        operations = []
+    observation = {"date": today, "open_pull_requests": entry.get("open_pull_requests"),
+                   "ci": entry.get("ci"), "contributors_sample": entry.get("contributors_sample")}
+    if operations and operations[-1].get("date") == today:
+        operations[-1] = observation
+    else:
+        operations.append(observation)
+    entry["operational_history"] = operations
+
     # Release assets are real download counters, not repository clones.
     # Fetch all pages (up to 10) so historical releases are included.
     releases = []
