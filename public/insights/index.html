@@ -82,7 +82,7 @@ function buildHistorySeries(entries,field,metric,period,generatedAt){
  const total=entries.length,end=Date.parse(String(generatedAt||'').slice(0,10)+'T00:00:00Z'),days=period==='all'?0:Number(period),start=days>0?end-(days-1)*86400000:NaN,byDay=new Map();
  for(const [,repo] of entries){const seen=new Set();for(const sample of repo?.[field]||[]){
   const date=String(sample?.date||''),ms=Date.parse(date+'T00:00:00Z'),raw=metric(sample);
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||seen.has(date)||!Number.isFinite(ms)||Number.isFinite(start)&&(ms<start||ms>end)||raw==null)continue;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||seen.has(date)||!Number.isFinite(ms)||Number.isFinite(start)&&(ms<start||ms>end)||raw==null)continue;
   const value=Number(raw);if(!Number.isFinite(value)||value<0)continue;
   seen.add(date);const bucket=byDay.get(date)||{date,value:0,reported:0,total};bucket.value+=value;bucket.reported++;byDay.set(date,bucket);
  }}
