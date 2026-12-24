@@ -64,25 +64,47 @@ function data(){
 }
 
 function chartEntries(){const all=state.traffic?.repositories||{},name=$('chart-repo').value;return name&&all[name]?[[name,all[name]]]:Object.entries(all)}
-function chartDays(entries,key){const days=new Map(),end=String(state.traffic?.generated_at||'').slice(0,10),valid=/^\d{4}-\d{2}-\d{2}$/.test(end),endMs=valid?Date.parse(end+'T00:00:00Z'):NaN,startMs=endMs-13*86400000;for(const [,repo] of entries)for(const d of repo[key]?.daily||[]){const stamp=String(d.timestamp||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(stamp))continue;const ms=Date.parse(stamp+'T00:00:00Z');if(!Number.isFinite(ms)||Number.isFinite(endMs)&&(ms<startMs||ms>endMs))continue;const count=Number(d.count);if(!Number.isFinite(count)||count<0)continue;days.set(stamp,(days.get(stamp)||0)+count)}return [...days].sort((a,b)=>a[0].localeCompare(b[0])).slice(-14)}
+function chartEnd(){const cap=String(state.traffic?.generated_at||'').slice(0,10);let latest='';for(const repo of Object.values(state.traffic?.repositories||{}))for(const key of ['views','clones'])for(const d of repo[key]?.daily||[]){const stamp=String(d.timestamp||'').slice(0,10),ms=Date.parse(stamp+'T00:00:00Z');if(Number.isSafeInteger(d.count)&&d.count>=0&&/^\d{4}-\d{2}-\d{2}$/.test(stamp)&&Number.isFinite(ms)&&new Date(ms).toISOString().slice(0,10)===stamp&&(!/^\d{4}-\d{2}-\d{2}$/.test(cap)||stamp<=cap)&&stamp>latest)latest=stamp}return latest}
+function chartWindow(){
+ const end=Date.parse(chartEnd()+'T00:00:00Z');
+ return Number.isFinite(end)?Array.from({length:14},(_,i)=>new Date(end-(13-i)*86400000).toISOString().slice(0,10)):[];
+}
+function chartDays(entries,key,window=chartWindow()){
+ // Keep missing counts distinct from an explicit zero. Count a repository at most once per UTC date.
+ const days=new Map(window.map(day=>[day,[day,null,0]]));
+ for(const [,repo] of entries){
+  const observed=new Map();
+  for(const d of repo[key]?.daily||[]){
+   const day=String(d?.timestamp||'').slice(0,10),count=d?.count;
+   if(!days.has(day)||!Number.isSafeInteger(count)||count<0)continue;
+   observed.set(day,observed.has(day)&&observed.get(day)!==count?null:count);
+  }
+  for(const [day,count] of observed)if(count!==null){const row=days.get(day);row[1]=(row[1]??0)+count;row[2]++}
+ }
+ return [...days.values()];
+}
+function chartCsvRows(entries){
+ const window=chartWindow(),views=chartDays(entries,'views',window),clones=chartDays(entries,'clones',window);
+ const header=['date_utc','views','clones','views_repos_with_bucket','clones_repos_with_bucket','selected_repos'];
+ return [header,...window.map((day,i)=>[day,views[i][1],clones[i][1],views[i][2],clones[i][2],entries.length])];
+}
 function renderCharts(){
  const all=state.traffic?.repositories||{}, names=Object.keys(all).sort();
  const picker=$('chart-repo'), chosen=picker.value;
  picker.innerHTML='<option value="">All tracked repositories</option>'+names.map(n=>'<option value="'+escapeHtml(n)+'">'+escapeHtml(n)+'</option>').join('');
  picker.value=names.includes(chosen)?chosen:'';
  const selected=picker.value, entries=selected?[[selected,all[selected]]]:Object.entries(all);
- const totals=(key)=>chartDays(entries,key);
+ const window=chartWindow(),totals=key=>chartDays(entries,key,window);
  $('chart-export').disabled=!entries.length;
  const safe=s=>escapeHtml(String(s));
  function bars(target,items,color){
   const el=$(target);if(!items.length){el.innerHTML='<p class="empty">No recorded data yet.</p>';return}
   const width=620,height=260,left=46,right=14,top=14,bottom=48,plot=width-left-right,ph=height-top-bottom;
-  const values=new Map(items),end=Date.parse(String(state.traffic?.generated_at||'').slice(0,10)+'T00:00:00Z');if(Number.isFinite(end)){items=Array.from({length:14},(_,i)=>{const day=new Date(end-(13-i)*86400000).toISOString().slice(0,10);return [day,values.has(day)?values.get(day):null]})}
   const max=Math.max(1,...items.map(x=>x[1]??0)),step=plot/items.length,bw=Math.max(2,step*.72);
   const ticks=[0,.25,.5,.75,1].map(v=>{const y=top+ph*(1-v);return '<line class="gridline" x1="'+left+'" y1="'+y+'" x2="'+(width-right)+'" y2="'+y+'"/><text class="axis" x="'+(left-8)+'" y="'+(y+4)+'" text-anchor="end">'+Math.round(max*v)+'</text>'}).join('');
-  const columns=items.map(([label,value],i)=>{const h=ph*(value??0)/max,x=left+i*step+(step-bw)/2,y=top+ph-h;if(value===null)return '<rect x="'+x+'" y="'+(top+ph-4)+'" width="'+bw+'" height="4" fill="#888" opacity=".45"><'+ 'ti'+'tle>'+safe(label)+': unavailable</'+ 'ti'+'tle></rect>';return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="2"><'+ 'ti'+'tle>'+safe(label)+': '+value.toLocaleString()+'</'+ 'ti'+'tle></rect>'}).join('');
+  const columns=items.map(([label,value,buckets],i)=>{const h=ph*(value??0)/max,x=left+i*step+(step-bw)/2,y=top+ph-h;if(value===null)return '<rect x="'+x+'" y="'+(top+ph-4)+'" width="'+bw+'" height="4" fill="#888" opacity=".45"><'+ 'ti'+'tle>'+safe(label)+': unavailable</'+ 'ti'+'tle></rect>';return '<rect class="'+color+'" x="'+x+'" y="'+y+'" width="'+bw+'" height="'+Math.max(h,2)+'" rx="2"><'+ 'ti'+'tle>'+safe(label)+': '+value.toLocaleString()+' ('+buckets+'/'+entries.length+' repositories with a bucket)</'+ 'ti'+'tle></rect>'}).join('');
   const labels=items.map(([label],i)=>i===0||i===items.length-1||i%Math.max(1,Math.ceil(items.length/6))===0?'<text class="axis" x="'+(left+(i+.5)*step)+'" y="'+(height-22)+'" text-anchor="middle">'+safe(label.slice(5))+'</text>':'').join('');
-  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+(x[1]??0),0).toLocaleString()+' recorded events · '+items.filter(x=>x[1]===null).length+' unavailable days (gray marks)</p>';
+  el.innerHTML='<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+safe(target==='chart-views'?'Daily GitHub views':'Daily GitHub clones')+'; '+items.length+' days">'+ticks+columns+labels+'</svg><p class="legend"><span class="'+(color==='clone'?'green':'')+'"></span>'+items.reduce((s,x)=>s+(x[1]??0),0).toLocaleString()+' recorded events · '+items.filter(x=>x[1]===null).length+' unavailable days (gray marks) · '+'days with partial repository coverage: '+items.filter(x=>x[2]>0&&x[2]<entries.length).length+'</p>';
  }
  function ranking(target,items,color){
   const el=$(target);items=items.filter(x=>x[1]>0);if(!items.length){el.innerHTML='<p class="empty">No activity reported by GitHub for this period.</p>';return}
@@ -101,15 +123,14 @@ $('chart-repo').addEventListener('change',renderCharts);
 $('chart-export').addEventListener('click',()=>{
  if(!state.traffic){$('chart-export-status').textContent='Traffic snapshot unavailable.';return}
  const entries=chartEntries(),quote=x=>'"'+String(x??'').replace(/"/g,'""')+'"';
- const rows=[['date_utc','views','clones']];const views=new Map(chartDays(entries,'views')),clones=new Map(chartDays(entries,'clones'));
- for(const date of [...new Set([...views.keys(),...clones.keys()])].sort())rows.push([date,views.has(date)?views.get(date):'',clones.has(date)?clones.get(date):'']);
+ const rows=chartCsvRows(entries);
  const csv=rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='github-traffic-'+($('chart-repo').value||'all')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('chart-export-status').textContent='CSV generated from '+(rows.length-1)+' days; blank cells mean unavailable, not zero.';
+ $('chart-export-status').textContent='CSV generated from '+(rows.length-1)+' days; blank cells mean unavailable, not zero. Coverage columns count repositories with a recorded bucket.';
 });
 
-function renderTraffic(){const a=Object.entries(state.traffic?.repositories||{}).filter(([name])=>!$('chart-repo').value||name===$('chart-repo').value).map(([,v])=>v);const sum=(k,f)=>a.reduce((n,x)=>n+(Number(x[k]?.[f])||0),0);const vals=[['Repositories',a.length],['Views',sum('views','last14_count')],['Unique visitors (repo sum)',sum('views','last14_uniques')],['Clones',sum('clones','last14_count')],['Unique cloners (repo sum)',sum('clones','last14_uniques')]];$('traffic-overview').innerHTML=vals.map(([n,v])=>'<div class="stat"><strong>'+v.toLocaleString()+'</strong><span>'+escapeHtml(n)+'</span></div>').join('');$('traffic-status').textContent='Snapshot: '+(state.traffic?.generated_at||'unknown')+' · unique counts summed per repository.';}
+function renderTraffic(){const a=Object.entries(state.traffic?.repositories||{}).filter(([name])=>!$('chart-repo').value||name===$('chart-repo').value).map(([,v])=>v);const sum=(k,f)=>a.reduce((n,x)=>n+(Number(x[k]?.[f])||0),0);const vals=[['Repositories',a.length],['Views',sum('views','last14_count')],['Unique visitors (repo sum)',sum('views','last14_uniques')],['Clones',sum('clones','last14_count')],['Unique cloners (repo sum)',sum('clones','last14_uniques')]];$('traffic-overview').innerHTML=vals.map(([n,v])=>'<div class="stat"><strong>'+v.toLocaleString()+'</strong><span>'+escapeHtml(n)+'</span></div>').join('');$('traffic-status').textContent='Snapshot: '+(state.traffic?.generated_at||'unknown')+' · latest daily bucket: '+(chartEnd()||'unavailable')+' UTC · unique counts summed per repository.';}
 const metric=(label,value,sub='')=>'<div><span>'+escapeHtml(label)+'</span><strong>'+escapeHtml(value??'Unavailable')+'</strong><small>'+escapeHtml(sub)+'</small></div>';
 async function showRepo(full){
   state.selected=full;const section=$('repo-detail');section.hidden=false;section.scrollIntoView({behavior:'smooth',block:'start'});$('repo-detail-heading').textContent=full+' — GitHub Insights';$('repo-detail-status').textContent='Loading repository statistics…';$('repo-detail-grid').innerHTML='';
