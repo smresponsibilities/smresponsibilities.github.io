@@ -9,11 +9,6 @@ on:
       - 'tests/test_insights_dashboard.mjs'
   push:
     branches: [main]
-    paths:
-      - 'scripts/collect-repository-traffic.py'
-      - 'public/insights/index.html'
-      - 'tests/test_*insights*.py'
-      - 'tests/test_insights_dashboard.mjs'
 permissions:
   contents: read
 jobs:
