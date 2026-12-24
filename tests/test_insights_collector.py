@@ -2,6 +2,7 @@ import ast
 import unittest
 import json
 import time
+import tempfile
 from unittest.mock import patch
 from urllib import error, request
 from email.message import Message
@@ -9,8 +10,8 @@ from pathlib import Path
 
 SOURCE = Path("scripts/collect-repository-traffic.py").read_text()
 TREE = ast.parse(SOURCE)
-NAMES = {"classify_release_asset", "merge_history_snapshots", "get"}
-nodes = [node for node in TREE.body if isinstance(node, ast.FunctionDef) and node.name in NAMES]
+NAMES = {"classify_release_asset", "merge_history_snapshots", "merge_from_file", "get"}
+nodes = [node for node in TREE.body if (isinstance(node, ast.FunctionDef) and node.name in NAMES) or (isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in {"VERIFICATION_SUFFIXES", "ARCHIVE_SUFFIXES"} for t in node.targets))]
 ns = {"request": request, "error": error, "json": json, "time": time, "TOKEN": "test-secret", "http": __import__("http").client}
 exec(compile(ast.Module(body=nodes, type_ignores=[]), "<collector-functions>", "exec"), ns)
 
@@ -54,6 +55,35 @@ class InsightsCollectorTests(unittest.TestCase):
         self.assertNotIn("private", merged)
         self.assertEqual(merged["public"]["views"]["daily"][0]["count"], 12)
         self.assertEqual(len(merged["public"]["metadata_history"]), 2)
+
+    def test_disjoint_racing_collectors_preserve_remote_and_local_buckets(self):
+        remote = {"public": {"views": {"daily": [
+            {"timestamp": "2026-12-22T00:00:00Z", "count": 21, "uniques": 10}]},
+            "release_download_history": [{"date": "2026-12-22", "distributable_downloads": 40}]} }
+        local = {"public": {"views": {"daily": [
+            {"timestamp": "2026-12-23T00:00:00Z", "count": 9, "uniques": 4}]},
+            "release_download_history": [{"date": "2026-12-23", "distributable_downloads": 50}]} }
+        merged = ns["merge_history_snapshots"](remote, local)["public"]
+        self.assertEqual([d["count"] for d in merged["views"]["daily"]], [21, 9])
+        self.assertEqual([d["date"] for d in merged["release_download_history"]], ["2026-12-22", "2026-12-23"])
+
+    def test_merge_from_file_keeps_manual_main_advance_and_excludes_private(self):
+        with tempfile.TemporaryDirectory() as directory:
+            local_path = Path(directory) / "local.json"
+            remote_path = Path(directory) / "remote.json"
+            local = {"generated_at": "2026-12-24", "repositories": {
+                "public": {"views": {"daily": [{"timestamp": "2026-12-24T00:00:00Z", "count": 7}]}}}}
+            remote = {"generated_at": "2026-12-23", "repositories": {
+                "public": {"views": {"daily": [{"timestamp": "2026-12-23T00:00:00Z", "count": 12}]}},
+                "became_private": {"metadata": {"stars": 99}}}}
+            local_path.write_text(json.dumps(local))
+            remote_path.write_text(json.dumps(remote))
+            ns["OUT"] = local_path
+            ns["merge_from_file"](remote_path)
+            result = json.loads(local_path.read_text())
+            self.assertEqual(set(result["repositories"]), {"public"})
+            self.assertEqual([x["count"] for x in result["repositories"]["public"]["views"]["daily"]], [12, 7])
+            self.assertEqual(result["generated_at"], "2026-12-24")
 
 class HttpEdgeTests(unittest.TestCase):
     def response(self, status, payload=b"[]"):
