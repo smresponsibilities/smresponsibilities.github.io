@@ -20,15 +20,23 @@ def get(path):
         "X-GitHub-Api-Version": "2022-11-28",
         "User-Agent": "sm-portfolio-traffic-collector"})
     for attempt in range(3):
-            try:
-                with request.urlopen(req, timeout=25) as res:
-                    return json.load(res), None
-            except error.HTTPError as exc:
-                return None, "HTTP " + str(exc.code)
-            except (error.URLError, http.client.RemoteDisconnected, TimeoutError, ValueError) as exc:
-                if attempt == 2:
-                    raise
+        try:
+            with request.urlopen(req, timeout=25) as res:
+                payload = res.read()
+                if not payload.strip():
+                    raise ValueError("empty API response")
+                return json.loads(payload), None
+        except error.HTTPError as exc:
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep((2, 5, 10)[attempt])
+                continue
+            return None, "HTTP " + str(exc.code)
+        except (error.URLError, http.client.RemoteDisconnected,
+                TimeoutError, ValueError, OSError) as exc:
+            if attempt == 2:
+                return None, type(exc).__name__
             time.sleep((2, 5, 10)[attempt])
+    return None, "API retry limit reached"
 
 repos = []
 page = 1
