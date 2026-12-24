@@ -1,12 +1,17 @@
 import ast
 import unittest
+import json
+import time
+from unittest.mock import patch
+from urllib import error, request
+from email.message import Message
 from pathlib import Path
 
 SOURCE = Path("scripts/collect-repository-traffic.py").read_text()
 TREE = ast.parse(SOURCE)
-NAMES = {"classify_release_asset", "merge_history_snapshots"}
+NAMES = {"classify_release_asset", "merge_history_snapshots", "get"}
 nodes = [node for node in TREE.body if isinstance(node, ast.FunctionDef) and node.name in NAMES]
-ns = {}
+ns = {"request": request, "error": error, "json": json, "time": time, "TOKEN": "test-secret", "http": __import__("http").client}
 exec(compile(ast.Module(body=nodes, type_ignores=[]), "<collector-functions>", "exec"), ns)
 
 class InsightsCollectorTests(unittest.TestCase):
@@ -35,6 +40,8 @@ class InsightsCollectorTests(unittest.TestCase):
         self.assertEqual(totals["sbom"], 8)
         self.assertEqual(ns["classify_release_asset"]("releases/v0.4.4/app.tar.gz.sha256"), "verification")
         self.assertEqual(ns["classify_release_asset"]("checksums.tar.gz"), "verification")
+        self.assertEqual(ns["classify_release_asset"]("releases/APP.TAR.GZ.SHA256"), "verification")
+        self.assertEqual(ns["classify_release_asset"]("releases/APP.CDX.JSON"), "sbom")
 
     def test_merge_preserves_days_without_resurrecting_deleted_repositories(self):
         previous = {"public": {"views": {"daily": [{"timestamp": "2026-12-22T00:00:00Z", "count": 12, "uniques": 8}]},
@@ -47,6 +54,55 @@ class InsightsCollectorTests(unittest.TestCase):
         self.assertNotIn("private", merged)
         self.assertEqual(merged["public"]["views"]["daily"][0]["count"], 12)
         self.assertEqual(len(merged["public"]["metadata_history"]), 2)
+
+class HttpEdgeTests(unittest.TestCase):
+    def response(self, status, payload=b"[]"):
+        class Fake:
+            def __enter__(self): return self
+            def __exit__(self, *args): return False
+            def read(self): return payload
+        obj = Fake()
+        obj.status = status
+        return obj
+
+    def http_error(self, code, headers=None):
+        return error.HTTPError("https://api.github.com/test", code, "failure", headers or Message(), None)
+
+    def test_http_204_contributors_only(self):
+        with patch.object(request, "urlopen", return_value=self.response(204)):
+            self.assertEqual(ns["get"]("/repos/x/y/contributors")[0], [])
+            self.assertEqual(ns["get"]("/repos/x/y/traffic/views")[1], "HTTP 204 empty response")
+
+    def test_empty_and_invalid_json(self):
+        for payload, expected in [(b"", "HTTP 200 empty response"), (b"not-json", "HTTP 200 invalid JSON")]:
+            with self.subTest(payload=payload), patch.object(request, "urlopen", return_value=self.response(200, payload)):
+                self.assertEqual(ns["get"]("/repos/x/y/traffic/views")[1], expected)
+
+    def test_403_permission_does_not_retry(self):
+        with patch.object(request, "urlopen", side_effect=self.http_error(403)) as fn:
+            self.assertEqual(ns["get"]("/test")[1], "HTTP 403")
+            self.assertEqual(fn.call_count, 1)
+
+    def test_403_secondary_and_429_retry(self):
+        for code in (403, 429):
+            headers = Message()
+            headers["Retry-After"] = "1"
+            with self.subTest(code=code), patch.object(request, "urlopen", side_effect=[
+                self.http_error(code, headers), self.response(200, b"{}")
+            ]) as fn, patch.object(time, "sleep") as sleeper:
+                self.assertEqual(ns["get"]("/test"), ({}, None))
+                self.assertEqual(fn.call_count, 2)
+                self.assertEqual(sleeper.call_count, 1)
+
+    def test_5xx_retry(self):
+        with patch.object(request, "urlopen", side_effect=[self.http_error(503), self.response(200)]) as fn, patch.object(time, "sleep"):
+            self.assertEqual(ns["get"]("/test"), ([], None))
+            self.assertEqual(fn.call_count, 2)
+
+    def test_token_not_written_in_error(self):
+        with patch.object(request, "urlopen", side_effect=self.http_error(403)):
+            self.assertNotIn("test-secret", str(ns["get"]("/test")))
+
 
 if __name__ == "__main__":
     unittest.main()
