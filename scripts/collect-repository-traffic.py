@@ -4,6 +4,8 @@ import datetime as dt
 import http.client
 import json
 import os
+import argparse
+import re
 import time
 from pathlib import Path
 from urllib import error, request
@@ -11,8 +13,7 @@ from urllib import error, request
 OWNER = "smresponsibilities"
 OUT = Path("public/insights/traffic.json")
 TOKEN = os.environ.get("INSIGHTS_TRAFFIC_TOKEN", "")
-if not TOKEN:
-    raise SystemExit("Missing INSIGHTS_TRAFFIC_TOKEN secret (fine-grained Administration: read)")
+
 def get(path):
     req = request.Request("https://api.github.com" + path, headers={
         "Authorization": "Bearer " + TOKEN,
@@ -38,6 +39,79 @@ def get(path):
             time.sleep((2, 5, 10)[attempt])
     return None, "API retry limit reached"
 
+VERIFICATION_SUFFIXES = (".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc")
+ARCHIVE_SUFFIXES = (".tar.gz", ".tar.xz", ".tar.bz2", ".tgz", ".zip", ".deb", ".rpm", ".dmg", ".exe", ".msi", ".msix", ".appimage", ".apk", ".ipa", ".pkg", ".7z", ".rar")
+
+def classify_release_asset(name):
+    basename = str(name or "").rsplit("/", 1)[-1].lower()
+    if (basename.endswith(VERIFICATION_SUFFIXES)
+            or "checksums" in basename or "sha256sums" in basename
+            or "sha512sums" in basename):
+        return "verification"
+    if basename.endswith((".cdx.json", ".spdx.json", ".sbom.json", ".sbom.xml")) or "sbom" in basename:
+        return "sbom"
+    if basename.endswith(ARCHIVE_SUFFIXES):
+        return "platform_archive"
+    return "distributable_other"
+
+def merge_history_snapshots(previous, fresh):
+    """Merge concurrent observations without replacing more recent samples."""
+    merged = dict(previous)
+    for name, new in fresh.items():
+        old = merged.get(name, {})
+        out = dict(old)
+        out.update(new)
+        for key in ("metadata_history", "operational_history", "release_download_history", "package_download_history"):
+            old_samples = old.get(key, [])
+            new_samples = new.get(key, [])
+            if not isinstance(old_samples, list): old_samples = []
+            if not isinstance(new_samples, list): new_samples = []
+            by_day = {x["date"]: x for x in old_samples if isinstance(x, dict) and x.get("date")}
+            for x in new_samples:
+                if isinstance(x, dict) and x.get("date"):
+                    day = x["date"]
+                    if day not in by_day or str(x.get("captured_at", "")) >= str(by_day[day].get("captured_at", "")):
+                        by_day[day] = x
+            if old_samples or new_samples:
+                out[key] = [by_day[d] for d in sorted(by_day)]
+        for key in ("views", "clones"):
+            older = old.get(key) or {}
+            newer = new.get(key) or {}
+            history = {x["timestamp"]: x for x in older.get("daily", []) if isinstance(x, dict) and x.get("timestamp")}
+            for x in newer.get("daily", []):
+                if not isinstance(x, dict) or not x.get("timestamp"): continue
+                prev = history.get(x["timestamp"], {})
+                history[x["timestamp"]] = {"timestamp": x["timestamp"],
+                    "count": max(x.get("count", 0), prev.get("count", 0)),
+                    "uniques": max(x.get("uniques", 0), prev.get("uniques", 0))}
+            if older or newer:
+                out[key] = {**older, **newer, "daily": [history[d] for d in sorted(history)]}
+        merged[name] = out
+    return merged
+
+def merge_from_file(path):
+    if not path: return
+    fresh = json.loads(OUT.read_text())
+    base = json.loads(Path(path).read_text())
+    # The fresh snapshot is authoritative for public membership; do not resurrect private repos.
+    fresh["repositories"] = merge_history_snapshots(
+        {k: v for k, v in base.get("repositories", {}).items() if k in fresh["repositories"]},
+        fresh["repositories"])
+    OUT.write_text(json.dumps(fresh, indent=2) + "\\n")
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--merge-from", type=Path, help="Merge new snapshot into freshly fetched public history")
+    return parser.parse_args()
+
+if __name__ == "__main__":
+    args = parse_args()
+    if args.merge_from:
+        merge_from_file(args.merge_from)
+        raise SystemExit(0)
+    if not TOKEN:
+        raise SystemExit("Missing INSIGHTS_TRAFFIC_TOKEN secret (fine-grained Administration: read)")
+
 repos = []
 page = 1
 while True:
@@ -62,7 +136,7 @@ if OUT.exists():
     except (OSError, ValueError, AttributeError) as exc:
         raise SystemExit("Refusing to overwrite unreadable historical traffic: " + str(exc))
 now = dt.datetime.now(dt.timezone.utc).isoformat()
-result = dict(existing)  # Never drop historical repositories, even if renamed/deleted/private.
+result = {}  # Public snapshot must not retain repositories no longer public.
 for r in repos:
     name = r["name"]
     old = existing.get(name, {})
@@ -235,25 +309,30 @@ for r in repos:
                     "updated_at": asset.get("updated_at"),
                 }
         total_downloads = sum(int(a.get("download_count") or 0) for a in assets.values())
-        verification_suffixes = (".sha256", ".sha512", ".sha1", ".md5", ".sig", ".asc")
-        binary_downloads = sum(
-            int(a.get("download_count") or 0) for a in assets.values()
-            if not str(a.get("name") or "").lower().endswith(verification_suffixes)
-            and "checksums" not in str(a.get("name") or "").lower()
-            and "sha256sums" not in str(a.get("name") or "").lower()
-            and "sha512sums" not in str(a.get("name") or "").lower()
-        )
+        totals = {"platform_archive": 0, "distributable_other": 0, "verification": 0, "sbom": 0}
+        for asset in assets.values():
+            totals[classify_release_asset(asset.get("name"))] += int(asset.get("download_count") or 0)
+        binary_downloads = totals["platform_archive"] + totals["distributable_other"]
         entry["releases"] = {
             "release_count": len(releases),
             "asset_count": len(assets),
             "download_count": total_downloads,
             "binary_downloads": binary_downloads,
+            "distributable_downloads": binary_downloads,
+            "platform_archive_downloads": totals["platform_archive"],
+            "verification_downloads": totals["verification"],
+            "sbom_downloads": totals["sbom"],
+            "total_asset_downloads": total_downloads,
             "assets": assets,
         }
         history = old.get("release_download_history", [])
         if not isinstance(history, list):
             history = []
         sample = {"date": today, "downloads": total_downloads,
+                  "total_asset_downloads": total_downloads,
+                  "distributable_downloads": binary_downloads,
+                  "binary_downloads": binary_downloads,
+                  "platform_archive_downloads": totals["platform_archive"],
                   "release_count": len(releases), "asset_count": len(assets)}
         if not history or history[-1].get("date") != today:
             history.append(sample)
