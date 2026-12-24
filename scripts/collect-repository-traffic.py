@@ -23,15 +23,35 @@ def get(path):
     for attempt in range(3):
         try:
             with request.urlopen(req, timeout=25) as res:
+                if res.status == 204:
+                    return ([], None) if "/contributors" in path else (None, "HTTP 204 empty response")
                 payload = res.read()
                 if not payload.strip():
-                    raise ValueError("empty API response")
-                return json.loads(payload), None
+                    return None, "HTTP 200 empty response"
+                try:
+                    return json.loads(payload), None
+                except (ValueError, UnicodeDecodeError):
+                    return None, "HTTP 200 invalid JSON"
         except error.HTTPError as exc:
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
-                time.sleep((2, 5, 10)[attempt])
+            code = exc.code
+            retryable = code in (429, 500, 502, 503, 504)
+            if code == 403:
+                retryable = (exc.headers.get("Retry-After") is not None
+                             or exc.headers.get("X-RateLimit-Remaining") == "0"
+                             or "secondary rate limit" in str(exc).lower())
+            if retryable and attempt < 2:
+                retry_after = exc.headers.get("Retry-After")
+                reset = exc.headers.get("X-RateLimit-Reset")
+                wait = (2, 5, 10)[attempt]
+                if retry_after:
+                    try: wait = max(wait, min(60, int(retry_after)))
+                    except ValueError: pass
+                elif reset:
+                    try: wait = max(wait, min(60, int(reset) - int(time.time())))
+                    except ValueError: pass
+                time.sleep(wait)
                 continue
-            return None, "HTTP " + str(exc.code)
+            return None, "HTTP " + str(code)
         except (error.URLError, http.client.RemoteDisconnected,
                 TimeoutError, ValueError, OSError) as exc:
             if attempt == 2:
