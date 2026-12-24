@@ -72,10 +72,11 @@ jobs:
           assert.equal(snapshot.repositories.diypets.releases.download_count,938);
           assert.equal(snapshot.repositories.clickless.releases.binary_downloads,282);
           assert.equal(snapshot.repositories.clickless.releases.download_count,343);
-          for(const [selector,klass] of [['#chart-views','bar'],['#chart-clones','clone'],['#chart-stars-history','bar'],['#chart-release-history','clone'],['#chart-downloads','clone']]){
+          for(const [selector,klass] of [['#chart-views','bar'],['#chart-clones','clone'],['#chart-stars-history','bar'],['#chart-downloads','clone']]){
             const count=await page.locator(selector+' svg rect.'+klass).evaluateAll(nodes=>nodes.filter(n=>Number(n.getAttribute('height')||n.getAttribute('width'))>0).length);
             assert(count>0,selector+' has no positive bars');
           }
+          assert.match(await page.locator('#chart-release-history').innerText(),/unavailable days/, 'legacy download history must remain unavailable, not fake zero or distributable counts');
           const downloadText=await page.locator('#chart-downloads').innerText();
           assert.match(downloadText,/diypets/i);assert.match(downloadText,/clickless/i);
           const overview=await page.locator('#traffic-overview').innerText();
