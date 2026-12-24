@@ -31,3 +31,33 @@ test("maintenance classification exact path segment",()=>{
  assert.equal(a.isMaintenancePath("/smresponsibilities/repo/blob/main/actions/file.yml"),false);
  assert.equal(a.isMaintenancePath("/smresponsibilities/repo/%61ctions?tab=1"),true);
 });
+
+test("history download taxonomy keeps legacy totals unavailable",()=>{
+ const {api:a}=api();
+ assert.equal(a.historyDist({downloads:454}),null);
+ assert.equal(a.historyDist({downloads:454,binary_downloads:325}),325);
+ assert.equal(a.historyArchive({downloads:454}),null);
+ assert.equal(a.historyTotal({downloads:454}),454);
+ assert.equal(a.totalAssetDownloads({releases:{download_count:454}}),454);
+});
+test("dashboard source includes CSV taxonomy columns and details",()=>{
+ assert.match(html,/distributable_release_downloads/);
+ assert.match(html,/platform_archive_downloads/);
+ assert.match(html,/total_release_asset_downloads/);
+ assert.match(html,/metric\\('Distributable release downloads \\(lifetime\\)'/);
+ assert.match(html,/metric\\('Platform archive downloads \\(lifetime\\)'/);
+ assert.match(html,/sort==="downloads"\\?\\(distributableDownloads/);
+ assert.doesNotMatch(html,/bars\\('chart-stars-history'[^\\n]*'view'\\)/);
+});
+test("renderCharts shows partial day bars and exact coverage tooltip",()=>{
+ const {api:a,element}=api();
+ a.state.traffic={generated_at:"2026-12-24T12:00:00Z",repositories:{
+   first:{views:{daily:[{timestamp:"2026-12-23T00:00:00Z",count:5}]},clones:{daily:[]}},
+   second:{views:{daily:[{timestamp:"2026-12-24T00:00:00Z",count:0}]},clones:{daily:[]}}
+ }};
+ a.renderCharts();
+ const svg=element("chart-views").innerHTML;
+ assert.match(svg,/class="bar partial"/);
+ assert.match(svg,/1\\/2 repos reported/);
+ assert.match(svg,/unavailable/);
+});
