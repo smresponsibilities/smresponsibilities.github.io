@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T12:19:31.208829+00:00",
+  "generated_at": "2026-12-24T12:29:11.546185+00:00",
   "owner": "smresponsibilities",
   "window": "GitHub rolling 14 days; daily history starts at first successful collection",
   "repositories": {
     "1001daysofcode": {
       "url": "https://github.com/smresponsibilities/1001daysofcode",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -216,7 +216,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 5,
         "size_kb": 11,
         "language": "Python",
@@ -230,7 +229,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 5,
           "size_kb": 11,
           "language": "Python",
@@ -280,6 +278,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -293,7 +292,7 @@
     },
     "aiml1": {
       "url": "https://github.com/smresponsibilities/aiml1",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -504,7 +503,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 7484,
         "language": "Jupyter Notebook",
@@ -518,7 +516,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 7484,
           "language": "Jupyter Notebook",
@@ -570,6 +567,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -583,11 +581,8 @@
     },
     "aimlclass": {
       "url": "https://github.com/smresponsibilities/aimlclass",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
-      "errors": {
-        "contributors": "ValueError",
-        "commits": "HTTP 409"
-      },
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
+      "errors": {},
       "views": {
         "last14_count": 0,
         "last14_uniques": 0,
@@ -807,7 +802,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -821,7 +815,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -837,7 +830,10 @@
         "success_count": 0,
         "success_rate": null
       },
-      "contributors_sample": null,
+      "contributors_sample": {
+        "count": 0,
+        "at_least": false
+      },
       "operational_history": [
         {
           "date": "2026-12-24",
@@ -847,14 +843,22 @@
             "success_count": 0,
             "success_rate": null
           },
-          "contributors_sample": null
+          "contributors_sample": {
+            "count": 0,
+            "at_least": false
+          }
         }
       ],
-      "commit_activity": null,
+      "commit_activity": {
+        "sample_size": 0,
+        "sample_limit": 100,
+        "by_day": {}
+      },
       "releases": {
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -868,11 +872,8 @@
     },
     "alwaysempty": {
       "url": "https://github.com/smresponsibilities/alwaysempty",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
-      "errors": {
-        "contributors": "ValueError",
-        "commits": "HTTP 409"
-      },
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
+      "errors": {},
       "views": {
         "last14_count": 0,
         "last14_uniques": 0,
@@ -1092,7 +1093,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -1106,7 +1106,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -1122,7 +1121,10 @@
         "success_count": 0,
         "success_rate": null
       },
-      "contributors_sample": null,
+      "contributors_sample": {
+        "count": 0,
+        "at_least": false
+      },
       "operational_history": [
         {
           "date": "2026-12-24",
@@ -1132,14 +1134,22 @@
             "success_count": 0,
             "success_rate": null
           },
-          "contributors_sample": null
+          "contributors_sample": {
+            "count": 0,
+            "at_least": false
+          }
         }
       ],
-      "commit_activity": null,
+      "commit_activity": {
+        "sample_size": 0,
+        "sample_limit": 100,
+        "by_day": {}
+      },
       "releases": {
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -1153,7 +1163,7 @@
     },
     "androidmocks": {
       "url": "https://github.com/smresponsibilities/androidmocks",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 6,
@@ -1402,7 +1412,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 8,
         "size_kb": 6601,
         "language": "Kotlin",
@@ -1416,7 +1425,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 8,
           "size_kb": 6601,
           "language": "Kotlin",
@@ -1463,6 +1471,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -1476,7 +1485,7 @@
     },
     "apimethod": {
       "url": "https://github.com/smresponsibilities/apimethod",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -1697,7 +1706,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 2,
         "size_kb": 4,
         "language": "Python",
@@ -1711,7 +1719,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 2,
           "size_kb": 4,
           "language": "Python",
@@ -1759,6 +1766,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -1772,7 +1780,7 @@
     },
     "awesome-chitkara-projects": {
       "url": "https://github.com/smresponsibilities/awesome-chitkara-projects",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 399,
@@ -2127,7 +2135,6 @@
       "metadata": {
         "stars": 4,
         "forks": 2,
-        "watchers": null,
         "open_issues_and_prs": 23,
         "size_kb": 449,
         "language": "JavaScript",
@@ -2141,7 +2148,6 @@
           "date": "2026-12-24",
           "stars": 4,
           "forks": 2,
-          "watchers": null,
           "open_issues_and_prs": 23,
           "size_kb": 449,
           "language": "JavaScript",
@@ -2192,6 +2198,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -2205,7 +2212,7 @@
     },
     "awesome-indian-accessibility-tools": {
       "url": "https://github.com/smresponsibilities/awesome-indian-accessibility-tools",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 13,
@@ -2550,7 +2557,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 15,
         "size_kb": 606,
         "language": "Python",
@@ -2564,7 +2570,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 15,
           "size_kb": 606,
           "language": "Python",
@@ -2617,6 +2622,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -2630,7 +2636,7 @@
     },
     "awesome-indian-browser-extensions": {
       "url": "https://github.com/smresponsibilities/awesome-indian-browser-extensions",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 48,
@@ -2975,7 +2981,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 13,
         "size_kb": 468,
         "language": "Python",
@@ -2989,7 +2994,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 13,
           "size_kb": 468,
           "language": "Python",
@@ -3041,6 +3045,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -3054,7 +3059,7 @@
     },
     "awesome-indian-desktop-apps": {
       "url": "https://github.com/smresponsibilities/awesome-indian-desktop-apps",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 65,
@@ -3419,7 +3424,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 26,
         "size_kb": 790,
         "language": "Python",
@@ -3433,7 +3437,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 26,
           "size_kb": 790,
           "language": "Python",
@@ -3486,6 +3489,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -3499,7 +3503,7 @@
     },
     "awesome-indian-developer-portfolios": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-portfolios",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 109,
@@ -3854,7 +3858,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 19,
         "size_kb": 469,
         "language": "Python",
@@ -3868,7 +3871,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 19,
           "size_kb": 469,
           "language": "Python",
@@ -3921,6 +3923,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -3934,7 +3937,7 @@
     },
     "awesome-indian-developer-resumes": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-resumes",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 12,
@@ -4207,7 +4210,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 282,
         "language": "Python",
@@ -4221,7 +4223,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 282,
           "language": "Python",
@@ -4271,6 +4272,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -4284,7 +4286,7 @@
     },
     "awesome-indian-github-profiles": {
       "url": "https://github.com/smresponsibilities/awesome-indian-github-profiles",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 9,
@@ -4593,7 +4595,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 319,
         "language": "Python",
@@ -4607,7 +4608,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 319,
           "language": "Python",
@@ -4659,6 +4659,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -4672,7 +4673,7 @@
     },
     "awesome-mouseless": {
       "url": "https://github.com/smresponsibilities/awesome-mouseless",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -4933,7 +4934,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 2,
         "size_kb": 146,
         "language": "Python",
@@ -4947,7 +4947,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 2,
           "size_kb": 146,
           "language": "Python",
@@ -4998,6 +4997,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -5011,7 +5011,7 @@
     },
     "awesome-underrated-indian-projects": {
       "url": "https://github.com/smresponsibilities/awesome-underrated-indian-projects",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 156,
@@ -5376,7 +5376,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 63,
         "size_kb": 2926,
         "language": "Python",
@@ -5390,7 +5389,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 63,
           "size_kb": 2926,
           "language": "Python",
@@ -5440,6 +5438,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -5453,7 +5452,7 @@
     },
     "bella": {
       "url": "https://github.com/smresponsibilities/bella",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5664,7 +5663,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 9,
         "language": null,
@@ -5678,7 +5676,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 9,
           "language": null,
@@ -5726,6 +5723,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -5739,7 +5737,7 @@
     },
     "classreact": {
       "url": "https://github.com/smresponsibilities/classreact",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5950,7 +5948,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -5964,7 +5961,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -6010,6 +6006,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -6023,7 +6020,7 @@
     },
     "clickless": {
       "url": "https://github.com/smresponsibilities/clickless",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 217,
@@ -6428,7 +6425,6 @@
       "metadata": {
         "stars": 3,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 25,
         "size_kb": 4383,
         "language": "Rust",
@@ -6442,7 +6438,6 @@
           "date": "2026-12-24",
           "stars": 3,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 25,
           "size_kb": 4383,
           "language": "Rust",
@@ -6504,6 +6499,7 @@
         "release_count": 1,
         "asset_count": 6,
         "download_count": 343,
+        "binary_downloads": 282,
         "assets": {
           "857832398": {
             "name": "Clickless-linux-x64.tar.gz",
@@ -6560,7 +6556,7 @@
     },
     "cline-auto-resume": {
       "url": "https://github.com/smresponsibilities/cline-auto-resume",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -6809,7 +6805,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 613,
         "language": "Python",
@@ -6823,7 +6818,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 613,
           "language": "Python",
@@ -6870,6 +6864,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -6883,7 +6878,7 @@
     },
     "diypets": {
       "url": "https://github.com/smresponsibilities/diypets",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 402,
@@ -7318,7 +7313,6 @@
       "metadata": {
         "stars": 13,
         "forks": 1,
-        "watchers": null,
         "open_issues_and_prs": 81,
         "size_kb": 49969,
         "language": "Rust",
@@ -7332,7 +7326,6 @@
           "date": "2026-12-24",
           "stars": 13,
           "forks": 1,
-          "watchers": null,
           "open_issues_and_prs": 81,
           "size_kb": 49969,
           "language": "Rust",
@@ -7395,6 +7388,7 @@
         "release_count": 12,
         "asset_count": 67,
         "download_count": 937,
+        "binary_downloads": 702,
         "assets": {
           "864506445": {
             "name": "diypets-aarch64-apple-darwin.tar.gz",
@@ -7893,7 +7887,7 @@
     },
     "diypets-bucket": {
       "url": "https://github.com/smresponsibilities/diypets-bucket",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 8,
@@ -8118,7 +8112,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 26,
         "language": null,
@@ -8132,7 +8125,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 26,
           "language": null,
@@ -8181,6 +8173,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -8194,7 +8187,7 @@
     },
     "Earlier": {
       "url": "https://github.com/smresponsibilities/Earlier",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 11,
@@ -8455,7 +8448,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 3,
         "size_kb": 3095,
         "language": "JavaScript",
@@ -8469,7 +8461,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 3,
           "size_kb": 3095,
           "language": "JavaScript",
@@ -8519,6 +8510,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -8532,7 +8524,7 @@
     },
     "FEETODOWEBSITE": {
       "url": "https://github.com/smresponsibilities/FEETODOWEBSITE",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -8757,7 +8749,6 @@
       "metadata": {
         "stars": 2,
         "forks": 1,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 1185,
         "language": "CSS",
@@ -8771,7 +8762,6 @@
           "date": "2026-12-24",
           "stars": 2,
           "forks": 1,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 1185,
           "language": "CSS",
@@ -8826,6 +8816,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -8839,7 +8830,7 @@
     },
     "fertilizertypeapi": {
       "url": "https://github.com/smresponsibilities/fertilizertypeapi",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -9076,7 +9067,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 46,
         "language": "Python",
@@ -9090,7 +9080,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 46,
           "language": "Python",
@@ -9140,6 +9129,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -9153,7 +9143,7 @@
     },
     "flight-sun-tracker": {
       "url": "https://github.com/smresponsibilities/flight-sun-tracker",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -9390,7 +9380,6 @@
       "metadata": {
         "stars": 4,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 3565,
         "language": "TypeScript",
@@ -9404,7 +9393,6 @@
           "date": "2026-12-24",
           "stars": 4,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 3565,
           "language": "TypeScript",
@@ -9453,6 +9441,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -9466,7 +9455,7 @@
     },
     "gaamehub": {
       "url": "https://github.com/smresponsibilities/gaamehub",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9677,7 +9666,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 5,
         "language": "Python",
@@ -9691,7 +9679,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 5,
           "language": "Python",
@@ -9738,6 +9725,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -9751,7 +9739,7 @@
     },
     "Gamehub": {
       "url": "https://github.com/smresponsibilities/Gamehub",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9962,7 +9950,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 18,
         "language": "HTML",
@@ -9976,7 +9963,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 18,
           "language": "HTML",
@@ -10025,6 +10011,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -10038,11 +10025,8 @@
     },
     "git-commands": {
       "url": "https://github.com/smresponsibilities/git-commands",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
-      "errors": {
-        "contributors": "ValueError",
-        "commits": "HTTP 409"
-      },
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
+      "errors": {},
       "views": {
         "last14_count": 0,
         "last14_uniques": 0,
@@ -10262,7 +10246,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -10276,7 +10259,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -10292,7 +10274,10 @@
         "success_count": 0,
         "success_rate": null
       },
-      "contributors_sample": null,
+      "contributors_sample": {
+        "count": 0,
+        "at_least": false
+      },
       "operational_history": [
         {
           "date": "2026-12-24",
@@ -10302,14 +10287,22 @@
             "success_count": 0,
             "success_rate": null
           },
-          "contributors_sample": null
+          "contributors_sample": {
+            "count": 0,
+            "at_least": false
+          }
         }
       ],
-      "commit_activity": null,
+      "commit_activity": {
+        "sample_size": 0,
+        "sample_limit": 100,
+        "by_day": {}
+      },
       "releases": {
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -10323,7 +10316,7 @@
     },
     "governancetoken": {
       "url": "https://github.com/smresponsibilities/governancetoken",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10534,7 +10527,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 34,
         "language": "JavaScript",
@@ -10548,7 +10540,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 34,
           "language": "JavaScript",
@@ -10596,6 +10587,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -10609,7 +10601,7 @@
     },
     "governor": {
       "url": "https://github.com/smresponsibilities/governor",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10830,7 +10822,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 34,
         "language": "JavaScript",
@@ -10844,7 +10835,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 34,
           "language": "JavaScript",
@@ -10892,6 +10882,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -10905,7 +10896,7 @@
     },
     "homebrew-diypets": {
       "url": "https://github.com/smresponsibilities/homebrew-diypets",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -11116,7 +11107,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 2,
         "language": "Ruby",
@@ -11130,7 +11120,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 2,
           "language": "Ruby",
@@ -11177,6 +11166,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -11190,7 +11180,7 @@
     },
     "homebrew-tap": {
       "url": "https://github.com/smresponsibilities/homebrew-tap",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -11451,7 +11441,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 88,
         "language": "Ruby",
@@ -11465,7 +11454,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 88,
           "language": "Ruby",
@@ -11512,6 +11500,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -11525,7 +11514,7 @@
     },
     "india-dev-billing-matrix": {
       "url": "https://github.com/smresponsibilities/india-dev-billing-matrix",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -11786,7 +11775,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 555,
         "language": "Python",
@@ -11800,7 +11788,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 555,
           "language": "Python",
@@ -11852,6 +11839,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -11865,7 +11853,7 @@
     },
     "india-home-assistant": {
       "url": "https://github.com/smresponsibilities/india-home-assistant",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -12138,7 +12126,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 308,
         "language": "Python",
@@ -12152,7 +12139,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 308,
           "language": "Python",
@@ -12205,6 +12191,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -12218,7 +12205,7 @@
     },
     "india-isp-networking-matrix": {
       "url": "https://github.com/smresponsibilities/india-isp-networking-matrix",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -12491,7 +12478,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 524,
         "language": "Python",
@@ -12505,7 +12491,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 524,
           "language": "Python",
@@ -12557,6 +12542,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -12570,7 +12556,7 @@
     },
     "indianstyle100daysofcode": {
       "url": "https://github.com/smresponsibilities/indianstyle100daysofcode",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -12781,7 +12767,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 7,
         "language": "Python",
@@ -12795,7 +12780,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 7,
           "language": "Python",
@@ -12845,6 +12829,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -12858,7 +12843,7 @@
     },
     "Ingestion-Tool": {
       "url": "https://github.com/smresponsibilities/Ingestion-Tool",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -13095,7 +13080,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 213,
         "language": "TypeScript",
@@ -13109,7 +13093,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 213,
           "language": "TypeScript",
@@ -13158,6 +13141,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -13171,7 +13155,7 @@
     },
     "iphone-browser-use": {
       "url": "https://github.com/smresponsibilities/iphone-browser-use",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -13418,7 +13402,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 6,
         "size_kb": 469,
         "language": null,
@@ -13432,7 +13415,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 6,
           "size_kb": 469,
           "language": null,
@@ -13478,6 +13460,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -13491,7 +13474,7 @@
     },
     "jobscraper_hourly": {
       "url": "https://github.com/smresponsibilities/jobscraper_hourly",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 61,
@@ -13856,7 +13839,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 55,
         "size_kb": 154068,
         "language": "TypeScript",
@@ -13870,7 +13852,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 55,
           "size_kb": 154068,
           "language": "TypeScript",
@@ -13920,6 +13901,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -13933,7 +13915,7 @@
     },
     "kalp-task2": {
       "url": "https://github.com/smresponsibilities/kalp-task2",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14144,7 +14126,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 15100,
         "language": "Go",
@@ -14158,7 +14139,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 15100,
           "language": "Go",
@@ -14206,6 +14186,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -14219,7 +14200,7 @@
     },
     "kalp-task3": {
       "url": "https://github.com/smresponsibilities/kalp-task3",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14440,7 +14421,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 11416,
         "language": "Go",
@@ -14454,7 +14434,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 11416,
           "language": "Go",
@@ -14503,6 +14482,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -14516,7 +14496,7 @@
     },
     "krafts": {
       "url": "https://github.com/smresponsibilities/krafts",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14727,7 +14707,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 49467,
         "language": "JavaScript",
@@ -14741,7 +14720,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 49467,
           "language": "JavaScript",
@@ -14789,6 +14767,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -14802,7 +14781,7 @@
     },
     "nextfirst": {
       "url": "https://github.com/smresponsibilities/nextfirst",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -15027,7 +15006,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 999,
         "language": "TypeScript",
@@ -15041,7 +15019,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 999,
           "language": "TypeScript",
@@ -15089,6 +15066,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -15102,7 +15080,7 @@
     },
     "NFTMINT": {
       "url": "https://github.com/smresponsibilities/NFTMINT",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -15313,7 +15291,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 33,
         "language": "JavaScript",
@@ -15327,7 +15304,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 33,
           "language": "JavaScript",
@@ -15375,6 +15351,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -15388,7 +15365,7 @@
     },
     "no-such-thing-yet": {
       "url": "https://github.com/smresponsibilities/no-such-thing-yet",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -15597,7 +15574,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 1714,
         "language": "JavaScript",
@@ -15611,7 +15587,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 1714,
           "language": "JavaScript",
@@ -15658,6 +15633,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -15671,7 +15647,7 @@
     },
     "omniscrobbler": {
       "url": "https://github.com/smresponsibilities/omniscrobbler",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 91,
@@ -16026,7 +16002,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 12,
         "size_kb": 10563,
         "language": "TypeScript",
@@ -16040,7 +16015,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 12,
           "size_kb": 10563,
           "language": "TypeScript",
@@ -16090,6 +16064,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -16103,7 +16078,7 @@
     },
     "peetal-data": {
       "url": "https://github.com/smresponsibilities/peetal-data",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -16288,7 +16263,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 3,
         "size_kb": 320,
         "language": "Python",
@@ -16302,7 +16276,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 3,
           "size_kb": 320,
           "language": "Python",
@@ -16349,6 +16322,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -16362,7 +16336,7 @@
     },
     "Postie": {
       "url": "https://github.com/smresponsibilities/Postie",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -16633,7 +16607,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 5,
         "size_kb": 5168,
         "language": "JavaScript",
@@ -16647,7 +16620,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 5,
           "size_kb": 5168,
           "language": "JavaScript",
@@ -16704,6 +16676,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -16717,7 +16690,7 @@
     },
     "productivity-caller-simulator": {
       "url": "https://github.com/smresponsibilities/productivity-caller-simulator",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -16954,7 +16927,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 2,
         "size_kb": 5628,
         "language": "HTML",
@@ -16968,7 +16940,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 2,
           "size_kb": 5628,
           "language": "HTML",
@@ -17015,6 +16986,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -17028,7 +17000,7 @@
     },
     "python": {
       "url": "https://github.com/smresponsibilities/python",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -17239,7 +17211,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 19,
         "language": "Python",
@@ -17253,7 +17224,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 19,
           "language": "Python",
@@ -17300,6 +17270,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -17313,7 +17284,7 @@
     },
     "QuizDeck": {
       "url": "https://github.com/smresponsibilities/QuizDeck",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -17550,7 +17521,6 @@
       "metadata": {
         "stars": 0,
         "forks": 2,
-        "watchers": null,
         "open_issues_and_prs": 6,
         "size_kb": 799,
         "language": "JavaScript",
@@ -17564,7 +17534,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 2,
-          "watchers": null,
           "open_issues_and_prs": 6,
           "size_kb": 799,
           "language": "JavaScript",
@@ -17621,6 +17590,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -17634,7 +17604,7 @@
     },
     "Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314": {
       "url": "https://github.com/smresponsibilities/Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -17845,7 +17815,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 5233,
         "language": "TypeScript",
@@ -17859,7 +17828,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 5233,
           "language": "TypeScript",
@@ -17912,6 +17880,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -17925,7 +17894,7 @@
     },
     "repotidy": {
       "url": "https://github.com/smresponsibilities/repotidy",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 45,
@@ -18270,7 +18239,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 13,
         "size_kb": 8594,
         "language": "Rust",
@@ -18284,7 +18252,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 13,
           "size_kb": 8594,
           "language": "Rust",
@@ -18330,6 +18297,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -18343,7 +18311,7 @@
     },
     "sample": {
       "url": "https://github.com/smresponsibilities/sample",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -18554,7 +18522,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -18568,7 +18535,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -18615,6 +18581,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -18628,7 +18595,7 @@
     },
     "scm": {
       "url": "https://github.com/smresponsibilities/scm",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -18839,7 +18806,6 @@
       "metadata": {
         "stars": 0,
         "forks": 1,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 4,
         "language": "Python",
@@ -18853,7 +18819,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 1,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 4,
           "language": "Python",
@@ -18900,6 +18865,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -18913,7 +18879,7 @@
     },
     "scoop-bucket": {
       "url": "https://github.com/smresponsibilities/scoop-bucket",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -19138,7 +19104,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 3,
         "language": null,
@@ -19152,7 +19117,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 3,
           "language": null,
@@ -19199,6 +19163,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -19212,7 +19177,7 @@
     },
     "separately": {
       "url": "https://github.com/smresponsibilities/separately",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 25,
@@ -19527,7 +19492,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 5,
         "size_kb": 801,
         "language": "Rust",
@@ -19541,7 +19505,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 5,
           "size_kb": 801,
           "language": "Rust",
@@ -19588,6 +19551,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -19601,11 +19565,8 @@
     },
     "sm-dex": {
       "url": "https://github.com/smresponsibilities/sm-dex",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
-      "errors": {
-        "contributors": "ValueError",
-        "commits": "HTTP 409"
-      },
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
+      "errors": {},
       "views": {
         "last14_count": 1,
         "last14_uniques": 1,
@@ -19801,7 +19762,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 0,
         "language": null,
@@ -19815,7 +19775,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 0,
           "language": null,
@@ -19831,7 +19790,10 @@
         "success_count": 0,
         "success_rate": null
       },
-      "contributors_sample": null,
+      "contributors_sample": {
+        "count": 0,
+        "at_least": false
+      },
       "operational_history": [
         {
           "date": "2026-12-24",
@@ -19841,14 +19803,22 @@
             "success_count": 0,
             "success_rate": null
           },
-          "contributors_sample": null
+          "contributors_sample": {
+            "count": 0,
+            "at_least": false
+          }
         }
       ],
-      "commit_activity": null,
+      "commit_activity": {
+        "sample_size": 0,
+        "sample_limit": 100,
+        "by_day": {}
+      },
       "releases": {
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -19862,7 +19832,7 @@
     },
     "smresponsibilities": {
       "url": "https://github.com/smresponsibilities/smresponsibilities",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 134388,
@@ -20217,7 +20187,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 1,
         "size_kb": 1068732,
         "language": "JavaScript",
@@ -20231,7 +20200,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 1,
           "size_kb": 1068732,
           "language": "JavaScript",
@@ -20282,6 +20250,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -20295,7 +20264,7 @@
     },
     "smresponsibilities.github.io": {
       "url": "https://github.com/smresponsibilities/smresponsibilities.github.io",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 357,
@@ -20670,11 +20639,10 @@
       "metadata": {
         "stars": 4,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 44,
         "size_kb": 393755,
         "language": "JavaScript",
-        "pushed_at": "2026-12-24T12:19:05Z",
+        "pushed_at": "2026-12-24T12:28:07Z",
         "created_at": "2026-08-19T15:03:50Z",
         "updated_at": "2026-12-11T17:30:06Z",
         "archived": false
@@ -20684,11 +20652,10 @@
           "date": "2026-12-24",
           "stars": 4,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 44,
           "size_kb": 393755,
           "language": "JavaScript",
-          "pushed_at": "2026-12-24T12:19:05Z",
+          "pushed_at": "2026-12-24T12:28:07Z",
           "created_at": "2026-08-19T15:03:50Z",
           "updated_at": "2026-12-11T17:30:06Z",
           "archived": false
@@ -20697,8 +20664,8 @@
       "open_pull_requests": 16,
       "ci": {
         "sample_size": 99,
-        "success_count": 74,
-        "success_rate": 74.7
+        "success_count": 73,
+        "success_rate": 73.7
       },
       "contributors_sample": {
         "count": 9,
@@ -20710,8 +20677,8 @@
           "open_pull_requests": 16,
           "ci": {
             "sample_size": 99,
-            "success_count": 74,
-            "success_rate": 74.7
+            "success_count": 73,
+            "success_rate": 73.7
           },
           "contributors_sample": {
             "count": 9,
@@ -20723,7 +20690,7 @@
         "sample_size": 100,
         "sample_limit": 100,
         "by_day": {
-          "2026-12-24": 8,
+          "2026-12-24": 12,
           "2026-12-23": 3,
           "2026-12-22": 11,
           "2026-12-21": 2,
@@ -20735,6 +20702,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -20748,7 +20716,7 @@
     },
     "Wordle": {
       "url": "https://github.com/smresponsibilities/Wordle",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -20959,7 +20927,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 4,
         "size_kb": 3111,
         "language": "C",
@@ -20973,7 +20940,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 4,
           "size_kb": 3111,
           "language": "C",
@@ -21028,6 +20994,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -21041,7 +21008,7 @@
     },
     "Xeno": {
       "url": "https://github.com/smresponsibilities/Xeno",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -21262,7 +21229,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 2,
         "language": null,
@@ -21276,7 +21242,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 2,
           "language": null,
@@ -21322,6 +21287,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -21335,7 +21301,7 @@
     },
     "xeno1": {
       "url": "https://github.com/smresponsibilities/xeno1",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -21546,7 +21512,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 51682,
         "language": "JavaScript",
@@ -21560,7 +21525,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 51682,
           "language": "JavaScript",
@@ -21608,6 +21572,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -21621,7 +21586,7 @@
     },
     "Xeno2": {
       "url": "https://github.com/smresponsibilities/Xeno2",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -21846,7 +21811,6 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 2,
         "size_kb": 168,
         "language": "TypeScript",
@@ -21860,7 +21824,6 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 2,
           "size_kb": 168,
           "language": "TypeScript",
@@ -21910,6 +21873,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
@@ -21923,7 +21887,7 @@
     },
     "YOUKNOWWHO": {
       "url": "https://github.com/smresponsibilities/YOUKNOWWHO",
-      "updated_at": "2026-12-24T12:19:31.208829+00:00",
+      "updated_at": "2026-12-24T12:29:11.546185+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -22144,7 +22108,6 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "watchers": null,
         "open_issues_and_prs": 0,
         "size_kb": 5,
         "language": "Python",
@@ -22158,7 +22121,6 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "watchers": null,
           "open_issues_and_prs": 0,
           "size_kb": 5,
           "language": "Python",
@@ -22207,6 +22169,7 @@
         "release_count": 0,
         "asset_count": 0,
         "download_count": 0,
+        "binary_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
