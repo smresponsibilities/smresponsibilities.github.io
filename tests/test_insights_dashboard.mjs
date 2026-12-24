@@ -61,3 +61,35 @@ test("renderCharts shows partial day bars and exact coverage tooltip",()=>{
  assert.match(svg,/1\/2 repos reported/);
  assert.match(svg,/unavailable/);
 });
+
+test("snapshot series preserves partial days and legacy download null",()=>{
+ const {api:a}=api();
+ const entries=[
+  ["first",{metadata_history:[{date:"2026-12-22",stars:4}],release_download_history:[{date:"2026-12-22",downloads:900},{date:"2026-12-24",distributable_downloads:703}]}],
+  ["second",{metadata_history:[{date:"2026-12-23",stars:2}],release_download_history:[{date:"2026-12-23",distributable_downloads:282}]}]
+ ];
+ const stars=a.buildHistorySeries(entries,"metadata_history",x=>x.stars,"14","2026-12-24T12:00:00Z");
+ assert.equal(stars.find(x=>x.date==="2026-12-22").partial,true);
+ assert.equal(stars.find(x=>x.date==="2026-12-22").reported,1);
+ assert.equal(stars.find(x=>x.date==="2026-12-21").value,null);
+ const releases=a.buildHistorySeries(entries,"release_download_history",a.historyDist,"14","2026-12-24T12:00:00Z");
+ assert.equal(releases.find(x=>x.date==="2026-12-22").value,null);
+ assert.equal(releases.find(x=>x.date==="2026-12-23").value,282);
+ assert.equal(releases.find(x=>x.date==="2026-12-23").partial,true);
+ assert.equal(releases.find(x=>x.date==="2026-12-24").value,703);
+});
+test("history charts render coverage and amber partial class",()=>{
+ const {api:a,element}=api();
+ a.state.traffic={generated_at:"2026-12-24T12:00:00Z",repositories:{
+  first:{metadata_history:[{date:"2026-12-23",stars:5}],release_download_history:[{date:"2026-12-24",distributable_downloads:703}]},
+  second:{metadata_history:[{date:"2026-12-24",stars:3}],release_download_history:[{date:"2026-12-23",downloads:900}]}
+ }};
+ a.renderCharts();
+ const stars=element("chart-stars-history").innerHTML;
+ assert.match(stars,/class="bar partial"/);
+ assert.match(stars,/1\/2 repos reported/);
+ assert.match(stars,/partial-coverage days/);
+ const releases=element("chart-release-history").innerHTML;
+ assert.match(releases,/class="clone partial"/);
+ assert.doesNotMatch(releases,/2026-12-23: 900/);
+});
