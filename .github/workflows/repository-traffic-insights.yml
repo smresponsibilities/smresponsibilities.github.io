@@ -17,6 +17,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+      - name: Validate collector and dashboard syntax
+        run: |
+          python3 -m py_compile scripts/collect-repository-traffic.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('public/insights/index.html').read_text()
+          scripts = re.findall(r'<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>', html)
+          assert scripts, 'missing dashboard script'
+          Path('/tmp/insights-dashboard.js').write_text('\\n'.join(scripts))
+          PY
+          node --check /tmp/insights-dashboard.js
       - name: Check secret configured
         env:
           INSIGHTS_TRAFFIC_TOKEN: ${{ secrets.INSIGHTS_TRAFFIC_TOKEN }}
