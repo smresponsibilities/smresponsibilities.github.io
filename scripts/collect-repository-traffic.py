@@ -93,6 +93,175 @@ for r in repos:
                 snapshots.append({"captured_at": now, "data": data})
             entry[key + "_history"] = snapshots
             entry[key] = data
+    # Repository metadata from the same authenticated listing used for traffic.
+    # Store daily snapshots, not just the current stars/forks/issues values.
+    metadata = {
+        "stars": r.get("stargazers_count"),
+        "forks": r.get("forks_count"),
+        "watchers": r.get("subscribers_count"),
+        "open_issues_and_prs": r.get("open_issues_count"),
+        "size_kb": r.get("size"),
+        "language": r.get("language"),
+        "pushed_at": r.get("pushed_at"),
+        "created_at": r.get("created_at"),
+        "updated_at": r.get("updated_at"),
+        "archived": r.get("archived"),
+    }
+    entry["metadata"] = metadata
+    snapshots = old.get("metadata_history", [])
+    if not isinstance(snapshots, list):
+        snapshots = []
+    today = now[:10]
+    if not snapshots or snapshots[-1].get("date") != today:
+        snapshots.append({"date": today, **metadata})
+    else:
+        snapshots[-1] = {"date": today, **metadata}
+    entry["metadata_history"] = snapshots
+
+    # Record operational metrics, preserving prior values on API failure.
+    pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100")
+    if failure or not isinstance(pulls, list):
+        entry["errors"]["pulls"] = failure or "Unexpected pull response"
+        entry["open_pull_requests"] = old.get("open_pull_requests")
+    else:
+        count = len(pulls)
+        for p in range(2, 11):
+            if len(pulls) < 100:
+                break
+            pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100&page={p}")
+            if failure or not isinstance(pulls, list):
+                entry["errors"]["pulls"] = failure or "Unexpected pull response"
+                count = old.get("open_pull_requests")
+                break
+            count += len(pulls)
+        if count >= 1000:
+            entry["errors"]["pulls"] = "PR pagination limit reached; count unavailable"
+            count = old.get("open_pull_requests")
+        entry["open_pull_requests"] = count
+    runs, failure = get(f"/repos/{OWNER}/{name}/actions/runs?per_page=100")
+    if failure or not isinstance(runs, dict):
+        entry["errors"]["actions"] = failure or "Unexpected Actions response"
+        entry["ci"] = old.get("ci")
+    else:
+        completed = [x for x in runs.get("workflow_runs", []) if x.get("status") == "completed"]
+        successes = sum(x.get("conclusion") == "success" for x in completed)
+        entry["ci"] = {"sample_size": len(completed), "success_count": successes,
+                       "success_rate": round(100 * successes / len(completed), 1) if completed else None}
+    contributors, failure = get(f"/repos/{OWNER}/{name}/contributors?per_page=100")
+    if failure or not isinstance(contributors, list):
+        entry["errors"]["contributors"] = failure or "Unexpected contributors response"
+        entry["contributors_sample"] = old.get("contributors_sample")
+    else:
+        entry["contributors_sample"] = {"count": len(contributors), "at_least": len(contributors) == 100}
+    operations = old.get("operational_history", [])
+    if not isinstance(operations, list):
+        operations = []
+    observation = {"date": today, "open_pull_requests": entry.get("open_pull_requests"),
+                   "ci": entry.get("ci"), "contributors_sample": entry.get("contributors_sample")}
+    if operations and operations[-1].get("date") == today:
+        operations[-1] = observation
+    else:
+        operations.append(observation)
+    entry["operational_history"] = operations
+
+    # Commit activity: daily count of commits on the default branch during
+    # GitHub's latest available 100-commit sample; never label it all-time.
+    default_branch = r.get("default_branch", "main")
+    commits, failure = get(
+        f"/repos/{OWNER}/{name}/commits?sha={default_branch}&per_page=100")
+    if failure or not isinstance(commits, list):
+        entry["errors"]["commits"] = failure or "Unexpected commits response"
+        entry["commit_activity"] = old.get("commit_activity")
+    else:
+        by_day = {}
+        for commit in commits:
+            stamp = ((commit.get("commit") or {}).get("committer") or {}).get("date")
+            if stamp:
+                day = stamp[:10]
+                by_day[day] = by_day.get(day, 0) + 1
+        previous_days = (old.get("commit_activity") or {}).get("by_day", {})
+        merged_days = dict(previous_days) if isinstance(previous_days, dict) else {}
+        for day, count in by_day.items():
+            merged_days[day] = max(count, merged_days.get(day, 0))
+        entry["commit_activity"] = {
+            "sample_size": len(commits), "sample_limit": 100,
+            "by_day": merged_days,
+        }
+    # Package-registry counters are NOT inferred from clone counts.
+    # GitHub release assets are tracked separately above.
+
+
+    # Release assets are real download counters, not repository clones.
+    # Fetch all pages (up to 10) so historical releases are included.
+    releases = []
+    release_failure = None
+    for release_page in range(1, 11):
+        page_data, release_failure = get(
+            f"/repos/{OWNER}/{name}/releases?per_page=100&page={release_page}")
+        if release_failure or not isinstance(page_data, list):
+            release_failure = release_failure or "Unexpected releases response"
+            break
+        releases.extend(page_data)
+        if len(page_data) < 100:
+            break
+    if not release_failure and len(releases) == 1000:
+        release_failure = "Release pagination limit reached (1000); totals incomplete"
+    if release_failure:
+        entry["errors"]["releases"] = release_failure
+        entry["releases"] = old.get("releases", {})
+    else:
+        assets = {}
+        for release in releases:
+            for asset in release.get("assets", []):
+                asset_id = str(asset["id"])
+                assets[asset_id] = {
+                    "name": asset.get("name"),
+                    "release": release.get("tag_name"),
+                    "download_count": asset.get("download_count"),
+                    "created_at": asset.get("created_at"),
+                    "updated_at": asset.get("updated_at"),
+                }
+        total_downloads = sum(int(a.get("download_count") or 0) for a in assets.values())
+        entry["releases"] = {
+            "release_count": len(releases),
+            "asset_count": len(assets),
+            "download_count": total_downloads,
+            "assets": assets,
+        }
+        history = old.get("release_download_history", [])
+        if not isinstance(history, list):
+            history = []
+        sample = {"date": today, "downloads": total_downloads,
+                  "release_count": len(releases), "asset_count": len(assets)}
+        if not history or history[-1].get("date") != today:
+            history.append(sample)
+        else:
+            history[-1] = sample
+        entry["release_download_history"] = history
+
+    # Explicit registry mapping prevents falsely attributing similarly named packages.
+    if name.lower() == "diypets":
+        try:
+            req = request.Request("https://crates.io/api/v1/crates/diypets",
+                                  headers={"User-Agent": "portfolio-insights/1.0 (github.com/smresponsibilities)"})
+            with request.urlopen(req, timeout=15) as response:
+                crate = json.load(response)["crate"]
+            package = {"registry": "crates.io", "name": "diypets",
+                       "downloads": crate.get("downloads"),
+                       "recent_downloads": crate.get("recent_downloads")}
+            entry["package_downloads"] = package
+            snapshots = old.get("package_download_history", [])
+            if not isinstance(snapshots, list):
+                snapshots = []
+            sample = {"date": today, **package}
+            if snapshots and snapshots[-1].get("date") == today:
+                snapshots[-1] = sample
+            else:
+                snapshots.append(sample)
+            entry["package_download_history"] = snapshots
+        except (error.HTTPError, error.URLError, TimeoutError, ValueError, KeyError) as exc:
+            entry["errors"]["crates.io"] = type(exc).__name__
+            entry["package_downloads"] = old.get("package_downloads")
     result[name] = entry
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps({"generated_at": now, "owner": OWNER,
