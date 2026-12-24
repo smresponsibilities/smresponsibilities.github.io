@@ -97,7 +97,7 @@ def merge_from_file(path):
     fresh["repositories"] = merge_history_snapshots(
         {k: v for k, v in base.get("repositories", {}).items() if k in fresh["repositories"]},
         fresh["repositories"])
-    OUT.write_text(json.dumps(fresh, indent=2) + "\\n")
+    OUT.write_text(json.dumps(fresh, indent=2) + "\n")
 
 def parse_args():
     parser = argparse.ArgumentParser()
