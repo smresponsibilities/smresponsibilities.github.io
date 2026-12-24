@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-24T12:34:22.096056+00:00",
+  "generated_at": "2026-12-24T23:45:58.477655+00:00",
   "owner": "smresponsibilities",
   "window": "GitHub rolling 14 days; daily history starts at first successful collection",
   "repositories": {
     "1001daysofcode": {
       "url": "https://github.com/smresponsibilities/1001daysofcode",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -279,12 +279,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -292,7 +301,7 @@
     },
     "aiml1": {
       "url": "https://github.com/smresponsibilities/aiml1",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -568,12 +577,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -581,7 +599,7 @@
     },
     "aimlclass": {
       "url": "https://github.com/smresponsibilities/aimlclass",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -859,12 +877,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -872,7 +899,7 @@
     },
     "alwaysempty": {
       "url": "https://github.com/smresponsibilities/alwaysempty",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -1150,12 +1177,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -1163,7 +1199,7 @@
     },
     "androidmocks": {
       "url": "https://github.com/smresponsibilities/androidmocks",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 6,
@@ -1413,9 +1449,9 @@
         "stars": 0,
         "forks": 0,
         "open_issues_and_prs": 8,
-        "size_kb": 6601,
+        "size_kb": 6782,
         "language": "Kotlin",
-        "pushed_at": "2026-12-24T11:11:20Z",
+        "pushed_at": "2026-12-24T22:06:34Z",
         "created_at": "2026-12-04T09:56:38Z",
         "updated_at": "2026-12-23T01:37:37Z",
         "archived": false
@@ -1426,9 +1462,9 @@
           "stars": 0,
           "forks": 0,
           "open_issues_and_prs": 8,
-          "size_kb": 6601,
+          "size_kb": 6782,
           "language": "Kotlin",
-          "pushed_at": "2026-12-24T11:11:20Z",
+          "pushed_at": "2026-12-24T22:06:34Z",
           "created_at": "2026-12-04T09:56:38Z",
           "updated_at": "2026-12-23T01:37:37Z",
           "archived": false
@@ -1437,8 +1473,8 @@
       "open_pull_requests": 7,
       "ci": {
         "sample_size": 100,
-        "success_count": 71,
-        "success_rate": 71.0
+        "success_count": 70,
+        "success_rate": 70.0
       },
       "contributors_sample": {
         "count": 1,
@@ -1450,8 +1486,8 @@
           "open_pull_requests": 7,
           "ci": {
             "sample_size": 100,
-            "success_count": 71,
-            "success_rate": 71.0
+            "success_count": 70,
+            "success_rate": 70.0
           },
           "contributors_sample": {
             "count": 1,
@@ -1472,12 +1508,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -1485,7 +1530,7 @@
     },
     "apimethod": {
       "url": "https://github.com/smresponsibilities/apimethod",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -1767,12 +1812,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -1780,7 +1834,7 @@
     },
     "awesome-chitkara-projects": {
       "url": "https://github.com/smresponsibilities/awesome-chitkara-projects",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 399,
@@ -2135,7 +2189,7 @@
       "metadata": {
         "stars": 4,
         "forks": 2,
-        "open_issues_and_prs": 23,
+        "open_issues_and_prs": 20,
         "size_kb": 449,
         "language": "JavaScript",
         "pushed_at": "2026-12-20T16:16:21Z",
@@ -2148,7 +2202,7 @@
           "date": "2026-12-24",
           "stars": 4,
           "forks": 2,
-          "open_issues_and_prs": 23,
+          "open_issues_and_prs": 20,
           "size_kb": 449,
           "language": "JavaScript",
           "pushed_at": "2026-12-20T16:16:21Z",
@@ -2157,11 +2211,11 @@
           "archived": false
         }
       ],
-      "open_pull_requests": 10,
+      "open_pull_requests": 7,
       "ci": {
         "sample_size": 100,
-        "success_count": 82,
-        "success_rate": 82.0
+        "success_count": 81,
+        "success_rate": 81.0
       },
       "contributors_sample": {
         "count": 4,
@@ -2170,11 +2224,11 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 10,
+          "open_pull_requests": 7,
           "ci": {
             "sample_size": 100,
-            "success_count": 82,
-            "success_rate": 82.0
+            "success_count": 81,
+            "success_rate": 81.0
           },
           "contributors_sample": {
             "count": 4,
@@ -2199,12 +2253,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -2212,7 +2275,7 @@
     },
     "awesome-indian-accessibility-tools": {
       "url": "https://github.com/smresponsibilities/awesome-indian-accessibility-tools",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 13,
@@ -2623,12 +2686,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -2636,7 +2708,7 @@
     },
     "awesome-indian-browser-extensions": {
       "url": "https://github.com/smresponsibilities/awesome-indian-browser-extensions",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 48,
@@ -2981,10 +3053,10 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "open_issues_and_prs": 13,
-        "size_kb": 468,
+        "open_issues_and_prs": 15,
+        "size_kb": 480,
         "language": "Python",
-        "pushed_at": "2026-12-19T09:46:55Z",
+        "pushed_at": "2026-12-24T13:09:11Z",
         "created_at": "2026-12-11T21:38:09Z",
         "updated_at": "2026-12-15T13:15:23Z",
         "archived": false
@@ -2994,16 +3066,16 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "open_issues_and_prs": 13,
-          "size_kb": 468,
+          "open_issues_and_prs": 15,
+          "size_kb": 480,
           "language": "Python",
-          "pushed_at": "2026-12-19T09:46:55Z",
+          "pushed_at": "2026-12-24T13:09:11Z",
           "created_at": "2026-12-11T21:38:09Z",
           "updated_at": "2026-12-15T13:15:23Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 1,
+      "open_pull_requests": 3,
       "ci": {
         "sample_size": 100,
         "success_count": 51,
@@ -3016,7 +3088,7 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 1,
+          "open_pull_requests": 3,
           "ci": {
             "sample_size": 100,
             "success_count": 51,
@@ -3046,12 +3118,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -3059,7 +3140,7 @@
     },
     "awesome-indian-desktop-apps": {
       "url": "https://github.com/smresponsibilities/awesome-indian-desktop-apps",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 65,
@@ -3424,10 +3505,10 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "open_issues_and_prs": 26,
-        "size_kb": 790,
+        "open_issues_and_prs": 27,
+        "size_kb": 793,
         "language": "Python",
-        "pushed_at": "2026-12-22T07:30:20Z",
+        "pushed_at": "2026-12-24T12:47:47Z",
         "created_at": "2026-12-11T21:16:53Z",
         "updated_at": "2026-12-15T13:20:17Z",
         "archived": false
@@ -3437,16 +3518,16 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "open_issues_and_prs": 26,
-          "size_kb": 790,
+          "open_issues_and_prs": 27,
+          "size_kb": 793,
           "language": "Python",
-          "pushed_at": "2026-12-22T07:30:20Z",
+          "pushed_at": "2026-12-24T12:47:47Z",
           "created_at": "2026-12-11T21:16:53Z",
           "updated_at": "2026-12-15T13:20:17Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 3,
+      "open_pull_requests": 4,
       "ci": {
         "sample_size": 100,
         "success_count": 78,
@@ -3459,7 +3540,7 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 3,
+          "open_pull_requests": 4,
           "ci": {
             "sample_size": 100,
             "success_count": 78,
@@ -3490,12 +3571,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -3503,7 +3593,7 @@
     },
     "awesome-indian-developer-portfolios": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-portfolios",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 109,
@@ -3924,12 +4014,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -3937,7 +4036,7 @@
     },
     "awesome-indian-developer-resumes": {
       "url": "https://github.com/smresponsibilities/awesome-indian-developer-resumes",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 12,
@@ -4273,12 +4372,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -4286,7 +4394,7 @@
     },
     "awesome-indian-github-profiles": {
       "url": "https://github.com/smresponsibilities/awesome-indian-github-profiles",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 9,
@@ -4660,12 +4768,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -4673,7 +4790,7 @@
     },
     "awesome-mouseless": {
       "url": "https://github.com/smresponsibilities/awesome-mouseless",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -4998,12 +5115,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -5011,7 +5137,7 @@
     },
     "awesome-underrated-indian-projects": {
       "url": "https://github.com/smresponsibilities/awesome-underrated-indian-projects",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 156,
@@ -5376,10 +5502,10 @@
       "metadata": {
         "stars": 1,
         "forks": 0,
-        "open_issues_and_prs": 63,
-        "size_kb": 2926,
+        "open_issues_and_prs": 64,
+        "size_kb": 2934,
         "language": "Python",
-        "pushed_at": "2026-12-22T07:25:56Z",
+        "pushed_at": "2026-12-24T13:10:01Z",
         "created_at": "2026-12-11T21:16:40Z",
         "updated_at": "2026-12-17T00:23:17Z",
         "archived": false
@@ -5389,20 +5515,20 @@
           "date": "2026-12-24",
           "stars": 1,
           "forks": 0,
-          "open_issues_and_prs": 63,
-          "size_kb": 2926,
+          "open_issues_and_prs": 64,
+          "size_kb": 2934,
           "language": "Python",
-          "pushed_at": "2026-12-22T07:25:56Z",
+          "pushed_at": "2026-12-24T13:10:01Z",
           "created_at": "2026-12-11T21:16:40Z",
           "updated_at": "2026-12-17T00:23:17Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 5,
+      "open_pull_requests": 6,
       "ci": {
         "sample_size": 100,
-        "success_count": 92,
-        "success_rate": 92.0
+        "success_count": 90,
+        "success_rate": 90.0
       },
       "contributors_sample": {
         "count": 1,
@@ -5411,11 +5537,11 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 5,
+          "open_pull_requests": 6,
           "ci": {
             "sample_size": 100,
-            "success_count": 92,
-            "success_rate": 92.0
+            "success_count": 90,
+            "success_rate": 90.0
           },
           "contributors_sample": {
             "count": 1,
@@ -5439,12 +5565,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -5452,7 +5587,7 @@
     },
     "bella": {
       "url": "https://github.com/smresponsibilities/bella",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -5724,12 +5859,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -5737,7 +5881,7 @@
     },
     "classreact": {
       "url": "https://github.com/smresponsibilities/classreact",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -6007,12 +6151,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -6020,7 +6173,7 @@
     },
     "clickless": {
       "url": "https://github.com/smresponsibilities/clickless",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 217,
@@ -6423,35 +6576,35 @@
         }
       ],
       "metadata": {
-        "stars": 3,
+        "stars": 4,
         "forks": 0,
-        "open_issues_and_prs": 25,
-        "size_kb": 4383,
+        "open_issues_and_prs": 21,
+        "size_kb": 4388,
         "language": "Rust",
-        "pushed_at": "2026-12-23T20:33:40Z",
+        "pushed_at": "2026-12-24T16:22:32Z",
         "created_at": "2026-08-26T10:58:09Z",
-        "updated_at": "2026-12-19T10:14:05Z",
+        "updated_at": "2026-12-24T16:21:10Z",
         "archived": false
       },
       "metadata_history": [
         {
           "date": "2026-12-24",
-          "stars": 3,
+          "stars": 4,
           "forks": 0,
-          "open_issues_and_prs": 25,
-          "size_kb": 4383,
+          "open_issues_and_prs": 21,
+          "size_kb": 4388,
           "language": "Rust",
-          "pushed_at": "2026-12-23T20:33:40Z",
+          "pushed_at": "2026-12-24T16:22:32Z",
           "created_at": "2026-08-26T10:58:09Z",
-          "updated_at": "2026-12-19T10:14:05Z",
+          "updated_at": "2026-12-24T16:21:10Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 15,
+      "open_pull_requests": 11,
       "ci": {
-        "sample_size": 99,
-        "success_count": 16,
-        "success_rate": 16.2
+        "sample_size": 100,
+        "success_count": 14,
+        "success_rate": 14.0
       },
       "contributors_sample": {
         "count": 2,
@@ -6460,11 +6613,11 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 15,
+          "open_pull_requests": 11,
           "ci": {
-            "sample_size": 99,
-            "success_count": 16,
-            "success_rate": 16.2
+            "sample_size": 100,
+            "success_count": 14,
+            "success_rate": 14.0
           },
           "contributors_sample": {
             "count": 2,
@@ -6498,27 +6651,32 @@
       "releases": {
         "release_count": 1,
         "asset_count": 6,
-        "download_count": 343,
-        "binary_downloads": 282,
+        "download_count": 354,
+        "binary_downloads": 290,
+        "distributable_downloads": 290,
+        "platform_archive_downloads": 290,
+        "verification_downloads": 64,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 354,
         "assets": {
           "857832398": {
             "name": "Clickless-linux-x64.tar.gz",
             "release": "v0.1.3",
-            "download_count": 54,
+            "download_count": 56,
             "created_at": "2026-12-09T23:57:54Z",
             "updated_at": "2026-12-09T23:57:57Z"
           },
           "857832402": {
             "name": "Clickless-macos.zip",
             "release": "v0.1.3",
-            "download_count": 62,
+            "download_count": 63,
             "created_at": "2026-12-09T23:57:54Z",
             "updated_at": "2026-12-09T23:57:57Z"
           },
           "857832397": {
             "name": "Clickless-windows-x64.zip",
             "release": "v0.1.3",
-            "download_count": 160,
+            "download_count": 165,
             "created_at": "2026-12-09T23:57:54Z",
             "updated_at": "2026-12-09T23:57:56Z"
           },
@@ -6539,7 +6697,7 @@
           "857832405": {
             "name": "SHA256SUMS.txt",
             "release": "v0.1.3",
-            "download_count": 59,
+            "download_count": 62,
             "created_at": "2026-12-09T23:57:54Z",
             "updated_at": "2026-12-09T23:57:55Z"
           }
@@ -6548,7 +6706,11 @@
       "release_download_history": [
         {
           "date": "2026-12-24",
-          "downloads": 343,
+          "downloads": 354,
+          "total_asset_downloads": 354,
+          "distributable_downloads": 290,
+          "binary_downloads": 290,
+          "platform_archive_downloads": 290,
           "release_count": 1,
           "asset_count": 6
         }
@@ -6556,7 +6718,7 @@
     },
     "cline-auto-resume": {
       "url": "https://github.com/smresponsibilities/cline-auto-resume",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -6865,12 +7027,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -6878,7 +7049,7 @@
     },
     "diypets": {
       "url": "https://github.com/smresponsibilities/diypets",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 402,
@@ -7387,13 +7558,18 @@
       "releases": {
         "release_count": 12,
         "asset_count": 67,
-        "download_count": 938,
-        "binary_downloads": 703,
+        "download_count": 967,
+        "binary_downloads": 731,
+        "distributable_downloads": 731,
+        "platform_archive_downloads": 726,
+        "verification_downloads": 236,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 967,
         "assets": {
           "864506445": {
             "name": "diypets-aarch64-apple-darwin.tar.gz",
             "release": "v0.4.4",
-            "download_count": 17,
+            "download_count": 18,
             "created_at": "2026-12-11T08:43:38Z",
             "updated_at": "2026-12-11T08:43:39Z"
           },
@@ -7407,7 +7583,7 @@
           "864506453": {
             "name": "diypets-x86_64-pc-windows-msvc.zip",
             "release": "v0.4.4",
-            "download_count": 297,
+            "download_count": 306,
             "created_at": "2026-12-11T08:43:38Z",
             "updated_at": "2026-12-11T08:43:39Z"
           },
@@ -7421,14 +7597,14 @@
           "864506451": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.4.4",
-            "download_count": 18,
+            "download_count": 23,
             "created_at": "2026-12-11T08:43:38Z",
             "updated_at": "2026-12-11T08:43:39Z"
           },
           "864506482": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz.sha256",
             "release": "v0.4.4",
-            "download_count": 10,
+            "download_count": 11,
             "created_at": "2026-12-11T08:43:39Z",
             "updated_at": "2026-12-11T08:43:39Z"
           },
@@ -7442,7 +7618,7 @@
           "833581517": {
             "name": "diypets-aarch64-apple-darwin.tar.gz",
             "release": "v0.4.3",
-            "download_count": 24,
+            "download_count": 25,
             "created_at": "2026-12-04T19:12:06Z",
             "updated_at": "2026-12-04T19:12:08Z"
           },
@@ -7456,7 +7632,7 @@
           "833587846": {
             "name": "diypets-x86_64-pc-windows-msvc.zip",
             "release": "v0.4.3",
-            "download_count": 93,
+            "download_count": 94,
             "created_at": "2026-12-04T19:14:07Z",
             "updated_at": "2026-12-04T19:14:08Z"
           },
@@ -7470,7 +7646,7 @@
           "833585429": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.4.3",
-            "download_count": 25,
+            "download_count": 27,
             "created_at": "2026-12-04T19:13:21Z",
             "updated_at": "2026-12-04T19:13:23Z"
           },
@@ -7491,7 +7667,7 @@
           "828818977": {
             "name": "diypets-aarch64-apple-darwin.tar.gz",
             "release": "v0.4.2",
-            "download_count": 3,
+            "download_count": 4,
             "created_at": "2026-12-03T20:04:14Z",
             "updated_at": "2026-12-03T20:04:15Z"
           },
@@ -7505,7 +7681,7 @@
           "828830071": {
             "name": "diypets-x86_64-pc-windows-msvc.zip",
             "release": "v0.4.2",
-            "download_count": 92,
+            "download_count": 93,
             "created_at": "2026-12-03T20:07:03Z",
             "updated_at": "2026-12-03T20:07:05Z"
           },
@@ -7519,7 +7695,7 @@
           "828831868": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.4.2",
-            "download_count": 2,
+            "download_count": 4,
             "created_at": "2026-12-03T20:07:27Z",
             "updated_at": "2026-12-03T20:07:28Z"
           },
@@ -7568,7 +7744,7 @@
           "784285258": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.4.1",
-            "download_count": 11,
+            "download_count": 12,
             "created_at": "2026-11-23T19:39:00Z",
             "updated_at": "2026-11-23T19:39:01Z"
           },
@@ -7617,7 +7793,7 @@
           "784150358": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.4.0",
-            "download_count": 4,
+            "download_count": 5,
             "created_at": "2026-11-23T18:53:49Z",
             "updated_at": "2026-11-23T18:53:51Z"
           },
@@ -7659,7 +7835,7 @@
           "782828142": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.3.1",
-            "download_count": 6,
+            "download_count": 7,
             "created_at": "2026-11-23T12:18:24Z",
             "updated_at": "2026-11-23T12:18:25Z"
           },
@@ -7701,7 +7877,7 @@
           "782602735": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.3.0",
-            "download_count": 3,
+            "download_count": 4,
             "created_at": "2026-11-23T11:03:03Z",
             "updated_at": "2026-11-23T11:03:04Z"
           },
@@ -7743,7 +7919,7 @@
           "780989214": {
             "name": "diypets-x86_64-unknown-linux-gnu.tar.gz",
             "release": "v0.2.0",
-            "download_count": 3,
+            "download_count": 4,
             "created_at": "2026-11-23T00:45:04Z",
             "updated_at": "2026-11-23T00:45:05Z"
           },
@@ -7864,7 +8040,11 @@
       "release_download_history": [
         {
           "date": "2026-12-24",
-          "downloads": 938,
+          "downloads": 967,
+          "total_asset_downloads": 967,
+          "distributable_downloads": 731,
+          "binary_downloads": 731,
+          "platform_archive_downloads": 726,
           "release_count": 12,
           "asset_count": 67
         }
@@ -7872,22 +8052,22 @@
       "package_downloads": {
         "registry": "crates.io",
         "name": "diypets",
-        "downloads": 141,
-        "recent_downloads": 141
+        "downloads": 143,
+        "recent_downloads": 143
       },
       "package_download_history": [
         {
           "date": "2026-12-24",
           "registry": "crates.io",
           "name": "diypets",
-          "downloads": 141,
-          "recent_downloads": 141
+          "downloads": 143,
+          "recent_downloads": 143
         }
       ]
     },
     "diypets-bucket": {
       "url": "https://github.com/smresponsibilities/diypets-bucket",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 8,
@@ -8174,12 +8354,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -8187,7 +8376,7 @@
     },
     "Earlier": {
       "url": "https://github.com/smresponsibilities/Earlier",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 11,
@@ -8511,12 +8700,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -8524,7 +8722,7 @@
     },
     "FEETODOWEBSITE": {
       "url": "https://github.com/smresponsibilities/FEETODOWEBSITE",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -8817,12 +9015,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -8830,7 +9037,7 @@
     },
     "fertilizertypeapi": {
       "url": "https://github.com/smresponsibilities/fertilizertypeapi",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -9130,12 +9337,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -9143,7 +9359,7 @@
     },
     "flight-sun-tracker": {
       "url": "https://github.com/smresponsibilities/flight-sun-tracker",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -9442,12 +9658,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -9455,7 +9680,7 @@
     },
     "gaamehub": {
       "url": "https://github.com/smresponsibilities/gaamehub",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -9726,12 +9951,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -9739,7 +9973,7 @@
     },
     "Gamehub": {
       "url": "https://github.com/smresponsibilities/Gamehub",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10012,12 +10246,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -10025,7 +10268,7 @@
     },
     "git-commands": {
       "url": "https://github.com/smresponsibilities/git-commands",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10303,12 +10546,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -10316,7 +10568,7 @@
     },
     "governancetoken": {
       "url": "https://github.com/smresponsibilities/governancetoken",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10588,12 +10840,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -10601,7 +10862,7 @@
     },
     "governor": {
       "url": "https://github.com/smresponsibilities/governor",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -10883,12 +11144,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -10896,7 +11166,7 @@
     },
     "homebrew-diypets": {
       "url": "https://github.com/smresponsibilities/homebrew-diypets",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -11167,12 +11437,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -11180,7 +11459,7 @@
     },
     "homebrew-tap": {
       "url": "https://github.com/smresponsibilities/homebrew-tap",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -11501,12 +11780,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -11514,7 +11802,7 @@
     },
     "india-dev-billing-matrix": {
       "url": "https://github.com/smresponsibilities/india-dev-billing-matrix",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -11840,12 +12128,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -11853,7 +12150,7 @@
     },
     "india-home-assistant": {
       "url": "https://github.com/smresponsibilities/india-home-assistant",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 7,
@@ -12192,12 +12489,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -12205,7 +12511,7 @@
     },
     "india-isp-networking-matrix": {
       "url": "https://github.com/smresponsibilities/india-isp-networking-matrix",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -12543,12 +12849,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -12556,7 +12871,7 @@
     },
     "indianstyle100daysofcode": {
       "url": "https://github.com/smresponsibilities/indianstyle100daysofcode",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -12830,12 +13145,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -12843,7 +13167,7 @@
     },
     "Ingestion-Tool": {
       "url": "https://github.com/smresponsibilities/Ingestion-Tool",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -13142,12 +13466,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -13155,7 +13488,7 @@
     },
     "iphone-browser-use": {
       "url": "https://github.com/smresponsibilities/iphone-browser-use",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -13461,12 +13794,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -13474,7 +13816,7 @@
     },
     "jobscraper_hourly": {
       "url": "https://github.com/smresponsibilities/jobscraper_hourly",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 61,
@@ -13839,10 +14181,10 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "open_issues_and_prs": 55,
-        "size_kb": 154068,
+        "open_issues_and_prs": 54,
+        "size_kb": 153966,
         "language": "TypeScript",
-        "pushed_at": "2026-12-24T12:10:48Z",
+        "pushed_at": "2026-12-24T23:04:51Z",
         "created_at": "2026-08-11T00:54:08Z",
         "updated_at": "2026-11-12T13:39:03Z",
         "archived": false
@@ -13852,10 +14194,10 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "open_issues_and_prs": 55,
-          "size_kb": 154068,
+          "open_issues_and_prs": 54,
+          "size_kb": 153966,
           "language": "TypeScript",
-          "pushed_at": "2026-12-24T12:10:48Z",
+          "pushed_at": "2026-12-24T23:04:51Z",
           "created_at": "2026-08-11T00:54:08Z",
           "updated_at": "2026-11-12T13:39:03Z",
           "archived": false
@@ -13864,8 +14206,8 @@
       "open_pull_requests": 2,
       "ci": {
         "sample_size": 100,
-        "success_count": 92,
-        "success_rate": 92.0
+        "success_count": 91,
+        "success_rate": 91.0
       },
       "contributors_sample": {
         "count": 3,
@@ -13877,8 +14219,8 @@
           "open_pull_requests": 2,
           "ci": {
             "sample_size": 100,
-            "success_count": 92,
-            "success_rate": 92.0
+            "success_count": 91,
+            "success_rate": 91.0
           },
           "contributors_sample": {
             "count": 3,
@@ -13890,7 +14232,7 @@
         "sample_size": 100,
         "sample_limit": 100,
         "by_day": {
-          "2026-12-24": 14,
+          "2026-12-24": 27,
           "2026-12-23": 27,
           "2026-12-22": 26,
           "2026-12-21": 28,
@@ -13902,12 +14244,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -13915,7 +14266,7 @@
     },
     "kalp-task2": {
       "url": "https://github.com/smresponsibilities/kalp-task2",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14187,12 +14538,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -14200,7 +14560,7 @@
     },
     "kalp-task3": {
       "url": "https://github.com/smresponsibilities/kalp-task3",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14483,12 +14843,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -14496,7 +14865,7 @@
     },
     "krafts": {
       "url": "https://github.com/smresponsibilities/krafts",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -14768,12 +15137,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -14781,7 +15159,7 @@
     },
     "nextfirst": {
       "url": "https://github.com/smresponsibilities/nextfirst",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -15067,12 +15445,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -15080,7 +15467,7 @@
     },
     "NFTMINT": {
       "url": "https://github.com/smresponsibilities/NFTMINT",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -15352,12 +15739,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -15365,7 +15761,7 @@
     },
     "no-such-thing-yet": {
       "url": "https://github.com/smresponsibilities/no-such-thing-yet",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -15634,12 +16030,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -15647,7 +16052,7 @@
     },
     "omniscrobbler": {
       "url": "https://github.com/smresponsibilities/omniscrobbler",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 91,
@@ -16003,9 +16408,9 @@
         "stars": 1,
         "forks": 0,
         "open_issues_and_prs": 12,
-        "size_kb": 10563,
+        "size_kb": 11059,
         "language": "TypeScript",
-        "pushed_at": "2026-12-24T12:32:44Z",
+        "pushed_at": "2026-12-24T22:23:52Z",
         "created_at": "2026-12-02T10:00:32Z",
         "updated_at": "2026-12-09T17:49:29Z",
         "archived": false
@@ -16016,9 +16421,9 @@
           "stars": 1,
           "forks": 0,
           "open_issues_and_prs": 12,
-          "size_kb": 10563,
+          "size_kb": 11059,
           "language": "TypeScript",
-          "pushed_at": "2026-12-24T12:32:44Z",
+          "pushed_at": "2026-12-24T22:23:52Z",
           "created_at": "2026-12-02T10:00:32Z",
           "updated_at": "2026-12-09T17:49:29Z",
           "archived": false
@@ -16026,9 +16431,9 @@
       ],
       "open_pull_requests": 12,
       "ci": {
-        "sample_size": 98,
-        "success_count": 39,
-        "success_rate": 39.8
+        "sample_size": 100,
+        "success_count": 48,
+        "success_rate": 48.0
       },
       "contributors_sample": {
         "count": 4,
@@ -16039,9 +16444,9 @@
           "date": "2026-12-24",
           "open_pull_requests": 12,
           "ci": {
-            "sample_size": 98,
-            "success_count": 39,
-            "success_rate": 39.8
+            "sample_size": 100,
+            "success_count": 48,
+            "success_rate": 48.0
           },
           "contributors_sample": {
             "count": 4,
@@ -16065,12 +16470,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -16078,7 +16492,7 @@
     },
     "peetal-data": {
       "url": "https://github.com/smresponsibilities/peetal-data",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -16263,10 +16677,10 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "open_issues_and_prs": 3,
-        "size_kb": 320,
+        "open_issues_and_prs": 4,
+        "size_kb": 516,
         "language": "Python",
-        "pushed_at": "2026-12-23T18:29:44Z",
+        "pushed_at": "2026-12-24T21:43:44Z",
         "created_at": "2026-12-22T23:54:00Z",
         "updated_at": "2026-12-22T23:54:09Z",
         "archived": false
@@ -16276,20 +16690,20 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "open_issues_and_prs": 3,
-          "size_kb": 320,
+          "open_issues_and_prs": 4,
+          "size_kb": 516,
           "language": "Python",
-          "pushed_at": "2026-12-23T18:29:44Z",
+          "pushed_at": "2026-12-24T21:43:44Z",
           "created_at": "2026-12-22T23:54:00Z",
           "updated_at": "2026-12-22T23:54:09Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 3,
+      "open_pull_requests": 4,
       "ci": {
-        "sample_size": 11,
-        "success_count": 9,
-        "success_rate": 81.8
+        "sample_size": 14,
+        "success_count": 12,
+        "success_rate": 85.7
       },
       "contributors_sample": {
         "count": 1,
@@ -16298,11 +16712,11 @@
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 3,
+          "open_pull_requests": 4,
           "ci": {
-            "sample_size": 11,
-            "success_count": 9,
-            "success_rate": 81.8
+            "sample_size": 14,
+            "success_count": 12,
+            "success_rate": 85.7
           },
           "contributors_sample": {
             "count": 1,
@@ -16311,11 +16725,12 @@
         }
       ],
       "commit_activity": {
-        "sample_size": 5,
+        "sample_size": 6,
         "sample_limit": 100,
         "by_day": {
           "2026-12-23": 3,
-          "2026-12-22": 2
+          "2026-12-22": 2,
+          "2026-12-24": 1
         }
       },
       "releases": {
@@ -16323,12 +16738,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -16336,7 +16760,7 @@
     },
     "Postie": {
       "url": "https://github.com/smresponsibilities/Postie",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 4,
@@ -16677,12 +17101,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -16690,7 +17123,7 @@
     },
     "productivity-caller-simulator": {
       "url": "https://github.com/smresponsibilities/productivity-caller-simulator",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -16987,12 +17420,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -17000,7 +17442,7 @@
     },
     "python": {
       "url": "https://github.com/smresponsibilities/python",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -17271,12 +17713,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -17284,7 +17735,7 @@
     },
     "QuizDeck": {
       "url": "https://github.com/smresponsibilities/QuizDeck",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 3,
@@ -17591,12 +18042,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -17604,7 +18064,7 @@
     },
     "Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314": {
       "url": "https://github.com/smresponsibilities/Renukiran-Tree_Plantation_Project-2210990127-2210991323-2210991771-2210992314",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -17881,12 +18341,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -17894,7 +18363,7 @@
     },
     "repotidy": {
       "url": "https://github.com/smresponsibilities/repotidy",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 45,
@@ -18298,12 +18767,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -18311,7 +18789,7 @@
     },
     "sample": {
       "url": "https://github.com/smresponsibilities/sample",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -18582,12 +19060,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -18595,7 +19082,7 @@
     },
     "scm": {
       "url": "https://github.com/smresponsibilities/scm",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -18866,12 +19353,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -18879,7 +19375,7 @@
     },
     "scoop-bucket": {
       "url": "https://github.com/smresponsibilities/scoop-bucket",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -19164,12 +19660,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -19177,7 +19682,7 @@
     },
     "separately": {
       "url": "https://github.com/smresponsibilities/separately",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 25,
@@ -19492,10 +19997,10 @@
       "metadata": {
         "stars": 0,
         "forks": 0,
-        "open_issues_and_prs": 5,
-        "size_kb": 801,
+        "open_issues_and_prs": 0,
+        "size_kb": 997,
         "language": "Rust",
-        "pushed_at": "2026-12-24T11:45:55Z",
+        "pushed_at": "2026-12-24T22:41:00Z",
         "created_at": "2026-12-22T20:09:08Z",
         "updated_at": "2026-12-22T20:12:34Z",
         "archived": false
@@ -19505,46 +20010,47 @@
           "date": "2026-12-24",
           "stars": 0,
           "forks": 0,
-          "open_issues_and_prs": 5,
-          "size_kb": 801,
+          "open_issues_and_prs": 0,
+          "size_kb": 997,
           "language": "Rust",
-          "pushed_at": "2026-12-24T11:45:55Z",
+          "pushed_at": "2026-12-24T22:41:00Z",
           "created_at": "2026-12-22T20:09:08Z",
           "updated_at": "2026-12-22T20:12:34Z",
           "archived": false
         }
       ],
-      "open_pull_requests": 5,
+      "open_pull_requests": 0,
       "ci": {
         "sample_size": 100,
-        "success_count": 29,
-        "success_rate": 29.0
+        "success_count": 30,
+        "success_rate": 30.0
       },
       "contributors_sample": {
-        "count": 2,
+        "count": 3,
         "at_least": false
       },
       "operational_history": [
         {
           "date": "2026-12-24",
-          "open_pull_requests": 5,
+          "open_pull_requests": 0,
           "ci": {
             "sample_size": 100,
-            "success_count": 29,
-            "success_rate": 29.0
+            "success_count": 30,
+            "success_rate": 30.0
           },
           "contributors_sample": {
-            "count": 2,
+            "count": 3,
             "at_least": false
           }
         }
       ],
       "commit_activity": {
-        "sample_size": 74,
+        "sample_size": 100,
         "sample_limit": 100,
         "by_day": {
-          "2026-12-23": 32,
-          "2026-12-22": 42
+          "2026-12-23": 54,
+          "2026-12-22": 42,
+          "2026-12-24": 25
         }
       },
       "releases": {
@@ -19552,12 +20058,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -19565,7 +20080,7 @@
     },
     "sm-dex": {
       "url": "https://github.com/smresponsibilities/sm-dex",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 1,
@@ -19819,12 +20334,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -19832,7 +20356,7 @@
     },
     "smresponsibilities": {
       "url": "https://github.com/smresponsibilities/smresponsibilities",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 134388,
@@ -20251,12 +20775,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -20264,7 +20797,7 @@
     },
     "smresponsibilities.github.io": {
       "url": "https://github.com/smresponsibilities/smresponsibilities.github.io",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 357,
@@ -20639,10 +21172,10 @@
       "metadata": {
         "stars": 4,
         "forks": 0,
-        "open_issues_and_prs": 44,
-        "size_kb": 393755,
+        "open_issues_and_prs": 45,
+        "size_kb": 394124,
         "language": "JavaScript",
-        "pushed_at": "2026-12-24T12:33:41Z",
+        "pushed_at": "2026-12-24T22:55:31Z",
         "created_at": "2026-08-19T15:03:50Z",
         "updated_at": "2026-12-11T17:30:06Z",
         "archived": false
@@ -20652,10 +21185,10 @@
           "date": "2026-12-24",
           "stars": 4,
           "forks": 0,
-          "open_issues_and_prs": 44,
-          "size_kb": 393755,
+          "open_issues_and_prs": 45,
+          "size_kb": 394124,
           "language": "JavaScript",
-          "pushed_at": "2026-12-24T12:33:41Z",
+          "pushed_at": "2026-12-24T22:55:31Z",
           "created_at": "2026-08-19T15:03:50Z",
           "updated_at": "2026-12-11T17:30:06Z",
           "archived": false
@@ -20664,8 +21197,8 @@
       "open_pull_requests": 16,
       "ci": {
         "sample_size": 99,
-        "success_count": 74,
-        "success_rate": 74.7
+        "success_count": 63,
+        "success_rate": 63.6
       },
       "contributors_sample": {
         "count": 9,
@@ -20677,8 +21210,8 @@
           "open_pull_requests": 16,
           "ci": {
             "sample_size": 99,
-            "success_count": 74,
-            "success_rate": 74.7
+            "success_count": 63,
+            "success_rate": 63.6
           },
           "contributors_sample": {
             "count": 9,
@@ -20690,7 +21223,7 @@
         "sample_size": 100,
         "sample_limit": 100,
         "by_day": {
-          "2026-12-24": 14,
+          "2026-12-24": 19,
           "2026-12-23": 3,
           "2026-12-22": 11,
           "2026-12-21": 2,
@@ -20703,12 +21236,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -20716,7 +21258,7 @@
     },
     "Wordle": {
       "url": "https://github.com/smresponsibilities/Wordle",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -20995,12 +21537,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -21008,7 +21559,7 @@
     },
     "Xeno": {
       "url": "https://github.com/smresponsibilities/Xeno",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -21288,12 +21839,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -21301,7 +21861,7 @@
     },
     "xeno1": {
       "url": "https://github.com/smresponsibilities/xeno1",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -21573,12 +22133,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -21586,7 +22155,7 @@
     },
     "Xeno2": {
       "url": "https://github.com/smresponsibilities/Xeno2",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 2,
@@ -21874,12 +22443,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
@@ -21887,7 +22465,7 @@
     },
     "YOUKNOWWHO": {
       "url": "https://github.com/smresponsibilities/YOUKNOWWHO",
-      "updated_at": "2026-12-24T12:34:22.096056+00:00",
+      "updated_at": "2026-12-24T23:45:58.477655+00:00",
       "errors": {},
       "views": {
         "last14_count": 0,
@@ -22170,12 +22748,21 @@
         "asset_count": 0,
         "download_count": 0,
         "binary_downloads": 0,
+        "distributable_downloads": 0,
+        "platform_archive_downloads": 0,
+        "verification_downloads": 0,
+        "sbom_downloads": 0,
+        "total_asset_downloads": 0,
         "assets": {}
       },
       "release_download_history": [
         {
           "date": "2026-12-24",
           "downloads": 0,
+          "total_asset_downloads": 0,
+          "distributable_downloads": 0,
+          "binary_downloads": 0,
+          "platform_archive_downloads": 0,
           "release_count": 0,
           "asset_count": 0
         }
