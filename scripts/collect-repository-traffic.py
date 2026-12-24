@@ -93,6 +93,76 @@ for r in repos:
                 snapshots.append({"captured_at": now, "data": data})
             entry[key + "_history"] = snapshots
             entry[key] = data
+    # Repository metadata from the same authenticated listing used for traffic.
+    # Store daily snapshots, not just the current stars/forks/issues values.
+    metadata = {
+        "stars": r.get("stargazers_count"),
+        "forks": r.get("forks_count"),
+        "watchers": r.get("subscribers_count"),
+        "open_issues_and_prs": r.get("open_issues_count"),
+        "size_kb": r.get("size"),
+        "language": r.get("language"),
+        "pushed_at": r.get("pushed_at"),
+        "created_at": r.get("created_at"),
+        "updated_at": r.get("updated_at"),
+        "archived": r.get("archived"),
+    }
+    entry["metadata"] = metadata
+    snapshots = old.get("metadata_history", [])
+    if not isinstance(snapshots, list):
+        snapshots = []
+    today = now[:10]
+    if not snapshots or snapshots[-1].get("date") != today:
+        snapshots.append({"date": today, **metadata})
+    else:
+        snapshots[-1] = {"date": today, **metadata}
+    entry["metadata_history"] = snapshots
+
+    # Release assets are real download counters, not repository clones.
+    # Fetch all pages (up to 10) so historical releases are included.
+    releases = []
+    release_failure = None
+    for release_page in range(1, 11):
+        page_data, release_failure = get(
+            f"/repos/{OWNER}/{name}/releases?per_page=100&page={release_page}")
+        if release_failure or not isinstance(page_data, list):
+            release_failure = release_failure or "Unexpected releases response"
+            break
+        releases.extend(page_data)
+        if len(page_data) < 100:
+            break
+    if release_failure:
+        entry["errors"]["releases"] = release_failure
+        entry["releases"] = old.get("releases", {})
+    else:
+        assets = {}
+        for release in releases:
+            for asset in release.get("assets", []):
+                asset_id = str(asset["id"])
+                assets[asset_id] = {
+                    "name": asset.get("name"),
+                    "release": release.get("tag_name"),
+                    "download_count": asset.get("download_count"),
+                    "created_at": asset.get("created_at"),
+                    "updated_at": asset.get("updated_at"),
+                }
+        total_downloads = sum(int(a.get("download_count") or 0) for a in assets.values())
+        entry["releases"] = {
+            "release_count": len(releases),
+            "asset_count": len(assets),
+            "download_count": total_downloads,
+            "assets": assets,
+        }
+        history = old.get("release_download_history", [])
+        if not isinstance(history, list):
+            history = []
+        sample = {"date": today, "downloads": total_downloads,
+                  "release_count": len(releases), "asset_count": len(assets)}
+        if not history or history[-1].get("date") != today:
+            history.append(sample)
+        else:
+            history[-1] = sample
+        entry["release_download_history"] = history
     result[name] = entry
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps({"generated_at": now, "owner": OWNER,
