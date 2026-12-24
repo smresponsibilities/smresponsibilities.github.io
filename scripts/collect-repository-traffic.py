@@ -49,14 +49,17 @@ existing = {}
 if OUT.exists():
     try:
         existing = json.loads(OUT.read_text()).get("repositories", {})
-    except (OSError, ValueError, AttributeError):
-        pass
+        if not isinstance(existing, dict):
+            raise ValueError("invalid repository history")
+    except (OSError, ValueError, AttributeError) as exc:
+        raise SystemExit("Refusing to overwrite unreadable historical traffic: " + str(exc))
 now = dt.datetime.now(dt.timezone.utc).isoformat()
-result = {}
+result = dict(existing)  # Never drop historical repositories, even if renamed/deleted/private.
 for r in repos:
     name = r["name"]
     old = existing.get(name, {})
-    entry = {"url": r["html_url"], "updated_at": now, "errors": {}}
+    entry = dict(old)
+    entry.update({"url": r["html_url"], "updated_at": now, "errors": {}})
     for key, endpoint in (("views", "views"), ("clones", "clones"),
                           ("referrers", "popular/referrers"), ("paths", "popular/paths")):
         data, failure = get(f"/repos/{OWNER}/{name}/traffic/{endpoint}")
@@ -82,6 +85,13 @@ for r in repos:
                           "last14_uniques": data.get("uniques"),
                           "daily": [history[k] for k in sorted(history)]}
         else:
+            # Preserve each dated observation; these API endpoints expose only a current snapshot.
+            snapshots = old.get(key + "_history", [])
+            if not isinstance(snapshots, list):
+                snapshots = []
+            if not snapshots or snapshots[-1].get("data") != data:
+                snapshots.append({"captured_at": now, "data": data})
+            entry[key + "_history"] = snapshots
             entry[key] = data
     result[name] = entry
 OUT.parent.mkdir(parents=True, exist_ok=True)
