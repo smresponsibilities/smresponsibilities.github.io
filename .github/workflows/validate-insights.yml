@@ -1,0 +1,31 @@
+name: Validate Insights collector and dashboard
+on:
+  pull_request:
+    paths:
+      - 'scripts/collect-repository-traffic.py'
+      - 'public/insights/index.html'
+      - '.github/workflows/*insights*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/collect-repository-traffic.py'
+      - 'public/insights/index.html'
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python syntax
+        run: python3 -m py_compile scripts/collect-repository-traffic.py
+      - name: JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("public/insights/index.html").read_text()
+          assert "<script>" in html and "</script>" in html
+          Path("/tmp/insights.js").write_text(html.split("<script>", 1)[1].split("</script>", 1)[0])
+          PY
+          node --check /tmp/insights.js
