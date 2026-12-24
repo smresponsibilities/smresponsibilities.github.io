@@ -1,30 +1,36 @@
 name: LinkedIn and blog regression checks
 
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - '.github/workflows/blog-regression-pr.yml'
-      - '.github/workflows/deploy.yml'
-      - '.github/workflows/daily-issue.yml'
-      - '.github/workflows/process-issue.yml'
-      - '.github/workflows/bing-cron.yml'
-      - '.github/workflows/ingest-linkedin.yml'
-      - '.github/workflows/linkedin-discovery.yml'
-      - 'src/data/linkedin-posts.json'
-      - 'src/data/timeline-editorial.json'
-      - 'src/components/PokemonCarouselTimeline.astro'
-      - 'src/pages/blog/**'
-      - 'src/utils/linkedin.mjs'
-      - 'scripts/**'
-      - 'docs/timeline-review/**'
-      - 'package.json'
-      - 'package-lock.json'
 
 permissions:
   contents: read
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      relevant: ${{ steps.diff.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_SHA"...HEAD | grep -E '^(\.github/workflows/(blog-regression-pr|deploy|daily-issue|process-issue|bing-cron|ingest-linkedin|linkedin-discovery)\.yml|src/data/(linkedin-posts|timeline-editorial)\.json|src/components/PokemonCarouselTimeline\.astro|src/pages/blog/|src/utils/linkedin\.mjs|scripts/(archive_daily_issues|auto_fetch_bing|test_auto_fetch_bing|test_process_issue|test_google_discovery|test_linkedin_sources|test_direct_ingestion|fetch-dsa-stats|ingest_linkedin|google_discovery|linkedin)[^/]*|docs/timeline-review/|package(-lock)?\.json)' >/dev/null; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+          fi
   validate:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
