@@ -12,7 +12,7 @@ SOURCE = Path("scripts/collect-repository-traffic.py").read_text()
 TREE = ast.parse(SOURCE)
 NAMES = {"classify_release_asset", "merge_history_snapshots", "merge_from_file", "get"}
 nodes = [node for node in TREE.body if (isinstance(node, ast.FunctionDef) and node.name in NAMES) or (isinstance(node, ast.Assign) and any(isinstance(t, ast.Name) and t.id in {"VERIFICATION_SUFFIXES", "ARCHIVE_SUFFIXES"} for t in node.targets))]
-ns = {"request": request, "error": error, "json": json, "time": time, "TOKEN": "test-secret", "http": __import__("http").client}
+ns = {"request": request, "error": error, "Path": Path, "json": json, "time": time, "TOKEN": "test-secret", "http": __import__("http").client}
 exec(compile(ast.Module(body=nodes, type_ignores=[]), "<collector-functions>", "exec"), ns)
 
 class InsightsCollectorTests(unittest.TestCase):
