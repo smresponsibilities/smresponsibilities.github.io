@@ -1,6 +1,8 @@
 name: Manual portfolio directory and project insights
 
 on:
+  schedule:
+    - cron: '17 3 * * *' # Daily at 03:17 UTC (08:47 IST); GitHub may delay scheduled jobs.
   workflow_dispatch:
     inputs:
       max_pages:
@@ -19,7 +21,7 @@ jobs:
     timeout-minutes: 15
     env:
       GH_TOKEN: ${{ github.token }}
-      MAX_PAGES: ${{ inputs.max_pages }}
+      MAX_PAGES: ${{ inputs.max_pages || '3' }}
     steps:
       - uses: actions/checkout@v4
         with:
