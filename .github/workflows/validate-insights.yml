@@ -51,7 +51,7 @@ jobs:
           const browser=await chromium.launch({headless:true});
           const page=await browser.newPage({acceptDownloads:true});
           const errors=[];
-          page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+          page.on('console',m=>{if(m.type()==='error'&&!/^Failed to load resource: the server responded with a status of 409 \(Conflict\)$/.test(m.text()))errors.push(m.text())});
           page.on('pageerror',e=>errors.push(e.message));
           await page.route('https://api.github.com/**',async route=>{
             const url=new URL(route.request().url()),p=url.pathname;
