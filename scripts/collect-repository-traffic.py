@@ -134,6 +134,9 @@ for r in repos:
                 count = old.get("open_pull_requests")
                 break
             count += len(pulls)
+        if count >= 1000:
+            entry["errors"]["pulls"] = "PR pagination limit reached; count unavailable"
+            count = old.get("open_pull_requests")
         entry["open_pull_requests"] = count
     runs, failure = get(f"/repos/{OWNER}/{name}/actions/runs?per_page=100")
     if failure or not isinstance(runs, dict):
@@ -201,6 +204,8 @@ for r in repos:
         releases.extend(page_data)
         if len(page_data) < 100:
             break
+    if not release_failure and len(releases) == 1000:
+        release_failure = "Release pagination limit reached (1000); totals incomplete"
     if release_failure:
         entry["errors"]["releases"] = release_failure
         entry["releases"] = old.get("releases", {})
