@@ -156,6 +156,9 @@ for r in repos:
         entry["ci"] = {"sample_size": len(completed), "success_count": successes,
                        "success_rate": round(100 * successes / len(completed), 1) if completed else None}
     contributors, failure = get(f"/repos/{OWNER}/{name}/contributors?per_page=100")
+    # GitHub can return HTTP 200 with an empty body for empty repositories.
+    if failure == "ValueError" and r.get("size", 0) == 0:
+        contributors, failure = [], None
     if failure or not isinstance(contributors, list):
         entry["errors"]["contributors"] = failure or "Unexpected contributors response"
         entry["contributors_sample"] = old.get("contributors_sample")
@@ -177,6 +180,9 @@ for r in repos:
     default_branch = r.get("default_branch", "main")
     commits, failure = get(
         f"/repos/{OWNER}/{name}/commits?sha={default_branch}&per_page=100")
+    # GitHub returns 409 when a repository has no commits/default branch yet.
+    if failure == "HTTP 409" and r.get("size", 0) == 0:
+        commits, failure = [], None
     if failure or not isinstance(commits, list):
         entry["errors"]["commits"] = failure or "Unexpected commits response"
         entry["commit_activity"] = old.get("commit_activity")
