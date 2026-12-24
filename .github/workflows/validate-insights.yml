@@ -5,11 +5,15 @@ on:
       - 'scripts/collect-repository-traffic.py'
       - 'public/insights/index.html'
       - '.github/workflows/*insights*.yml'
+      - 'tests/test_*insights*.py'
+      - 'tests/test_insights_dashboard.mjs'
   push:
     branches: [main]
     paths:
       - 'scripts/collect-repository-traffic.py'
       - 'public/insights/index.html'
+      - 'tests/test_*insights*.py'
+      - 'tests/test_insights_dashboard.mjs'
 permissions:
   contents: read
 jobs:
@@ -29,3 +33,7 @@ jobs:
           Path("/tmp/insights.js").write_text(html.split("<script>", 1)[1].split("</script>", 1)[0])
           PY
           node --check /tmp/insights.js
+      - name: Python Insights regressions
+        run: python3 -m unittest discover -s tests -p 'test_*insights*.py' -v
+      - name: Node Insights regressions
+        run: node --test tests/test_insights_dashboard.mjs
