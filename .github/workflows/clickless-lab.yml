@@ -1,5 +1,7 @@
 name: Clickless desktop lab checks
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'public/clickless/**'

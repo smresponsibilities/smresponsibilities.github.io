@@ -5,6 +5,9 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,extname,sep} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright-core';
+import {gunzipSync} from 'node:zlib';
+function decodeGiftLink(url){const hash=new URL(url).hash;if(hash.startsWith('#bouquet-z='))return JSON.parse(gunzipSync(Buffer.from(hash.slice(11),'base64url')).toString('utf8'));if(hash.startsWith('#bouquet='))return JSON.parse(decodeURIComponent(hash.slice(9)));throw Error('Unsupported bouquet share payload');}
+async function waitForGiftLink(page){await page.waitForFunction(()=>{const field=document.querySelector('#share-url');if(!field?.value)return false;try{const url=new URL(field.value);return url.searchParams.get('view')==='gift'&&/^#bouquet(?:-z)?=/.test(url.hash);}catch{return false;}},null,{timeout:15000});return page.locator('#share-url').inputValue();}
 
 const baseline=process.env.BOUQUET_AUDIT_BASELINE==='1';
 const root=resolve(process.env.BOUQUET_AUDIT_ROOT||'public');
@@ -82,7 +85,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await page.locator('#quick-undo').click();assert.equal(await page.locator('#blooms>.bloom').count(),countBefore+1);
   await page.locator('#quick-redo').click();assert.equal(await page.locator('#blooms>.bloom').count(),countBefore+2);
   await page.locator('#gift-message').fill('A gift for you');await page.locator('#gift-message').dispatchEvent('change');
-  await page.locator('#share-gift').click();const giftUrl=await page.locator('#share-url').inputValue();assert.equal(new URL(giftUrl).searchParams.get('view'),'gift');
+  await page.locator('#share-gift').click();const giftUrl=await waitForGiftLink(page);assert.equal(new URL(giftUrl).searchParams.get('view'),'gift');
   const recipient=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await recipient.goto(giftUrl);await recipient.locator('#gift-reveal').waitFor();assert.equal(await recipient.locator('.controls').isVisible(),false);assert.equal(await recipient.locator('#preview').isVisible(),false);
   await recipient.screenshot({path:out+'/recipient-before-open.png'});await recipient.locator('#gift-reveal').click();assert.equal(await recipient.locator('#preview').isVisible(),true);assert.equal(await recipient.locator('#gift-note').textContent(),'A gift for you');
@@ -141,7 +144,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   await rows.nth(0).locator('button').last().click();assert.equal(await extended.locator('#blooms>.bloom[data-locked="true"]').count(),1);
   await rows.nth(0).locator('button').first().click();assert.equal(await extended.locator('#remove').isDisabled(),true);
   await extended.locator('#gift-recipient').evaluate(n=>n.closest('details').open=true);await extended.locator('#gift-recipient').fill('A friend');await extended.locator('#gift-recipient').dispatchEvent('change');await extended.locator('#gift-letter').fill('A longer letter. <script>not markup</script>');await extended.locator('#gift-letter').dispatchEvent('change');
-  await extended.locator('#share-gift').click();const enriched=await extended.locator('#share-url').inputValue();const data=JSON.parse(decodeURIComponent(new URL(enriched).hash.slice(9)));assert.ok(data.stems.every(t=>t.length===8));assert.equal(data.gift.recipient,'A friend');assert.equal(data.stemOptions.filter(o=>o.mirror).length,2);
+  await extended.locator('#share-gift').click();const enriched=await waitForGiftLink(extended);const data=decodeGiftLink(enriched);assert.ok(data.stems.every(t=>t.length===8));assert.equal(data.gift.recipient,'A friend');assert.equal(data.stemOptions.filter(o=>o.mirror).length,2);
   await extended.goto(enriched);await extended.locator('#gift-reveal').click();assert.equal(await extended.locator('#gift-full-letter').textContent(),'A longer letter. <script>not markup</script>');assert.equal(await extended.locator('#gift-full-letter script').count(),0);assert.equal(await extended.locator('#blooms>.bloom[data-locked="true"]').count(),1);await extended.close();
   const library=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',acceptDownloads:true});
   await library.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await library.locator('#kind button').first().waitFor();
@@ -161,7 +164,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   // Synthetic silent WAV fixture, no actual microphone or personal data.
   const wav=Buffer.alloc(44+4000,128);wav.write('RIFF',0);wav.writeUInt32LE(wav.length-8,4);wav.write('WAVEfmt ',8);wav.writeUInt32LE(16,16);wav.writeUInt16LE(1,20);wav.writeUInt16LE(1,22);wav.writeUInt32LE(8000,24);wav.writeUInt32LE(8000,28);wav.writeUInt16LE(1,32);wav.writeUInt16LE(8,34);wav.write('data',36);wav.writeUInt32LE(4000,40);
   await media.locator('#voice-file').setInputFiles({name:'test.wav',mimeType:'audio/wav',buffer:wav});await media.locator('#voice-preview').waitFor();assert.equal(await media.locator('#voice-preview').evaluate(n=>n.paused),true);
-  await media.locator('#share-gift').click();const audioLink=await media.locator('#share-url').inputValue();const audioData=JSON.parse(decodeURIComponent(new URL(audioLink).hash.slice(9)));assert.equal(audioData.gift.music,'chime');assert.equal(audioData.gift.voice.mime,'audio/wav');assert.deepEqual(Buffer.from(audioData.gift.voice.data,'base64'),wav);
+  await media.locator('#share-gift').click();const audioLink=await waitForGiftLink(media);const audioData=decodeGiftLink(audioLink);assert.equal(audioData.gift.music,'chime');assert.equal(audioData.gift.voice.mime,'audio/wav');assert.deepEqual(Buffer.from(audioData.gift.voice.data,'base64'),wav);
   await media.goto(audioLink);await media.locator('#gift-reveal').click();assert.equal(await media.locator('#gift-meaning-card').isVisible(),true);assert.ok(await media.locator('#gift-meaning-list li').count()>=2);assert.equal(await media.locator('#gift-play-music').isVisible(),true);assert.equal(await media.locator('#gift-voice').isVisible(),true);assert.equal(await media.locator('#gift-voice').evaluate(n=>n.paused),true);await media.close();
   const personal=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
   await personal.goto('http://127.0.0.1:'+server.address().port+'/bouquet/');await personal.locator('#kind button').first().waitFor();await personal.locator('#gift-recipient').evaluate(n=>n.closest('details').open=true);
@@ -169,7 +172,7 @@ test('post-130 evidence: runtime inventory, browser contact sheets and scene wor
   const jpeg=await personal.evaluate(()=>{const c=document.createElement('canvas');c.width=c.height=48;const ctx=c.getContext('2d');ctx.fillStyle='#aa6644';ctx.fillRect(0,0,48,48);return c.toDataURL('image/jpeg').split(',')[1];});
   await personal.locator('#photo-file').setInputFiles({name:'test.jpg',mimeType:'image/jpeg',buffer:Buffer.from(jpeg,'base64')});await personal.locator('#photo-preview').waitFor();
   await personal.locator('#ink-editor').scrollIntoViewIfNeeded();const bb=await personal.locator('#ink-editor').boundingBox();await personal.mouse.move(bb.x+30,bb.y+30);await personal.mouse.down();await personal.mouse.move(bb.x+110,bb.y+55,{steps:6});await personal.mouse.up();assert.equal(await personal.locator('#ink-editor path').count(),1);
-  await personal.locator('#share-gift').click();const url=await personal.locator('#share-url').inputValue();const personalData=JSON.parse(decodeURIComponent(new URL(url).hash.slice(9)));assert.equal(personalData.gift.language,'hi');assert.equal(personalData.gift.reveal,'envelope');assert.equal(personalData.gift.photo.mime,'image/jpeg');assert.equal(personalData.gift.ink.length,1);
+  await personal.locator('#share-gift').click();const url=await waitForGiftLink(personal);const personalData=decodeGiftLink(url);assert.equal(personalData.gift.language,'hi');assert.equal(personalData.gift.reveal,'envelope');assert.equal(personalData.gift.photo.mime,'image/jpeg');assert.equal(personalData.gift.ink.length,1);
   await personal.goto(url);await personal.locator('#gift-reveal').waitFor();assert.equal(await personal.locator('html').getAttribute('lang'),'hi');assert.equal(await personal.locator('#gift-reveal-art').isVisible(),true);await personal.screenshot({path:out+'/gift-envelope-before.png'});await personal.locator('#gift-reveal').click();assert.equal(await personal.locator('#gift-photo').isVisible(),true);assert.equal(await personal.locator('#gift-ink path').count(),1);assert.equal(await personal.locator('#gift-reveal-art').isVisible(),false);await personal.screenshot({path:out+'/gift-personal-opened.png'});await personal.close();
   // Lazy thumbnails are intentional. Materialize only the legacy live tiles
   // needed by the evidence generator, through real scrolling, before cloning.

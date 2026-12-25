@@ -9,11 +9,6 @@ on:
       - 'tests/test_insights_dashboard.mjs'
   push:
     branches: [main]
-    paths:
-      - 'scripts/collect-repository-traffic.py'
-      - 'public/insights/index.html'
-      - 'tests/test_*insights*.py'
-      - 'tests/test_insights_dashboard.mjs'
 permissions:
   contents: read
 jobs:
@@ -68,10 +63,17 @@ jobs:
           for(let i=0;i<25;i++){try{const r=await page.goto('http://127.0.0.1:8765/insights/',{waitUntil:'domcontentloaded'});if(r?.ok())break;}catch{}await new Promise(r=>setTimeout(r,200));if(i===24)throw Error('HTTP server unavailable')}
           await page.waitForFunction(()=>document.querySelector('#chart-views svg')&&document.querySelector('#chart-downloads svg'),{timeout:15000});
           const snapshot=await page.evaluate(async()=>{const r=await fetch('/insights/traffic.json');if(!r.ok)throw Error('snapshot unavailable');return r.json()});
-          assert.equal(snapshot.repositories.diypets.releases.binary_downloads,703);
-          assert.equal(snapshot.repositories.diypets.releases.download_count,938);
-          assert.equal(snapshot.repositories.clickless.releases.binary_downloads,282);
-          assert.equal(snapshot.repositories.clickless.releases.download_count,343);
+          for(const name of ['diypets','clickless']){
+            const repo=snapshot.repositories[name],release=repo.releases,latest=repo.release_download_history.at(-1);
+            assert(release.distributable_downloads>0,name+' has no distributable downloads');
+            assert(release.platform_archive_downloads>0,name+' has no platform archives');
+            assert.equal(release.binary_downloads,release.distributable_downloads);
+            assert.equal(release.total_asset_downloads,release.download_count);
+            assert(release.platform_archive_downloads<=release.distributable_downloads);
+            assert.equal(latest.distributable_downloads,release.distributable_downloads);
+            assert.equal(latest.platform_archive_downloads,release.platform_archive_downloads);
+            assert.equal(latest.total_asset_downloads,release.total_asset_downloads);
+          }
           for(const [selector,klass] of [['#chart-views','bar'],['#chart-clones','clone'],['#chart-stars-history','bar'],['#chart-downloads','clone']]){
             const count=await page.locator(selector+' svg rect.'+klass).evaluateAll(nodes=>nodes.filter(n=>Number(n.getAttribute('height')||n.getAttribute('width'))>0).length);
             assert(count>0,selector+' has no positive bars');

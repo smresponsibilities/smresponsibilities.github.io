@@ -1,5 +1,7 @@
 name: Project card acceptance
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'docs/project-card-review/**'

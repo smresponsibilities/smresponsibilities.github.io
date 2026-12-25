@@ -1,12 +1,8 @@
 name: Portfolio homepage evidence and stress
 on:
+  push:
+    branches: [main]
   pull_request:
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'tests/portfolio-ci-browser.test.mjs'
-      - '.github/workflows/portfolio-browser.yml'
-      - 'package*.json'
   workflow_dispatch:
   schedule:
     - cron: '23 3 * * 1'
@@ -16,7 +12,28 @@ concurrency:
   group: portfolio-browser-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      relevant: ${{ steps.diff.outputs.relevant }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          elif git diff --name-only "$BASE_SHA"...HEAD | grep -E '^(src/|public/|tests/portfolio-ci-browser\.test\.mjs|\.github/workflows/portfolio-browser\.yml|package[^/]*\.json)' | grep -v '^public/insights/' >/dev/null; then
+            echo "relevant=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "relevant=false" >> "$GITHUB_OUTPUT"
+          fi
   browser-audit:
+    needs: changes
+    if: needs.changes.outputs.relevant == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
