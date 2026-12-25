@@ -51,6 +51,11 @@ assert.match(study,/<link rel="canonical" href="https:\/\/shivammahajan\.com\/pr
 assert.ok(study.includes('https://github.com/smresponsibilities/flight-sun-tracker'));
 assert.doesNotMatch(study,/flight-sun-tracker-shivam-mahajans-projects\.vercel\.app/);
 assert.match(study,/<a href="\/flight-sun-tracker\/"/);
+const distinct=study.match(/<section[^>]*aria-labelledby="departure-check"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+assert.match(distinct,/08:00 UTC:.*6 hours.*right.*left side for shade/);
+assert.match(distinct,/17:00 UTC:.*3 hours 35 minutes.*left.*1 hour 13 minutes.*right.*right side for shade/);
+assert.match(distinct,/<a href="\/flight-sun-tracker\/"[^>]*>Run both departures in the seat-side calculator<\/a>/);
+assert.doesNotMatch(study,/Flight Sunlight Frequently Asked Questions|pinpoints exact timestamps|3D globe visualizations operate offline/);
 const projects=read('dist/projects/index.html');
 assert.match(projects,/<a href="\/flight-sun-tracker\/"[^>]*>Open Flight Sun Tracker/);
 assert.doesNotMatch(projects,/flight-sun-tracker-shivam-mahajans-projects\.vercel\.app/);
@@ -64,4 +69,5 @@ const xml=read('dist/sitemap-0.xml'),locs=[...xml.matchAll(/<loc>([^<]+)<\/loc>/
 assert.equal(locs.length,105 + extraIndexableDayCount());
 assert.equal(new Set(locs).size,locs.length);
 assert.match(xml,/<loc>https:\/\/shivammahajan\.com\/flight-sun-tracker\/<\/loc><lastmod>2026-12-17(?:T[^<]*)?<\/lastmod>/);
+assert.match(xml,/<loc>https:\/\/shivammahajan\.com\/projects\/flight-sun-tracker\/<\/loc><lastmod>2026-12-24(?:T[^<]*)?<\/lastmod>/);
 console.log('SEO-06: standalone tool, case study, drawer links, provenance, actual social image and one canonical sitemap URL verified.');
