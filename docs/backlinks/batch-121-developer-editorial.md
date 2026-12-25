@@ -1,0 +1,13 @@
+# Batch 121 — developer editorial
+
+2026-12-10. Parent 5a9ac993f316962bad81818b3edfce4fa2b48b0d. First-party pages and indexed evidence reviewed; checked master and seed inventory for publisher/domain duplicates. No submissions. No fee or anchor assumed.
+
+- R1630 [BuildnScale](https://www.buildnscale.dev/write-for-us) — editorial_hold. Policy invites practical developer productivity and open-source tooling articles, short bio and requested links. AI assistance permitted with original thinking. Gate: Verify publication examples, fees, audience and anchor attributes.. Evidence: https://www.buildnscale.dev/write-for-us
+- R1631 [VOCSO](https://www.vocso.com/write-for-us-guest-post) — editorial_hold. Policy permits one personal or GitHub link in author bio; open-source contributors eligible; AI-generated and promotional content prohibited. Gate: Confirm no fees, inspect published bio and links; author must write original text.. Evidence: https://www.vocso.com/write-for-us-guest-post
+- R1632 [Decoupled](https://decoupled.dev/about) — qualification_pending. Invites engineers at all levels to create account and submit via writing desk for editorial review. Gate: Check fee, public author pages, active output and links.. Evidence: https://decoupled.dev/about
+- R1633 [The PHP Foundation](https://github.com/ThePHPF/foundation/blob/main/docs/editorial-guidelines.md) — editorial_hold. Official editorial guide welcomes community contributions, requires first publication rights and disclosure of conflicts; PHP and open-source ecosystem scope. Gate: Only pursue genuine PHP/ecosystem contribution; verify fees and published author anchors.. Evidence: https://github.com/ThePHPF/foundation/blob/main/docs/editorial-guidelines.md
+- R1634 [ACCU journals](https://accu.org/menu-overviews/journals-overview/) — research_only. Overview describes C Vu and Overload, usually member-written; public-access statement conflicts with separate 2026 paywall notice. Gate: Resolve access and nonmember eligibility before qualification. No free public backlink assumed.. Evidence: https://accu.org/menu-overviews/journals-overview/ ; https://accu.org/news/2025-11-18-overload-pay-wall/ ; https://accu.org/news/2026-01-19-overload-pay-wall/ ; https://accu.org/journals/overload/31/178/buontempo-2/
+
+Skipped registered InfoQ, DZone, SitePoint, Rust Magazine, Xmodulo, LWN, OpenSource.net, Open Source For You, Linux Journal, QalbIT, Cloudsoft Zone, In Plain English, Stackademic and Opensource.com. ACCU public access conflict retained as unresolved.
+
+Accounting: 1634 routes, 1566 provisional groups. Unique IDs and memberships validated. No new acquisitions. Seed unchanged. Raw anchors and historical receipts pending.

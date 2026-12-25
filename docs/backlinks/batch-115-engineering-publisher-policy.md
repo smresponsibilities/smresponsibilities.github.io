@@ -1,0 +1,21 @@
+# Batch 115 — engineering publisher policies
+
+2026-12-10. Frozen parent a6ead924fb5e6578f0f87d40c5c3ad2b76d0b4cc. Seven distinct route screens; dedup against full register and seed CSV by exact domain; ACM route preserved in existing ACM group; All About Circuits grouped under EETech based on article footer. No submissions.
+
+| ID | Source | State | Evidence and gate |
+|---|---|---|---|
+| R1583 | [TheCloudStrap](https://thecloudstrap.com/write-for-us/) | excluded_current_route | Embedded testing publication explicitly says guest posting is no longer free and requests a quotation. Gate: Exclude paid guest placement; no outreach.  |
+| R1584 | [EmbedJournal](https://embedjournal.com/guest-blogging/) | editorial_hold | Open to relevant original submissions reviewed by authors, with author information and exclusive publication; author directory includes a CS graduate student. No personal-site link entitlement. Gate: Check fee, recent publishing activity, independent peer links and exclusivity acceptance. [Additional evidence 1](https://embedjournal.com/authors/) |
+| R1585 | [All About Circuits](https://www.allaboutcircuits.com/write-for-us) | qualification_pending | EETech-owned publication compensates accepted writers, offers editor support and author profiles with optional personal site or social link; sample Robert Keim profile retrieved but no external personal-site link exposed in parsed profile. Gate: Verify eligibility, hardware/firmware expertise, contributor agreement, independent author link and application availability. [Additional evidence 1](https://www.allaboutcircuits.com/author/robert-keim) [Additional evidence 2](https://www.allaboutcircuits.com/technical-articles/an-introduction-to-using-logic-gates-in-ltspice/) |
+| R1586 | [ASME ME Today](https://www.asme.org/topics-resources/me-today/contribute-an-article-to-me-today) | editorial_hold | Student and early-career engineering articles accepted for review; voluntary byline, optional bio, full copyright grant. Guidelines dated 2011; website attribution not stated. Gate: Verify current program, eligibility, peer links, fees and owner permission to grant copyright and contact details.  |
+| R1587 | [ACM SIGSOFT Software Engineering Notes](https://www2.sigsoft.org/sen/guideline/) | research_only | Columns are invited or pre-arranged; scientific articles limited to pre-agreed workshop publication. Authors retain copyright with nonexclusive ACM license. Gate: Do not submit unsolicited research; only genuine community contribution by invitation or arrangement.  |
+| R1588 | [Assistive Technology Blog](https://assistivetechnologyblog.com/contact/) | research_only | Independent blog covers accessibility apps; founder about page links own site and contact form has website field; open guest policy and independent attribution not established. Gate: Verify fit and intake; only genuinely relevant evidence-backed accessibility news. [Additional evidence 1](https://assistivetechnologyblog.com/about/) |
+| R1589 | [WriteForUs.org engineering](https://www.writeforus.org/guest-post/engineering/) | excluded_current_route | Civil-focused engineering intake; footer markets paid content marketing, guest posting and link-building services. Gate: Exclude commercial placement and irrelevant civil scope.  |
+
+## Controls
+
+Electronics-Lab native page failed direct retrieval again; not counted. Linux Pro Magazine shares Linux Magazine brand and was not counted as new. National Disability Institute PDF and other uninspected candidates not counted. EmbedJournal author directory and All About Circuits sample author profile inspected; neither proves followed personal website attribution. No raw anchor extraction. Scope and fee gates remain. No paid placements or invitation circumvention. All editorial work must benefit readers independently.
+
+## Accounting
+
+1582 → 1589 routes; 1518 → 1524 provisional groups; 8411 remaining. {"qualification_pending":378,"owner_review":12,"distribution_or_low_seo_priority":126,"excluded_current_route":207,"editorial_hold":443,"research_only":345,"execution_blocked":75,"historical_accepted_unverified":1,"historical_submitted_unverified":2}. Record IDs, membership and states validated. Seed unchanged; zero ready and acquired.

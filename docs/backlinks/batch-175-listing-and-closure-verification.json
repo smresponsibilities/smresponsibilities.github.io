@@ -1,0 +1,1427 @@
+{
+  "batch": 175,
+  "as_of": "2026-12-11",
+  "prior_ledger_blob": "d28f410ae5030b3b633982864926fbbcc69dc819",
+  "scope": "Current default-branch source files and historical PR discussions. Batch 174 evidence retained. No rendered HTML rel, canonical, indexing or new acquisition asserted. Counts refer to project/receipt records, not domains.",
+  "counts": {
+    "merged_source_present": 23,
+    "manual_acceptance_source_present": 1,
+    "closure_reviews": 7,
+    "open": 43
+  },
+  "additional_marketplace_evidence": {
+    "source": "https://github.com/davepoon/buildwithclaude/blob/main/.claude-plugin/marketplace.json",
+    "sha": "9ea4bfa3f362527c9c1dfc1fcd35224a0d375aa0",
+    "homepage": "https://shivammahajan.com/diypets/"
+  },
+  "rows": [
+    {
+      "receipt": "https://github.com/nikhilsbuilds/Cool-GitHub-Profile-README/pull/25",
+      "repository": "nikhilsbuilds/Cool-GitHub-Profile-README",
+      "project": "GitHub profile",
+      "title": "Add Shivam Mahajan to Game Mode",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/guilyx/awesome-github-pages-portfolios/pull/37",
+      "repository": "guilyx/awesome-github-pages-portfolios",
+      "project": "Portfolio",
+      "title": "Add Shivam Mahajan's portfolio",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/emmabostian/developer-portfolios/pull/4558",
+      "repository": "emmabostian/developer-portfolios",
+      "project": "Portfolio",
+      "title": "Add Shivam Mahajan's portfolio",
+      "submission_state": "merged",
+      "register_candidate_ids": [
+        "R286"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/emmabostian/developer-portfolios/blob/master/README.md",
+        "sha": "903eeaf3bb53a98ba880e83700f5bfbbafa72e0c",
+        "destinations": [
+          "https://shivammahajan.com"
+        ],
+        "note": "Default branch Markdown entry verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/MaxRohowsky/best-github-profile-readme/pull/36",
+      "repository": "MaxRohowsky/best-github-profile-readme",
+      "project": "GitHub profile",
+      "title": "Add Shivam Mahajan's profile README",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/roypriyanshu02/awesome-github-profile-readme/pull/148",
+      "repository": "roypriyanshu02/awesome-github-profile-readme",
+      "project": "GitHub profile",
+      "title": "add(profile): smresponsibilities to Interactive category",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/roypriyanshu02/awesome-github-profile-readme/blob/main/README.md",
+        "sha": "00d307ed0906b32354ad884e5cfe6f2d79f826f6",
+        "destinations": [
+          "https://github.com/smresponsibilities"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/abhisheknaiidu/awesome-github-profile-readme/pull/1947",
+      "repository": "abhisheknaiidu/awesome-github-profile-readme",
+      "project": "GitHub profile",
+      "title": "Add Shivam Mahajan to Game Mode",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/xyNNN/awesome-chrome/pull/304",
+      "repository": "xyNNN/awesome-chrome",
+      "project": "OmniScrobbler",
+      "title": "Add OmniScrobbler to Productivity",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/johnjago/awesome-free-software/pull/192",
+      "repository": "johnjago/awesome-free-software",
+      "project": "OmniScrobbler",
+      "title": "Add OmniScrobbler to Utilities",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/jnguyen1098/awesome-lastfm/pull/31",
+      "repository": "jnguyen1098/awesome-lastfm",
+      "project": "OmniScrobbler",
+      "title": "Add OmniScrobbler music pilot to Scrobblers",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R2101"
+      ],
+      "exact_receipt_already_in_register": [
+        "R2101"
+      ],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/136",
+      "repository": "cuongtk8/awesome-linux-apps",
+      "project": "OmniScrobbler",
+      "title": "Add OmniScrobbler to Utilities",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/153",
+      "repository": "kritagyadubey/awesome-tools",
+      "project": "OmniScrobbler",
+      "title": "Add omniscrobbler",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R192"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1853",
+      "repository": "opensource-observer/oss-directory",
+      "project": "OmniScrobbler",
+      "title": "Add OmniScrobbler project",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R1442"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/31",
+      "repository": "wflixu/macOS-Apps",
+      "project": "Clickless",
+      "title": "Add Clickless to System Utility",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/33",
+      "repository": "sraodev/awesome-macOS",
+      "project": "Clickless",
+      "title": "Add Clickless to Applications",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/abordage/awesome-mac/pull/93",
+      "repository": "abordage/awesome-mac",
+      "project": "Clickless",
+      "title": "Add clickless ",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/abordage/awesome-mac/blob/main/README.md",
+        "sha": "7607ef76ad36f630103d300be3082c0d113e5ea7",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets",
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/jaywcjlove/awesome-mac/pull/5728",
+      "repository": "jaywcjlove/awesome-mac",
+      "project": "Clickless",
+      "title": "Add clickless to Productivity ",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/jaywcjlove/awesome-mac/blob/master/README.md",
+        "sha": "f5e8c856663891709fa33f46a3b6dd96e4af7ecc",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Both default branch Markdown entries verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/502029",
+      "repository": "microsoft/winget-pkgs",
+      "project": "Clickless",
+      "title": "New package: smresponsibilities.clickless version 0.1.3",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/134",
+      "repository": "cuongtk8/awesome-linux-apps",
+      "project": "Clickless",
+      "title": "Add Clickless to Utilities",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/4",
+      "repository": "ishandutta2007/Awesome-Rust",
+      "project": "Clickless",
+      "title": "Add Clickless to Other Cool Apps",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/awesome-rust-com/awesome-rust/pull/152",
+      "repository": "awesome-rust-com/awesome-rust",
+      "project": "Clickless",
+      "title": "Add smresponsibilities/clickless",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/davepoon/buildwithclaude/pull/985",
+      "repository": "davepoon/buildwithclaude",
+      "project": "DIYPets",
+      "title": "Add diypets plugin",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/davepoon/buildwithclaude/blob/main/plugins/diypets/README.md",
+        "sha": "c80c7fd161a29804f6eb606850a8f3f1af66e5b0",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets",
+          "https://shivammahajan.com/diypets/"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/tolkonepiu/best-of-mcp-servers/pull/1027",
+      "repository": "tolkonepiu/best-of-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add project: diypets",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/tolkonepiu/best-of-mcp-servers/blob/main/README.md",
+        "sha": "572221786a2157d01c9389aa434ca0e7d36fccd6",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Companions-AI-Avatars/pull/2",
+      "repository": "ishandutta2007/Awesome-Desktop-Companions-AI-Avatars",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Open-Source GitHub Projects",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/kritagyadubey/awesome-tools/pull/132",
+      "repository": "kritagyadubey/awesome-tools",
+      "project": "Clickless",
+      "title": "Add Clickless pointer navigation to Windows utilities and regenerate catalog",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R192"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ivishnuraj/awesome-mcp-servers/pull/35",
+      "repository": "ivishnuraj/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Developer Tools & Infrastructure",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/Rohianon/awesome-mcp-servers/pull/55",
+      "repository": "Rohianon/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Developer Tools",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1851",
+      "repository": "opensource-observer/oss-directory",
+      "project": "DIYPets",
+      "title": "Add diypets project",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R1442"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/opensource-observer/oss-directory/pull/1850",
+      "repository": "opensource-observer/oss-directory",
+      "project": "Clickless",
+      "title": "Add Clickless (clickless-smresponsibilities)",
+      "submission_state": "open",
+      "register_candidate_ids": [
+        "R1442"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/fithisux/awesome-windows-foss/pull/34",
+      "repository": "fithisux/awesome-windows-foss",
+      "project": "Clickless",
+      "title": "Adding Clickless to SysTools",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/fithisux/awesome-windows-foss/blob/main/README.md",
+        "sha": "b040429c40937c155c5de3783c7747fcab5cad12",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/edo-zhou/awesome-gpui/pull/12",
+      "repository": "edo-zhou/awesome-gpui",
+      "project": "Clickless",
+      "title": "Add Clickless to Applications",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/edo-zhou/awesome-gpui/blob/main/README.md",
+        "sha": "b869d90e118c89c8130290934aa1cfb74d805fda",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/BrethofAI/awesome-mcp-servers/pull/169",
+      "repository": "BrethofAI/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add diypets to Specialised / Vertical",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Rust/pull/3",
+      "repository": "ishandutta2007/Awesome-Rust",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Other Cool Apps",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/cuongtk8/awesome-linux-apps/pull/131",
+      "repository": "cuongtk8/awesome-linux-apps",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Desktop Customization",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/zed-industries/awesome-gpui/pull/246",
+      "repository": "zed-industries/awesome-gpui",
+      "project": "Clickless",
+      "title": "Add Clickless to Apps / System Utilities",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/zed-industries/awesome-gpui/blob/main/projects/clickless.json",
+        "sha": "368b1cf1e94fdb18990dc378edd06d447db34f59",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Default branch JSON repo_url verified; not HTML anchor."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/guyzyl/awesome-macos-apps/pull/70",
+      "repository": "guyzyl/awesome-macos-apps",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Utilities",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/sraodev/awesome-macOS/pull/30",
+      "repository": "sraodev/awesome-macOS",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Applications",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/wflixu/macOS-Apps/pull/27",
+      "repository": "wflixu/macOS-Apps",
+      "project": "DIYPets",
+      "title": "Add DIYPets to System Utility",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/Kilo-Org/kilo-marketplace/pull/997",
+      "repository": "Kilo-Org/kilo-marketplace",
+      "project": "DIYPets",
+      "title": "Add diypets - local desktop pet MCP server (Rust)",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/jaywcjlove/awesome-mac/pull/5553",
+      "repository": "jaywcjlove/awesome-mac",
+      "project": "DIYPets",
+      "title": "Add DIYPets",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/jaywcjlove/awesome-mac/blob/master/README.md",
+        "sha": "f5e8c856663891709fa33f46a3b6dd96e4af7ecc",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Both default branch Markdown entries verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/DhanushNehru/awesome-mcp-servers/pull/240",
+      "repository": "DhanushNehru/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets - local desktop pet MCP server (Rust)",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions/pull/1",
+      "repository": "ishandutta2007/Awesome-Desktop-Pet-Interactive-Virtual-Companions",
+      "project": "DIYPets",
+      "title": "Add DIYPets - cross-platform Rust desktop pet with MCP agent control",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/JustInCache/awesome-mcp-collection/pull/124",
+      "repository": "JustInCache/awesome-mcp-collection",
+      "project": "DIYPets",
+      "title": "Add: DIYPets - Platform-Specific",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/abordage/awesome-mac/pull/86",
+      "repository": "abordage/awesome-mac",
+      "project": "DIYPets",
+      "title": "feat: add smresponsibilities/diypets to Desktop & System",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/abordage/awesome-mac/blob/main/README.md",
+        "sha": "7607ef76ad36f630103d300be3082c0d113e5ea7",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets",
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1577",
+      "repository": "ai-for-developers/awesome-ai-coding-tools",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Developer Productivity Tools",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/mcpHQ/awesome-mcp-servers/pull/1329",
+      "repository": "mcpHQ/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets (Rust desktop mascot engine with MCP server)",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/erikw/vim-keybindings-everywhere-the-ultimate-list/pull/116",
+      "repository": "erikw/vim-keybindings-everywhere-the-ultimate-list",
+      "project": "Clickless",
+      "title": "Add Clickless to system-wide Vim tools",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/erikw/vim-keybindings-everywhere-the-ultimate-list/blob/main/README.md",
+        "sha": "4759166caf5a09c8bd83f9adcebf244a7efb3fb3",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless"
+        ],
+        "note": "Default branch Markdown entry verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/639",
+      "repository": "Axorax/awesome-free-apps",
+      "project": "Clickless",
+      "title": "Add: Clickless",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/206",
+      "repository": "thechampagne/awesome-windows",
+      "project": "Clickless",
+      "title": "Add Clickless to Utilities",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/jaywcjlove/awesome-rust-apps/pull/37",
+      "repository": "jaywcjlove/awesome-rust-apps",
+      "project": "Clickless",
+      "title": "Add Clickless to Tools & Utilities",
+      "submission_state": "merged",
+      "register_candidate_ids": [
+        "R163"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/jaywcjlove/awesome-rust-apps/blob/main/README.md",
+        "sha": "f227c2a06ae1b9d027b147aa707223cc9fce45e6",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/thechampagne/awesome-windows/pull/205",
+      "repository": "thechampagne/awesome-windows",
+      "project": "DIYPets",
+      "title": "Add DIYPets",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/Axorax/awesome-free-apps/pull/638",
+      "repository": "Axorax/awesome-free-apps",
+      "project": "DIYPets",
+      "title": "Add: DIYPets",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/jaywcjlove/awesome-rust-apps/pull/36",
+      "repository": "jaywcjlove/awesome-rust-apps",
+      "project": "DIYPets",
+      "title": "Add: DIYPets",
+      "submission_state": "merged",
+      "register_candidate_ids": [
+        "R163"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/jaywcjlove/awesome-rust-apps/blob/main/README.md",
+        "sha": "f227c2a06ae1b9d027b147aa707223cc9fce45e6",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/habitoai/awesome-mcp-servers/pull/471",
+      "repository": "habitoai/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/habitoai/awesome-mcp-servers/blob/main/README.md",
+        "sha": "61b64cf0980ee7ed0af863917f94a593ec860d27",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/asimawdah/awesome-rust-apps/pull/3",
+      "repository": "asimawdah/awesome-rust-apps",
+      "project": "Clickless",
+      "title": "Add Clickless to desktop applications",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/asimawdah/awesome-rust-apps/blob/main/README.md",
+        "sha": "20ef9c58fe558c09ee28254f10909bfd95e32525",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/DasterProkio/awesome-ai-companion/pull/120",
+      "repository": "DasterProkio/awesome-ai-companion",
+      "project": "DIYPets",
+      "title": "Add DIYPets desktop mascot engine",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/TensorBlock/awesome-mcp-servers/pull/7881",
+      "repository": "TensorBlock/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets desktop mascot engine to Gaming",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/gaming.md",
+        "sha": "08cca244daeff5c6561b26cfe6edb378597c8772",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/MobinX/awesome-mcp-list/pull/1676",
+      "repository": "MobinX/awesome-mcp-list",
+      "project": "DIYPets",
+      "title": "Add smresponsibilities/diypets to Gaming",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/MobinX/awesome-mcp-list/blob/main/README.md",
+        "sha": "7a9e5e04be21a02fbe1573dd3930c18536605878",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "manual_acceptance_source_present",
+      "closure_review": {
+        "outcome": "accepted_manually",
+        "evidence": "https://github.com/MobinX/awesome-mcp-list/pull/1676#issuecomment-7414687927",
+        "reason": "Maintainer extracted entry into commit b88d1b9 despite full-file rewrite; current listing confirmed.",
+        "next": "Do not resubmit."
+      }
+    },
+    {
+      "receipt": "https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/pull/114",
+      "repository": "Sami-Uysal/awesome-open-ai-developer-tools",
+      "project": "DIYPets",
+      "title": "Add DIYPets to MCP section",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/Sami-Uysal/awesome-open-ai-developer-tools/blob/main/README.md",
+        "sha": "8aa984e535fdef3b0af38013b853c89b8be5f86d",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/asimawdah/awesome-rust-apps/pull/2",
+      "repository": "asimawdah/awesome-rust-apps",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Graphics Media Games",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/asimawdah/awesome-rust-apps/blob/main/README.md",
+        "sha": "20ef9c58fe558c09ee28254f10909bfd95e32525",
+        "destinations": [
+          "https://github.com/smresponsibilities/clickless",
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/RoggeOhta/awesome-codex-cli/pull/698",
+      "repository": "RoggeOhta/awesome-codex-cli",
+      "project": "DIYPets",
+      "title": "Add diypets to GUI & Desktop Apps",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/yzfly/Awesome-MCP-ZH/pull/1283",
+      "repository": "yzfly/Awesome-MCP-ZH",
+      "project": "DIYPets",
+      "title": "新增 diypets 到 🏃 体育与游戏",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/yzfly/Awesome-MCP-ZH/blob/main/README.md",
+        "sha": "04c939a1959a5b3a4bb398f035f4d893545eec13",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/StaryMoon/awesome-desktop-pets/pull/4",
+      "repository": "StaryMoon/awesome-desktop-pets",
+      "project": "DIYPets",
+      "title": "Add diypets to AI and Coding Pets",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/alterhq/awesome-codex-pets-projects/pull/6",
+      "repository": "alterhq/awesome-codex-pets-projects",
+      "project": "DIYPets",
+      "title": "Add DIYPets desktop companion",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/punkpeye/awesome-mcp-servers/pull/21479",
+      "repository": "punkpeye/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add diypets to Gaming section",
+      "submission_state": "open",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/chocolatey-community/chocolatey-packages/pull/2872",
+      "repository": "chocolatey-community/chocolatey-packages",
+      "project": "DIYPets",
+      "title": "(diypets) Add diypets 0.4.1",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "alternate_distribution",
+        "evidence": "https://github.com/chocolatey-community/chocolatey-packages/pull/2872#issuecomment-7349484182",
+        "reason": "Maintainer states new packages unlikely to be accepted into this repo; independently hosted package sources can publish to community repository.",
+        "next": "Check native package registry and own publishing pipeline first."
+      }
+    },
+    {
+      "receipt": "https://github.com/DasterProkio/awesome-ai-companion/pull/109",
+      "repository": "DasterProkio/awesome-ai-companion",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Visual Presence",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "supersession_candidate",
+        "evidence": "https://github.com/DasterProkio/awesome-ai-companion/pull/109",
+        "reason": "No comments; current README has no matching entry. Later PR #120 already open; no confirmed reason.",
+        "next": "Review existing https://github.com/DasterProkio/awesome-ai-companion/pull/120 only."
+      }
+    },
+    {
+      "receipt": "https://github.com/AIAnytime/Awesome-MCP-Servers/pull/672",
+      "repository": "AIAnytime/Awesome-MCP-Servers",
+      "project": "DIYPets",
+      "title": "Add DIYPets to developer-tools",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/AIAnytime/Awesome-MCP-Servers/blob/main/README.md",
+        "sha": "aafe87b157708ab1337b991936420d446c980898",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets",
+          "https://shivammahajan.com/diypets/"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/ScoopInstaller/Extras/pull/19499",
+      "repository": "ScoopInstaller/Extras",
+      "project": "DIYPets",
+      "title": "diypets: Add version 0.4.1",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [
+        "R2091"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "eligibility_hold",
+        "evidence": "https://github.com/ScoopInstaller/Extras/pull/19499#issuecomment-7147509066",
+        "reason": "Maintainer cites 100 stars and/or 50 forks example for wide usage. Final automated checks passed per https://github.com/ScoopInstaller/Extras/pull/19499#issuecomment-7142987336.",
+        "next": "Use own/community bucket; no retry until eligibility supported."
+      }
+    },
+    {
+      "receipt": "https://github.com/AZProductions/awesome-egui/pull/2",
+      "repository": "AZProductions/awesome-egui",
+      "project": "DIYPets",
+      "title": "Add DIYPets to Programs",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/AZProductions/awesome-egui/blob/main/README.md",
+        "sha": "13a65f1d70fa3a34ec4fd06204a4680aea6358a8",
+        "destinations": [
+          "https://github.com/smresponsibilities/diypets"
+        ],
+        "note": "Current source listing verified."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/rust-lang/this-week-in-rust/pull/9055",
+      "repository": "rust-lang/this-week-in-rust",
+      "project": "DIYPets",
+      "title": "Add DIYPets v0.4.1 release to Project/Tooling Updates",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [
+        "R098"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "route_excluded",
+        "evidence": "https://github.com/rust-lang/this-week-in-rust/pull/9055#issuecomment-7181048378",
+        "reason": "No longer accepts project/tool announcements via PR.",
+        "next": "No retry; relevant weekly community thread only where appropriate."
+      }
+    },
+    {
+      "receipt": "https://github.com/microsoft/winget-pkgs/pull/487350",
+      "repository": "microsoft/winget-pkgs",
+      "project": "DIYPets",
+      "title": "New package: smresponsibilities.diypets version 0.4.2",
+      "submission_state": "merged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": {
+        "source": "https://github.com/microsoft/winget-pkgs/blob/master/manifests/s/smresponsibilities/diypets/0.4.2/smresponsibilities.diypets.locale.en-US.yaml",
+        "sha": "c3442cf848ed2a96e3f30aa63cf32358d25b9333",
+        "destinations": [
+          "https://shivammahajan.com",
+          "https://shivammahajan.com/diypets/"
+        ],
+        "note": "YAML metadata, not rendered link."
+      },
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "merged_source_present",
+      "closure_review": null
+    },
+    {
+      "receipt": "https://github.com/rust-unofficial/awesome-rust/pull/3096",
+      "repository": "rust-unofficial/awesome-rust",
+      "project": "DIYPets",
+      "title": "Add diypets",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [
+        "R1079"
+      ],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "eligibility_hold",
+        "evidence": "https://github.com/rust-unofficial/awesome-rust/pull/3096#issuecomment-7109247499",
+        "reason": "Minimum 50 stars or 2,000 crate downloads or equivalent public popularity metrics cited.",
+        "next": "No retry without threshold evidence."
+      }
+    },
+    {
+      "receipt": "https://github.com/punkpeye/awesome-mcp-servers/pull/20495",
+      "repository": "punkpeye/awesome-mcp-servers",
+      "project": "DIYPets",
+      "title": "Add diypets desktop mascot MCP server",
+      "submission_state": "closed_unmerged",
+      "register_candidate_ids": [],
+      "exact_receipt_already_in_register": [],
+      "default_branch_listing": null,
+      "raw_html_anchor_attributes": null,
+      "new_submission": false,
+      "new_acquisition": false,
+      "duplicate_guard": "Do not resubmit while open or merged; closed unmerged requires policy/reason review before any retry.",
+      "listing_outcome": "not_established",
+      "closure_review": {
+        "outcome": "superseded",
+        "evidence": "https://github.com/punkpeye/awesome-mcp-servers/pull/20495#issuecomment-7393470306",
+        "reason": "Author closed duplicate in favor of #21479 with corrected entry and Glama evaluation link.",
+        "next": "Track https://github.com/punkpeye/awesome-mcp-servers/pull/21479; no duplicate."
+      }
+    }
+  ]
+}
