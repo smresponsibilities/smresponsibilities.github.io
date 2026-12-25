@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 export const paths=['src/data/roster.json','src/data/me.json','src/data/dsa-stats.json','src/pages/projects/index.astro'];
 export const target='smresponsibilities/smresponsibilities';
-export const branch='feat/dex-optimized-review';
+export const branch='main';
 export const marker='.github/dex-sync/portfolio.json';
 export function makeSignal(files,sha){
  assert.match(sha,/^[a-f0-9]{40}$/);
@@ -48,7 +48,11 @@ async function main(){
  if(process.argv.includes('--check')){console.log(JSON.stringify({status:'validated',sourceCommit:sha,rosterCount:signal.rosterCount,fingerprint:signal.fingerprint}));return;}
  assert.equal(process.env.GITHUB_REPOSITORY,'smresponsibilities/smresponsibilities.github.io');
  assert.equal(process.env.GITHUB_REF,'refs/heads/main','Only approved main may send entries.');
- const result=await deliver(signal,{token:process.env.DEX_SYNC_TOKEN,force:process.argv.includes('--retry')});
+ const token=process.env.DEX_SYNC_TOKEN;
+ assert.ok(token,'Configure portfolio Actions secret DEX_SYNC_TOKEN.');
+ const receiver=await fetch('https://api.github.com/repos/'+target+'/contents/.github/workflows/dex-portfolio-sync.yml?ref=main',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+ assert.ok(receiver.ok,'Production Dex receiver is not installed or accessible; merge profile PR #7 before this sender migration (HTTP '+receiver.status+').');
+ const result=await deliver(signal,{token,force:process.argv.includes('--retry')});
  console.log(JSON.stringify({...result,sourceCommit:sha,rosterCount:signal.rosterCount}));
 }
 if(import.meta.url===pathToFileURL(process.argv[1]).href)await main();
