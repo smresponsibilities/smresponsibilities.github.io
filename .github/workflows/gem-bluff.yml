@@ -1,5 +1,7 @@
 name: Gem Bluff independent evidence
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'public/candy-elimination-game/**'

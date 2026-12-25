@@ -1,5 +1,7 @@
 name: Navigation browser matrix
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'src/components/SiteHeader.astro'

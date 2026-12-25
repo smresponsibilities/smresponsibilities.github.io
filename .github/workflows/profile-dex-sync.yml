@@ -10,13 +10,6 @@ on:
       - '.github/workflows/profile-dex-sync.yml'
   push:
     branches: [main]
-    paths:
-      - 'src/data/roster.json'
-      - 'src/data/me.json'
-      - 'src/data/dsa-stats.json'
-      - 'src/pages/projects/index.astro'
-      - 'scripts/sync-profile-dex*.mjs'
-      - '.github/workflows/profile-dex-sync.yml'
   workflow_dispatch:
 permissions:
   contents: read
