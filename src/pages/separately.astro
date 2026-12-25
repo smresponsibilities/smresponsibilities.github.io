@@ -1,45 +1,71 @@
 ---
 import EditorialShell from '../components/EditorialShell.astro';
+
+const canonical = 'https://shivammahajan.com/separately/';
+const source = 'https://github.com/smresponsibilities/separately';
+const description = 'Separately is a recipe-based profile launcher for desktop apps. Preview launch settings and check app support before using a second profile.';
 const structuredData = {
-  '@context': 'https://schema.org', '@graph': [
-  { '@type': 'SoftwareApplication', name: 'Separately',
-    url: 'https://shivammahajan.com/separately/',
-    description: 'Open-source, recipe-driven profile launcher to run the same desktop app twice with separate logins. In development: Linux launcher implemented, macOS and Windows launchers experimental, recipes untested.',
-    author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
-    codeRepository: 'https://github.com/smresponsibilities/separately',
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Linux (implemented); macOS, Windows (experimental)',
-    softwareVersion: '0.0.1', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': 'https://shivammahajan.com/#shivam-mahajan' }, isPartOf: { '@id': 'https://shivammahajan.com/#website' }, license: 'https://opensource.org/license/mit' },
-  { '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://shivammahajan.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Separately', item: 'https://shivammahajan.com/separately/' } ] } ] };
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'SoftwareApplication',
+      name: 'Separately',
+      url: canonical,
+      description,
+      author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
+      codeRepository: source,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Linux (launcher implemented); Windows and macOS (experimental)',
+      softwareVersion: '0.0.1',
+      inLanguage: 'en',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
+      isPartOf: { '@id': 'https://shivammahajan.com/#website' },
+      license: 'https://opensource.org/license/mit',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://shivammahajan.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Separately', item: canonical },
+      ],
+    },
+  ],
+};
 ---
-<EditorialShell title="Separately — Run the Same Desktop App Twice (Windows, Linux & macOS)" description="Run the same desktop app twice with separate logins and taskbar icons on Windows, Linux and macOS. Open-source, recipe-driven profile launcher." eyebrow="Desktop app cloner · in development" heading="Separately" intro="Run two accounts of the same desktop app at once — work and personal — each with its own login, profile directory and launcher icon. Open-source, recipe-driven, CLI-first. No account, no telemetry, no subscription." image="/separately/og.png" imageAlt="Separately — same app twice, separate logins" structuredData={structuredData}>
-  <p><strong>Status:</strong> v0.0.1 in development. Linux launcher implemented; macOS wrapper and Windows launcher experimental; all recipes currently <em>untested</em> on real installs. <a href="https://github.com/smresponsibilities/separately">Source on GitHub</a> (MIT). Install from source with <code>cargo install --path .</code></p>
-  <h2>The problem</h2>
-  <p>Desktop apps assume one user: single-instance locks refuse a second window, taskbar icons collide, OAuth redirects land in the wrong account, and config drifts between work and personal use. Separately launches the installed binary with an isolated profile directory described by an auditable YAML recipe — selective config linking where a recipe allows it, and explicit <em>unsupported</em> marking where isolation cannot work.</p>
-  <h2>CLI</h2>
-  <pre>separately list
-separately add cursor work --badge '#2563eb'
-separately run cursor work --dry-run
-separately run cursor work
-separately link cursor work --share extensions
-separately remove cursor work --purge</pre>
+<EditorialShell title="Separately — Desktop App Profiles from the Command Line" description={description} eyebrow="Desktop profile launcher · in development" heading="Separately" intro="Keep work and personal app settings in different profile directories where the app supports it. Separately is an open-source command-line project, not a guarantee of separate logins or taskbar icons." image="/separately/og.png" imageAlt="Separately project artwork" structuredData={structuredData}>
+  <p><strong>Status:</strong> v0.0.1 source in development. Read the <a href={source + '#status-v001-in-development'}>current compatibility notes</a> before installing from source. There is no supported installer advertised here.</p>
+
+  <h2>What a profile does</h2>
+  <p>A recipe describes how an installed app receives a different profile directory. Apps that ignore those arguments or only permit a single instance may not work. A different profile directory does not mean the OS will show a different taskbar or Dock icon.</p>
+
+  <h2>Check the launch before opening the app</h2>
+  <p>List the available recipes, create a disposable profile, then preview the launch. Creating a profile writes local configuration; the dry run does not start the app. Read the planned profile path and arguments before using a real account.</p>
+  <pre class="launch-commands"><code>{'separately list\nseparately add vscode work\nseparately run vscode work --dry-run'}</code></pre>
+  <p>See the <a href={source + '#install-from-source'}>source-install instructions</a> and <a href={source + '/blob/main/docs/testing.md'}>verification levels</a>. A successful preview is not proof that an app opened an independent login.</p>
+
   <h2>Per-OS status</h2>
-  <table><thead><tr><th>OS</th><th>Launcher</th><th>Status</th></tr></thead><tbody>
-  <tr><td>Linux</td><td>.desktop entry, unique StartupWMClass, badged icon, optional bubblewrap (--sandbox)</td><td>Implemented (recipes untested)</td></tr>
-  <tr><td>macOS</td><td>Wrapper .app bundle, distinct bundle id</td><td>Experimental / untested</td></tr>
-  <tr><td>Windows</td><td>.bat launcher script; taskbar AppUserModelID separation planned</td><td>Experimental / planned</td></tr>
+  <table><thead><tr><th scope="col">OS</th><th scope="col">Status in the source project</th></tr></thead><tbody>
+  <tr><th scope="row">Linux</th><td>Desktop launcher implemented. App support and taskbar grouping still need verification for the app and desktop in use.</td></tr>
+  <tr><th scope="row">macOS</th><td>Experimental app wrapper. No general promise of separate Dock icons.</td></tr>
+  <tr><th scope="row">Windows</th><td>Experimental launcher. Separate taskbar grouping is not a general compatibility claim.</td></tr>
   </tbody></table>
+
   <h2>Recipes</h2>
-  <table><thead><tr><th>App</th><th>Status</th></tr></thead><tbody>
-  <tr><td>Cursor</td><td>untested</td></tr>
-  <tr><td>VS Code</td><td>untested</td></tr>
-  <tr><td>Discord</td><td>untested</td></tr>
-  <tr><td>Claude Desktop</td><td>untested</td></tr>
-  <tr><td>Microsoft Teams</td><td>unsupported — single-instance lock; use built-in account switching</td></tr>
-  </tbody></table>
-  <p>App names are used nominatively to describe recipes; no affiliation with those apps.</p>
+  <p>The bundled recipes for VS Code, Cursor, Discord, Claude Desktop, Slack and Telegram are marked untested on real installs. Microsoft Teams is marked unsupported; use its built-in account switcher. These are third-party apps, not affiliated products.</p>
   <h2>Limits</h2>
-  <p>Not a security sandbox and not a browser wrapper. Apps that ignore profile arguments are marked unsupported rather than faked. A recipe only becomes <em>tested</em> after verification on a real install.</p>
+  <p>Separately is not a security sandbox. It does not make it safe to run untrusted software or claim compatibility on every operating system. Use the upstream testing notes to distinguish a dry-run, an automated fixture and an independently verified install.</p>
 </EditorialShell>
+
+<style>
+  .launch-commands {
+    max-inline-size: 100%;
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .launch-commands code {
+    font: inherit;
+  }
+</style>

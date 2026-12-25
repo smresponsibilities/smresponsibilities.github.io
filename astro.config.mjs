@@ -9,14 +9,16 @@ const hiringGuidePath = '/blog/best-backend-and-data-engineer-in-bengaluru/';
 
 // Recorded material page updates, never the current build timestamp.
 const materialUpdates = new Map([
+  ['/separately/', '2026-12-24'],
   ...[
     '/games/', '/tools/', '/postie/', '/productivity-caller-simulator/',
     '/candy-elimination-game/', '/water-pouring-game/',
     '/linkedin-business-card-animation/', '/wordle-simulator/', '/bouquet/',
     '/clickless/', '/clickless/install/', '/clickless/how-to-control-mouse-with-keyboard-on-windows/',
     '/clickless/warpd-alternative-for-windows/', '/clickless/mouseless-alternative/',
-    '/blog/candy-elimination-probability/', '/flight-sun-tracker/', '/projects/flight-sun-tracker/',
+    '/blog/candy-elimination-probability/', '/flight-sun-tracker/',
   ].map(route => [route, '2026-12-17']),
+  ['/projects/flight-sun-tracker/', '2026-12-24'],
 ]);
 
 // https://astro.build/config

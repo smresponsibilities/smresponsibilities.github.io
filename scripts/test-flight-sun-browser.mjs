@@ -51,6 +51,23 @@ try {
    await page.assertClean();
   }finally{await ctx.close();}
  }
+ const caseCtx=await browser.newContext({viewport:{width:390,height:844},timezoneId:'Asia/Kolkata',reducedMotion:'reduce'});
+ try{
+  // The case study uses the site's analytics shell; never contact third parties during this local flow.
+  await caseCtx.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+  const page=await caseCtx.newPage();
+  await page.goto(origin+'/projects/flight-sun-tracker/');
+  await page.getByRole('heading',{name:'One route, two different recommendations'}).waitFor();
+  const link=page.getByRole('link',{name:'Run both departures in the seat-side calculator'});
+  await link.focus(); await page.keyboard.press('Enter');
+  await page.waitForURL(origin+'/flight-sun-tracker/');
+  await expectPreset(page);
+  for(const [utc,outcome] of [['2024-06-21T08:00','Left side for shade'],['2024-06-21T17:00','Right side for shade']]){
+   await page.locator('#departure').fill(utc);
+   await page.getByRole('button',{name:'Calculate seat side'}).click();
+   assert.equal(await page.locator('#recommendation').textContent(),outcome);
+  }
+ }finally{await caseCtx.close();}
  const noJs=await browser.newContext({javaScriptEnabled:false});
  try{
   const page=await openApp(noJs);
@@ -60,7 +77,7 @@ try {
   assert.equal(await page.locator('#results').isVisible(),false);
   await page.assertClean();
  }finally{await noJs.close();}
- console.log(engine+': preview UI, sample, sun/shade, invalid route, UTC midnight, keyboard, three viewports, no-JS guide and network isolation passed.');
+ console.log(engine+': preview UI, sample, sun/shade, invalid route, UTC midnight, keyboard, three viewports, no-JS guide, case-study keyboard handoff, both published UTC examples and network isolation passed.');
  if(capture){
    assert.equal(engine,'chromium','Capture the reproducible asset in Chromium');
    const first=await makeCard(),second=await makeCard();

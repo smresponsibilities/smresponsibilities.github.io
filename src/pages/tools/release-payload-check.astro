@@ -1,0 +1,136 @@
+---
+import { createHash } from 'node:crypto';
+import EditorialShell from '../../components/EditorialShell.astro';
+import { comparePayloads, displayPayloadPath } from '../../utils/release-payload.mjs';
+
+const expected = 'package.json\npackage-lock.json\nsrc/main.mjs';
+const sample = [
+  ['package.json', '{"name":"fixture","type":"module"}\n'],
+  ['src/main.mjs', 'console.log("hello");\n'],
+].map(([name,contents]) => createHash('sha256').update(contents).digest('hex')+'  '+name).join('\n');
+const initial = comparePayloads(expected, sample, sample);
+const commandA = '(cd /tmp/extract-a && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > /tmp/a.sha256';
+const commandB = '(cd /tmp/extract-b && find . -type f -print0 | LC_ALL=C sort -z | xargs -0 -r sha256sum) > /tmp/b.sha256';
+const name = 'Release Payload Check';
+const url = 'https://shivammahajan.com/tools/release-payload-check/';
+const description = 'Compare two extracted payload manifests against a required-file list. Matching ZIPs can both omit a build input; test a clean source rebuild separately.';
+const structuredData = { '@context':'https://schema.org','@graph':[
+  { '@type':'WebApplication','@id':url+'#app',url,name,description,applicationCategory:'DeveloperApplication',operatingSystem:'Any',isAccessibleForFree:true,
+    offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},publisher:{'@id':'https://shivammahajan.com/#shivam-mahajan'},isPartOf:{'@id':'https://shivammahajan.com/#website'} },
+  { '@type':'BreadcrumbList',itemListElement:[['Home','https://shivammahajan.com/'],['Tools','https://shivammahajan.com/tools/'],[name,url]].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item})) },
+]};
+const groups = [
+  ['onlyA','Only in A'], ['onlyB','Only in B'], ['changed','Different file contents'],
+  ['missingA','Missing from A'], ['missingB','Missing from B'], ['extraA','Unexpected in A'], ['extraB','Unexpected in B'],
+] as const;
+---
+<EditorialShell title="Release Payload Check: Compare Build Manifests | SM’S DEX" {description}
+  heading="Check what your release actually contains" eyebrow="Tools / Release engineering"
+  intro="Two ZIPs can be byte-for-byte identical and both leave out the lockfile. Check file agreement and required inputs separately, then rebuild from an extraction that cannot see your checkout." {structuredData} disableAnalytics>
+  <a slot="actions" href="#worksheet">Compare manifests</a>
+  <section id="worksheet" aria-labelledby="worksheet-title">
+    <h2 id="worksheet-title">Compare two extracted payloads</h2>
+    <p>The example has two identical files in each manifest, but the required-file list also asks for <code>package-lock.json</code>. You can replace all three inputs. The worksheet does not upload or save them.</p>
+    <form id="payload-form" hidden>
+      <label for="expected">Required files</label>
+      <p id="expected-help">One relative path per line. Use your own release contract, not a list copied from either archive. Spaces at either end count; only empty lines are skipped. Each box accepts up to 65,536 characters; longer inputs are rejected, not clipped.</p>
+      <textarea id="expected" rows="3" aria-describedby="expected-help">{expected}</textarea>
+      <p id="manifest-help">Paste default GNU <code>sha256sum</code> output, up to 250 nonempty lines per box. Relative paths only. A leading <code>./</code> is ignored; spaces and letter case are kept. Escaped names, tagged output and duplicate paths are rejected. The command below skips symlinks. <a href="#generate">See how to generate a manifest</a>.</p>
+      <div class="manifests">
+        <label>Manifest A<textarea id="manifest-a" rows="4" aria-describedby="manifest-help">{sample}</textarea></label>
+        <label>Manifest B<textarea id="manifest-b" rows="4" aria-describedby="manifest-help">{sample}</textarea></label>
+      </div>
+      <button type="submit">Compare payloads</button>
+    </form>
+    <noscript><p>The worked result below is available without JavaScript. Enable it to try another pair.</p></noscript>
+    <p id="feedback" role="status"></p>
+    <div id="payload-result" aria-labelledby="result-title">
+      <h3 id="result-title">Worksheet result</h3>
+      <dl>
+        <div><dt>Payload agreement</dt><dd id="agreement">Match ({initial.sharedMatches} files)</dd></div>
+        <div><dt>Required-file check</dt><dd id="contract">Does not match: A and B</dd></div>
+      </dl>
+      <div id="differences">
+        {groups.map(([key,label]) => <div data-difference={key} hidden={!initial[key].length}>
+          <h4>{label}</h4>
+          <ul>{initial[key].map(path => <li><bdi>{displayPayloadPath(path)}</bdi></li>)}</ul>
+        </div>)}
+      </div>
+      <p>Paths in the results are quoted so spaces are visible. Only paths and checksums are compared. This is not evidence that a rebuild ran or that the ZIP bytes, permissions, ownership or signatures agree.</p>
+    </div>
+  </section>
+  <section aria-labelledby="rebuild"><h2 id="rebuild">Run three checks, not one</h2>
+    <ol>
+      <li><strong>Compare the outer archives.</strong> Make each ZIP independently, then compare the files themselves with <code>cmp -s A.zip B.zip</code> on Linux. That answers whether their bytes match. A timestamp or compression change can change those bytes without changing the extracted files.</li>
+      <li><strong>Check what was actually packed.</strong> Write the required-file list independently: source files, lockfiles, build scripts, generated inputs that cannot be regenerated from source, and any required notices. Check both missing and unexpected paths. This catches the lockfile problem even if the packager makes exactly the same ZIP twice.</li>
+      <li><strong>Rebuild from the source archive.</strong> Extract one original source archive into a fresh job with no checkout and no prior build output. Give it only the declared compiler or runtime, locked dependencies and the published build command. If dependencies need the network, describe that and pin what is fetched. Do not silently copy built files out of a checkout. Build the intended deliverables there, then compare them with artifacts built independently from the pinned revision. State which outputs must match and which container metadata, if any, is outside that claim.</li>
+    </ol>
+    <p>A checkout build is a useful control, not proof about the contents of a source archive. Reproducibility means recreating the specified artifacts from the declared source, environment and instructions; see the <a href="https://reproducible-builds.org/docs/definition/">Reproducible Builds definition</a>. GitHub’s <a href="https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives">source archive documentation</a> also distinguishes contents at a pinned commit from its generated compression settings.</p>
+  </section>
+  <section aria-labelledby="generate"><h2 id="generate">Generate the two file lists on Linux</h2>
+    <p>Use trusted archives extracted into fresh folders. Generate these lists before installing dependencies or building. Use each package root, not the parent folder containing an extra extraction directory. The Bash commands below need GNU tools and write manifests <em>outside</em> the extracted folders so the lists never hash themselves.</p>
+    <pre><code>{'set -euo pipefail\n' + commandA + '\n' + commandB}</code></pre>
+    <p>Paste the resulting <code>.sha256</code> files as text into the worksheet. These commands hash regular files only. Inspect executable modes, symbolic links and archive metadata separately if your package relies on them. This page opens no archives and receives no files.</p>
+    <p>For the separate step of checking a site after publication, use the <a href="/blog/astro-github-pages-seo-deploy-checks/">Astro deployment checklist</a>. <a href="/tools/">Back to all tools</a>.</p>
+  </section>
+</EditorialShell>
+<script>
+  import { comparePayloads, displayPayloadPath } from '../../utils/release-payload.mjs';
+  const form = document.querySelector<HTMLFormElement>('#payload-form')!;
+  const expected = document.querySelector<HTMLTextAreaElement>('#expected')!;
+  const a = document.querySelector<HTMLTextAreaElement>('#manifest-a')!;
+  const b = document.querySelector<HTMLTextAreaElement>('#manifest-b')!;
+  const result = document.querySelector<HTMLElement>('#payload-result')!;
+  const feedback = document.querySelector<HTMLElement>('#feedback')!;
+  const agreement = document.querySelector('#agreement')!;
+  const contract = document.querySelector('#contract')!;
+  const details = document.querySelectorAll<HTMLElement>('[data-difference]');
+  form.hidden = false;
+  form.addEventListener('input', () => { result.hidden = true; feedback.textContent = ''; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const report = comparePayloads(expected.value, a.value, b.value);
+      agreement.textContent = report.agrees ? 'Match (' + report.sharedMatches + ' files)' : 'Different (' + report.sharedMatches + ' files match)';
+      contract.textContent = report.completeA && report.completeB ? 'Complete in both' :
+        'Does not match: ' + (!report.completeA && !report.completeB ? 'A and B' : report.completeA ? 'B' : 'A');
+      for (const group of details) {
+        const key = group.dataset.difference as 'onlyA'|'onlyB'|'changed'|'missingA'|'missingB'|'extraA'|'extraB';
+        const values = report[key];
+        group.hidden = !values.length;
+        group.querySelector('ul')!.replaceChildren(...values.map(path => {
+          const li = document.createElement('li');
+          const name = document.createElement('bdi');
+          name.textContent = displayPayloadPath(path);
+          li.append(name);
+          return li;
+        }));
+      }
+      result.hidden = false;
+      feedback.textContent = 'Payloads: ' + agreement.textContent + '. Required-file check: ' + contract.textContent + '.';
+    } catch (error) {
+      result.hidden = true;
+      feedback.textContent = error instanceof Error ? error.message : 'Check the inputs and try again.';
+    }
+  });
+</script>
+<style>
+  section { line-height:1.65; }
+  section > p, ol { max-width:75ch; }
+  ol li+li { margin-top:1rem; }
+  form { padding:clamp(.85rem,3vw,1.5rem); background:var(--panel); border:2px solid var(--border); }
+  form:not([hidden]) { display:grid; gap:.65rem; }
+  form p { margin:.1rem 0; }
+  label { font-weight:700; }
+  textarea, button { font:inherit; }
+  textarea { box-sizing:border-box; width:100%; min-width:0; padding:.55rem .65rem; color:var(--ink); background:var(--bg); border:1px solid var(--dim); resize:vertical; overflow-wrap:anywhere; }
+  .manifests, dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .manifests label { display:grid; min-width:0; gap:.25rem; }
+  button { justify-self:start; margin-top:.4rem; padding:.65rem 1rem; color:#15150f; background:#ffd75e; border:2px solid #ffd75e; cursor:pointer; font-weight:700; }
+  :is(button,textarea):focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+  dl div { border-left:3px solid var(--time-accent,#ffd75e); padding-left:.75rem; }
+  dd { margin:0; font-size:clamp(1.05rem,3vw,1.475rem); }
+  #differences :global(li) { overflow-wrap:anywhere; white-space:break-spaces; }
+  pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:var(--panel); border:1px solid var(--border); }
+  @media(max-width:530px) { .manifests, dl { grid-template-columns:1fr; } }
+</style>
