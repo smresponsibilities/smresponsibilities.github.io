@@ -196,11 +196,12 @@ const structuredData = {
   }
   .metrics-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
     gap: 12px;
     margin-bottom: 30px;
   }
   .metric-pill {
+    min-width: 0;
     background: var(--surface, #141414);
     border: 1px solid var(--border, #222);
     border-radius: 6px;
@@ -208,6 +209,7 @@ const structuredData = {
     display: flex;
     flex-direction: column;
     gap: 4px;
+    overflow-wrap: anywhere;
   }
   .metric-label {
     font-size: 11px;
@@ -221,6 +223,8 @@ const structuredData = {
     color: var(--fg, #fff);
   }
   .table-container {
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
     margin: 20px 0;
   }
