@@ -124,7 +124,7 @@ test('living scene: actual Chromium renders, deterministic layers, animated expo
   await page.locator('#quick-close').click();await page.locator('#living-panel').screenshot({path:out+'/mobile-settings.png'});
   await page.setViewportSize({width:1200,height:1000});
   await page.evaluate(()=>{const p=document.getElementById('living-preset');p.value='romantic';p.dispatchEvent(new Event('change'));});
-  await page.locator('#share-bouquet').click();const shareURL=await page.locator('#share-url').inputValue();assert.ok(shareURL.includes('#bouquet='));
+  await page.locator('#share-bouquet').click();const shareURL=await page.locator('#share-url').inputValue();assert.match(shareURL,/#bouquet(?:-z)?=/,'share URL must contain a supported bouquet payload');
   const original=await config(),shared=await browser.newPage({reducedMotion:'reduce'});
   await shared.goto(shareURL);await shared.waitForFunction(()=>document.querySelector('#status').textContent==='Shared bouquet loaded.');
   assert.deepEqual(await shared.evaluate(()=>JSON.parse(document.querySelector('#bouquet').dataset.livingConfig)),original);await shared.close();
