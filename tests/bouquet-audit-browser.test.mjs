@@ -7,7 +7,7 @@ import {execFileSync} from 'node:child_process';
 import {chromium} from 'playwright-core';
 import {gunzipSync} from 'node:zlib';
 function decodeGiftLink(url){const hash=new URL(url).hash;if(hash.startsWith('#bouquet-z='))return JSON.parse(gunzipSync(Buffer.from(hash.slice(11),'base64url')).toString('utf8'));if(hash.startsWith('#bouquet='))return JSON.parse(decodeURIComponent(hash.slice(9)));throw Error('Unsupported bouquet share payload');}
-async function waitForGiftLink(page){await page.waitForFunction(()=>/^#bouquet(?:-z)?=/.test(new URL(document.querySelector('#share-url').value||location.href).hash),null,{timeout:15000});return page.locator('#share-url').inputValue();}
+async function waitForGiftLink(page){await page.waitForFunction(()=>{const field=document.querySelector('#share-url');if(!field?.value)return false;try{const url=new URL(field.value);return url.searchParams.get('view')==='gift'&&/^#bouquet(?:-z)?=/.test(url.hash);}catch{return false;}},null,{timeout:15000});return page.locator('#share-url').inputValue();}
 
 const baseline=process.env.BOUQUET_AUDIT_BASELINE==='1';
 const root=resolve(process.env.BOUQUET_AUDIT_ROOT||'public');
