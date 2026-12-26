@@ -8,13 +8,26 @@ const output = 'artifacts/developer-directories';
 await mkdir(output,{recursive:true});
 const browser = await chromium.launch({headless:true});
 try {
-  for (const [width,height] of [[390,844],[1440,900]]) {
+  for (const [width,height] of [[320,720],[390,844],[1440,900]]) {
     const context = await browser.newContext({viewport:{width,height},javaScriptEnabled:false,reducedMotion:'reduce'});
     await context.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
     const page = await context.newPage();
     const res = await page.goto(base+'/projects/developer-directories/');
     assert.equal(res.status(),200);
     assert.equal(await page.locator('main h1').textContent(),'Developer directories');
+    const canonical = page.locator('head link[rel="canonical"]');
+    assert.equal(await canonical.count(),1);
+    assert.equal(await canonical.getAttribute('href'),'https://shivammahajan.com/projects/developer-directories/');
+    const description = page.locator('head meta[name="description"]');
+    assert.equal(await description.count(),1);
+    const searchCopy = await description.getAttribute('content');
+    assert.ok(searchCopy && searchCopy.length <= 160);
+    const dataLinks = page.getByRole('navigation',{name:'Directory sections'});
+    const tools = dataLinks.getByRole('link',{name:'Tools and technical reference'});
+    await tools.focus();
+    await page.keyboard.press('Enter');
+    assert.equal(new URL(page.url()).hash,'#tools-and-reference');
+    assert.equal(await page.locator('#tools-and-reference .directory-item').count(),6);
     assert.equal(await page.locator('.directory-item').count(),12);
     const links = await page.locator('.directory-item h3 a').evaluateAll(els=>els.map(e=>e.href));
     assert.deepEqual(links,entries.map(e=>'https://github.com/smresponsibilities/'+e.repo));

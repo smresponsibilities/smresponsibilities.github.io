@@ -17,3 +17,11 @@ test('both groups include six entries and project index links to the directory p
   assert.equal(entries.filter(x => x.group === 'Tools and technical reference').length, 6);
   assert.ok(readFileSync(new URL('../src/pages/projects/index.astro', import.meta.url), 'utf8').includes('href="/projects/developer-directories/"'));
 });
+
+
+test('the directory hub keeps a concise static search description', () => {
+  const page = readFileSync(new URL('../src/pages/projects/developer-directories.astro', import.meta.url), 'utf8');
+  const description = /^\s*description="([^"]+)"\s*$/m.exec(page)?.[1];
+  assert.ok(description, 'the indexable page should have its own description');
+  assert.ok(description.length <= 160, `directory description is ${description.length} characters (maximum 160)`);
+});

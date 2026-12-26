@@ -6,11 +6,13 @@ on:
       - 'src/components/ProjectCard.astro'
       - 'src/styles/card-finishes.css'
       - 'src/data/projectCardVisuals.mjs'
+      - 'src/data/developer-directories.json'
       - 'src/pages/index.astro'
       - 'src/pages/projects/**'
       - 'public/projects/card-logos/**'
       - 'scripts/build-project-card-assets.mjs'
       - 'tests/project-card*'
+      - 'tests/developer-directories*'
       - '.github/workflows/project-card-acceptance.yml'
       - 'package*.json'
 permissions:
