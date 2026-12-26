@@ -229,23 +229,107 @@ class World {
         this.objs = this.objs.filter(o => !o.dead);
     }
 }
+// Portfolio landing controls. The game rules above are the upstream v0.0.2 engine.
 const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
 const input = document.getElementById('prompt'), status = document.getElementById('status');
-let world = new World(42), drag = null, last = performance.now(), acc = 0;
+const spawnButton = document.getElementById('spawn'), clearButton = document.getElementById('clear');
+let world = new World(42), drag = null, keyboardHeld = null, last = performance.now(), acc = 0;
 window.__nsty = { get world() { return world; }, step(n) { for (let i = 0; i < n; i++)
         world.step(); } };
-function spawn() { const v = input.value.trim(); if (!v)
-    return; world.requestSpawn(v); status.textContent = 'Queued ' + v; input.value = ''; }
-document.getElementById('spawn').addEventListener('click', spawn);
-input.addEventListener('keydown', e => { if (e.key === 'Enter')
-    spawn(); });
-document.getElementById('clear').addEventListener('click', () => { world = new World(42); status.textContent = 'Cleared'; });
-function pos(e) { const r = canvas.getBoundingClientRect(); return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height }; }
-canvas.addEventListener('pointerdown', e => { const p = pos(e); drag = [...world.objs].reverse().find(o => Math.hypot(o.x - p.x, o.y - p.y) < o.r + 8); if (drag)
-    canvas.setPointerCapture(e.pointerId); });
-canvas.addEventListener('pointermove', e => { if (!drag)
-    return; const p = pos(e); drag.vx = (p.x - drag.x) * 8; drag.vy = (p.y - drag.y) * 8; drag.x = p.x; drag.y = p.y; drag.moved = true; });
-canvas.addEventListener('pointerup', () => drag = null);
+function spawn() {
+    const value = input.value.trim();
+    if (!value) return;
+    world.requestSpawn(value);
+    status.textContent = 'Queued ' + value;
+    input.value = '';
+}
+function releaseKeyboard() {
+    if (!keyboardHeld) return;
+    status.textContent = 'Released ' + keyboardHeld.label + '.';
+    keyboardHeld = null;
+}
+function bindKeyboard(body) {
+    keyboardHeld = body ?? null;
+    status.textContent = body ? 'Holding ' + body.label + '.' : 'Spawn an object first.';
+}
+function releasePointer(pointerId) {
+    if (drag?.id !== pointerId) return;
+    drag = null;
+    if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId);
+}
+function pos(event) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+        x: (event.clientX - rect.left - canvas.clientLeft) * canvas.width / canvas.clientWidth,
+        y: (event.clientY - rect.top - canvas.clientTop) * canvas.height / canvas.clientHeight,
+    };
+}
+const offsets = new Map([['ArrowLeft', [-12, 0]], ['ArrowRight', [12, 0]],
+    ['ArrowUp', [0, -12]], ['ArrowDown', [0, 12]]]);
+
+if (ctx) {
+    spawnButton.addEventListener('click', spawn);
+    input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.isComposing) spawn(); });
+    clearButton.addEventListener('click', () => {
+        if (drag) releasePointer(drag.id);
+        keyboardHeld = null;
+        world = new World(42);
+        status.textContent = 'Cleared.';
+    });
+    canvas.addEventListener('pointerdown', event => {
+        if (drag || event.button !== 0) return;
+        const point = pos(event);
+        const body = [...world.objs].reverse().find(o => Math.hypot(o.x - point.x, o.y - point.y) < o.r + 8);
+        if (!body) return;
+        releaseKeyboard();
+        canvas.setPointerCapture(event.pointerId);
+        drag = { id: event.pointerId, body };
+    });
+    canvas.addEventListener('pointermove', event => {
+        if (drag?.id !== event.pointerId) return;
+        const point = pos(event), body = drag.body;
+        body.vx = (point.x - body.x) * 8;
+        body.vy = (point.y - body.y) * 8;
+        body.x = point.x;
+        body.y = point.y;
+        body.moved = true;
+    });
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
+        canvas.addEventListener(event, pointer => releasePointer(pointer.pointerId));
+
+    canvas.addEventListener('keydown', event => {
+        if (drag || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+        if (keyboardHeld && !world.objs.includes(keyboardHeld)) releaseKeyboard();
+        if (event.key === ' ' || event.key === 'Enter') {
+            event.preventDefault();
+            if (!event.repeat) {
+                if (keyboardHeld) releaseKeyboard();
+                else bindKeyboard(world.objs.at(-1));
+            }
+        } else if (keyboardHeld && event.key === 'Escape') {
+            event.preventDefault();
+            releaseKeyboard();
+        } else if (keyboardHeld && (event.key === 'PageUp' || event.key === 'PageDown')) {
+            event.preventDefault();
+            const index = world.objs.indexOf(keyboardHeld), count = world.objs.length;
+            const direction = event.key === 'PageUp' ? -1 : 1;
+            bindKeyboard(world.objs[(index + direction + count) % count]);
+        } else if (keyboardHeld && offsets.has(event.key)) {
+            event.preventDefault();
+            const [dx, dy] = offsets.get(event.key);
+            const body = keyboardHeld;
+            body.x = Math.min(canvas.width - body.r, Math.max(body.r, body.x + dx));
+            body.y = Math.min(canvas.height - body.r, Math.max(body.r, body.y + dy));
+            body.vx = body.vy = 0;
+            body.moved = true;
+        }
+    });
+    canvas.addEventListener('blur', releaseKeyboard);
+    input.disabled = spawnButton.disabled = clearButton.disabled = false;
+    status.textContent = 'Ready to play.';
+} else {
+    status.textContent = 'This browser could not open the canvas. The word list below is still available.';
+}
 function frame(now) {
     acc += Math.min(100, now - last);
     last = now;
@@ -261,7 +345,8 @@ function frame(now) {
         ctx.arc(o.x, o.y, o.r, 0, 7);
         ctx.fillStyle = o.burning > 0 ? '#ffb347' : o.unknown ? '#d8b4fe' : '#fff';
         ctx.fill();
-        ctx.strokeStyle = '#333';
+        ctx.strokeStyle = keyboardHeld === o ? '#1449a5' : '#333';
+        ctx.lineWidth = keyboardHeld === o ? 3 : 1;
         ctx.stroke();
         ctx.font = `${Math.max(18, o.r)}px serif`;
         ctx.textAlign = 'center';
@@ -273,4 +358,4 @@ function frame(now) {
     }
     requestAnimationFrame(frame);
 }
-requestAnimationFrame(frame);
+if (ctx) requestAnimationFrame(frame);

@@ -13,11 +13,15 @@ const structuredData = {
     { '@type': 'ListItem', position: 2, name: 'No Such Thing Yet', item: 'https://shivammahajan.com/no-such-thing-yet/' } ] } ] };
 ---
 <EditorialShell title="No Such Thing Yet — Type-to-Spawn Physics Sandbox" description="Type a noun and an adjective to spawn deterministic physics objects in your browser. Open-source word sandbox — no download, no sign-up, no runtime AI APIs." eyebrow="Browser physics sandbox game" heading="No Such Thing Yet" intro="Words turn into objects. Type a noun and an adjective — giant anvil, flaming balloon, tiny chai — and spawn objects by typing. Play in browser, no download, no sign-up." structuredData={structuredData}>
-  <p><label>Prompt <input id="prompt" placeholder="giant anvil"></label> <button id="spawn" type="button">Spawn</button> <button id="clear" type="button">Clear</button></p>
-  <p id="status" role="status"></p>
-  <canvas id="game" width="800" height="450" style="max-width:100%;border:1px solid #999;touch-action:none"></canvas>
+  <p><label>Prompt <input id="prompt" placeholder="giant anvil" disabled></label> <button id="spawn" type="button" disabled>Spawn</button> <button id="clear" type="button" disabled>Clear</button></p>
+  <p id="sandbox-controls">Drag with a mouse or touch. With the play area focused, use Space to pick up an object, arrows to move it, and Page Up or Page Down to switch objects. Press Escape to release, or Tab to leave.</p>
+  <p id="status" role="status">The sandbox starts when its local script loads.</p>
+  <noscript><p>Enable JavaScript to play. The word list and rules below are still available.</p></noscript>
+  <canvas id="game" width="800" height="450" tabindex="0" role="group" aria-label="Physics play area" aria-describedby="sandbox-controls" style="display:block;box-sizing:border-box;max-width:100%;height:auto;border:1px solid #999;touch-action:none">
+    The physics play area requires a browser with canvas support.
+  </canvas>
   <h2>How it works</h2>
-  <p>A noun and adjective game: adjectives mutate size, mass, buoyancy and flammability for real. Drag and throw objects with mouse or touch. Deterministic physics sandbox — seeded RNG and fixed timestep, same seed and inputs give the same result. Unknown words spawn a procedural fallback object labelled unknown. Runs locally in your browser, no runtime AI APIs.</p>
+  <p>A noun and adjective game: adjectives mutate size, mass, buoyancy and flammability for real. Drag and throw objects with a mouse or touch, or move them with the keyboard. Deterministic physics sandbox — seeded RNG and fixed timestep, same seed and inputs give the same result. Unknown words spawn a procedural fallback object labelled unknown. Runs locally in your browser, no runtime AI APIs.</p>
   <p>Objects act on each other: a <strong>fan</strong> blows air in a cone to its right, <strong>ice</strong> melts to water near heat, <strong>rain</strong> puts out burning objects below it, a <strong>rope</strong> pulls on nearby objects like linked segments, and <strong>cat</strong> and <strong>duck</strong> hop when idle and run from fire. Gravity, wind, air density, oxygen and ambient temperature live in a <code>WorldConfig</code> that defaults to Earth (gravity 900, 20°C, oxygen 1.0). All 20 starter objects use namespaced <code>core.*</code> IDs.</p>
   <h2>Supported words</h2>
   <table><thead><tr><th>Word</th><th>Traits</th><th>Example prompt</th></tr></thead><tbody><tr><td>wood</td><td>flammable</td><td>giant wood</td></tr>
