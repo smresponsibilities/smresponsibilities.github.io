@@ -92,6 +92,24 @@ test('portfolio browser audit: screenshots, overflow, navigation, timings and re
   assert.ok(layout.links>0,'homepage has no links');
   assert.ok(layout.documentWidth<=layout.viewport+2,'homepage horizontal overflow at '+width+': '+layout.documentWidth);
   results.push({engine,width,loadWallMs:Math.round(performance.now()-started),...layout});
+  if([320,390,1280].includes(width)){
+   await page.getByRole('link',{name:'Separately — desktop app profiles',exact:true}).focus();
+   const opened=page.waitForResponse(r=>r.url()===origin+'/separately/'&&r.request().isNavigationRequest());
+   await page.keyboard.press('Enter');
+   assert.equal((await opened).status(),200,'Separately landing page opens from the keyboard');
+   const release=page.getByRole('link',{name:'View the v0.3.0 release',exact:true});
+   await release.waitFor({state:'visible'});
+   assert.equal(await release.getAttribute('href'),'https://github.com/smresponsibilities/separately/releases/tag/v0.3.0');
+   const sums=page.getByRole('link',{name:'Download SHA256SUMS.txt',exact:true});
+   await release.focus();
+   await page.keyboard.press('Tab');
+   assert.equal(await sums.evaluate(e=>document.activeElement===e),true,'checksums follow release in keyboard order');
+   await page.getByText(/Windows ZIP is unsigned/).waitFor({state:'visible'});
+   const dimensions=await page.evaluate(()=>({documentWidth:document.documentElement.scrollWidth,viewport:innerWidth}));
+   assert.ok(dimensions.documentWidth<=dimensions.viewport+2,'Separately has page-level overflow at '+width+': '+dimensions.documentWidth);
+   results.push({engine,width,route:'/separately/',...dimensions,keyboardReleaseAndChecksums:true});
+   await page.goto(origin+'/',{waitUntil:'load'});
+  }
   if(width===390){
    const imageAudit=await evidenceScreenshot(page,out+'/'+engine+'-home-390-lazy-loaded.png','/lazy',width,results);
    results.push({engine,width,imageAudit});

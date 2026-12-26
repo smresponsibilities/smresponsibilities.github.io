@@ -3,6 +3,9 @@ import EditorialShell from '../components/EditorialShell.astro';
 
 const canonical = 'https://shivammahajan.com/separately/';
 const source = 'https://github.com/smresponsibilities/separately';
+const releaseVersion = '0.3.0';
+const release = `${source}/releases/tag/v${releaseVersion}`;
+const checksums = `${source}/releases/download/v${releaseVersion}/SHA256SUMS.txt`;
 const description = 'Separately is a recipe-based profile launcher for desktop apps. Preview launch settings and check app support before using a second profile.';
 const structuredData = {
   '@context': 'https://schema.org',
@@ -15,8 +18,8 @@ const structuredData = {
       author: { '@id': 'https://shivammahajan.com/#shivam-mahajan' },
       codeRepository: source,
       applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Linux (launcher implemented); Windows and macOS (experimental)',
-      softwareVersion: '0.0.1',
+      operatingSystem: 'Windows x64, Linux x64, macOS (Apple silicon and Intel)',
+      softwareVersion: releaseVersion,
       inLanguage: 'en',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -34,26 +37,29 @@ const structuredData = {
   ],
 };
 ---
-<EditorialShell title="Separately — Desktop App Profiles from the Command Line" description={description} eyebrow="Desktop profile launcher · in development" heading="Separately" intro="Keep work and personal app settings in different profile directories where the app supports it. Separately is an open-source command-line project, not a guarantee of separate logins or taskbar icons." image="/separately/og.png" imageAlt="Separately project artwork" structuredData={structuredData}>
-  <p><strong>Status:</strong> v0.0.1 source in development. Read the <a href={source + '#status-v001-in-development'}>current compatibility notes</a> before installing from source. There is no supported installer advertised here.</p>
+<EditorialShell title="Separately — Desktop App Profiles from the Command Line" description={description} eyebrow="Desktop profile launcher · open source" heading="Separately" intro="Keep work and personal app settings in different profile directories where the app supports it. Separately is an open-source command-line project, not a guarantee of separate logins or taskbar icons." image="/separately/og.png" imageAlt="Separately project artwork" structuredData={structuredData}>
+  <a slot="actions" href={release}>View the v{releaseVersion} release</a>
+  <a slot="actions" href={checksums}>Download SHA256SUMS.txt</a>
+  <p><strong>Before downloading:</strong> The v{releaseVersion} Windows ZIP is unsigned and may trigger a SmartScreen warning. Use the published checksums to verify the download; a checksum does not sign the application.</p>
 
   <h2>What a profile does</h2>
   <p>A recipe describes how an installed app receives a different profile directory. Apps that ignore those arguments or only permit a single instance may not work. A different profile directory does not mean the OS will show a different taskbar or Dock icon.</p>
 
   <h2>Check the launch before opening the app</h2>
-  <p>List the available recipes, create a disposable profile, then preview the launch. Creating a profile writes local configuration; the dry run does not start the app. Read the planned profile path and arguments before using a real account.</p>
-  <pre class="launch-commands"><code>{'separately list\nseparately add vscode work\nseparately run vscode work --dry-run'}</code></pre>
+  <p>For VS Code, start with a standard (not portable) install in a shell without VSCODE_APPDATA, VSCODE_PORTABLE, or VSCODE_DEV overrides. Use a new disposable profile name. Adding the profile writes local configuration; the dry run prints the planned launch without starting the app.</p>
+  <pre class="launch-commands"><code>{'separately list\nseparately add vscode example-work\nseparately run vscode example-work --dry-run'}</code></pre>
   <p>See the <a href={source + '#install-from-source'}>source-install instructions</a> and <a href={source + '/blob/main/docs/testing.md'}>verification levels</a>. A successful preview is not proof that an app opened an independent login.</p>
 
-  <h2>Per-OS status</h2>
-  <table><thead><tr><th scope="col">OS</th><th scope="col">Status in the source project</th></tr></thead><tbody>
-  <tr><th scope="row">Linux</th><td>Desktop launcher implemented. App support and taskbar grouping still need verification for the app and desktop in use.</td></tr>
-  <tr><th scope="row">macOS</th><td>Experimental app wrapper. No general promise of separate Dock icons.</td></tr>
-  <tr><th scope="row">Windows</th><td>Experimental launcher. Separate taskbar grouping is not a general compatibility claim.</td></tr>
+  <h2>Downloads and launch evidence</h2>
+  <table><thead><tr><th scope="col">Platform</th><th scope="col">v{releaseVersion} package and limits</th></tr></thead><tbody>
+  <tr><th scope="row">Windows</th><td>x64 ZIP. The hosted VS Code test observed distinct window identities; physical taskbar pinning is not verified.</td></tr>
+  <tr><th scope="row">Linux</th><td>x64 DEB or TAR.GZ. VS Code opened two profiles in the hosted X11 test, but the windows shared a taskbar class.</td></tr>
+  <tr><th scope="row">macOS</th><td>TAR.GZ for Apple silicon and Intel. Hosted VS Code tests exercised profiles and wrapper apps; Dock grouping was not measured.</td></tr>
   </tbody></table>
+  <p>See the <a href={source + '/blob/main/docs/verification/vscode.md'}>recorded VS Code 1.151.1 results</a>. An available package, a hosted test, and a real desktop sign-in are different things.</p>
 
   <h2>Recipes</h2>
-  <p>The bundled recipes for VS Code, Cursor, Discord, Claude Desktop, Slack and Telegram are marked untested on real installs. Microsoft Teams is marked unsupported; use its built-in account switcher. These are third-party apps, not affiliated products.</p>
+  <p>VS Code has recorded real-app CI. The other bundled recipes, including Cursor, Discord, Claude Desktop, Slack and Telegram, are untested. Microsoft Teams is marked unsupported; use its built-in account switcher. These are third-party apps, not affiliated products.</p>
   <h2>Limits</h2>
   <p>Separately is not a security sandbox. It does not make it safe to run untrusted software or claim compatibility on every operating system. Use the upstream testing notes to distinguish a dry-run, an automated fixture and an independently verified install.</p>
 </EditorialShell>
