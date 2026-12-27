@@ -29,7 +29,7 @@ jobs:
           PY
           node --check /tmp/insights-dashboard.js
           python3 -m unittest discover -s tests -p 'test_*insights*.py' -v
-          node --test tests/test_insights_dashboard.mjs
+          node --test tests/test_insights_dashboard.mjs tests/test_insights_growth_audit.mjs
       - name: Check secret configured
         env:
           INSIGHTS_TRAFFIC_TOKEN: ${{ secrets.INSIGHTS_TRAFFIC_TOKEN }}
