@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { portfolioPerson, portfolioProfiles } from '../src/data/portfolio-person.mjs';
 import path from 'node:path';
+import { createCrawlGraph } from '../src/utils/seo-crawlability.mjs';
 
 const distDir = path.resolve('dist');
 
@@ -36,10 +37,8 @@ function extractDescription(html) {
   return m ? m[1] : null;
 }
 
-const linkRegex = /href=["'](\/[^"'#? ]*)["']/g;
 
 const pagesByRoute = new Map();
-const inlinks = new Map();
 
 for (const file of htmlFiles) {
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
@@ -49,7 +48,6 @@ for (const file of htmlFiles) {
 
   const html = fs.readFileSync(file, 'utf8');
   pagesByRoute.set(route, { file, html, rel });
-  if (!inlinks.has(route)) inlinks.set(route, new Set());
 }
 
 // 1. Audit Meta Descriptions
@@ -76,46 +74,8 @@ for (const [route, { file, html }] of pagesByRoute.entries()) {
   }
 }
 
-// 2. Audit Internal Inlinks (Orphan Detection)
-// Build directed graph of internal links
-for (const [route, { html }] of pagesByRoute.entries()) {
-  let match;
-  linkRegex.lastIndex = 0;
-  while ((match = linkRegex.exec(html)) !== null) {
-    let target = match[1];
-    if (target.endsWith('.pdf') || target.endsWith('.png') || target.endsWith('.svg') || target.endsWith('.xml') || target.endsWith('.ico')) {
-      continue;
-    }
-    if (!target.endsWith('/') && !path.extname(target)) target += '/';
-    if (inlinks.has(target)) {
-      inlinks.get(target).add(route);
-    }
-  }
-}
-
-// Crawl reachable pages from root '/'
-const visited = new Set(['/']);
-const queue = ['/'];
-
-while (queue.length > 0) {
-  const curr = queue.shift();
-  const pageObj = pagesByRoute.get(curr);
-  if (!pageObj) continue;
-
-  let match;
-  linkRegex.lastIndex = 0;
-  while ((match = linkRegex.exec(pageObj.html)) !== null) {
-    let target = match[1];
-    if (target.endsWith('.pdf') || target.endsWith('.png') || target.endsWith('.svg') || target.endsWith('.xml') || target.endsWith('.ico')) {
-      continue;
-    }
-    if (!target.endsWith('/') && !path.extname(target)) target += '/';
-    if (pagesByRoute.has(target) && !visited.has(target)) {
-      visited.add(target);
-      queue.push(target);
-    }
-  }
-}
+// 2. Audit static anchor reachability, not arbitrary href-like markup.
+const { reachable: visited, inbound } = createCrawlGraph(pagesByRoute, 'https://shivammahajan.com');
 
 // 3. Audit Sitemap URLs
 const sitemapPath = path.join(distDir, 'sitemap-0.xml');
@@ -236,10 +196,10 @@ const clicklessRoutes = ['/clickless/', '/clickless/install/', '/clickless/warpd
 for (const route of clicklessRoutes) {
   const html = pagesByRoute.get(route)?.html ?? '';
   const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
-  const sources = [...pagesByRoute].filter(([source, page]) => source !== route && [...page.html.matchAll(/<a\b[^>]*\bhref=["']([^"']+)["']/gi)].some(([, href]) => href.split(/[?#]/)[0] === route));
-  if (canonical !== 'https://shivammahajan.com' + route || /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html) || sources.length < 2 || !fs.existsSync(sitemapPath) || !fs.readFileSync(sitemapPath, 'utf8').includes('<loc>https://shivammahajan.com' + route + '</loc>')) {
+  const sources = inbound.get(route) ?? new Set();
+  if (canonical !== 'https://shivammahajan.com' + route || /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html) || sources.size < 2 || !fs.existsSync(sitemapPath) || !fs.readFileSync(sitemapPath, 'utf8').includes('<loc>https://shivammahajan.com' + route + '</loc>')) {
     hasErrors = true;
-    console.error('Clickless canonical, indexability, sitemap or inbound-link check failed:', route, sources.length);
+    console.error('Clickless canonical, indexability, sitemap or inbound-link check failed:', route, sources.size);
   }
 }
 
@@ -402,7 +362,7 @@ for (const [route, { html }] of pagesByRoute) {
 for (const route of clicklessRoutes) {
   const html = pagesByRoute.get(route)?.html ?? '';
   const canonical = canonicalOf(html), robots = metaContent(html, 'robots');
-  const referringPages = inlinks.get(route) ?? new Set();
+  const referringPages = inbound.get(route) ?? new Set();
   const count = sitemapLocsAudit.filter(loc => loc === 'https://shivammahajan.com' + route).length;
   if (!html || canonical !== 'https://shivammahajan.com' + route ||
       !/index\s*,\s*follow/i.test(robots) || count !== 1 || referringPages.size < 2) {
