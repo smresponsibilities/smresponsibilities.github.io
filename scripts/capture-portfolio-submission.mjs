@@ -1,5 +1,5 @@
 import { chromium } from 'playwright-core';
-import { mkdir, stat, writeFile } from 'node:fs/promises';
+import { mkdir, stat, writeFile, copyFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const url = process.env.PORTFOLIO_URL || 'https://shivammahajan.com/';
@@ -57,6 +57,8 @@ try {
     if (!eligible.length) throw new Error('No fully visible ' + kind + ' candidate. See captures and metrics.');
     winners[kind] = eligible[0];
   }
+  await copyFile(winners.directory.file, join(output, 'awesome-dev-portfolios-1900x900.png'));
+  await copyFile(winners.social.file, join(output, 'social-preview-1200x630.png'));
   await writeFile(join(output, 'framing-results.json'), JSON.stringify({ winners, candidates: results }, null, 2));
   console.log('WINNERS', JSON.stringify(winners));
 } finally { await browser.close(); }
