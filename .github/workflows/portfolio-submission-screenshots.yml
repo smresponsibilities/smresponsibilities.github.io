@@ -30,6 +30,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: portfolio-screenshots
-          path: artifacts/portfolio/*.png
+          path: artifacts/portfolio/
           if-no-files-found: error
           retention-days: 90
