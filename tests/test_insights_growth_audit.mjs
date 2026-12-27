@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const html=readFileSync(new URL('../public/insights/growth-audit.html',import.meta.url),'utf8');
+const dashboard=readFileSync(new URL('../public/insights/index.html',import.meta.url),'utf8');
+test('growth audit is discoverable from existing insights',()=>assert.match(dashboard,/href="\/insights\/growth-audit.html"/));
+test('growth audit uses public snapshot, not secrets or live authenticated API',()=>{assert.match(html,/fetch\('\.\/traffic.json'/);assert.doesNotMatch(html,/api.github.com|Authorization:|INSIGHTS_TRAFFIC_TOKEN/);});
+test('growth audit shows traffic, daily stars, discovery, adoption and engineering',()=>{for(const id of ['daily','stars','projects','sources','adoption','engineering','coverage'])assert.match(html,new RegExp('id="'+id+'"'));});
+test('missing buckets are not displayed as zero and release path uniques are qualified',()=>{assert.match(html,/vc\?fmt\(v\):'—'/);assert.match(html,/may count the same visitor repeatedly/);});
+test('HTML script has valid JavaScript syntax',async()=>{const {Script}=await import('node:vm');const script=html.split('<script>')[1]?.split('</script>')[0];assert.ok(script);assert.doesNotThrow(()=>new Script(script));});
