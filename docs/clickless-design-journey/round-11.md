@@ -28,7 +28,7 @@ The composed routes were rendered in the chat browser at desktop 1280 and phone 
 - The review toolbar's select was allowed to shrink at 320 px so no study overflows horizontally; this was found by the browser test at 320 px and fixed in the toolbar.
 - A single document `<h1>` now names the review page; each study's display title is an `<h2 class="study-title">`. The raw HTML therefore satisfies the site-wide one-H1 audit while each rendered study keeps its own named section. The page carries canonical, description, Open Graph and Twitter metadata, and the audit suite treats this noindex review route as non-indexable.
 - The on-screen keypad deduplicates column keys that are also row keys, fixing the duplicate `[data-key="a"]` failure caught by the browser test in Firefox.
-- `tests/clickless-round-11.browser.mjs` is wired into `.github/workflows/clickless-lab.yml` for Chromium, Firefox and WebKit; CI is the authoritative record for the automated pass/fail and uploaded screenshots.
+- `tests/clickless-round-11.browser.mjs` is wired into `.github/workflows/clickless-lab.yml` for Chromium, Firefox and WebKit; CI is the authoritative record for the automated pass/fail and uploaded screenshots. After the 320 px toolbar fix and keypad de-duplication, that step passed in all three browsers on this branch.
 
 ## Behavior contract
 

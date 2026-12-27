@@ -40,7 +40,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 .study-switcher label{display:flex;min-width:0}
 .study-switcher button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #4d6266;border-radius:6px;background:transparent;color:#fff;font-size:16px;line-height:1}
 .study-switcher button:hover{background:#c8f169;border-color:#c8f169;color:#0b1114}
-.study-switcher select{width:min(27vw,236px);min-width:0;min-height:32px;padding:5px 24px 5px 8px;border:1px solid #4d6266;border-radius:6px;background:#0f191c;color:#fff;font:600 11px var(--ui)}
+.study-switcher select{width:min(29vw,282px);min-width:0;min-height:32px;padding:5px 24px 5px 8px;border:1px solid #4d6266;border-radius:6px;background:#0f191c;color:#fff;font:600 11px var(--ui)}
 .study-switcher-note{padding-inline:4px;color:#aabcb8;font:9px var(--mono);white-space:nowrap}
 
 /* Shared study base */
