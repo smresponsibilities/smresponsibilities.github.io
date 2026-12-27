@@ -63,6 +63,8 @@ const indexableHtmlFiles = publicHtmlFiles.filter(file => {
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
   // Internal insights dashboard is deliberately noindex, not a public search landing page.
   if (rel === 'insights/index.html' || isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  // Round 11 is an unlinked, noindex design review route.
+  if (rel === 'clickless/round-11.html') return false;
   const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
   return !day || milestoneDays.has(Number(day[1]));
 });
