@@ -62,7 +62,7 @@ const indexableHtmlFiles = publicHtmlFiles.filter(file => {
   if (hiringVariantFiles.has(file)) return false;
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
   // Internal insights dashboard is deliberately noindex, not a public search landing page.
-  if (rel === 'insights/index.html' || isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
+  if (rel === 'insights/index.html' || rel === 'insights/growth-audit.html' || isMonthlyArchive(rel) || rel === 'blog/best-backend-and-data-engineer-in-bengaluru/index.html') return false;
   const day = rel.match(/^blog\/day-(\d+)\/index\.html$/);
   return !day || milestoneDays.has(Number(day[1]));
 });
@@ -88,6 +88,13 @@ test('Internal insights dashboard stays noindex and outside the sitemap', () => 
     assert.match(html, /<meta[^>]*name=["']robots["'][^>]*noindex/i);
   }
   assert.ok(!sitemap.includes('<loc>https://shivammahajan.com/insights/</loc>'));
+  const growthAudit = path.join(distDir, 'insights', 'growth-audit.html');
+  assert.ok(fs.existsSync(growthAudit), 'The linked growth audit dashboard must ship.');
+  const html = fs.readFileSync(growthAudit, 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex, follow">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/shivammahajan\.com\/insights\/growth-audit\.html">/);
+  assert.match(html, /<main[^>]*>[\s\S]+<\/main>/);
+  assert.ok(!sitemap.includes('https://shivammahajan.com/insights/growth-audit'));
 });
 
 test('Monthly archives remain browsable but noindex and absent from the sitemap', () => {

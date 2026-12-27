@@ -30,3 +30,10 @@
 ## Boundaries
 
 This file and the JSON endpoint are publicly readable and do not require authentication. They provide no tool execution, repository write access, secret analytics, or private GitHub data. Do not present them as an MCP endpoint. An actual remote MCP service would require a separately deployed server, transport, access controls, and operations.
+
+## Growth Audit fields
+
+- Open the linked Growth Audit for the repository/window controls. GitHub views and clones remain unclassified. Workflow activity is a separate automation measure.
+- Per-repository github_activity.windows uses complete UTC dates and independently classifies observed role accounts; cells can be withheld, partial or unavailable. The deduplicated row is across the measured roles only. Do not add the roles together.
+- release_asset_intervals holds exact observation time pairs and null on gaps, counter resets, or changed release-asset membership. package_daily_downloads is the separate dated crates.io report where DIYPets identity is verified. Neither measures installs.
+- website_reports is optional. Its dates and coverage are provider specific: GA4 property-local date and Search Console finalized Web Pacific dates. It contains no terms, browsing history, tracking identifiers or credentials. An absent report is not a zero. Do not derive a funnel across these providers.
