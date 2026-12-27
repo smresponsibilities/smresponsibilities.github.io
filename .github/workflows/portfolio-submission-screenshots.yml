@@ -1,0 +1,35 @@
+name: Portfolio submission screenshots
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/portfolio-submission-screenshots.yml'
+      - 'scripts/capture-portfolio-submission.mjs'
+  schedule:
+    - cron: '19 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Capture real production portfolio at exact submission dimensions
+        env:
+          CHROMIUM_PATH: /usr/bin/google-chrome
+          PORTFOLIO_URL: https://shivammahajan.com/
+          SCREENSHOT_DIR: artifacts/portfolio
+        run: node scripts/capture-portfolio-submission.mjs
+      - name: Upload screenshots for directory submission and social-preview review
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-screenshots
+          path: artifacts/portfolio/*.png
+          if-no-files-found: error
+          retention-days: 90
