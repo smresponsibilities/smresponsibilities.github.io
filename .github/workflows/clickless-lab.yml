@@ -34,6 +34,11 @@ jobs:
           BROWSER: ${{ matrix.browser }}
           CLICKLESS_EVIDENCE_DIR: website-evidence
         run: node --test tests/clickless-lab.browser.mjs
+      - name: Round 11 design studies browser test
+        env:
+          BROWSER: ${{ matrix.browser }}
+          CLICKLESS_EVIDENCE_DIR: website-evidence/round-11
+        run: node --test tests/clickless-round-11.browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -658,9 +658,13 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   .vish-footer{padding-inline:16px!important}
 }
 @media(max-width:540px){
-  .review-banner p{order:3;width:100%;padding-left:1px;font-size:9px}
-  .review-banner p b{margin-left:3px}
-  .study-switcher{order:5;width:100%;max-width:none;justify-content:space-between;padding:3px;gap:4px}
+  .review-banner{padding:6px 10px;gap:5px 8px}
+  .review-mark{font-size:13px}
+  .review-mark span{display:none}
+  .review-banner p{order:0;width:auto;padding-left:0;font-size:0;line-height:0}
+  .review-banner p b{margin-left:0;font-size:7px;padding:3px 4px;vertical-align:middle}
+  .back-link{margin-left:auto;font-size:10px}
+  .study-switcher{order:5;width:100%;max-width:none;justify-content:space-between;padding:3px;gap:4px;margin-left:0}
   .study-switcher-note{display:none}
   .study-switcher button{flex:0 0 36px;width:36px;height:36px}
   .study-switcher select{flex:1;width:auto;min-width:0;max-width:none;font-size:11px}
