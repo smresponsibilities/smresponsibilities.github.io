@@ -368,7 +368,7 @@ function updateKeypad(current,cells){
     keys=[' '];
     note='Start the grid with Space.';
   }else if(model.mode==='outer'){
-    keys=model.prefix<0?[...columnKeys,...rowKeys]:rowKeys;
+    keys=model.prefix<0?[...new Set([...columnKeys,...rowKeys])]:rowKeys;
     note=model.prefix<0?'Choose a column, then a row.':'Choose a row in the selected column.';
   }else if(model.mode==='inner'){
     keys=[...new Set(cells.map(cell=>cell.keys[0]))];
