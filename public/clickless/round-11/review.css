@@ -34,8 +34,10 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 .back-link{margin-left:0;font:700 11px var(--ui);letter-spacing:.03em;text-decoration:none;color:#c8f169;white-space:nowrap}
 .back-link:hover{text-decoration:underline;text-underline-offset:4px}
 #study-root{padding-bottom:18px;min-height:calc(100vh - 54px)}
+#study-root:focus{outline:none}
 
 .study-switcher{display:flex;align-items:center;gap:4px;width:auto;max-width:100%;margin-left:auto;padding:3px;border:1px solid #33474b;border-radius:9px;background:#0f191c;color:#fff}
+.study-switcher label{display:flex;min-width:0}
 .study-switcher button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #4d6266;border-radius:6px;background:transparent;color:#fff;font-size:16px;line-height:1}
 .study-switcher button:hover{background:#c8f169;border-color:#c8f169;color:#0b1114}
 .study-switcher select{width:min(27vw,236px);min-width:0;min-height:32px;padding:5px 24px 5px 8px;border:1px solid #4d6266;border-radius:6px;background:#0f191c;color:#fff;font:600 11px var(--ui)}
@@ -437,7 +439,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
 
 /* ===== 06 VISHVAKARMA — measured instrument sheet, drafting grid ===== */
 .study--vishvakarma{
-  --paper:#e9e4d6;--ink:#17383a;--accent:#b3522d;--accent-ink:#f3eee0;--line:#17383a3b;--muted:#5e7473;
+  --paper:#e9e4d6;--ink:#17383a;--accent:#b3522d;--accent-ink:#f3eee0;--line:#17383a3b;--muted:#4c6362;
   --hint-bg:rgba(248,245,235,.97);--hint-ink:#17383a;--controls-bg:#dfe2d8;--status-bg:#eef0e7;--field-bg:#e4e7dd;
   --display:var(--cond);background:var(--paper);color:var(--ink);
 }
@@ -531,7 +533,8 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   .back-link{font-size:10px}
   #study-root{padding-bottom:14px}
   .study-switcher{order:5;width:100%;margin-left:0;justify-content:space-between;padding:3px}
-  .study-switcher select{flex:1;width:auto;min-width:0;max-width:none;font-size:11px}
+  .study-switcher label{flex:1;min-width:0}
+  .study-switcher select{flex:1;width:100%;min-width:0;max-width:none;font-size:11px}
   .study-switcher button{flex:0 0 34px;width:34px;height:34px}
   .study main{padding-inline:clamp(16px,4vw,34px)}
   .study footer{padding-inline:clamp(16px,4vw,34px)}
@@ -669,7 +672,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   .study-switcher{order:5;width:100%;max-width:none;justify-content:space-between;padding:3px;gap:4px;margin-left:0}
   .study-switcher-note{display:none}
   .study-switcher button{flex:0 0 36px;width:36px;height:36px}
-  .study-switcher select{flex:1;width:auto;min-width:0;max-width:none;font-size:11px}
+  .study-switcher select{flex:1;width:100%;min-width:0;max-width:none;font-size:11px}
   .study main{padding-inline:16px}
   .study .wordmark{font-size:16px}
   .study .button{min-height:46px;padding:11px 13px;font-size:11px}
