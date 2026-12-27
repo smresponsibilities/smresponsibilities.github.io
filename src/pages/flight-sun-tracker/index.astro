@@ -88,7 +88,7 @@ const schema = {
           </select>
           <label for="departure">Departure date and time (UTC)</label>
           <input id="departure" name="departure" type="datetime-local" value="2024-03-15T08:00" min="1900-01-01T00:00" max="2100-12-31T23:59" required />
-          <p class="hint" id="utc-help">Convert the time on your ticket to UTC first. This field does not use your device’s time zone.</p>
+          <p class="hint" id="utc-help">Convert the time on your ticket to UTC first. This field does not use your device’s time zone. <a href="/blog/flight-departure-local-time-to-utc/">See examples that cross midnight.</a></p>
           <label for="minutes">Flight duration (minutes)</label>
           <input id="minutes" name="minutes" type="number" min="15" max="1440" step="1" value="420" required />
           <fieldset><legend>What would you prefer?</legend>
