@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Measured grid, one address</title>
+<desc id="desc">Original engineering drawing of the Clickless field: a ten-column by thirty-row screen grid, one selected region, an enlarged row of nine refinement cells, a one-pixel nudge diagram, the ten column keys and thirty row keys, and a drafting title block.</desc>
+<defs>
+  <pattern id="gridMain" width="60.8" height="11.4" patternUnits="userSpaceOnUse">
+    <path d="M60.8 0H0V11.4" fill="none" stroke="#17383a" stroke-width="1" opacity=".62"/>
+  </pattern>
+  <pattern id="gridMajor" width="60.8" height="57" patternUnits="userSpaceOnUse">
+    <path d="M60.8 0H0V57" fill="none" stroke="#17383a" stroke-width="2.4" opacity=".9"/>
+  </pattern>
+  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".8" fill="#17383a" opacity=".16"/>
+  </pattern>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="5" r=".6" fill="#17383a" opacity=".08"/>
+  </pattern>
+  <pattern id="hatchCopper" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+    <path d="M0 0V8" stroke="#b3522d" stroke-width="1.5" opacity=".66"/>
+  </pattern>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 10 5 0 10Z" fill="#b3522d"/>
+  </marker>
+  <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0 0 10 5 0 10Z" fill="#17383a"/>
+  </marker>
+</defs>
+
+<rect width="1600" height="1000" fill="#e9e4d6"/>
+<rect width="1600" height="1000" fill="url(#dots)"/>
+<rect width="1600" height="1000" fill="url(#grain)"/>
+<rect x="28" y="28" width="1544" height="944" fill="none" stroke="#17383a" stroke-width="2"/>
+<rect x="42" y="42" width="1516" height="916" fill="none" stroke="#17383a" stroke-width="1" opacity=".45"/>
+
+<!-- sheet headings -->
+<g fill="#17383a" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace">
+  <text x="70" y="80" font-size="18" font-weight="700" letter-spacing="4">CLICKLESS / GEOMETRY STUDY 06</text>
+  <text x="1530" y="80" font-size="14" text-anchor="end" letter-spacing="3">SHEET 1 / 1 · REV 0.1.3</text>
+  <text x="70" y="106" font-size="12" letter-spacing="2.4" opacity=".75">KEYBOARD POINTER · 10 COLUMNS · 30 ROWS · LOCAL BROWSER MODEL</text>
+  <text x="1530" y="106" font-size="12" text-anchor="end" letter-spacing="2.4" opacity=".75">ORIGINAL DRAWING / NOT A SETTINGS SCREEN</text>
+</g>
+<path d="M70 120H1530" stroke="#17383a" stroke-width="1.5"/>
+
+<!-- column key register -->
+<g>
+  <text x="120" y="154" fill="#17383a" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2.4">01 / COLUMN KEYS — 10</text>
+  <g font-family="'Arial Narrow',Arial,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#17383a">
+    <g fill="#dbe3d9" stroke="#17383a" stroke-width="1.5">
+      <rect x="120" y="168" width="56" height="30"/><rect x="180.8" y="168" width="56" height="30"/><rect x="241.6" y="168" width="56" height="30"/><rect x="302.4" y="168" width="56" height="30"/><rect x="363.2" y="168" width="56" height="30"/><rect x="424" y="168" width="56" height="30"/><rect x="484.8" y="168" width="56" height="30"/><rect x="545.6" y="168" width="56" height="30"/><rect x="606.4" y="168" width="56" height="30"/><rect x="667.2" y="168" width="56" height="30"/>
+    </g>
+    <g stroke="#17383a" stroke-width="1.5" fill="none">
+      <rect x="241.6" y="168" width="56" height="30" stroke="#b3522d" stroke-width="3"/>
+    </g>
+    <text x="148" y="188">A</text><text x="208.8" y="188">S</text><text x="269.6" y="188" fill="#b3522d">D</text><text x="330.4" y="188">F</text><text x="391.2" y="188">G</text><text x="452" y="188">H</text><text x="512.8" y="188">J</text><text x="573.6" y="188">K</text><text x="634.4" y="188">L</text><text x="695.2" y="188">;</text>
+  </g>
+</g>
+
+<!-- width dimension -->
+<g stroke="#17383a" stroke-width="1.2" fill="none" opacity=".8">
+  <path d="M120 224V244M728 224V244"/>
+  <path d="M120 234H728" marker-start="url(#arrowInk)" marker-end="url(#arrowInk)"/>
+</g>
+<text x="424" y="256" text-anchor="middle" fill="#17383a" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2.2">10 COLUMNS / 100% SCREEN WIDTH</text>
+
+<!-- main field: 10 columns x 30 rows -->
+<g>
+  <rect x="120" y="280" width="608" height="342" fill="#dce4da" stroke="#17383a" stroke-width="3"/>
+  <rect x="120" y="280" width="608" height="342" fill="url(#gridMain)"/>
+  <rect x="120" y="280" width="608" height="342" fill="url(#gridMajor)" opacity=".52"/>
+  <rect x="241.6" y="348.4" width="60.8" height="11.4" fill="#b3522d" fill-opacity=".64" stroke="#b3522d" stroke-width="2.6"/>
+  <rect x="241.6" y="348.4" width="60.8" height="11.4" fill="url(#hatchCopper)"/>
+  <circle cx="272" cy="354.1" r="3.4" fill="#f3eee0" stroke="#17383a" stroke-width="1.4"/>
+  <!-- row tick notes -->
+  <g fill="#17383a" font-family="ui-monospace,monospace" font-size="10" letter-spacing="1.4" opacity=".8">
+    <text x="80" y="286">0</text>
+    <text x="76" y="628">100%</text>
+  </g>
+</g>
+<!-- height dimension -->
+<g stroke="#17383a" stroke-width="1.2" fill="none" opacity=".8">
+  <path d="M96 280H112M96 622H112"/>
+  <path d="M103 280V622" marker-start="url(#arrowInk)" marker-end="url(#arrowInk)"/>
+</g>
+<text x="78" y="451" text-anchor="middle" fill="#17383a" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2.2" transform="rotate(-90 78 451)">30 ROWS / 100% SCREEN HEIGHT</text>
+
+<!-- row key register -->
+<g>
+  <text x="120" y="662" fill="#17383a" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2.4">02 / ROW KEYS — 30</text>
+  <g font-family="'Arial Narrow',Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17383a">
+    <g fill="#dbe3d9" stroke="#17383a" stroke-width="1.2">
+      <rect x="120" y="676" width="56" height="28"/><rect x="180.8" y="676" width="56" height="28"/><rect x="241.6" y="676" width="56" height="28"/><rect x="302.4" y="676" width="56" height="28"/><rect x="363.2" y="676" width="56" height="28"/><rect x="424" y="676" width="56" height="28"/><rect x="484.8" y="676" width="56" height="28"/><rect x="545.6" y="676" width="56" height="28"/><rect x="606.4" y="676" width="56" height="28"/><rect x="667.2" y="676" width="56" height="28"/>
+      <rect x="120" y="708" width="56" height="28"/><rect x="180.8" y="708" width="56" height="28"/><rect x="241.6" y="708" width="56" height="28"/><rect x="302.4" y="708" width="56" height="28"/><rect x="363.2" y="708" width="56" height="28"/><rect x="424" y="708" width="56" height="28"/><rect x="484.8" y="708" width="56" height="28"/><rect x="545.6" y="708" width="56" height="28"/><rect x="606.4" y="708" width="56" height="28"/><rect x="667.2" y="708" width="56" height="28"/>
+      <rect x="120" y="740" width="56" height="28"/><rect x="180.8" y="740" width="56" height="28"/><rect x="241.6" y="740" width="56" height="28"/><rect x="302.4" y="740" width="56" height="28"/><rect x="363.2" y="740" width="56" height="28"/><rect x="424" y="740" width="56" height="28"/><rect x="484.8" y="740" width="56" height="28"/><rect x="545.6" y="740" width="56" height="28"/><rect x="606.4" y="740" width="56" height="28"/><rect x="667.2" y="740" width="56" height="28"/>
+    </g>
+    <text x="148" y="696">Q</text><text x="208.8" y="696">W</text><text x="269.6" y="696">E</text><text x="330.4" y="696">R</text><text x="391.2" y="696">T</text><text x="452" y="696">Y</text><text x="512.8" y="696">U</text><text x="573.6" y="696">I</text><text x="634.4" y="696">O</text><text x="695.2" y="696">P</text>
+    <text x="148" y="728">A</text><text x="208.8" y="728">S</text><text x="269.6" y="728">D</text><text x="330.4" y="728">F</text><text x="391.2" y="728">G</text><text x="452" y="728">H</text><text x="512.8" y="728">J</text><text x="573.6" y="728">K</text><text x="634.4" y="728">L</text><text x="695.2" y="728">;</text>
+    <text x="148" y="760">Z</text><text x="208.8" y="760">X</text><text x="269.6" y="760">C</text><text x="330.4" y="760">V</text><text x="391.2" y="760">B</text><text x="452" y="760">N</text><text x="512.8" y="760">M</text><text x="573.6" y="760">,</text><text x="634.4" y="760">.</text><text x="695.2" y="760">/</text>
+  </g>
+</g>
+
+<!-- Detail A: selected region opened into adaptive cells -->
+<g>
+  <rect x="820" y="146" width="610" height="352" fill="#eef0e7" stroke="#17383a" stroke-width="2"/>
+  <path d="M272 354C430 258 620 200 820 206" fill="none" stroke="#b3522d" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrow)"/>
+  <text x="840" y="176" fill="#17383a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2.2">DETAIL A / SELECTED REGION OPENED</text>
+  <text x="1412" y="176" text-anchor="end" fill="#b3522d" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.8">ADAPTIVE 1–3 × 1–10</text>
+  <!-- 1 row x 9 cells at this field shape -->
+  <g>
+    <rect x="918" y="330" width="414" height="86" fill="#d7e0d5" stroke="#17383a" stroke-width="2.4"/>
+    <g fill="none" stroke="#17383a" stroke-width="1.4" opacity=".76">
+      <path d="M964 330V416M1010 330V416M1056 330V416M1102 330V416M1148 330V416M1194 330V416M1240 330V416M1286 330V416"/>
+    </g>
+    <rect x="1102" y="330" width="46" height="86" fill="#b3522d" fill-opacity=".56" stroke="#b3522d" stroke-width="3.4"/>
+    <circle cx="1125" cy="373" r="17" fill="none" stroke="#17383a" stroke-width="2"/>
+    <path d="M1096 373H1154M1125 344V402" stroke="#17383a" stroke-width="1.6"/>
+    <circle cx="1125" cy="373" r="4.5" fill="#17383a"/>
+    <path d="M1125 319V294" fill="none" stroke="#b3522d" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="1125" y="282" text-anchor="middle" fill="#b3522d" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">SPACE / CENTER CLICK</text>
+    <!-- dimension line under cells -->
+    <path d="M918 430V446M1332 430V446M918 438H1332" fill="none" stroke="#17383a" stroke-width="1.2" marker-start="url(#arrowInk)" marker-end="url(#arrowInk)"/>
+    <text x="1125" y="464" text-anchor="middle" fill="#17383a" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.6">9 CELLS / ONE ROW / REFINEMENT</text>
+  </g>
+  <g fill="#17383a" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="1.4">
+    <text x="840" y="300">rows = clamp(floor(h / 18), 1, 3)</text>
+    <text x="840" y="492">cols = clamp(floor(w / 16), 1, 10)</text>
+    <text x="840" y="516" opacity=".72">Parent bounds stay fixed. Only the cell field changes.</text>
+  </g>
+  <circle cx="836" cy="226" r="11" fill="#b3522d"/>
+  <text x="836" y="230" text-anchor="middle" fill="#eef0e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">2</text>
+</g>
+
+<!-- Detail B: nudge -->
+<g>
+  <rect x="820" y="524" width="610" height="242" fill="#eef0e7" stroke="#17383a" stroke-width="2"/>
+  <text x="840" y="554" fill="#17383a" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2.2">DETAIL B / HELD REFINEMENT + NUDGE</text>
+  <g transform="translate(952 664)">
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#17383a" stroke-width="1.4" stroke-dasharray="3 7"/>
+    <circle cx="0" cy="0" r="12" fill="#b3522d" stroke="#17383a" stroke-width="2"/>
+    <path d="M0-62V62M-62 0H62" stroke="#17383a" stroke-width="1.4" opacity=".45"/>
+    <g fill="none" stroke="#b3522d" stroke-width="2.6">
+      <path d="M-28 0H-56M28 0H56M0-28V-56M0 28V56"/>
+    </g>
+    <path d="m-56 0 8-6v12ZM56 0l-8-6v12ZM0-56l-6 8h12ZM0 56l-6-8h12Z" fill="#b3522d"/>
+    <text x="0" y="-70" text-anchor="middle" fill="#17383a" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.4">1 PX STEP</text>
+  </g>
+  <g fill="#17383a" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="1.4">
+    <text x="1050" y="602">HOLD A REFINEMENT KEY.</text>
+    <text x="1050" y="624">H / J / K / L OR ARROWS NUDGE BY 1 PIXEL.</text>
+    <text x="1050" y="646">RELEASING THE HELD KEY PREVIEWS THE CLICK.</text>
+    <text x="1050" y="686" fill="#b3522d">NO NATIVE INPUT IS SENT FROM THIS BROWSER STUDY.</text>
+    <text x="1050" y="708" opacity=".72">A single explicit action remains: Space clicks center.</text>
+    <text x="1050" y="738" opacity=".72">The local pointer never leaves the field.</text>
+  </g>
+  <circle cx="836" cy="590" r="11" fill="#b3522d"/>
+  <text x="836" y="594" text-anchor="middle" fill="#eef0e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">3</text>
+</g>
+
+<!-- callout register -->
+<g fill="#17383a" font-family="ui-monospace,monospace" font-size="11.5" letter-spacing="1.6">
+  <text x="120" y="836" font-weight="700">REFERENCE / MODEL EVENTS</text>
+  <text x="120" y="862">01  COLUMN + ROW KEY → ONE OUTER REGION</text>
+  <text x="120" y="884">02  REFINEMENT KEY OR SPACE → CENTER OR CELL</text>
+  <text x="120" y="906">03  HELD REFINEMENT + NUDGE → 1 PX THEN CLICK</text>
+  <text x="120" y="928">04  ESCAPE / TAB → CANCEL AND RELEASE CAPTURE</text>
+</g>
+<path d="M224 354H241" stroke="#b3522d" stroke-width="2"/>
+<circle cx="212" cy="354" r="11" fill="#b3522d"/>
+<text x="212" y="358" text-anchor="middle" fill="#eef0e7" font-family="ui-monospace,monospace" font-size="11" font-weight="700">1</text>
+
+<!-- title block -->
+<g>
+  <rect x="940" y="806" width="490" height="118" fill="none" stroke="#17383a" stroke-width="2"/>
+  <path d="M940 844H1430M940 884H1430M1180 806V924" stroke="#17383a" stroke-width="1.2"/>
+  <g fill="#17383a" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.4">
+    <text x="952" y="829" font-weight="700">CLICKLESS / FIELD GEOMETRY</text>
+    <text x="952" y="870">SCREEN FIELD</text>
+    <text x="952" y="908">AUTHORITY</text>
+    <text x="1192" y="829" fill="#b3522d">REV 0.1.3 / STUDY 06</text>
+    <text x="1192" y="870">10 × 30 OUTER / ADAPTIVE INNER</text>
+    <text x="1192" y="908">public/clickless/model.mjs</text>
+  </g>
+</g>
+
+<!-- small copper stamp -->
+<g transform="translate(700 880) rotate(-4)" opacity=".9">
+  <rect x="-80" y="-24" width="160" height="48" fill="none" stroke="#b3522d" stroke-width="2.4"/>
+  <text x="0" y="-3" text-anchor="middle" fill="#b3522d" font-family="ui-monospace,monospace" font-size="11" font-weight="700" letter-spacing="1.6">CHECKED AGAINST</text>
+  <text x="0" y="14" text-anchor="middle" fill="#b3522d" font-family="ui-monospace,monospace" font-size="11" font-weight="700" letter-spacing="1.6">THE RELEASED MODEL</text>
+</g>
+
+<g fill="#17383a" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2" opacity=".7">
+  <text x="70" y="948">ORIGINAL DRAWING / NO FICTIONAL HARDWARE</text>
+  <text x="1530" y="948" text-anchor="end">CLICKLESS · BROWSER PRACTICE DEMONSTRATION</text>
+</g>
+</svg>

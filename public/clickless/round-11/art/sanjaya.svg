@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">A field report on visible state</title>
+<desc id="desc">Original carved-line night panorama: an abstract observation instrument on the left sends sightlines across layered engraved ridges to one measured region. Dusty yellow marks the observed; vermilion marks the measured boundary.</desc>
+<defs>
+  <radialGradient id="night" cx=".76" cy=".25" r=".9">
+    <stop offset="0" stop-color="#3a2d55"/>
+    <stop offset=".42" stop-color="#1d1630"/>
+    <stop offset="1" stop-color="#100c1a"/>
+  </radialGradient>
+  <radialGradient id="moonGlow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#f0cf7d" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#f0cf7d" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="moon" x1=".2" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#f1d487"/>
+    <stop offset=".65" stop-color="#d2ad55"/>
+    <stop offset="1" stop-color="#9f7a31"/>
+  </linearGradient>
+  <linearGradient id="ridgeMid" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6f5b72"/>
+    <stop offset="1" stop-color="#3a2c4b"/>
+  </linearGradient>
+  <linearGradient id="ridgeLow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b28c45"/>
+    <stop offset="1" stop-color="#6e5229"/>
+  </linearGradient>
+  <pattern id="hatchA" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+    <path d="M0 0V12" stroke="#f1dfb4" stroke-width="1.1" opacity=".22"/>
+  </pattern>
+  <pattern id="hatchB" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <path d="M0 0V10" stroke="#140f20" stroke-width="1.4" opacity=".42"/>
+  </pattern>
+  <pattern id="cross" width="14" height="14" patternUnits="userSpaceOnUse">
+    <path d="M0 0V14M0 0H14" stroke="#140f20" stroke-width="1" opacity=".36"/>
+  </pattern>
+  <pattern id="moonDots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(16)">
+    <circle cx="3" cy="3" r="2.2" fill="#4a3720" opacity=".4"/>
+  </pattern>
+  <pattern id="skyDots" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="4" cy="5" r="1.05" fill="#e2c163" opacity=".42"/>
+    <circle cx="15" cy="16" r=".8" fill="#f3ecdd" opacity=".3"/>
+  </pattern>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".8" fill="#f3ecdd" opacity=".07"/>
+  </pattern>
+  <clipPath id="moonClip"><circle cx="1246" cy="238" r="156"/></clipPath>
+  <clipPath id="midClip"><path d="M0 588C150 520 232 470 340 512 430 546 512 566 640 534 742 510 830 452 974 504 1108 552 1220 492 1340 464 1444 440 1526 486 1600 512V900H0Z"/></clipPath>
+  <clipPath id="lowClip"><path d="M0 716C142 668 236 676 360 706 512 742 640 694 796 658 930 626 1066 656 1208 692 1352 728 1484 698 1600 664V900H0Z"/></clipPath>
+  <path id="stampArc" d="M48 0A48 48 0 1 1 -48 0A48 48 0 1 1 48 0"/>
+</defs>
+
+<rect width="1600" height="900" fill="url(#night)"/>
+<rect width="1600" height="900" fill="url(#skyDots)"/>
+<rect width="1600" height="900" fill="url(#grain)"/>
+<ellipse cx="1246" cy="238" rx="370" ry="340" fill="url(#moonGlow)"/>
+
+<!-- engraved sky arcs -->
+<g fill="none" stroke="#e2c163" opacity=".2">
+  <circle cx="1246" cy="238" r="220" stroke-width="1.2" stroke-dasharray="2 12"/>
+  <circle cx="1246" cy="238" r="290" stroke-width="1.1" stroke-dasharray="1 17"/>
+  <circle cx="1246" cy="238" r="370" stroke-width="1" stroke-dasharray="3 22"/>
+  <path d="M48 152C300 84 536 116 742 190M48 196C292 132 512 160 704 222" stroke-width="1.2"/>
+  <path d="M92 78 140 112M182 46 218 90M318 42 338 92M472 62 478 100M624 90 618 126M904 126 892 158M1002 88 996 122" stroke-width="1.5"/>
+</g>
+<g fill="#f3ecdd" opacity=".7">
+  <circle cx="390" cy="158" r="2"/><circle cx="586" cy="126" r="1.6"/><circle cx="870" cy="184" r="1.8"/><circle cx="1070" cy="112" r="1.5"/><circle cx="1496" cy="186" r="2"/><circle cx="1402" cy="92" r="1.4"/>
+</g>
+
+<!-- ochre moon -->
+<circle cx="1246" cy="238" r="156" fill="url(#moon)"/>
+<g clip-path="url(#moonClip)">
+  <rect x="1090" y="82" width="312" height="312" fill="url(#moonDots)"/>
+  <g stroke="#4b3720" stroke-width="1.2" opacity=".38">
+    <path d="M1090 126H1402M1090 156H1402M1090 186H1402M1090 216H1402M1090 246H1402M1090 276H1402M1090 306H1402M1090 336H1402"/>
+    <path d="M1140 82V394M1202 82V394M1264 82V394M1326 82V394"/>
+  </g>
+  <path d="M1110 110C1180 160 1220 220 1210 398" fill="none" stroke="#f3ecdd" stroke-width="18" opacity=".15"/>
+</g>
+<circle cx="1246" cy="238" r="156" fill="none" stroke="#140f20" stroke-width="4"/>
+<circle cx="1246" cy="238" r="170" fill="none" stroke="#e2c163" stroke-width="1.4" stroke-dasharray="2 9" opacity=".72"/>
+<path d="M1246 56V82M1246 394V420M1064 238H1090M1402 238H1428" stroke="#e2c163" stroke-width="2"/>
+<text x="1246" y="448" text-anchor="middle" fill="#e2c163" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3">OBSERVED / NOT INFERRED</text>
+
+<!-- engraved ridges -->
+<path d="M0 588C150 520 232 470 340 512 430 546 512 566 640 534 742 510 830 452 974 504 1108 552 1220 492 1340 464 1444 440 1526 486 1600 512V900H0Z" fill="url(#ridgeMid)"/>
+<g clip-path="url(#midClip)">
+  <rect x="0" y="440" width="1600" height="460" fill="url(#hatchB)"/>
+  <path d="M0 636C160 584 262 552 390 582 540 618 670 600 814 556 954 514 1094 570 1232 594 1362 616 1488 584 1600 556" fill="none" stroke="#f1dfb4" stroke-width="2" opacity=".4"/>
+  <path d="M0 674C164 624 274 594 406 622 556 654 682 638 828 594 970 552 1104 606 1238 632 1376 658 1500 624 1600 598" fill="none" stroke="#e2c163" stroke-width="1.2" stroke-dasharray="4 10" opacity=".52"/>
+</g>
+<path d="M0 716C142 668 236 676 360 706 512 742 640 694 796 658 930 626 1066 656 1208 692 1352 728 1484 698 1600 664V900H0Z" fill="url(#ridgeLow)"/>
+<g clip-path="url(#lowClip)">
+  <rect x="0" y="640" width="1600" height="260" fill="url(#cross)" opacity=".8"/>
+  <path d="M0 766C160 724 280 736 424 760 566 784 704 744 856 712 1006 680 1140 706 1274 734 1402 762 1518 738 1600 712" fill="none" stroke="#171122" stroke-width="2" opacity=".52"/>
+  <path d="M0 818C184 774 318 792 492 812 676 834 830 792 996 766 1152 742 1310 772 1470 792 1526 800 1572 794 1600 782" fill="none" stroke="#171122" stroke-width="1.4" opacity=".5"/>
+</g>
+<path d="M0 806C210 766 360 786 548 814 742 842 910 792 1090 760 1260 730 1448 760 1600 776V900H0Z" fill="#100c1a"/>
+<path d="M0 806C210 766 360 786 548 814 742 842 910 792 1090 760 1260 730 1448 760 1600 776" fill="none" stroke="#e2c163" stroke-width="1.4" opacity=".35"/>
+
+<!-- observation instrument -->
+<g>
+  <path d="M188 900 236 790 286 790 234 900ZM326 900 296 790 344 790 382 900ZM262 772H338V900H262Z" fill="#0c0912"/>
+  <path d="M246 790 268 706M346 790 324 706" stroke="#0c0912" stroke-width="12"/>
+  <rect x="214" y="620" width="150" height="132" fill="#0c0912"/>
+  <rect x="182" y="552" width="214" height="76" fill="#0c0912"/>
+  <path d="M190 568H388M190 584H388M190 600H388M190 616H388" stroke="#e2c163" stroke-width="1.4" opacity=".28"/>
+  <rect x="224" y="632" width="130" height="18" fill="#e2c163" opacity=".84"/>
+  <rect x="224" y="664" width="74" height="10" fill="#d94a39" opacity=".86"/>
+  <rect x="224" y="688" width="104" height="8" fill="#f3ecdd" opacity=".42"/>
+  <path d="M258 552V516M320 552V516M290 552V488" stroke="#0c0912" stroke-width="9"/>
+  <g fill="none">
+    <circle cx="290" cy="344" r="142" stroke="#f3ecdd" stroke-width="2" opacity=".6"/>
+    <circle cx="290" cy="344" r="112" stroke="#e2c163" stroke-width="1.6" stroke-dasharray="3 10" opacity=".8"/>
+    <circle cx="290" cy="344" r="78" stroke="#f3ecdd" stroke-width="2" opacity=".6"/>
+    <circle cx="290" cy="344" r="42" stroke="#d94a39" stroke-width="7"/>
+    <ellipse cx="290" cy="344" rx="142" ry="48" stroke="#e2c163" stroke-width="1.6" opacity=".55" transform="rotate(-24 290 344)"/>
+    <path d="M290 190V498M144 344H436" stroke="#f3ecdd" stroke-width="1.6" opacity=".45"/>
+  </g>
+  <circle cx="290" cy="344" r="24" fill="#e2c163"/>
+  <circle cx="290" cy="344" r="9" fill="#0c0912"/>
+  <path d="M290 344 980 468" fill="none" stroke="#e2c163" stroke-width="2.4" stroke-dasharray="7 9" opacity=".9"/>
+  <path d="M290 344 690 560M290 344 754 744M290 344 548 272" fill="none" stroke="#e2c163" stroke-width="1.4" opacity=".32"/>
+  <path d="M290 344 1140 262M290 344 1320 540" fill="none" stroke="#d94a39" stroke-width="1.3" opacity=".3"/>
+</g>
+
+<!-- measured region -->
+<g>
+  <circle cx="980" cy="468" r="76" fill="none" stroke="#e2c163" stroke-width="1.6" stroke-dasharray="4 9"/>
+  <path d="M980 378V408M980 528V558M890 468H920M1040 468H1070" stroke="#e2c163" stroke-width="2"/>
+  <rect x="890" y="450" width="180" height="36" fill="#d94a39" fill-opacity=".28" stroke="#d94a39" stroke-width="5"/>
+  <g stroke="#f3ecdd" stroke-width="1" opacity=".62">
+    <path d="M910 450V486M930 450V486M950 450V486M970 450V486M990 450V486M1010 450V486M1030 450V486M1050 450V486"/>
+  </g>
+  <circle cx="980" cy="468" r="9" fill="#e2c163" stroke="#100c1a" stroke-width="3"/>
+  <circle cx="980" cy="468" r="3" fill="#100c1a"/>
+  <path d="M1070 468H1116" stroke="#f3ecdd" stroke-width="1.6"/>
+</g>
+<g transform="translate(1120 420)">
+  <rect width="304" height="112" fill="#100c1a" fill-opacity=".92" stroke="#e2c163" stroke-width="1.6"/>
+  <rect x="14" y="18" width="8" height="76" fill="#d94a39"/>
+  <text x="38" y="36" fill="#e2c163" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2.4">VISIBLE STATE / 01</text>
+  <text x="38" y="64" fill="#f3ecdd" font-family="Georgia,serif" font-size="25">Measured region</text>
+  <text x="38" y="90" fill="#cfc4b5" font-family="ui-monospace,monospace" font-size="11" letter-spacing="1.6">ONE ADDRESS / A POINT AT ITS CENTER</text>
+</g>
+
+<!-- big issue number and report stamps -->
+<text x="1450" y="702" fill="none" stroke="#f3ecdd" stroke-width="2" opacity=".32" font-family="Georgia,serif" font-size="186" font-style="italic" text-anchor="end">04</text>
+<g transform="translate(1438 766) rotate(-9)">
+  <circle cx="0" cy="0" r="58" fill="none" stroke="#d94a39" stroke-width="2"/>
+  <circle cx="0" cy="0" r="48" fill="none" stroke="#d94a39" stroke-width="1.2" stroke-dasharray="2 5"/>
+  <text fill="#d94a39" font-family="ui-monospace,monospace" font-size="9.5" letter-spacing="1.6" text-anchor="middle">
+    <textPath href="#stampArc" startOffset="4%">MEASURED / NOT INFERRED / 04 /</textPath>
+  </text>
+  <text x="0" y="5" fill="#d94a39" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">VISIBLE</text>
+</g>
+
+<!-- report furniture -->
+<g fill="#f3ecdd" font-family="ui-monospace,monospace" font-size="14" letter-spacing="3">
+  <text x="48" y="52">FIELD REPORT / 04</text>
+  <text x="1552" y="52" text-anchor="end">AN ORIGINAL CARVED-LINE STUDY</text>
+  <text x="48" y="864">OBSERVED: ADDRESS → REGION → POINT</text>
+  <text x="1552" y="864" text-anchor="end" fill="#e2c163">UNRESOLVED: ELEMENT SEMANTICS</text>
+</g>
+<g stroke="#f3ecdd" stroke-width="1.3" fill="none" opacity=".45">
+  <path d="M48 68H362M1238 68H1552"/>
+  <path d="M32 32h18M32 32v18M1568 32h-18M1568 32v18M32 868h18M32 868v-18M1568 868h-18M1568 868v-18"/>
+</g>
+<g stroke="#f3ecdd" stroke-width="1" opacity=".1">
+  <path d="M533 0V900M1066 0V900"/>
+</g>
+</svg>

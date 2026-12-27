@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-labelledby="title desc">
+<title id="title">The address field, in motion</title>
+<desc id="desc">Original concentric print study in indigo, hot pink, chalk and pale mint: rings of address keys and tick marks churn around a stable central square, with deliberate ink misregistration.</desc>
+<defs>
+  <radialGradient id="paper" cx=".5" cy=".48" r=".72">
+    <stop offset="0" stop-color="#221b5e"/>
+    <stop offset=".64" stop-color="#1a1547"/>
+    <stop offset="1" stop-color="#0f0c2b"/>
+  </radialGradient>
+  <radialGradient id="core" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#2f267a"/>
+    <stop offset="1" stop-color="#18124a"/>
+  </radialGradient>
+  <pattern id="grain" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="3" r=".9" fill="#f4ecd8" opacity=".16"/>
+    <circle cx="10" cy="10" r=".7" fill="#ef4f96" opacity=".2"/>
+  </pattern>
+  <pattern id="dotsPink" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+    <circle cx="3" cy="3" r="2.4" fill="#ef4f96" opacity=".55"/>
+  </pattern>
+  <pattern id="dotsChalk" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+    <circle cx="2.5" cy="2.5" r="1.8" fill="#f4ecd8" opacity=".36"/>
+  </pattern>
+  <pattern id="ticks" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M8 0V6" stroke="#f4ecd8" stroke-width="2"/>
+  </pattern>
+  <path id="ringText" d="M600 600m-452 0a452 452 0 1 1 904 0a452 452 0 1 1 -904 0"/>
+  <path id="ringTextInner" d="M600 600m-388 0a388 388 0 1 1 776 0a388 388 0 1 1 -776 0"/>
+  <path id="ringTextSmall" d="M600 600m-258 0a258 258 0 1 1 516 0a258 258 0 1 1 -516 0"/>
+  <clipPath id="crescent"><path d="M600 90A510 510 0 0 0 600 1110 390 510 0 0 1 600 90Z"/></clipPath>
+</defs>
+
+<rect width="1200" height="1200" fill="url(#paper)"/>
+<rect width="1200" height="1200" fill="url(#grain)"/>
+<circle cx="600" cy="600" r="566" fill="none" stroke="#f4ecd8" stroke-width="1.4" opacity=".45"/>
+<circle cx="600" cy="600" r="552" fill="none" stroke="#f4ecd8" stroke-width="2" stroke-dasharray="2 15" opacity=".62"/>
+<circle cx="600" cy="600" r="536" fill="none" stroke="#ef4f96" stroke-width="20" stroke-dasharray="1 29" opacity=".78"/>
+<circle cx="600" cy="600" r="508" fill="none" stroke="#f4ecd8" stroke-width="3"/>
+<circle cx="600" cy="600" r="492" fill="none" stroke="#c8ef7e" stroke-width="1.6" stroke-dasharray="9 18" opacity=".72"/>
+
+<!-- outer circular address register -->
+<text fill="#f4ecd8" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="19" font-weight="700" letter-spacing="5.2">
+  <textPath href="#ringText" startOffset="0%">aQ · aW · aE · aR · aT · aY · aU · aI · aO · aP · sQ · sW · sE · sR · sT · sY · sU · sI · sO · sP · dW · dE · dR · dT · dY · fR · fT · fY · fU · gT · gY · hU · hI · jO · jP · kL · l; · aS · aD · aF · aG · aH · aJ · aK · aL · a; · sD · sF · sG · sH · sJ · sK · sL · s; · dF · dG · dH · dJ · dK · dL · d; ·</textPath>
+</text>
+<text fill="#ef4f96" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="13" letter-spacing="3">
+  <textPath href="#ringTextInner" startOffset="0%">OUTER FIELD / PREFIX / REGION / ADAPTIVE CELLS / CENTER / NUDGE / COMMIT / aS aD aF aG aH aJ aK aL a; / q w e r t y u i o p a s d f g h j k l ; z x c v b n m , . / / OUTER FIELD / PREFIX / REGION / ADAPTIVE CELLS / CENTER / NUDGE / COMMIT /</textPath>
+</text>
+
+<!-- churn rings and wave arms -->
+<g fill="none">
+  <circle cx="594" cy="606" r="364" stroke="#ef4f96" stroke-width="7" stroke-dasharray="22 14 3 14" opacity=".9"/>
+  <circle cx="600" cy="600" r="350" stroke="#f4ecd8" stroke-width="6" stroke-dasharray="20 12 3 12"/>
+  <circle cx="606" cy="594" r="316" stroke="#ef4f96" stroke-width="3" stroke-dasharray="92 30 12 30"/>
+  <circle cx="600" cy="600" r="304" stroke="#c8ef7e" stroke-width="2" stroke-dasharray="4 12"/>
+  <circle cx="600" cy="600" r="286" stroke="#f4ecd8" stroke-width="22" stroke-dasharray="58 24" opacity=".92"/>
+  <g stroke="#ef4f96" stroke-width="16" stroke-linecap="butt" opacity=".86">
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8"/>
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8" transform="rotate(60 600 600)"/>
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8" transform="rotate(120 600 600)"/>
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8" transform="rotate(180 600 600)"/>
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8" transform="rotate(240 600 600)"/>
+    <circle cx="600" cy="600" r="230" stroke-dasharray="128 8 3 8" transform="rotate(300 600 600)"/>
+  </g>
+  <g stroke="#f4ecd8" stroke-width="3" opacity=".8">
+    <path d="M600 600C706 530 820 558 858 660M600 600C684 514 760 500 838 532M600 600C660 700 648 804 572 860M600 600C494 670 380 642 342 540M600 600C516 686 440 700 362 668M600 600C540 500 552 396 628 340"/>
+    <path d="M600 600C690 548 780 564 818 640M600 600C648 682 646 760 590 812M600 600C510 652 420 636 382 560M600 600C552 518 554 440 610 388" stroke="#c8ef7e" stroke-width="2" stroke-dasharray="6 11"/>
+  </g>
+  <g transform="translate(7 -6)" opacity=".62">
+    <circle cx="600" cy="600" r="350" stroke="#ef4f96" stroke-width="3" stroke-dasharray="4 24"/>
+  </g>
+</g>
+
+<!-- churn fragments around the field -->
+<g>
+  <rect x="310" y="452" width="26" height="26" fill="#ef4f96" transform="rotate(24 323 465)"/>
+  <rect x="878" y="470" width="19" height="19" fill="#c8ef7e" transform="rotate(-18 887 479)"/>
+  <rect x="848" y="760" width="30" height="12" fill="#f4ecd8" transform="rotate(42 863 766)"/>
+  <rect x="316" y="730" width="18" height="38" fill="#ef4f96" transform="rotate(-28 325 749)"/>
+  <rect x="486" y="236" width="20" height="20" fill="#c8ef7e" transform="rotate(16 496 246)"/>
+  <rect x="704" y="930" width="24" height="9" fill="#f4ecd8" transform="rotate(-32 716 934)"/>
+  <circle cx="392" cy="586" r="7" fill="#c8ef7e"/>
+  <circle cx="810" cy="648" r="8" fill="#ef4f96"/>
+  <circle cx="662" cy="306" r="5" fill="#f4ecd8"/>
+  <path d="M448 788l15 24-30 2Z" fill="#f4ecd8"/>
+  <path d="M782 358l18-12 4 22Z" fill="#ef4f96"/>
+</g>
+
+<!-- stable central square field -->
+<circle cx="600" cy="600" r="186" fill="url(#core)" stroke="#f4ecd8" stroke-width="3"/>
+<circle cx="600" cy="600" r="170" fill="none" stroke="#ef4f96" stroke-width="2" stroke-dasharray="3 9"/>
+<text fill="#f4ecd8" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="12" letter-spacing="3.2">
+  <textPath href="#ringTextSmall" startOffset="0%">STABLE PARENT / CHANGING FIELD / STABLE PARENT / CHANGING FIELD / STABLE PARENT / CHANGING FIELD /</textPath>
+</text>
+<g fill="none">
+  <rect x="462" y="462" width="276" height="276" stroke="#ef4f96" stroke-width="2.5" transform="rotate(8 600 600)"/>
+  <rect x="490" y="490" width="220" height="220" stroke="#f4ecd8" stroke-width="3" transform="rotate(8 600 600)"/>
+  <rect x="522" y="522" width="156" height="156" stroke="#c8ef7e" stroke-width="2" transform="rotate(8 600 600)"/>
+  <rect x="550" y="550" width="100" height="100" stroke="#ef4f96" stroke-width="8" transform="rotate(8 600 600)"/>
+  <path d="M600 448V752M448 600H752" stroke="#f4ecd8" stroke-width="1.4" opacity=".45"/>
+</g>
+<rect x="562" y="562" width="76" height="76" fill="#ef4f96" transform="rotate(45 600 600)"/>
+<circle cx="600" cy="600" r="24" fill="#c8ef7e"/>
+<circle cx="600" cy="600" r="9" fill="#18124a"/>
+<g stroke="#f4ecd8" stroke-width="2" opacity=".6">
+  <path d="M600 500 600 536M600 664V700M500 600H536M664 600H700"/>
+</g>
+
+<!-- texture crescent and overprint -->
+<g clip-path="url(#crescent)">
+  <rect x="70" y="70" width="540" height="1060" fill="url(#dotsPink)" opacity=".5"/>
+  <rect x="70" y="70" width="540" height="1060" fill="url(#dotsChalk)" opacity=".3"/>
+</g>
+<circle cx="600" cy="600" r="536" fill="none" stroke="#f4ecd8" stroke-width="1" stroke-dasharray="4 20" opacity=".46" transform="rotate(11 600 600)"/>
+
+<!-- edition typography and registration -->
+<g fill="#f4ecd8" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="15" letter-spacing="3.2">
+  <text x="64" y="66">FIELD SYSTEMS / EDITION 05</text>
+  <text x="1136" y="66" text-anchor="end">ORIGINAL CONCENTRIC PRINT</text>
+  <text x="64" y="1138">STABLE CENTER / CHANGING FIELD</text>
+  <text x="1136" y="1138" text-anchor="end" fill="#c8ef7e">ONE ROW · ONE REGION · ONE POINT</text>
+</g>
+<g stroke="#f4ecd8" stroke-width="1.4" fill="none" opacity=".65">
+  <path d="M44 44h28M44 44v28M1156 44h-28M1156 44v28M44 1156h28M44 1156v-28M1156 1156h-28M1156 1156v-28"/>
+  <path d="M1086 600h54M600 90v54M114 600h-54M600 1110v-54" opacity=".45"/>
+</g>
+<g fill="#ef4f96" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="12" letter-spacing="2">
+  <text x="600" y="1180" text-anchor="middle">CHURN / PREFIX / REFINE / COMMIT / PRINT 05</text>
+</g>
+</svg>

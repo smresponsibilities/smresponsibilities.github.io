@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">The address ribbon</title>
+<desc id="desc">Original woven ribbon illustration on a midnight stage: a long ivory band carries rows of two-key addresses that bend toward a single marked point, with coral and cyan wind lines and floating key tiles.</desc>
+<defs>
+  <radialGradient id="stage" cx=".64" cy=".36" r=".95">
+    <stop offset="0" stop-color="#173a72"/>
+    <stop offset=".52" stop-color="#0a2147"/>
+    <stop offset="1" stop-color="#040c1d"/>
+  </radialGradient>
+  <linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fffaf0"/>
+    <stop offset=".55" stop-color="#efe5cf"/>
+    <stop offset="1" stop-color="#cfc3aa"/>
+  </linearGradient>
+  <linearGradient id="coral" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ff8b7b"/>
+    <stop offset="1" stop-color="#e4405e"/>
+  </linearGradient>
+  <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="20"/>
+  </filter>
+  <filter id="softer" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="38"/>
+  </filter>
+  <pattern id="stipple" width="14" height="14" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".9" fill="#b8ccec" opacity=".2"/>
+    <circle cx="9" cy="8" r=".6" fill="#7ad9e6" opacity=".16"/>
+  </pattern>
+  <pattern id="weaveShade" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+    <path d="M0 0V12" stroke="#16243d" stroke-width="1" opacity=".2"/>
+  </pattern>
+  <path id="spine" d="M110 1120C360 986 246 642 600 520 942 402 1058 612 1280 372 1392 250 1456 158 1620 66"/>
+  <path id="wind" d="M1650 80C1360 320 1140 120 860 250 620 360 440 610 80 900"/>
+  <path id="coralSpine" d="M-70 706C250 858 492 700 694 648 920 590 1080 764 1320 806 1468 832 1564 762 1670 688"/>
+</defs>
+
+<rect width="1600" height="1000" fill="url(#stage)"/>
+<rect width="1600" height="1000" fill="url(#stipple)"/>
+<ellipse cx="1100" cy="380" rx="620" ry="420" fill="#2e6ec2" opacity=".13" filter="url(#softer)"/>
+<path d="M0 880C340 820 610 914 900 888 1180 864 1370 790 1600 838V1000H0Z" fill="#030a18" opacity=".72"/>
+
+<g fill="none" stroke-linecap="round">
+  <path d="M120 860C350 760 470 600 700 468" stroke="#6fd7e2" stroke-width="2" opacity=".38"/>
+  <path d="M1060 744C1220 620 1320 486 1488 430" stroke="#6fd7e2" stroke-width="2" opacity=".34"/>
+  <path d="M96 284C280 206 430 244 560 332" stroke="#ff7d79" stroke-width="2" opacity=".42"/>
+  <path d="M1152 118C1300 96 1430 118 1540 196" stroke="#ff7d79" stroke-width="2" opacity=".38"/>
+  <path d="M200 180C330 140 420 180 470 270" stroke="#f4ecdc" stroke-width="1.4" stroke-dasharray="3 12" opacity=".5"/>
+  <path d="M1160 852C1300 806 1420 816 1530 880" stroke="#f4ecdc" stroke-width="1.4" stroke-dasharray="3 12" opacity=".42"/>
+</g>
+
+<!-- far coral ribbon -->
+<g fill="none" stroke-linecap="round">
+  <use href="#coralSpine" transform="translate(12 30)" stroke="#020814" stroke-width="72" opacity=".42" filter="url(#soft)"/>
+  <use href="#coralSpine" stroke="url(#coral)" stroke-width="56"/>
+  <use href="#coralSpine" transform="translate(0 -18)" stroke="#ffd2c8" stroke-width="5" opacity=".65"/>
+  <use href="#coralSpine" transform="translate(0 19)" stroke="#b62d4e" stroke-width="9" opacity=".5"/>
+  <use href="#coralSpine" stroke="#ffc0ad" stroke-width="2" stroke-dasharray="12 22" opacity=".8"/>
+</g>
+
+<!-- main woven ribbon -->
+<g fill="none" stroke-linecap="butt">
+  <use href="#spine" transform="translate(18 38)" stroke="#01050e" stroke-width="222" opacity=".68" filter="url(#soft)"/>
+  <use href="#spine" stroke="url(#ivory)" stroke-width="202"/>
+  <use href="#spine" stroke="url(#weaveShade)" stroke-width="202" opacity=".7"/>
+  <g transform="translate(0 -78)"><use href="#spine" stroke="#fffdf5" stroke-width="7" opacity=".85"/></g>
+  <g transform="translate(0 76)"><use href="#spine" stroke="#a99c82" stroke-width="15" opacity=".62"/></g>
+  <g transform="translate(0 90)"><use href="#spine" stroke="#f7efdd" stroke-width="4" opacity=".45"/></g>
+  <g stroke="#18243a" stroke-width="1.4" opacity=".25">
+    <use href="#spine" transform="translate(0 -58)"/>
+    <use href="#spine" transform="translate(0 -36)"/>
+    <use href="#spine" transform="translate(0 -14)"/>
+    <use href="#spine" transform="translate(0 8)"/>
+    <use href="#spine" transform="translate(0 30)"/>
+    <use href="#spine" transform="translate(0 52)"/>
+  </g>
+  <g stroke="#fffdf5" stroke-width="1" opacity=".68">
+    <use href="#spine" transform="translate(0 -46)"/>
+    <use href="#spine" transform="translate(0 -24)"/>
+    <use href="#spine" transform="translate(0 -2)"/>
+    <use href="#spine" transform="translate(0 20)"/>
+    <use href="#spine" transform="translate(0 42)"/>
+  </g>
+</g>
+
+<!-- addresses printed along the weave -->
+<g font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-weight="700" font-size="20" letter-spacing="8">
+  <g transform="translate(0 -55)" fill="#1a2942" opacity=".62">
+    <text><textPath href="#spine" startOffset="3%">as   ad   af   ag   ah   aj   ak   al   a;   sq   sw   se   sr   st   sy   su   si   so   sp   dw   de   dr   dt   dy   fr   ft   fy   fu   gt   gy   hu   hi   jo   jp   kL   l;</textPath></text>
+  </g>
+  <g transform="translate(0 1)" fill="#132038" opacity=".9" font-size="22" letter-spacing="9">
+    <text><textPath href="#spine" startOffset="1.2%">aS   aQ   aW   aE   aR   aT   aY   aU   aI   aO   aP   sQ   sW   sE   sR   sT   sY   sU   sI   sO   sP   dW   dE   dR   dT   dY   fR   fT   fY   fU   gT   gY   hU   hI   jO   jP   kL   l;</textPath></text>
+  </g>
+  <g transform="translate(0 57)" fill="#23324a" opacity=".58">
+    <text><textPath href="#spine" startOffset="4.5%">q   w   e   r   t   y   u   i   o   p   q   w   e   r   t   y   u   i   o   p   q   w   e   r   t   y   u   i   o   p   q   w   e   r   t   y   u   i   o   p   q   w   e   r   t   y   u   i   o   p   q   w   e   r   t   y</textPath></text>
+  </g>
+  <g font-size="28" letter-spacing="5" fill="#e63664">
+    <text><textPath href="#spine" startOffset="17%">aQ</textPath></text>
+    <text><textPath href="#spine" startOffset="41%">sR</textPath></text>
+    <text><textPath href="#spine" startOffset="66%">fU</textPath></text>
+  </g>
+</g>
+
+<!-- selected region and measured point -->
+<g transform="translate(1264 380) rotate(13)">
+  <rect x="-52" y="-52" width="104" height="104" fill="none" stroke="#e63664" stroke-width="7"/>
+  <rect x="-52" y="-52" width="104" height="104" fill="#e63664" opacity=".16"/>
+  <path d="M-78 0H78M0-78V78" stroke="#f3ebd9" stroke-width="3"/>
+  <circle cx="0" cy="0" r="15" fill="#e63664"/>
+  <circle cx="0" cy="0" r="5" fill="#f3ebd9"/>
+</g>
+<g fill="#f3ebd9" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="15" letter-spacing="3">
+  <text x="1350" y="330">ONE POINT</text>
+  <path d="M1308 344 1290 362" stroke="#f3ebd9" stroke-width="2"/>
+</g>
+
+<!-- floating key tiles and captions -->
+<g transform="translate(184 168) rotate(-11)">
+  <rect x="-4" y="6" width="112" height="112" fill="#020814" opacity=".55"/>
+  <rect width="104" height="104" fill="#ff6b67"/>
+  <rect x="10" y="10" width="84" height="84" fill="none" stroke="#091b37" stroke-width="2"/>
+  <text x="52" y="76" fill="#091b37" font-family="Arial,sans-serif" font-size="68" font-weight="700" text-anchor="middle">A</text>
+  <text x="0" y="-16" fill="#f3ebd9" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">01 / COLUMN</text>
+</g>
+<g transform="translate(1396 712) rotate(8)">
+  <rect x="-4" y="6" width="96" height="96" fill="#020814" opacity=".55"/>
+  <rect width="88" height="88" fill="#f3ebd9"/>
+  <rect x="9" y="9" width="70" height="70" fill="none" stroke="#e63664" stroke-width="2"/>
+  <text x="44" y="65" fill="#091b37" font-family="Arial,sans-serif" font-size="58" font-weight="700" text-anchor="middle">Q</text>
+  <text x="0" y="-15" fill="#6fd7e2" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">02 / ROW</text>
+</g>
+<g transform="translate(930 846) rotate(-5)">
+  <rect x="-94" y="-44" width="196" height="82" fill="#061530" opacity=".85" stroke="#6fd7e2" stroke-width="2"/>
+  <text x="-76" y="-14" fill="#6fd7e2" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">03 / NARROW</text>
+  <text x="-76" y="16" fill="#f3ebd9" font-family="Arial,sans-serif" font-size="25" font-weight="700">AQ → REGION</text>
+</g>
+<g fill="#f3ebd9" font-family="ui-monospace,'SFMono-Regular',Menlo,monospace" font-size="14" letter-spacing="3">
+  <text x="52" y="56">MOTION STUDY / 02</text>
+  <text x="1548" y="946" text-anchor="end">KEY → REGION → POINT</text>
+  <text x="470" y="946" fill="#6fd7e2">AN ORIGINAL ADDRESS DIAGRAM</text>
+</g>
+<g stroke="#6fd7e2" stroke-width="1.4" fill="none" opacity=".7">
+  <path d="M52 74H336M1264 74H1548"/>
+  <path d="M36 36h20M36 36v20M1564 36h-20M1564 36v20M36 964h20M36 964v-20M1564 964h-20M1564 964v-20"/>
+</g>
+</svg>

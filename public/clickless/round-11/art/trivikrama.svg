@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" role="img" aria-labelledby="title desc">
+<title id="title">Three scales of one selection</title>
+<desc id="desc">Original carved-relief triptych in bronze, plum and green patina: a full ten-by-thirty screen field, the selected region opened into adaptive cells, and one exact point. Three panels describe scale, not key count.</desc>
+<defs>
+  <radialGradient id="gallery" cx=".5" cy=".18" r=".95">
+    <stop offset="0" stop-color="#3f2d37"/>
+    <stop offset=".48" stop-color="#231923"/>
+    <stop offset="1" stop-color="#110d13"/>
+  </radialGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c2a57c"/>
+    <stop offset=".42" stop-color="#998766"/>
+    <stop offset=".73" stop-color="#6e765f"/>
+    <stop offset="1" stop-color="#4f594d"/>
+  </linearGradient>
+  <linearGradient id="bronzeDark" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6a5b48"/>
+    <stop offset="1" stop-color="#3f4a42"/>
+  </linearGradient>
+  <linearGradient id="reliefLight" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f6dfbc" stop-opacity=".55"/>
+    <stop offset=".55" stop-color="#f6dfbc" stop-opacity=".05"/>
+    <stop offset="1" stop-color="#251820" stop-opacity=".42"/>
+  </linearGradient>
+  <radialGradient id="spot" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#f0c894" stop-opacity=".52"/>
+    <stop offset="1" stop-color="#f0c894" stop-opacity="0"/>
+  </radialGradient>
+  <pattern id="gridOuter" width="27" height="17" patternUnits="userSpaceOnUse">
+    <path d="M27 0H0V17" fill="none" stroke="#2c201b" stroke-width="1.1" opacity=".58"/>
+  </pattern>
+  <pattern id="gridInner" width="33" height="128" patternUnits="userSpaceOnUse">
+    <path d="M33 0H0V128" fill="none" stroke="#2c201b" stroke-width="1.3" opacity=".62"/>
+  </pattern>
+  <pattern id="patina" width="22" height="22" patternUnits="userSpaceOnUse">
+    <circle cx="4" cy="5" r="1.4" fill="#5f8a7b" opacity=".36"/>
+    <circle cx="15" cy="14" r="1" fill="#df8a57" opacity=".34"/>
+    <path d="M0 19 19 0" stroke="#1d1718" stroke-width=".7" opacity=".18"/>
+    <circle cx="19" cy="4" r=".7" fill="#2b211b" opacity=".3"/>
+  </pattern>
+  <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+    <path d="M0 0V9" stroke="#1e1718" stroke-width="1.3" opacity=".22"/>
+  </pattern>
+  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+    <circle cx="2.5" cy="2.5" r="1.6" fill="#e4c56a" opacity=".28"/>
+  </pattern>
+  <clipPath id="clip1"><rect x="145" y="170" width="270" height="510"/></clipPath>
+  <clipPath id="clip2"><rect x="565" y="170" width="270" height="510"/></clipPath>
+  <clipPath id="clip3"><rect x="985" y="170" width="270" height="510"/></clipPath>
+</defs>
+
+<rect width="1400" height="920" fill="url(#gallery)"/>
+<rect width="1400" height="920" fill="url(#dots)"/>
+<ellipse cx="700" cy="130" rx="720" ry="430" fill="url(#spot)"/>
+<path d="M0 772H1400V920H0Z" fill="#0d0a10"/>
+<path d="M0 772H1400" stroke="#7a5d4d" stroke-width="2" opacity=".55"/>
+<path d="M0 790H1400" stroke="#f1d9b6" stroke-width="1" opacity=".16"/>
+
+<g fill="#f1dfc1" font-family="ui-monospace,monospace" font-size="14" letter-spacing="4">
+  <text x="80" y="56">SCALE STUDY / 03</text>
+  <text x="1320" y="56" text-anchor="end">ORIGINAL RELIEF STUDY / NOT A SACRED FIGURE</text>
+  <text x="80" y="854">WHOLE FIELD</text>
+  <text x="510" y="854">ONE REGION / ADAPTIVE CELLS</text>
+  <text x="940" y="854">CENTER OR REFINED POINT</text>
+  <text x="80" y="882" fill="#bca58c">SAME PARENT BOUNDS. THE FIELD SIMPLY NARROWS.</text>
+  <text x="1320" y="882" text-anchor="end" fill="#bca58c">ONE MODEL / THREE SCALES</text>
+</g>
+
+<!-- stepped bronze frames -->
+<g>
+  <rect x="186" y="68" width="188" height="34" fill="url(#bronzeDark)"/>
+  <rect x="152" y="92" width="256" height="28" fill="url(#bronze)"/>
+  <rect x="106" y="110" width="348" height="624" fill="url(#bronzeDark)"/>
+  <rect x="606" y="68" width="188" height="34" fill="url(#bronzeDark)"/>
+  <rect x="572" y="92" width="256" height="28" fill="url(#bronze)"/>
+  <rect x="526" y="110" width="348" height="624" fill="url(#bronzeDark)"/>
+  <rect x="1026" y="68" width="188" height="34" fill="url(#bronzeDark)"/>
+  <rect x="992" y="92" width="256" height="28" fill="url(#bronze)"/>
+  <rect x="946" y="110" width="348" height="624" fill="url(#bronzeDark)"/>
+</g>
+<g fill="none" stroke="#f5dfbd" stroke-width="1.5" opacity=".3">
+  <path d="M106 110H454M526 110H874M946 110H1294"/>
+  <path d="M152 92H408M572 92H828M992 92H1248"/>
+</g>
+
+<!-- panel niches -->
+<g>
+  <rect x="132" y="156" width="296" height="540" fill="url(#bronze)"/>
+  <rect x="552" y="156" width="296" height="540" fill="url(#bronze)"/>
+  <rect x="972" y="156" width="296" height="540" fill="url(#bronze)"/>
+  <rect x="132" y="156" width="296" height="540" fill="url(#patina)"/>
+  <rect x="552" y="156" width="296" height="540" fill="url(#patina)"/>
+  <rect x="972" y="156" width="296" height="540" fill="url(#patina)"/>
+  <rect x="132" y="156" width="296" height="540" fill="url(#reliefLight)"/>
+  <rect x="552" y="156" width="296" height="540" fill="url(#reliefLight)"/>
+  <rect x="972" y="156" width="296" height="540" fill="url(#reliefLight)"/>
+  <path d="M132 696H428M552 696H848M972 696H1268" stroke="#1d1518" stroke-width="10" opacity=".45"/>
+</g>
+
+<!-- panel I: full 10 x 30 field -->
+<g clip-path="url(#clip1)">
+  <rect x="145" y="170" width="270" height="510" fill="#b99d77"/>
+  <rect x="145" y="170" width="270" height="510" fill="url(#gridOuter)"/>
+  <rect x="145" y="170" width="270" height="510" fill="url(#hatch)" opacity=".7"/>
+  <rect x="145" y="170" width="270" height="510" fill="url(#reliefLight)"/>
+  <rect x="199" y="255" width="27" height="17" fill="#e45b3d" stroke="#f8e5c5" stroke-width="3"/>
+  <path d="M199 255 212.5 263.5 226 255M199 272 212.5 263.5 226 272" fill="none" stroke="#f8e5c5" stroke-width="1.5" opacity=".7"/>
+  <path d="M0 170V0H1400" fill="none"/>
+</g>
+<rect x="145" y="170" width="270" height="510" fill="none" stroke="#2c201b" stroke-width="2"/>
+<rect x="145" y="170" width="270" height="510" fill="none" stroke="#f5dfbd" stroke-width="1" opacity=".35" transform="translate(1 1)"/>
+
+<!-- panel II: region and adaptive cells -->
+<g clip-path="url(#clip2)">
+  <rect x="565" y="170" width="270" height="510" fill="#b99d77"/>
+  <rect x="565" y="170" width="270" height="510" fill="url(#hatch)" opacity=".62"/>
+  <rect x="565" y="170" width="270" height="510" fill="url(#reliefLight)"/>
+  <!-- selected wide region: 1 row x 9 cells -->
+  <rect x="580" y="288" width="240" height="126" fill="#caa87c" stroke="#2c201b" stroke-width="2"/>
+  <rect x="580" y="288" width="240" height="126" fill="url(#gridInner)"/>
+  <rect x="713" y="288" width="34" height="126" fill="#e45b3d" stroke="#f8e5c5" stroke-width="3"/>
+  <path d="M713 288 730 351 747 288M713 414 730 351 747 414" fill="none" stroke="#f8e5c5" stroke-width="1.4" opacity=".7"/>
+  <path d="M730 414V470M730 470 640 500M730 470 820 500" fill="none" stroke="#f8e5c5" stroke-width="1.5" stroke-dasharray="4 7" opacity=".85"/>
+  <!-- magnified cell detail -->
+  <rect x="628" y="500" width="204" height="126" fill="#b3936a" stroke="#2c201b" stroke-width="2"/>
+  <rect x="628" y="500" width="204" height="126" fill="url(#gridOuter)" opacity=".45"/>
+  <circle cx="730" cy="563" r="44" fill="none" stroke="#f3d16f" stroke-width="2" stroke-dasharray="4 7"/>
+  <path d="M674 563H786M730 507V619" stroke="#f3d16f" stroke-width="2"/>
+  <circle cx="730" cy="563" r="13" fill="#e45b3d" stroke="#f8e5c5" stroke-width="3"/>
+  <circle cx="730" cy="563" r="4" fill="#f8e5c5"/>
+  <!-- nested context marks -->
+  <path d="M590 212H652V246H590ZM590 246H620V280H590Z" fill="none" stroke="#2c201b" stroke-width="2" opacity=".5"/>
+  <path d="M818 212H790V246H818Z" fill="none" stroke="#f3d16f" stroke-width="2" opacity=".75"/>
+</g>
+<rect x="565" y="170" width="270" height="510" fill="none" stroke="#2c201b" stroke-width="2"/>
+<rect x="565" y="170" width="270" height="510" fill="none" stroke="#f5dfbd" stroke-width="1" opacity=".35" transform="translate(1 1)"/>
+
+<!-- panel III: exact point -->
+<g clip-path="url(#clip3)">
+  <rect x="985" y="170" width="270" height="510" fill="#b99d77"/>
+  <rect x="985" y="170" width="270" height="510" fill="url(#hatch)" opacity=".55"/>
+  <rect x="985" y="170" width="270" height="510" fill="url(#reliefLight)"/>
+  <g fill="none">
+    <circle cx="1120" cy="400" r="118" stroke="#2c201b" stroke-width="3"/>
+    <circle cx="1120" cy="400" r="104" stroke="#f3d16f" stroke-width="2" stroke-dasharray="2 10"/>
+    <circle cx="1120" cy="400" r="70" stroke="#2c201b" stroke-width="2"/>
+    <circle cx="1120" cy="400" r="46" stroke="#e45b3d" stroke-width="12" opacity=".9"/>
+    <path d="M1120 246V554M966 400H1274" stroke="#2c201b" stroke-width="2"/>
+    <path d="M1120 282V518M1002 400H1238" stroke="#f3d16f" stroke-width="1.5" opacity=".6"/>
+  </g>
+  <circle cx="1120" cy="400" r="20" fill="#e45b3d" stroke="#f8e5c5" stroke-width="4"/>
+  <circle cx="1120" cy="400" r="7" fill="#f8e5c5"/>
+  <path d="M1030 570C1072 600 1168 600 1210 570" fill="none" stroke="#2c201b" stroke-width="2" opacity=".45"/>
+  <path d="M1120 592V636" stroke="#f3d16f" stroke-width="2" stroke-dasharray="3 6"/>
+  <rect x="1076" y="636" width="88" height="16" fill="#2c201b" opacity=".2"/>
+</g>
+<rect x="985" y="170" width="270" height="510" fill="none" stroke="#2c201b" stroke-width="2"/>
+<rect x="985" y="170" width="270" height="510" fill="none" stroke="#f5dfbd" stroke-width="1" opacity=".35" transform="translate(1 1)"/>
+
+<!-- links between scales -->
+<path d="M226 263C330 250 456 302 576 336" fill="none" stroke="#f3d16f" stroke-width="3" stroke-dasharray="7 8"/>
+<path d="m564 322 18 13-20 10" fill="none" stroke="#f3d16f" stroke-width="3"/>
+<path d="M862 392C908 418 950 428 992 424" fill="none" stroke="#f3d16f" stroke-width="3" stroke-dasharray="7 8"/>
+<path d="m978 412 18 12-19 11" fill="none" stroke="#f3d16f" stroke-width="3"/>
+
+<!-- plinth labels -->
+<g fill="#f1dfc1" font-family="Georgia,serif" font-size="30" font-style="italic">
+  <text x="132" y="746">I</text>
+  <text x="552" y="746">II</text>
+  <text x="972" y="746">III</text>
+</g>
+<g fill="#d8c19f" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2.4">
+  <text x="168" y="744">10 COLUMNS / 30 ROWS</text>
+  <text x="588" y="744">REGION / 1 ROW x 9</text>
+  <text x="1016" y="744">EXACT POINT / MEASURED</text>
+</g>
+<g fill="#c3aa8f" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">
+  <text x="132" y="798">A / ADDRESS</text>
+  <text x="552" y="798">B / REFINE</text>
+  <text x="972" y="798">C / COMMIT</text>
+</g>
+</svg>

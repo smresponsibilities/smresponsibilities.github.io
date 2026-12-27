@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1000" role="img" aria-labelledby="title desc">
+<title id="title">A point held in the field</title>
+<desc id="desc">Original screen-print illustration: an anonymous archer silhouette draws a line toward one measured point inside layered target rings. Ink, vermilion, cream and a cobalt registration mark sit on warm paper.</desc>
+<defs>
+  <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e34b2d"/>
+    <stop offset="1" stop-color="#b82b19"/>
+  </linearGradient>
+  <radialGradient id="vignette" cx=".5" cy=".46" r=".7">
+    <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+    <stop offset="1" stop-color="#3b1c13" stop-opacity=".22"/>
+  </radialGradient>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r=".9" fill="#1a1714" opacity=".12"/>
+    <circle cx="7" cy="6" r=".6" fill="#1a1714" opacity=".08"/>
+  </pattern>
+  <pattern id="dotsInk" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(18)">
+    <circle cx="2.5" cy="2.5" r="2.05" fill="#1a1714" opacity=".55"/>
+  </pattern>
+  <pattern id="dotsCream" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+    <circle cx="2" cy="2" r="1.45" fill="#f7efdf" opacity=".46"/>
+  </pattern>
+  <pattern id="hatchRed" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)">
+    <path d="M0 0V8" stroke="#cf3a24" stroke-width="1.5" opacity=".55"/>
+  </pattern>
+  <clipPath id="sunClip"><circle cx="1016" cy="368" r="318"/></clipPath>
+  <clipPath id="figureClip">
+    <path d="M286 312C286 270 330 246 362 262 380 272 384 294 378 312L404 334 378 342C376 370 354 390 326 390 296 390 276 368 276 338Z"/>
+    <circle cx="352" cy="250" r="26"/>
+    <path d="M264 390C202 404 164 470 146 552L58 1000H570C566 794 532 616 458 512 420 458 344 414 264 390Z"/>
+    <path d="M300 404C380 408 474 424 556 430L660 430 662 470 556 478C466 476 386 462 304 450Z"/>
+    <path d="M286 420 334 512 392 354 428 372 366 554 318 520Z"/>
+  </clipPath>
+</defs>
+
+<rect width="1400" height="1000" fill="#efe5d0"/>
+<rect width="1400" height="1000" fill="url(#grain)"/>
+
+<!-- editorial marks -->
+<g fill="#1a1714" font-family="ui-monospace,monospace" font-size="15" letter-spacing="3">
+  <text x="54" y="56">FIELD NOTE 01 / CONCENTRATION</text>
+  <text x="1346" y="56" text-anchor="end">CLICKLESS / 2026</text>
+  <text x="54" y="112">ORIGINAL SCREEN-PRINT STUDY</text>
+</g>
+<g stroke="#1a1714" stroke-width="1.5">
+  <path d="M54 76H306M1094 76H1346"/>
+  <path d="M34 34h22M34 34v22M1366 34h-22M1366 34v22M34 966h22M34 966v-22M1366 966h-22M1366 966v-22"/>
+</g>
+
+<!-- vermilion field disc, with overprint dots -->
+<circle cx="1016" cy="368" r="318" fill="url(#sun)"/>
+<g clip-path="url(#sunClip)">
+  <rect x="698" y="50" width="636" height="636" fill="url(#dotsInk)" opacity=".42"/>
+  <path d="M770 110C690 280 742 512 940 632" fill="none" stroke="#f7efdf" stroke-width="18" opacity=".16"/>
+  <path d="M1280 148C1332 320 1274 544 1090 646" fill="none" stroke="#1a1714" stroke-width="12" opacity=".12"/>
+</g>
+<circle cx="1016" cy="368" r="318" fill="none" stroke="#1a1714" stroke-width="3"/>
+<path d="M680 368H1352M1016 32V704" stroke="#1a1714" stroke-width="1.5" opacity=".55"/>
+<path d="M738 566 862 690M1170 690 1294 566M1294 168 1170 44M862 44 738 168" fill="none" stroke="#f7efdf" stroke-width="2" opacity=".72"/>
+
+<!-- concentric measured field -->
+<circle cx="1016" cy="368" r="266" fill="none" stroke="#f7efdf" stroke-width="3"/>
+<circle cx="1016" cy="368" r="204" fill="none" stroke="#1a1714" stroke-width="3" stroke-dasharray="2 13"/>
+<circle cx="1016" cy="368" r="148" fill="none" stroke="#f7efdf" stroke-width="26"/>
+<circle cx="1016" cy="368" r="148" fill="none" stroke="#1a1714" stroke-width="2" stroke-dasharray="1 9"/>
+<circle cx="1016" cy="368" r="72" fill="none" stroke="#1a1714" stroke-width="3"/>
+<circle cx="1016" cy="368" r="12" fill="#1a1714"/>
+<circle cx="1016" cy="368" r="4" fill="#f7efdf"/>
+<path d="M958 368h-34M1108 368h34M1016 310v-34M1016 426v34" stroke="#1a1714" stroke-width="3"/>
+<g fill="#f7efdf" font-family="ui-monospace,monospace" font-size="13" letter-spacing="3">
+  <text x="1016" y="80" text-anchor="middle">TARGET / ONE POINT</text>
+  <text x="1016" y="742" text-anchor="middle">ADDRESS FIELD / MEASURED</text>
+</g>
+
+<!-- anonymous figure, with offset vermilion misregistration -->
+<g fill="#cf3a24" transform="translate(13 -11)" opacity=".92">
+  <path d="M286 312C286 270 330 246 362 262 380 272 384 294 378 312L404 334 378 342C376 370 354 390 326 390 296 390 276 368 276 338Z"/>
+  <circle cx="352" cy="250" r="26"/>
+  <path d="M264 390C202 404 164 470 146 552L58 1000H570C566 794 532 616 458 512 420 458 344 414 264 390Z"/>
+  <path d="M300 404C380 408 474 424 556 430L660 430 662 470 556 478C466 476 386 462 304 450Z"/>
+  <path d="M286 420 334 512 392 354 428 372 366 554 318 520Z"/>
+</g>
+<g fill="#1a1714">
+  <path d="M286 312C286 270 330 246 362 262 380 272 384 294 378 312L404 334 378 342C376 370 354 390 326 390 296 390 276 368 276 338Z"/>
+  <circle cx="352" cy="250" r="26"/>
+  <path d="M264 390C202 404 164 470 146 552L58 1000H570C566 794 532 616 458 512 420 458 344 414 264 390Z"/>
+  <path d="M300 404C380 408 474 424 556 430L660 430 662 470 556 478C466 476 386 462 304 450Z"/>
+  <path d="M286 420 334 512 392 354 428 372 366 554 318 520Z"/>
+</g>
+<rect x="0" y="0" width="780" height="1000" fill="url(#dotsCream)" clip-path="url(#figureClip)" opacity=".26"/>
+<path d="M212 540C186 664 158 816 132 982M342 572C366 716 396 856 436 996M432 502C480 584 514 694 536 812" fill="none" stroke="#efe5d0" stroke-width="4" opacity=".36"/>
+<path d="M302 286C320 304 352 318 382 318" fill="none" stroke="#efe5d0" stroke-width="5" opacity=".55"/>
+<path d="M342 424C406 436 474 446 544 448M334 442C398 456 466 462 532 462" fill="none" stroke="#efe5d0" stroke-width="3" opacity=".34"/>
+<path d="M632 418C650 424 650 474 632 482" fill="none" stroke="#efe5d0" stroke-width="5" opacity=".6"/>
+
+<!-- bow, string and the measured aim -->
+<path d="M552 74C758 318 760 556 574 768" fill="none" stroke="#1a1714" stroke-width="17" stroke-linecap="round"/>
+<path d="M546 112C706 320 706 528 566 732" fill="none" stroke="#cf3a24" stroke-width="4" opacity=".9"/>
+<path d="M552 74 388 354 574 768" fill="none" stroke="#1a1714" stroke-width="3"/>
+<path d="M592 350 986 367" fill="none" stroke="#f7efdf" stroke-width="6" stroke-dasharray="13 12"/>
+<path d="M592 350 986 367" fill="none" stroke="#1a1714" stroke-width="2" stroke-dasharray="13 12"/>
+<path d="m956 344 33 22-34 18" fill="none" stroke="#1a1714" stroke-width="4"/>
+<path d="M572 356h38M566 366h30M558 376h24" stroke="#1a1714" stroke-width="3"/>
+<path d="M588 346c18 0 26 8 26 18s-8 18-26 18" fill="none" stroke="#f7efdf" stroke-width="5"/>
+
+<!-- small registration and annotation details -->
+<g transform="translate(1264 786)">
+  <circle cx="0" cy="0" r="22" fill="none" stroke="#203bd6" stroke-width="2"/>
+  <path d="M-32 0H32M0-32V32" stroke="#203bd6" stroke-width="2"/>
+  <circle cx="0" cy="0" r="5" fill="#203bd6"/>
+</g>
+<g fill="#1a1714" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2">
+  <text x="1240" y="838" text-anchor="middle">REG / 01</text>
+  <text x="78" y="852">A / 01</text>
+  <text x="78" y="874">CONCENTRATION, NOT COMBAT</text>
+</g>
+<path d="M78 818V782H214" fill="none" stroke="#1a1714" stroke-width="1.5"/>
+<path d="M642 754C716 720 782 722 850 760" fill="none" stroke="#1a1714" stroke-width="1.5" stroke-dasharray="2 7"/>
+<text x="648" y="792" fill="#1a1714" font-family="ui-monospace,monospace" font-size="13" letter-spacing="2">BOW / HAND / FIELD</text>
+
+<!-- colophon band -->
+<rect x="0" y="904" width="1400" height="96" fill="#1a1714"/>
+<text x="46" y="966" fill="#efe5d0" font-family="'Arial Narrow',Arial,sans-serif" font-size="44" font-weight="700" letter-spacing="1">FOCUS / FIELD / POINT</text>
+<text x="1352" y="948" fill="#efe5d0" font-family="ui-monospace,monospace" font-size="12" text-anchor="end" letter-spacing="2">AN ORIGINAL STUDY</text>
+<text x="1352" y="970" fill="#efe5d0" font-family="ui-monospace,monospace" font-size="12" text-anchor="end" letter-spacing="2">NOT HISTORICAL ARTWORK</text>
+<rect x="0" y="0" width="1400" height="1000" fill="url(#vignette)" pointer-events="none"/>
+</svg>
