@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/materialize-portfolio-social-preview.yml'
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/materialize-portfolio-social-preview.yml'
+      - 'src/pages/index.astro'
 permissions:
   contents: write
 jobs:
