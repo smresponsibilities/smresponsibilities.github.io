@@ -27,19 +27,19 @@
   <div class="review-banner">
     <a class="review-mark" href="/clickless/">CLICKLESS <span>/ FIELD STUDIES</span></a>
     <p>Round 11 <b>Unapproved design review</b><span> · Browser-only simulation</span></p>
+    <nav class="study-switcher" aria-label="Design study selector">
+      <button type="button" data-previous aria-label="Previous design study">←</button>
+      <label>
+        <span class="visually-hidden">Select design study</span>
+        <select id="study-select" aria-label="Select design study"></select>
+      </label>
+      <button type="button" data-next aria-label="Next design study">→</button>
+      <span class="study-switcher-note">← → to compare</span>
+    </nav>
     <a class="back-link" href="/clickless/">Current page ↗</a>
   </div>
   <div id="study-root"></div>
   <p id="review-status" class="visually-hidden" role="status" aria-live="polite"></p>
-  <nav class="study-switcher" aria-label="Design study selector">
-    <button type="button" data-previous aria-label="Previous design study">←</button>
-    <label>
-      <span class="visually-hidden">Select design study</span>
-      <select id="study-select" aria-label="Select design study"></select>
-    </label>
-    <button type="button" data-next aria-label="Next design study">→</button>
-    <span class="study-switcher-note">← → to compare</span>
-  </nav>
 
   <template data-study="astra" data-label="01 · ASTRA / Vanishing field">
     <div class="study study--astra" data-study="astra">
@@ -81,6 +81,18 @@
             <div><span class="astra-num" aria-hidden="true">03</span><dt>Act</dt><dd>Space requests a click at the chosen point. In the browser study this is a local preview, never an operating-system event.</dd></div>
           </dl>
           <div class="astra-grammar-foot"><p>Semantic element hints remain experimental and are not part of this released browser model.</p><p>Native app: Windows primary; macOS and Linux X11 experimental; no native Wayland support.</p></div>
+        </section>
+
+        <section class="astra-statement" aria-label="Field note statement">
+          <div class="astra-statement-copy">
+            <p class="eyebrow">A / FIELD NOTE / POSITION</p>
+            <p class="astra-statement-line">A point is<br>an address<br><em>first.</em></p>
+          </div>
+          <div class="astra-statement-side">
+            <p>Clickless does not guess what you mean. It turns the screen into a measured field: a column, a row, a region, then one deliberate point.</p>
+            <p>Open source. Local browser study above, native utility below. No account, no telemetry, no borrowed metaphor between you and the cursor.</p>
+            <div class="astra-statement-rule" aria-hidden="true"><span>10</span><span>×</span><span>30</span><span>/</span><span>01</span></div>
+          </div>
         </section>
 
         <section class="practice-panel practice--astra" id="practice" data-practice hidden aria-labelledby="astra-practice-title">
@@ -165,6 +177,10 @@
           <article><p>03</p><h2>Exact point</h2><p>Space selects the cell center. A held refinement key and arrow nudges can adjust before release.</p></article>
         </section>
         <p class="tri-note">Adaptive refinement in the current model: 1–3 rows × 1–10 columns, calculated from the selected region’s size. The page stays quiet until practice opens.</p>
+        <aside class="tri-pullquote" aria-label="Field guide note">
+          <p>“The field changes scale.<br><em>The parent does not move.</em>”</p>
+          <span>FIELD GUIDE NOTE / 03 — CENTER STAYS MEASURED</span>
+        </aside>
         <section class="practice-panel practice--tri" id="practice" data-practice hidden aria-labelledby="tri-practice-title">
           <div class="tri-practice-title"><span>04 / PRACTICE</span><h2 id="tri-practice-title">Explore each scale yourself.</h2><p>Open the field to start. No grid labels are drawn before this action.</p></div>
           <div class="tri-practice-stage"><div class="field-wrap"><div class="practice-field field--tri" data-field tabindex="0" role="region" aria-label="Three scales keyboard grid practice field"><div class="field-scenery field-scenery--tri" aria-hidden="true"><span></span><span></span><span></span></div><div class="hint-layer" data-hints aria-hidden="true"></div><span class="practice-pointer" data-pointer aria-hidden="true"></span><span class="practice-mark" data-mark aria-hidden="true"></span></div><p class="field-caption">THE FIELD OPENS ON YOUR ACTION</p></div><aside class="tri-control-sheet"><div class="control-buttons"><button type="button" data-grid aria-pressed="false">Activate grid <kbd>Space</kbd></button><button type="button" data-free aria-pressed="false">Free pointer <kbd>H J K L</kbd></button><button type="button" data-center disabled>Click center <kbd>Space</kbd></button><button type="button" data-exit>Exit <kbd>Esc</kbd></button></div><output data-status role="status" aria-live="polite">Practice closed.</output><details class="assisted-picker"><summary>Choose without tiny labels</summary><div class="picker-row"><label>Column<select data-column></select></label><label>Row<select data-row></select></label><button type="button" data-region>Select region</button></div></details><details class="on-screen-keys"><summary>Use on-screen keys</summary><div class="keypad" data-keypad></div></details><p class="capture-note">Focus the field for physical keys. Escape cancels; Tab releases. No native desktop action.</p></aside></div>
@@ -183,6 +199,14 @@
         <article class="sanjaya-copy" aria-labelledby="sanjaya-title"><p class="eyebrow">A field report on visible state</p><h2 class="study-title" id="sanjaya-title">See where<br>the pointer goes.</h2><p class="standfirst">Clickless selects coordinates on screen. This page makes the boundary visible: a region, a refined point, and the explicit action between them.</p><p>It does not read button names or infer what is behind a target. Experimental semantic hints are a separate, unshipped native feature; this browser study does not implement them.</p><div class="hero-actions"><button type="button" class="button button-sanjaya" data-open-practice aria-controls="practice" aria-expanded="false">Open field report <span aria-hidden="true">↘</span></button><a class="text-link" href="#release">Native release notes</a></div><p class="source-note">Original carved-line panorama / state is measured, never guessed</p></article>
         <figure class="sanjaya-panorama"><img src="./round-11/art/sanjaya.svg" width="1600" height="900" alt="Original carved-line night panorama: an abstract observation instrument sends sightlines across engraved ridges to one measured region in dusty yellow and vermilion"><figcaption><span>PLATE 04 / VISIBLE STATE</span><span>AN ORIGINAL CARVED-LINE STUDY / NOT A SEMANTIC PROVIDER</span></figcaption></figure>
         <section class="sanjaya-ledger" id="notes" aria-label="What is and is not in the simulation"><h2>What the field reports.</h2><dl><div><dt>Grid</dt><dd>Two letters narrow the screen to a region.</dd></div><div><dt>Free pointer</dt><dd>H/J/K/L move in simulated steps; F/D preview clicks.</dd></div><div><dt>Native control</dt><dd>Never sent from the browser page.</dd></div><div><dt>Element names</dt><dd>Not inspected by this coordinate-grid demo.</dd></div></dl></section>
+        <section class="sanjaya-dispatch" aria-label="Dispatch note">
+          <p class="eyebrow">DISPATCH / 04-A</p>
+          <blockquote>“It reports where the pointer is going, <em>not</em> what sits underneath it.”</blockquote>
+          <div class="sanjaya-dispatch-foot">
+            <p><b>OBSERVED</b>A column, a row, a region, a point. Coordinates only.</p>
+            <p><b>NOT CLAIMED</b>Element names, intent, semantic targets or app state.</p>
+          </div>
+        </section>
         <section class="practice-panel practice--sanjaya" id="practice" data-practice hidden aria-labelledby="sanjaya-practice-title">
           <aside class="sanjaya-practice-rail"><p class="eyebrow">LIVE RECORD / 01</p><h2 id="sanjaya-practice-title">Open a local field.</h2><p>Only opening this section draws the dense grid. No label wall on initial load.</p><p class="rail-warning">Nothing here controls the real desktop.</p></aside>
           <div class="sanjaya-practice-main"><div class="field-wrap"><div class="practice-field field--sanjaya" data-field tabindex="0" role="region" aria-label="Sanjaya keyboard grid practice field"><div class="field-scenery field-scenery--sanjaya" aria-hidden="true"><span></span><span></span><span></span></div><div class="hint-layer" data-hints aria-hidden="true"></div><span class="practice-pointer" data-pointer aria-hidden="true"></span><span class="practice-mark" data-mark aria-hidden="true"></span></div><p class="field-caption">FIELD / LABELS ONLY WHILE ACTIVE</p></div><div class="sanjaya-action-rail"><div class="control-buttons"><button type="button" data-grid aria-pressed="false">Grid <kbd>Space</kbd></button><button type="button" data-free aria-pressed="false">Free pointer</button><button type="button" data-center disabled>Click center</button><button type="button" data-exit>Exit <kbd>Esc</kbd></button></div><output data-status role="status" aria-live="polite">Practice closed.</output><details class="assisted-picker"><summary>Choose without tiny labels</summary><div class="picker-row"><label>Column<select data-column></select></label><label>Row<select data-row></select></label><button type="button" data-region>Select region</button></div></details><details class="on-screen-keys"><summary>On-screen keys</summary><div class="keypad" data-keypad></div></details><p class="capture-note">Escape cancels; Tab releases. The action only updates this local report.</p></div></div>
@@ -199,6 +223,11 @@
       <main id="top">
         <section class="manthan-cover" aria-labelledby="manthan-title"><p class="edition-number">FIELD SYSTEMS / EDITION 05 / 2026</p><figure class="manthan-figure"><img src="./round-11/art/manthan.svg" width="1200" height="1200" alt="Original concentric print in indigo, hot pink and chalk: rings of address keys churn around a stable central square"><figcaption>ADDRESS FIELD / ORIGINAL CONCENTRIC PRINT</figcaption></figure><div class="manthan-title"><p class="eyebrow">An instrument for choosing a place</p><h2 class="study-title" id="manthan-title">The field<br>returns.</h2><p>One stable model. A changing field of view. Each key reduces the space that remains.</p><button type="button" class="button button-manthan" data-open-practice aria-controls="practice" aria-expanded="false">Enter the study <span aria-hidden="true">↓</span></button></div><div class="manthan-cover-meta" aria-hidden="true"><span>STABLE CENTER</span><span>CHANGING FIELD</span><span>PRINT 05 / 2026</span></div></section>
         <section class="manthan-register" id="contents" aria-label="Study contents"><div class="register-head"><span>CONTENTS</span><span>STATE / RESULT</span><span>STATUS</span></div><div><b>01</b><span>Dense grid</span><span>10 columns × 30 rows</span><span>Released</span></div><div><b>02</b><span>Nested refinement</span><span>Smaller cells inside chosen region</span><span>Released</span></div><div><b>03</b><span>Element hints</span><span>Native accessibility targets</span><span>Experimental / not in this demo</span></div><div><b>04</b><span>Free pointer</span><span>H/J/K/L, click and scroll bindings</span><span>Released</span></div></section>
+        <section class="manthan-editnote" aria-label="Edition note">
+          <p class="eyebrow">EDITOR’S NOTE / FIELD 01</p>
+          <p class="manthan-editnote-line">A stable centre, <em>a moving field.</em></p>
+          <p class="manthan-editnote-copy">Each key makes the remaining screen smaller. This edition is a browser study of that single idea: nothing here claims a new shortcut, a hidden feature or a faster promise.</p>
+        </section>
         <section class="practice-panel practice--manthan" id="practice" data-practice hidden aria-labelledby="manthan-practice-title"><div class="manthan-practice-heading"><p class="eyebrow">PRACTICE / FIELD 01</p><h2 id="manthan-practice-title">A state change, not a spectacle.</h2><p>Open the field to see the active labels. Until then, this edition stays quiet.</p></div><div class="manthan-practice-core"><div class="field-wrap"><div class="practice-field field--manthan" data-field tabindex="0" role="region" aria-label="Manthan keyboard grid practice field"><div class="field-scenery field-scenery--manthan" aria-hidden="true"><span></span></div><div class="hint-layer" data-hints aria-hidden="true"></div><span class="practice-pointer" data-pointer aria-hidden="true"></span><span class="practice-mark" data-mark aria-hidden="true"></span></div><p class="field-caption">ACTIVE FIELD / LABELS DRAWN ON REQUEST</p></div><aside class="manthan-control-ring"><div class="control-buttons"><button type="button" data-grid aria-pressed="false">Grid <kbd>Space</kbd></button><button type="button" data-free aria-pressed="false">Free pointer</button><button type="button" data-center disabled>Center click</button><button type="button" data-exit>Exit <kbd>Esc</kbd></button></div><output data-status role="status" aria-live="polite">Practice closed.</output><details class="assisted-picker"><summary>Region picker</summary><div class="picker-row"><label>Column<select data-column></select></label><label>Row<select data-row></select></label><button type="button" data-region>Select</button></div></details><details class="on-screen-keys"><summary>On-screen keys</summary><div class="keypad" data-keypad></div></details><p class="capture-note">Browser-only. Escape cancels; Tab releases field capture. No OS input.</p></aside></div></section>
         <section class="manthan-colophon" id="release"><div><p class="eyebrow">COLOPHON / NATIVE RELEASE</p><h2>Clickless 0.1.3</h2><p>Open-source Rust utility. Windows primary; macOS and Linux X11 experimental; no native Wayland support.</p><p class="manthan-colophon-note">Edition 05 / browser study only. No deployment or design approval is implied.</p></div><div class="release-links"><a class="button button-manthan" href="https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/Clickless-windows-x64.zip">Windows x64 ZIP</a><a href="https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/Clickless-macos.zip">macOS ZIP · experimental</a><a href="https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/Clickless-linux-x64.tar.gz">Linux X11 · experimental</a><a href="https://github.com/smresponsibilities/clickless/releases/download/v0.1.3/SHA256SUMS.txt">Checksums</a><a href="https://github.com/smresponsibilities/clickless">Source ↗</a></div></section>
       </main>
