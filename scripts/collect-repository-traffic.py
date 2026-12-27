@@ -10,6 +10,9 @@ import time
 from pathlib import Path
 from urllib import error, request
 
+from insights_github_growth import activity_summary, asset_intervals, asset_sample, merge_dated
+from insights_site_growth import crate_history, website_reports
+
 OWNER = "smresponsibilities"
 OUT = Path("public/insights/traffic.json")
 TOKEN = os.environ.get("INSIGHTS_TRAFFIC_TOKEN", "")
@@ -94,6 +97,10 @@ def merge_history_snapshots(previous, fresh):
                         by_day[day] = x
             if old_samples or new_samples:
                 out[key] = [by_day[d] for d in sorted(by_day)]
+        if "release_asset_samples" in new or "release_asset_samples" in old:
+            series = merge_dated(old.get("release_asset_samples"), new.get("release_asset_samples"))
+            out["release_asset_samples"] = series
+            out["release_asset_intervals"] = asset_intervals(series)
         for key in ("views", "clones"):
             older = old.get(key) or {}
             newer = new.get(key) or {}
@@ -140,7 +147,8 @@ while True:
         raise SystemExit("Could not list repositories: " + failure)
     if not isinstance(data, list):
         raise SystemExit("Unexpected repository list")
-    repos += [r for r in data if r.get("owner", {}).get("login", "").lower() == OWNER and not r.get("fork")]
+    repos += [r for r in data if r.get("owner", {}).get("login", "").lower() == OWNER
+              and r.get("private") is False and r.get("visibility", "public") == "public" and not r.get("fork")]
     if len(data) < 100:
         break
     page += 1
@@ -155,7 +163,8 @@ if OUT.exists():
             raise ValueError("invalid repository history")
     except (OSError, ValueError, AttributeError) as exc:
         raise SystemExit("Refusing to overwrite unreadable historical traffic: " + str(exc))
-now = dt.datetime.now(dt.timezone.utc).isoformat()
+as_of = dt.datetime.now(dt.timezone.utc)
+now = as_of.isoformat()
 result = {}  # Public snapshot must not retain repositories no longer public.
 for r in repos:
     name = r["name"]
@@ -218,6 +227,9 @@ for r in repos:
     else:
         snapshots[-1] = {"date": today, **metadata}
     entry["metadata_history"] = snapshots
+
+    # The opt-in expansion excludes the explicitly out-of-scope job projects.
+    growth_enabled = name.lower() not in {"jobscraper", "jobscraper_hourly", "jobscraper-next"}
 
     # Record operational metrics, preserving prior values on API failure.
     pulls, failure = get(f"/repos/{OWNER}/{name}/pulls?state=open&per_page=100")
@@ -294,6 +306,8 @@ for r in repos:
             "sample_size": len(commits), "sample_limit": 100,
             "by_day": merged_days,
         }
+    if growth_enabled:
+        entry["github_activity"] = activity_summary(get, OWNER, name, commits, failure, as_of)
     # Package-registry counters are NOT inferred from clone counts.
     # GitHub release assets are tracked separately above.
 
@@ -315,10 +329,15 @@ for r in repos:
         release_failure = "Release pagination limit reached (1000); totals incomplete"
     if release_failure:
         entry["errors"]["releases"] = release_failure
-        entry["releases"] = old.get("releases", {})
+        entry["releases"] = None   # An old asset list cannot establish current public visibility.
+        if growth_enabled:
+            entry["release_asset_samples"] = merge_dated(old.get("release_asset_samples"),
+                [{"date": today, "captured_at": now, "complete": False, "counters": {}}])
+            entry["release_asset_intervals"] = asset_intervals(entry["release_asset_samples"])
     else:
         assets = {}
-        for release in releases:
+        public_releases = [release for release in releases if release.get("draft") is False and release.get("published_at")]
+        for release in public_releases:
             for asset in release.get("assets", []):
                 asset_id = str(asset["id"])
                 assets[asset_id] = {
@@ -334,7 +353,7 @@ for r in repos:
             totals[classify_release_asset(asset.get("name"))] += int(asset.get("download_count") or 0)
         binary_downloads = totals["platform_archive"] + totals["distributable_other"]
         entry["releases"] = {
-            "release_count": len(releases),
+            "release_count": len(public_releases),
             "asset_count": len(assets),
             "download_count": total_downloads,
             "binary_downloads": binary_downloads,
@@ -353,12 +372,16 @@ for r in repos:
                   "distributable_downloads": binary_downloads,
                   "binary_downloads": binary_downloads,
                   "platform_archive_downloads": totals["platform_archive"],
-                  "release_count": len(releases), "asset_count": len(assets)}
+                  "release_count": len(public_releases), "asset_count": len(assets)}
         if not history or history[-1].get("date") != today:
             history.append(sample)
         else:
             history[-1] = sample
         entry["release_download_history"] = history
+        if growth_enabled:
+            entry["release_asset_samples"] = merge_dated(old.get("release_asset_samples"),
+                                                          [asset_sample(now, entry["releases"])])
+            entry["release_asset_intervals"] = asset_intervals(entry["release_asset_samples"])
 
     # Explicit registry mapping prevents falsely attributing similarly named packages.
     if name.lower() == "diypets":
@@ -370,6 +393,13 @@ for r in repos:
             package = {"registry": "crates.io", "name": "diypets",
                        "downloads": crate.get("downloads"),
                        "recent_downloads": crate.get("recent_downloads")}
+            registry_daily = crate_history(crate, as_of)
+            entry["package_daily_downloads"] = registry_daily
+            if registry_daily["state"] == "unverified_package":
+                entry["package_downloads"] = None
+                entry["package_download_history"] = []
+                result[name] = entry
+                continue
             entry["package_downloads"] = package
             snapshots = old.get("package_download_history", [])
             if not isinstance(snapshots, list):
@@ -383,9 +413,11 @@ for r in repos:
         except (error.HTTPError, error.URLError, TimeoutError, ValueError, KeyError) as exc:
             entry["errors"]["crates.io"] = type(exc).__name__
             entry["package_downloads"] = old.get("package_downloads")
+            entry["package_daily_downloads"] = {"state": "error", "reason": "fetch", "daily": []}
     result[name] = entry
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps({"generated_at": now, "owner": OWNER,
                            "window": "GitHub rolling 14 days; daily history starts at first successful collection",
+                           "website_reports": website_reports(as_of),
                            "repositories": result}, indent=2) + "\n")
 print(f"Collected {len(result)} non-fork owned repositories; no credentials written.")

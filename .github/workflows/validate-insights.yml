@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - 'scripts/collect-repository-traffic.py'
+      - 'scripts/insights_*_growth.py'
+      - 'public/insights/growth-audit.html'
+      - 'public/insights/project-cta.mjs'
+      - 'tests/test_insights_growth_audit.mjs'
       - 'public/insights/index.html'
       - '.github/workflows/*insights*.yml'
       - 'tests/test_*insights*.py'
@@ -18,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Python syntax
-        run: python3 -m py_compile scripts/collect-repository-traffic.py
+        run: python3 -m py_compile scripts/collect-repository-traffic.py scripts/insights_*_growth.py
       - name: JavaScript syntax
         run: |
           python3 - <<'PY'
@@ -31,7 +35,7 @@ jobs:
       - name: Python Insights regressions
         run: python3 -m unittest discover -s tests -p 'test_*insights*.py' -v
       - name: Node Insights regressions
-        run: node --test tests/test_insights_dashboard.mjs
+        run: node --test tests/test_insights_dashboard.mjs tests/test_insights_growth_audit.mjs
 
       - name: Install headless Chromium
         run: |
@@ -95,5 +99,12 @@ jobs:
           assert(!/contributors HTTP/.test(await page.locator('#repo-detail-status').innerText()));
           assert.deepEqual(errors,[]);
           console.log('INSIGHTS_PLAYWRIGHT_PASS: Chromium charts, taxonomy, maintenance, CSV, HTTP204, no browser errors');
+          await page.goto('http://127.0.0.1:8765/insights/growth-audit.html');
+          await page.waitForFunction(()=>document.querySelector('#status')?.textContent.startsWith('Snapshot:'));
+          assert.match(await page.locator('#website-reports').innerText(),/GA4 engagement|Not connected/);
+          await page.selectOption('#activity-window','90');
+          assert.match(await page.locator('#participation-status').innerText(),/Not collected|UTC/);
+          assert.match(await page.locator('#download-status').innerText(),/GitHub intervals/);
+          assert.deepEqual(errors,[]);
           await browser.close();
           JS

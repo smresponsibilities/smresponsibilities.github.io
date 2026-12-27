@@ -11,6 +11,12 @@ concurrency:
   cancel-in-progress: false
 jobs:
   collect:
+    # This is the existing scheduled collector; PR validation uses a separate job.
+    if: github.repository == 'smresponsibilities/smresponsibilities.github.io' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    permissions:
+      contents: write
+      actions: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -19,7 +25,7 @@ jobs:
           persist-credentials: true
       - name: Validate collector, tests, and dashboard
         run: |
-          python3 -m py_compile scripts/collect-repository-traffic.py
+          python3 -m py_compile scripts/collect-repository-traffic.py scripts/insights_*_growth.py
           python3 - <<'PY'
           from pathlib import Path
           html = Path('public/insights/index.html').read_text()
@@ -38,9 +44,25 @@ jobs:
             echo "::error::Set INSIGHTS_TRAFFIC_TOKEN (fine-grained PAT, Administration: read, selected repos)."
             exit 1
           fi
+      - name: Read-only Google access (optional)
+        id: google
+        if: vars.INSIGHTS_WIF_PROVIDER != '' && vars.INSIGHTS_GOOGLE_SERVICE_ACCOUNT != '' && (vars.INSIGHTS_GA4_PROPERTY_ID != '' || vars.INSIGHTS_GSC_PROPERTY != '')
+        continue-on-error: true
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
+        with:
+          workload_identity_provider: ${{ vars.INSIGHTS_WIF_PROVIDER }}
+          service_account: ${{ vars.INSIGHTS_GOOGLE_SERVICE_ACCOUNT }}
+          token_format: access_token
+          access_token_scopes: https://www.googleapis.com/auth/analytics.readonly,https://www.googleapis.com/auth/webmasters.readonly
+          create_credentials_file: false
+          export_environment_variables: false
       - name: Collect snapshots
         env:
           INSIGHTS_TRAFFIC_TOKEN: ${{ secrets.INSIGHTS_TRAFFIC_TOKEN }}
+          INSIGHTS_GA4_PROPERTY_ID: ${{ vars.INSIGHTS_GA4_PROPERTY_ID }}
+          INSIGHTS_GSC_PROPERTY: ${{ vars.INSIGHTS_GSC_PROPERTY }}
+          INSIGHTS_GA4_CTA_ENABLED: ${{ vars.INSIGHTS_GA4_CTA_ENABLED }}
+          INSIGHTS_GOOGLE_ACCESS_TOKEN: ${{ steps.google.outputs.access_token }}
         run: python3 scripts/collect-repository-traffic.py
       - name: Commit data only when changed
         id: save

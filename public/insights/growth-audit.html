@@ -1,37 +1,92 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Growth Audit | Project Insights</title>
+<meta name="description" content="Review separate GitHub traffic, repository participation, release downloads, and opt-in website analytics with their coverage and limits.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://shivammahajan.com/insights/growth-audit.html">
+<meta property="og:site_name" content="SM’S DEX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Growth Audit | Project Insights">
+<meta property="og:description" content="Separate GitHub activity, project adoption, and opt-in website engagement with evidence limits.">
+<meta property="og:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
+<meta property="og:url" content="https://shivammahajan.com/insights/growth-audit.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Growth Audit | Project Insights">
+<meta name="twitter:description" content="Separate GitHub activity, project adoption, and opt-in website engagement with evidence limits.">
+<meta name="twitter:image" content="https://shivammahajan.com/peony-gold-1200x630.png">
 <style>:root{color-scheme:dark;font:15px system-ui;background:#10151d;color:#e9edf5}body{max-width:1200px;margin:auto;padding:20px}a{color:#8cc7ff}section{margin:25px 0;padding:18px;border:1px solid #344355;border-radius:12px;background:#182432}h1,h2{line-height:1.2}p,small{color:#b6c3d3}table{border-collapse:collapse;width:100%;min-width:700px}th,td{text-align:left;padding:9px;border-bottom:1px solid #394657}th{position:sticky;top:0;background:#25364a}.scroll{overflow:auto;max-height:540px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.card{background:#233244;padding:14px;border-radius:9px}.card strong{display:block;font-size:1.7rem}button,select{background:#263c52;color:white;border:1px solid #62758a;padding:8px;border-radius:6px}button{cursor:pointer}.warning{border-left:4px solid #efb45d;padding:10px;background:#2d2930}</style></head><body>
-<a href="/insights/">← Project Insights</a><h1>Audience, adoption & engineering audit</h1><p id="status">Loading the collected GitHub snapshot…</p>
-<section><h2>Executive metrics</h2><div id="summary" class="cards"></div><p class="warning">GitHub page views are not unique people. Unique visitors cannot be summed across repositories to obtain account-wide people. Clones can include CI and bots. Stars are cumulative; new-star history exists only for collected dates. Package downloads are not installs or unique users.</p></section>
+<a href="/insights/">← Project Insights</a><main id="growth-main"><h1>Audience, adoption & engineering audit</h1><p id="status">Loading the collected snapshots…</p>
+<section><h2>Executive metrics</h2><div id="summary" class="cards"></div><p class="warning">GitHub views and clones are unclassified: GitHub does not identify human or automated traffic. GitHub page views are not unique people. Unique visitors cannot be summed across repositories to obtain account-wide people. Clones can include CI and bots. Stars are cumulative; new-star history exists only for collected dates. Package downloads are not installs or unique users.</p></section>
 <section><h2>Daily traffic across tracked repositories</h2><p>Missing data is shown as unavailable, not zero. The profile repository is separated because interactive navigation can dominate views.</p><div class="scroll"><table id="daily"></table></div></section>
-<section><h2>Project-level discovery & conversion signals</h2><label for="sort">Sort: </label><select id="sort"><option value="unique">Unique visitors</option><option value="views">Views</option><option value="stars">Stars</option><option value="clones">Clones</option></select><div class="scroll"><table id="projects"></table></div><p>Overview and release-page uniques are distinct within each path, not deduplicated across paths. Release uniques marked * are sums across release paths and may count the same visitor repeatedly. No causal star conversion rate is inferred from historical stars.</p></section>
+<section><h2>Project-level GitHub discovery signals</h2><label for="sort">Sort: </label><select id="sort"><option value="unique">Unique visitors</option><option value="views">Views</option><option value="stars">Stars</option><option value="clones">Clones</option></select><div class="scroll"><table id="projects"></table></div><p>Overview and release-page uniques are distinct within each path, not deduplicated across paths. Release uniques marked * are sums across release paths and may count the same visitor repeatedly. No causal star conversion rate is inferred from historical stars.</p></section>
+<section aria-labelledby="website-heading"><h2 id="website-heading">Website engagement and search</h2>
+<p>Site analytics, Web search visibility, GitHub traffic and known workflow activity are separate observations. An engaged session meets GA4 engagement criteria; it is not proof of human traffic. No attribution between these sources is inferred.</p><div id="website-reports"></div></section>
 <section><h2>Daily stars and forks</h2><label for="repo">Repository: </label><select id="repo"></select><div class="scroll"><table id="stars"></table></div></section>
+<section><h2>Download changes for the selected repository</h2><p>GitHub assets are cumulative counters observed at two instants, not daily downloads. Missing observations, a changed asset set, and a reset stay blank. crates.io provides dated crate totals separately; downloads are not installs.</p><div id="download-status"></div><div class="scroll" tabindex="0" role="region" aria-label="GitHub release asset intervals"><table id="asset-intervals"></table></div><div class="scroll" tabindex="0" role="region" aria-label="Package registry days"><table id="crate-daily"></table></div></section>
+<section><h2>External participation for the selected repository</h2>
+<label for="activity-window">Window: </label><select id="activity-window"><option value="7">7 complete UTC days</option><option value="30" selected>30 complete UTC days</option><option value="90">90 complete UTC days</option></select>
+<p id="participation-status" aria-live="polite"></p><div class="scroll" tabindex="0" role="region" aria-label="GitHub participation samples"><table id="activity"></table></div>
+<p>Each row counts distinct observed GitHub accounts in that role, not unique people. First-time means GitHub’s first-timer or first-time-contributor association on a PR, not lifetime reconstruction. Known owner, member and collaborator associations count as maintainer signals; bots have an explicit GitHub bot marker. Accounts lacking enough evidence remain unknown. Review coverage is sampled, not exhaustive.</p>
+</section>
 <section><h2>Discovery channels and popular paths</h2><div id="sources"></div></section>
 <section><h2>Adoption and release downloads</h2><div class="scroll"><table id="adoption"></table></div><p>Registry and release download fields are displayed only when collected; missing does not mean zero. Historical package counters may be cumulative.</p></section>
-<section><h2>Engineering operations and community</h2><div class="scroll"><table id="engineering"></table></div><p>CI success is a sample of recent workflow runs, not a main-branch release gate. External contribution cannot be established from usernames without verified ownership and bot classification.</p></section>
+<section><h2>Engineering operations and community</h2><div class="scroll"><table id="engineering"></table></div><p>CI success is a sample of recent workflow runs, not a main-branch release gate. Workflow runs are known automation activity, not measured bot visits or clones.</p></section>
 <section><h2>Coverage and caveats</h2><div id="coverage"></div></section>
+<noscript><p>JavaScript is disabled. The data is also available in the <a href="./traffic.json">public snapshot</a>.</p></noscript>
+</main>
 <script>
-const $=id=>document.getElementById(id),fmt=n=>n==null?'—':Number(n).toLocaleString(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id),fmt=n=>Number.isFinite(n)?n.toLocaleString():'—',esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const table=(id,head,rows)=>$(id).innerHTML='<thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>';
-const day=(r,kind,d)=>{const a=r[kind]?.daily;if(!Array.isArray(a))return null;const v=a.find(x=>x.timestamp?.slice(0,10)===d);return v?Number(v.count):null};
+const day=(r,kind,d)=>{const a=r[kind]?.daily;if(!Array.isArray(a))return null;const v=a.find(x=>x.timestamp?.slice(0,10)===d);return Number.isFinite(v?.count)?v.count:null};
 const hist=(r,k)=>Array.isArray(r[k])?r[k]:[];
-const link=(n,r)=>'<a href="'+esc(r.url||'https://github.com/smresponsibilities/'+encodeURIComponent(n))+'" rel="noopener">'+esc(n)+'</a>';
+const link=n=>'<a href="https://github.com/smresponsibilities/'+encodeURIComponent(n)+'" rel="noopener">'+esc(n)+'</a>';
 fetch('./traffic.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{
 const entries=Object.entries(data.repositories||{}),valid=entries.filter(([,r])=>r&&typeof r==='object'),dates=[...new Set(valid.flatMap(([,r])=>[...(r.views?.daily||[]),...(r.clones?.daily||[])].map(x=>x.timestamp?.slice(0,10)).filter(Boolean)))].sort();
 $('status').textContent='Snapshot: '+data.generated_at+' · '+valid.length+' repositories · '+data.window;
-const sum=k=>valid.reduce((s,[,r])=>s+(Number(r[k]?.last14_count)||0),0);
-const stars=valid.reduce((s,[,r])=>s+(Number(r.metadata?.stars)||0),0);
-const gain=valid.reduce((s,[,r])=>{const h=hist(r,'metadata_history').filter(x=>Number.isFinite(x.stars));return s+(h.length>1?h.at(-1).stars-h[0].stars:0)},0);
-$('summary').innerHTML=[['GitHub views (14d)',sum('views')],['Clones (14d)',sum('clones')],['Cumulative stars',stars],['Net recorded star change',gain],['Repositories',valid.length],['Starred repositories',valid.filter(([,r])=>r.metadata?.stars>0).length]].map(([k,v])=>'<div class="card"><strong>'+fmt(v)+'</strong>'+esc(k)+'</div>').join('');
+const collectValues=fn=>valid.map(([,r])=>fn(r)).filter(Number.isFinite);
+const total=values=>values.length?values.reduce((s,x)=>s+x,0):null;
+const views=collectValues(r=>r.errors?.views?null:r.views?.last14_count), clones=collectValues(r=>r.errors?.clones?null:r.clones?.last14_count);
+const stars=collectValues(r=>r.metadata?.stars);
+$('summary').innerHTML=[['GitHub views (14d; '+views.length+' repos)',total(views)],['GitHub clones (14d; '+clones.length+' repos)',total(clones)],['Cumulative stars ('+stars.length+' repos)',total(stars)],['Repositories',valid.length],['Starred repositories',stars.length?stars.filter(n=>n>0).length:null]].map(([k,v])=>'<div class="card"><strong>'+fmt(v)+'</strong>'+esc(k)+'</div>').join('');
 table('daily',['UTC date','Views','Views excl. profile','Clones','Repositories with view data','Repositories with clone data'],dates.map(d=>{const calc=(k,filter=()=>true)=>{const subset=valid.filter(([n,r])=>filter(n)&&day(r,k,d)!=null);return [subset.reduce((s,[,r])=>s+day(r,k,d),0),subset.length]};const [v,vc]=calc('views'),[vp,pvc]=calc('views',n=>n!=='smresponsibilities'),[c,cc]=calc('clones');return [esc(d),vc?fmt(v):'—',pvc?fmt(vp):'—',cc?fmt(c):'—',fmt(vc)+' / '+valid.length,fmt(cc)+' / '+valid.length]}));
 const projects=()=>{const sort=$('sort').value;const key=(r)=>sort==='unique'?r.views?.last14_uniques:sort==='views'?r.views?.last14_count:sort==='stars'?r.metadata?.stars:r.clones?.last14_count;table('projects',['Repository','Views','Unique visitors','Overview uniques','Release uniques','Clones','Unique cloners','Stars','Forks'],[...valid].sort((a,b)=>(key(b[1])||0)-(key(a[1])||0)).map(([n,r])=>{const p=r.paths||[];const overview=p.find(x=>x.title==='Overview');const releases=p.filter(x=>/\/releases/.test(x.path||''));return [link(n,r),fmt(r.views?.last14_count),fmt(r.views?.last14_uniques),fmt(overview?.uniques),releases.length?fmt(releases.reduce((s,x)=>s+(x.uniques||0),0))+'*':'—',fmt(r.clones?.last14_count),fmt(r.clones?.last14_uniques),fmt(r.metadata?.stars),fmt(r.metadata?.forks)]}));};$('sort').onchange=projects;projects();
 $('repo').innerHTML=valid.map(([n])=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('');$('repo').value=valid.some(([n])=>n==='diypets')?'diypets':valid[0]?.[0]||'';
-const starTable=()=>{const r=data.repositories[$('repo').value]||{},h=hist(r,'metadata_history');table('stars',['Date','Stars','New stars since prior snapshot','Forks','Fork change'],h.map((x,i)=>[esc(x.date),fmt(x.stars),i?fmt(x.stars-h[i-1].stars):'—',fmt(x.forks),i?fmt(x.forks-h[i-1].forks):'—']));};$('repo').onchange=starTable;starTable();
+const dateValue=d=>/^\d{4}-\d{2}-\d{2}$/.test(d??'')?Date.parse(d+'T00:00:00Z'):NaN;
+const delta=(before,after,key)=>Number.isFinite(before?.[key])&&Number.isFinite(after?.[key])&&dateValue(after.date)-dateValue(before.date)===86400000?after[key]-before[key]:null;
+const friendly={not_connected:'Not connected',not_enabled:'Not enabled',available:'Observed dates available',partial:'Partial coverage',error:'Unavailable: collection error',unavailable:'Not observed',bounded:'Bounded sample',missing:'No row returned',observed:'Observed',provider_partial:'Provider-limited',observed_interval:'Observed interval',gap:'Observation gap',asset_set_changed:'Asset set changed',counter_reset:'Counter reset',suppressed:'Withheld for privacy',unverified_package:'Package identity not verified'};
+const stateName=s=>friendly[s]||'Unavailable';
+const displayed=v=>v?.state==='suppressed'?'Withheld':fmt(v?.value);
+const roleNames={pr_authors:'PR opened',issue_authors:'Issue opened',reviewers:'Review submitted',commit_authors:'Default-branch commit authored',first_time_pr_authors:'GitHub-marked first-time PR opened',merged_pr_authors:'Author of merged PR',deduplicated_observed:'Observed unique accounts across roles'};
+const selected=()=>Object.prototype.hasOwnProperty.call(data.repositories||{},$('repo').value)?data.repositories[$('repo').value]:{};
+const participation=()=>{
+ const r=selected(), w=r.github_activity?.windows?.[$('activity-window').value];
+ $('participation-status').textContent=w?'UTC '+w.start+' through '+w.end_exclusive+' (exclusive). Up to '+r.github_activity.endpoint_page_cap+' records per endpoint and '+r.github_activity.review_pr_cap+' recent PRs for reviews.':'Not collected in this snapshot.';
+ table('activity',['Account role','External','Maintainer signal','Bot','Unknown','Coverage'],Object.entries(w?.roles||{}).map(([role,o])=>[esc(roleNames[role]||role),...['external','maintainer','bot','unknown'].map(g=>displayed(o.groups?.[g])),esc(stateName(o.coverage))]));
+};
+const repoViews=()=>{
+ const r=selected(),h=hist(r,'metadata_history').slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ table('stars',['UTC observation date','Stars','Net daily star change','Forks','Net daily fork change'],h.map((x,i)=>[esc(x.date),fmt(x.stars),fmt(delta(h[i-1],x,'stars')),fmt(x.forks),fmt(delta(h[i-1],x,'forks'))]));
+ const assets=hist(r,'release_asset_intervals'), reg=r.package_daily_downloads;
+ $('download-status').textContent=(assets.length?'GitHub intervals: '+assets.length:'GitHub intervals not yet collected')+' · Registry: '+(reg?stateName(reg.state):'not collected for this repository');
+ table('asset-intervals',['Observation start (UTC)','Observation end (UTC)','Asset downloads in interval','Coverage'],assets.slice().reverse().map(z=>[esc(z.start),esc(z.end),fmt(z.downloads),esc(stateName(z.state))]));
+ table('crate-daily',['crates.io date','DIYPets downloads'],hist(reg||{},'daily').slice().reverse().map(z=>[esc(z.date),fmt(z.downloads)]));
+ participation();
+};
+$('repo').onchange=repoViews;$('activity-window').onchange=participation;repoViews();
+const providers=[
+ ['ga4','GA4 engagement',['Sessions','Engaged sessions'],['sessions','engagedSessions']],
+ ['search_console','Google Search Console (Web)',['Impressions','Clicks'],['impressions','clicks']],
+ ['cta','Opt-in project CTA events',['Events'],['eventCount']],
+];
+$('website-reports').innerHTML=providers.map(([key,name,labels,fields])=>{const r=data.website_reports?.[key];const details=r?.date_basis?esc(r.date_basis)+' · '+esc(r.start)+' to '+esc(r.end)+' · '+fmt(r.observed_days)+' exposed days / '+fmt(r.returned_days)+' provider rows':'No report in this snapshot';return '<details><summary>'+esc(name)+' — '+esc(stateName(r?.state||'not_connected'))+'</summary><p>'+details+'</p><div class="scroll" tabindex="0" role="region" aria-label="'+esc(name)+' daily coverage"><table id="provider-'+key+'"></table></div></details>';}).join('');
+for(const [key,name,labels,fields] of providers){
+ const r=data.website_reports?.[key];
+ table('provider-'+key,['Provider date',...labels,'Availability'],hist(r||{},'daily').slice().reverse().map(o=>[esc(o.date),...fields.map(k=>fmt(o[k])),esc(stateName(o.state))]));
+}
 const ranked=[...valid].sort((a,b)=>(b[1].views?.last14_uniques||0)-(a[1].views?.last14_uniques||0));
 $('sources').innerHTML=ranked.map(([n,r])=>'<details><summary>'+esc(n)+' — '+fmt(r.views?.last14_uniques)+' unique visitors</summary><p>Referrers: '+(r.referrers||[]).slice(0,8).map(x=>esc(x.referrer)+': '+fmt(x.count)+' views / '+fmt(x.uniques)+' uniques').join('; ')+'</p><p>Popular paths: '+(r.paths||[]).slice(0,6).map(x=>esc(x.title||x.path)+': '+fmt(x.count)+' views / '+fmt(x.uniques)+' uniques').join('; ')+'</p></details>').join('');
-table('adoption',['Repository','Registry','Package downloads','Recent package downloads','Release history entries'],valid.filter(([,r])=>r.package_downloads||r.release_download_history?.length||r.releases?.length).map(([n,r])=>[link(n,r),esc(r.package_downloads?.registry||'—'),fmt(r.package_downloads?.downloads),fmt(r.package_downloads?.recent_downloads),fmt(hist(r,'release_download_history').length)]));
-table('engineering',['Repository','CI success / sample','Open issues + PRs','Open PR records','Contributors sampled','Latest push'],[...valid].sort((a,b)=>(b[1].views?.last14_uniques||0)-(a[1].views?.last14_uniques||0)).map(([n,r])=>[link(n,r),r.ci?.sample_size?fmt(r.ci.success_count)+' / '+fmt(r.ci.sample_size):'—',fmt(r.metadata?.open_issues_and_prs),fmt(hist(r,'open_pull_requests').length),fmt(hist(r,'contributors_sample').length),esc(r.metadata?.pushed_at||'—')]));
+table('adoption',['Repository','Registry','Package downloads','Recent package downloads','Release history entries'],valid.filter(([,r])=>r.package_downloads||r.release_download_history?.length||r.releases?.asset_count).map(([n,r])=>[link(n,r),esc(r.package_downloads?.registry||'—'),fmt(r.package_downloads?.downloads),fmt(r.package_downloads?.recent_downloads),fmt(hist(r,'release_download_history').length)]));
+table('engineering',['Repository','CI success / sample','Open issues + PRs','Open PR records','Contributors sampled','Latest push'],[...valid].sort((a,b)=>(b[1].views?.last14_uniques||0)-(a[1].views?.last14_uniques||0)).map(([n,r])=>[link(n,r),r.ci?.sample_size?fmt(r.ci.success_count)+' / '+fmt(r.ci.sample_size):'—',fmt(r.metadata?.open_issues_and_prs),fmt(r.open_pull_requests),fmt(r.contributors_sample?.count),esc(r.metadata?.pushed_at||'—')]));
 const missing=k=>valid.filter(([,r])=>!r[k]||(r.errors&&Object.keys(r.errors).some(e=>e.includes(k)))).length;
-$('coverage').innerHTML='<p>Missing view snapshots: '+missing('views')+'; missing clone snapshots: '+missing('clones')+'; missing metadata: '+missing('metadata')+'. Repositories with reported errors: '+valid.filter(([,r])=>Object.keys(r.errors||{}).length).length+'.</p><p>Do not sum repository uniques as distinct people. Path uniques may overlap. Zeroes are shown only where captured. Stars are cumulative. Referrers can be incomplete. This page does not have website analytics, bot detection, or authenticated package installation telemetry.</p>';
+$('coverage').innerHTML='<p>Missing view snapshots: '+missing('views')+'; missing clone snapshots: '+missing('clones')+'; missing metadata: '+missing('metadata')+'. Repositories with reported errors: '+valid.filter(([,r])=>Object.keys(r.errors||{}).length).length+'.</p><p>Do not sum repository uniques as distinct people. Path uniques may overlap. Zeroes are shown only where captured. Stars are cumulative. Referrers can be incomplete. Traffic is unclassified. Only explicit GitHub account evidence classifies the participation samples. Optional Google reports omit raw queries and withhold small daily counts. No provider measures installs here.</p>';
 }).catch(e=>{$('status').textContent='Unable to load snapshot: '+e.message;});
 </script></body></html>
