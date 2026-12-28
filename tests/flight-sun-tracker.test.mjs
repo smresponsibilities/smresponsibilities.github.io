@@ -43,6 +43,11 @@ test('worked example derives shade, twilight, sunrise and daylight minutes',()=>
  assert.equal(f.events[0].side,'right');
  assert.equal(f.segments.reduce((sum,s)=>sum+s.end-s.start,0),420);
 });
+test('published case study changes just the UTC departure and reverses the shade recommendation',()=>{
+ const morning=run({utc:'2024-06-21T08:00'}), evening=run({utc:'2024-06-21T17:00'});
+ assert.deepEqual([morning.counts.left,morning.counts.right,morning.recommendation],[0,360,'left']);
+ assert.deepEqual([evening.counts.left,evening.counts.right,evening.recommendation],[215,73,'right']);
+});
 test('night-only segments and a noon crossing do not invent a favored side',()=>{
  const f=run({from:'JFK',to:'BOS',utc:'2024-12-22T04:00',minutes:45});
  assert.equal(f.daylight,0);

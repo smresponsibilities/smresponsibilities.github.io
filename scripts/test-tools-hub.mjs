@@ -9,6 +9,8 @@ assert.match(hub, /<link rel="canonical" href="https:\/\/shivammahajan\.com\/too
 assert.match(hub, /<h1[^>]*>Free Browser Tools — No Login, Runs Locally<\/h1>/);
 const targets = [
   ['/flight-sun-tracker/', 'Flight Sun Tracker'],
+  ['/tools/ci-matrix-planner/', 'CI Matrix Planner'],
+  ['/tools/release-payload-check/', 'Release Payload Check'],
   ['/postie/', 'Postie'],
   ['/productivity-caller-simulator/', 'Phone Call Reminder Simulator'],
   ['/bouquet/', 'Digital Bouquet Maker'],
@@ -25,12 +27,12 @@ const schema = JSON.parse(hub.match(/<script type="application\/ld\+json">([\s\S
 const collection = schema['@graph'].find(node => node['@type'] === 'CollectionPage');
 assert.equal(collection.mainEntity.itemListElement.length, targets.length);
 assert.deepEqual(collection.mainEntity.itemListElement.map(item => [item.url, item.name]), targets.map(([href, name]) => ['https://shivammahajan.com' + href, name]));
-assert.equal((hub.match(/class="tool-card"/g) ?? []).length, 8);
+assert.equal((hub.match(/class="tool-card"/g) ?? []).length, targets.length);
 
 const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 assert.equal(new Set(locs).size, locs.length, 'zero duplicate sitemap loc entries');
-for (const route of ['/tools/', '/games/']) {
+for (const route of ['/tools/', '/games/', '/tools/ci-matrix-planner/', '/tools/release-payload-check/']) {
   assert.equal(locs.filter(url => url === 'https://shivammahajan.com' + route).length, 1, route + ' must appear once in sitemap');
 }
 for (const path of ['src/components/SiteHeader.astro', 'src/components/SiteDrawer.astro', 'src/pages/index.astro']) {
@@ -56,4 +58,10 @@ assert.ok(!readFileSync('astro.config.mjs', 'utf8').match(/customPages:\s*\[[^\]
 for (const path of ['dist/flight-sun-tracker/index.html', 'dist/bouquet/index.html', 'dist/linkedin-business-card-animation/index.html', 'dist/wordle-simulator/index.html', 'dist/clickless/index.html']) {
   assert.ok(existsSync(path), 'linked tool must exist in the production build: ' + path);
 }
+const planner = readFileSync('dist/tools/ci-matrix-planner/index.html', 'utf8');
+const inheritedAnalytics = /data-deferred-analytics|(?:mc\.yandex\.ru|www\.clarity\.ms|static\.cloudflareinsights\.com)/;
+assert.doesNotMatch(planner, inheritedAnalytics, 'calculator must not inherit site analytics, including its no-JS pixel');
+const releasePayload = readFileSync('dist/tools/release-payload-check/index.html', 'utf8');
+assert.doesNotMatch(releasePayload, inheritedAnalytics, 'release worksheet must not inherit site analytics');
+assert.match(hub, /data-deferred-analytics/, 'route-specific analytics exceptions must not replace hub behavior');
 console.log('Tools hub routes, schema, sitemap and build-output checks passed.');

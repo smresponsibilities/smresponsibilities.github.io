@@ -13,8 +13,8 @@ const read = path => readFileSync(path, 'utf8');
 const xml = read('dist/sitemap-0.xml');
 const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const urlSet = new Set(urls);
-assert.equal(urls.length,103 + extraIndexableDayCount());
-assert.equal(urlSet.size,103 + extraIndexableDayCount(),'no duplicate canonicals');
+assert.equal(urls.length,105 + extraIndexableDayCount());
+assert.equal(urlSet.size,105 + extraIndexableDayCount(),'no duplicate canonicals');
 assert.ok(existsSync('dist/rss.xml'),'site RSS feed exists');
 assert.match(read('dist/rss.xml'),/<rss\b/);
 const metaTags = html => [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map(([tag]) => Object.fromEntries(
@@ -123,6 +123,37 @@ assert.deepEqual(clickless.license,[
   'https://github.com/smresponsibilities/clickless/blob/v0.1.3/LICENSE-MIT',
   'https://github.com/smresponsibilities/clickless/blob/v0.1.3/LICENSE-APACHE',
 ]);
+const separately = read('dist/separately/index.html');
+const separatelyTags = metaTags(separately);
+const separatelySummary = separatelyTags.find(tag=>tag.name==='description').content;
+const separatelyApp = primaryNodes(separately).find(node=>types(node).includes('SoftwareApplication'));
+assert.equal(separatelyTags.find(tag=>tag.property==='og:description').content,separatelySummary);
+assert.equal(separatelyTags.find(tag=>tag.name==='twitter:description').content,separatelySummary);
+assert.equal(separatelyApp.description,separatelySummary);
+assert.match(separatelySummary,/recipe-based profile launcher.*check app support/);
+assert.doesNotMatch(separatelySummary,/separate logins|taskbar icons|on Windows, Linux and macOS/i);
+assert.equal(separatelyApp.url,origin+'/separately/');
+assert.equal(separatelyApp.softwareVersion,'0.3.0');
+assert.equal(separatelyApp.operatingSystem,'Windows x64, Linux x64, macOS (Apple silicon and Intel)');
+assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/releases\/tag\/v0\.3\.0"[^>]*>View the v0\.3\.0 release<\/a>/);
+assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/releases\/download\/v0\.3\.0\/SHA256SUMS\.txt"/);
+assert.match(separately,/Windows ZIP is unsigned.*SmartScreen/);
+assert.match(separately,/physical taskbar pinning is not verified/);
+assert.match(separately,/windows shared a taskbar class/);
+assert.match(separately,/Dock grouping was not measured/);
+assert.match(separately,/A successful preview is not proof/);
+assert.match(
+  separately,
+  /<pre\b[^>]*\bclass="launch-commands"[^>]*><code\b[^>]*>separately list\nseparately add vscode example-work\nseparately run vscode example-work --dry-run<\/code><\/pre>/,
+  'Separately keeps three copyable command lines in a scoped preformatted code block',
+);
+assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/blob\/main\/docs\/testing\.md"/);
+assert.match(separately,/href="https:\/\/github\.com\/smresponsibilities\/separately\/blob\/main\/docs\/verification\/vscode\.md"/);
+assert.match(separately,/Microsoft Teams is marked unsupported/);
+assert.doesNotMatch(separately,/v0\.0\.1 source in development|No supported installer/i);
+assert.match(read('dist/index.html'),/<a\b[^>]*href="\/separately\/"[^>]*>Separately — desktop app profiles<\/a>/);
+const separatelyMap = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(m=>m[1]).find(row=>row.includes('<loc>'+origin+'/separately/</loc>'));
+assert.match(separatelyMap,/<lastmod>2026-12-26(?:T[^<]*)?<\/lastmod>/);
 const gem = read('dist/candy-elimination-game/index.html');
 assert.match(gem,/<meta name="gem-bluff-worker" content="wss:\/\/gem-bluff-rooms\.peetal\.workers\.dev">/);
 assert.match(gem,/<link rel="preconnect" href="https:\/\/gem-bluff-rooms\.peetal\.workers\.dev"/);

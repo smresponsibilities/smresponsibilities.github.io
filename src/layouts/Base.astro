@@ -19,6 +19,7 @@ interface Props {
   // applies instead.
   accentTypes?: readonly string[];
   noindex?: boolean;
+  disableAnalytics?: boolean;
 }
 
 const {
@@ -30,6 +31,7 @@ const {
   structuredData,
   accentTypes,
   noindex,
+  disableAnalytics = false,
 } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, site).href;
@@ -90,7 +92,7 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
     <link rel="prefetch" href="/resume.pdf" />
     <link rel="prefetch" href="/resume/" />
     <!-- Session recording starts after interaction, outside the input handler. -->
-    <script is:inline data-deferred-analytics>
+    {!disableAnalytics && <script is:inline data-deferred-analytics>
       (() => {
         const listeners = new AbortController();
         let interacted = false, scheduled = false;
@@ -132,7 +134,7 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
           ym(112521507,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
         }
       })();
-    </script>
+    </script>}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"} />
@@ -172,13 +174,13 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
     <slot name="head" />
   </head>
   <body>
-    <noscript><div><img src="https://mc.yandex.ru/watch/112521507" class="metrika-pixel" width="1" height="1" alt="" role="presentation" /></div></noscript>
+    {!disableAnalytics && <noscript><div><img src="https://mc.yandex.ru/watch/112521507" class="metrika-pixel" width="1" height="1" alt="" role="presentation" /></div></noscript>}
     <slot />
     {Astro.url.pathname !== '/' && <SiteDrawer />}
     <CollapsibleBanners />
     <CardFinishes />
     <!-- Cloudflare Web Analytics -->
-    <script is:inline>
+    {!disableAnalytics && <script is:inline>
       window.addEventListener('load', function() {
         setTimeout(function() {
           var s = document.createElement('script');
@@ -188,7 +190,7 @@ const ogType = Astro.url.pathname === '/' ? 'profile' : isEditorial ? 'article' 
           document.body.appendChild(s);
         }, 2000);
       });
-    </script>
+    </script>}
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
