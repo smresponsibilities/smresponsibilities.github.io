@@ -1,0 +1,43 @@
+name: Materialize approved portfolio social screenshot
+on:
+  push:
+    branches:
+      - feat/portfolio-social-preview-real-screenshot
+    paths:
+      - '.github/workflows/materialize-portfolio-social-preview.yml'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/materialize-portfolio-social-preview.yml'
+      - 'src/pages/index.astro'
+permissions:
+  contents: write
+jobs:
+  install-approved-capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: true
+          ref: feat/portfolio-social-preview-real-screenshot
+      - name: Retrieve successful screenshot CI artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/${{ github.repository }}/actions/artifacts/17988367434/zip > /tmp/portfolio-approved.zip
+          unzip -q /tmp/portfolio-approved.zip -d /tmp/portfolio-approved
+          test -s /tmp/portfolio-approved/social-1200x630-zoom-52.png
+          test -s /tmp/portfolio-approved/directory-1900x900-zoom-75.png
+          cp /tmp/portfolio-approved/social-1200x630-zoom-52.png public/portfolio-social-preview.png
+          cp /tmp/portfolio-approved/directory-1900x900-zoom-75.png public/portfolio-directory-preview.png
+          file public/portfolio-social-preview.png public/portfolio-directory-preview.png
+      - name: Commit verified raster previews to PR branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/portfolio-social-preview.png public/portfolio-directory-preview.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'assets: add verified portfolio screenshots from successful capture CI'
+          git pull --rebase origin feat/portfolio-social-preview-real-screenshot
+          git push origin HEAD:feat/portfolio-social-preview-real-screenshot
