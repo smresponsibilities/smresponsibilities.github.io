@@ -1,0 +1,30 @@
+---
+import EditorialShell from '../../components/EditorialShell.astro';
+const title = 'When a flight leaves after midnight, which UTC date do you enter?';
+const description = 'Convert the departure on a ticket to UTC, including a previous-day example and a repeated clock hour. Use the departure airport, not your phone’s time zone.';
+const url = new URL(Astro.url.pathname, Astro.site!).href;
+const article = {'@context':'https://schema.org','@type':'BlogPosting',headline:title,description,url,author:{'@id':new URL('/#shivam-mahajan',Astro.site!).href}};
+---
+<EditorialShell title={title} heading={title} description={description} eyebrow="Flight Sun Tracker / Field notes" structuredData={article}
+  intro="A flight leaves Delhi at 12:20 a.m. on Tuesday, 5 January. Its departure offset is +05:30. In the UTC box, enter Monday, 4 January at 18:50. Keep the date you got after subtracting the offset.">
+  <a slot="actions" href="/flight-sun-tracker/">Open the calculator</a>
+  <section>
+    <h2>Copy three things from the itinerary</h2>
+    <p>Use the departure airport, the date printed for that leg, and the time at that airport. An arrival marked “+1” belongs to the other end of the leg. If your calendar has already converted the event to the time zone on your phone, go back to the itinerary before doing the subtraction.</p>
+    <p>UTC = local departure time minus its signed offset. With a positive offset, move the clock back. With a negative offset, move it forward. Here are three example inputs, not scheduled flights:</p>
+    <ul>
+      <li><strong>5 Jan 2027, 00:20 at +05:30.</strong> Subtract 5 hours 30 minutes: enter <strong>4 Jan, 18:50</strong>.</li>
+      <li><strong>5 Jan 2027, 08:00 at +00:00.</strong> The clock already shows UTC: enter <strong>5 Jan, 08:00</strong>.</li>
+      <li><strong>5 Jan 2027, 22:40 at −05:00.</strong> Add five hours: enter <strong>6 Jan, 03:40</strong>.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What if the itinerary only says 01:30?</h2>
+    <p>When clocks go back, 01:30 can occur twice. At −04:00 it means 05:30 UTC; at −05:00 it means 06:30 UTC. The airport name and clock reading alone may not distinguish them. Check the airline’s dated itinerary for the offset or UTC departure. If it does not resolve the hour, keep both possibilities; don’t treat either seat recommendation as certain.</p>
+    <p>A quick check before entering the result: add the departure offset back to the UTC time. For Delhi, 18:50 + 05:30 must give 00:20 <em>the next day</em>. Enter the elapsed flight duration separately; subtracting the clock times printed for two different airports can give the wrong duration.</p>
+  </section>
+  <section>
+    <h2>Why the calculator doesn’t convert the ticket for you</h2>
+    <p>The browser’s <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/datetime-local">date-and-time field</a> supplies a clock reading without an offset. The calculator treats those digits as UTC. Typing Delhi’s 00:20 into that field would run a different flight, five and a half hours later. To see how the tool uses the resulting instant, read the <a href="/projects/flight-sun-tracker/">solar calculation case study</a>.</p>
+  </section>
+</EditorialShell>

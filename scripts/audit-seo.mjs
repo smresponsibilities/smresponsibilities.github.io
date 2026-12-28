@@ -505,7 +505,7 @@ function nodesOfType(html, type) {
 }
 const siteOrigin = 'https://shivammahajan.com';
 const monthlyRoutes = [...pagesByRoute.keys()].filter(route => /^\/blog\/month\/[^/]+\/$/.test(route));
-checkFinalPolish(sitemapSetAudit.size === 103 + extraIndexableDayCount(), 'expected 101 legacy sitemap URLs, the RepoTidy dry run, Separately, plus valid non-milestone solutions');
+checkFinalPolish(sitemapSetAudit.size === 104 + extraIndexableDayCount() && sitemapSetAudit.has(siteOrigin + '/blog/flight-departure-local-time-to-utc/'), 'expected legacy URLs, the flight UTC article, and valid non-milestone solutions');
 checkFinalPolish(monthlyRoutes.length === 44 && monthlyRoutes.every(route => {
   const html = generated(route);
   return /\bnoindex\s*,\s*follow\b/i.test(metaContent(html, 'robots')) &&
