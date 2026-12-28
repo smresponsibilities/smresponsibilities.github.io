@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: true
+          ref: feat/portfolio-social-preview-real-screenshot
       - name: Retrieve successful screenshot CI artifact
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,4 +39,5 @@ jobs:
           git add public/portfolio-social-preview.png public/portfolio-directory-preview.png
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'assets: add verified portfolio screenshots from successful capture CI'
+          git pull --rebase origin feat/portfolio-social-preview-real-screenshot
           git push origin HEAD:feat/portfolio-social-preview-real-screenshot
