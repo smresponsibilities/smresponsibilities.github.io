@@ -1,111 +1,138 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Fierce Forms · Clickless Print Room</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Compare six museum originals with Clickless poster and relief proofs, inspect each pair side by side, and download the standalone SVG editions.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://shivammahajan.com/clickless/round-11/fierce/source/bhairava.jpg">
+<meta name="twitter:title" content="Fierce Forms · Clickless Print Room">
+<meta name="twitter:description" content="Compare six museum originals with Clickless poster and relief proofs, inspect each pair side by side, and download the standalone SVG editions.">
+<title>Fierce Forms · Clickless Print Room</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#09091a;color:#faf6eb;font:15px system-ui}header,footer{background:#2929eb;padding:15px 4vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}header,footer,small,button,.save{font:12px monospace;text-transform:uppercase;letter-spacing:.08em}a{color:inherit}h1,h2{font:normal 14vw/.95 'Arial Narrow',Impact,sans-serif;letter-spacing:-.07em;text-transform:uppercase;margin:4vw 0;text-align:center}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,345px),1fr));gap:4vw 2vw;padding:0 4vw 5vw}article{min-width:0;border-top:1px solid #53536c;padding-top:14px}h2{font-size:clamp(35px,4vw,70px);text-align:left;margin:12px 0}img{display:block;width:100%;height:auto;object-fit:contain}button,.save{display:inline-flex;align-items:center;justify-content:center;padding:10px;min-height:44px;background:none;border:1px solid #57576e;color:inherit;cursor:pointer;letter-spacing:0}button[aria-pressed=true],.save{background:#2929eb;border-color:#2929eb}.controls{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}small{color:#bebed9;line-height:1.55}p{margin:8px 0 16px}button:focus-visible,a:focus-visible{outline:3px solid #ffb860}
-header,footer{background:#14142a;border-bottom:2px solid #635aff}h1{font-size:clamp(36px,12vw,180px);font-weight:800;letter-spacing:-.08em;margin:2vw auto}article{border-color:var(--ink)}article small{display:block;min-height:3.1em;color:var(--ink)}article button[aria-pressed=true],article .save{background:var(--ink);border-color:var(--ink);color:#09091a}article .save{margin-left:auto}article img{background:#10102c}dialog{background:#080819;color:inherit;border:1px solid #57576e;width:min(96vw,1120px);padding:12px}dialog::backdrop{background:#050511ef}dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}.pair img{max-height:72vh}figure{margin:0}figcaption{font:12px monospace;margin-bottom:8px}@media(max-width:600px){.pair{grid-template-columns:1fr}.pair img{max-height:35svh}.controls>*{flex:1 0 auto}header{gap:14px}header span{display:none}}
+header,footer{background:#14142a;border-bottom:2px solid #635aff}h1{font-size:clamp(36px,12vw,180px);font-weight:800;letter-spacing:-.08em;margin:2vw auto}article{border-color:var(--ink)}article small{display:block;min-height:3.1em;color:var(--ink)}article button[aria-pressed=true],article .save{background:var(--ink);border-color:var(--ink);color:#09091a}article .save{margin-left:auto}article img{background:#10102c}dialog{background:#080819;color:inherit;border:1px solid #57576e;width:min(96vw,1120px);padding:12px}dialog::backdrop{background:#050511ef}dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px}.pair img{max-height:72vh}figure{margin:0}figcaption{font:12px monospace;margin-bottom:8px}@media(max-width:600px){.pair{grid-template-columns:1fr}.pair img{max-height:35svh}.controls>*{flex:1 0 auto}header{gap:14px}header span{display:none}}
+
+.plate{margin-top:14px}.downloads{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:wait}
 </style>
-<dialog aria-labelledby="proof-name"><form method="dialog"><strong id="proof-name"></strong><button>Close ×</button></form><div class="pair"><figure><figcaption>THE MET / ORIGINAL</figcaption><img alt="Museum source"></figure><figure><figcaption>CLICKLESS / PRINT</figcaption><img alt="Processed print"></figure></div></dialog>
-<header><a href="../round-11.html">Clickless / Studies</a><span>Print room · 01—06</span><a href="print-room.html">Archive</a></header><h1>Fierce Forms</h1><main></main><footer>The Metropolitan Museum of Art · Public domain sources · Clickless vector studies</footer>
-<script type="module">
-const works=[
- ['Bhairava',78187,'DP307219','Kathmandu Valley, Nepal · 16th century','#ffb345'],
- ['Kali',849489,'DP-22732-001','India · c. 1880–85','#ff523c'],
- ['Narasimha',786764,'DP-16219-016','India · 1886','#ff9036'],
- ['Durga',719420,'DP-12769-001','India · 9th century','#92beff'],
- ['Chamunda',38152,'DT5234','India · 10th–11th century','#f8d59c'],
- ['Mahakala',39600,'36 DP310530R3_61D','Bihar, India · 11th–12th century','#9e92ff']
-];
-// Fit a single scale, retaining the exact original viewport. Merge adjacent runs per ink.
-function separate(image,name,credit,color,mode){
- const W=image.naturalWidth,H=image.naturalHeight,s=Math.min(1,620/Math.max(W,H));
- const c=document.createElement('canvas'),w=c.width=Math.round(W*s),h=c.height=Math.round(H*s),ctx=c.getContext('2d');
- ctx.drawImage(image,0,0,w,h);
- const pixels=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
- for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
- const sorted=gray.slice().sort(),black=sorted[Math.floor(gray.length*.01)],white=sorted[Math.floor(gray.length*.995)];
- const editions={
-  Bhairava:['भैरव','01','#311333','#89251a','#dd5018'],
-  Kali:['काली','02','#11104a','#2726ac','#555afa'],
-  Narasimha:['नरसिंह','03','#32102b','#7d1527','#d63714'],
-  Durga:['दुर्गा','04','#10253b','#14515a','#278688'],
-  Chamunda:['चामुण्डा','05','#352039','#74364c','#c06344'],
-  Mahakala:['महाकाल','06','#141047','#381b99','#633be7']
- };
- const [title,number,shadow,mid,bright]=editions[name];
- const palette=mode==='Relief'?['#100e13','#30252a','#503c37','#75584a','#99755c','#b99777','#d9ba92','#ecd8b2','#fff5df']:['#080819',shadow,mid,bright,color,'#ffd588','#fff7dc'];
- const paths=palette.map(()=>[]);
- for(let y=0;y<h;y++){
-  let start=0,last=-1;
-  for(let x=0;x<=w;x++){
-   const i=y*w+x,edge=x>0&&x<w-1?(gray[i+1]-gray[i-1]):0;
-   const value=(gray[i]-black+(mode==='Relief' ? .38*edge : 0))/Math.max(1,white-black);
-   // Rotated ink screen, attenuated along high-contrast contours.
-   const dot=Math.cos(1.16*x+.55*y)+Math.cos(1.16*y-.55*x);
-   const grain=((Math.imul(i+1,2654435761)>>>24)/255-.5);
-   const tone=mode==='Poster'?value+(dot*.053+grain*.072)/(1+Math.abs(edge)/32):value;
-   const ink=x===w?-1:Math.max(0,Math.min(palette.length-1,Math.floor(tone*palette.length)));
-   if(last===ink)continue;
-   if(last>0)paths[last].push(`M${start} ${y}h${x-start}v1H${start}Z`);
-   start=x;last=ink;
-  }
- }
- const layers=paths.map((p,i)=>i?`<path id="ink-${i}" fill="${palette[i]}" d="${p.join('')}"/>`:'').join('');
- const art=`<g shape-rendering="crispEdges" transform="scale(${W/w} ${H/h})"><path fill="${palette[0]}" d="M0 0H${w}V${h}H0Z"/>${layers}</g>`;
- const poster=mode==='Poster';
- const frame=poster?`<g transform="scale(${W/1000})">
-  <rect width="1000" height="178" fill="#10102c"/>
-  <text x="32" y="126" fill="${color}" font-family="Kohinoor Devanagari,Noto Sans Devanagari,sans-serif" font-weight="700" font-size="108" lang="hi">${title}</text>
-  <text x="966" y="70" text-anchor="end" fill="#fff7dc" font-family="monospace" font-size="27" letter-spacing="4">CLICKLESS</text>
-  <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 06</text>
-  <path stroke="${color}" stroke-width="8" d="M0 174H1000"/>
- </g><g transform="translate(0 ${W*.178})">${art}</g>
- <g transform="translate(0 ${H+W*.178}) scale(${W/1000})">
-  <rect width="1000" height="270" fill="${mid}"/>
-  <text x="500" y="220" text-anchor="middle" font-family="Impact,Arial Narrow,Arial,sans-serif" font-weight="900" font-size="238" textLength="944" lengthAdjust="spacingAndGlyphs" fill="#fff7dc">${name.toUpperCase()}</text>
- </g>`:art;
- const height=poster?Math.round(H+W*.448):H;
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}"><title>${name} / ${mode}</title><desc>The Met · Public domain · ${credit}</desc>${frame}</svg>`;
- return URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-}
-for(const [index,[name,id,file,origin,color]] of works.entries()){
- const card=document.createElement('article'),credit=`https://www.metmuseum.org/art/collection/search/${id}`;
- card.innerHTML=`<small>0${index+1} / ${origin}</small><h2 style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden">${name}</h2><img style="margin-top:14px" alt="${name}"><div class="controls"></div><a href="${credit}">${name} · The Met · ${id} ↗</a><p role="status">Loading original…</p>`;
- document.querySelector('main').append(card);
- const preview=card.querySelector('img'),controls=card.querySelector('.controls'),status=card.querySelector('p');
- const source=new Image();source.crossOrigin='anonymous';source.src=`https://images2.metmuseum.org/CRDImages/as/web-large/${encodeURIComponent(file)}.jpg`;
- const save=document.createElement('a');save.className='save';let current;
- async function show(mode){
-  for(const b of controls.querySelectorAll('button'))b.disabled=true;
-  let next;
-  try{
-   next=mode==='Original'?source.src:separate(source,name,credit,color,mode);
-   const test=new Image();test.src=next;await test.decode();
-   const expected=mode==='Poster'?Math.round(source.naturalHeight+source.naturalWidth*.448):source.naturalHeight;
-   if(test.naturalWidth!==source.naturalWidth||test.naturalHeight!==expected)throw Error('Unexpected proportions');
-   preview.src=next;
-   if(current?.startsWith('blob:'))URL.revokeObjectURL(current);current=next;
-   if(mode==='Original')save.remove();else{save.href=next;save.download=`${name}-${mode}.svg`;save.textContent='Save SVG';controls.append(save)}
-   for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===mode));
-   status.textContent='';
-  }catch{if(next?.startsWith('blob:'))URL.revokeObjectURL(next);status.textContent='SVG unavailable. Original available from The Met.'}
-  finally{for(const b of controls.querySelectorAll('button'))b.disabled=false}
- }
- source.decode().then(()=>{
-  preview.src=source.src;
-  for(const mode of ['Original','Poster','Relief']){const button=document.createElement('button');button.textContent=mode;button.onclick=()=>show(mode);controls.append(button)}
-  card.style.setProperty('--ink',color);
-  const compare=document.createElement('button');
-  compare.textContent='Compare';
-  compare.onclick=()=>{
-   const dialog=document.querySelector('dialog');
-   const [original,print]=dialog.querySelectorAll('img');
-   original.src=source.src;print.src=current;
-   dialog.querySelector('strong').textContent=name+' / '+save.download.split('-').pop().replace('.svg','');
-   dialog.showModal();
-  };
-  controls.append(compare);
-  new MutationObserver(()=>{compare.hidden=!save.isConnected}).observe(controls,{childList:true});
-  compare.hidden=true;
-  show('Poster');
- }).catch(()=>{status.textContent='Image unavailable. Open the museum record above.'});
-}
-</script></html>
+</head>
+<body>
+<header><a href="../round-11.html">Clickless / Studies</a><span>Print room · 01—06</span><a href="print-room.html">Archive</a></header>
+<h1>Fierce Forms</h1>
+<main>
+  <article data-work="bhairava" style="--ink:#ffb345">
+    <small>01 / Kathmandu Valley, Nepal · 16th century</small>
+    <h2>Bhairava</h2>
+    <img class="plate" src="fierce/bhairava-poster.svg" width="600" height="791" alt="Bhairava launch poster">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/bhairava-poster.svg" download>Poster SVG</a>
+      <a href="fierce/bhairava-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/78187">The Met · 78187</a>
+    </div>
+  </article>
+  <article data-work="kali" style="--ink:#ff725c">
+    <small>02 / Kolkata, West Bengal · c. 1880–85</small>
+    <h2>Kali</h2>
+    <img class="plate" src="fierce/kali-poster.svg" width="471" height="836" alt="Kali launch poster" loading="lazy">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/kali-poster.svg" download>Poster SVG</a>
+      <a href="fierce/kali-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/849489">The Met · 849489</a>
+    </div>
+  </article>
+  <article data-work="narasimha" style="--ink:#ff9036">
+    <small>03 / Pune, Maharashtra · 1886</small>
+    <h2>Narasimha</h2>
+    <img class="plate" src="fierce/narasimha-poster.svg" width="472" height="836" alt="Narasimha launch poster" loading="lazy">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/narasimha-poster.svg" download>Poster SVG</a>
+      <a href="fierce/narasimha-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/786764">The Met · 786764</a>
+    </div>
+  </article>
+  <article data-work="durga" style="--ink:#92beff">
+    <small>04 / Eastern India, Bihar · late 9th century</small>
+    <h2>Durga</h2>
+    <img class="plate" src="fierce/durga-poster.svg" width="468" height="834" alt="Durga launch poster" loading="lazy">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/durga-poster.svg" download>Poster SVG</a>
+      <a href="fierce/durga-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/719420">The Met · 719420</a>
+    </div>
+  </article>
+  <article data-work="chamunda" style="--ink:#f8d59c">
+    <small>05 / India · 10th–11th century</small>
+    <h2>Chamunda</h2>
+    <img class="plate" src="fierce/chamunda-poster.svg" width="500" height="849" alt="Chamunda launch poster" loading="lazy">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/chamunda-poster.svg" download>Poster SVG</a>
+      <a href="fierce/chamunda-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/38152">The Met · 38152</a>
+    </div>
+  </article>
+  <article data-work="mahakala" style="--ink:#b3a7ff">
+    <small>06 / Bihar, India · 11th–12th century</small>
+    <h2>Mahakala</h2>
+    <img class="plate" src="fierce/mahakala-poster.svg" width="467" height="834" alt="Mahakala launch poster" loading="lazy">
+    <div class="controls" hidden>
+      <button type="button" data-mode="poster" aria-pressed="true">Poster</button>
+      <button type="button" data-mode="relief" aria-pressed="false">Relief</button>
+      <button type="button" data-mode="original" aria-pressed="false">Original</button>
+      <button type="button" data-compare>Compare</button>
+    </div>
+    <p role="status" hidden></p>
+    <div class="downloads">
+      <a href="fierce/mahakala-poster.svg" download>Poster SVG</a>
+      <a href="fierce/mahakala-relief.svg" download>Relief SVG</a>
+      <a href="https://www.metmuseum.org/art/collection/search/39600">The Met · 39600</a>
+    </div>
+  </article>
+</main>
+<dialog aria-labelledby="proof-name">
+  <form method="dialog"><strong id="proof-name"></strong><button autofocus>Close</button></form>
+  <div class="pair">
+    <figure><figcaption>The Met / Original</figcaption><img alt=""></figure>
+    <figure><figcaption></figcaption><img alt=""></figure>
+  </div>
+</dialog>
+<footer><span>The Metropolitan Museum of Art · Public domain sources</span><a href="fierce/manifest.json" download>Download provenance</a></footer>
+<script type="module" src="fierce-forms.mjs"></script>
+</body>
+</html>
