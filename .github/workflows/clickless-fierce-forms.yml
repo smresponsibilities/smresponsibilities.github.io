@@ -1,0 +1,132 @@
+name: Clickless Fierce Forms plates
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'public/clickless/round-11/fierce/source/**'
+      - '.github/workflows/clickless-fierce-forms.yml'
+permissions:
+  contents: write
+jobs:
+  plates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Cut poster and relief plates, proof each export
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core';
+          import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+          const root='public/clickless/round-11/fierce';
+          const out='clickless-fierce';
+          mkdirSync(out,{recursive:true});
+          // Source portraits and editions mirror public/clickless/round-11/fierce-forms.html.
+          const works=[
+           {name:'Bhairava',title:'भैरव',number:'01',slug:'bhairava',met:78187,origin:'Kathmandu Valley, Nepal · 16th century',color:'#ffb345',palette:['#311333','#89251a','#dd5018']},
+           {name:'Kali',title:'काली',number:'02',slug:'kali',met:849489,origin:'India · c. 1880–85',color:'#ff523c',palette:['#11104a','#2726ac','#555afa']},
+           {name:'Narasimha',title:'नरसिंह',number:'03',slug:'narasimha',met:786764,origin:'India · 1886',color:'#ff9036',palette:['#32102b','#7d1527','#d63714']},
+           {name:'Durga',title:'दुर्गा',number:'04',slug:'durga',met:719420,origin:'India · 9th century',color:'#92beff',palette:['#10253b','#14515a','#278688']},
+           {name:'Chamunda',title:'चामुण्डा',number:'05',slug:'chamunda',met:38152,origin:'India · 10th–11th century',color:'#f8d59c',palette:['#352039','#74364c','#c06344']},
+           {name:'Mahakala',title:'महाकाल',number:'06',slug:'mahakala',met:39600,origin:'Bihar, India · 11th–12th century',color:'#9e92ff',palette:['#141047','#381b99','#633be7']}
+          ];
+          const manifest={license:'The Metropolitan Museum of Art Open Access, public domain (CC0)',plates:[]};
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:1120,height:900}});
+          await page.setContent('<style>body{margin:0;display:grid;grid-template-columns:repeat(2,540px);background:#eae5dc;font:13px monospace}figure{margin:14px}img{display:block;width:512px;height:auto;background:#10102c}figcaption{padding:6px 0}</style><body></body>');
+          let sheets=0;
+          try {
+            for(const work of works){
+              const source=`${root}/source/${work.slug}.jpg`;
+              const url=`data:image/jpeg;base64,${readFileSync(source).toString('base64')}`;
+              for(const mode of ['Poster','Relief']){
+                const label=`${work.slug}-${mode.toLowerCase()}`;
+                const svg=await page.evaluate(async ({url,name,credit,color,mode,edition,label})=>{
+                  const image=new Image(); image.src=url; await image.decode();
+                  const [title,number,shadow,mid,bright]=edition;
+                  const W=image.naturalWidth,H=image.naturalHeight,s=Math.min(1,620/Math.max(W,H));
+                  const c=document.createElement('canvas'),w=c.width=Math.round(W*s),h=c.height=Math.round(H*s),ctx=c.getContext('2d');
+                  ctx.drawImage(image,0,0,w,h);
+                  const pixels=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
+                  for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
+                  const sorted=gray.slice().sort(),black=sorted[Math.floor(gray.length*.01)],white=sorted[Math.floor(gray.length*.995)];
+                  const palette=mode==='Relief'?['#100e13','#30252a','#503c37','#75584a','#99755c','#b99777','#d9ba92','#ecd8b2','#fff5df']:['#080819',shadow,mid,bright,color,'#ffd588','#fff7dc'];
+                  const paths=palette.map(()=>[]);
+                  for(let y=0;y<h;y++){
+                    let start=0,last=-1;
+                    for(let x=0;x<=w;x++){
+                      const i=y*w+x,edge=x>0&&x<w-1?(gray[i+1]-gray[i-1]):0;
+                      const value=(gray[i]-black+(mode==='Relief' ? .38*edge : 0))/Math.max(1,white-black);
+                      // Rotated ink screen, attenuated along high-contrast contours.
+                      const dot=Math.cos(1.16*x+.55*y)+Math.cos(1.16*y-.55*x);
+                      const grain=((Math.imul(i+1,2654435761)>>>24)/255-.5);
+                      const tone=mode==='Poster'?value+(dot*.053+grain*.072)/(1+Math.abs(edge)/32):value;
+                      const ink=x===w?-1:Math.max(0,Math.min(palette.length-1,Math.floor(tone*palette.length)));
+                      if(last===ink)continue;
+                      if(last>0)paths[last].push(`M${start} ${y}h${x-start}v1H${start}Z`);
+                      start=x;last=ink;
+                    }
+                  }
+                  const layers=paths.map((p,i)=>i?`<path id="ink-${i}" fill="${palette[i]}" d="${p.join('')}"/>`:'').join('');
+                  const art=`<g shape-rendering="crispEdges" transform="scale(${W/w} ${H/h})"><path fill="${palette[0]}" d="M0 0H${w}V${h}H0Z"/>${layers}</g>`;
+                  const poster=mode==='Poster';
+                  const frame=poster?`<g transform="scale(${W/1000})">
+                    <rect width="1000" height="178" fill="#10102c"/>
+                    <text x="32" y="126" fill="${color}" font-family="Kohinoor Devanagari,Noto Sans Devanagari,sans-serif" font-weight="700" font-size="108" lang="hi">${title}</text>
+                    <text x="966" y="70" text-anchor="end" fill="#fff7dc" font-family="monospace" font-size="27" letter-spacing="4">CLICKLESS</text>
+                    <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 06</text>
+                    <path stroke="${color}" stroke-width="8" d="M0 174H1000"/>
+                   </g><g transform="translate(0 ${W*.178})">${art}</g>
+                   <g transform="translate(0 ${H+W*.178}) scale(${W/1000})">
+                    <rect width="1000" height="270" fill="${mid}"/>
+                    <text x="500" y="220" text-anchor="middle" font-family="Impact,Arial Narrow,Arial,sans-serif" font-weight="900" font-size="238" textLength="944" lengthAdjust="spacingAndGlyphs" fill="#fff7dc">${name.toUpperCase()}</text>
+                   </g>`:art;
+                  const height=poster?Math.round(H+W*.448):H;
+                  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}"><title>${name} / ${mode}</title><desc>The Met · Public domain · ${credit}</desc>${frame}</svg>`;
+                  const probe=new Image(); probe.src=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})); await probe.decode();
+                  if(probe.naturalWidth!==W||probe.naturalHeight!==height)throw Error(`Unexpected proportions: ${label} ${probe.naturalWidth}x${probe.naturalHeight}, wanted ${W}x${height}`);
+                  const k=Math.min(1,240/Math.max(W,height)),cw=Math.max(1,Math.round(W*k)),ch=Math.max(1,Math.round(height*k));
+                  const cc=document.createElement('canvas');cc.width=cw;cc.height=ch;const cx=cc.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cw,ch);cx.drawImage(probe,0,0,cw,ch);
+                  const proof=cx.getImageData(0,0,cw,ch).data;let min=255,max=0;
+                  for(let i=0;i<proof.length;i+=4){min=Math.min(min,proof[i],proof[i+1],proof[i+2]);max=Math.max(max,proof[i],proof[i+1],proof[i+2])}
+                  if(max-min<20)throw Error(`Blank or low contrast: ${label}`);
+                  const figure=document.createElement('figure'),caption=document.createElement('figcaption');
+                  caption.textContent=label;figure.append(probe,caption);document.body.append(figure);
+                  return svg;
+                },{url,name:work.name,credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,color:work.color,mode,edition:[work.title,work.number,...work.palette],label});
+                const file=`${work.slug}-${mode.toLowerCase()}.svg`;
+                writeFileSync(`${root}/${file}`,svg);
+                manifest.plates.push({file,mode,source:`source/${work.slug}.jpg`,bytes:Buffer.byteLength(svg),credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,origin:work.origin});
+                if(manifest.plates.length%4===0)await flush();
+              }
+            }
+            writeFileSync(`${root}/manifest.json`,JSON.stringify(manifest,null,2));
+            writeFileSync(`${out}/manifest.json`,JSON.stringify(manifest,null,2));
+            if(manifest.plates.length%4)await flush();
+          } finally { await browser.close() }
+          async function flush(){
+            await page.screenshot({path:`${out}/sheet-${++sheets}.png`,fullPage:true});
+            await page.evaluate(()=>{for(const img of document.images)URL.revokeObjectURL(img.src);document.body.replaceChildren()});
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clickless-fierce-forms
+          path: |
+            clickless-fierce/
+            public/clickless/round-11/fierce/*.svg
+          if-no-files-found: error
+      - name: Commit generated plates
+        run: |
+          git add public/clickless/round-11/fierce
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(clickless): regenerate Fierce Forms SVG plates"
+          git push
