@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 450">
+<title>Sanjaya — midnight at the observatory</title>
+<defs>
+<pattern id="stars" width="131" height="83" patternUnits="userSpaceOnUse"><path fill="#ffe490" d="M27 17l1 5 5 1-5 1-1 5-1-5-5-1 5-1Z"/><circle cx="97" cy="56" r="1" fill="#fff"/></pattern>
+<path id="ridge" d="M-20 254Q72 228 128 182T243 193Q299 241 401 160T562 157Q602 213 685 169T840 111"/>
+<g id="vein" stroke="#f1b971" fill="none"><use xlink:href="#ridge"/><use xlink:href="#ridge" y="4"/><use xlink:href="#ridge" y="8"/><use xlink:href="#ridge" y="12"/></g>
+<g id="hill"><path fill="#47243e" d="M-20 254Q72 228 128 182T243 193Q299 241 401 160T562 157Q602 213 685 169T840 111V500H-20Z"/><use xlink:href="#vein"/><use xlink:href="#vein" y="16"/><use xlink:href="#vein" y="32"/><use xlink:href="#vein" y="48"/></g>
+<pattern id="stairs" width="10" height="13" patternUnits="userSpaceOnUse"><path fill="#e4a568" d="M0 0H10V3H0Z"/></pattern>
+</defs>
+<rect width="800" height="450" fill="#21152e"/><rect width="800" height="230" fill="url(#stars)"/><circle cx="604" cy="128" r="94" fill="#f6c268"/>
+<defs>
+<g id="pavilion" fill="#1e1229" stroke="#ffcd85" stroke-width="1.4"><path d="M-28 0V-45H28V0M-35-45H35L26-52H-26Z M-22-53Q-24-67-9-74L0-84 9-74Q24-67 22-53ZM0-84V-97"/><path fill="#ed945c" d="M-20-6V-29Q-20-34-15-37Q-10-34-10-29V-6ZM-6-6V-29L0-38 6-29V-6ZM11-6V-29L16-36 21-29V-6Z"/></g>
+<g id="city"><path fill="#20122c" stroke="#faaf73" d="M0 55V2H32V-14H57V10H95V-4H128V8H162V-20H194V0H250V55Z"/><use xlink:href="#pavilion" transform="translate(73 10) scale(.56)"/><use xlink:href="#pavilion" transform="translate(178 -20) scale(.46)"/><path stroke="#ffa75a" stroke-width="7" stroke-dasharray="3 9 4 5 3 15" d="M4 19H244M16 31H237"/></g>
+<pattern id="water" width="93" height="17" patternUnits="userSpaceOnUse"><path stroke="#a96367" d="M4 2H61M47 6H88M21 11H41M9 16H28"/></pattern>
+</defs>
+<circle cx="604" cy="128" r="102" stroke="#fbc977" fill="none" stroke-dasharray="1 3" stroke-width="8"/>
+<use xlink:href="#hill"/><use xlink:href="#hill" transform="translate(800 77) scale(-1 1)"/>
+<use xlink:href="#city" transform="translate(335 298) scale(.86)"/><use xlink:href="#city" transform="translate(550 286)"/><use xlink:href="#pavilion" transform="translate(652 296) scale(1.26)"/>
+<path fill="#231833" d="M275 336H800V450H275Z"/><path fill="url(#water)" d="M275 336H800V450H275Z"/>
+<path stroke="#ffbf69" stroke-width="3" d="M565 342h96m-83 7h56m-44 7h74m-105 6h73m-33 6h41m-63 8h32m-6 6h41m-59 9h37m-19 8h46m-85 6h50m-24 9h30m-11 12h23m-56 11h34"/>
+<path fill="#150e22" d="M477 396Q522 405 553 388L535 404H492ZM511 393V345L483 390Z"/>
+<path fill="#160e23" stroke="#efaa64" stroke-width="3" d="M-5 134Q176 532 421 216L447 228Q260 542-5 376Z"/>
+<path fill="#160e23" stroke="#efaa64" stroke-width="2" d="M12 450L234 75V450Z"/><path fill="url(#stairs)" d="M12 450L234 75V139L51 450Z"/>
+<path fill="#ba5845" d="M234 75L275 105V450H234Z"/><path fill="#efaa64" d="M132 450V375Q132 332 164 319Q196 332 196 375V450Z"/>
+<path stroke="#ffe49a" d="M234 75L604 193M234 75L604 213"/><rect x="594" y="193" width="20" height="20" fill="#ff3e25" stroke="#fff1c6" stroke-width="2"/>
+</svg>

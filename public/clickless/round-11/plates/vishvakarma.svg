@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<title>Vishvakarma — exploded address GJ</title>
+<defs>
+<pattern id="grid" width="32" height="12" patternUnits="userSpaceOnUse"><path d="M32 0H0V12" fill="none" stroke="#17383a" stroke-width="1.5"/></pattern>
+<pattern id="fine" width="32" height="44" patternUnits="userSpaceOnUse"><path stroke="#17383a" stroke-width="2" d="M0 0V44"/></pattern>
+<pattern id="shade" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#17383a" d="M0 0V5"/></pattern>
+</defs>
+<rect width="800" height="500" fill="#102e39"/>
+<defs><pattern id="ruling" width="20" height="20" patternUnits="userSpaceOnUse"><path fill="none" stroke="#38616b" stroke-width=".7" d="M0 20V0H20"/></pattern>
+<pattern id="ticks" width="16" height="14" patternUnits="userSpaceOnUse"><path stroke="#a5c5bd" d="M1 0V14M5 7V14M9 4V14M13 7V14"/></pattern></defs>
+<rect width="800" height="500" fill="url(#ruling)"/>
+<path fill="#e6e4d1" stroke="#93bdb4" stroke-width="2" d="M30 76L367 4 399 35V427L62 498 30 467Z"/>
+<rect x="448" y="18" width="304" height="14" fill="url(#ticks)"/>
+<path stroke="#98bdb6" fill="none" d="M448 47H736M448 40V54M736 40V54M434 107V151M428 107H440M428 151H440"/>
+<path fill="#e6e4d1" d="M448 107H736V151H448Z"/>
+<g transform="translate(592 332)" fill="none"><circle r="99" stroke="#cde2ce"/><circle r="91" stroke="#fff0c9" stroke-width="10" stroke-dasharray="1 4.72"/><circle r="83" fill="#e6e4d1" stroke="#fff2c9" stroke-width="3"/><path stroke="#eef1cd" d="M-122 0H122M0-123V111"/></g>
+<g transform="translate(42 104) skewY(-12)">
+<path fill="url(#shade)" stroke="#17383a" d="M0 360L22 385H342V25L320 0V360Z"/>
+<rect width="320" height="360" fill="url(#grid)" stroke="#17383a" stroke-width="2"/>
+<text x="9" y="-10" font-family="monospace" font-size="20" letter-spacing="20" fill="#17383a">ASDFGHJKL;</text>
+<rect x="128" width="32" height="360" fill="#217a73" opacity=".33"/><rect y="192" width="320" height="12" fill="#217a73" opacity=".33"/><rect x="128" y="192" width="32" height="12" fill="#d03a16"/>
+</g>
+<path stroke="#d03a16" stroke-width="1.5" stroke-dasharray="6 4" fill="none" d="M170 269L448 107M202 274L448 151M576 151L540 309M608 151L644 309"/>
+<g transform="translate(448 107)" stroke="#17383a"><path fill="url(#shade)" d="M0 44L14 58H302V14L288 0V44Z"/><rect width="288" height="44" fill="url(#fine)"/><rect x="128" width="32" height="44" fill="#d03a16"/></g>
+<g font-family="monospace" fill="#fff2c9" font-size="24"><text x="448" y="85">GJ / 1 × 9</text><text x="448" y="474">NUDGE +1 PX</text></g>
+<g transform="translate(592 332)" fill="none" stroke="#17383a"><circle r="77" stroke-width="2"/><path d="M-110 0H110M0-89V89M-70-32H70M-70 32H70M-32-70V70M32-70V70"/><circle r="6" fill="#17383a"/><path stroke="#d03a16" stroke-width="3" d="M9 0H32M21-10L32 0 21 10"/></g>
+</svg>

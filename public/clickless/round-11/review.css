@@ -773,3 +773,36 @@ button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .astra-ticker-track,.vayu-strip-track{animation:none!important;transform:none!important}
 }
+
+
+/* Keep the plate in the first phone view. */
+@media(max-width:680px){
+  .review-banner:has(+ #study-root .study--astra){display:flex;box-shadow:none;min-height:0;padding:4px 10px}
+  .review-banner:has(+ #study-root .study--astra)>:not(nav){display:none}
+  .review-banner:has(+ #study-root .study--astra) :is(nav,label,select){width:100%}
+  .astra-specs,.astra-copy .small-note{display:none}
+  .astra-copy .study-title{font-size:17vw}
+  .astra-copy .hero-actions{margin:0}
+  .astra-copy .eyebrow{text-wrap:balance}
+}
+
+
+.study .tri-plate img{aspect-ratio:1400/920;object-fit:contain}
+.manthan-figure figcaption{position:static}
+.study .vayu-ribbon img{height:100%;object-fit:cover}
+.vayu-ribbon figcaption{display:none}
+
+
+.astra-proof{position:relative;overflow:hidden;isolation:isolate;container-type:inline-size;background:#ff6826}
+.astra-proof img{object-position:50% 19%;transform:scale(1.39);transform-origin:50% 25%;filter:grayscale(1) contrast(1.85);mix-blend-mode:multiply}
+.astra-proof:before,.astra-proof:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none}
+.astra-proof:before{background:radial-gradient(#110e25 29%,transparent 36%) 0 0/5px 5px;mix-blend-mode:multiply}
+.astra-proof:after{background:linear-gradient(transparent 50%,#100b24 100%)}
+.astra-proof strong{position:absolute;z-index:2;bottom:0;left:2%;font:900 29cqw/.9 Arial,sans-serif;letter-spacing:-.08em;color:#fff5d7;transform:scaleY(1.18);transform-origin:bottom}
+.astra-plate figcaption{align-items:center;font-size:10px;letter-spacing:.03em}
+.astra-plate label{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}
+.astra-plate:has(:checked){box-shadow:none}
+.astra-plate:has(:checked) .astra-proof{background:#24150e}
+.astra-plate:has(:checked) img{mix-blend-mode:normal;filter:sepia(.48) contrast(1.44) brightness(.91);transform:scale(2.15);transform-origin:53% 21%}
+.astra-plate:has(:checked) :is(strong,.astra-proof:before){display:none}
+.astra-plate:has(:checked) .astra-proof:after{background:linear-gradient(105deg,#100908fa,transparent 65%,#ffa24538)}

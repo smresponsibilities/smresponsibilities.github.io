@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-300 -300 600 600">
+<title>Manthan — undertow</title>
+<defs>
+<g id="curl"><path fill="#ff498f" d="M-31-19C-167-84-118-247 78-323L231-295C40-269-98-139-31-19Z"/>
+<path fill="#161040" d="M-47-38Q-153-168 102-312Q-109-170-47-38M-58-42Q-180-174 53-306Q-156-165-58-42"/>
+<path fill="#ffe6c4" d="M-38-35C-96-145 25-247 157-278Q50-240 27-200Q47-219 64-216Q27-208 17-175Q22-194 2-181Q-66-116-38-35Z"/>
+<path fill="none" stroke="#ffe6c4" stroke-width="2" d="M-56-40Q-176-182 98-321M-64-43Q-193-167 66-322M-69-42Q-213-175 32-322"/><circle cx="29" cy="-183" r="5" fill="#ffe6c4"/><circle cx="47" cy="-201" r="3" fill="#ffe6c4"/></g>
+<g id="pair"><use xlink:href="#curl"/><use xlink:href="#curl" transform="rotate(180)"/></g>
+<path id="register" d="M-238 0A238 238 0 1 1 238 0A238 238 0 1 1-238 0"/>
+<g id="breaker" fill="#ffe6c4">
+<path d="M-102-61Q-140-119-90-174Q-98-153-83-169Q-46-204-3-176Q-29-181-16-169Q13-148-12-123Q-7-143-23-141Q-16-129-36-116Q-27-141-55-138Q-90-134-102-61Z"/>
+<path fill="#191344" d="M-92-123Q-59-178-26-154Q-62-170-92-123M-111-103Q-124-141-88-160Q-110-138-111-103M-82-148Q-56-182-21-171Q-54-177-82-148"/>
+<path fill="none" stroke="#ffe6c4" stroke-width="3" d="M-138-81Q-168-157-92-188M-130-87Q-148-146-107-170M-87-180Q-40-220 4-188"/>
+<path fill="none" stroke="#ffe6c4" stroke-width="6" stroke-dasharray="1 13 1 8 1 19" stroke-linecap="round" d="M-158-113Q-126-220-36-207T20-135"/>
+<circle cx="-41" cy="-118" r="5"/><circle cx="-24" cy="-107" r="2"/><circle cx="-6" cy="-115" r="3"/></g>
+<g id="tide"><use xlink:href="#breaker"/><use xlink:href="#breaker" transform="rotate(49) scale(.73)"/></g>
+</defs>
+<rect x="-300" y="-300" width="600" height="600" fill="#191344"/>
+<use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(45)"/><use xlink:href="#pair" transform="rotate(90)"/><use xlink:href="#pair" transform="rotate(135)"/>
+<use xlink:href="#tide"/><use xlink:href="#tide" transform="rotate(91) scale(.92)"/><use xlink:href="#tide" transform="rotate(187)"/><use xlink:href="#tide" transform="rotate(274) scale(.83)"/>
+<circle r="246" stroke="#191344" stroke-width="36" fill="none"/>
+<text font-family="monospace" font-size="19" letter-spacing="5" fill="#ffe6c4"><textPath xlink:href="#register">AQ AW AE AR AT AY AU AI AO AP AA AS AD AF AG AH AJ AK AL A; AZ AX AC AV AB AN AM A, A. A/</textPath></text>
+<rect x="-38" y="-38" width="76" height="76" fill="#191344" stroke="#ffe6c4" stroke-width="5"/><rect x="-14" y="-14" width="28" height="28" fill="#ff498f"/>
+</svg>

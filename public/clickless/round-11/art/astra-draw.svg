@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" width="1400" height="1000">
+<title>ASTRA — Before release</title>
+<defs>
+ <pattern id="cut" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)"><path stroke="#181514" stroke-width="2" d="M0 0V5"/></pattern>
+ <pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#171412"/></pattern>
+ <filter id="grain"><feTurbulence baseFrequency=".48" numOctaves="3" seed="17"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<path fill="#f6dfb7" d="M0 0H700V500H0z"/>
+<circle fill="#dc381d" cx="534" cy="215" r="202"/>
+<circle fill="url(#dot)" opacity=".44" cx="534" cy="215" r="202"/>
+<g fill="none" stroke="#ffe9bf" transform="translate(602 215)"><circle r="124"/><circle r="90" stroke-width="3"/><circle r="52"/><circle r="28" stroke-width="8"/><path d="M0-180V180M-180 0H98"/><circle r="5" fill="#171412"/></g>
+<path fill="url(#cut)" d="M0 326L134 244 247 366 368 296 461 368 591 311 700 376V500H0Z"/>
+<g fill="#171412">
+<!-- hair and wind -->
+<path d="M-35 17Q13 88 93 55Q163 14 214 84Q156 37 97 77Q11 118-35 17M-20 75Q27 123 111 78Q166 47 208 92C112 49 30 234-25 130Z"/>
+<path d="M-5 154Q58 189 119 105C166 38 259 47 277 121L270 149 292 184 276 190 280 201 271 206 277 213 269 218Q274 240 253 238L223 234 215 273 338 257 450 244 472 231 477 211 487 202 497 217 519 222 511 254 489 267 462 270Q354 322 273 326L203 500H0V335L131 265 148 203Q120 177 128 143Q50 232-5 154Z"/>
+<path fill="#f6dfb7" d="M243 102L267 119 263 144 283 181 266 184 271 192 249 192 259 199 238 204 268 210 260 216 264 226Q244 236 202 207L180 170 194 134Z"/>
+<path fill="url(#cut)" d="M190 150L253 106 224 170 251 185 225 178 248 204 205 221Z"/>
+<path d="M212 125Q238 118 266 143L233 133ZM224 145L260 147 244 156Z M214 166L255 157 229 168Z"/>
+<circle cx="249" cy="150" r="2" fill="#fff1cd"/>
+<path fill="#dc381d" d="M118 112Q186 38 274 111L270 128Q206 68 118 125L0 199V181Z"/>
+<g fill="none" stroke="#f6dfb7" stroke-width="2"><path d="M0 102Q46 132 122 81M0 116Q43 143 118 91M3 136Q53 150 107 109M152 85Q203 46 257 92M123 145Q179 98 212 106M136 154Q161 131 180 130M139 160L165 144M230 280Q292 284 452 252M250 287Q304 296 415 268M287 302L370 286"/><ellipse cx="175" cy="180" rx="11" ry="23" stroke-width="5"/></g>
+<!-- shoulder -->
+<path d="M-30 352Q128 205 233 275Q296 325 206 515H0Z"/>
+<path fill="#d6371e" d="M0 361Q158 206 250 301Q147 249 0 435ZM0 459Q150 308 224 308Q142 339 48 500H0Z"/>
+<path fill="url(#dot)" d="M0 361Q158 206 250 301Q147 249 0 435Z"/>
+<path fill="#f6dfb7" d="M73 500Q167 350 239 327Q158 382 103 500ZM136 500Q178 409 237 360L163 500Z"/>
+<!-- recurved limb and taut string -->
+<path d="M381-35Q512 50 494 221Q528 367 349 535L370 493Q490 340 478 218Q492 91 381-35Z"/>
+<path d="M411-1L195 215 370 501" fill="none" stroke="#171412" stroke-width="3"/>
+<path d="M404 0L188 215 363 501" fill="none" stroke="#f6dfb7" stroke-width="1.5"/>
+<path fill="#f6dfb7" d="M476 224L510 227 505 232 480 230 508 236 504 240 480 237 504 245 500 249 479 245Z"/>
+<!-- shaft, vanes and drawing hand -->
+<path stroke="#fae7c2" stroke-width="10" d="M115 215H552"/><path stroke="#171412" stroke-width="5" d="M115 215H552"/>
+<path d="M532 200L588 215 532 230 547 215Z"/>
+<path fill="#df381d" d="M110 197H168L195 212H135ZM110 233H168L195 218H135Z"/>
+<path stroke="#f6dfb7" stroke-width="3" d="M-12 243L134 228 171 199 219 197Q231 204 218 211L191 213 177 227 221 221Q235 225 218 234L186 241 214 238Q225 244 206 251L175 264 126 267-12 313Z"/>
+<path fill="#f6dfb7" d="M0 254L128 235 0 263ZM0 270L118 242 0 281ZM145 232L175 207 206 204 175 212ZM151 245L188 231 161 246ZM161 256L199 244 174 255Z"/>
+</g>
+<path filter="url(#grain)" opacity=".32" style="mix-blend-mode:multiply" d="M0 0H700V500H0Z"/>
+</svg>

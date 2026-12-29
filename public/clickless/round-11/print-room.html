@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Clickless | Museum print room</title><style>body{background:#191816;color:#f6ebd6;font:16px/1.5 system-ui;margin:4vw}h1{font:normal clamp(44px,8vw,106px)/1 Georgia;margin:.3em 0}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px}h2{font:24px Georgia;border-top:1px solid;padding-top:15px}img{width:100%;display:block}a,button{color:inherit}button,a[download]{display:inline-block;background:#fed379;color:#241f19;border:0;padding:12px;font:bold 14px system-ui;text-decoration:none;cursor:pointer;margin:8px 8px 12px 0}small{display:block}article{margin-bottom:32px}button:disabled{opacity:.5}</style><h1>Museum print room</h1><p>Clickless / Six studies · The Met Open Access<br>Choose a print to save its editable, four-ink SVG. Tap the title below a print for the original work.</p><main></main><script type="module">
+const studies=[
+ ['ASTRA','Archer','Indian archery','Rama', ['211425','ac291c','f75623','ffbe70','fff1cc']],
+ ['VAYU','Ikat','Patola','Indian textile',['081630','11557b','30bec9','ff7667','fff0cb']],
+ ['TRIVIKRAMA','Vamana','Indian temple relief','Indian sculpture',['221921','49463b','997052','d89a63','ffe4b9']],
+ ['SANJAYA','Moonlight landscape','Night landscape','Indian landscape',['1b132c','422544','88414c','e18b51','ffdc86']],
+ ['MANTHAN','Great Wave','Waves','Whirlpool',['130d33','332270','a83781','ff6292','ffebcb']],
+ ['VISHVAKARMA','Astrolabe','Mechanical drawing','Architectural drawing',['10292e','305456','71928b','ccba90','f9f1d7']]
+];
+const base='https://collectionapi.metmuseum.org/public/collection/';
+async function json(path){const r=await fetch(base+path,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error('Museum HTTP '+r.status);return r.json()}
+function print(image,study,title,id,relief){
+ const canvas=document.createElement('canvas'),scale=(relief?360:194)/Math.max(image.naturalWidth,image.naturalHeight);
+ const w=canvas.width=Math.max(1,Math.round(image.naturalWidth*scale)),h=canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+ const ctx=canvas.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(image,0,0,w,h);
+ const rgba=ctx.getImageData(0,0,w,h).data, tones=new Uint8Array(w*h);
+ for(let i=0;i<tones.length;i++)tones[i]=Math.round(.299*rgba[4*i]+.587*rgba[4*i+1]+.114*rgba[4*i+2]);
+ const sorted=tones.slice().sort(),lo=sorted[Math.floor(tones.length*.02)],hi=sorted[Math.floor(tones.length*.98)];
+ if(hi-lo<8)throw Error('Insufficient contrast');
+ const paths=['','','',''],colors=study[4];
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+ const i=y*w+x,X=x*10,Y=y*10;
+ const edge=relief?(tones[i]-tones[i-(x?1:0)])*.65:0;
+ const tone=Math.max(0,Math.min(4,4*(tones[i]+edge-lo)/(hi-lo))),k=Math.floor(tone);if(k===4)continue;
+ if(k<3)paths[k+1]+=`M${X} ${Y}h10v10h-10Z`;
+ const coverage=1-tone+k;
+ if(relief){const height=Math.round(coverage*10);if(height)paths[k]+=`M${X} ${Y+2}l10 -2v${height}l-10 2Z`}
+ else{const r=Math.round(5.5*Math.sqrt(coverage));if(r)paths[k]+=`M${X+5-r} ${Y+5}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`}
+ }
+ const layers=paths.map((d,n)=>`<g id="ink-${n+1}" fill="#${colors[n]}"><path d="${d}"/></g>`).reverse().join('');
+ const text=`<svg xmlns="http://www.w3.org/2000/svg" width="${w*5}" height="${h*5}" viewBox="0 0 ${w*10} ${h*10}"><title>${study[0]} — ${title.replaceAll('&','&amp;').replaceAll('<','&lt;')}</title><desc>The Metropolitan Museum of Art, public domain. https://www.metmuseum.org/art/collection/search/${id}</desc><rect width="100%" height="100%" fill="#${colors[4]}"/>${layers}</svg>`;
+ return URL.createObjectURL(new Blob([text],{type:'image/svg+xml'}));
+}
+function setup(study){
+ const section=document.createElement('section');document.querySelector('main').append(section);
+ section.innerHTML=`<h2>${study[0]}</h2><div></div><small>Queued</small><button>Find more works</button>`;
+ const box=section.querySelector('div'),status=section.querySelector('small'),btn=section.querySelector('button');
+ let query=1,ids=study[0]==='ASTRA'?[38136]:[],seen=new Set();
+ async function add(obj,local){
+ const image=new Image();image.crossOrigin='anonymous';image.src=local||obj.primaryImageSmall;await image.decode();
+ const card=document.createElement('article'),preview=new Image(),source=document.createElement('a');source.href='https://www.metmuseum.org/art/collection/search/'+obj.objectID;source.textContent=obj.title;preview.alt=obj.title;card.append(preview,source,document.createElement('br'));
+ for(const style of ['Poster','Relief']){
+ const url=print(image,study,obj.title,obj.objectID,style==='Relief');
+ const show=document.createElement('button'),save=document.createElement('a');show.textContent=style;save.textContent='Save '+style+' SVG';save.href=url;save.download=`${study[0]}-${obj.objectID}-${style}.svg`;
+ show.onclick=()=>{preview.src=url};card.append(show,save,document.createElement('br'));if(style==='Poster')preview.src=url;
+ }
+ await preview.decode();box.append(card);seen.add(obj.objectID);
+ }
+ async function run(){btn.disabled=true;let added=0,last='';status.textContent='Finding public-domain works…';
+ try{for(let attempt=0;attempt<14&&added<2;attempt++){
+ if(!ids.length){if(query>3)break;const q=encodeURIComponent(study[query]);try{const data=await json('v1.1/search?hasImages=true&limit=12&q='+q);ids=data.objectIDs||[];query++}catch(e){last=e.message;break}continue}
+ const id=ids.shift();if(seen.has(id))continue;
+ try{if(id===38136)await add({objectID:id,title:'Jyeshtha and her children'},'./plates/DT8567.jpg');else{const obj=await json('v1/objects/'+id);if(!obj.isPublicDomain||!obj.primaryImageSmall)continue;await add(obj)}added++}catch(e){last=e.message}
+ }}finally{status.textContent=`${seen.size} works · ${seen.size*2} SVGs`+(last?' · Some sources unavailable: '+last:'');btn.disabled=false;if(!ids.length&&query>3){query=1;btn.textContent='Retry skipped works'}}}
+ btn.onclick=run;btn.disabled=true;return run;
+}
+const jobs=studies.map(setup);async function worker(){while(jobs.length)await jobs.shift()()}await Promise.all([worker(),worker()]);
+</script></html>

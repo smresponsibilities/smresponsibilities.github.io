@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 500">
+<title>Only the eye of the bird</title>
+<defs>
+<pattern id="etch" width="6" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-32)"><path stroke="#171419" stroke-width="3" d="M0 0V5"/></pattern>
+<g id="plume" fill="#171419" stroke="#f4dfb9" stroke-width="2"><path d="M0 0Q-84-65-330 18Q-140 65 0 0Z"/><path fill="#f4dfb9" stroke="none" d="M-18 0Q-146-9-310 18Q-140-1-18 0M-45-7L-99-20L-75-9M-98-8L-162-18L-132-6M-91 8L-156 28L-117 9M-179 12L-216 29L-196 13"/></g>
+<g id="fan"><use xlink:href="#plume"/><use xlink:href="#plume" transform="rotate(11)"/><use xlink:href="#plume" transform="rotate(22)"/><use xlink:href="#plume" transform="rotate(33)"/></g>
+<filter id="paper"><feTurbulence baseFrequency=".54" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter>
+</defs>
+<rect width="700" height="500" fill="#e83e1c"/>
+<path fill="#f4dfb9" d="M-30 500Q116 391 139 243C155 52 426-29 584 159L550 290Q417 295 397 500Z"/>
+<path fill="url(#etch)" d="M74 500L245 222 515 245 411 500Z"/>
+<g transform="translate(332 195)"><use xlink:href="#fan" transform="rotate(-58) scale(1.5)"/><use xlink:href="#fan" transform="rotate(-22) scale(1.2)"/><use xlink:href="#fan" transform="rotate(14)"/></g>
+<path fill="#171419" d="M355 268Q462 132 588 158Q712 191 622 359Q632 271 538 280L459 319 495 274Q430 282 368 350L414 282Z"/>
+<path fill="#f4dfb9" d="M550 171Q675 165 639 296Q650 222 523 256L543 213 502 231Z"/>
+<path fill="#171419" d="M543 211Q566 180 584 210Q565 201 543 211M77 126Q343-5 524 134L463 154Q385 272 309 181L180 152 307 149Z"/>
+<path fill="#f4dfb9" d="M279 139Q377 132 444 157Q374 252 318 160Z"/>
+<defs>
+<g id="hackle" fill="#171419" stroke="#f4dfb9" stroke-width="2"><path d="M0 0Q-55 8-78 119Q-12 88 0 0Z"/><path fill="#f4dfb9" stroke="none" d="M-6 11Q-27 66-70 109Q-34 60-6 11M-31 27L-34 54-38 40M-51 56L-53 79-56 67M-12 49L-35 70-21 65M-29 77L-52 91-42 89"/></g>
+<g id="ruff"><use xlink:href="#hackle"/><use xlink:href="#hackle" x="43" y="9"/><use xlink:href="#hackle" x="84" y="-3"/><use xlink:href="#hackle" x="126" y="-22"/></g>
+</defs>
+<use xlink:href="#ruff" transform="translate(187 385) scale(1.53)"/><use xlink:href="#ruff" transform="translate(226 324) scale(1.28)"/><use xlink:href="#ruff" transform="translate(257 263) rotate(5)"/>
+<path fill="#171419" d="M312 192Q365 252 446 167Q415 228 318 259L357 224 281 242 331 219 242 219Z"/>
+<path fill="#f4dfb9" d="M334 211Q394 242 451 157Q405 246 334 211M293 228L364 215 327 227M426 177L512 147 452 159M576 264Q618 248 630 303Q615 260 576 264"/>
+<path fill="none" stroke="#171419" stroke-width="2" d="M578 177Q644 187 643 263M581 182Q632 190 641 249M591 191Q623 196 632 234"/>
+<circle cx="375" cy="167" r="34" fill="#e83e1c"/><circle cx="375" cy="167" r="27" fill="none" stroke="#ffda74" stroke-width="11" stroke-dasharray="1 3"/><circle cx="375" cy="167" r="19" fill="#171419"/><circle cx="381" cy="160" r="6" fill="white"/>
+<path fill="#171419" d="M159 93Q303-37 503 85Q354 10 159 93M191 94Q360 3 541 124Q360 30 191 94"/>
+<path stroke="#fff1ce" fill="none" d="M0 167H375V0M14 162H266M341 167h68m-34-34v68"/><path fill="#fff1ce" d="M282 157L333 167 282 177 293 167Z"/>
+<rect width="700" height="500" filter="url(#paper)" opacity=".36" style="mix-blend-mode:multiply"/>
+</svg>

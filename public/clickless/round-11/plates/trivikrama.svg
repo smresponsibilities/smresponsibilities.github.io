@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 700 460">
+<title>Trivikrama — descending the stepwell</title>
+<defs>
+<g id="course"><path fill="#bc6440" d="M0 0H700V460H0Z"/><path fill="#f7ba7d" d="M0 0H700L350 230Z"/><path fill="#723238" d="M700 0V460L350 230Z"/><path fill="#351f2b" d="M0 460H700L350 230Z"/><path fill="none" stroke="#482833" stroke-width="3" d="M0 0H700V460H0Z"/><path fill="#ffe0a0" d="M40 17H660L652 23H48Z"/><path fill="#281e27" d="M13 62L29 73V387L13 398ZM670 70L685 60V400L670 390Z"/></g>
+<g id="flight"><use xlink:href="#course"/><use xlink:href="#course" transform="translate(35 23) scale(.9)"/><use xlink:href="#course" transform="translate(67 44) scale(.81)"/></g>
+<pattern id="field" width="17" height="4" patternUnits="userSpaceOnUse" x="265" y="170"><rect width="17" height="4" fill="#164748" stroke="#85ac91" stroke-width=".6"/></pattern>
+<pattern id="step" width="30" height="32" patternUnits="userSpaceOnUse" x="215"><path fill="#edac6b" stroke="#371f2a" stroke-width="3" d="M0 0H30V32H0Z"/></pattern>
+<pattern id="vault" width="64" height="72" patternUnits="userSpaceOnUse"><path fill="#ad5137" d="M0 0H64V72H0Z"/><path fill="#391c29" stroke="#ffc583" stroke-width="3" d="M8 72V33Q4 23 16 22Q16 14 32 7Q48 14 48 22Q60 23 56 33V72Z"/><path fill="#713337" d="M10 70V32L31 12 23 33V70Z"/><path stroke="#ffe1a2" stroke-width="4" d="M0 37H13M51 37H64M0 68H16M48 68H64"/></pattern>
+<g id="stair"><path fill="#481f2b" d="M0 0H80L40 38Z"/><path fill="#ffc081" d="M0 0H80V6H0ZM7 7H73V12H7ZM14 14H66V18H14ZM21 21H59V25H21ZM28 28H52V31H28Z"/></g>
+<g id="descent"><use xlink:href="#stair"/><use xlink:href="#stair" x="80"/><use xlink:href="#stair" x="160"/><use xlink:href="#stair" x="240"/><use xlink:href="#stair" x="320"/><use xlink:href="#stair" x="400"/></g>
+<g id="wall"><path fill="#b94f30" d="M0 0H480L344 136H136Z"/><use xlink:href="#descent"/><use xlink:href="#descent" transform="translate(39 39) scale(.84)"/><use xlink:href="#descent" transform="translate(72 72) scale(.7)"/><use xlink:href="#descent" transform="translate(99 99) scale(.59)"/><use xlink:href="#descent" transform="translate(122 122) scale(.49)"/></g>
+</defs>
+<use xlink:href="#flight"/><use xlink:href="#flight" transform="translate(95 62) scale(.729)"/><use xlink:href="#flight" transform="translate(164 108) scale(.531)"/><use xlink:href="#flight" transform="translate(214 141) scale(.388)"/>
+<rect width="640" height="72" fill="url(#vault)" transform="translate(30 0)"/>
+<path stroke="#ffe0a0" stroke-width="5" d="M20 74H680"/>
+<use xlink:href="#wall" transform="translate(0 78) scale(1.458 .66)"/><use xlink:href="#wall" transform="translate(0 78) rotate(90) scale(.79 -1.85)"/><use xlink:href="#wall" transform="translate(700 78) rotate(90) scale(.79 1.85)"/>
+<use xlink:href="#wall" transform="translate(0 460) scale(1.458 -1.2)"/>
+<rect x="265" y="170" width="170" height="120" fill="url(#field)"/><path stroke="#ffdd96" stroke-width="4" d="M333 226h17"/>
+<path fill="#ffcd8144" stroke="#ffdf91" d="M333 230L215 352H485L350 230Z"/><rect x="215" y="352" width="270" height="32" fill="url(#step)"/><rect x="336" y="352" width="28" height="32" fill="#153e3c"/><circle cx="350" cy="368" r="6" fill="#ffde9a"/>
+</svg>

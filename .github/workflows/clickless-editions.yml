@@ -1,0 +1,110 @@
+name: Clickless SVG editions
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'public/clickless/round-11/plates/**'
+      - 'public/clickless/round-11/art/**'
+      - '.github/workflows/clickless-editions.yml'
+permissions:
+  contents: read
+jobs:
+  print:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright-core install --with-deps chromium
+      - name: Cut vector plates and proof each export
+        run: |
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright-core';
+          import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+          const root='public/clickless/round-11';
+          const out='clickless-editions';
+          mkdirSync(out,{recursive:true});
+          const browser=await chromium.launch();
+          const page=await browser.newPage({viewport:{width:1050,height:800}});
+          await page.setContent('<style>body{margin:0;display:grid;grid-template-columns:repeat(3,350px);background:#eae5dc;font:14px monospace}figure{margin:10px}img{display:block;width:330px;height:230px;object-fit:contain;background:#242023}figcaption{padding:8px 0}</style><body></body>');
+          const manifest=[];
+          try {
+            for(const folder of ['plates','art']){
+              for(const file of readdirSync(`${root}/${folder}`).sort()){
+                const ext=file.split('.').pop().toLowerCase();
+                const mime={svg:'svg+xml',jpg:'jpeg',jpeg:'jpeg',png:'png',webp:'webp'}[ext];
+                if(!mime || !/^[\w.-]+$/.test(file))continue;
+                const source=`${root}/${folder}/${file}`;
+                const url=`data:image/${mime};base64,${readFileSync(source).toString('base64')}`;
+                for(const style of ['poster','relief']){
+                  const name=`${folder}-${file}-${style}.svg`;
+                  const svg=await page.evaluate(async ({url,style,file,name})=>{
+                    const image=new Image(); image.src=url; await image.decode();
+                    const poster=style==='poster';
+                    const canvas=document.createElement('canvas');
+                    const scale=(poster?160:320)/Math.max(image.naturalWidth,image.naturalHeight);
+                    const w=canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+                    const h=canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+                    const ctx=canvas.getContext('2d');
+                    ctx.fillStyle='white'; ctx.fillRect(0,0,w,h); ctx.drawImage(image,0,0,w,h);
+                    const p=ctx.getImageData(0,0,w,h).data;
+                    const light=(x,y)=>{const i=4*(x+y*w);return (.2126*p[i]+.7152*p[i+1]+.0722*p[i+2])/255};
+                    const layers=['','','',''];
+                    const colors=poster?['#191225','#ae291c','#f65222','#f4ad61']:['#211b1b','#57433a','#957657','#cca878'];
+                    for(let y=0;y<h;y++){
+                      for(let x=0;x<w;x++){
+                        const l=light(x,y);
+                        if(poster){
+                          const tone=l*4, k=Math.floor(tone);
+                          if(k>=4)continue;
+                          const X=x*10,Y=y*10;
+                          if(k<3)layers[k+1]+=`M${X} ${Y}h10v10h-10Z`;
+                          const r=Math.round(50*Math.sqrt(1-tone+k))/10;
+                          if(r)layers[k]+=`M${X+5-r} ${Y+5}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+                        }else{
+                          const slope=light(Math.min(w-1,x+1),y)-light(Math.max(0,x-1),y);
+                          const depth=Math.min(4,Math.max(0,Math.floor((l+slope*.7)*5)));
+                          if(depth===4)continue;
+                          const size=Math.round(10-6*(l*5-Math.floor(l*5)));
+                          layers[depth]+=`M${x*10} ${y*10}l10 -2v${size}l-10 2Z`;
+                        }
+                      }
+                    }
+                    const credit=file==='DT8567.jpg'?'The Met 1986.512, public domain, https://www.metmuseum.org/art/collection/search/38136':file;
+                    const groups=layers.map((d,k)=>`<g id="ink-${k}" fill="${colors[k]}"><path d="${d}"/></g>`).reverse().join('');
+                    const text=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${10*w} ${10*h}"><title>${name}</title><desc>Adapted from ${credit}</desc><rect width="100%" height="100%" fill="#fff1cf"/>${groups}</svg>`;
+                    const proof=new Image(); proof.src=URL.createObjectURL(new Blob([text],{type:'image/svg+xml'})); await proof.decode();
+                    ctx.drawImage(proof,0,0,w,h);
+                    const pixels=ctx.getImageData(0,0,w,h).data;
+                    let min=255,max=0;
+                    for(let i=0;i<pixels.length;i+=4){min=Math.min(min,pixels[i]);max=Math.max(max,pixels[i])}
+                    if(max-min<20)throw Error(`Blank or low contrast: ${name}`);
+                    const figure=document.createElement('figure'),caption=document.createElement('figcaption');
+                    caption.textContent=name;figure.append(proof,caption);document.body.append(figure);
+                    return text;
+                  },{url,style,file,name});
+                  writeFileSync(`${out}/${name}`,svg);
+                  manifest.push({source,style,name,bytes:Buffer.byteLength(svg)});
+                  if(manifest.length%12===0)await flush();
+                }
+              }
+            }
+            if(!manifest.length)throw Error('No source images');
+            if(manifest.length%12)await flush();
+            writeFileSync(`${out}/manifest.json`,JSON.stringify(manifest,null,2));
+          } finally { await browser.close() }
+          async function flush(){
+            await page.screenshot({path:`${out}/sheet-${Math.ceil(manifest.length/12)}.png`,fullPage:true});
+            await page.evaluate(()=>{for(const img of document.images)URL.revokeObjectURL(img.src);document.body.replaceChildren()});
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clickless-svg-editions
+          path: clickless-editions/
+          if-no-files-found: error

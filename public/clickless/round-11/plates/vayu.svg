@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 500">
+<title>Vayu — a flying shuttle</title>
+<defs>
+<path id="warp" d="M-40 390C375 520 319-128 618 118S522 538 490 316S742 232 878 11"/>
+<g id="silk" fill="none" stroke-width="1.6"><use xlink:href="#warp"/><use xlink:href="#warp" y="4"/><use xlink:href="#warp" y="8"/><use xlink:href="#warp" y="12"/><use xlink:href="#warp" y="16"/></g>
+<g id="bolt"><use xlink:href="#silk" stroke="#40dde8"/><use xlink:href="#silk" y="20" stroke="#ff544d"/><use xlink:href="#silk" y="40" stroke="#fff1d3"/></g>
+<pattern id="loom" width="12" height="12" patternUnits="userSpaceOnUse"><path stroke="#07152c" stroke-width="3" d="M0 0h6m0 6h6"/></pattern>
+</defs>
+<rect width="800" height="500" fill="#06132a"/>
+<defs>
+<pattern id="selvedge" width="32" height="32" patternUnits="userSpaceOnUse"><path fill="#ff6b61" d="M16 0L32 16 16 32 0 16Z"/><path fill="#06132a" stroke="#fff2ce" stroke-width="2" d="M16 6L26 16 16 26 6 16Z"/><path stroke="#71e8df" stroke-width="4" d="M0 0L7 7M32 0L25 7M0 32L7 25M32 32L25 25"/></pattern>
+<pattern id="twist" width="6" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(21)"><rect width="6" height="8" fill="#d2955d"/><rect width="4" height="8" fill="#fff4cd"/></pattern>
+<g id="border"><rect width="960" height="32" fill="url(#selvedge)"/><path stroke="#ffecca" stroke-width="2" d="M0-5H960M0 37H960"/><path stroke="#41ddd5" stroke-dasharray="1 4" stroke-width="12" d="M0-14H960M0 46H960"/></g>
+</defs>
+<use xlink:href="#border" transform="translate(323 -92) rotate(55)"/><use xlink:href="#border" transform="translate(355 -145) rotate(55)"/>
+<use xlink:href="#bolt" transform="translate(15 500) scale(1 -1)" opacity=".45"/>
+<use xlink:href="#bolt" y="-42"/><use xlink:href="#bolt" y="18"/>
+<use xlink:href="#warp" fill="none" stroke="#06132a" stroke-width="32"/>
+<text fill="#fff1d3" font-family="monospace" font-size="17" letter-spacing="1"><textPath xlink:href="#warp" startOffset="1%">AQ AW AE AR AT AY AU AI AO AP AA AS AD AF AG AH AJ AK AL A; AZ AX AC AV AB AN AM A, A. A/</textPath></text>
+<rect width="800" height="500" fill="url(#loom)" opacity=".5"/>
+<g transform="translate(597 254) rotate(-38)"><path fill="#ff6256" stroke="#06132a" stroke-width="6" d="M-150 0Q0-84 150 0Q0 84-150 0Z"/><path fill="#06132a" d="M-93 0Q0-45 93 0Q0 45-93 0Z"/><path fill="url(#twist)" d="M-62-9Q0-27 62-9V9Q0 27-62 9Z"/><path fill="none" stroke="#ffce90" stroke-width="2" d="M-132 0Q0-72 132 0M-132 0Q0 72 132 0"/><path stroke="#ffcc8c" stroke-width="4" d="M-68-13V13M68-13V13"/><path fill="none" stroke="#fff2ce" d="M-119 0Q0-58 119 0Q0 58-119 0Z"/></g>
+</svg>
