@@ -1,0 +1,101 @@
+{
+  "license": "The Metropolitan Museum of Art Open Access, public domain (CC0)",
+  "plates": [
+    {
+      "file": "bhairava-poster.svg",
+      "mode": "Poster",
+      "source": "source/bhairava.jpg",
+      "bytes": 1405378,
+      "credit": "https://www.metmuseum.org/art/collection/search/78187",
+      "origin": "Kathmandu Valley, Nepal · 16th century"
+    },
+    {
+      "file": "bhairava-relief.svg",
+      "mode": "Relief",
+      "source": "source/bhairava.jpg",
+      "bytes": 1581058,
+      "credit": "https://www.metmuseum.org/art/collection/search/78187",
+      "origin": "Kathmandu Valley, Nepal · 16th century"
+    },
+    {
+      "file": "kali-poster.svg",
+      "mode": "Poster",
+      "source": "source/kali.jpg",
+      "bytes": 1657186,
+      "credit": "https://www.metmuseum.org/art/collection/search/849489",
+      "origin": "India · c. 1880–85"
+    },
+    {
+      "file": "kali-relief.svg",
+      "mode": "Relief",
+      "source": "source/kali.jpg",
+      "bytes": 1459681,
+      "credit": "https://www.metmuseum.org/art/collection/search/849489",
+      "origin": "India · c. 1880–85"
+    },
+    {
+      "file": "narasimha-poster.svg",
+      "mode": "Poster",
+      "source": "source/narasimha.jpg",
+      "bytes": 1739432,
+      "credit": "https://www.metmuseum.org/art/collection/search/786764",
+      "origin": "India · 1886"
+    },
+    {
+      "file": "narasimha-relief.svg",
+      "mode": "Relief",
+      "source": "source/narasimha.jpg",
+      "bytes": 1692351,
+      "credit": "https://www.metmuseum.org/art/collection/search/786764",
+      "origin": "India · 1886"
+    },
+    {
+      "file": "durga-poster.svg",
+      "mode": "Poster",
+      "source": "source/durga.jpg",
+      "bytes": 1305249,
+      "credit": "https://www.metmuseum.org/art/collection/search/719420",
+      "origin": "India · 9th century"
+    },
+    {
+      "file": "durga-relief.svg",
+      "mode": "Relief",
+      "source": "source/durga.jpg",
+      "bytes": 1067460,
+      "credit": "https://www.metmuseum.org/art/collection/search/719420",
+      "origin": "India · 9th century"
+    },
+    {
+      "file": "chamunda-poster.svg",
+      "mode": "Poster",
+      "source": "source/chamunda.jpg",
+      "bytes": 1525550,
+      "credit": "https://www.metmuseum.org/art/collection/search/38152",
+      "origin": "India · 10th–11th century"
+    },
+    {
+      "file": "chamunda-relief.svg",
+      "mode": "Relief",
+      "source": "source/chamunda.jpg",
+      "bytes": 767416,
+      "credit": "https://www.metmuseum.org/art/collection/search/38152",
+      "origin": "India · 10th–11th century"
+    },
+    {
+      "file": "mahakala-poster.svg",
+      "mode": "Poster",
+      "source": "source/mahakala.jpg",
+      "bytes": 1483339,
+      "credit": "https://www.metmuseum.org/art/collection/search/39600",
+      "origin": "Bihar, India · 11th–12th century"
+    },
+    {
+      "file": "mahakala-relief.svg",
+      "mode": "Relief",
+      "source": "source/mahakala.jpg",
+      "bytes": 1023372,
+      "credit": "https://www.metmuseum.org/art/collection/search/39600",
+      "origin": "Bihar, India · 11th–12th century"
+    }
+  ]
+}
