@@ -45,3 +45,25 @@ The composed routes were rendered in the chat browser at desktop 1280 and phone 
 The browser test covers all six anatomies, initial label absence, 300 → 30 → refinement → 0 transitions, keyboard and touch selection, the region picker and on-screen keys, URL switching, reduced motion, page errors and overflow at 320, 390, 430, 768 and 1440 px, saving screenshots when `CLICKLESS_EVIDENCE_DIR` is set. Screenshots are reviewer evidence, not design approval.
 
 A browser practice surface cannot prove native pointer control, native platform support, actual screen-reader usability, contrast on every underlying desktop, or semantic-provider behaviour. Fonts are local system stacks; no custom font files are bundled. The local field's visible labels are intentionally not 300 tab stops; the region picker and on-screen keys remain the assistive alternatives and need keyboard/screen-reader and real-device review. The six working names and SVGs are prototype material, not a production rename or cultural/rights clearance.
+
+## Fierce Forms editorial editions
+
+The gallery now includes a wide bronze Bhairava portrait, a close Chamunda
+bust with a margin colophon, and a full-length Durga plate with a vertical
+Latin title. Mahakala joins them in the continuous-tone relief series.
+Bhairava retains its Kathmandu Valley, Nepal provenance. The source photographs
+and catalog references remain in the Fierce Forms collection.
+
+At 200%, the former screened reliefs showed hard tonal steps around Bhairava’s
+forehead ornament, Chamunda’s eyes, and the smaller stone details on Durga and
+Mahakala. The new reliefs use a continuous three-stop tone curve at native
+resolution. The launch SVGs embed a photographic layer and outline the
+shaped Devanagari and Latin titles. These editions use the 600–625 px museum
+copies already committed on the branch. High-resolution print review is pending.
+
+Rebuild with `python scripts/build-clickless-editorial.py` using Pillow,
+Inkscape, Noto Sans Devanagari and DejaVu Sans. The gallery delivers lossless
+WebP reliefs and offers lossless PNG downloads. The prior screened SVGs are
+retained in the collection archive. The browser review covered the new assets,
+original comparison, download, and filtering in Chromium at 1440, 390, and
+320 px. The Round 11 practice studies were outside this editorial pass.

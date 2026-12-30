@@ -14,6 +14,8 @@ function update(){
 nav.oninput=update;
 for(const button of nav.querySelectorAll('button'))button.onclick=()=>{filter=button.dataset.filter;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));update()};
 
+const editorialPosters = new Set(['bhairava', 'chamunda', 'durga']);
+const tonalReliefs = new Set([...editorialPosters, 'mahakala']);
 const inks=[['#311333','#89251a','#dd5018'],['#11104a','#2726ac','#555afa'],['#32102b','#7d1527','#d63714'],['#10253b','#14515a','#278688'],['#352039','#74364c','#c06344'],['#141047','#381b99','#633be7']];
 const works=[
  ['Bhairava',78187,'DP307219','Kathmandu Valley, Nepal · 16th century','#ffb345'],
@@ -77,11 +79,16 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
  card.querySelector('small').textContent=`${number} / ${title} · ${origin}`;
  const source=new Image();source.src=`./fierce/source/${slug}.jpg`;
  const save=document.createElement('a');save.className='save';let current;
+ const editorial=`./fierce/editorial/${slug}`;
+ const editions={
+  Poster:editorialPosters.has(slug)?`${editorial}-poster.svg`:`./fierce/${slug}-poster.svg`,
+  Relief:tonalReliefs.has(slug)?`${editorial}-relief.webp`:`./fierce/${slug}-relief.svg`,
+ };
  async function show(mode){
   for(const b of controls.querySelectorAll('button'))b.disabled=true;
   let next;
   try{
-   next=mode==='Original'?source.src:`./fierce/${slug}-${mode.toLowerCase()}.svg`;
+   next=mode==='Original'?source.src:editions[mode];
    const test=new Image();test.src=next;
    try{await test.decode()}catch{
     const [x,y,w,h]=crop||[0,0,1,1];
@@ -93,7 +100,13 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
    }
    preview.src=next;
    if(current?.startsWith('blob:'))URL.revokeObjectURL(current);current=next;
-   if(mode==='Original')save.remove();else{save.href=next;save.download=`${slug}-${mode}.svg`;save.textContent='Save SVG';controls.append(save)}
+   if(mode==='Original')save.remove();else{
+    const tonal=mode==='Relief'&&tonalReliefs.has(slug)&&next===editions.Relief;
+    save.href=tonal?`${editorial}-relief.png`:next;
+    save.download=`${slug}-${mode.toLowerCase()}.${tonal?'png':'svg'}`;
+    save.textContent=tonal?'Save PNG':'Save SVG';
+    controls.append(save);
+   }
    for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===mode));
    status.textContent='';
   }catch{if(next?.startsWith('blob:'))URL.revokeObjectURL(next);status.textContent='SVG unavailable. Original available from The Met.'}
@@ -122,7 +135,7 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
    const dialog=document.querySelector('dialog');
    const [original,print]=dialog.querySelectorAll('img');
    original.src=source.src;print.src=current;
-   dialog.querySelector('strong').textContent=name+' / '+save.download.split('-').pop().replace('.svg','');
+   dialog.querySelector('strong').textContent=name+' / '+save.download.split('-').pop().split('.')[0];
    dialog.showModal();
   };
   controls.append(compare);

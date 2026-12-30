@@ -1,6 +1,6 @@
 // [slug, English, Devanagari, Met ID, label, medium group, ink family, optional normalized crop, study, optional story]
 const fierceCollection=[
- ['bhairava','Bhairava','भैरव',78187,'Kathmandu Valley · 16th century','Sculpture',0,null,'ASTRA'],
+ ['bhairava','Bhairava','भैरव',78187,'Kathmandu Valley, Nepal · 16th century','Sculpture',0,null,'ASTRA'],
  ['kali','Kali','काली',849489,'India · c. 1880–85','Paper',1,null,'ASTRA'],
  ['narasimha','Narasimha','नरसिंह',786764,'India · 1886','Paper',2,null,'ASTRA'],
  ['durga','Durga','दुर्गा',719420,'India · 9th century','Sculpture',3,null,'ASTRA'],
