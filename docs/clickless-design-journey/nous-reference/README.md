@@ -2,6 +2,8 @@
 
 > **30 December 2026 update:** [Live-site field notes](live-source-field-notes.md) document rendered assets, the downloaded 14-page official booklet, and what is still missing. The table and GitHub captures below were the starting inventory.
 
+[Open individual visual references and the official booklet](assets-index.md).
+
 ## Official artwork to open first
 
 | Reference | Original |
