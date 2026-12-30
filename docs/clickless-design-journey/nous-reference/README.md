@@ -1,6 +1,6 @@
 # Nous Research visual references for Clickless
 
-> **30 December 2026 update:** [Live-site field notes](live-source-field-notes.md) document rendered assets, the downloaded 14-page official booklet, and what is still missing. See also the [Blind Audit & Prompt Pack](indian-nous-blind-audit-and-prompts.md), the [Deterministic FX Lab Recipes & Blind Audit](fx-lab-recipes-and-audit.md), and the [FX Studies & Interactive FX Press Studio](../fx-studies/). The table and GitHub captures below were the starting inventory.
+> **30 December 2026 update:** [Live-site field notes](live-source-field-notes.md) document rendered assets, the downloaded 14-page official booklet, and what is still missing. See also the [Fierce Indian Mythology Deep Dossier & 12 Scene Prompts](fierce-mythology-deep-dossier.md), the [Rad Myth FX Sheet](../fx-studies/fx_rad_myth_sheet.webp), the [Blind Audit & Prompt Pack](indian-nous-blind-audit-and-prompts.md), the [Deterministic FX Lab Recipes & Blind Audit](fx-lab-recipes-and-audit.md), and the [FX Studies & Interactive FX Press Studio](../fx-studies/). The table and GitHub captures below were the starting inventory.
 
 [Open individual visual references and the official booklet](assets-index.md).
 
