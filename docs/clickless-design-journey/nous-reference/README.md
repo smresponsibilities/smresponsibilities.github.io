@@ -1,5 +1,7 @@
 # Nous Research visual references for Clickless
 
+> **30 December 2026 update:** [Live-site field notes](live-source-field-notes.md) document rendered assets, the downloaded 14-page official booklet, and what is still missing. The table and GitHub captures below were the starting inventory.
+
 ## Official artwork to open first
 
 | Reference | Original |
@@ -44,6 +46,4 @@ research. They are not Clickless campaign or site artwork.
 - Hermes Agent: [upstream original](https://github.com/NousResearch/hermes-agent/blob/main/assets/banner.png), [downloaded original](hermes-agent-banner.png), and [Chromium capture of the GitHub README](hermes-agent-github-screenshot.png).
 - Atropos: [upstream original](https://github.com/NousResearch/atropos/blob/main/banner-image.jpg), [downloaded original](atropos-banner.jpg), and [Chromium capture of the GitHub image display](atropos-github-screenshot.png).
 
-The live homepage, release pages, Hermes Agent site and shop still need
-browser captures. Cloud blocked the direct requests and the requested
-network changes were declined.
+The original browser captures above are from GitHub. See the [live-site field notes](live-source-field-notes.md) for the later browser inspection and the remaining screenshot-export and mobile-capture limits.
