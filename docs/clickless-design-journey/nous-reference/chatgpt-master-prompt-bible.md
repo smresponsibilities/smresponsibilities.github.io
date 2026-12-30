@@ -1,9 +1,9 @@
-# Master ChatGPT Prompt Bible v2 (GPT-Image-2.6): All Assets, Crop Maps, Nous Nitpicks & Common Mistakes
+# Master ChatGPT Prompt Bible v3 (GPT-Image-2.6): 6 Physical-Medium Nous Lanes, All Assets & Crop Maps
 
-Updated: 30 December 2026 (v2 — rewritten against OpenAI's Dec 2026 `GPT-Image-2.6` prompting guide, live Met API verification, and Nous/iconography audit)  
+Updated: 30 December 2026 (v3 — replaced selective-color red / feathered black-fade prompts after live `A01`/`A03` slop failures; **proven live** by [`discus-oil-hermes43-raw.webp`](../fx-studies/gen-proofs/discus-oil-hermes43-raw.webp))  
 Branch: `clickless/fierce-plates`  
 
-> **ANTI-SLOP CORRECTION (30 Dec 2026):** Live ChatGPT tests of `A01` and `A03` proved that asking ChatGPT for *"crushed soot-black void + monochrome + one red accent + empty left space"* triggers cheap selective-color AI slop (Cyclops laser beams, soft black gradient fades, gym-bro faces). Start from [`astra-correction-brief.md`](astra-correction-brief.md) and the clean text-free **real CC0 museum** Atropos-formula plates in [`../fx-studies/atropos-real/`](../fx-studies/atropos-real/) instead.
+> **v3 BREAKTHROUGH (30 Dec 2026):** Live ChatGPT tests of old `A01` and `A03` proved that `"soot-black void + monochrome + ONE selective-color red accent + soft empty left fade"` produces cheap DeviantArt AI slop (Cyclops laser beams, stock nose fades). Switching to **real Nous physical mediums** (impasto oil brushwork, cyan photocopier zine collage, white-on-obsidian steel engraving + sunburst lines, 2-ink cobalt/ochre litho, raw 35mm flash — **no selective-color red, no feathered black fade, always `full-bleed edge-to-edge, zero gallery wall, zero frame`**) immediately produced gallery-grade art in [`../fx-studies/gen-proofs/`](../fx-studies/gen-proofs/). For the fastest handoff sheet + all Nous & multi-ref museum links, open [`astra-correction-brief.md`](astra-correction-brief.md).
 
 Post-processing lab: [`fx-press-studio.html`](../fx-studies/fx-press-studio.html) · [`scripts/fierce-edition/fx_lab.py`](../../../scripts/fierce-edition/fx_lab.py)  
 Related docs: [`astra-correction-brief.md`](astra-correction-brief.md) · [`fierce-mythology-deep-dossier.md`](fierce-mythology-deep-dossier.md) · [`fx-lab-recipes-and-audit.md`](fx-lab-recipes-and-audit.md) · [`indian-nous-blind-audit-and-prompts.md`](indian-nous-blind-audit-and-prompts.md) · [`live-source-field-notes.md`](live-source-field-notes.md)
@@ -116,77 +116,48 @@ Keep primary silhouette centered inside an 8% quiet margin (`r ≤ 410px`) so ci
 
 ---
 
-## 4. Group A — Flagship Hero Scenes (All Clean GPT-Image-2.6 Syntax, Moderation-Safe!)
+## 4. Group A — Flagship Hero Scenes (v3 Real Nous Physical-Medium Lanes — Zero Selective-Color Red Slop!)
 
-### `A01` · Basalt Eye-Crop + Wet Sindoor *(Upgrades `campaign/basalt-hero.webp`)*
-- **Refs:** `Image 1`: `public/clickless/round-11/campaign/basalt-hero.webp` · FX proof: [`basalt-hero-atropos-xerox.webp`](../fx-studies/picks/basalt-hero-atropos-xerox.webp) (**9.4/10**) & [`basalt-hero-atkinson-1bit.png`](../fx-studies/picks/basalt-hero-atkinson-1bit.png) (**15 KB**)
-- **Nous parallel:** `mission-duo-1` + `atropos-banner.jpg` · **Size / Map:** `1536×1024` `MAP-L` (`object-position: 74% 38%`) · **Post-FX:** `fx_atropos_xerox` or `fx_atkinson_1bit`
+### `A01` · Unretouched 35mm Flash Basalt Guardian *(Mission Duo 1 Lane — Replaces Old Fade + Red Stripe Slop!)*
+- **Refs:** `Image 1`: `Met 78187` CC0 (`source/bhairava.jpg`) · `Image 2`: `CMA 1958.208` CC0 (*Trikala Bhairava*)
+- **Nous parallel:** `mission-duo-1` · **Size / Map:** `1536×1024` `MAP-L` (HTML copy sits cleanly in a dark side band or over dark shadow corner — **no feathered left gradient**) · **Post-FX:** Keep raw silver-gelatin OR `fx_atropos_xerox` (`cut_slash=True`)
 ```text
-Purpose: Full-bleed 3:2 dark website hero banner with completely empty headline space across the left two-fifths.
-References: Image 1 is the framing and carved-basalt face reference; preserve its austere sculptural gaze and stone age while keeping the composition asymmetric and unpolished.
-Subject & Action: Extreme macro close-up of a weathered ancient Indian carved dark-basalt temple guardian face (non-specific fictional guardian), showing brow, stern wide eyes, nose bridge, and upper lip. Crown jewels and the right ear slice off the top and right edges of the frame. Between the brows sits one raw imperfect vertical smear of matte wet sindoor-vermilion pigment — the single color accent.
-Composition: Subject anchors the right three-fifths. Left two-fifths fades sharply into open grainy charcoal-black negative space for HTML typography.
-Medium, Light & Color: Tactile analog darkroom print aesthetic with real pitted mineral stone, chisel scars, micro-fractures, and coarse midtone film grain. Harsh raking overhead strobe carving neutral chalk-bone highlights against deep soot-black shadow cavities. Cool neutral color temperature with zero yellow or sepia cast.
-Constraints: Pure image plate with zero typography. No text, no letters, no numbers, no logos, no watermarks, no white borders.
+Full-bleed 3:2 raw unretouched documentary 35mm flash photograph of an ancient carved dark-stone Indian temple guardian bust filling 100% of the frame edge to edge — zero studio black fade, zero red paint smear, zero wall frame. Asymmetric off-center museum-vault framing with harsh off-camera direct flash raking across real weathered basalt, lichen dust, chipped nose patina, deep recessed eyes, carved skull diadem, and dark stone sanctuary wall faintly visible in deep background shadow. Raw Kodak Tri-X pushed-film grain, authentic crushed dark shadows with real midtone grit, neutral cool silver-gelatin black-and-white tones with zero sepia and zero selective-color accents. Zero smooth AI skin, zero symmetrical stock-photo framing, zero text, zero borders.
 ```
 
 ### `A02` · Sandstone Guardian Low-Angle *(Upgrades `campaign/sandstone-poster.webp`)*
 - **Refs:** `Image 1`: `public/clickless/round-11/campaign/sandstone-poster.webp` · FX proof: [`sandstone-sobel-slit.webp`](../fx-studies/picks/sandstone-sobel-slit.webp) (**8.8/10**)
 - **Nous parallel:** `Hermes 4.3` low-angle armored portrait · **Size / Map:** `1024×1536` `MAP-P` (open top quarter) · **Post-FX:** Warm sandstone keep OR `fx_sobel_slit` (slice below top quarter!)
 ```text
-Purpose: 2:3 vertical poster cover with an unobstructed flat pale top quarter reserved for a bold condensed headline.
-References: Image 1 is the pose, carved cornice diagonal, and sandstone guardian reference.
-Subject & Action: Low-angle worm's-eye view looking upward at a carved ancient sandstone dvarapala guardian with thick sculpted mustache, circular carved ear disc, and stone bead harness emerging beneath a sharply tilted temple lintel cornice angled from mid-left upward to upper-right.
-Composition: Guardian fills the lower three-quarters below the diagonal cornice line. Top quarter stays completely flat bare bone-cream cotton paper with zero clouds, sky gradients, or ornament.
-Medium, Light & Color: Archival offset screenprint texture on fibrous bone-cream paper. Harsh directional daylight sculpting sandstone grit with deep cool indigo shadows pooling beneath the collarbone and cornice overhang. Neutral crisp contrast, restrained ink tooth.
-Constraints: No text, no letters, no numbers, no logos, no watermarks, no borders.
+Full-bleed 2:3 archival offset screenprint poster filling 100% of the frame edge to edge, zero border, zero frame. Low-angle worm's-eye view looking upward at a carved ancient sandstone dvarapala guardian with thick sculpted mustache, circular carved ear disc, and stone bead harness emerging beneath a sharply tilted temple lintel cornice angled from mid-left upward to upper-right. Guardian fills the lower three-quarters below the diagonal cornice line; top quarter stays flat bare bone-cream cotton paper with fibrous grain for HTML headline placement. Harsh directional daylight sculpting sandstone grit with deep cool indigo shadows beneath the collarbone and cornice overhang. Neutral crisp contrast, restrained ink tooth, zero red selective color, zero text.
 ```
 
-### `A03` · Shiva Third-Eye Fire (`Kamadahana`) *(Moderation-Safe, Crisp Beam)*
-- **Refs:** `Image 1`: **Attach** `Met 78255` CC0 ([link](https://www.metmuseum.org/art/collection/search/78255)) *(also inspect restricted B&W `Met 78248` [link](https://www.metmuseum.org/art/collection/search/78248) for cleanest beam direction)* · FX proof: [`kama-burn-sindoor-xerox.webp`](../fx-studies/rad-myth/kama-burn-sindoor-xerox.webp)
-- **Nous parallel:** `Atropos` sudden focal strike · **Size / Map:** `1536×1024` `MAP-L` (`object-position: 62% 44%`) · **Post-FX:** `fx_photocopy_brutal` (sindoor) or `fx_atropos_xerox` (cyan)
+### `A03` · Shiva Third-Eye Fire (`Kamadahana`) *(Atropos Lane — Zero Cyclops Laser!)*
+- **Refs:** `Image 1`: `Met 78255` CC0 ([link](https://www.metmuseum.org/art/collection/search/78255)) · `Image 2`: `Met 38152` CC0 (`source/chamunda.jpg`) · Control FX: [`kama-burn-clean.webp`](../fx-studies/atropos-real/kama-burn-clean.webp)
+- **Nous parallel:** `atropos-banner.jpg` · **Size / Map:** `1536×1024` `MAP-L` · **Post-FX:** Already Atropos cyan (`#0A94FF`) or tune contrast in `fx_lab.py`
 ```text
-Purpose: 3:2 widescreen launch banner with empty dark sky across the upper-left corner for a headline.
-References: Image 1 (1890 Calcutta lithograph Madan-Bhasma) is the historical pose and energy-beam reference only; simplify out the busy green forest and bystander crowd.
-Subject & Action: An austere ash-smeared Himalayan yogi with wild matted hair seated cross-legged on a dark tiger pelt on the right third, turning his head three-quarters left. His vertical forehead third eye opens wide, projecting one razor-straight blazing cone of bright chalk-white and vermilion flame diagonally downward-left across dark shadow, engulfing a small silhouetted archer figure in dramatic ash plumes, sparks, and billowing black smoke.
-Composition: Yogi anchored on the right third; crisp diagonal flame cone crosses center toward lower-left. Upper-left quadrant stays empty deep soot-black space.
-Medium, Light & Color: 1880s monochrome Calcutta lithograph texture pushed into high-contrast coarse photocopy grain. Neutral charcoal shadows, stark white core flash, single matte vermilion-red accent edge on the beam, cool neutral color balance without sepia haze.
-Constraints: No text, no letters, no numbers, no borders, no bystanders, no watermarks.
+Full-bleed 3:2 underground zine photocopier collage filling 100% of the frame edge to edge, zero border, zero frame. Combine Image 1 (1890 Calcutta lithograph of an austere wild-haired Himalayan ascetic unleashing blinding overexposed white fire downward-left from his forehead across gnarled black pine trees) with Image 2 placed far in the upper-right background as a stark solid-black distant shadow silhouette against blown-out sky and jagged pine branches. Preserve asymmetrical folk-woodcut anatomy, dense forest clutter, and rough hand-drawn imperfections instead of polished heroic muscles. Extreme high-exposure cyan-toner office photocopier scan: bright paper-white highlights, electric process cyan (#0A94FF) midtones flooded with chaotic stochastic toner speckle and dust scratches, deep solid ink-black (#020305) shadows. Slice cleanly across the lower-right corner with one razor-straight opaque black geometric diagonal slab (hard scissor cut, zero gradient fade). Strictly white, electric cyan, and pure black toner only. Zero red, zero orange, zero glowing laser edges, zero smooth skin shading, zero modern 3D rendering, zero text.
 ```
 
-### `A04` · Krishna & `Sudarshana Chakra` (`Shishupala` Moment — *Moderation-Safe*)
-- **Refs:** `Image 1`: **Attach** `Met 37953` CC0 ([link](https://www.metmuseum.org/art/collection/search/37953)) for circular discus flight feel · FX proof: [`varaha-discus-sindoor.webp`](../fx-studies/rad-myth/varaha-discus-sindoor.webp)
-- **Nous parallel:** `Atropos` surgical cut + `Hermes` speed · **Size / Map:** `1536×1024` `MAP-L` (empty top third) · **Post-FX:** `fx_photocopy_brutal` (sindoor streak) or `fx_sobel_slit`
+### `A04` · Sudarshana Discus Strike *(Hermes 4.3 Impasto Oil Lane — Proven Live in [`discus-oil-hermes43-raw.webp`](../fx-studies/gen-proofs/discus-oil-hermes43-raw.webp)!)*
+- **Refs:** `Image 1`: `Met 37953` CC0 ([link](https://www.metmuseum.org/art/collection/search/37953)) · `Image 2`: `Met 38536` CC0 (`source/garuda.jpg`) or `CMA 1961.46` CC0 ([link](https://clevelandart.org/art/1961.46)) for authentic crowned Indian Garuda
+- **Nous parallel:** `Hermes 4.3` expressive brushwork · **Size / Map:** `1536×1024` `MAP-L` · **Post-FX:** Raw impasto oil (`206.9 KB` proof!) OR `fx_atropos_xerox` (resize to `1000px` wide if keeping cyan noise under `260 KB`)
 ```text
-Purpose: 3:2 widescreen mythic action banner with an empty dark upper third reserved for HTML display type.
-References: Image 1 provides the Indian classical circular war-discus shape (traditional round metal wheel with sharp sawtooth solar rim, not a star or sci-fi ring) and mid-flight energy.
-Subject & Action: Inside a shadowed ancient carved-pillar assembly hall (no crowded court), a poised dark silhouetted figure on the far right raises one hand with an upright index finger. Launched horizontally leftward from that fingertip streaks a blazing serrated metal solar discus (Sudarshana Chakra), trailing stark white speed scratches and one thin arc of matte vermilion ink across the empty dark middle space. On the far left, a falling crowned king silhouette tilts back as his golden tiered crown lifts off sharply into smoke at the instant of impact.
-Composition: Wide horizontal left-to-right tension line across the lower-middle band. Entire upper third remains empty deep soot-black shadow for typography.
-Medium, Light & Color: Coarse Indian woodblock and high-contrast monochrome photocopy print texture. Cool neutral obsidian shadows, chalk-white rim sparks, single vermilion trail accent.
-Constraints: Stylized shadow-woodcut drama without graphic gore. No text, no letters, no numbers, no logos, no borders, no watermarks.
+Full-bleed 3:2 edge-to-edge aggressive monochrome oil painting filling 100% of the canvas surface — zero gallery wall, zero stretched canvas border, zero frame. Inspired by the diagonal strike of Image 1 and the authentic crowned anthropomorphic Indian Garuda form of Image 2 (winged mythical man-bird with hooked beak and sculpted crown, NOT a bald eagle). Oblique low-angle heroic action: a fierce dark four-armed deity riding forward on Garuda across a storm-slashed open sky, releasing a traditional flat circular Indian metal war-discus with sawtooth solar-flame rim downward-left toward a single retreating crowned chariot silhouette in the lower-left corner. Keep the upper-left sky broad and breathless so the two dominant silhouettes stay unmistakable even at tiny thumbnail size. Painted violently with thick dry hog-bristle brushstrokes, scraped palette-knife impasto ridges, accidental ink drips, and rough charcoal underdrawing visible over raw primed linen. Cold graphite gray, oxidized ash-slate, raw bone-white highlights, deep matte charcoal black. Deliberately unfinished edges dissolving into bare linen weave — zero smooth airbrushing, zero red accents, zero glowing neon laser, zero comic outlines, zero feathered vignette, zero text.
 ```
 
-### `A05` · Rahu Eclipse & Discus (`Samudra Manthan` — *Moderation-Safe `Mission Duo 2` Twin*)
-- **Refs:** `Image 1`: **Attach** `Cleveland 1971.61` CC0 ([link](https://www.clevelandart.org/art/1971.61)) for carved Indian Rahu facial silhouette · FX proof: [`rahu-head-atropos.webp`](../fx-studies/rad-myth/rahu-head-atropos.webp)
-- **Nous parallel:** `mission-duo-2` (dark profile + luminous sphere) · **Size / Map:** `1536×1024` `MAP-L` (`void-right`, `object-position: 34% 46%`) · **Post-FX:** `fx_atropos_xerox` (cyan)
+### `A05` · Rahu Eclipse & Moon Orb *(Mission Duo 2 Etching Lane — Zero Devil Horns!)*
+- **Refs:** `Image 1`: `CMA 1971.61` CC0 ([link](https://clevelandart.org/art/1971.61)) · `Image 2`: `CMA 2015.63` CC0 ([link](https://clevelandart.org/art/2015.63)) · Control FX: [`rahu-navagraha-clean.webp`](../fx-studies/atropos-real/rahu-navagraha-clean.webp)
+- **Nous parallel:** `mission-duo-2` (profile + radiating strands + luminous sphere) · **Size / Map:** `1536×1024` `MAP-L` (`void-right`) · **Post-FX:** Keep raw linocut OR `fx_atkinson_1bit`
 ```text
-Purpose: 3:2 widescreen banner with empty pure-black headline space across the right two-fifths.
-References: Image 1 (carved sandstone Navagraha frieze, right-most figure) defines the authentic carved Indian Rahu face, bulging eyes, broad nose, crown, and grinning jaw — avoid Western demon horns.
-Subject & Action: Occupying the left three-fifths, a colossal weathered stone-carved mythical eclipse figure (Rahu) hovers inside dark cosmic ripples, jaws wide around a radiant bleached-white crescent moon orb. Across the lower neckline flashes one blazing horizontal serrated circular solar discus cutting bright electric-cyan toner spray outward into darkness.
-Composition: Tight frame-breaking crop left-weighted; right two-fifths drops abruptly into pure flat black negative space for crisp white HTML typography.
-Medium, Light & Color: Electric cyan-blue and pitch-black photocopy duotone over bright bleached white highlights (strictly single-color cyan toner, neutral dark floor, heavy midtone toner speckle).
-Constraints: Sculptural mythic rendering. No text, no letters, no numbers, no logos, no watermarks, no white borders.
+Full-bleed 3:2 stark fine-art etching and linocut filling 100% of the frame, zero border. Left half holds a tightly cropped sculptural profile of the fierce ancient Indian eclipse head Rahu from Image 1 (bulging eyes, broad nose, grinning jaw, traditional tiered crown — NO western devil horns) framed by jagged radiating hair-strands carved in bold ink lines. Suspended cleanly inside the dark upper-right field hangs one stark flat bleached-white luminous eclipse moon orb ringed by fine concentric burin grooves and a thin crescent cutout. Heavy carved matte charcoal-black (#0A0D12), chalk-bone white (#F0ECE2), and restrained cold Prussian-slate midtone (#1D4D6E) only. Crisp carved print edges, subtle woodblock ink chatter, open graphic calm — zero glowing sci-fi flares, zero red stripe, zero smooth airbrushing, zero text.
 ```
 
-### `A06` · Atropos-Twin: Cyan Stone Pointing Hand (*Tarjani*)
+### `A06` · Pointing Stone Hand (*Tarjani* — Atropos Cyan Photocopy Variant)
 - **Refs:** Concept parallel [`atropos-banner.jpg`](atropos-banner.jpg) *(do NOT trace pose)*
-- **Nous parallel:** Direct `atropos-banner.jpg` slot · **Size / Map:** `1536×1024` `MAP-L` (`void-right`, `object-position: 34% 44%`) · **Post-FX:** `fx_atropos_xerox` (add diagonal void slab corner cut!)
+- **Nous parallel:** Direct `atropos-banner.jpg` slot · **Size / Map:** `1536×1024` `MAP-L` (`void-right`) · **Post-FX:** `fx_atropos_xerox` (cyan)
 ```text
-Purpose: 3:2 widescreen hero banner with empty pure-black right two-fifths for crisp white editorial typography.
-Subject & Action: Entering diagonally from the lower-left edge, a macro close-up of a weathered ancient Indian carved dark-stone hand with pitted pores and cracked stone knuckles raises a single upright index finger pointing decisively upward-right toward center. Far behind it in deep atmospheric darkness stands one tiny distant solid-black human silhouette with zero facial detail dissolving into coarse halftone scatter.
-Composition: Wrist crops sharply off the lower-left corner; right two-fifths remains empty flat soot-black void.
-Medium, Light & Color: Brutal electric cyan-blue photocopy duotone — pure void black shadows, saturated cyan-blue midtones, bleached chalk-white edge highlights, heavy midtone toner grain, crisp neutral contrast without sepia tone.
-Constraints: No text, no letters, no numbers, no logos, no watermarks, no white borders.
+Full-bleed 3:2 extreme-exposure cyan-toner photocopier scan of a raw 35mm flash photograph filling 100% of the frame edge to edge, zero border, zero frame. Entering diagonally from the lower-left corner, a weathered ancient Indian carved dark-stone hand with pitted pores and cracked knuckles raises one upright index finger (tarjani mudra) pointing decisively upward-right against an overexposed outdoor stone temple courtyard and jagged black neem tree branches. Far in the background stands one small stark solid-black human silhouette dissolving into halftone grain. Highlights blow out to bright paper white, midtones flood strictly with electric process cyan (#0A94FF) and chaotic stochastic toner speckle, deep shadows crush to solid flat black (#020305), lower-right corner cut cleanly by one razor-straight opaque black geometric diagonal slab. Strictly white, electric cyan, and pure black toner only — zero red, zero feathered black fade, zero smooth CGI finish, zero text.
 ```
 
 ---
@@ -285,14 +256,14 @@ Constraints: No text, no letters, no numbers, no borders, no white margins, no m
 - **`D02` App Icon / Favicon (`1024×1024`, `MAP-S`, SVG or opaque PNG — test at `16×16`!):**
   `"Purpose: Minimal 1:1 software app icon legible at 16x16 pixels. Solid matte obsidian square background containing one bold geometric chalk-bone asymmetrical pointing arrow/chakra quadrant split cleanly by one sharp vertical matte vermilion notch. Flat crisp shapes, generous edge padding, zero gradients, zero fine hairlines, zero text."`
 - **`D03-1..6` Six Repeatable Feature Plates (`1024×1024` each, `MAP-S` — mirrors `hermesagent.com`'s 6 cards using ONLY real Clickless v0.1.3 features!):**
-  Share one saved style reference (`D03-1` once approved!) across all 6:
-  *"Purpose: 1:1 square minimalist feature diagram matching an archival woodblock engraving series. Flat deep soot-black background, crisp chalk-bone carved linework, and exactly ONE tiny vermilion-red target square/dot accent. No UI text, no numbers, no logos."*
-  1. `10×30 Grid`: *"Carved minimalist stone hand releasing a taut plumb-line lattice of clean intersecting grid lines across a flat dark slate plane; one tiny intersection square lit vermilion."*
-  2. `1×9 Refine`: *"Circular brass-ring optical loupe centered closely over a narrow horizontal bar of nine crisp bone-white rectangles; the middle rectangle lit vermilion."*
-  3. `1px Nudge`: *"Sharp precision needle tip hovering dead-center directly above one solitary hairline crosshair mark floating in black space, one vermilion spark at contact."*
-  4. `H/J/K/L Free Mode`: *"Four directional carved arrow chevrons radiating cleanly from one central dark pivot ring drifting over parallel wind strokes; leading tip vermilion."*
-  5. `Click / Drag Commit`: *"Single forged stylized vajra bolt descending onto one crisp centered concentric target ring sending three chalk-white ripple arcs across dark rag, center dot vermilion."*
-  6. `Zero-Mouse Keyboard`: *"Clean minimalist side-profile of a carved wooden palm poised steadily above flat blank rectangular keycap blocks; zero cables, one corner keycap vermilion."*
+  Generate `D03-1` first in Thread 3, approve it, then attach it as **`Style Reference Only`** across `D03-2..6`:
+  *"Full-bleed 1:1 archival white-on-obsidian copperplate steel engraving filling 100% of the frame, zero border. Flat matte obsidian-black cotton paper (#080A0E), crisp hand-burined bone-white (#EFE6D4) crosshatching and fine radiating perspective lines, and one surgical solid cobalt (#2288FF) target cell/point accent. Zero soft glow, zero red accents, zero UI text, zero numbers, zero logos."*
+  1. `10×30 Grid`: *"White-on-obsidian copperplate engraving of a taut carved plumb-line lattice intersecting over an ancient slate grid plane; one etched corner cell solid cobalt `#2288FF`."*
+  2. `1×9 Refine`: *"Engraved antique circular reticle loupe suspended above one narrow horizontal band of 9 crisp bone-white cells; center cell solid cobalt `#2288FF`."*
+  3. `1px Nudge`: *"Engraved precision needle nib poised 1 millimeter above a hairline geometric crosshair over radiating micro-ticks; pinpoint tip solid cobalt `#2288FF`."*
+  4. `H/J/K/L Free Mode`: *"Four engraved compass-arrow chevrons radiating from an empty pivot ring crossing fine parallel wind engraving lines; leading chevron solid cobalt `#2288FF`."*
+  5. `Click / Drag Commit`: *"Engraved ceremonial geometric vajra descending cleanly into concentric impact rings radiating straight outward; central dot solid cobalt `#2288FF`."*
+  6. `Zero-Mouse Keyboard`: *"Engraved side-profile of a poised carved wooden hand suspended cleanly above flat blank rectangular key blocks (no cables); one corner block solid cobalt `#2288FF`."*
 - **`D04` OG Social Card BG (`1536×1024` → crop `1200×630`):** Reuse `A01` / `A05` right-weighted template keeping left **62%** pure flat dark charcoal empty for programmatic HTML/SVG `title + v0.1.3` overlay.
 - **`D05` GitHub README Banner (`1536×1024` → crop `1280×420` center ribbon):** `"Purpose: Ultra-wide panoramic GitHub README banner keeping critical imagery strictly in the middle horizontal band. Cyan-xerox or sindoor-xerox panoramic sweep: dark sculpted hand/discus line sweeping left-to-right into a carved guardian eye on the far right edge, left two-fifths empty flat dark charcoal for a wordmark. Neutral contrast, coarse midtone toner scatter, no text."`
 - **`D06` Merch Back Print (`1024×1536`, `MAP-P`, 2-ink silkscreen on pure `#000000`):** `"Purpose: Tall 2:3 garment back screenprint graphic floating on solid pure flat black with stippled halftone edges (zero square frame border). Bold multi-armed carved mythic silhouette encircled by clean radiating linework arcs, strictly two flat plastisol ink colors: distressed chalk-bone cream and one angled ochre-gold slash. Crisp bold printable islands, zero soft gray fade, no text."`
