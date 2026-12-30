@@ -1,4 +1,4 @@
-// [slug, English, Devanagari, Met ID, label, medium group, ink family, optional normalized crop, study]
+// [slug, English, Devanagari, Met ID, label, medium group, ink family, optional normalized crop, study, optional story]
 const fierceCollection=[
  ['bhairava','Bhairava','भैरव',78187,'Kathmandu Valley · 16th century','Sculpture',0,null,'ASTRA'],
  ['kali','Kali','काली',849489,'India · c. 1880–85','Paper',1,null,'ASTRA'],
@@ -22,6 +22,9 @@ const fierceCollection=[
  ['hiranyaksha','Hiranyaksha','हिरण्याक्ष',64893,'Guler · c. 1740','Paper',2,null,'MANTHAN'],
  ['marichi','Marichi and Ravana','मारीच · रावण',37954,'Kangra · c. 1780','Paper',3,null,'SANJAYA'],
  ['angada','Angada','अङ्गद',37948,'Guler · c. 1725','Paper',4,null,'VAYU'],
- ['kumbhakarna','Kumbhakarna','कुम्भकर्ण',62150,'Malwa · c. 1670','Paper',5,null,'MANTHAN']
+ ['kumbhakarna','Kumbhakarna','कुम्भकर्ण',62150,'Malwa · c. 1670','Paper',5,null,'MANTHAN'],
+ ['samudra-manthan','Churning the Ocean of Milk','समुद्र मंथन',37989,'Mandi · ca. 1780–90','Paper',4,null,'MANTHAN','The gods and asuras churn the ocean for amrita. They pull the serpent Vasuki around Mount Mandara; Vishnu, as a tortoise, supports the pivot.'],
+ ['kaliya','Krishna Subdues Kaliya','कालिय दमन',909649,'India · 19th century','Paper',2,null,'VAYU','Krishna dances on the serpent Kaliya in the Yamuna. The coils and rising hoods carry the eye around Krishna’s poised figure.'],
+ ['govardhan','Krishna Lifts Govardhan','गोवर्धन धारण',448183,'Probably Lahore · ca. 1590–95','Paper',3,null,'TRIVIKRAMA','Krishna raises Mount Govardhan to shelter the people and cattle of Braj from Indra’s storm. The mountain is the roof of the scene.']
 ];
 export default fierceCollection;

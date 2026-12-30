@@ -66,13 +66,14 @@ function separate(image,name,credit,color,mode,[title,number,shadow,mid,bright])
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}"><title>${name} / ${mode}</title><desc>The Met · Public domain · ${credit}</desc>${frame}</svg>`;
  return URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
 }
-for(const [index,[slug,name,title,id,origin,group,ink,crop,study]] of catalog.entries()){
+document.querySelector("#edition-range").textContent=`Print room · 01—${catalog.length}`;
+for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of catalog.entries()){
  const color=works[ink][4],number=String(index+1).padStart(2,'0');
  const card=document.createElement('article'),credit=`https://www.metmuseum.org/art/collection/search/${id}`;
  card.innerHTML=`<small>0${index+1} / ${origin}</small><h2 style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden">${name}</h2><img style="margin-top:14px" alt="${name}"><div class="controls"></div><a href="${credit}">${name} · The Met · ${id} ↗</a><p role="status">Loading original…</p>`;
  document.querySelector('main').append(card);
  const preview=card.querySelector('img'),controls=card.querySelector('.controls'),status=card.querySelector('p');
- card.dataset.group=group;card.dataset.study=study;card.dataset.search=`${name} ${title} ${origin} ${id} ${study}`.toLowerCase();
+ card.dataset.group=group;card.dataset.study=study;card.dataset.search=`${name} ${title} ${origin} ${id} ${study} ${story ?? ''}`.toLowerCase();
  card.querySelector('small').textContent=`${number} / ${title} · ${origin}`;
  const source=new Image();source.src=`./fierce/source/${slug}.jpg`;
  const save=document.createElement('a');save.className='save';let current;
@@ -107,6 +108,12 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study]] of catalog.en
   controls.before(studyLink);
   const rationale=document.createElement('p');
   rationale.textContent={ASTRA:'Focus · One dominant figure draws the eye, just as a typed column key isolates 30 addresses.',VAYU:'Motion · Follow the direction of flight or a leap. In free mode, H, J, K and L move the pointer.',TRIVIKRAMA:'Scale · Read the silhouette, then the pose, then a detail. Clickless narrows from screen to region to point.',SANJAYA:'Observation · The image tells a story. The grid reports a position without interpreting what it contains.',MANTHAN:'Movement around a center · The surrounding forms change, like refinement labels inside a fixed region.',VISHVAKARMA:'Construction · Look at the spacing of carved details. In practice, hold a refinement key and nudge one pixel.'}[study];
+  if(story){
+   const storyNote=document.createElement('p');
+   storyNote.className='story-note';
+   storyNote.textContent=story;
+   studyLink.before(storyNote);
+  }
   studyLink.before(rationale);
   card.style.setProperty('--ink',color);
   const compare=document.createElement('button');

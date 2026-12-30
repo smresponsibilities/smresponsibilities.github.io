@@ -52,7 +52,7 @@ jobs:
               const url=`data:image/jpeg;base64,${readFileSync(source).toString('base64')}`;
               for(const mode of ['Poster','Relief']){
                 const label=`${work.slug}-${mode.toLowerCase()}`;
-                const svg=await page.evaluate(async ({url,name,credit,color,mode,edition,label})=>{
+                const svg=await page.evaluate(async ({url,name,credit,color,mode,edition,label,total})=>{
                   const image=new Image(); image.src=url; await image.decode();
                   const [title,number,shadow,mid,bright,crop=[0,0,1,1]]=edition;
                   const [left,top,width,heightRatio]=crop;
@@ -86,7 +86,7 @@ jobs:
                     <rect width="1000" height="178" fill="#10102c"/>
                     <text x="32" y="126" fill="${color}" font-family="Kohinoor Devanagari,Noto Sans Devanagari,sans-serif" font-weight="700" font-size="108" lang="hi">${title}</text>
                     <text x="966" y="70" text-anchor="end" fill="#fff7dc" font-family="monospace" font-size="27" letter-spacing="4">CLICKLESS</text>
-                    <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 23</text>
+                    <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / ${total}</text>
                     <path stroke="${color}" stroke-width="8" d="M0 174H1000"/>
                    </g><g transform="translate(0 ${W*.178})">${art}</g>
                    <g transform="translate(0 ${H+W*.178}) scale(${W/1000})">
@@ -105,7 +105,7 @@ jobs:
                   const figure=document.createElement('figure'),caption=document.createElement('figcaption');
                   caption.textContent=label;figure.append(probe,caption);document.body.append(figure);
                   return svg;
-                },{url,name:work.name,credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,color:work.color,mode,edition:[work.title,work.number,...work.palette,work.crop||[0,0,1,1]],label});
+                },{url,name:work.name,credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,color:work.color,mode,edition:[work.title,work.number,...work.palette,work.crop||[0,0,1,1]],label,total:works.length});
                 const file=`${work.slug}-${mode.toLowerCase()}.svg`;
                 writeFileSync(`${root}/${file}`,svg);
                 manifest.plates.push({file,mode,source:`source/${work.slug}.jpg`,bytes:Buffer.byteLength(svg),credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,origin:work.origin});

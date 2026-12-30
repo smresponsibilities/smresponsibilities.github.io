@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "samudra-manthan",
+    "institution": "The Metropolitan Museum of Art",
+    "title": "The Churning of the Ocean of Milk",
+    "accession": "1977.443.2",
+    "objectId": 37989,
+    "record": "https://www.metmuseum.org/art/collection/search/37989",
+    "sourceImage": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/37989/1764274/main-image",
+    "license": "CC0-1.0",
+    "creditLine": "Gift of Mr. and Mrs. Alvin N. Haas, 1977",
+    "derivatives": "Fierce Forms recolors the image as Poster and Relief SVGs."
+  },
+  {
+    "slug": "kaliya",
+    "institution": "The Metropolitan Museum of Art",
+    "title": "Krishna subduing Kaliya, flanked by his pleading wives",
+    "accession": "2024.332",
+    "objectId": 909649,
+    "record": "https://www.metmuseum.org/art/collection/search/909649",
+    "sourceImage": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/909649/2286873/main-image",
+    "license": "CC0-1.0",
+    "creditLine": "Purchase, Friends of Asian Art Gfits, 2024",
+    "derivatives": "Fierce Forms recolors the image as Poster and Relief SVGs."
+  },
+  {
+    "slug": "govardhan",
+    "institution": "The Metropolitan Museum of Art",
+    "title": "\"Krishna Holds Up Mount Govardhan to Shelter the Villagers of Braj\", Folio from a Harivamsa (The Legend of Hari (Krishna))",
+    "accession": "28.63.1",
+    "objectId": 448183,
+    "record": "https://www.metmuseum.org/art/collection/search/448183",
+    "sourceImage": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/448183/903103/main-image",
+    "license": "CC0-1.0",
+    "creditLine": "Purchase, Edward C. Moore Jr. Gift, 1928",
+    "derivatives": "Fierce Forms recolors the image as Poster and Relief SVGs."
+  }
+]
