@@ -20,7 +20,7 @@ const fierceCollection=[
  ['kali-ink','Kali','काली',849495,'Kali · Printed portrait','Paper',0,null,'SANJAYA'],
  ['shri-durga','Shri Shri Durga','श्री श्री दुर्गा',786763,'Calcutta · c. 1885–95','Paper',1,null,'TRIVIKRAMA'],
  ['hiranyaksha','Hiranyaksha','हिरण्याक्ष',64893,'Guler · c. 1740','Paper',2,null,'MANTHAN'],
- ['marichi','Marichi & Ravana','मारीच · रावण',37954,'Kangra · c. 1780','Paper',3,null,'SANJAYA'],
+ ['marichi','Marichi and Ravana','मारीच · रावण',37954,'Kangra · c. 1780','Paper',3,null,'SANJAYA'],
  ['angada','Angada','अङ्गद',37948,'Guler · c. 1725','Paper',4,null,'VAYU'],
  ['kumbhakarna','Kumbhakarna','कुम्भकर्ण',62150,'Malwa · c. 1670','Paper',5,null,'MANTHAN']
 ];

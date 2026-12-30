@@ -105,7 +105,9 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study]] of catalog.en
   studyLink.href=`../round-11.html?variant=${study.toLowerCase()}`;
   studyLink.textContent=`${study} study →`;
   controls.before(studyLink);
-  card.querySelector('a:not(.save)').textContent=`${name} · ${origin} · The Met ${id} ↗`;
+  const rationale=document.createElement('p');
+  rationale.textContent={ASTRA:'Focus · One dominant figure draws the eye, just as a typed column key isolates 30 addresses.',VAYU:'Motion · Follow the direction of flight or a leap. In free mode, H, J, K and L move the pointer.',TRIVIKRAMA:'Scale · Read the silhouette, then the pose, then a detail. Clickless narrows from screen to region to point.',SANJAYA:'Observation · The image tells a story. The grid reports a position without interpreting what it contains.',MANTHAN:'Movement around a center · The surrounding forms change, like refinement labels inside a fixed region.',VISHVAKARMA:'Construction · Look at the spacing of carved details. In practice, hold a refinement key and nudge one pixel.'}[study];
+  studyLink.before(rationale);
   card.style.setProperty('--ink',color);
   const compare=document.createElement('button');
   compare.textContent='Compare';
