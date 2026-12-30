@@ -36,7 +36,26 @@ try {
   const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror',error=>pageErrors.push(error.message));
+  const backgroundImage = page.waitForResponse(response =>
+    response.url() === origin + '/postie/assets/images/backgroundgrid.jpg' && response.ok()
+  );
   await page.goto(origin+'/postie/');
+  await backgroundImage;
+  async function verifyGlass({ history = false } = {}) {
+    const style = await page.evaluate(({ history }) => {
+      const backdrop = getComputedStyle(document.body, '::before');
+      const panel = getComputedStyle(document.querySelector(history ? '#list > .result' : '.editor'));
+      return { backdrop: backdrop.backgroundImage, backdropPosition: backdrop.position,
+        blur: panel.backdropFilter || panel.webkitBackdropFilter, panel: panel.backgroundColor,
+        overflow: document.documentElement.scrollWidth > innerWidth };
+    }, { history });
+    assert.ok(style.backdrop.includes('/postie/assets/images/backgroundgrid.jpg'));
+    assert.equal(style.backdropPosition, 'fixed');
+    assert.equal(style.blur, 'blur(10px)');
+    assert.equal(style.panel, 'rgba(30, 30, 30, 0.6)');
+    assert.equal(style.overflow, false);
+  }
+  await verifyGlass();
   await page.locator('#loadSample').press('Enter');
   await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('Sample loaded, not sent'));
   assert.equal(sampleGets,0);
@@ -53,8 +72,10 @@ try {
   assert.equal(entry.method,'GET');
   assert.equal(entry.url,origin);
   assert.equal(entry.responseBody,undefined);
-  await page.setViewportSize({width:390,height:800});
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  for (const width of [390, 320]) {
+    await page.setViewportSize({width,height:800});
+    await verifyGlass();
+  }
   await page.setViewportSize({width:1200,height:630});
   if (makeCards) {
     // Hide the random fixture port and elapsed time from an otherwise unmodified UI capture.
@@ -68,6 +89,7 @@ try {
   await page.getByRole('link',{name:/^History/}).click();
   await page.waitForURL('**/postie/history.html');
   await page.getByText('GET · '+origin).first().waitFor();
+  await verifyGlass({ history: true });
   assert.equal(await page.getByText(/temperatureC/).count(),0);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, follow');
   assert.deepEqual(pageErrors,[]);
