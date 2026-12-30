@@ -1,7 +1,7 @@
 /** Browser smoke test; add --write-cards to capture app states for social previews. */
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 import { assertSocialJpeg } from './check-social-jpeg.mjs';
@@ -56,6 +56,11 @@ try {
     assert.equal(style.overflow, false);
   }
   await verifyGlass();
+  const evidenceDir = process.env.CI && !makeCards ? resolve('artifacts/project-cards') : null;
+  if (evidenceDir) {
+    await mkdir(evidenceDir, { recursive: true });
+    await page.screenshot({ path: resolve(evidenceDir, 'postie-glass-desktop.png'), animations: 'disabled' });
+  }
   await page.locator('#loadSample').press('Enter');
   await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('Sample loaded, not sent'));
   assert.equal(sampleGets,0);
@@ -75,6 +80,9 @@ try {
   for (const width of [390, 320]) {
     await page.setViewportSize({width,height:800});
     await verifyGlass();
+    if (evidenceDir && width === 390) {
+      await page.screenshot({ path: resolve(evidenceDir, 'postie-glass-mobile.png'), animations: 'disabled' });
+    }
   }
   await page.setViewportSize({width:1200,height:630});
   if (makeCards) {
