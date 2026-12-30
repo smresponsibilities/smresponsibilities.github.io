@@ -2,8 +2,11 @@
 
 Updated: 30 December 2026 (v2 — rewritten against OpenAI's Dec 2026 `GPT-Image-2.6` prompting guide, live Met API verification, and Nous/iconography audit)  
 Branch: `clickless/fierce-plates`  
+
+> **ANTI-SLOP CORRECTION (30 Dec 2026):** Live ChatGPT tests of `A01` and `A03` proved that asking ChatGPT for *"crushed soot-black void + monochrome + one red accent + empty left space"* triggers cheap selective-color AI slop (Cyclops laser beams, soft black gradient fades, gym-bro faces). Start from [`astra-correction-brief.md`](astra-correction-brief.md) and the clean text-free **real CC0 museum** Atropos-formula plates in [`../fx-studies/atropos-real/`](../fx-studies/atropos-real/) instead.
+
 Post-processing lab: [`fx-press-studio.html`](../fx-studies/fx-press-studio.html) · [`scripts/fierce-edition/fx_lab.py`](../../../scripts/fierce-edition/fx_lab.py)  
-Related docs: [`fierce-mythology-deep-dossier.md`](fierce-mythology-deep-dossier.md) · [`fx-lab-recipes-and-audit.md`](fx-lab-recipes-and-audit.md) · [`indian-nous-blind-audit-and-prompts.md`](indian-nous-blind-audit-and-prompts.md) · [`live-source-field-notes.md`](live-source-field-notes.md)
+Related docs: [`astra-correction-brief.md`](astra-correction-brief.md) · [`fierce-mythology-deep-dossier.md`](fierce-mythology-deep-dossier.md) · [`fx-lab-recipes-and-audit.md`](fx-lab-recipes-and-audit.md) · [`indian-nous-blind-audit-and-prompts.md`](indian-nous-blind-audit-and-prompts.md) · [`live-source-field-notes.md`](live-source-field-notes.md)
 
 ---
 
