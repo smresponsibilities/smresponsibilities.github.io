@@ -67,3 +67,11 @@ WebP reliefs and offers lossless PNG downloads. The prior screened SVGs are
 retained in the collection archive. The browser review covered the new assets,
 original comparison, download, and filtering in Chromium at 1440, 390, and
 320 px. The Round 11 practice studies were outside this editorial pass.
+
+## Generated campaign art
+
+`public/clickless/round-11/campaign/` contains two original ImageGen studies
+for the Clickless launch. The wide basalt hero is the lead asset. The
+portrait sandstone poster uses a diagonal lintel to break the headline.
+Both depict fictional sculptures. The Devanagari catalog and its museum
+provenance apply to Fierce Forms, a separate collection.
