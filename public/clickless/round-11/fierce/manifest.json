@@ -7,7 +7,7 @@
       "source": "source/bhairava.jpg",
       "bytes": 1405378,
       "credit": "https://www.metmuseum.org/art/collection/search/78187",
-      "origin": "Kathmandu Valley, Nepal · 16th century"
+      "origin": "Kathmandu Valley · 16th century"
     },
     {
       "file": "bhairava-relief.svg",
@@ -15,7 +15,7 @@
       "source": "source/bhairava.jpg",
       "bytes": 1581058,
       "credit": "https://www.metmuseum.org/art/collection/search/78187",
-      "origin": "Kathmandu Valley, Nepal · 16th century"
+      "origin": "Kathmandu Valley · 16th century"
     },
     {
       "file": "kali-poster.svg",
@@ -87,7 +87,7 @@
       "source": "source/mahakala.jpg",
       "bytes": 1483339,
       "credit": "https://www.metmuseum.org/art/collection/search/39600",
-      "origin": "Bihar, India · 11th–12th century"
+      "origin": "Bihar · 11th–12th century"
     },
     {
       "file": "mahakala-relief.svg",
@@ -95,7 +95,279 @@
       "source": "source/mahakala.jpg",
       "bytes": 1023372,
       "credit": "https://www.metmuseum.org/art/collection/search/39600",
-      "origin": "Bihar, India · 11th–12th century"
+      "origin": "Bihar · 11th–12th century"
+    },
+    {
+      "file": "shiva-poster.svg",
+      "mode": "Poster",
+      "source": "source/shiva.jpg",
+      "bytes": 1399392,
+      "credit": "https://www.metmuseum.org/art/collection/search/838318",
+      "origin": "West Bengal · 1850–70"
+    },
+    {
+      "file": "shiva-relief.svg",
+      "mode": "Relief",
+      "source": "source/shiva.jpg",
+      "bytes": 1177538,
+      "credit": "https://www.metmuseum.org/art/collection/search/838318",
+      "origin": "West Bengal · 1850–70"
+    },
+    {
+      "file": "mask-poster.svg",
+      "mode": "Poster",
+      "source": "source/mask.jpg",
+      "bytes": 730158,
+      "credit": "https://www.metmuseum.org/art/collection/search/78430",
+      "origin": "Mask of Bhairava"
+    },
+    {
+      "file": "mask-relief.svg",
+      "mode": "Relief",
+      "source": "source/mask.jpg",
+      "bytes": 517252,
+      "credit": "https://www.metmuseum.org/art/collection/search/78430",
+      "origin": "Mask of Bhairava"
+    },
+    {
+      "file": "tara-poster.svg",
+      "mode": "Poster",
+      "source": "source/tara.jpg",
+      "bytes": 1392605,
+      "credit": "https://www.metmuseum.org/art/collection/search/786756",
+      "origin": "Wrathful protectors · Diptych"
+    },
+    {
+      "file": "tara-relief.svg",
+      "mode": "Relief",
+      "source": "source/tara.jpg",
+      "bytes": 1508826,
+      "credit": "https://www.metmuseum.org/art/collection/search/786756",
+      "origin": "Wrathful protectors · Diptych"
+    },
+    {
+      "file": "yoga-poster.svg",
+      "mode": "Poster",
+      "source": "source/yoga.jpg",
+      "bytes": 1519167,
+      "credit": "https://www.metmuseum.org/art/collection/search/39251",
+      "origin": "Copper alloy · 12th century"
+    },
+    {
+      "file": "yoga-relief.svg",
+      "mode": "Relief",
+      "source": "source/yoga.jpg",
+      "bytes": 785279,
+      "credit": "https://www.metmuseum.org/art/collection/search/39251",
+      "origin": "Copper alloy · 12th century"
+    },
+    {
+      "file": "victory-poster.svg",
+      "mode": "Poster",
+      "source": "source/victory.jpg",
+      "bytes": 1203333,
+      "credit": "https://www.metmuseum.org/art/collection/search/38273",
+      "origin": "Victory over the buffalo demon"
+    },
+    {
+      "file": "victory-relief.svg",
+      "mode": "Relief",
+      "source": "source/victory.jpg",
+      "bytes": 1323746,
+      "credit": "https://www.metmuseum.org/art/collection/search/38273",
+      "origin": "Victory over the buffalo demon"
+    },
+    {
+      "file": "kali-print-poster.svg",
+      "mode": "Poster",
+      "source": "source/kali-print.jpg",
+      "bytes": 1045802,
+      "credit": "https://www.metmuseum.org/art/collection/search/78257",
+      "origin": "Chromolithograph · c. 1885–95"
+    },
+    {
+      "file": "kali-print-relief.svg",
+      "mode": "Relief",
+      "source": "source/kali-print.jpg",
+      "bytes": 1063514,
+      "credit": "https://www.metmuseum.org/art/collection/search/78257",
+      "origin": "Chromolithograph · c. 1885–95"
+    },
+    {
+      "file": "sati-poster.svg",
+      "mode": "Poster",
+      "source": "source/sati.jpg",
+      "bytes": 1297328,
+      "credit": "https://www.metmuseum.org/art/collection/search/55034",
+      "origin": "Kalighat · c. 1865–75"
+    },
+    {
+      "file": "sati-relief.svg",
+      "mode": "Relief",
+      "source": "source/sati.jpg",
+      "bytes": 873500,
+      "credit": "https://www.metmuseum.org/art/collection/search/55034",
+      "origin": "Kalighat · c. 1865–75"
+    },
+    {
+      "file": "garuda-poster.svg",
+      "mode": "Poster",
+      "source": "source/garuda.jpg",
+      "bytes": 1665525,
+      "credit": "https://www.metmuseum.org/art/collection/search/38536",
+      "origin": "Vishnu on Garuda · Nepal"
+    },
+    {
+      "file": "garuda-relief.svg",
+      "mode": "Relief",
+      "source": "source/garuda.jpg",
+      "bytes": 1587511,
+      "credit": "https://www.metmuseum.org/art/collection/search/38536",
+      "origin": "Vishnu on Garuda · Nepal"
+    },
+    {
+      "file": "krishna-poster.svg",
+      "mode": "Poster",
+      "source": "source/krishna.jpg",
+      "bytes": 726688,
+      "credit": "https://www.metmuseum.org/art/collection/search/37609",
+      "origin": "Krishna on Garuda · Java"
+    },
+    {
+      "file": "krishna-relief.svg",
+      "mode": "Relief",
+      "source": "source/krishna.jpg",
+      "bytes": 400881,
+      "credit": "https://www.metmuseum.org/art/collection/search/37609",
+      "origin": "Krishna on Garuda · Java"
+    },
+    {
+      "file": "lion-poster.svg",
+      "mode": "Poster",
+      "source": "source/lion.jpg",
+      "bytes": 1713928,
+      "credit": "https://www.metmuseum.org/art/collection/search/688473",
+      "origin": "Lithograph · 1875–80"
+    },
+    {
+      "file": "lion-relief.svg",
+      "mode": "Relief",
+      "source": "source/lion.jpg",
+      "bytes": 1494176,
+      "credit": "https://www.metmuseum.org/art/collection/search/688473",
+      "origin": "Lithograph · 1875–80"
+    },
+    {
+      "file": "mrityunjaya-poster.svg",
+      "mode": "Poster",
+      "source": "source/mrityunjaya.jpg",
+      "bytes": 1639282,
+      "credit": "https://www.metmuseum.org/art/collection/search/38127",
+      "origin": "Shiva as Mrityunjaya"
+    },
+    {
+      "file": "mrityunjaya-relief.svg",
+      "mode": "Relief",
+      "source": "source/mrityunjaya.jpg",
+      "bytes": 1070080,
+      "credit": "https://www.metmuseum.org/art/collection/search/38127",
+      "origin": "Shiva as Mrityunjaya"
+    },
+    {
+      "file": "kali-ink-poster.svg",
+      "mode": "Poster",
+      "source": "source/kali-ink.jpg",
+      "bytes": 1612431,
+      "credit": "https://www.metmuseum.org/art/collection/search/849495",
+      "origin": "Kali · Printed portrait"
+    },
+    {
+      "file": "kali-ink-relief.svg",
+      "mode": "Relief",
+      "source": "source/kali-ink.jpg",
+      "bytes": 1407984,
+      "credit": "https://www.metmuseum.org/art/collection/search/849495",
+      "origin": "Kali · Printed portrait"
+    },
+    {
+      "file": "shri-durga-poster.svg",
+      "mode": "Poster",
+      "source": "source/shri-durga.jpg",
+      "bytes": 2083403,
+      "credit": "https://www.metmuseum.org/art/collection/search/786763",
+      "origin": "Calcutta · c. 1885–95"
+    },
+    {
+      "file": "shri-durga-relief.svg",
+      "mode": "Relief",
+      "source": "source/shri-durga.jpg",
+      "bytes": 1886274,
+      "credit": "https://www.metmuseum.org/art/collection/search/786763",
+      "origin": "Calcutta · c. 1885–95"
+    },
+    {
+      "file": "hiranyaksha-poster.svg",
+      "mode": "Poster",
+      "source": "source/hiranyaksha.jpg",
+      "bytes": 1413240,
+      "credit": "https://www.metmuseum.org/art/collection/search/64893",
+      "origin": "Guler · c. 1740"
+    },
+    {
+      "file": "hiranyaksha-relief.svg",
+      "mode": "Relief",
+      "source": "source/hiranyaksha.jpg",
+      "bytes": 1151658,
+      "credit": "https://www.metmuseum.org/art/collection/search/64893",
+      "origin": "Guler · c. 1740"
+    },
+    {
+      "file": "marichi-poster.svg",
+      "mode": "Poster",
+      "source": "source/marichi.jpg",
+      "bytes": 1561538,
+      "credit": "https://www.metmuseum.org/art/collection/search/37954",
+      "origin": "Kangra · c. 1780"
+    },
+    {
+      "file": "marichi-relief.svg",
+      "mode": "Relief",
+      "source": "source/marichi.jpg",
+      "bytes": 1359513,
+      "credit": "https://www.metmuseum.org/art/collection/search/37954",
+      "origin": "Kangra · c. 1780"
+    },
+    {
+      "file": "angada-poster.svg",
+      "mode": "Poster",
+      "source": "source/angada.jpg",
+      "bytes": 1533482,
+      "credit": "https://www.metmuseum.org/art/collection/search/37948",
+      "origin": "Guler · c. 1725"
+    },
+    {
+      "file": "angada-relief.svg",
+      "mode": "Relief",
+      "source": "source/angada.jpg",
+      "bytes": 1190282,
+      "credit": "https://www.metmuseum.org/art/collection/search/37948",
+      "origin": "Guler · c. 1725"
+    },
+    {
+      "file": "kumbhakarna-poster.svg",
+      "mode": "Poster",
+      "source": "source/kumbhakarna.jpg",
+      "bytes": 1603518,
+      "credit": "https://www.metmuseum.org/art/collection/search/62150",
+      "origin": "Malwa · c. 1670"
+    },
+    {
+      "file": "kumbhakarna-relief.svg",
+      "mode": "Relief",
+      "source": "source/kumbhakarna.jpg",
+      "bytes": 1589025,
+      "credit": "https://www.metmuseum.org/art/collection/search/62150",
+      "origin": "Malwa · c. 1670"
     }
   ]
 }
