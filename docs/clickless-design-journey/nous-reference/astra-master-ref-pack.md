@@ -159,3 +159,101 @@ All Cleveland (`CMA`) and Art Institute of Chicago (`AIC`) URLs below were queri
 - **Gustave Doré *Sir Lancelot* ink/gouache (`AIC 43672`):** https://www.artic.edu/artworks/43672 · [img](https://www.artic.edu/iiif/2/e2a59ec2-2850-ad48-806a-cdc8557f47fe/full/843,/0/default.jpg)
 - **Odilon Redon *Guardian Spirit of the Waters* charcoal noir (`AIC 90316`):** https://www.artic.edu/artworks/90316 · [img](https://www.artic.edu/iiif/2/d2905eaf-73c2-7796-5121-54600b4b2df4/full/843,/0/default.jpg)
 - **Odilon Redon *Melancholy* (`AIC 96841`):** https://www.artic.edu/artworks/96841 · [img](https://www.artic.edu/iiif/2/33722a6a-955b-c0fa-f297-5c0b095e7759/full/843,/0/default.jpg)
+
+---
+
+## 5. Diverse Non-Museum Visual Sources (Cinema, Manga, Comics, Living Rituals & Rock-Cut Architecture)
+
+Museum scans alone create stiff, archaic, centered compositions. Cross-breed **living ritual energy, folk-horror cinema lighting, comic tenebrism, and Edo woodblock diagonals** so the generated work feels contemporary, lethal, and alive — like real **Nous Research** — not a museum brochure:
+
+### A. Cinema & Lighting Direction (Value Structure & Dread)
+| Source | Visual Lesson for Astra | Reference URL |
+| --- | --- | --- |
+| ***Bramayugam* (2024, dir. Rahul Sadasivan, DP Shehnad Jalal)** | 2:1 monochrome folk horror; *no color version ever existed*; practical rain & oil-lamp falloff, rough laterite walls, deep corridor black, zero glossy rim light. Ideal benchmark for `Hero B` and `Ashwatthama` / `Bhairava` lighting. | https://www.galatta.com/amp/malayalam-movie-review/bramayugam/ |
+| **Living *Theyyam* — *Gulikan* (Wayanad / Malabar, Kerala)** | Nighttime fire-lit facepaint, towering palm-leaf headgear, unposed ecstatic motion in real smoke — raw intensity zero studio render can fake. | [Gulikan Theyyam](https://commons.wikimedia.org/wiki/File:Gulikan_theyyam_Wayanad.jpg) · [Bhagavathi + Gulikan](https://commons.wikimedia.org/wiki/File:Uchoolikadavath_Bhagavathi_Theyyam_with_Gulikan_Theyyam_05.jpg) |
+| **Living *Yakshagana* (South Canara, Karnataka)** | Sharp geometric mythic facepaint, fierce asymmetrical brow/eye lines, high-drama stage shadows. | [South Canara 2022](https://commons.wikimedia.org/wiki/File:Yakshagana_in_South_Canara,_Karnataka_(2022)_14.jpg) · [Makeup](https://commons.wikimedia.org/wiki/File:Yakshagana_make_up.jpg) · [On stage](https://commons.wikimedia.org/wiki/File:Yakshagana_on_stage.jpg) |
+| **Rock-Cut Living Stone — Ellora Caves (8th c. Rashtrakuta)** | Figures **leaning out of deep-cut basalt shadow cavities**, Ravana gripping Mount Kailasa beneath Shiva's toe — monumental vertical scale and real rock-cut negative space. | [Dumar Lena close view](https://commons.wikimedia.org/wiki/File:Close_view_of_sculpture_of_Ravana_shaking_Kailasa_in_the_Dumar_Lena_rock-cut_temple,_Ellora.jpg) · [Cave 29](https://commons.wikimedia.org/wiki/File:Ellora,_cave_29,_Ravana_shaking_Mount_Kailasa_(9841650413).jpg) · [Kailasa](https://commons.wikimedia.org/wiki/File:Ravana_shaking_Kailasa_Ellora_Caves.jpg) · [Angle 2](https://commons.wikimedia.org/wiki/File:Ravana_Shaking_Kailasa_Ellora_Caves(2).jpg) |
+| **Indian Sculpture Schools Survey** | Quick structural map comparing Elephanta colossal basalt, Badami red sandstone (`Trivikrama`/`Narasimha`), Pallava, Chola bronze, Hoysala stone. | https://www.hinduaesthetics.com/sculpture/ · https://www.hinduaesthetics.com/timeline/ |
+
+### B. Manga, Comics & Ukiyo-e Ink Tenebrism (Shadow Geometry & Kinetic Violence)
+| Artist / Work | Technique to Borrow (Never Clone IP!) | Reference URL |
+| --- | --- | --- |
+| **Utagawa Kuniyoshi** (*Takiyasha the Witch & Skeleton Spectre*, c. 1844) | Giant mythic creature exploding diagonally from pure black void through tattered architectural framing — masterclass in **scale jump & asymmetric frame break**. | [Commons full](https://commons.wikimedia.org/wiki/File:Takiyasha_the_Witch_and_the_Skeleton_Spectre.jpg) · [Print](https://commons.wikimedia.org/wiki/File:Kuniyoshi_Takiyasha_the_Witch_print.jpg) · [Analysis](https://www.roningallery.com/blog/the-fierce-and-fantastic-world-of-kuniyoshi-2) |
+| **Kawanabe Kyosai** (*"The Painting Demon"*) | Wild expressive sumi-e ink ghosts, calligraphic brush splattering, irreverent fierce humor (matches Nous's irreverent edge!). | https://artscape.jp/artscape/eng/focus/1905_02.html |
+| **Kentaro Miura** (*Berserk*) | **Caravaggio tenebrism** translated into dense black dip-pen hatching; dark armor and monstrous silhouettes emerging brutally out of abyss. | https://www.apolline.art/en/content/manga-classical-art-evolution-manga-history-under-influence-masters |
+| **Takehiko Inoue** (*Vagabond*) | Sumi-e dry-brush calligraphy meeting muscular realism — explosive empty-white space around violent blade/staff motion. | https://www.apolline.art/en/content/manga-classical-art-evolution-manga-history-under-influence-masters |
+| **Mike Mignola** (*Hellboy*) & **Jen Zee** (*Hades*) | **Angular solid-black shadow slabs** eating 50–65% of the frame, crisp clear contours, strict 2–3 hue discipline (matches `Atropos` + `Hermes 3` restraint!). | https://www.pointnthink.fr/en/the-art-of-hades-en/ |
+| **Tenebrism Comic Inkers** *(Alex Toth, Hugo Pratt, Alberto Breccia, Frank Miller, David Mazzucchelli)* | Spotting blacks ruthlessly: **omit midtones completely** when bold black silhouette + bare paper tells the story faster. | https://cannonhillcomics.substack.com/p/tenebrism-and-inking-comics |
+
+### C. Additional Global Archives & Print Collections (V&A London, Wellcome London, LACMA, Wikimedia Commons)
+- **V&A Museum London (direct object + framemark 800px URLs, verified live):**
+  - *Kamadeva and Shiva* (18th c. Marwar): [O433335](https://collections.vam.ac.uk/item/O433335) · [img](https://framemark.vam.ac.uk/collections/2013GB1598/full/800,/0/default.jpg)
+  - *Battle scene from the Ramayana* (1874–75 Amritsar): [O79109](https://collections.vam.ac.uk/item/O79109) · [img](https://framemark.vam.ac.uk/collections/2013GL4371/full/800,/0/default.jpg)
+  - *Ugrachandra and Hanuman* (c. 1890 Kolkata): [O432388](https://collections.vam.ac.uk/item/O432388) · [img](https://framemark.vam.ac.uk/collections/2013GK5782/full/800,/0/default.jpg)
+  - *Shiva as Bhairava* (Punjab / Lahore / Benares dog mount!): [O70260](https://collections.vam.ac.uk/item/O70260) · [img](https://framemark.vam.ac.uk/collections/2013GL4516/full/800,/0/default.jpg) · [O70303](https://collections.vam.ac.uk/item/O70303) · [img](https://framemark.vam.ac.uk/collections/2013GM5220/full/800,/0/default.jpg) · [O404872](https://collections.vam.ac.uk/item/O404872) · [img](https://framemark.vam.ac.uk/collections/2011EX3580/full/800,/0/default.jpg)
+  - *Narasimha and Hiranyakasipu* (c. 1835–40 Kolkata): [O71522](https://collections.vam.ac.uk/item/O71522) · [img](https://framemark.vam.ac.uk/collections/2013GK3693/full/800,/0/default.jpg) · [O403709](https://collections.vam.ac.uk/item/O403709) · [img](https://framemark.vam.ac.uk/collections/2013GL3749/full/800,/0/default.jpg) · [O432489](https://collections.vam.ac.uk/item/O432489) · [img](https://framemark.vam.ac.uk/collections/2013GK5620/full/800,/0/default.jpg)
+  - *Kali* (Kolkata, 1850–90): [O120711](https://collections.vam.ac.uk/item/O120711) · [img](https://framemark.vam.ac.uk/collections/2013GK3690/full/800,/0/default.jpg) · [O126574](https://collections.vam.ac.uk/item/O126574) · [img](https://framemark.vam.ac.uk/collections/2013GL0357/full/800,/0/default.jpg) · [O67459](https://collections.vam.ac.uk/item/O67459) · [img](https://framemark.vam.ac.uk/collections/2013GL0508/full/800,/0/default.jpg) · [O432414](https://collections.vam.ac.uk/item/O432414) · [img](https://framemark.vam.ac.uk/collections/2013GK6513/full/800,/0/default.jpg)
+  - *Vishnu on Garuda*: [O403696](https://collections.vam.ac.uk/item/O403696) · [img](https://framemark.vam.ac.uk/collections/2013GL3750/full/800,/0/default.jpg) · [O430531](https://collections.vam.ac.uk/item/O430531) · [img](https://framemark.vam.ac.uk/collections/2013GN9275/full/800,/0/default.jpg)
+  - *Mahabharata* (1670 Mysore / Bengal): [O61803](https://collections.vam.ac.uk/item/O61803) · [img](https://framemark.vam.ac.uk/collections/2008BV3756/full/800,/0/default.jpg) · [O180549](https://collections.vam.ac.uk/item/O180549) · [img](https://framemark.vam.ac.uk/collections/2013GM5212/full/800,/0/default.jpg)
+- **Wellcome Collection London (direct work pages, verified live):**
+  - *Narasimha* (concept index w/ 1672 engraving!): https://wellcomecollection.org/concepts/tmhd4jbq · [1883 litho `gck5mfnk`](https://wellcomecollection.org/works/gck5mfnk) · [`d8n28z25`](https://wellcomecollection.org/works/d8n28z25) · [1890 watercolor `bx9km5vd`](https://wellcomecollection.org/works/bx9km5vd) · [pillar emergence `vdus5pgh`](https://wellcomecollection.org/works/vdus5pgh)
+  - *Kali* (Kalighat ink + silver paint): [hr6c6pqa](https://wellcomecollection.org/works/hr6c6pqa) · [ynqhaqry](https://wellcomecollection.org/works/ynqhaqry) · [ytgugdnx](https://wellcomecollection.org/works/ytgugdnx) · [R. Varma `d8rycze2`](https://wellcomecollection.org/works/d8rycze2)
+  - *Shiva, Chhinnamasta, Kamadeva & Rati*: [w46aj5h6](https://wellcomecollection.org/works/w46aj5h6) · [cv8e5d6p](https://wellcomecollection.org/works/cv8e5d6p) · [pjbbyjft](https://wellcomecollection.org/works/pjbbyjft)
+- **LACMA:** [*Kali and Bhairava in Union*, Nepal 18th c.](https://collections.lacma.org/object/43994)
+- **Wikimedia Rare Mythic Scenes:**
+  - *Chhinnamasta* (Calcutta Art Studio litho): https://commons.wikimedia.org/wiki/File:Calcutta_art_studio_Chinnamasta.jpg
+  - *Sharabha & Ashtamukha Gandaberunda*: [Gandaberunda Narasimha](https://commons.wikimedia.org/wiki/File:Ashtamukha_Gandaberunda_Narasimha.jpg) · [Sharabha lifting Narasimha](https://commons.wikimedia.org/wiki/File:Lord_Sharabha_holding_lord_Narasimha_high_above_skies.png) · [Munneswaram Sharabha](https://commons.wikimedia.org/wiki/File:Munneswaram_Sharabha.jpg)
+  - *Narasimha 1830 / oil*: [Narasimha, 1830](https://commons.wikimedia.org/wiki/File:Narasimha,_1830.jpg) · [Narasimha vs Hiranyakashipu](https://commons.wikimedia.org/wiki/File:Narasimha_killed_Hiranyakashipu.jpg)
+- **Note on Indian comics / graphic novels:** Study panel energy and framing only (do NOT clone copyrighted characters/art) — *Amar Chitra Katha* vintage ink dynamism, *Ravanayan* / *Aghori* dark mythic mood (Holy Cow Entertainment), vernacular *Raj Comics* dramatic angles, and contemporary Indian indie zine/print culture.
+
+---
+
+## 6. Master Copy-Paste Prompt for Astra (World-Class, Zero-Fluff)
+
+```text
+ROLE: You are the Creative Director and Lead Image Maker building the visual identity for Clickless — a sharp, zero-mouse Rust keyboard pointer tool — pivoted into an original, fierce, world-class "Indian Nous Research" brand system.
+
+SOURCE PACK (ALL RESEARCH & 100+ MULTI-SOURCE REFS ALREADY GATHERED — READ FIRST, DO NOT REDO BASIC SEARCH):
+https://github.com/smresponsibilities/smresponsibilities.github.io/blob/clickless/fierce-plates/docs/clickless-design-journey/nous-reference/astra-master-ref-pack.md
+
+The pack covers 9 cross-bred source worlds so nothing looks like generic AI or stiff museum brochures:
+1. Nous Research official benchmarks (atropos-banner.jpg, Hermes 4.3 brushwork, Hermes 3 2-ink armor, Hermes Agent engraving + 6 matching cards, mission-duo-1/2, Brand Booklet PDF pp. 9–10, Karborn HERMES 4000).
+2. Indian dark/printmaking masters (Ganesh Pyne burnished tempera, Zainul Abedin dry-brush ink, Chittaprosad Hungry Bengal linocuts, Somnath Hore wound etchings, Gaganendranath Tagore cubist chiaroscuro, Nandalal Bose B&W linocuts, Battala woodcuts / Haren Das burin engraving, Sanat Kar / Krishna Reddy).
+3. Manga, comic tenebrism & ukiyo-e (Kuniyoshi Takiyasha skeleton void-break, Kyosai painting-demon ink, Kentaro Miura Caravaggio chiaroscuro, Takehiko Inoue dry-brush void, Mike Mignola / Hades angular solid-black slabs, Breccia/Toth/Pratt zero-midtone spotting).
+4. Indian folk-horror cinema & living ritual photography (Bramayugam 2:1 B&W monochrome practical lighting, Gulikan Theyyam fire/smoke, Yakshagana mythic paint, Ellora Cave 16/29 rock-cut basalt relief depth).
+5. Verified direct image URLs across The Met, Cleveland CMA, Art Institute of Chicago, V&A London, Wellcome Collection London, LACMA, and Wikimedia Commons (plus Goya, Doré, and Odilon Redon etching/charcoal benchmarks).
+
+OUR BAR & PAST FAILURES (READ HONESTLY):
+- Our ONLY halfway-decent floor proof so far is `discus-oil-hermes43-raw.webp` (linked in the pack). Beat it by a mile: it accidentally drew a gallery wall/canvas border, used an American bald eagle instead of crowned Indian Garuda, and packed too many chariot/horse details to read cleanly at 1-bit thumbnail size.
+- REJECT COMPLETELY: Python FX noise soup (`atropos-cyan`, `atkinson-1bit`, tinted museum scans), selective-color red stripes, soft feathered left black fades, gym-bro smooth AI skin, Cyclops red laser beams, western devil horns, glowing sci-fi weapons, gallery walls/borders, and baked-in AI text.
+- Do NOT trace or clone Nous logos, poses, or copyrighted comics/films. Label AI generations honestly; respect active deities and preserve exact cultural provenance when referencing Nepal/Java/Tibet/Cambodia vs. India.
+
+STYLE ARCHITECTURE — LOCK ONE COHESIVE SYSTEM, NOT 6 RANDOM STYLES:
+Before generating the whole suite, decide and state your unified medium grammar anchored to Indian print/chiaroscuro + Nous discipline:
+- How light and black masses work (think Mignola / Bramayugam / Ganesh Pyne / Hermes 4.3 / Atropos — big decisive dark planes + tactile physical grain, NEVER smooth digital gradient).
+- Exact restricted palette per surface (max 2–3 colors on any single piece; reserve electric cyan or one sharp accent strictly as a surgical gesture, NOT sprayed everywhere).
+- Exact typography rule (keep EVERY generated image 100% text-free, full-bleed edge-to-edge; specify crisp lowercase serif or condensed display HTML/SVG type laid outside the raster).
+
+PHASE 1 — GENERATE & CRITIQUE HERO A FIRST (STOP FOR APPROVAL BEFORE SCALING):
+Generate 3 genuinely distinct Hero A candidates (`3:2`, full-bleed edge-to-edge, zero border/frame/wall, zero text) combining multi-source refs from the pack (historical iconography + Kuniyoshi/Mignola/Inoue composition + Bramayugam/Pyne/Zainul Abedin/Hermes 4.3 physical finish):
+1. `Sudarshana Chakra` strike (crowned anthropomorphic Indian Garuda — NOT a bald eagle — carrying Vishnu/Varaha launching a traditional sawtooth solar-flame metal war-discus toward a single distant silhouette; massive open sky breathing room).
+2. `Kamadahana` third-eye fire (raw wild-haired Himalayan ascetic, Met 78255 + V&A O433335 + Wellcome w46aj5h6 energy, blinding blown-out ash/smoke eruption with carved woodcut or dry-brush fury — ZERO Cyclops laser beam).
+3. Wildcard your strongest rival concept (e.g., `Rahu` eclipse void-break with giant moon sphere, OR `Ellora`-scale `Ravana`/`Yamantaka`/`Sharabha`).
+
+PHASE 2 — AFTER HERO A APPROVAL, GENERATE THE FULL COHESIVE SUITE:
+- Hero B (`3:2`): Calm/dread counterpart (Rahu eclipse profile + moon sphere OR unretouched Bramayugam-lit basalt guardian bust).
+- Portrait Series (`3:4`, 4–6 pieces): Fierce mythic figures (`Karna`, `Yamantaka`, `Bhairava`, `Dhumavati`, `Kali`, `Narasimha`) locked to ONE unified medium, stroke weight, and palette family.
+- 6 Matching Feature Card Plates (`1:1`): Identical white-on-obsidian burin steel-engraving/Battala linework series (like `hermesagent.com`'s 6 cards) depicting ONLY real Clickless v0.1.3 features: `10×30 grid`, `1×9 refine`, `1px nudge`, `H/J/K/L free mode`, `click/drag commit`, `zero-mouse keyboard`.
+- Non-deity Brand Seal + App Icon (`1:1`): Bold geometric mark (eye + pointing finger nib OR abstract chakra wedge) proven legible at `16px`, `64px`, and strict 1-bit B&W.
+
+MANDATORY SELF-AUDIT AFTER EVERY IMAGE (DO NOT SKIP):
+Score 1–10 side-by-side against the closest Nous benchmark (`Hermes 4.3`, `Atropos`, `Hermes 3`, `Hermes Agent`, `mission-duo-1/2`) on:
+1. Silhouette clarity at 200px thumbnail & 1-bit reduction
+2. Physical-medium believability (could a human printmaker/painter have actually made this?)
+3. Zero AI tells (plastic skin, symmetrical slop, glowing red beam, fake canvas border, melted hands)
+4. Iconographic authenticity (Garuda, Sudarshana, Rahu, crowns, weapons)
+5. Restraint & negative-space discipline
+6. Cohesion across the suite
+
+Show honest scores and flaws — regenerate anything scoring under 8.5/10 before presenting it. Begin by summarizing your chosen unified art-direction grammar (5 lines max), then immediately generate and critique the 3 Hero A candidates.
+```
