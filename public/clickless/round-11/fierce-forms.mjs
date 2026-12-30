@@ -4,12 +4,12 @@ const nav=document.querySelector('nav');
 let filter='all';
 function update(){
   const term=nav.querySelector('input').value.trim().toLowerCase();
-  let count=0;
+  let count=0,total=0,editionCount=0,editionTotal=0;
   for(const card of document.querySelectorAll('article')){
     card.hidden=(filter!=='all'&&filter!==card.dataset.study)||!card.dataset.search.includes(term);
-    if(!card.hidden)count++;
+    if(card.closest('#edition')){editionTotal++;if(!card.hidden)editionCount++;}else{total++;if(!card.hidden)count++;}
   }
-  nav.querySelector('output').textContent=`${count} / ${catalog.length} works`;
+  nav.querySelector('output').textContent=`${count} / ${total} museum works · ${editionCount} / ${editionTotal} contemporary studies`;
 }
 nav.oninput=update;
 for(const button of nav.querySelectorAll('button'))button.onclick=()=>{filter=button.dataset.filter;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));update()};
@@ -69,6 +69,20 @@ function separate(image,name,credit,color,mode,[title,number,shadow,mid,bright])
  return URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
 }
 document.querySelector("#edition-range").textContent=`Print room · 01—${catalog.length}`;
+// Keep large museum variants out of the initial request queue.
+const deferredMuseumLoads=new WeakMap();
+const museumObserver=typeof IntersectionObserver==='function'
+ ? new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting || target.hidden)continue;
+   museumObserver.unobserve(target);
+   const load=deferredMuseumLoads.get(target);
+   deferredMuseumLoads.delete(target);
+   load?.();
+  }
+ },{rootMargin:'150px 0px'})
+ : null;
+
 for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of catalog.entries()){
  const color=works[ink][4],number=String(index+1).padStart(2,'0');
  const card=document.createElement('article'),credit=`https://www.metmuseum.org/art/collection/search/${id}`;
@@ -77,7 +91,8 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
  const preview=card.querySelector('img'),controls=card.querySelector('.controls'),status=card.querySelector('p');
  card.dataset.group=group;card.dataset.study=study;card.dataset.search=`${name} ${title} ${origin} ${id} ${study} ${story ?? ''}`.toLowerCase();
  card.querySelector('small').textContent=`${number} / ${title} · ${origin}`;
- const source=new Image();source.src=`./fierce/source/${slug}.jpg`;
+ const source=new Image();
+ const sourcePath=`./fierce/source/${slug}.jpg`;
  const save=document.createElement('a');save.className='save';let current;
  const editorial=`./fierce/editorial/${slug}`;
  const editions={
@@ -112,7 +127,9 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
   }catch{if(next?.startsWith('blob:'))URL.revokeObjectURL(next);status.textContent='SVG unavailable. Original available from The Met.'}
   finally{for(const b of controls.querySelectorAll('button'))b.disabled=false}
  }
- source.decode().then(()=>{
+ function loadMuseum(){
+  source.src=sourcePath;
+  source.decode().then(()=>{
   preview.src=source.src;
   for(const mode of ['Original','Poster','Relief']){const button=document.createElement('button');button.textContent=mode;button.onclick=()=>show(mode);controls.append(button)}
   const studyLink=document.createElement('a');
@@ -143,5 +160,35 @@ for(const [index,[slug,name,title,id,origin,group,ink,crop,study,story]] of cata
   compare.hidden=true;
   show('Poster');
  }).catch(()=>{status.textContent='Image unavailable. Open the museum record above.'});
+ }
+ if(museumObserver){deferredMuseumLoads.set(card,loadMuseum);museumObserver.observe(card)}
+ else loadMuseum();
+}
+update();
+
+const edition=document.querySelector('#edition');
+try {
+ const reply=await fetch(new URL('./fierce/edition/edition.json',import.meta.url));
+ if(!reply.ok)throw new Error('manifest unavailable');
+ const data=await reply.json();
+ if(data.works.length!==6)throw new Error('incomplete edition');
+ const base=new URL('./fierce/edition/',import.meta.url);
+ const group=document.createDocumentFragment();
+ for(const work of data.works){
+  const card=document.createElement('article');
+  const image=document.createElement('img'), title=document.createElement('h3'), label=document.createElement('small'), save=document.createElement('a');
+  const [small,large]=work.variants.map(v=>new URL(v.file,base).href);
+  card.dataset.study=work.study;
+  card.dataset.search=`${work.study} ${work.title} ${work.alt}`.toLowerCase();
+  image.alt=work.alt;image.src=large;image.srcset=`${small} 256w, ${large} 512w`;
+  image.sizes='(max-width: 535px) 92vw, (max-width: 900px) 46vw, 300px';
+  image.width=512;image.height=512;image.loading='lazy';image.decoding='async';
+  title.textContent=work.title; label.textContent=work.study+' / Contemporary print';
+  save.href=large;save.download=work.variants[1].file;save.className='save';save.textContent='Download WebP';
+  card.append(image,title,label,save);group.append(card);
+ }
+ edition.append(group);
+} catch {
+ edition.textContent='The contemporary edition isn’t available. The museum collection is unchanged.';
 }
 update();

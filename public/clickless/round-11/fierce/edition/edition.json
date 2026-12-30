@@ -1,0 +1,121 @@
+{
+  "edition": "Fierce Forms · Contemporary Studies",
+  "credit": "Contemporary AI-generated artwork; not a museum object or historical reconstruction.",
+  "masterSha256": "f2b08bf5dc8b93155fba2fa12187790eb9e7b5e98326646543cc6d66daf841c9",
+  "works": [
+    {
+      "study": "ASTRA",
+      "title": "Seed at the Arc",
+      "alt": "A black arc narrows to a red seed on a pale ground.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "astra-256.webp",
+          "sha256": "1e482fbcc6f130e816b8d83019029660777da16a4e11f06565bd8b26ce34bf55",
+          "bytes": 11032
+        },
+        {
+          "width": 512,
+          "file": "astra-512.webp",
+          "sha256": "e7cdec97a90f22d39c6571221c99dbe0e02d28136b439345f1c91bc082f8a622",
+          "bytes": 53200
+        }
+      ]
+    },
+    {
+      "study": "VAYU",
+      "title": "Under Tow",
+      "alt": "Black and red ribbons sweep upward in a single current.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "vayu-256.webp",
+          "sha256": "6db52ad3db2c2bf66e485b6fe56acc5d65ac2853d7f9c210f1ba60c4cdda02a4",
+          "bytes": 19362
+        },
+        {
+          "width": 512,
+          "file": "vayu-512.webp",
+          "sha256": "6f0ff76d0a08ab4e8722a48d1cb3855d04f5cafb78ed331422ca1f8c2a38e2d0",
+          "bytes": 81668
+        }
+      ]
+    },
+    {
+      "study": "TRIVIKRAMA",
+      "title": "The Small Door",
+      "alt": "A tiny vermilion door stands below enormous dark stone steps.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "trivikrama-256.webp",
+          "sha256": "8cde4efb71fe6098a0da3457f7941497f27e91463745103fc402e1a0c210bb17",
+          "bytes": 20638
+        },
+        {
+          "width": 512,
+          "file": "trivikrama-512.webp",
+          "sha256": "cb2f54091703317d3529feeb495261ecc6d5eb47163ca36617edebc93d12237a",
+          "bytes": 88866
+        }
+      ]
+    },
+    {
+      "study": "SANJAYA",
+      "title": "Through the Aperture",
+      "alt": "A round dark opening reveals pale terraces against a red print.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "sanjaya-256.webp",
+          "sha256": "f3a304c04e93ca25ab7d5c7f8518ff8aa1a232714bf41e8147a59aba27dcf836",
+          "bytes": 17862
+        },
+        {
+          "width": 512,
+          "file": "sanjaya-512.webp",
+          "sha256": "018f163d6467c11335cd16ceacd3accd573687a8be7815bd01643b91b12e4496",
+          "bytes": 71436
+        }
+      ]
+    },
+    {
+      "study": "MANTHAN",
+      "title": "Counterturn",
+      "alt": "Red and black curves turn against one another around an open center.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "manthan-256.webp",
+          "sha256": "435485f204820ebfe5b754d7e55d429528b79c872a1bac6417f71d68c83870aa",
+          "bytes": 27142
+        },
+        {
+          "width": 512,
+          "file": "manthan-512.webp",
+          "sha256": "3abb8c4cfc67b39003ee8da8a9ecaa740b57f6342d4e80badcdb18f21f578bd4",
+          "bytes": 103582
+        }
+      ]
+    },
+    {
+      "study": "VISHVAKARMA",
+      "title": "Strike Field",
+      "alt": "Hammered copper marks collect in a tilted quadrilateral on black.",
+      "variants": [
+        {
+          "width": 256,
+          "file": "vishvakarma-256.webp",
+          "sha256": "21118739111a4873c07c8f82bd65cb20e40ed15fdcb6ef7a18d72e919d9bdd9c",
+          "bytes": 18562
+        },
+        {
+          "width": 512,
+          "file": "vishvakarma-512.webp",
+          "sha256": "831c3e18c4938049af07559c1d5876601be12fb2b2deb0f9f5b5e47e46e1f161",
+          "bytes": 69824
+        }
+      ]
+    }
+  ]
+}

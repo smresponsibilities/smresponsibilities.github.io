@@ -17,13 +17,17 @@ nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 4vw 28px}nav input{min-width:0;
 dialog{background:#080819;color:inherit;border:1px solid #57576e;width:min(96vw,1120px);padding:12px}dialog::backdrop{background:#050511ef}dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:12px}.pair img{max-height:72vh}figure{margin:0}figcaption{font:12px monospace;margin-bottom:8px}
 [hidden]{display:none!important}@media(max-width:600px){.pair{grid-template-columns:1fr}.pair img{max-height:35svh}.controls>*{flex:1 0 auto}header{gap:14px}header span{display:none}}
 nav{--ink:#c1baff}article p{line-height:1.5;color:#d5d4e9}nav input{flex-basis:260px}
+.edition-head{margin:0 4vw 4vw}.edition-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px}.edition-grid article{--ink:#d58d65}.edition-grid img{height:auto;aspect-ratio:1}.edition-grid h3{font:22px Georgia;margin:10px 0 3px}.edition-grid small{min-height:0}.edition-grid .save{margin-top:12px}
+nav{--ink:#c1baff}article p{line-height:1.5;color:#d5d4e9}nav input{flex-basis:260px}
+.hero-study{margin:0 4vw 24px}.hero-study img{width:100%;height:auto;max-height:72vh;object-fit:contain;background:#10102c}.hero-study figcaption{padding:10px 0;line-height:1.5}.hero-study figcaption strong{display:block;font:22px Georgia}
 </style>
 </head>
 <body>
 <header><a href="../round-11.html">Clickless / Studies</a><span id="edition-range">Print room</span><a href="print-room.html">Archive</a></header>
 <h1>Fierce Forms</h1>
+<figure class="hero-study" aria-labelledby="sanjaya-hero-title"><picture><source media="(max-width: 600px)" srcset="./fierce/hero/sanjaya-mobile.webp"><img src="./fierce/hero/sanjaya-desktop.webp" fetchpriority="high" alt="Two seated figures face each other under a terracotta arch. One gestures toward a distant blue field with a chariot wheel and small red flag."></picture><figcaption><strong id="sanjaya-hero-title">Sanjaya: The field enters the room</strong>Contemporary generated illustration for Fierce Forms, not a historic manuscript or museum object.</figcaption></figure>
 <nav aria-label="Find works"><input type="search" placeholder="Search names, dates, places or studies" aria-label="Search works"><button data-filter="all" aria-pressed="true">All</button><button data-filter="ASTRA">Astra · aim</button><button data-filter="VAYU">Vayu · motion</button><button data-filter="TRIVIKRAMA">Trivikrama · scale</button><button data-filter="SANJAYA">Sanjaya · witness</button><button data-filter="MANTHAN">Manthan · churn</button><button data-filter="VISHVAKARMA">Vishvakarma · craft</button><output></output></nav>
-<main></main>
+<section class="edition-head" aria-labelledby="edition-heading"><h2 id="edition-heading">Contemporary studies</h2><p>Six new, AI-generated prints. These are contemporary interpretations, not museum objects.</p><div id="edition" class="edition-grid"></div></section><main aria-label="Museum works"></main>
 <dialog aria-labelledby="proof-name"><form method="dialog"><strong id="proof-name"></strong><button autofocus>Close</button></form><div class="pair"><figure><figcaption>THE MET / ORIGINAL</figcaption><img alt="Museum source"></figure><figure><figcaption>CLICKLESS / PRINT</figcaption><img alt="Processed print"></figure></div></dialog>
 <footer><span>The Metropolitan Museum of Art · Public domain sources</span><a href="fierce/manifest.json" download>Download provenance</a></footer>
 <script type="module" src="fierce-forms.mjs"></script>
