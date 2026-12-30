@@ -1,31 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta name="robots" content="noindex, follow">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Request History</title>
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="stylesheet" href="styles/history.css">
-    <link rel="icon" type="image/png" href="assets/images/logo.png">
-</head>
-<body>
-    <nav>
-        <div class="logo">
-            <img src="assets/images/logo.png" alt="Postie logo">
-            Postie
-        </div>
-        <button class="history-btn glow" onclick="window.location.href='./'">Back to Main</button>
-    </nav>
-    <div class="container">
-        <h1>Request History</h1>
-        <div class="search-container">
-            <input type="text" id="searchInput" placeholder="Search API URL" onkeyup="searchHistory()">
-            <button class="clear-history-btn glow" onclick="clearAllHistory()">Clear</button>
-        </div>
-        <div id="historyContainer"></div>
-    </div>
-    <script src="scripts/script.js"></script>
-    <script src="scripts/history.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>History · Postie</title><meta name="robots" content="noindex, follow"><link rel="icon" href="assets/images/logo.png"><link rel="stylesheet" href="styles/workspace.css"></head>
+<body><header><a class="brand" href="index.html"><img src="assets/images/logo.png" alt="">Postie</a><a class="history" href="index.html">Request workbench</a></header>
+<main style="display:block;max-width:850px"><p class="kicker">LOCAL WORKSPACE</p><h1>Request history</h1>
+<p>New entries record the origin, method, HTTP status and time only. Opening a saved template does not send it. Older records may contain request or response data.</p>
+<label>Filter history<input type="search" id="search" placeholder="Origin, method or status"></label><button id="clear">Clear history</button>
+<p id="feedback" role="status"></p><div id="list"></div></main><script src="scripts/history.js"></script></body></html>

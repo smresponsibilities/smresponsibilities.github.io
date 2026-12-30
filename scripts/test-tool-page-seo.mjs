@@ -66,8 +66,8 @@ for (const route of ['/','/projects/']) {
 const postie = readHtml('/postie/');
 assert.match(postie, /<title>Free Online REST API Tester \(No Login\) \| Postie<\/title>/);
 assert.match(postie, /name="robots" content="index, follow, max-image-preview:large"/);
-assert.match(postie, /<section class="opaque-bg postie-guide"[^>]*>[\s\S]*?<h2[^>]*>Test an API in three steps<\/h2>/);
-assert.match(postie,/Postie cannot bypass those checks and has no server proxy/);
+assert.match(postie, /id="loadSample"[^>]*>Load sample GET<\/button>/);
+assert.match(postie, /no remote proxy or account/);
 assert.match(readFileSync('dist/postie/history.html','utf8'),/name="robots" content="noindex, follow"/);
 assert.ok(!sitemap.some(url=>url.endsWith('/postie/history.html')));
 const games = readHtml('/games/');

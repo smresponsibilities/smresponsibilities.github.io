@@ -6,10 +6,10 @@ import { resolve, extname, sep } from 'node:path';
 import { chromium } from 'playwright-core';
 import { assertSocialJpeg } from './check-social-jpeg.mjs';
 
-const root = resolve(process.argv.includes('--write-cards') ? 'public' : 'dist');
+const root = resolve(process.argv.some(arg => arg === '--write-cards' || arg === '--source') ? 'public' : 'dist');
 const makeCards = process.argv.includes('--write-cards');
-const mime = {'.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mjs':'application/javascript'};
-let gets = 0;
+const mime = {'.json':'application/json','.html':'text/html','.js':'application/javascript','.css':'text/css','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.mjs':'application/javascript'};
+let gets = 0, sampleGets = 0;
 const server = createServer(async (req, res) => {
   const path = new URL(req.url, 'http://127.0.0.1').pathname;
   if (path === '/fixture/status') {
@@ -18,6 +18,7 @@ const server = createServer(async (req, res) => {
     res.setHeader('Content-Type','application/json');
     return res.end(JSON.stringify({ service: 'Weather fixture', location: 'Bengaluru', temperatureC: 24, available: true }));
   }
+  if (path === '/postie/examples/tea.json') sampleGets++;
   const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path));
   try {
     if (!file.startsWith(root + sep)) throw new Error('Outside root');
@@ -36,28 +37,41 @@ try {
   const pageErrors = [];
   page.on('pageerror',error=>pageErrors.push(error.message));
   await page.goto(origin+'/postie/');
-  await page.locator('#url').fill(origin + '/fixture/status');
-  await page.getByRole('button',{name:/^Send/}).click();
-  await page.waitForFunction(()=>document.querySelector('#responseBodyContent').textContent.includes('"temperatureC": 24'));
+  await page.locator('#loadSample').press('Enter');
+  await page.waitForFunction(()=>document.querySelector('#notice').textContent.includes('Sample loaded, not sent'));
+  assert.equal(sampleGets,0);
+  assert.equal(await page.locator('#url').inputValue(),origin+'/postie/examples/tea.json');
+  await page.getByRole('button',{name:'Send request'}).click();
+  await page.waitForFunction(()=>document.querySelector('#response').textContent.includes('mint-oolong-local-demo'));
   assert.match(await page.locator('#status').textContent(),/200/);
+  assert.equal(sampleGets,1);
+  await page.locator('#url').fill(origin + '/fixture/status');
+  await page.getByRole('button',{name:'Send request'}).click();
+  await page.waitForFunction(()=>document.querySelector('#response').textContent.includes('"temperatureC": 24'));
   assert.equal(gets,1);
-  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('postie:requestHistory'))[0].method),'GET');
+  const entry = await page.evaluate(()=>JSON.parse(localStorage.getItem('requestHistory'))[0]);
+  assert.equal(entry.method,'GET');
+  assert.equal(entry.url,origin);
+  assert.equal(entry.responseBody,undefined);
+  await page.setViewportSize({width:390,height:800});
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await page.setViewportSize({width:1200,height:630});
   if (makeCards) {
     // Hide the random fixture port and elapsed time from an otherwise unmodified UI capture.
     await page.locator('#url').fill('https://example.test/weather');
-    await page.locator('#time').evaluate(node=>node.textContent='Local fixture');
-    const crop = await page.addStyleTag({content:'.request-panel{display:none}.response .content-area{height:190px;flex:auto}'});
+    await page.locator('#responseContext').evaluate(node=>node.textContent='GET · https://example.test');
+    await page.locator('#stats').evaluate(node=>node.textContent='Local fixture');
+    const crop = await page.addStyleTag({content:'header,aside,.editor > :not(.result),.workspace-footer{display:none} main{display:block;padding:100px 120px} .result{margin:0}'});
     await capture(page,'postie');
     await crop.evaluate(node=>node.remove());
   }
-  await page.getByRole('button',{name:/^History/}).click();
+  await page.getByRole('link',{name:/^History/}).click();
   await page.waitForURL('**/postie/history.html');
-  await page.getByText('GET '+origin+'/fixture/status').waitFor();
-  await page.getByRole('button',{name:'Toggle Details'}).click();
-  await page.locator('.history-details').getByText(/temperatureC/).waitFor();
+  await page.getByText('GET · '+origin).first().waitFor();
+  assert.equal(await page.getByText(/temperatureC/).count(),0);
   assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex, follow');
   assert.deepEqual(pageErrors,[]);
-  console.log('Postie: GET rendered, request stored, history detail reopened; history remains noindex.');
+  console.log('Postie: safe sample, GET response and origin-only History verified at the deployed subpath.');
   if (makeCards) {
     await page.goto(origin+'/productivity-caller-simulator/');
     await page.getByRole('button',{name:'Fire reminder'}).click();

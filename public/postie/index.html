@@ -1,35 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Online REST API Tester (No Login) | Postie</title>
-    <link rel="canonical" href="https://shivammahajan.com/postie/">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
-    <link rel="stylesheet" href="styles/styles.css">
-    <link rel="icon" type="image/png" href="assets/images/logo.png">
-    <style>
-        body {
-            background-image: url('assets/images/backgroundgrid.jpg');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }
-        .postie-intro { max-width: 68ch; line-height: 1.55; }
-        .postie-guide { margin-top: 32px; padding: 20px; line-height: 1.65; }
-        .postie-guide li, .postie-guide details { margin-block: .65em; }
-        .postie-guide a { color: inherit; text-decoration: underline; }
-    </style>
-    <meta property="og:site_name" content="SM’S DEX">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Free Online REST API Tester (No Login) | Postie">
-    <meta property="og:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
-    <meta property="og:url" content="https://shivammahajan.com/postie/">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Free Online REST API Tester (No Login) | Postie">
-    <meta name="twitter:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online REST API Tester (No Login) | Postie</title>
+<link rel="canonical" href="https://shivammahajan.com/postie/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
+<meta property="og:site_name" content="SM’S DEX">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Online REST API Tester (No Login) | Postie">
+<meta property="og:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
+<meta property="og:url" content="https://shivammahajan.com/postie/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Online REST API Tester (No Login) | Postie">
+<meta name="twitter:description" content="Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.">
 <meta property="og:image" content="https://shivammahajan.com/postie/og-postie-1200x630.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -37,117 +19,50 @@
 <meta name="twitter:image" content="https://shivammahajan.com/postie/og-postie-1200x630.jpg">
 <meta name="twitter:image:alt" content="Postie showing a GET request and its JSON response">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","@id":"https://shivammahajan.com/postie/#app","name":"Postie","url":"https://shivammahajan.com/postie/","description":"Send GET, POST, PUT, PATCH and DELETE with Postie. Inspect responses and local history. Uses browser Fetch: localhost and cross-origin APIs are subject to CORS.","applicationCategory":"DeveloperApplication","operatingSystem":"Web browser","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"image":"https://shivammahajan.com/postie/og-postie-1200x630.jpg","author":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"inLanguage":"en","publisher":{"@id":"https://shivammahajan.com/#shivam-mahajan"},"isPartOf":{"@id":"https://shivammahajan.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"SM’S DEX","item":"https://shivammahajan.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://shivammahajan.com/tools/"},{"@type":"ListItem","position":3,"name":"Postie","item":"https://shivammahajan.com/postie/"}]}]}</script>
-
 <meta property="og:locale" content="en_IN">
-<link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml">
-</head>
-<body>
-    <nav>
-        <div class="logo">
-            <img src="assets/images/logo.png" alt="Postie logo">
-            Postie
-        </div>
-        <button class="history-btn glow" onclick="showHistory()">
-            History
-            <img src="assets/images/historylogo.png" alt="History icon" class="history-icon">
-        </button>
-    </nav>
-
-    <main class="container">
-        <h1>Free Online REST API Tester (No Login)</h1>
-        <p class="postie-intro">Postie sends HTTP requests directly from your browser. Inspect status, headers and response body, or reopen a recent request from this browser’s history.</p>
-        <div class="url-input-group" data-nosnippet>
-            <div class="custom-select">
-                <div class="select-selected">GET</div>
-                <div class="select-items select-hide">
-                    <div>GET</div>
-                    <div>POST</div>
-                    <div>PUT</div>
-                    <div>PATCH</div>
-                    <div>DELETE</div>
-                </div>
-            </div>
-            <input type="text" id="url" class="glow" placeholder="Enter API URL" />
-            <button class="send-btn glow" onclick="sendRequest()">
-                Send
-                <img src="assets/images/sendlogo.png" alt="Send icon" class="send-icon">
-            </button>
-        </div>
-
-        <div class="request-panel opaque-bg" data-nosnippet>
-            <div class="tabs">
-                <div class="tab glow active" onclick="showTab(this, 'query-params')">Query Params</div>
-                <div class="tab glow" onclick="showTab(this, 'headers')">Headers</div>
-                <div class="tab glow" onclick="showTab(this, 'request-body')">Body</div>
-            </div>
-            <div class="content-area">
-                <div class="tab-content" id="query-params">
-                    <div class="scrollable-content">
-                        <div class="key-value-pairs"></div>
-                    </div>
-                    <button class="add-param-btn glow" onclick="addKeyValuePair('query-params')">Add Query Param</button>
-                </div>
-                <div class="tab-content" id="headers" style="display: none;">
-                    <div class="scrollable-content">
-                        <div class="key-value-pairs"></div>
-                    </div>
-                    <button class="add-param-btn glow" onclick="addKeyValuePair('headers')">Add Header</button>
-                </div>
-                <div class="tab-content" id="request-body" style="display: none;">
-                    <div class="line-numbers" id="inputLineNumbers"></div>
-                    <div class="text-content" id="bodyContent" contenteditable="true"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="response" data-nosnippet>
-            <h2>Response</h2>
-            <div class="response-info">
-                <span id="status">Status: -</span>
-                <span class="separator">|</span>
-                <span id="time">Time: -</span>
-                <span class="separator">|</span>
-                <span id="size">Size: -</span>
-            </div>
-            <div class="response-panel opaque-bg">
-                <div class="tabs">
-                    <div class="tab glow active" onclick="showResponseTab(this, 'response-body')">Response Body</div>
-                    <div class="tab glow" onclick="showResponseTab(this, 'response-header')">Response Header</div>
-                </div>
-                <div class="content-area">
-                    <div class="tab-content" id="response-body">
-                        <div class="text-content" id="responseBodyContent"></div>
-                    </div>
-                    <div class="tab-content" id="response-header" style="display: none;">
-                        <div class="text-content" id="responseHeaderContent"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <section class="opaque-bg postie-guide" aria-labelledby="postie-guide-heading">
-            <h2 id="postie-guide-heading">Test an API in three steps</h2>
-            <ol>
-                <li>Choose an HTTP method and paste the full endpoint URL. Start with a GET to read a resource without sending a body.</li>
-                <li>Add any query parameters or headers the API expects. For a JSON POST, set <code>Content-Type: application/json</code> and enter the body before sending.</li>
-                <li>Press Send to inspect the status, timing, response headers and body. Open History to revisit a request saved in this browser.</li>
-            </ol>
-            <h2>Browser limits and privacy</h2>
-            <details><summary>Why can’t Postie read a response that curl can?</summary><p>Postie uses browser Fetch. For a cross-origin API, that API must allow this site through CORS, and some requests require a successful preflight. Postie cannot bypass those checks and has no server proxy.</p></details>
-            <details><summary>Can I use it with localhost?</summary><p><code>localhost</code> is the machine running your browser. The service must be running and allow the request. Browser CORS and local-network rules still apply; if the browser blocks access, use a tool running on your machine.</p></details>
-            <details><summary>Where do request details go?</summary><p>Requests go directly to the endpoint you choose. Recent request details are saved in this browser’s storage for Postie. Avoid entering secrets on a shared device; clear this site’s stored data to remove local history. There is no Postie account.</p></details>
-            <p><a href="/tools/">More browser tools</a> · <a href="/projects/postie/">Read the Postie case study</a> · <a href="/">Portfolio</a></p>
-        </section>
-    </main>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const bodyContent = document.getElementById('bodyContent');
-            const savedState = localStorage.getItem('postie:currentState');
-            if (savedState) {
-                const state = JSON.parse(savedState);
-                bodyContent.textContent = state.body || '';
-            }
-        });
-    </script>
-    <script src="scripts/script.js"></script>
-</body>
-</html>
+<link rel="alternate" type="application/rss+xml" title="SM'S DEX RSS" href="/rss.xml"><link rel="icon" href="assets/images/logo.png"><link rel="stylesheet" href="styles/workspace.css">
+</head><body>
+<a class="skip" href="#request-editor">Skip to request editor</a>
+<header><a class="brand" href="index.html"><img src="assets/images/logo.png" alt="">Postie</a><span class="chip">LOCAL WORKSPACE</span><a class="history" href="history.html">History ↗</a></header>
+<main><aside aria-label="Request library"><p class="kicker">01 / LIBRARY</p><h2>Collections</h2><p>Keep requests you want to run again. Opening one never sends it.</p>
+<label>Find a request<input id="filter" type="search" placeholder="Name or collection"></label><div id="library"></div>
+<div class="tools"><button id="new">New request</button><button id="export">Export JSON</button><label class="file">Import JSON<input type="file" id="import" accept=".json,application/json"></label></div>
+<small>Import merges new requests. Conflicting names are never overwritten.</small></aside>
+<section class="editor" id="request-editor" tabindex="-1" aria-label="Request editor"><p class="kicker">02 / REQUEST</p><h1>Request workbench</h1>
+<div class="first-run"><p><strong>Try a sample GET.</strong> Load a sample from this site. Nothing sends until you choose <b>Send request</b>.</p><button class="quiet" id="loadSample" type="button">Load sample GET</button></div>
+<details id="curlImport"><summary>Paste a cURL request</summary><div class="inside">
+<p>Paste one Bash-style HTTP request. Import opens an unsaved draft for review; nothing runs or sends. Authorization values become blank session variables. Remove private values from other fields before saving.</p>
+<label>cURL command<textarea id="curlSource" rows="4" spellcheck="false" autocomplete="off" maxlength="196608" placeholder="curl 'https://api.example.com/items?limit=5'"></textarea></label>
+<div class="tools"><button id="readCurl">Open in editor</button><button id="discardCurl">Discard paste</button></div>
+<p id="curlError" role="status" aria-live="polite"></p></div></details>
+<div class="endpoint"><label>Method<select id="method"><option value="GET">GET</option><option value="POST">POST</option><option value="PUT">PUT</option><option value="PATCH">PATCH</option><option value="DELETE">DELETE</option><option value="HEAD">HEAD</option><option value="OPTIONS">OPTIONS</option></select></label>
+<label>Endpoint<input id="url" type="text" spellcheck="false" placeholder="{{baseUrl}}/v1/items" autocomplete="off"></label><button id="send" class="primary">Send request</button><button id="cancel" hidden>Cancel</button></div>
+<details id="environment"><summary>Environment &amp; session variables</summary><div class="inside">
+<label>Active environment<select id="env"><option value="">No environment</option></select></label>
+<div class="two"><label>Environment name<input id="envName" maxlength="80" placeholder="Development"></label><label>Base URL<input id="base" placeholder="https://api.example.com" autocomplete="off"></label></div>
+<div class="tools"><button id="applyEnv">Save environment</button><button id="removeEnv">Remove selected</button></div>
+<p>Use <code>{{baseUrl}}</code> for the base URL. Add <code>{{token}}</code> or other names to a request to unlock their value fields below. Values stay in this tab’s memory; they are never written to a collection or History. To send them, the destination origin must match the selected environment.</p><div id="vars"></div></div></details>
+<div class="panels"><section><h3>Query parameters</h3><div id="query"></div><button id="addQuery" class="quiet">+ Query row</button></section>
+<section><h3>Headers</h3><div id="headers"></div><button id="addHeader" class="quiet">+ Header row</button></section></div>
+<p id="bodyHint"></p><label>Body format<select id="mode"><option value="json">JSON</option><option value="text">Plain text</option><option value="multipart">Multipart form</option></select></label>
+<label id="bodyEditor">Request body<textarea id="body" aria-describedby="bodyHint" rows="5" spellcheck="false" placeholder='{"name":"{{item}}"}'></textarea></label>
+<fieldset id="multipart" hidden><legend>Multipart form</legend>
+<p>Leave Content-Type unset; the browser adds the boundary. Check the destination before sending. Fields and files stay in this editor for retries, never in History or collections.</p>
+<label>Text fields (one name=value per line)<textarea id="formFields" rows="3" maxlength="16384" spellcheck="false" autocomplete="off" placeholder="description=Example"></textarea></label>
+<label>File field name<input id="fileField" maxlength="80" value="file" autocomplete="off"></label>
+<label>Files (up to 4, 8 MiB total)<input id="formFiles" type="file" multiple></label>
+</fieldset>
+<div class="save"><div class="two"><label>Collection<input id="folder" value="My requests" maxlength="80"></label><label>Request name<input id="name" maxlength="80" placeholder="List items"></label></div>
+<div class="tools"><button id="save">Save request</button><button id="remove" hidden>Delete saved request</button></div>
+<small>Only save templates you intend to keep or share. Headers, query strings and bodies are included in exports. Use variables for secrets.</small></div>
+<p id="notice" role="status" aria-live="polite"></p>
+<section class="result"><p class="kicker">03 / RESPONSE</p><p id="responseContext" aria-live="polite"></p><h2 id="status" aria-live="polite" aria-atomic="true">No response yet</h2><p id="stats"></p><div class="tools"><button id="responseView" hidden>Show original text</button><button id="copyResponse" hidden>Copy original response</button></div><pre id="response" tabindex="0"></pre><details><summary>Response headers</summary><pre id="responseHeaders"></pre></details></section>
+</section></main>
+<footer class="workspace-footer">
+  <details><summary>What can Postie send and save?</summary>
+    <p>Requests go directly to the endpoint you enter. There’s no remote proxy or account. Your browser enforces CORS, mixed-content rules, and which headers a page can set or read.</p>
+    <p>Save named templates only after reviewing their contents. Session variable values and multipart drafts aren’t saved. New History entries keep the origin, method, status and timing, not headers or bodies. Older entries can still contain full requests or responses; review or clear them in History.</p>
+    <p><a href="https://github.com/smresponsibilities/Postie">Source and setup</a> · <a href="https://shivammahajan.com/projects/postie/">How Postie works</a></p>
+  </details>
+</footer>
+<script src="scripts/workspace.js"></script><script src="scripts/curl-import.js"></script><script src="scripts/script.js"></script></body></html>
