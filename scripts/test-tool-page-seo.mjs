@@ -8,7 +8,7 @@ const readHtml = route => readFileSync('dist' + route + 'index.html', 'utf8');
 const htmlTags = html => [...html.matchAll(/<[a-z][^>]*>/gi)].map(m => m[0]);
 const apps = [
   ['flight-sun-tracker', ['class="workspace"'], true],
-  ['postie', ['class="url-input-group"', 'class="request-panel opaque-bg"', 'class="response"'], true],
+  ['postie', ['id="library"', 'class="endpoint"', 'class="panels"', 'class="request-body-fields"', 'class="save"', 'class="result"'], true],
   ['productivity-caller-simulator', ['class="simulator-col"'], true],
   ['wordle-simulator', ['class="terminal-casing"', 'class="simulator-evidence"'], false],
   ['linkedin-business-card-animation', ['class="studio"', 'id="crop-dialog"', 'id="share-dialog"'], false],

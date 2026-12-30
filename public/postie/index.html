@@ -25,38 +25,38 @@
 <a class="skip" href="#request-editor">Skip to request editor</a>
 <header><a class="brand" href="index.html"><img src="assets/images/logo.png" alt="">Postie</a><span class="chip">LOCAL WORKSPACE</span><a class="history" href="history.html">History ↗</a></header>
 <main><aside aria-label="Request library"><p class="kicker">01 / LIBRARY</p><h2>Collections</h2><p>Keep requests you want to run again. Opening one never sends it.</p>
-<label>Find a request<input id="filter" type="search" placeholder="Name or collection"></label><div id="library"></div>
+<label>Find a request<input id="filter" type="search" placeholder="Name or collection"></label><div id="library" data-nosnippet></div>
 <div class="tools"><button id="new">New request</button><button id="export">Export JSON</button><label class="file">Import JSON<input type="file" id="import" accept=".json,application/json"></label></div>
 <small>Import merges new requests. Conflicting names are never overwritten.</small></aside>
 <section class="editor" id="request-editor" tabindex="-1" aria-label="Request editor"><p class="kicker">02 / REQUEST</p><h1>Request workbench</h1>
 <div class="first-run"><p><strong>Try a sample GET.</strong> Load a sample from this site. Nothing sends until you choose <b>Send request</b>.</p><button class="quiet" id="loadSample" type="button">Load sample GET</button></div>
-<details id="curlImport"><summary>Paste a cURL request</summary><div class="inside">
+<details id="curlImport"><summary>Paste a cURL request</summary><div class="inside" data-nosnippet>
 <p>Paste one Bash-style HTTP request. Import opens an unsaved draft for review; nothing runs or sends. Authorization values become blank session variables. Remove private values from other fields before saving.</p>
 <label>cURL command<textarea id="curlSource" rows="4" spellcheck="false" autocomplete="off" maxlength="196608" placeholder="curl 'https://api.example.com/items?limit=5'"></textarea></label>
 <div class="tools"><button id="readCurl">Open in editor</button><button id="discardCurl">Discard paste</button></div>
 <p id="curlError" role="status" aria-live="polite"></p></div></details>
-<div class="endpoint"><label>Method<select id="method"><option value="GET">GET</option><option value="POST">POST</option><option value="PUT">PUT</option><option value="PATCH">PATCH</option><option value="DELETE">DELETE</option><option value="HEAD">HEAD</option><option value="OPTIONS">OPTIONS</option></select></label>
+<div class="endpoint" data-nosnippet><label>Method<select id="method"><option value="GET">GET</option><option value="POST">POST</option><option value="PUT">PUT</option><option value="PATCH">PATCH</option><option value="DELETE">DELETE</option><option value="HEAD">HEAD</option><option value="OPTIONS">OPTIONS</option></select></label>
 <label>Endpoint<input id="url" type="text" spellcheck="false" placeholder="{{baseUrl}}/v1/items" autocomplete="off"></label><button id="send" class="primary">Send request</button><button id="cancel" hidden>Cancel</button></div>
-<details id="environment"><summary>Environment &amp; session variables</summary><div class="inside">
+<details id="environment"><summary>Environment &amp; session variables</summary><div class="inside" data-nosnippet>
 <label>Active environment<select id="env"><option value="">No environment</option></select></label>
 <div class="two"><label>Environment name<input id="envName" maxlength="80" placeholder="Development"></label><label>Base URL<input id="base" placeholder="https://api.example.com" autocomplete="off"></label></div>
 <div class="tools"><button id="applyEnv">Save environment</button><button id="removeEnv">Remove selected</button></div>
 <p>Use <code>{{baseUrl}}</code> for the base URL. Add <code>{{token}}</code> or other names to a request to unlock their value fields below. Values stay in this tab’s memory; they are never written to a collection or History. To send them, the destination origin must match the selected environment.</p><div id="vars"></div></div></details>
-<div class="panels"><section><h3>Query parameters</h3><div id="query"></div><button id="addQuery" class="quiet">+ Query row</button></section>
+<div class="panels" data-nosnippet><section><h3>Query parameters</h3><div id="query"></div><button id="addQuery" class="quiet">+ Query row</button></section>
 <section><h3>Headers</h3><div id="headers"></div><button id="addHeader" class="quiet">+ Header row</button></section></div>
-<p id="bodyHint"></p><label>Body format<select id="mode"><option value="json">JSON</option><option value="text">Plain text</option><option value="multipart">Multipart form</option></select></label>
+<div class="request-body-fields" data-nosnippet><p id="bodyHint"></p><label>Body format<select id="mode"><option value="json">JSON</option><option value="text">Plain text</option><option value="multipart">Multipart form</option></select></label>
 <label id="bodyEditor">Request body<textarea id="body" aria-describedby="bodyHint" rows="5" spellcheck="false" placeholder='{"name":"{{item}}"}'></textarea></label>
 <fieldset id="multipart" hidden><legend>Multipart form</legend>
 <p>Leave Content-Type unset; the browser adds the boundary. Check the destination before sending. Fields and files stay in this editor for retries, never in History or collections.</p>
 <label>Text fields (one name=value per line)<textarea id="formFields" rows="3" maxlength="16384" spellcheck="false" autocomplete="off" placeholder="description=Example"></textarea></label>
 <label>File field name<input id="fileField" maxlength="80" value="file" autocomplete="off"></label>
 <label>Files (up to 4, 8 MiB total)<input id="formFiles" type="file" multiple></label>
-</fieldset>
-<div class="save"><div class="two"><label>Collection<input id="folder" value="My requests" maxlength="80"></label><label>Request name<input id="name" maxlength="80" placeholder="List items"></label></div>
+</fieldset></div>
+<div class="save" data-nosnippet><div class="two"><label>Collection<input id="folder" value="My requests" maxlength="80"></label><label>Request name<input id="name" maxlength="80" placeholder="List items"></label></div>
 <div class="tools"><button id="save">Save request</button><button id="remove" hidden>Delete saved request</button></div>
 <small>Only save templates you intend to keep or share. Headers, query strings and bodies are included in exports. Use variables for secrets.</small></div>
 <p id="notice" role="status" aria-live="polite"></p>
-<section class="result"><p class="kicker">03 / RESPONSE</p><p id="responseContext" aria-live="polite"></p><h2 id="status" aria-live="polite" aria-atomic="true">No response yet</h2><p id="stats"></p><div class="tools"><button id="responseView" hidden>Show original text</button><button id="copyResponse" hidden>Copy original response</button></div><pre id="response" tabindex="0"></pre><details><summary>Response headers</summary><pre id="responseHeaders"></pre></details></section>
+<section class="result" data-nosnippet><p class="kicker">03 / RESPONSE</p><p id="responseContext" aria-live="polite"></p><h2 id="status" aria-live="polite" aria-atomic="true">No response yet</h2><p id="stats"></p><div class="tools"><button id="responseView" hidden>Show original text</button><button id="copyResponse" hidden>Copy original response</button></div><pre id="response" tabindex="0"></pre><details><summary>Response headers</summary><pre id="responseHeaders"></pre></details></section>
 </section></main>
 <footer class="workspace-footer">
   <details><summary>What can Postie send and save?</summary>
