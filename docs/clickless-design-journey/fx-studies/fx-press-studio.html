@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SM's FX Press — Deterministic Print & Darkroom Lab</title>
+<style>
+  :root {
+    --bg: #070709;
+    --panel: #0e0f13;
+    --line: #23242b;
+    --text: #efe6d4;
+    --muted: #8f8a80;
+    --sindoor: #d12e1f;
+    --cyan: #0d8cff;
+    --gold: #d49b45;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+  }
+  body { display: grid; grid-template-columns: 310px 1fr; min-height: 100vh; }
+  aside {
+    background: var(--panel);
+    border-right: 1px solid var(--line);
+    padding: 18px 16px;
+    display: flex; flex-direction: column; gap: 16px;
+    overflow-y: auto;
+  }
+  h1 {
+    margin: 0; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase;
+    font-weight: 700; color: var(--text);
+  }
+  .sub { color: var(--muted); font-size: 11px; line-height: 1.4; margin-top: 4px; }
+  .sec-label {
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px;
+  }
+  .drop {
+    border: 1px dashed #3b3d48; padding: 14px 10px; text-align: center;
+    cursor: pointer; background: #0a0b0e; border-radius: 3px;
+    transition: border-color 120ms ease;
+  }
+  .drop:hover, .drop.drag { border-color: var(--sindoor); }
+  .drop input { display: none; }
+  .fx-grid { display: grid; grid-template-columns: 1fr; gap: 5px; }
+  button.fx {
+    width: 100%; text-align: left; padding: 8px 10px; border-radius: 2px;
+    background: #121319; border: 1px solid var(--line); color: var(--text);
+    cursor: pointer; font-family: inherit; font-size: 11px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  button.fx:hover { border-color: #464957; }
+  button.fx.active {
+    background: #191518; border-color: var(--sindoor); color: #fff7e6;
+  }
+  button.fx .tag { font-size: 9px; color: var(--muted); letter-spacing: 0.08em; }
+  button.fx.active .tag { color: var(--sindoor); }
+  .ctrl { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .ctrl-row { display: flex; justify-content: space-between; font-size: 11px; }
+  .ctrl-row span:last-child { color: var(--gold); }
+  input[type=range] {
+    width: 100%; accent-color: var(--sindoor); cursor: pointer;
+    height: 4px; background: #262730;
+  }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw {
+    padding: 4px 7px; font-size: 10px; border: 1px solid var(--line);
+    background: #121319; color: var(--text); cursor: pointer; border-radius: 2px;
+    font-family: inherit;
+  }
+  .sw.active { border-color: var(--text); background: #20222b; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: auto; }
+  button.act {
+    padding: 9px 10px; border: 1px solid var(--line); background: #14151c;
+    color: var(--text); font-family: inherit; font-size: 11px; cursor: pointer;
+    border-radius: 2px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  button.act.primary { background: var(--sindoor); border-color: var(--sindoor); color: #fff7ea; font-weight: 700; }
+  button.act:hover { filter: brightness(1.1); }
+  main {
+    display: flex; flex-direction: column; background: #050507;
+    background-image: radial-gradient(#1b1c22 1px, transparent 1px);
+    background-size: 18px 18px;
+    position: relative;
+  }
+  header.bar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 18px; border-bottom: 1px solid var(--line); background: #09090c;
+  }
+  .stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 22px; overflow: auto;
+  }
+  canvas {
+    max-width: 100%; max-height: calc(100vh - 90px);
+    image-rendering: pixelated;
+    border: 1px solid #1e1f26;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
+    background: #000;
+  }
+  .check-row { display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; }
+  .status { color: var(--muted); font-size: 10px; }
+  @media (max-width: 820px) {
+    body { grid-template-columns: 1fr; }
+    aside { border-right: none; border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>FX Press // Lab</h1>
+      <div class="sub">Zero AI slop. Pure pixel darkroom: xerox toner, Karborn leaf, 1-bit Atkinson, 8&times;8 Bayer Riso, Sobel slit-burn.</div>
+    </div>
+
+    <div>
+      <div class="sec-label">01 / Source Plate</div>
+      <label class="drop" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*" />
+        <div id="dropText">Drop museum photo or click to load<br /><span style="color:#8f8a80">Runs 100% local in browser</span></div>
+      </label>
+    </div>
+
+    <div>
+      <div class="sec-label">02 / Process</div>
+      <div class="fx-grid" id="fxButtons">
+        <button class="fx active" data-fx="atropos"><span>Atropos Cyan Xerox</span><span class="tag">01</span></button>
+        <button class="fx" data-fx="karborn"><span>Karborn Rag + Leaf</span><span class="tag">02</span></button>
+        <button class="fx" data-fx="atkinson"><span>Atkinson 1-Bit Mac</span><span class="tag">03</span></button>
+        <button class="fx" data-fx="bayer"><span>Bayer 8&times;8 Riso Misreg</span><span class="tag">04</span></button>
+        <button class="fx" data-fx="sobel"><span>Sobel Slit-Burn</span><span class="tag">05</span></button>
+        <button class="fx" data-fx="xerox"><span>3rd-Gen Sindoor Xerox</span><span class="tag">06</span></button>
+        <button class="fx" data-fx="relief"><span>Continuous Relief</span><span class="tag">07</span></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-label">03 / Inkway</div>
+      <div class="swatches" id="swatches">
+        <button class="sw active" data-ink="cyan">Cyan</button>
+        <button class="sw" data-ink="sindoor">Sindoor</button>
+        <button class="sw" data-ink="gold">Gold</button>
+        <button class="sw" data-ink="bone">Bone</button>
+        <button class="sw" data-ink="indigo">Indigo</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-label">04 / Darkroom Controls</div>
+      <div class="ctrl"><div class="ctrl-row"><span>Black Crush</span><span id="v_crush">16</span></div><input id="crush" type="range" min="0" max="90" value="16" /></div>
+      <div class="ctrl"><div class="ctrl-row"><span>Contrast Gamma</span><span id="v_gamma">0.98</span></div><input id="gamma" type="range" min="0.50" max="1.80" step="0.02" value="0.98" /></div>
+      <div class="ctrl"><div class="ctrl-row"><span>Midtone Grain / Toner</span><span id="v_grain">38</span></div><input id="grain" type="range" min="0" max="95" value="38" /></div>
+      <div class="ctrl"><div class="ctrl-row"><span>Grid / Dither Cell</span><span id="v_cell">2</span></div><input id="cell" type="range" min="1" max="5" value="2" /></div>
+      <div class="ctrl"><div class="ctrl-row"><span>Shift / Slit / Misreg</span><span id="v_shift">3</span></div><input id="shift" type="range" min="0" max="14" value="3" /></div>
+      <div class="ctrl"><div class="ctrl-row"><span>Seed</span><span id="v_seed">19</span></div><input id="seed" type="range" min="1" max="99" value="19" /></div>
+      <label class="check-row"><input type="checkbox" id="slash" checked /> Diagonal void cut / leaf slash</label>
+      <label class="check-row"><input type="checkbox" id="compare" /> Split A/B original preview</label>
+    </div>
+
+    <div class="actions">
+      <button class="act" id="btnReset">Reset</button>
+      <button class="act primary" id="btnExport">Export PNG</button>
+    </div>
+  </aside>
+
+  <main>
+    <header class="bar">
+      <span id="metaTitle">PLATE: DEMO SCULPTURE RELIEF &middot; 600&times;760</span>
+      <span class="status" id="status">READY &middot; 0.0ms</span>
+    </header>
+    <div class="stage">
+      <canvas id="out" width="600" height="760"></canvas>
+    </div>
+  </main>
+
+<script>
+const BAYER = [
+  [0,32,8,40,2,34,10,42],[48,16,56,24,50,18,58,26],
+  [12,44,4,36,14,46,6,38],[60,28,52,20,62,30,54,22],
+  [3,35,11,43,1,33,9,41],[51,19,59,27,49,17,57,25],
+  [15,47,7,39,13,45,5,37],[63,31,55,23,61,29,53,21]
+];
+const INKS = {
+  cyan:    { dark: [5,7,12],   mid: [13,140,255], hi: [246,249,252], leaf: [13,140,255], paper: [239,233,222] },
+  sindoor: { dark: [8,7,9],    mid: [209,46,31],  hi: [245,236,222], leaf: [209,46,31],  paper: [239,230,213] },
+  gold:    { dark: [7,6,6],    mid: [132,96,42],  hi: [243,231,206], leaf: [212,155,69], paper: [239,230,213] },
+  bone:    { dark: [8,8,10],   mid: [96,88,78],   hi: [239,230,212], leaf: [200,42,30],  paper: [239,230,213] },
+  indigo:  { dark: [8,9,24],   mid: [79,66,214],  hi: [216,212,255], leaf: [158,146,255],paper: [236,232,226] }
+};
+
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const clamp = (v, lo=0, hi=255) => v < lo ? lo : (v > hi ? hi : v);
+
+let state = { fx: 'atropos', ink: 'cyan', crush: 16, gamma: 0.98, grain: 38, cell: 2, shift: 3, seed: 19, slash: true, compare: false };
+let srcCanvas = document.createElement('canvas');
+let outCanvas = document.getElementById('out');
+let ctx = outCanvas.getContext('2d');
+
+function buildDemoPlate() {
+  const w = 600, h = 760;
+  srcCanvas.width = w; srcCanvas.height = h;
+  const c = srcCanvas.getContext('2d');
+  c.fillStyle = '#070709'; c.fillRect(0, 0, w, h);
+  // Sculptural stepped arch + geometric guardian relief silhouette for instant zero-dependency testing
+  const rg = c.createRadialGradient(300, 290, 20, 300, 310, 290);
+  rg.addColorStop(0, '#ebe0cc'); rg.addColorStop(0.5, '#7c746a'); rg.addColorStop(1, '#09090b');
+  c.fillStyle = rg;
+  c.beginPath(); c.moveTo(110, 680); c.lineTo(110, 270); c.arc(300, 270, 190, Math.PI, 0, false); c.lineTo(490, 680); c.closePath(); c.fill();
+  c.fillStyle = '#181615';
+  c.beginPath(); c.moveTo(155, 650); c.lineTo(155, 290); c.arc(300, 290, 145, Math.PI, 0, false); c.lineTo(445, 650); c.closePath(); c.fill();
+  // Carved face/mask geometry
+  const fg = c.createRadialGradient(300, 300, 10, 300, 340, 140);
+  fg.addColorStop(0, '#f2e8d4'); fg.addColorStop(0.55, '#8f8476'); fg.addColorStop(1, '#1a1715');
+  c.fillStyle = fg;
+  c.beginPath(); c.ellipse(300, 340, 96, 128, 0, 0, Math.PI * 2); c.fill();
+  // Crown rays
+  for (let i = -5; i <= 5; i++) {
+    const a = -Math.PI/2 + i * 0.21;
+    c.save(); c.translate(300, 295); c.rotate(a + Math.PI/2);
+    c.fillStyle = i % 2 === 0 ? '#ddd0b9' : '#6f6559';
+    c.beginPath(); c.moveTo(-14, -95); c.lineTo(0, -168 + Math.abs(i)*6); c.lineTo(14, -95); c.closePath(); c.fill();
+    c.restore();
+  }
+  // Brow, fierce circular eyes, third eye, mouth
+  c.fillStyle = '#0e0d0c';
+  c.beginPath(); c.ellipse(258, 326, 20, 15, -0.08, 0, Math.PI*2); c.fill();
+  c.beginPath(); c.ellipse(342, 326, 20, 15, 0.08, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#efe5d1';
+  c.beginPath(); c.arc(258, 326, 6, 0, Math.PI*2); c.fill();
+  c.beginPath(); c.arc(342, 326, 6, 0, Math.PI*2); c.fill();
+  c.fillStyle = '#1b1816';
+  c.beginPath(); c.ellipse(300, 266, 10, 24, 0, 0, Math.PI*2); c.fill();
+  c.fillRect(262, 404, 76, 16);
+  // Subtle stone noise
+  const id = c.getImageData(0, 0, w, h);
+  const rand = mulberry32(42);
+  for (let i = 0; i < id.data.length; i += 4) {
+    const n = (rand() - 0.5) * 28;
+    id.data[i] = clamp(id.data[i] + n);
+    id.data[i+1] = clamp(id.data[i+1] + n);
+    id.data[i+2] = clamp(id.data[i+2] + n);
+  }
+  c.putImageData(id, 0, 0);
+}
+
+function lumaArray(data, w, h) {
+  const g = new Float32Array(w * h);
+  const span = Math.max(20, 255 - state.crush * 1.9);
+  for (let i = 0; i < w * h; i++) {
+    let l = 0.299 * data[i*4] + 0.587 * data[i*4+1] + 0.114 * data[i*4+2];
+    let x = Math.max(0, Math.min(1, (l - state.crush) / span));
+    x = Math.pow(x, state.gamma);
+    const ss = x * x * (3 - 2 * x);
+    g[i] = (x * 0.4 + ss * 0.6) * 255;
+  }
+  return g;
+}
+
+function tri(v, c0, c1, c2, mid=0.48) {
+  const t = v / 255;
+  if (t <= mid) {
+    const u = t / mid;
+    return [c0[0]+(c1[0]-c0[0])*u, c0[1]+(c1[1]-c0[1])*u, c0[2]+(c1[2]-c0[2])*u];
+  }
+  const u = (t - mid) / (1 - mid);
+  return [c1[0]+(c2[0]-c1[0])*u, c1[1]+(c2[1]-c1[1])*u, c1[2]+(c2[2]-c1[2])*u];
+}
+
+function render() {
+  const t0 = performance.now();
+  const w = srcCanvas.width, h = srcCanvas.height;
+  outCanvas.width = w; outCanvas.height = h;
+  const sctx = srcCanvas.getContext('2d');
+  const src = sctx.getImageData(0, 0, w, h);
+  const out = ctx.createImageData(w, h);
+  const od = out.data;
+  const pal = INKS[state.ink];
+  const rand = mulberry32(state.seed * 997);
+  const g = lumaArray(src.data, w, h);
+
+  if (state.fx === 'atropos' || state.fx === 'xerox' || state.fx === 'relief') {
+    const isX = state.fx === 'xerox', isR = state.fx === 'relief';
+    const rowDrift = new Float32Array(h);
+    const colStreak = new Float32Array(w);
+    for (let y = 0; y < h; y++) rowDrift[y] = (rand() - 0.5) * (isX ? 46 : 8);
+    for (let x = 0; x < w; x++) colStreak[x] = (rand() - 0.5) * (isX ? 54 : 0);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = y * w + x;
+        let v = g[i];
+        const midW = 4 * (v/255) * (1 - v/255);
+        v += (rand() + rand() - 1) * state.grain * (isR ? 0.35 : 1.1) * midW;
+        if (isX) {
+          v += rowDrift[y] * 0.45 + colStreak[x] * 0.45;
+          if (v < 86) v *= 0.22; else if (v > 186) v = 238;
+        }
+        v = clamp(v);
+        let c;
+        if (isR) c = tri(v, [11,10,9], [111,100,88], [239,230,212], 0.52);
+        else c = tri(v, pal.dark, pal.mid, pal.hi, 0.47);
+        if (state.slash && state.fx === 'atropos' && (x / w * 0.8 + y / h * 0.9 > 1.24)) {
+          c = [c[0]*0.16, c[1]*0.16, c[2]*0.16];
+        }
+        od[i*4] = clamp(c[0]); od[i*4+1] = clamp(c[1]); od[i*4+2] = clamp(c[2]); od[i*4+3] = 255;
+      }
+    }
+    if (isX && state.shift > 0) {
+      const sh = Math.min(state.shift, 8);
+      const copy = new Uint8ClampedArray(od);
+      for (let y = 0; y < h; y++) for (let x = sh; x < w; x++) {
+        od[(y*w+x)*4] = copy[(y*w+x-sh)*4];
+      }
+    }
+  } else if (state.fx === 'karborn') {
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const midW = 4 * (g[i]/255) * (1 - g[i]/255);
+      const v = clamp(g[i] + (rand() - 0.5) * state.grain * 1.1 * midW);
+      let c = tri(v, [7,6,6], [62,56,49], [239,229,209], 0.58);
+      if (state.slash) {
+        const yline = h * 0.34 - (x / w - 0.15) * h * 0.2;
+        if (x > w*0.14 && x < w*0.9 && Math.abs(y - yline) < h * 0.065 && v > 72 && rand() + v/255 > 0.78) {
+          c = pal.leaf;
+        }
+      }
+      od[i*4]=clamp(c[0]); od[i*4+1]=clamp(c[1]); od[i*4+2]=clamp(c[2]); od[i*4+3]=255;
+    }
+  } else if (state.fx === 'atkinson') {
+    const cell = Math.max(1, state.cell);
+    const sw = Math.max(40, Math.floor(w / cell)), sh = Math.max(40, Math.floor(h / cell));
+    const arr = new Float32Array(sw * sh);
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      arr[y*sw+x] = g[Math.min(h-1, y*cell)*w + Math.min(w-1, x*cell)];
+    }
+    const bits = new Uint8Array(sw * sh);
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      const idx = y*sw+x, old = arr[idx], nv = old >= 127.5 ? 255 : 0;
+      bits[idx] = nv ? 1 : 0;
+      const e = (old - nv) * 0.125;
+      if (x+1 < sw) arr[idx+1] += e;
+      if (x+2 < sw) arr[idx+2] += e;
+      if (y+1 < sh) {
+        if (x > 0) arr[idx+sw-1] += e;
+        arr[idx+sw] += e;
+        if (x+1 < sw) arr[idx+sw+1] += e;
+      }
+      if (y+2 < sh) arr[idx+sw*2] += e;
+    }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const b = bits[Math.min(sh-1, Math.floor(y/cell))*sw + Math.min(sw-1, Math.floor(x/cell))];
+      const c = b ? pal.hi : pal.dark;
+      const i = (y*w+x)*4;
+      od[i]=c[0]; od[i+1]=c[1]; od[i+2]=c[2]; od[i+3]=255;
+    }
+  } else if (state.fx === 'bayer') {
+    const cell = Math.max(1, state.cell), shft = state.shift;
+    const sw = Math.ceil(w / cell), sh = Math.ceil(h / cell);
+    const pA = new Uint8Array(sw * sh), pB = new Uint8Array(sw * sh);
+    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+      const v = g[Math.min(h-1, y*cell)*w + Math.min(w-1, x*cell)] / 255;
+      const d = 1 - v;
+      const ta = (BAYER[y&7][x&7] + 0.5) / 64;
+      const tb = (BAYER[(y+3)&7][(x+5)&7] + 0.5) / 64;
+      if (d > ta * 0.96 + 0.04) pA[y*sw+x] = 1;
+      if (d > 0.14 && d < 0.88 && d > tb * 1.15 + 0.1) pB[y*sw+x] = 1;
+    }
+    const paper = pal.paper, ia = pal.dark[0] < 20 ? [14,24,56] : pal.dark, ib = pal.leaf;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const n = (rand()-0.5) * state.grain * 0.45;
+      let r = paper[0]+n, gg = paper[1]+n, b = paper[2]+n;
+      const ax = clamp(x + shft, 0, w-1), ay = clamp(y - 1, 0, h-1);
+      const bx = clamp(x - shft, 0, w-1), by = clamp(y + 1, 0, h-1);
+      if (pB[Math.floor(by/cell)*sw + Math.floor(bx/cell)]) { r *= ib[0]/255; gg *= ib[1]/255; b *= ib[2]/255; }
+      if (pA[Math.floor(ay/cell)*sw + Math.floor(ax/cell)]) { r *= ia[0]/255; gg *= ia[1]/255; b *= ia[2]/255; }
+      const i = (y*w+x)*4;
+      od[i]=clamp(r); od[i+1]=clamp(gg); od[i+2]=clamp(b); od[i+3]=255;
+    }
+  } else if (state.fx === 'sobel') {
+    const mag = new Float32Array(w * h);
+    for (let y = 1; y < h-1; y++) for (let x = 1; x < w-1; x++) {
+      const p00=g[(y-1)*w+x-1], p01=g[(y-1)*w+x], p02=g[(y-1)*w+x+1];
+      const p10=g[y*w+x-1], p12=g[y*w+x+1];
+      const p20=g[(y+1)*w+x-1], p21=g[(y+1)*w+x], p22=g[(y+1)*w+x+1];
+      const gx = -p00 + p02 - 2*p10 + 2*p12 - p20 + p22;
+      const gy = -p00 - 2*p01 - p02 + p20 + 2*p21 + p22;
+      const m = Math.sqrt(gx*gx + gy*gy) * 0.92;
+      mag[y*w+x] = m < 18 ? 0 : Math.min(255, m);
+    }
+    const slices = [];
+    for (let k = 0; k < 5; k++) {
+      slices.push({ y0: Math.floor(h*(0.12 + rand()*0.72)), sh: Math.floor(4 + rand()*(h/36)), dx: Math.floor((rand()>0.5?1:-1)*(6+state.shift*3)), tint: k%2===1 });
+    }
+    for (let y = 0; y < h; y++) {
+      let dx = 0, tint = false;
+      for (const s of slices) if (y >= s.y0 && y < s.y0 + s.sh) { dx = s.dx; tint = s.tint; break; }
+      const scan = (y % 3 === 0) ? 0.78 : 1.0;
+      for (let x = 0; x < w; x++) {
+        const sx = (x - dx + w) % w;
+        const idx = y*w + sx;
+        const t = Math.min(1, mag[idx]/255 * 1.15 + (g[idx]/255)*0.22);
+        const fc = tint ? pal.leaf : pal.hi;
+        const i = (y*w+x)*4;
+        od[i] = clamp((4 + (fc[0]-4)*t)*scan);
+        od[i+1] = clamp((5 + (fc[1]-5)*t)*scan);
+        od[i+2] = clamp((8 + (fc[2]-8)*t)*scan);
+        od[i+3] = 255;
+      }
+    }
+  }
+
+  if (state.compare) {
+    const split = Math.floor(w / 2);
+    for (let y = 0; y < h; y++) for (let x = 0; x < split; x++) {
+      const i = (y*w+x)*4;
+      od[i]=src.data[i]; od[i+1]=src.data[i+1]; od[i+2]=src.data[i+2];
+    }
+    for (let y = 0; y < h; y++) {
+      const i = (y*w+split)*4;
+      od[i]=209; od[i+1]=46; od[i+2]=31;
+    }
+  }
+
+  ctx.putImageData(out, 0, 0);
+  document.getElementById('status').textContent = `${state.fx.toUpperCase()} · ${state.ink.toUpperCase()} · ${(performance.now()-t0).toFixed(0)}ms`;
+}
+
+function loadFile(file) {
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => {
+    const maxDim = 960;
+    const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+    const w = Math.max(64, Math.round(img.width * scale));
+    const h = Math.max(64, Math.round(img.height * scale));
+    srcCanvas.width = w; srcCanvas.height = h;
+    srcCanvas.getContext('2d').drawImage(img, 0, 0, w, h);
+    document.getElementById('metaTitle').textContent = `PLATE: ${file.name.toUpperCase()} · ${w}×${h}`;
+    document.getElementById('dropText').innerHTML = `${file.name}<br><span style="color:#d49b45">Loaded (${w}×${h})</span>`;
+    render();
+  };
+  img.src = URL.createObjectURL(file);
+}
+
+document.getElementById('fileInput').addEventListener('change', e => loadFile(e.target.files[0]));
+const dz = document.getElementById('dropZone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); loadFile(e.dataTransfer.files[0]); });
+
+document.querySelectorAll('button.fx').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('button.fx').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.fx = b.dataset.fx; render();
+}));
+document.querySelectorAll('button.sw').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('button.sw').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); state.ink = b.dataset.ink; render();
+}));
+['crush','gamma','grain','cell','shift','seed'].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener('input', () => {
+    state[id] = parseFloat(el.value);
+    document.getElementById('v_'+id).textContent = el.value;
+    render();
+  });
+});
+document.getElementById('slash').addEventListener('change', e => { state.slash = e.target.checked; render(); });
+document.getElementById('compare').addEventListener('change', e => { state.compare = e.target.checked; render(); });
+document.getElementById('btnReset').addEventListener('click', () => {
+  state = { fx:'atropos', ink:'cyan', crush:16, gamma:0.98, grain:38, cell:2, shift:3, seed:19, slash:true, compare:false };
+  ['crush','gamma','grain','cell','shift','seed'].forEach(id => { document.getElementById(id).value = state[id]; document.getElementById('v_'+id).textContent = state[id]; });
+  document.getElementById('slash').checked = true; document.getElementById('compare').checked = false;
+  document.querySelectorAll('button.fx').forEach(x => x.classList.toggle('active', x.dataset.fx==='atropos'));
+  document.querySelectorAll('button.sw').forEach(x => x.classList.toggle('active', x.dataset.ink==='cyan'));
+  render();
+});
+document.getElementById('btnExport').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = `fx_${state.fx}_${state.ink}_s${state.seed}.png`;
+  a.href = outCanvas.toDataURL('image/png');
+  a.click();
+});
+
+buildDemoPlate();
+render();
+</script>
+</body>
+</html>
