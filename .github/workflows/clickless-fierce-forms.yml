@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'public/clickless/round-11/fierce/source/**'
+      - 'public/clickless/round-11/fierce/collection.js'
       - '.github/workflows/clickless-fierce-forms.yml'
 permissions:
   contents: write
@@ -36,6 +37,10 @@ jobs:
            {name:'Chamunda',title:'चामुण्डा',number:'05',slug:'chamunda',met:38152,origin:'India · 10th–11th century',color:'#f8d59c',palette:['#352039','#74364c','#c06344']},
            {name:'Mahakala',title:'महाकाल',number:'06',slug:'mahakala',met:39600,origin:'Bihar, India · 11th–12th century',color:'#9e92ff',palette:['#141047','#381b99','#633be7']}
           ];
+          const {default:catalog}=await import(`./${root}/collection.js`);
+          const inks=works.slice();
+          works.length=0;
+          catalog.forEach(([slug,name,title,met,origin,group,ink,crop],index)=>works.push({...inks[ink],slug,name,title,met,origin,crop,number:String(index+1).padStart(2,'0')}));
           const manifest={license:'The Metropolitan Museum of Art Open Access, public domain (CC0)',plates:[]};
           const browser=await chromium.launch();
           const page=await browser.newPage({viewport:{width:1120,height:900}});
@@ -49,10 +54,11 @@ jobs:
                 const label=`${work.slug}-${mode.toLowerCase()}`;
                 const svg=await page.evaluate(async ({url,name,credit,color,mode,edition,label})=>{
                   const image=new Image(); image.src=url; await image.decode();
-                  const [title,number,shadow,mid,bright]=edition;
-                  const W=image.naturalWidth,H=image.naturalHeight,s=Math.min(1,620/Math.max(W,H));
+                  const [title,number,shadow,mid,bright,crop=[0,0,1,1]]=edition;
+                  const [left,top,width,heightRatio]=crop;
+                  const W=Math.round(image.naturalWidth*width),H=Math.round(image.naturalHeight*heightRatio),s=Math.min(1,620/Math.max(W,H));
                   const c=document.createElement('canvas'),w=c.width=Math.round(W*s),h=c.height=Math.round(H*s),ctx=c.getContext('2d');
-                  ctx.drawImage(image,0,0,w,h);
+                  ctx.drawImage(image,left*image.naturalWidth,top*image.naturalHeight,W,H,0,0,w,h);
                   const pixels=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
                   for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
                   const sorted=gray.slice().sort(),black=sorted[Math.floor(gray.length*.01)],white=sorted[Math.floor(gray.length*.995)];
@@ -80,7 +86,7 @@ jobs:
                     <rect width="1000" height="178" fill="#10102c"/>
                     <text x="32" y="126" fill="${color}" font-family="Kohinoor Devanagari,Noto Sans Devanagari,sans-serif" font-weight="700" font-size="108" lang="hi">${title}</text>
                     <text x="966" y="70" text-anchor="end" fill="#fff7dc" font-family="monospace" font-size="27" letter-spacing="4">CLICKLESS</text>
-                    <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 06</text>
+                    <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 23</text>
                     <path stroke="${color}" stroke-width="8" d="M0 174H1000"/>
                    </g><g transform="translate(0 ${W*.178})">${art}</g>
                    <g transform="translate(0 ${H+W*.178}) scale(${W/1000})">
@@ -99,7 +105,7 @@ jobs:
                   const figure=document.createElement('figure'),caption=document.createElement('figcaption');
                   caption.textContent=label;figure.append(probe,caption);document.body.append(figure);
                   return svg;
-                },{url,name:work.name,credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,color:work.color,mode,edition:[work.title,work.number,...work.palette],label});
+                },{url,name:work.name,credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,color:work.color,mode,edition:[work.title,work.number,...work.palette,work.crop||[0,0,1,1]],label});
                 const file=`${work.slug}-${mode.toLowerCase()}.svg`;
                 writeFileSync(`${root}/${file}`,svg);
                 manifest.plates.push({file,mode,source:`source/${work.slug}.jpg`,bytes:Buffer.byteLength(svg),credit:`https://www.metmuseum.org/art/collection/search/${work.met}`,origin:work.origin});

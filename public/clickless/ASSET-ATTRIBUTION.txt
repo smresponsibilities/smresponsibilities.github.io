@@ -4,3 +4,6 @@ Social preview (og-keyboard-grid-1200x630.jpg): a reproducible screenshot of the
 
 
 Fierce Forms source portraits (round-11/fierce/source/*.jpg): The Metropolitan Museum of Art Open Access images, public domain (CC0), downloaded from images2.metmuseum.org and stored locally for offline generation. Works: Bhairava, The Met 78187 (DP307219); Kali, The Met 849489 (DP-22732-001); Narasimha, The Met 786764 (DP-16219-016); Durga, The Met 719420 (DP-12769-001); Chamunda, The Met 38152 (DT5234); Mahakala, The Met 39600 (36 DP310530R3_61D). The derived SVGs in round-11/fierce/ are generated from these sources by .github/workflows/clickless-fierce-forms.yml.
+
+
+Fierce Forms II: additional public-domain Met Open Access sources, listed by local filename and museum object number in round-11/fierce/collection.js. Object records: https://www.metmuseum.org/art/collection/search/{number}. Original photographs remain uncropped. Print treatments are independent adaptations.

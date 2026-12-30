@@ -4,8 +4,16 @@
 header,footer{background:#14142a;border-bottom:2px solid #635aff}h1{font-size:clamp(36px,12vw,180px);font-weight:800;letter-spacing:-.08em;margin:2vw auto}article{border-color:var(--ink)}article small{display:block;min-height:3.1em;color:var(--ink)}article button[aria-pressed=true],article .save{background:var(--ink);border-color:var(--ink);color:#09091a}article .save{margin-left:auto}article img{background:#10102c}dialog{background:#080819;color:inherit;border:1px solid #57576e;width:min(96vw,1120px);padding:12px}dialog::backdrop{background:#050511ef}dialog form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.pair{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}.pair img{max-height:72vh}figure{margin:0}figcaption{font:12px monospace;margin-bottom:8px}@media(max-width:600px){.pair{grid-template-columns:1fr}.pair img{max-height:35svh}.controls>*{flex:1 0 auto}header{gap:14px}header span{display:none}}
 </style>
 <dialog aria-labelledby="proof-name"><form method="dialog"><strong id="proof-name"></strong><button>Close ×</button></form><div class="pair"><figure><figcaption>THE MET / ORIGINAL</figcaption><img alt="Museum source"></figure><figure><figcaption>CLICKLESS / PRINT</figcaption><img alt="Processed print"></figure></div></dialog>
-<header><a href="../round-11.html">Clickless / Studies</a><span>Print room · 01—06</span><a href="print-room.html">Archive</a></header><h1>Fierce Forms</h1><main></main><footer>The Metropolitan Museum of Art · Public domain sources · Clickless vector studies</footer>
+<header><a href="../round-11.html">Clickless / Studies</a><span>Print room · 01—23</span><a href="print-room.html">Archive</a></header><h1>Fierce Forms</h1><main></main><footer>The Metropolitan Museum of Art · Public domain sources · Clickless vector studies</footer>
+<style>[hidden]{display:none!important}nav{display:flex;flex-wrap:wrap;gap:6px;margin:0 4vw 28px}nav input{min-width:0;flex:1;background:#161629;border:1px solid #57576e;color:white;padding:12px;font-size:16px}article img{height:clamp(360px,47vw,650px);object-fit:contain}article a:not(.save){font:14px Georgia}article small{font-size:11px}main{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}nav output{width:100%;font:12px monospace;color:#bebed9;margin-top:8px}</style>
+<nav aria-label="Find works"><input type="search" placeholder="Search names, dates, places or studies" aria-label="Search works"><button data-filter="all" aria-pressed="true">All</button><button data-filter="ASTRA">Astra · aim</button><button data-filter="VAYU">Vayu · motion</button><button data-filter="TRIVIKRAMA">Trivikrama · scale</button><button data-filter="SANJAYA">Sanjaya · witness</button><button data-filter="MANTHAN">Manthan · churn</button><button data-filter="VISHVAKARMA">Vishvakarma · craft</button><output></output></nav>
 <script type="module">
+import catalog from './fierce/collection.js';
+const nav=document.querySelector('nav');document.querySelector('main').before(nav);
+let filter='All';
+function update(){const term=nav.querySelector('input').value.trim().toLowerCase();let count=0;for(const card of document.querySelectorAll('article')){card.hidden=(filter!=='all'&&filter!==card.dataset.study)||!card.dataset.search.includes(term);if(!card.hidden)count++}nav.querySelector('output').textContent=`${count} / ${catalog.length} works`}
+nav.oninput=update;for(const button of nav.querySelectorAll('button'))button.onclick=()=>{filter=button.dataset.filter;for(const b of nav.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===button));update()};
+const inks=[['#311333','#89251a','#dd5018'],['#11104a','#2726ac','#555afa'],['#32102b','#7d1527','#d63714'],['#10253b','#14515a','#278688'],['#352039','#74364c','#c06344'],['#141047','#381b99','#633be7']];
 const works=[
  ['Bhairava',78187,'DP307219','Kathmandu Valley, Nepal · 16th century','#ffb345'],
  ['Kali',849489,'DP-22732-001','India · c. 1880–85','#ff523c'],
@@ -15,22 +23,13 @@ const works=[
  ['Mahakala',39600,'36 DP310530R3_61D','Bihar, India · 11th–12th century','#9e92ff']
 ];
 // Fit a single scale, retaining the exact original viewport. Merge adjacent runs per ink.
-function separate(image,name,credit,color,mode){
+function separate(image,name,credit,color,mode,[title,number,shadow,mid,bright]){
  const W=image.naturalWidth,H=image.naturalHeight,s=Math.min(1,620/Math.max(W,H));
  const c=document.createElement('canvas'),w=c.width=Math.round(W*s),h=c.height=Math.round(H*s),ctx=c.getContext('2d');
  ctx.drawImage(image,0,0,w,h);
  const pixels=ctx.getImageData(0,0,w,h).data,gray=new Uint8Array(w*h);
  for(let i=0;i<gray.length;i++)gray[i]=Math.round(.299*pixels[i*4]+.587*pixels[i*4+1]+.114*pixels[i*4+2]);
  const sorted=gray.slice().sort(),black=sorted[Math.floor(gray.length*.01)],white=sorted[Math.floor(gray.length*.995)];
- const editions={
-  Bhairava:['भैरव','01','#311333','#89251a','#dd5018'],
-  Kali:['काली','02','#11104a','#2726ac','#555afa'],
-  Narasimha:['नरसिंह','03','#32102b','#7d1527','#d63714'],
-  Durga:['दुर्गा','04','#10253b','#14515a','#278688'],
-  Chamunda:['चामुण्डा','05','#352039','#74364c','#c06344'],
-  Mahakala:['महाकाल','06','#141047','#381b99','#633be7']
- };
- const [title,number,shadow,mid,bright]=editions[name];
  const palette=mode==='Relief'?['#100e13','#30252a','#503c37','#75584a','#99755c','#b99777','#d9ba92','#ecd8b2','#fff5df']:['#080819',shadow,mid,bright,color,'#ffd588','#fff7dc'];
  const paths=palette.map(()=>[]);
  for(let y=0;y<h;y++){
@@ -55,7 +54,7 @@ function separate(image,name,credit,color,mode){
   <rect width="1000" height="178" fill="#10102c"/>
   <text x="32" y="126" fill="${color}" font-family="Kohinoor Devanagari,Noto Sans Devanagari,sans-serif" font-weight="700" font-size="108" lang="hi">${title}</text>
   <text x="966" y="70" text-anchor="end" fill="#fff7dc" font-family="monospace" font-size="27" letter-spacing="4">CLICKLESS</text>
-  <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / 06</text>
+  <text x="966" y="127" text-anchor="end" fill="${color}" font-size="35" font-family="monospace">${number} / ${catalog.length}</text>
   <path stroke="${color}" stroke-width="8" d="M0 174H1000"/>
  </g><g transform="translate(0 ${W*.178})">${art}</g>
  <g transform="translate(0 ${H+W*.178}) scale(${W/1000})">
@@ -66,24 +65,33 @@ function separate(image,name,credit,color,mode){
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}"><title>${name} / ${mode}</title><desc>The Met · Public domain · ${credit}</desc>${frame}</svg>`;
  return URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
 }
-for(const [index,[name,id,file,origin,color]] of works.entries()){
+for(const [index,[slug,name,title,id,origin,group,ink,crop,study]] of catalog.entries()){
+ const color=works[ink][4],number=String(index+1).padStart(2,'0');
  const card=document.createElement('article'),credit=`https://www.metmuseum.org/art/collection/search/${id}`;
  card.innerHTML=`<small>0${index+1} / ${origin}</small><h2 style="position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden">${name}</h2><img style="margin-top:14px" alt="${name}"><div class="controls"></div><a href="${credit}">${name} · The Met · ${id} ↗</a><p role="status">Loading original…</p>`;
  document.querySelector('main').append(card);
  const preview=card.querySelector('img'),controls=card.querySelector('.controls'),status=card.querySelector('p');
- const source=new Image();source.crossOrigin='anonymous';source.src=`https://images2.metmuseum.org/CRDImages/as/web-large/${encodeURIComponent(file)}.jpg`;
+ card.dataset.group=group;card.dataset.study=study;card.dataset.search=`${name} ${title} ${origin} ${id} ${study}`.toLowerCase();
+ card.querySelector('small').textContent=`${number} / ${title} · ${origin}`;
+ const source=new Image();source.src=`./fierce/source/${slug}.jpg`;
  const save=document.createElement('a');save.className='save';let current;
  async function show(mode){
   for(const b of controls.querySelectorAll('button'))b.disabled=true;
   let next;
   try{
-   next=mode==='Original'?source.src:separate(source,name,credit,color,mode);
-   const test=new Image();test.src=next;await test.decode();
-   const expected=mode==='Poster'?Math.round(source.naturalHeight+source.naturalWidth*.448):source.naturalHeight;
-   if(test.naturalWidth!==source.naturalWidth||test.naturalHeight!==expected)throw Error('Unexpected proportions');
+   next=mode==='Original'?source.src:`./fierce/${slug}-${mode.toLowerCase()}.svg`;
+   const test=new Image();test.src=next;
+   try{await test.decode()}catch{
+    const [x,y,w,h]=crop||[0,0,1,1];
+    const cut=document.createElement('canvas');cut.width=Math.round(source.naturalWidth*w);cut.height=Math.round(source.naturalHeight*h);
+    cut.getContext('2d').drawImage(source,-x*source.naturalWidth,-y*source.naturalHeight);
+    const photo=new Image();photo.src=cut.toDataURL();await photo.decode();
+    next=separate(photo,name,credit,color,mode,[title,number,...inks[ink]]);
+    test.src=next;await test.decode();
+   }
    preview.src=next;
    if(current?.startsWith('blob:'))URL.revokeObjectURL(current);current=next;
-   if(mode==='Original')save.remove();else{save.href=next;save.download=`${name}-${mode}.svg`;save.textContent='Save SVG';controls.append(save)}
+   if(mode==='Original')save.remove();else{save.href=next;save.download=`${slug}-${mode}.svg`;save.textContent='Save SVG';controls.append(save)}
    for(const b of controls.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===mode));
    status.textContent='';
   }catch{if(next?.startsWith('blob:'))URL.revokeObjectURL(next);status.textContent='SVG unavailable. Original available from The Met.'}
@@ -92,6 +100,11 @@ for(const [index,[name,id,file,origin,color]] of works.entries()){
  source.decode().then(()=>{
   preview.src=source.src;
   for(const mode of ['Original','Poster','Relief']){const button=document.createElement('button');button.textContent=mode;button.onclick=()=>show(mode);controls.append(button)}
+  const studyLink=document.createElement('a');
+  studyLink.href=`../round-11.html?variant=${study.toLowerCase()}`;
+  studyLink.textContent=`${study} study →`;
+  controls.before(studyLink);
+  card.querySelector('a:not(.save)').textContent=`${name} · ${origin} · The Met ${id} ↗`;
   card.style.setProperty('--ink',color);
   const compare=document.createElement('button');
   compare.textContent='Compare';
@@ -108,4 +121,5 @@ for(const [index,[name,id,file,origin,color]] of works.entries()){
   show('Poster');
  }).catch(()=>{status.textContent='Image unavailable. Open the museum record above.'});
 }
+update();
 </script></html>
