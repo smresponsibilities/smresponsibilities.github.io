@@ -11,6 +11,9 @@ on:
       - 'src/pages/index.astro'
       - 'src/pages/projects/**'
       - 'public/projects/card-logos/**'
+      - 'public/postie/**'
+      - 'public/Postie/**'
+      - 'scripts/verify-postie-and-capture-tools.mjs'
       - 'scripts/build-project-card-assets.mjs'
       - 'tests/project-card*'
       - '.github/workflows/project-card-acceptance.yml'
@@ -31,6 +34,8 @@ jobs:
       - run: node --test tests/project-card-visuals.test.mjs
       - run: npm run build
       - run: npx playwright-core install --with-deps chromium
+      - name: Exercise Postie at its published subpath
+        run: npm run test:postie-browser
       - name: Verify rendered cards
         run: |
           npm run preview -- --host 127.0.0.1 > /tmp/project-preview.log 2>&1 &
