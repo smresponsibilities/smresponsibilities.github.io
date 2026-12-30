@@ -8,7 +8,7 @@ const readHtml = route => readFileSync('dist' + route + 'index.html', 'utf8');
 const htmlTags = html => [...html.matchAll(/<[a-z][^>]*>/gi)].map(m => m[0]);
 const apps = [
   ['flight-sun-tracker', ['class="workspace"'], true],
-  ['postie', ['class="url-input-group"', 'class="request-panel opaque-bg"', 'class="response"'], true],
+  ['postie', ['id="library"', 'class="endpoint"', 'class="panels"', 'class="request-body-fields"', 'class="save"', 'class="result"'], true],
   ['productivity-caller-simulator', ['class="simulator-col"'], true],
   ['wordle-simulator', ['class="terminal-casing"', 'class="simulator-evidence"'], false],
   ['linkedin-business-card-animation', ['class="studio"', 'id="crop-dialog"', 'id="share-dialog"'], false],
@@ -66,8 +66,8 @@ for (const route of ['/','/projects/']) {
 const postie = readHtml('/postie/');
 assert.match(postie, /<title>Free Online REST API Tester \(No Login\) \| Postie<\/title>/);
 assert.match(postie, /name="robots" content="index, follow, max-image-preview:large"/);
-assert.match(postie, /<section class="opaque-bg postie-guide"[^>]*>[\s\S]*?<h2[^>]*>Test an API in three steps<\/h2>/);
-assert.match(postie,/Postie cannot bypass those checks and has no server proxy/);
+assert.match(postie, /id="loadSample"[^>]*>Load sample GET<\/button>/);
+assert.match(postie, /no remote proxy or account/);
 assert.match(readFileSync('dist/postie/history.html','utf8'),/name="robots" content="noindex, follow"/);
 assert.ok(!sitemap.some(url=>url.endsWith('/postie/history.html')));
 const games = readHtml('/games/');

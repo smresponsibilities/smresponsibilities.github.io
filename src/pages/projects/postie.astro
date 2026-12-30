@@ -60,7 +60,7 @@ const structuredData = {
   description="Postie is a browser HTTP client by Shivam Mahajan. Inspect request headers and responses, save history locally, and see what CORS can block."
   eyebrow="Move 007 / Developer Tooling"
   heading="Postie: Browser HTTP Client Architecture"
-  intro="Postie is a browser HTTP client. Set a method, add headers or a body, and inspect the response. It saves request history in browser storage."
+  intro="Postie is a browser HTTP client. Set a method, add headers or a body, and inspect the response. Save request templates for reuse and keep lightweight request history in this browser."
   structuredData={structuredData} image={capture.src} imageAlt={capture.alt}
 >
   <a slot="actions" href="/postie/" target="_blank" rel="noopener noreferrer">Open Postie ↗</a>
@@ -92,8 +92,12 @@ const structuredData = {
   <article class="prose">
     <ProjectCapture capture={capture} />
     <section>
-      <h2>Build an HTTP request</h2>
-      <p>Choose a method and enter the URL. The Query Params, Headers and Body panels collect the inputs passed to Fetch. The response panel displays the status, elapsed time, body and the headers the browser exposes.</p>
+      <h2>Try the workbench without your own API</h2>
+      <p><a href="/postie/">Open Postie</a>, select <strong>Load sample GET</strong>, then select <strong>Send request</strong>. The sample comes from this site, so you don’t need a third-party API or credentials. Look for HTTP 200 and the <code>mint-oolong-local-demo</code> JSON value. Change <code>tea.json</code> to <code>missing-tea.json</code> to see a 404, then restore the original path to recover.</p>
+    </section>
+    <section>
+      <h2>Build a request you can reuse</h2>
+      <p>Name and save requests to a collection, then switch environments without retyping the template. Import a supported Bash cURL command as an unsent draft, or use a multipart form to send repeated fields and up to four temporary files (8 MiB total). The response shows HTTP status, elapsed time, a bounded body preview and the headers available to the browser.</p>
     </section>
     <section>
       <h2>What the browser permits</h2>
@@ -101,7 +105,7 @@ const structuredData = {
     </section>
     <section>
       <h2>What request history retains</h2>
-      <p>Postie lets you reopen earlier requests from the same browser profile. Avoid entering sensitive credentials on a shared device, and clear the site's data if you need to remove records from that browser.</p>
+      <p>New entries retain method, origin, status and timing, not bodies or response contents. An entry may reopen a saved template; it does not replay the request. Review old entries before sharing the device: older records can contain request or response data. You can delete those records in History. Session variables and multipart drafts aren’t saved.</p>
     </section>
     <section class="faq-section" aria-labelledby="faq-heading">
       <h2 id="faq-heading">Questions about using Postie</h2>
