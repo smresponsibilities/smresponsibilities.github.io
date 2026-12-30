@@ -368,6 +368,54 @@
       "bytes": 1589025,
       "credit": "https://www.metmuseum.org/art/collection/search/62150",
       "origin": "Malwa · c. 1670"
+    },
+    {
+      "file": "samudra-manthan-poster.svg",
+      "mode": "Poster",
+      "source": "source/samudra-manthan.jpg",
+      "bytes": 1109279,
+      "credit": "https://www.metmuseum.org/art/collection/search/37989",
+      "origin": "Mandi · ca. 1780–90"
+    },
+    {
+      "file": "samudra-manthan-relief.svg",
+      "mode": "Relief",
+      "source": "source/samudra-manthan.jpg",
+      "bytes": 1072862,
+      "credit": "https://www.metmuseum.org/art/collection/search/37989",
+      "origin": "Mandi · ca. 1780–90"
+    },
+    {
+      "file": "kaliya-poster.svg",
+      "mode": "Poster",
+      "source": "source/kaliya.jpg",
+      "bytes": 1511353,
+      "credit": "https://www.metmuseum.org/art/collection/search/909649",
+      "origin": "India · 19th century"
+    },
+    {
+      "file": "kaliya-relief.svg",
+      "mode": "Relief",
+      "source": "source/kaliya.jpg",
+      "bytes": 1474413,
+      "credit": "https://www.metmuseum.org/art/collection/search/909649",
+      "origin": "India · 19th century"
+    },
+    {
+      "file": "govardhan-poster.svg",
+      "mode": "Poster",
+      "source": "source/govardhan.jpg",
+      "bytes": 1702781,
+      "credit": "https://www.metmuseum.org/art/collection/search/448183",
+      "origin": "Probably Lahore · ca. 1590–95"
+    },
+    {
+      "file": "govardhan-relief.svg",
+      "mode": "Relief",
+      "source": "source/govardhan.jpg",
+      "bytes": 1781994,
+      "credit": "https://www.metmuseum.org/art/collection/search/448183",
+      "origin": "Probably Lahore · ca. 1590–95"
     }
   ]
 }
