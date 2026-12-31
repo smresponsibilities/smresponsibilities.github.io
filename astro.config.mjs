@@ -41,10 +41,11 @@ export default defineConfig({
         if (dailyRoute && !isIndexableDay(Number(dailyRoute[1]))) return false;
         // Exclude paginated subpages (/2/, /3/ etc.) - canonical root pages are indexed
         if (/\/blog\/archive\/[^\/]+\/\d+\/?$/.test(page)) return false;
-        // Exclude test previews and prototypes
+        // Exclude test previews, prototypes, and app-store utility pages
         if (page.includes('/timelines')) return false;
         if (page.includes('/casing-proto')) return false;
         if (page.includes('/generation-device')) return false;
+        if (pathname.startsWith('/projects/cat-caller/')) return false;
         return true;
       },
     }),

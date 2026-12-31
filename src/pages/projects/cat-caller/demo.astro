@@ -1,0 +1,105 @@
+---
+import EditorialShell from '../../../components/EditorialShell.astro';
+
+const pageUrl = 'https://shivammahajan.com/projects/cat-caller/demo/';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Cat Caller App & Focus Timer Workflow Demo',
+      description: 'Screen recording of Cat Caller (com.productivitycaller) captured on Pixel 5 API 34 demonstrating task creation, on-answer focus timer selection, and local reminder controls.',
+      isPartOf: { '@id': 'https://shivammahajan.com/#website' },
+      about: { '@id': 'https://shivammahajan.com/projects/productivity-caller/#software' }
+    },
+    {
+      '@type': 'VideoObject',
+      name: 'Cat Caller — Reminder Scheduling & Incoming Call Delivery Demo',
+      description: 'Walkthrough of Cat Caller reminder scheduling, New reminder options, snoozed status, and incoming call reminder alert on Android.',
+      contentUrl: 'https://shivammahajan.com/projects/cat-caller/cat-caller-demo.mp4',
+      uploadDate: '2026-12-31T00:00:00+05:30',
+      thumbnailUrl: 'https://shivammahajan.com/projects/card-logos/catcaller.png'
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://shivammahajan.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://shivammahajan.com/projects/' },
+        { '@type': 'ListItem', position: 3, name: 'Cat Caller', item: 'https://shivammahajan.com/projects/productivity-caller/' },
+        { '@type': 'ListItem', position: 4, name: 'App Demo', item: pageUrl }
+      ]
+    }
+  ]
+};
+---
+
+<EditorialShell
+  title="Cat Caller Workflow Demo | Shivam Mahajan"
+  description="Video walkthrough of Cat Caller (com.productivitycaller) on Android demonstrating task scheduling, on-answer timer configuration, and reminder views."
+  eyebrow="Android Demo / Cat Caller"
+  heading="Cat Caller — Android Reminder & Call Workflow"
+  intro="Recorded on Pixel 5 (Android 14 / API 34) showing the Today dashboard, New reminder creation sheet, snoozed reminder state, and incoming call delivery alert."
+  structuredData={structuredData}
+  noindex={true}
+>
+  <a slot="actions" href="/projects/productivity-caller/">Back to Cat Caller Case Study</a>
+  <a slot="actions" href="/projects/cat-caller/privacy-policy/">Privacy Policy</a>
+  <a slot="actions" href="/productivity-caller-simulator/">Try Web Simulator ↗</a>
+
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb navigation">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/projects/">Projects</a> <span>/</span>
+    <a href="/projects/productivity-caller/">Cat Caller</a> <span>/</span>
+    <a href={pageUrl} aria-current="page">Demo</a>
+  </nav>
+
+  <section class="video-panel">
+    <h2>Captured Android Session</h2>
+    <video
+      controls
+      playsinline
+      preload="metadata"
+      width="360"
+      poster="/projects/card-logos/catcaller.png"
+    >
+      <source src="/projects/cat-caller/cat-caller-demo.mp4" type="video/mp4" />
+      <p>Your browser cannot play inline video. <a href="/projects/cat-caller/cat-caller-demo.mp4">Download the MP4 recording</a>.</p>
+    </video>
+    <p class="direct-link">Direct video file: <a href="/projects/cat-caller/cat-caller-demo.mp4">cat-caller-demo.mp4</a></p>
+  </section>
+</EditorialShell>
+
+<style>
+  .breadcrumb-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--font-display, "Departure Mono", monospace);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--dim, #959ba8);
+    margin: 24px 0 28px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb-nav a {
+    color: var(--time-accent, #ffd75e);
+    text-decoration: none;
+  }
+  .video-panel video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border, #333);
+    background: #111;
+    margin: 16px 0;
+  }
+  .direct-link {
+    font-size: 14px;
+    color: var(--dim, #959ba8);
+  }
+</style>

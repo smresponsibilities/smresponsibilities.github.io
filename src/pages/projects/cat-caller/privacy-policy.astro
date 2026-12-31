@@ -1,0 +1,133 @@
+---
+import EditorialShell from '../../../components/EditorialShell.astro';
+
+const pageUrl = 'https://shivammahajan.com/projects/cat-caller/privacy-policy/';
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Privacy Policy — Cat Caller (com.productivitycaller)',
+      description: 'Privacy policy for Cat Caller (com.productivitycaller): local task storage, JSON and Android Auto Backup rules, and Firebase crash diagnostics.',
+      isPartOf: { '@id': 'https://shivammahajan.com/#website' },
+      about: { '@id': 'https://shivammahajan.com/projects/productivity-caller/#software' }
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://shivammahajan.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: 'https://shivammahajan.com/projects/' },
+        { '@type': 'ListItem', position: 3, name: 'Cat Caller', item: 'https://shivammahajan.com/projects/productivity-caller/' },
+        { '@type': 'ListItem', position: 4, name: 'Privacy Policy', item: pageUrl }
+      ]
+    }
+  ]
+};
+---
+
+<EditorialShell
+  title="Privacy Policy — Cat Caller | Shivam Mahajan"
+  description="Privacy policy for Cat Caller (com.productivitycaller): local task storage, JSON and Android Auto Backup rules, and Firebase crash diagnostics."
+  eyebrow="Legal & Privacy / Android App"
+  heading="Privacy Policy for Cat Caller"
+  intro="Applies to Cat Caller (package com.productivitycaller, formerly Productivity Caller), developed by Shivam Mahajan. Last updated December 31, 2026."
+  structuredData={structuredData}
+  noindex={true}
+>
+  <a slot="actions" href="/projects/productivity-caller/">Back to Cat Caller Case Study</a>
+  <a slot="actions" href="/productivity-caller-simulator/">Try Web Simulator ↗</a>
+  <a slot="actions" href="mailto:shivammahajan.mail@gmail.com">Contact Developer</a>
+
+  <nav class="breadcrumb-nav" aria-label="Breadcrumb navigation">
+    <a href="/">Home</a> <span>/</span>
+    <a href="/projects/">Projects</a> <span>/</span>
+    <a href="/projects/productivity-caller/">Cat Caller</a> <span>/</span>
+    <a href={pageUrl} aria-current="page">Privacy Policy</a>
+  </nav>
+
+  <section>
+    <h2>1. Offline-first task and reminder storage</h2>
+    <p>Cat Caller works without user accounts, cloud sign-in, or developer-operated backend servers.</p>
+    <ul>
+      <li><strong>Tasks, schedules, notes, and tags:</strong> Stored locally on your device in an app-private Room SQLite database and Android DataStore preferences inside OS credential-protected storage.</li>
+      <li><strong>Spoken reminder audio:</strong> Optional recorded voice memos (up to 60 seconds, capped at 10 clips / 1 MB per clip) are stored locally in app-private storage (<code>files/reminder_audio</code>) and are never uploaded to developer servers.</li>
+      <li><strong>Streak and badge progress:</strong> Completion history, milestones, and theme preferences remain locally on your device.</li>
+      <li><strong>Manual JSON backup:</strong> You may export or import a local JSON backup of tasks, templates, and settings using Android's system file picker at your discretion.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>2. Android Auto Backup</h2>
+    <p>When Android device backup is enabled in your phone's system settings, Android Auto Backup may back up app database and preference files to your personal Google account as configured by your device. Custom recorded voice memo audio files in <code>reminder_audio</code> are explicitly excluded from cloud backup rules in the app manifest.</p>
+  </section>
+
+  <section>
+    <h2>3. Diagnostics and analytics (Firebase)</h2>
+    <p>To detect crashes and understand high-level feature reliability, release builds initialize Google Firebase Analytics and Firebase Crashlytics:</p>
+    <ul>
+      <li><strong>Firebase Crashlytics:</strong> Collects crash stack traces, device model, OS version, app version, and a locally generated pseudonymous identifier (<code>user_&lt;timestamp&gt;</code>) to help diagnose failures. Crash logs do not intentionally include your task titles, notes, or phone numbers.</li>
+      <li><strong>Firebase Analytics:</strong> Collects aggregated app-interaction and performance telemetry over HTTPS and merges the Google Advertising ID permission (<code>com.google.android.gms.permission.AD_ID</code>) for analytics purposes. Cat Caller displays no third-party advertisements and does not sell or share personal data with data brokers or advertisers.</li>
+      <li><strong>Manual diagnostic export:</strong> Inside Settings, you can manually share or email diagnostic logs to <a href="mailto:shivammahajan.mail@gmail.com">shivammahajan.mail@gmail.com</a>. Manual diagnostic exports automatically redact task titles and phone numbers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>4. Permissions used by Cat Caller</h2>
+    <ul>
+      <li><strong>Telecom &amp; Phone State (<code>MANAGE_OWN_CALLS</code>, <code>READ_PHONE_STATE</code>):</strong> Registers Cat Caller as a local self-managed calling account so scheduled tasks ring through Android's call UI using zero cellular minutes.</li>
+      <li><strong>Alarms &amp; Full-Screen Alerts (<code>SCHEDULE_EXACT_ALARM</code>, <code>USE_EXACT_ALARM</code>, <code>USE_FULL_SCREEN_INTENT</code>, <code>SYSTEM_ALERT_WINDOW</code>):</strong> Delivers time-critical reminder calls and full-screen lock-screen wake alerts at the scheduled minute.</li>
+      <li><strong>Notifications &amp; Foreground Service (<code>POST_NOTIFICATIONS</code>, <code>FOREGROUND_SERVICE</code>):</strong> Displays reminder notifications, active call controls, missed-call recovery notices, and optional focus timers.</li>
+      <li><strong>Microphone (<code>RECORD_AUDIO</code>, optional):</strong> Used only when you explicitly record a custom spoken reminder memo.</li>
+      <li><strong>Calendar (<code>READ_CALENDAR</code>, optional):</strong> Used only if you opt in to follow calendar events inside Settings.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>5. Data retention and deletion</h2>
+    <p>Deleting a task inside Cat Caller removes it from the local database. Uninstalling the app or choosing Clear Storage in Android Settings permanently removes all local databases, preferences, and recorded reminder audio files from the device.</p>
+  </section>
+
+  <section>
+    <h2>6. Target audience (18 and over)</h2>
+    <p>Cat Caller is intended for adults (18 and over) and is not directed to children under 13. We do not knowingly collect personal information from children.</p>
+  </section>
+
+  <section>
+    <h2>7. Contact</h2>
+    <p>If you have questions about this privacy policy or Cat Caller's data handling, contact <a href="mailto:shivammahajan.mail@gmail.com">shivammahajan.mail@gmail.com</a>.</p>
+  </section>
+</EditorialShell>
+
+<style>
+  .breadcrumb-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-family: var(--font-display, "Departure Mono", monospace);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--dim, #959ba8);
+    margin: 24px 0 28px;
+    flex-wrap: wrap;
+  }
+  .breadcrumb-nav a {
+    color: var(--time-accent, #ffd75e);
+    text-decoration: none;
+  }
+  .breadcrumb-nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  code {
+    font-family: var(--font-display, monospace);
+    font-size: 0.9em;
+    background: var(--panel, #161b22);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border, #333);
+  }
+</style>
